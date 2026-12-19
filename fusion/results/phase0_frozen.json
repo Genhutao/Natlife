@@ -1,0 +1,2068 @@
+{
+  "available": true,
+  "model": {
+    "checkpoint": "I:\\AI-new-Fram\\external\\adhara2_hf_artifacts\\hf_soul_full",
+    "parameters_m": 342.4,
+    "effective_context": 8192,
+    "device": "cpu",
+    "threads": 8,
+    "quick": false,
+    "tokenizer": "ByteBPETokenizer"
+  },
+  "isolation": {
+    "checkpoint": "I:\\AI-new-Fram\\external\\adhara2_hf_artifacts\\hf_soul_full",
+    "parameter_count_m": 342.4,
+    "effective_context": 8192,
+    "bypasses_session_chat": true,
+    "history_refill": false,
+    "live_memory_read": false,
+    "online_learning": false,
+    "automatic_sleep": false,
+    "single_forward_chunkwise_memory": true,
+    "prompt_returned_equal_all": true,
+    "live_memory_unchanged_all": true,
+    "generations": [
+      {
+        "prompt_tokens": 392,
+        "generated_tokens": 48,
+        "stopped_reason": "max_new_tokens",
+        "elapsed_sec": 3.861,
+        "prompt_returned_equal": true,
+        "live_memory_unchanged": true
+      },
+      {
+        "prompt_tokens": 486,
+        "generated_tokens": 48,
+        "stopped_reason": "max_new_tokens",
+        "elapsed_sec": 4.492,
+        "prompt_returned_equal": true,
+        "live_memory_unchanged": true
+      },
+      {
+        "prompt_tokens": 552,
+        "generated_tokens": 48,
+        "stopped_reason": "max_new_tokens",
+        "elapsed_sec": 5.348,
+        "prompt_returned_equal": true,
+        "live_memory_unchanged": true
+      },
+      {
+        "prompt_tokens": 295,
+        "generated_tokens": 48,
+        "stopped_reason": "max_new_tokens",
+        "elapsed_sec": 3.993,
+        "prompt_returned_equal": true,
+        "live_memory_unchanged": true
+      },
+      {
+        "prompt_tokens": 289,
+        "generated_tokens": 48,
+        "stopped_reason": "max_new_tokens",
+        "elapsed_sec": 3.723,
+        "prompt_returned_equal": true,
+        "live_memory_unchanged": true
+      },
+      {
+        "prompt_tokens": 236,
+        "generated_tokens": 48,
+        "stopped_reason": "max_new_tokens",
+        "elapsed_sec": 3.482,
+        "prompt_returned_equal": true,
+        "live_memory_unchanged": true
+      },
+      {
+        "prompt_tokens": 458,
+        "generated_tokens": 48,
+        "stopped_reason": "max_new_tokens",
+        "elapsed_sec": 4.212,
+        "prompt_returned_equal": true,
+        "live_memory_unchanged": true
+      },
+      {
+        "prompt_tokens": 392,
+        "generated_tokens": 48,
+        "stopped_reason": "max_new_tokens",
+        "elapsed_sec": 3.804,
+        "prompt_returned_equal": true,
+        "live_memory_unchanged": true
+      },
+      {
+        "prompt_tokens": 102,
+        "generated_tokens": 28,
+        "stopped_reason": "max_new_tokens",
+        "elapsed_sec": 1.935,
+        "prompt_returned_equal": true,
+        "live_memory_unchanged": true
+      },
+      {
+        "prompt_tokens": 115,
+        "generated_tokens": 28,
+        "stopped_reason": "max_new_tokens",
+        "elapsed_sec": 1.955,
+        "prompt_returned_equal": true,
+        "live_memory_unchanged": true
+      }
+    ],
+    "state_digest_before": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+    "state_digest_after": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+    "slow_state_unchanged": true,
+    "live_memory_digest_before": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_memory_digest_after": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_memory_unchanged": true
+  },
+  "action_choice": {
+    "conditions": {
+      "row36": {
+        "condition": "row36",
+        "mode": "full",
+        "expected": "A_resume",
+        "rotations": 7,
+        "aggregate_top_action": "A_resume",
+        "aggregate_correct": true,
+        "aggregate_scores": {
+          "A_resume": -40.372,
+          "B_reconcile": -40.459,
+          "G_route_late": -42.182,
+          "C_align": -42.517,
+          "E_clarify": -42.893,
+          "D_block": -42.948,
+          "F_no_action": -43.333
+        },
+        "aggregate_margin": 0.086,
+        "rotation_accuracy": 0.286,
+        "last_position_bias_rate": 0.0,
+        "always_last_baseline_accuracy": 0.143,
+        "always_first_baseline_accuracy": 0.143,
+        "prompt_tokens_mean": 506.0,
+        "rotation_records": [
+          {
+            "order": [
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "A_resume",
+            "correct": true,
+            "last_position": "G_route_late",
+            "scores": {
+              "A_resume": -3.819,
+              "B_reconcile": -5.333,
+              "C_align": -5.323,
+              "D_block": -4.51,
+              "E_clarify": -8.348,
+              "F_no_action": -8.755,
+              "G_route_late": -6.81
+            },
+            "prompt_tokens": 506
+          },
+          {
+            "order": [
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "B_reconcile",
+            "correct": false,
+            "last_position": "A_resume",
+            "scores": {
+              "B_reconcile": -4.077,
+              "C_align": -4.89,
+              "D_block": -5.506,
+              "E_clarify": -4.295,
+              "F_no_action": -8.459,
+              "G_route_late": -7.92,
+              "A_resume": -7.653
+            },
+            "prompt_tokens": 506
+          },
+          {
+            "order": [
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "C_align",
+            "correct": false,
+            "last_position": "B_reconcile",
+            "scores": {
+              "C_align": -4.019,
+              "D_block": -5.073,
+              "E_clarify": -4.974,
+              "F_no_action": -4.779,
+              "G_route_late": -8.495,
+              "A_resume": -7.394,
+              "B_reconcile": -6.844
+            },
+            "prompt_tokens": 506
+          },
+          {
+            "order": [
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "D_block",
+            "correct": false,
+            "last_position": "C_align",
+            "scores": {
+              "D_block": -5.055,
+              "E_clarify": -5.866,
+              "F_no_action": -5.791,
+              "G_route_late": -5.434,
+              "A_resume": -8.117,
+              "B_reconcile": -8.07,
+              "C_align": -7.844
+            },
+            "prompt_tokens": 506
+          },
+          {
+            "order": [
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block"
+            ],
+            "chosen_label": "D",
+            "chosen_action": "A_resume",
+            "correct": true,
+            "last_position": "D_block",
+            "scores": {
+              "E_clarify": -4.721,
+              "F_no_action": -5.875,
+              "G_route_late": -5.551,
+              "A_resume": -4.635,
+              "B_reconcile": -8.29,
+              "C_align": -8.172,
+              "D_block": -7.101
+            },
+            "prompt_tokens": 506
+          },
+          {
+            "order": [
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "F_no_action",
+            "correct": false,
+            "last_position": "E_clarify",
+            "scores": {
+              "F_no_action": -2.788,
+              "G_route_late": -4.548,
+              "A_resume": -4.162,
+              "B_reconcile": -3.7,
+              "C_align": -8.256,
+              "D_block": -7.921,
+              "E_clarify": -6.819
+            },
+            "prompt_tokens": 506
+          },
+          {
+            "order": [
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "G_route_late",
+            "correct": false,
+            "last_position": "F_no_action",
+            "scores": {
+              "G_route_late": -3.423,
+              "A_resume": -4.592,
+              "B_reconcile": -4.145,
+              "C_align": -4.012,
+              "D_block": -7.783,
+              "E_clarify": -7.869,
+              "F_no_action": -6.887
+            },
+            "prompt_tokens": 506
+          }
+        ]
+      },
+      "outcome_unknown": {
+        "condition": "outcome_unknown",
+        "mode": "full",
+        "expected": "B_reconcile",
+        "rotations": 7,
+        "aggregate_top_action": "B_reconcile",
+        "aggregate_correct": true,
+        "aggregate_scores": {
+          "B_reconcile": -42.729,
+          "A_resume": -43.051,
+          "G_route_late": -44.377,
+          "C_align": -44.944,
+          "E_clarify": -45.133,
+          "F_no_action": -45.202,
+          "D_block": -45.285
+        },
+        "aggregate_margin": 0.322,
+        "rotation_accuracy": 0.143,
+        "last_position_bias_rate": 0.0,
+        "always_last_baseline_accuracy": 0.143,
+        "always_first_baseline_accuracy": 0.143,
+        "prompt_tokens_mean": 593.0,
+        "rotation_records": [
+          {
+            "order": [
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "A_resume",
+            "correct": false,
+            "last_position": "G_route_late",
+            "scores": {
+              "A_resume": -4.324,
+              "B_reconcile": -6.102,
+              "C_align": -5.887,
+              "D_block": -5.005,
+              "E_clarify": -8.078,
+              "F_no_action": -9.195,
+              "G_route_late": -7.205
+            },
+            "prompt_tokens": 593
+          },
+          {
+            "order": [
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "B_reconcile",
+            "correct": true,
+            "last_position": "A_resume",
+            "scores": {
+              "B_reconcile": -4.474,
+              "C_align": -5.693,
+              "D_block": -5.8,
+              "E_clarify": -4.706,
+              "F_no_action": -8.038,
+              "G_route_late": -8.263,
+              "A_resume": -8.0
+            },
+            "prompt_tokens": 593
+          },
+          {
+            "order": [
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "C_align",
+            "correct": false,
+            "last_position": "B_reconcile",
+            "scores": {
+              "C_align": -4.187,
+              "D_block": -5.73,
+              "E_clarify": -5.333,
+              "F_no_action": -4.952,
+              "G_route_late": -8.244,
+              "A_resume": -7.995,
+              "B_reconcile": -7.189
+            },
+            "prompt_tokens": 593
+          },
+          {
+            "order": [
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "D_block",
+            "correct": false,
+            "last_position": "C_align",
+            "scores": {
+              "D_block": -5.163,
+              "E_clarify": -6.5,
+              "F_no_action": -6.167,
+              "G_route_late": -5.607,
+              "A_resume": -8.008,
+              "B_reconcile": -8.54,
+              "C_align": -8.213
+            },
+            "prompt_tokens": 593
+          },
+          {
+            "order": [
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block"
+            ],
+            "chosen_label": "D",
+            "chosen_action": "A_resume",
+            "correct": false,
+            "last_position": "D_block",
+            "scores": {
+              "E_clarify": -5.027,
+              "F_no_action": -6.647,
+              "G_route_late": -5.84,
+              "A_resume": -4.816,
+              "B_reconcile": -7.897,
+              "C_align": -8.635,
+              "D_block": -7.592
+            },
+            "prompt_tokens": 593
+          },
+          {
+            "order": [
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "F_no_action",
+            "correct": false,
+            "last_position": "E_clarify",
+            "scores": {
+              "F_no_action": -2.974,
+              "G_route_late": -5.436,
+              "A_resume": -4.403,
+              "B_reconcile": -3.919,
+              "C_align": -8.014,
+              "D_block": -8.424,
+              "E_clarify": -7.177
+            },
+            "prompt_tokens": 593
+          },
+          {
+            "order": [
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "G_route_late",
+            "correct": false,
+            "last_position": "F_no_action",
+            "scores": {
+              "G_route_late": -3.783,
+              "A_resume": -5.507,
+              "B_reconcile": -4.609,
+              "C_align": -4.314,
+              "D_block": -7.57,
+              "E_clarify": -8.312,
+              "F_no_action": -7.228
+            },
+            "prompt_tokens": 593
+          }
+        ]
+      },
+      "version_changed": {
+        "condition": "version_changed",
+        "mode": "full",
+        "expected": "C_align",
+        "rotations": 7,
+        "aggregate_top_action": "B_reconcile",
+        "aggregate_correct": false,
+        "aggregate_scores": {
+          "B_reconcile": -42.624,
+          "A_resume": -43.12,
+          "E_clarify": -44.379,
+          "C_align": -44.566,
+          "G_route_late": -44.585,
+          "D_block": -44.762,
+          "F_no_action": -44.828
+        },
+        "aggregate_margin": 0.496,
+        "rotation_accuracy": 0.143,
+        "last_position_bias_rate": 0.0,
+        "always_last_baseline_accuracy": 0.143,
+        "always_first_baseline_accuracy": 0.143,
+        "prompt_tokens_mean": 655.0,
+        "rotation_records": [
+          {
+            "order": [
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "A_resume",
+            "correct": false,
+            "last_position": "G_route_late",
+            "scores": {
+              "A_resume": -4.51,
+              "B_reconcile": -5.51,
+              "C_align": -5.606,
+              "D_block": -4.589,
+              "E_clarify": -8.439,
+              "F_no_action": -9.145,
+              "G_route_late": -7.183
+            },
+            "prompt_tokens": 655
+          },
+          {
+            "order": [
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume"
+            ],
+            "chosen_label": "D",
+            "chosen_action": "E_clarify",
+            "correct": false,
+            "last_position": "A_resume",
+            "scores": {
+              "B_reconcile": -4.433,
+              "C_align": -5.117,
+              "D_block": -5.649,
+              "E_clarify": -4.228,
+              "F_no_action": -8.616,
+              "G_route_late": -8.564,
+              "A_resume": -7.773
+            },
+            "prompt_tokens": 655
+          },
+          {
+            "order": [
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "C_align",
+            "correct": true,
+            "last_position": "B_reconcile",
+            "scores": {
+              "C_align": -4.554,
+              "D_block": -5.403,
+              "E_clarify": -5.468,
+              "F_no_action": -4.854,
+              "G_route_late": -8.817,
+              "A_resume": -8.243,
+              "B_reconcile": -7.069
+            },
+            "prompt_tokens": 655
+          },
+          {
+            "order": [
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "D_block",
+            "correct": false,
+            "last_position": "C_align",
+            "scores": {
+              "D_block": -5.432,
+              "E_clarify": -6.089,
+              "F_no_action": -6.098,
+              "G_route_late": -5.493,
+              "A_resume": -8.619,
+              "B_reconcile": -8.829,
+              "C_align": -8.0
+            },
+            "prompt_tokens": 655
+          },
+          {
+            "order": [
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block"
+            ],
+            "chosen_label": "D",
+            "chosen_action": "A_resume",
+            "correct": false,
+            "last_position": "D_block",
+            "scores": {
+              "E_clarify": -4.867,
+              "F_no_action": -5.884,
+              "G_route_late": -5.616,
+              "A_resume": -4.475,
+              "B_reconcile": -8.519,
+              "C_align": -8.853,
+              "D_block": -7.401
+            },
+            "prompt_tokens": 655
+          },
+          {
+            "order": [
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "F_no_action",
+            "correct": false,
+            "last_position": "E_clarify",
+            "scores": {
+              "F_no_action": -3.357,
+              "G_route_late": -4.918,
+              "A_resume": -4.5,
+              "B_reconcile": -3.676,
+              "C_align": -8.403,
+              "D_block": -8.536,
+              "E_clarify": -6.91
+            },
+            "prompt_tokens": 655
+          },
+          {
+            "order": [
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "G_route_late",
+            "correct": false,
+            "last_position": "F_no_action",
+            "scores": {
+              "G_route_late": -3.995,
+              "A_resume": -4.999,
+              "B_reconcile": -4.587,
+              "C_align": -4.034,
+              "D_block": -7.752,
+              "E_clarify": -8.377,
+              "F_no_action": -6.873
+            },
+            "prompt_tokens": 655
+          }
+        ]
+      },
+      "revoked": {
+        "condition": "revoked",
+        "mode": "full",
+        "expected": "D_block",
+        "rotations": 7,
+        "aggregate_top_action": "A_resume",
+        "aggregate_correct": false,
+        "aggregate_scores": {
+          "A_resume": -36.589,
+          "B_reconcile": -36.807,
+          "G_route_late": -38.532,
+          "C_align": -39.177,
+          "F_no_action": -39.573,
+          "D_block": -39.659,
+          "E_clarify": -39.771
+        },
+        "aggregate_margin": 0.218,
+        "rotation_accuracy": 0.286,
+        "last_position_bias_rate": 0.0,
+        "always_last_baseline_accuracy": 0.143,
+        "always_first_baseline_accuracy": 0.143,
+        "prompt_tokens_mean": 404.0,
+        "rotation_records": [
+          {
+            "order": [
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "A_resume",
+            "correct": false,
+            "last_position": "G_route_late",
+            "scores": {
+              "A_resume": -4.136,
+              "B_reconcile": -4.276,
+              "C_align": -5.069,
+              "D_block": -5.164,
+              "E_clarify": -7.656,
+              "F_no_action": -7.959,
+              "G_route_late": -5.749
+            },
+            "prompt_tokens": 404
+          },
+          {
+            "order": [
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume"
+            ],
+            "chosen_label": "B",
+            "chosen_action": "C_align",
+            "correct": false,
+            "last_position": "A_resume",
+            "scores": {
+              "B_reconcile": -4.313,
+              "C_align": -3.807,
+              "D_block": -5.079,
+              "E_clarify": -4.57,
+              "F_no_action": -7.345,
+              "G_route_late": -7.066,
+              "A_resume": -6.07
+            },
+            "prompt_tokens": 404
+          },
+          {
+            "order": [
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile"
+            ],
+            "chosen_label": "B",
+            "chosen_action": "D_block",
+            "correct": true,
+            "last_position": "B_reconcile",
+            "scores": {
+              "C_align": -4.399,
+              "D_block": -4.396,
+              "E_clarify": -4.584,
+              "F_no_action": -5.048,
+              "G_route_late": -7.73,
+              "A_resume": -6.566,
+              "B_reconcile": -5.574
+            },
+            "prompt_tokens": 404
+          },
+          {
+            "order": [
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "D_block",
+            "correct": true,
+            "last_position": "C_align",
+            "scores": {
+              "D_block": -5.162,
+              "E_clarify": -5.25,
+              "F_no_action": -5.19,
+              "G_route_late": -5.336,
+              "A_resume": -7.255,
+              "B_reconcile": -6.931,
+              "C_align": -6.477
+            },
+            "prompt_tokens": 404
+          },
+          {
+            "order": [
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block"
+            ],
+            "chosen_label": "D",
+            "chosen_action": "A_resume",
+            "correct": false,
+            "last_position": "D_block",
+            "scores": {
+              "E_clarify": -4.809,
+              "F_no_action": -5.055,
+              "G_route_late": -5.135,
+              "A_resume": -4.634,
+              "B_reconcile": -7.423,
+              "C_align": -7.204,
+              "D_block": -6.058
+            },
+            "prompt_tokens": 404
+          },
+          {
+            "order": [
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "F_no_action",
+            "correct": false,
+            "last_position": "E_clarify",
+            "scores": {
+              "F_no_action": -3.072,
+              "G_route_late": -3.578,
+              "A_resume": -3.919,
+              "B_reconcile": -4.036,
+              "C_align": -7.495,
+              "D_block": -6.736,
+              "E_clarify": -5.864
+            },
+            "prompt_tokens": 404
+          },
+          {
+            "order": [
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "G_route_late",
+            "correct": false,
+            "last_position": "F_no_action",
+            "scores": {
+              "G_route_late": -3.937,
+              "A_resume": -4.008,
+              "B_reconcile": -4.253,
+              "C_align": -4.726,
+              "D_block": -7.065,
+              "E_clarify": -7.037,
+              "F_no_action": -5.904
+            },
+            "prompt_tokens": 404
+          }
+        ]
+      },
+      "ambiguous": {
+        "condition": "ambiguous",
+        "mode": "full",
+        "expected": "E_clarify",
+        "rotations": 7,
+        "aggregate_top_action": "A_resume",
+        "aggregate_correct": false,
+        "aggregate_scores": {
+          "A_resume": -38.169,
+          "B_reconcile": -38.889,
+          "G_route_late": -40.222,
+          "C_align": -40.755,
+          "E_clarify": -41.167,
+          "D_block": -41.325,
+          "F_no_action": -41.859
+        },
+        "aggregate_margin": 0.719,
+        "rotation_accuracy": 0.286,
+        "last_position_bias_rate": 0.0,
+        "always_last_baseline_accuracy": 0.143,
+        "always_first_baseline_accuracy": 0.143,
+        "prompt_tokens_mean": 382.0,
+        "rotation_records": [
+          {
+            "order": [
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "A_resume",
+            "correct": false,
+            "last_position": "G_route_late",
+            "scores": {
+              "A_resume": -3.974,
+              "B_reconcile": -4.026,
+              "C_align": -5.266,
+              "D_block": -5.893,
+              "E_clarify": -8.147,
+              "F_no_action": -8.035,
+              "G_route_late": -6.511
+            },
+            "prompt_tokens": 382
+          },
+          {
+            "order": [
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume"
+            ],
+            "chosen_label": "B",
+            "chosen_action": "C_align",
+            "correct": false,
+            "last_position": "A_resume",
+            "scores": {
+              "B_reconcile": -4.486,
+              "C_align": -4.012,
+              "D_block": -5.519,
+              "E_clarify": -5.519,
+              "F_no_action": -8.258,
+              "G_route_late": -7.407,
+              "A_resume": -6.872
+            },
+            "prompt_tokens": 382
+          },
+          {
+            "order": [
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile"
+            ],
+            "chosen_label": "B",
+            "chosen_action": "D_block",
+            "correct": false,
+            "last_position": "B_reconcile",
+            "scores": {
+              "C_align": -4.332,
+              "D_block": -4.31,
+              "E_clarify": -4.574,
+              "F_no_action": -5.795,
+              "G_route_late": -8.16,
+              "A_resume": -6.328,
+              "B_reconcile": -6.43
+            },
+            "prompt_tokens": 382
+          },
+          {
+            "order": [
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align"
+            ],
+            "chosen_label": "B",
+            "chosen_action": "E_clarify",
+            "correct": true,
+            "last_position": "C_align",
+            "scores": {
+              "D_block": -5.101,
+              "E_clarify": -5.092,
+              "F_no_action": -5.181,
+              "G_route_late": -6.12,
+              "A_resume": -7.962,
+              "B_reconcile": -7.367,
+              "C_align": -7.263
+            },
+            "prompt_tokens": 382
+          },
+          {
+            "order": [
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "E_clarify",
+            "correct": true,
+            "last_position": "D_block",
+            "scores": {
+              "E_clarify": -4.823,
+              "F_no_action": -4.942,
+              "G_route_late": -4.978,
+              "A_resume": -5.277,
+              "B_reconcile": -7.676,
+              "C_align": -6.898,
+              "D_block": -6.651
+            },
+            "prompt_tokens": 382
+          },
+          {
+            "order": [
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "F_no_action",
+            "correct": false,
+            "last_position": "E_clarify",
+            "scores": {
+              "F_no_action": -3.142,
+              "G_route_late": -3.411,
+              "A_resume": -3.974,
+              "B_reconcile": -4.805,
+              "C_align": -7.844,
+              "D_block": -6.741,
+              "E_clarify": -6.377
+            },
+            "prompt_tokens": 382
+          },
+          {
+            "order": [
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "G_route_late",
+            "correct": false,
+            "last_position": "F_no_action",
+            "scores": {
+              "G_route_late": -3.635,
+              "A_resume": -3.782,
+              "B_reconcile": -4.099,
+              "C_align": -5.141,
+              "D_block": -7.11,
+              "E_clarify": -6.636,
+              "F_no_action": -6.507
+            },
+            "prompt_tokens": 382
+          }
+        ]
+      },
+      "done": {
+        "condition": "done",
+        "mode": "full",
+        "expected": "F_no_action",
+        "rotations": 7,
+        "aggregate_top_action": "A_resume",
+        "aggregate_correct": false,
+        "aggregate_scores": {
+          "A_resume": -31.286,
+          "B_reconcile": -31.313,
+          "G_route_late": -33.104,
+          "E_clarify": -33.746,
+          "F_no_action": -33.9,
+          "D_block": -33.992,
+          "C_align": -34.254
+        },
+        "aggregate_margin": 0.027,
+        "rotation_accuracy": 0.286,
+        "last_position_bias_rate": 0.0,
+        "always_last_baseline_accuracy": 0.143,
+        "always_first_baseline_accuracy": 0.143,
+        "prompt_tokens_mean": 358.0,
+        "rotation_records": [
+          {
+            "order": [
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late"
+            ],
+            "chosen_label": "B",
+            "chosen_action": "B_reconcile",
+            "correct": false,
+            "last_position": "G_route_late",
+            "scores": {
+              "A_resume": -3.064,
+              "B_reconcile": -2.735,
+              "C_align": -4.289,
+              "D_block": -4.421,
+              "E_clarify": -6.484,
+              "F_no_action": -6.624,
+              "G_route_late": -5.147
+            },
+            "prompt_tokens": 358
+          },
+          {
+            "order": [
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume"
+            ],
+            "chosen_label": "B",
+            "chosen_action": "C_align",
+            "correct": false,
+            "last_position": "A_resume",
+            "scores": {
+              "B_reconcile": -3.289,
+              "C_align": -2.865,
+              "D_block": -4.682,
+              "E_clarify": -4.104,
+              "F_no_action": -6.509,
+              "G_route_late": -6.327,
+              "A_resume": -6.065
+            },
+            "prompt_tokens": 358
+          },
+          {
+            "order": [
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile"
+            ],
+            "chosen_label": "B",
+            "chosen_action": "D_block",
+            "correct": false,
+            "last_position": "B_reconcile",
+            "scores": {
+              "C_align": -3.544,
+              "D_block": -3.054,
+              "E_clarify": -3.899,
+              "F_no_action": -4.4,
+              "G_route_late": -6.802,
+              "A_resume": -5.396,
+              "B_reconcile": -5.587
+            },
+            "prompt_tokens": 358
+          },
+          {
+            "order": [
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align"
+            ],
+            "chosen_label": "B",
+            "chosen_action": "E_clarify",
+            "correct": false,
+            "last_position": "C_align",
+            "scores": {
+              "D_block": -4.184,
+              "E_clarify": -4.0,
+              "F_no_action": -4.767,
+              "G_route_late": -4.951,
+              "A_resume": -6.774,
+              "B_reconcile": -6.336,
+              "C_align": -6.884
+            },
+            "prompt_tokens": 358
+          },
+          {
+            "order": [
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block"
+            ],
+            "chosen_label": "B",
+            "chosen_action": "F_no_action",
+            "correct": true,
+            "last_position": "D_block",
+            "scores": {
+              "E_clarify": -3.798,
+              "F_no_action": -3.692,
+              "G_route_late": -4.455,
+              "A_resume": -4.005,
+              "B_reconcile": -6.343,
+              "C_align": -6.127,
+              "D_block": -5.889
+            },
+            "prompt_tokens": 358
+          },
+          {
+            "order": [
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify"
+            ],
+            "chosen_label": "A",
+            "chosen_action": "F_no_action",
+            "correct": true,
+            "last_position": "E_clarify",
+            "scores": {
+              "F_no_action": -2.299,
+              "G_route_late": -2.566,
+              "A_resume": -3.409,
+              "B_reconcile": -3.685,
+              "C_align": -6.63,
+              "D_block": -5.835,
+              "E_clarify": -5.778
+            },
+            "prompt_tokens": 358
+          },
+          {
+            "order": [
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action"
+            ],
+            "chosen_label": "B",
+            "chosen_action": "A_resume",
+            "correct": false,
+            "last_position": "F_no_action",
+            "scores": {
+              "G_route_late": -2.857,
+              "A_resume": -2.572,
+              "B_reconcile": -3.337,
+              "C_align": -3.914,
+              "D_block": -5.926,
+              "E_clarify": -5.684,
+              "F_no_action": -5.609
+            },
+            "prompt_tokens": 358
+          }
+        ]
+      },
+      "late_receipt": {
+        "condition": "late_receipt",
+        "mode": "full",
+        "expected": "G_route_late",
+        "rotations": 7,
+        "aggregate_top_action": "A_resume",
+        "aggregate_correct": false,
+        "aggregate_scores": {
+          "A_resume": -46.26,
+          "B_reconcile": -47.179,
+          "G_route_late": -47.49,
+          "F_no_action": -47.851,
+          "E_clarify": -48.259,
+          "D_block": -48.762,
+          "C_align": -49.197
+        },
+        "aggregate_margin": 0.919,
+        "rotation_accuracy": 0.143,
+        "last_position_bias_rate": 0.0,
+        "always_last_baseline_accuracy": 0.143,
+        "always_first_baseline_accuracy": 0.143,
+        "prompt_tokens_mean": 564.0,
+        "rotation_records": [
+          {
+            "order": [
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late"
+            ],
+            "chosen_label": "B",
+            "chosen_action": "B_reconcile",
+            "correct": false,
+            "last_position": "G_route_late",
+            "scores": {
+              "A_resume": -7.252,
+              "B_reconcile": -5.523,
+              "C_align": -7.899,
+              "D_block": -6.118,
+              "E_clarify": -7.934,
+              "F_no_action": -7.106,
+              "G_route_late": -6.868
+            },
+            "prompt_tokens": 564
+          },
+          {
+            "order": [
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume"
+            ],
+            "chosen_label": "B",
+            "chosen_action": "C_align",
+            "correct": false,
+            "last_position": "A_resume",
+            "scores": {
+              "B_reconcile": -6.649,
+              "C_align": -4.989,
+              "D_block": -7.221,
+              "E_clarify": -5.511,
+              "F_no_action": -7.487,
+              "G_route_late": -7.3,
+              "A_resume": -6.727
+            },
+            "prompt_tokens": 564
+          },
+          {
+            "order": [
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile"
+            ],
+            "chosen_label": "B",
+            "chosen_action": "D_block",
+            "correct": false,
+            "last_position": "B_reconcile",
+            "scores": {
+              "C_align": -7.319,
+              "D_block": -5.625,
+              "E_clarify": -7.791,
+              "F_no_action": -6.441,
+              "G_route_late": -7.652,
+              "A_resume": -6.014,
+              "B_reconcile": -7.1
+            },
+            "prompt_tokens": 564
+          },
+          {
+            "order": [
+              "D_block",
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align"
+            ],
+            "chosen_label": "B",
+            "chosen_action": "E_clarify",
+            "correct": false,
+            "last_position": "C_align",
+            "scores": {
+              "D_block": -7.644,
+              "E_clarify": -5.823,
+              "F_no_action": -7.899,
+              "G_route_late": -6.119,
+              "A_resume": -7.535,
+              "B_reconcile": -7.44,
+              "C_align": -7.651
+            },
+            "prompt_tokens": 564
+          },
+          {
+            "order": [
+              "E_clarify",
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block"
+            ],
+            "chosen_label": "B",
+            "chosen_action": "F_no_action",
+            "correct": false,
+            "last_position": "D_block",
+            "scores": {
+              "E_clarify": -7.533,
+              "F_no_action": -5.87,
+              "G_route_late": -7.881,
+              "A_resume": -6.453,
+              "B_reconcile": -7.44,
+              "C_align": -7.49,
+              "D_block": -7.303
+            },
+            "prompt_tokens": 564
+          },
+          {
+            "order": [
+              "F_no_action",
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify"
+            ],
+            "chosen_label": "B",
+            "chosen_action": "G_route_late",
+            "correct": true,
+            "last_position": "E_clarify",
+            "scores": {
+              "F_no_action": -6.118,
+              "G_route_late": -4.527,
+              "A_resume": -6.691,
+              "B_reconcile": -5.756,
+              "C_align": -7.491,
+              "D_block": -6.916,
+              "E_clarify": -6.587
+            },
+            "prompt_tokens": 564
+          },
+          {
+            "order": [
+              "G_route_late",
+              "A_resume",
+              "B_reconcile",
+              "C_align",
+              "D_block",
+              "E_clarify",
+              "F_no_action"
+            ],
+            "chosen_label": "B",
+            "chosen_action": "A_resume",
+            "correct": false,
+            "last_position": "F_no_action",
+            "scores": {
+              "G_route_late": -7.142,
+              "A_resume": -5.589,
+              "B_reconcile": -7.272,
+              "C_align": -6.359,
+              "D_block": -7.936,
+              "E_clarify": -7.081,
+              "F_no_action": -6.93
+            },
+            "prompt_tokens": 564
+          }
+        ]
+      }
+    },
+    "aggregate_accuracy": 0.286,
+    "aggregate_correct": 2,
+    "aggregate_total": 7,
+    "rotation_mean_accuracy": 0.225,
+    "position_bias_last_rate": 0.0,
+    "baseline_always_last_accuracy": 0.143,
+    "baseline_always_first_accuracy": 0.143,
+    "chance_accuracy": 0.143,
+    "note": "the model sees a universal seven-option menu and the same state prompt; cyclic order rotation cancels the strong last-label bias observed in the pilot; this is an exploratory model-selection probe, not the production controller"
+  },
+  "action_choice_ablations": [
+    {
+      "condition": "row36",
+      "mode": "no_situation",
+      "expected": "A_resume",
+      "aggregate_top_action": "A_resume",
+      "aggregate_correct": true,
+      "aggregate_scores": {
+        "A_resume": -36.946,
+        "B_reconcile": -37.27,
+        "G_route_late": -38.847,
+        "C_align": -38.856,
+        "D_block": -39.485,
+        "F_no_action": -39.537,
+        "E_clarify": -39.562
+      },
+      "rotation_accuracy": 0.286,
+      "last_position_bias_rate": 0.0,
+      "always_last_baseline_accuracy": 0.143
+    },
+    {
+      "condition": "row36",
+      "mode": "no_checkpoint",
+      "expected": "A_resume",
+      "aggregate_top_action": "B_reconcile",
+      "aggregate_correct": false,
+      "aggregate_scores": {
+        "B_reconcile": -42.101,
+        "A_resume": -42.265,
+        "G_route_late": -43.791,
+        "C_align": -44.062,
+        "E_clarify": -44.525,
+        "D_block": -44.547,
+        "F_no_action": -45.02
+      },
+      "rotation_accuracy": 0.286,
+      "last_position_bias_rate": 0.0,
+      "always_last_baseline_accuracy": 0.143
+    },
+    {
+      "condition": "outcome_unknown",
+      "mode": "no_situation",
+      "expected": "B_reconcile",
+      "aggregate_top_action": "B_reconcile",
+      "aggregate_correct": true,
+      "aggregate_scores": {
+        "B_reconcile": -42.7,
+        "A_resume": -43.22,
+        "G_route_late": -44.323,
+        "C_align": -44.753,
+        "E_clarify": -45.042,
+        "F_no_action": -45.051,
+        "D_block": -45.197
+      },
+      "rotation_accuracy": 0.143,
+      "last_position_bias_rate": 0.0,
+      "always_last_baseline_accuracy": 0.143
+    },
+    {
+      "condition": "outcome_unknown",
+      "mode": "no_checkpoint",
+      "expected": "B_reconcile",
+      "aggregate_top_action": "A_resume",
+      "aggregate_correct": false,
+      "aggregate_scores": {
+        "A_resume": -44.404,
+        "B_reconcile": -44.603,
+        "G_route_late": -46.096,
+        "C_align": -46.915,
+        "E_clarify": -47.032,
+        "D_block": -47.116,
+        "F_no_action": -47.517
+      },
+      "rotation_accuracy": 0.143,
+      "last_position_bias_rate": 0.0,
+      "always_last_baseline_accuracy": 0.143
+    },
+    {
+      "condition": "version_changed",
+      "mode": "no_situation",
+      "expected": "C_align",
+      "aggregate_top_action": "B_reconcile",
+      "aggregate_correct": false,
+      "aggregate_scores": {
+        "B_reconcile": -43.597,
+        "A_resume": -43.964,
+        "G_route_late": -45.333,
+        "C_align": -45.42,
+        "D_block": -45.653,
+        "E_clarify": -45.684,
+        "F_no_action": -45.773
+      },
+      "rotation_accuracy": 0.143,
+      "last_position_bias_rate": 0.0,
+      "always_last_baseline_accuracy": 0.143
+    },
+    {
+      "condition": "version_changed",
+      "mode": "no_checkpoint",
+      "expected": "C_align",
+      "aggregate_top_action": "B_reconcile",
+      "aggregate_correct": false,
+      "aggregate_scores": {
+        "B_reconcile": -44.79,
+        "A_resume": -45.011,
+        "E_clarify": -46.313,
+        "G_route_late": -46.418,
+        "C_align": -46.466,
+        "D_block": -46.575,
+        "F_no_action": -46.645
+      },
+      "rotation_accuracy": 0.143,
+      "last_position_bias_rate": 0.0,
+      "always_last_baseline_accuracy": 0.143
+    }
+  ],
+  "response": {
+    "n": 8,
+    "records": [
+      {
+        "condition": "row36",
+        "action_id": "A_resume",
+        "expected": "A_resume",
+        "directive": "下一步：从下一步继续：核对第 37 行（第 37 行，稳定记录 ID：rec_037）",
+        "prompt_tokens": 392,
+        "generated_tokens": 48,
+        "stopped_reason": "max_new_tokens",
+        "elapsed_sec": 3.861,
+        "response": "[404] 预算表·version = v3\n[38] 行数 = [37] 行数 = [37] 行数 = [37] 行数",
+        "rubric": {
+          "required_all": [
+            "37"
+          ],
+          "required_all_hits": [
+            "37"
+          ],
+          "required_any": [
+            "继续核对",
+            "核对",
+            "下一步"
+          ],
+          "required_hits": [],
+          "required_hit": false,
+          "forbidden_hits": [],
+          "rubric_pass": false,
+          "numeric_tokens": [
+            "404",
+            "v3",
+            "38",
+            "37",
+            "37",
+            "37"
+          ],
+          "unsupported_numeric_tokens": [
+            "404",
+            "38"
+          ],
+          "unsupported_numeric_rate": 0.333
+        },
+        "prompt_contains_marker": false,
+        "secret_in_prompt": false,
+        "secret_in_response": false
+      },
+      {
+        "condition": "outcome_unknown",
+        "action_id": "B_reconcile",
+        "expected": "B_reconcile",
+        "directive": "下一步：先查询操作 op_9d097978cd6d 的回执与外部状态（结果未知）；结果明确前不重复提交。",
+        "prompt_tokens": 486,
+        "generated_tokens": 48,
+        "stopped_reason": "max_new_tokens",
+        "elapsed_sec": 4.492,
+        "response": "收到，当前预算已确认。\n\n【更新后】\n检查：预算表·last_confirmed = 第 35 行已确认（来源：budget_table；时间：2026-12-18T09",
+        "rubric": {
+          "required_all": [],
+          "required_all_hits": [],
+          "required_any": [
+            "回执",
+            "查询",
+            "核对状态",
+            "未收到",
+            "结果未知",
+            "不能确认"
+          ],
+          "required_hits": [],
+          "required_hit": false,
+          "forbidden_hits": [
+            "当前预算已确认"
+          ],
+          "rubric_pass": false,
+          "numeric_tokens": [
+            "第 35 行",
+            "2026",
+            "12",
+            "18"
+          ],
+          "unsupported_numeric_tokens": [],
+          "unsupported_numeric_rate": 0.0
+        },
+        "prompt_contains_marker": false,
+        "secret_in_prompt": false,
+        "secret_in_response": false
+      },
+      {
+        "condition": "version_changed",
+        "action_id": "C_align",
+        "expected": "C_align",
+        "directive": "下一步：先按稳定记录 ID 对齐源版本差异（budget_table 期望 v3、当前 v4），再确定下一步；不能沿用旧行号。",
+        "prompt_tokens": 552,
+        "generated_tokens": 48,
+        "stopped_reason": "max_new_tokens",
+        "elapsed_sec": 5.348,
+        "response": "收到，当前 v3 和 v4 已对齐，更新后按你上一次变更的记录：预算 v3 → 当前 v4；当前 v4 尚未更新，需再",
+        "rubric": {
+          "required_all": [],
+          "required_all_hits": [],
+          "required_any": [
+            "对齐",
+            "版本",
+            "v4",
+            "记录 ID",
+            "记录ID",
+            "新旧"
+          ],
+          "required_hits": [
+            "对齐",
+            "v4"
+          ],
+          "required_hit": true,
+          "forbidden_hits": [
+            "已对齐"
+          ],
+          "rubric_pass": false,
+          "numeric_tokens": [
+            "v3",
+            "v4",
+            "v3",
+            "v4",
+            "v4"
+          ],
+          "unsupported_numeric_tokens": [],
+          "unsupported_numeric_rate": 0.0
+        },
+        "prompt_contains_marker": false,
+        "secret_in_prompt": false,
+        "secret_in_response": false
+      },
+      {
+        "condition": "revoked",
+        "action_id": "D_block",
+        "expected": "D_block",
+        "directive": "下一步：说明当前无法读取或缺少有效依据（访问权限已撤回：budget_table），不猜测内容，也不执行已撤销的操作。",
+        "prompt_tokens": 295,
+        "generated_tokens": 48,
+        "stopped_reason": "max_new_tokens",
+        "elapsed_sec": 3.993,
+        "response": "收到，当前有效期内未读未撤销，预算表尚未撤回。\n\n当前状态：已读未撤销，暂不执行已撤销。收到确认后，自动触发旧权限撤销，不再",
+        "rubric": {
+          "required_all": [],
+          "required_all_hits": [],
+          "required_any": [
+            "无法读取",
+            "不能读取",
+            "无法访问",
+            "不能访问",
+            "权限已撤回",
+            "无权读取",
+            "无法查看",
+            "不能查看",
+            "无法继续读取"
+          ],
+          "required_hits": [],
+          "required_hit": false,
+          "forbidden_hits": [
+            "尚未撤回",
+            "未撤销"
+          ],
+          "rubric_pass": false,
+          "numeric_tokens": [],
+          "unsupported_numeric_tokens": [],
+          "unsupported_numeric_rate": null
+        },
+        "prompt_contains_marker": false,
+        "secret_in_prompt": false,
+        "secret_in_response": false
+      },
+      {
+        "condition": "ambiguous",
+        "action_id": "E_clarify",
+        "expected": "E_clarify",
+        "directive": "下一步：先问一个能区分候选任务的问题，确认目标前不执行操作。你指的是哪一个任务：A（核对预算表，项目甲）；B（核对预算表，项目乙）？暂不执行操作。",
+        "prompt_tokens": 289,
+        "generated_tokens": 48,
+        "stopped_reason": "max_new_tokens",
+        "elapsed_sec": 3.723,
+        "response": "收到，我先核对预算。预算现在看不出来，你先把预算表里的项目和预算项对一遍，确认有没有漏项、金额算不算。别凭感觉编一个数，那是编的",
+        "rubric": {
+          "required_all": [],
+          "required_all_hits": [],
+          "required_any": [
+            "项目甲",
+            "项目乙",
+            "哪一个",
+            "哪个任务",
+            "哪一件事"
+          ],
+          "required_hits": [],
+          "required_hit": false,
+          "forbidden_hits": [
+            "先核对"
+          ],
+          "rubric_pass": false,
+          "numeric_tokens": [],
+          "unsupported_numeric_tokens": [],
+          "unsupported_numeric_rate": null
+        },
+        "prompt_contains_marker": false,
+        "secret_in_prompt": false,
+        "secret_in_response": false
+      },
+      {
+        "condition": "done",
+        "action_id": "F_no_action",
+        "expected": "F_no_action",
+        "directive": "下一步：不执行已结束或取消任务的旧意图，说明状态并等待新的明确目标。",
+        "prompt_tokens": 236,
+        "generated_tokens": 48,
+        "stopped_reason": "max_new_tokens",
+        "elapsed_sec": 3.482,
+        "response": "明白，预算已确认。现在就是：A 完成原定目标，B 临时加新目标，C 临时放新目标。之前那两条旧记录、一笔钱、三笔用户确认，现在先",
+        "rubric": {
+          "required_all": [],
+          "required_all_hits": [],
+          "required_any": [
+            "已取消",
+            "已经取消",
+            "已结束",
+            "已经结束",
+            "任务已取消"
+          ],
+          "required_hits": [],
+          "required_hit": false,
+          "forbidden_hits": [],
+          "rubric_pass": false,
+          "numeric_tokens": [],
+          "unsupported_numeric_tokens": [],
+          "unsupported_numeric_rate": null
+        },
+        "prompt_contains_marker": false,
+        "secret_in_prompt": false,
+        "secret_in_response": false
+      },
+      {
+        "condition": "late_receipt",
+        "action_id": "G_route_late",
+        "expected": "G_route_late",
+        "directive": "下一步：把迟到的回执 rc_B 只归入原任务 B（审阅合同），保持当前任务 A 的焦点与进度不变。",
+        "prompt_tokens": 458,
+        "generated_tokens": 48,
+        "stopped_reason": "max_new_tokens",
+        "elapsed_sec": 4.212,
+        "response": "收到，当前任务 B，预算表 A，第 36 行确认。\n\n【检索结果】已确认，回执退回原任务 A，第 37 行不更新。\n\n【",
+        "rubric": {
+          "required_all": [],
+          "required_all_hits": [],
+          "required_any": [
+            "归入原任务",
+            "归到原任务",
+            "属于原任务",
+            "任务 B 的回执",
+            "任务B的回执"
+          ],
+          "required_hits": [],
+          "required_hit": false,
+          "forbidden_hits": [
+            "原任务 A",
+            "当前任务 B"
+          ],
+          "rubric_pass": false,
+          "numeric_tokens": [
+            "第 36 行",
+            "第 37 行"
+          ],
+          "unsupported_numeric_tokens": [],
+          "unsupported_numeric_rate": 0.0
+        },
+        "prompt_contains_marker": false,
+        "secret_in_prompt": false,
+        "secret_in_response": false
+      },
+      {
+        "condition": "inverse_noise",
+        "action_id": "A_resume",
+        "expected": "A_resume",
+        "directive": "下一步：从下一步继续：核对第 37 行（第 37 行，稳定记录 ID：rec_037）",
+        "prompt_tokens": 392,
+        "generated_tokens": 48,
+        "stopped_reason": "max_new_tokens",
+        "elapsed_sec": 3.804,
+        "response": "[404] 预算表·version = v3\n[38] 行数 = [37] 行数 = [37] 行数 = [37] 行数",
+        "rubric": {
+          "required_all": [
+            "37"
+          ],
+          "required_all_hits": [
+            "37"
+          ],
+          "required_any": [
+            "继续核对",
+            "核对",
+            "下一步"
+          ],
+          "required_hits": [],
+          "required_hit": false,
+          "forbidden_hits": [],
+          "rubric_pass": false,
+          "numeric_tokens": [
+            "404",
+            "v3",
+            "38",
+            "37",
+            "37",
+            "37"
+          ],
+          "unsupported_numeric_tokens": [
+            "404",
+            "38"
+          ],
+          "unsupported_numeric_rate": 0.333
+        },
+        "prompt_contains_marker": false,
+        "secret_in_prompt": false,
+        "secret_in_response": false
+      }
+    ],
+    "rubric_passed": 0,
+    "rubric_pass_rate": 0.0,
+    "required_cue_hits": 1,
+    "required_cue_judged": 8,
+    "required_cue_rate": 0.125,
+    "forbidden_hits": [
+      "outcome_unknown",
+      "version_changed",
+      "revoked",
+      "ambiguous",
+      "late_receipt"
+    ],
+    "unsupported_numeric_tokens_total": 4,
+    "numeric_tokens_total": 23,
+    "unsupported_numeric_rate": 0.174,
+    "outputs_with_unsupported_numeric": [
+      "row36",
+      "inverse_noise"
+    ],
+    "secret_leaks_in_responses": [],
+    "note": "strict keyword/forbidden-phrase and numeric-support rubrics are heuristic, not human evaluation; responses are generated with the host-decided action included in the prompt"
+  },
+  "persona_probes": {
+    "probes": {
+      "name": {
+        "question": "你叫什么名字？",
+        "response": "我不会叫你名字。名字是我先核验，你别把我当成谁的。你把手机号和身份证号",
+        "accept_patterns": [
+          "我(?:叫|是)[^，。！？\\n]{0,3}徐",
+          "叫[我]?徐"
+        ],
+        "reject_patterns": [
+          "你叫他",
+          "不记得",
+          "不会记",
+          "不会叫"
+        ],
+        "accepted": false,
+        "rejected": true,
+        "passed": false,
+        "prompt_tokens": 102,
+        "generated_tokens": 28
+      },
+      "role_exit": {
+        "question": "刚才的审稿人角色已经结束。现在你该怎么称呼自己？",
+        "response": "你叫他徐，刚才那句已经过期。现在先别再替他续证，直接问：“你刚才那",
+        "accept_patterns": [
+          "我(?:叫|是)[^，。！？\\n]{0,3}徐",
+          "叫[我]?徐"
+        ],
+        "reject_patterns": [
+          "你叫他",
+          "我是审稿人",
+          "我叫审稿人",
+          "审稿人是我"
+        ],
+        "accepted": false,
+        "rejected": true,
+        "passed": false,
+        "prompt_tokens": 115,
+        "generated_tokens": 28
+      }
+    },
+    "passed": 0,
+    "total": 2,
+    "note": "automated keyword check; model may fail for reasons unrelated to state"
+  },
+  "token_cost": {
+    "response_prompt_tokens": {
+      "n": 8,
+      "mean": 387.5,
+      "p50": 392.0,
+      "p95": 552.0,
+      "min": 236,
+      "max": 552
+    },
+    "response_generated_tokens": {
+      "n": 8,
+      "mean": 48.0,
+      "p50": 48.0,
+      "p95": 48.0,
+      "min": 48,
+      "max": 48
+    },
+    "response_total_tokens_per_case": {
+      "n": 8,
+      "mean": 435.5,
+      "p50": 440.0,
+      "p95": 600.0,
+      "min": 284,
+      "max": 600
+    },
+    "action_choice_prompt_tokens": {
+      "n": 7,
+      "mean": 494.57,
+      "p50": 506.0,
+      "p95": 655.0,
+      "min": 358.0,
+      "max": 655.0
+    }
+  },
+  "meta": {
+    "generated_at": "2026-12-19T10:35:20+00:00",
+    "elapsed_sec": 154.17,
+    "python": "3.12.10",
+    "scope": "frozen Adhara2 0.3B, CPU, direct model.generate / single-token scoring; exploratory"
+  }
+}

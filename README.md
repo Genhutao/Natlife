@@ -1,0 +1,85 @@
+# Natlife
+
+**Natlife** 是一个个人原生、纯自研的 AI 架构：以 [Adhara2](https://github.com/umr-xiaomai/Adhara2) 的工程体系为底座，**从零设计新的模型核心**。模型侧不使用 Qwen 等外部基座；目标是在个人设备上实现：
+
+- 总容量（专家/适配器/路径/记忆）可随学习增长，单 token 激活峰值有界；
+- 真正的 Top-k 稀疏专家与出生安全（birth-safe）的容量增长；
+- 习惯/路径快路由 + 目标导向深思仲裁；
+- 稳定锚点、通用片状记忆、AI 原生情感核心（一个核心 + 四通道/表达头）；
+- 离线巩固/睡眠/回滚，纯自研、可审计。
+
+> **当前状态：N0/N1 研究原型，不是训练完成的模型，不宣称对话/动作/情感能力。**
+> 本仓库包含架构规格、片状记忆接口、稀疏核心/接线原型与测试；权重和训练数据不在此仓库。
+
+## 文档
+
+| 文档 | 内容 |
+|---|---|
+| [NATLIFE_ARCHITECTURE.md](NATLIFE_ARCHITECTURE.md) | Natlife 目标、硬约束、总体架构、稀疏专家、习惯路由、状态/情感/记忆、训练路线、Adhara2 迁移表、N0–N4 |
+| [ADHARA2_ARCHITECTURE_AUDIT.md](ADHARA2_ARCHITECTURE_AUDIT.md) | 为什么 Adhara2 作为工程底座够用、作为目标架构不够；方案 B 决策依据 |
+| [EMOTION_CORE_DESIGN.md](EMOTION_CORE_DESIGN.md) | 统一架构与 AI 情感核心设计、片状记忆/背书/权重更新边界 |
+| [MY_ARCHITECTURE_VISION.md](MY_ARCHITECTURE_VISION.md) | 早期个人 AI 架构总览与 Phase 0 背景 |
+| [ADHARA2_FUSION_PLAN.md](ADHARA2_FUSION_PLAN.md) | 与 Adhara2 融合的 Phase 0 计划与实测记录 |
+| [ADHARA2_ANALYSIS.md](ADHARA2_ANALYSIS.md) | Adhara2 源码/实测评估（记忆、自进化、训练、局限） |
+| [fusion/PHASE0_REPORT.md](fusion/PHASE0_REPORT.md) | 独立宿主包 Phase 0 实测报告 |
+| [fusion/LORA_FEASIBILITY.md](fusion/LORA_FEASIBILITY.md) | 纯自研 Adhara2 自定义 LoRA 与外部参照探测 |
+
+## 代码与目录
+
+```text
+natlife/                 Natlife 新核心原型
+  sparse_core.py         共享专家 + 可增长 Top-k 稀疏专家（惰性出生、晋升、路由缓存支持）
+  router.py              HabitRouteCache 习惯路由缓存
+  model.py               NatlifeModel：Adhara2 ByteBPE/GQA 注意力/RMSNorm + Natlife 稀疏 FFN
+  benchmark.py           N0 稀疏核心容量/active 峰值探针
+  model_benchmark.py     N1 接线、出生安全、晋升/回滚、习惯缓存探针
+  results/               上述探针 JSON
+fusion/                  Phase 0 独立宿主包：锚点、SQLite 事件/检查点、状态投影、工作集预算、
+                         控制器、片状记忆接口、冻结模型对照与基准
+tests/                   确定性测试（fusion / patch memory / Natlife）
+assets/                  ByteBPE tokenizer（小文件，供测试/探针使用；不含权重）
+external/Adhara2/        Adhara2 上游工程（git submodule，仅作工程底座/依赖）
+```
+
+## 快速开始
+
+环境：Python 3.12、PyTorch CPU 可运行（本项目测试在 Windows/MSYS Bash、torch 2.15.0+cpu 下验证）。
+
+```bash
+git clone --recursive <repo-url> Natlife
+cd Natlife
+
+# 若克隆时未带 --recursive
+git submodule update --init --recursive
+
+# 全套确定性测试（当前 40 passed, 1 skipped；跳过项为可选的冻结权重测试）
+python -m pytest tests/test_fusion_phase0.py tests/test_patch_memory.py \
+  tests/test_natlife_core.py tests/test_natlife_model.py -q
+
+# N0 稀疏核心探针 / N1 模型接线探针
+python -m natlife.benchmark
+python -m natlife.model_benchmark
+```
+
+说明：
+
+- `tests/test_natlife_model.py` 与 `fusion` 的 tokenizer 测试优先使用 `external/adhara2_hf_artifacts/.../tokenizer.json`，缺失时回退到仓库内 `assets/adhara2_bytebpe_tokenizer.json`；
+- `fusion` 的冻结 0.3B 对照测试/完整基准需要 Adhara2 权重 `external/adhara2_hf_artifacts/hf_soul_full/soul.pt`，该权重**不在本仓库**；
+- 若未初始化 `external/Adhara2` 子模块，`natlife/model.py` 无法导入 Adhara2 注意力/分词器，请先执行 `git submodule update --init --recursive`。
+
+## 当前验证边界（诚实声明）
+
+- **已验证**：稀疏 FFN 只计算 Top-k；惰性新专家零输出且不参与路由，出生 logits 不变；总专家 4→8→16 时 active expert 参数不变；晋升/回滚可恢复输出；习惯缓存命中只读 k 行 router（单 token 下与普通路由 logits 差约 1e-7）；masked CE（`-100` 忽略 prompt）可反向；片状记忆接口 7 项测试通过；Phase 0 宿主控制器 7/7 动作、67/67 检查。
+- **未验证/未完成**：真实规模模型预训练；稀疏路由 miss 路径的严格最坏情况上界（仍需层级路由/专家分页）；状态/情感/片状记忆适配器接入模型；真实行为/情感/习惯训练与评测；设备峰值内存/能耗；安全外部门控实现。详见 [NATLIFE_ARCHITECTURE.md](NATLIFE_ARCHITECTURE.md) §3.2、§9。
+- **不包含**：Qwen 或其他外部基座；Adhara2 权重/训练数据；个人数据；任何“已实现强能力”的宣称。
+
+## 路线
+
+- N0：架构规格、片状记忆接口、情感设计、自定义 LoRA 探针、稀疏核心原型（已完成首轮）
+- N1：ByteBPE/注意力/稀疏 FFN 接线、出生安全、晋升/回滚、习惯缓存（已完成首轮）
+- N1b：规模/词表配比调整、层级/习惯路由 miss 约束、专家分页、状态/情感/记忆适配器、小规模行为训练
+- N2+：小规模 Natlife 预训练、离线巩固/成长闭环、设备部署与评测
+
+## 许可
+
+当前为私有研究仓库，尚未选择开源许可证；`external/Adhara2` 遵循其上游许可证。

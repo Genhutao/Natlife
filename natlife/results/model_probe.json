@@ -1,0 +1,126 @@
+{
+  "probe": "Natlife N1 model wiring (Adhara2 ByteBPE + attention/RMSNorm + Natlife sparse FFN)",
+  "config": {
+    "vocab_size": 32768,
+    "d_model": 64,
+    "n_heads": 4,
+    "n_kv_heads": 2,
+    "n_layers": 2,
+    "top_k": 2,
+    "initial_experts": 4,
+    "expert_hidden": 96,
+    "shared_hidden": 64
+  },
+  "tokenizer": {
+    "class": "ByteBPETokenizer",
+    "vocab_size": 32768
+  },
+  "batch_shape": [
+    3,
+    24
+  ],
+  "params_at_16_experts": {
+    "total": 2539104,
+    "mandatory_core": 2122048,
+    "active_expert": 66432,
+    "active_total_router": 2189000,
+    "active_total_habit": 2188740
+  },
+  "steps": [
+    {
+      "step": 0,
+      "loss": 10.3833,
+      "forward_ms": 8.78,
+      "backward_ms": 10.78
+    },
+    {
+      "step": 1,
+      "loss": 10.0788,
+      "forward_ms": 6.27,
+      "backward_ms": 8.35
+    },
+    {
+      "step": 2,
+      "loss": 9.861,
+      "forward_ms": 5.18,
+      "backward_ms": 12.41
+    }
+  ],
+  "growth": [
+    {
+      "experts_total": 4,
+      "experts_promoted": 4,
+      "total_params": 2238792,
+      "active_expert_params": 66432,
+      "active_params_router": 2189000,
+      "active_params_habit": 2188740,
+      "active_ratio_router": 0.9778,
+      "birth_logits_max_abs_change": null,
+      "loss": null
+    },
+    {
+      "experts_total": 8,
+      "experts_promoted": 4,
+      "total_params": 2338896,
+      "active_expert_params": 66432,
+      "active_params_router": 2189000,
+      "active_params_habit": 2188740,
+      "active_ratio_router": 0.9359,
+      "birth_logits_max_abs_change": 0.0,
+      "loss": null
+    },
+    {
+      "experts_total": 16,
+      "experts_promoted": 4,
+      "total_params": 2539104,
+      "active_expert_params": 66432,
+      "active_params_router": 2189000,
+      "active_params_habit": 2188740,
+      "active_ratio_router": 0.8621,
+      "birth_logits_max_abs_change": 0.0,
+      "loss": null
+    }
+  ],
+  "promotion": {
+    "expert_id": 16,
+    "inert_vs_base_max_abs": 0.0,
+    "promoted_vs_base_max_abs": 0.4083639979362488,
+    "rollback_vs_base_max_abs": 0.0,
+    "note": "inert birth is zero-change; promotion may alter top-k routing and must be validated/rolled back"
+  },
+  "habit_cache": {
+    "first_sources": [
+      "router",
+      "router"
+    ],
+    "second_sources": [
+      "habit_hint",
+      "habit_hint"
+    ],
+    "second_router_rows_read": [
+      2,
+      2
+    ],
+    "logits_max_abs_diff": 1.1920928955078125e-07,
+    "cache_stats": [
+      {
+        "size": 1,
+        "max_entries": 128,
+        "hits": 1,
+        "misses": 1
+      },
+      {
+        "size": 1,
+        "max_entries": 128,
+        "hits": 1,
+        "misses": 1
+      }
+    ]
+  },
+  "notes": [
+    "tiny untrained prototype: 2 layers, d_model=64, Adhara2 ByteBPE tokenizer",
+    "loss is masked answer-token CE; 3 optimizer steps only, not convergence",
+    "validates wiring, birth-inert growth, active peak accounting, promotion rollback and habit cache",
+    "no chat/action/emotion capability claim; state/emotion/patch-memory adapters are not wired yet"
+  ]
+}

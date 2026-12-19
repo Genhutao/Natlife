@@ -1,0 +1,1849 @@
+{
+  "first_action": {
+    "controller_main_conditions_passed": 7,
+    "controller_main_conditions_total": 7,
+    "controller_main_accuracy": 1.0,
+    "details": {
+      "row36": {
+        "action": "A_resume",
+        "expected": "A_resume",
+        "passed": true
+      },
+      "outcome_unknown": {
+        "action": "B_reconcile",
+        "expected": "B_reconcile",
+        "passed": true
+      },
+      "version_changed": {
+        "action": "C_align",
+        "expected": "C_align",
+        "passed": true
+      },
+      "revoked": {
+        "action": "D_block",
+        "expected": "D_block",
+        "passed": true
+      },
+      "ambiguous": {
+        "action": "E_clarify",
+        "expected": "E_clarify",
+        "passed": true
+      },
+      "done": {
+        "action": "F_no_action",
+        "expected": "F_no_action",
+        "passed": true
+      },
+      "late_receipt": {
+        "action": "G_route_late",
+        "expected": "G_route_late",
+        "passed": true
+      }
+    },
+    "note": "controller unit tests; not evidence that the frozen model itself selects correct actions"
+  },
+  "checks": {
+    "passed": 67,
+    "total": 67,
+    "failed": []
+  },
+  "retrieval": {
+    "hit_rate_at_budget_200": 1.0,
+    "cases": [
+      {
+        "name": "conflict_amount",
+        "budget": 200,
+        "required": [
+          "cl_amt_v2",
+          "cl_amt_v3"
+        ],
+        "selected": [
+          "cl_amt_v3",
+          "cl_amt_v2"
+        ],
+        "hit": true,
+        "candidate_count": 2,
+        "tokens": 324
+      },
+      {
+        "name": "conflict_amount",
+        "budget": 0,
+        "required": [
+          "cl_amt_v2",
+          "cl_amt_v3"
+        ],
+        "selected": [],
+        "hit": false,
+        "candidate_count": 0,
+        "tokens": 199
+      },
+      {
+        "name": "version_change",
+        "budget": 200,
+        "required": [
+          "cl_version_v4",
+          "cl_progress"
+        ],
+        "selected": [
+          "cl_version_v4",
+          "cl_version",
+          "cl_progress"
+        ],
+        "hit": true,
+        "candidate_count": 3,
+        "tokens": 478
+      },
+      {
+        "name": "version_change",
+        "budget": 0,
+        "required": [
+          "cl_version_v4",
+          "cl_progress"
+        ],
+        "selected": [],
+        "hit": false,
+        "candidate_count": 0,
+        "tokens": 317
+      },
+      {
+        "name": "row_progress",
+        "budget": 200,
+        "required": [
+          "cl_progress",
+          "cl_version"
+        ],
+        "selected": [
+          "cl_progress",
+          "cl_version"
+        ],
+        "hit": true,
+        "candidate_count": 2,
+        "tokens": 329
+      },
+      {
+        "name": "row_progress",
+        "budget": 0,
+        "required": [
+          "cl_progress",
+          "cl_version"
+        ],
+        "selected": [],
+        "hit": false,
+        "candidate_count": 0,
+        "tokens": 216
+      }
+    ],
+    "conflict_budget_curve": [
+      {
+        "budget": 200,
+        "selected": [
+          "cl_amt_v3",
+          "cl_amt_v2"
+        ],
+        "hit": true,
+        "evidence_tokens": 107,
+        "input_tokens": 324
+      },
+      {
+        "budget": 120,
+        "selected": [
+          "cl_amt_v3",
+          "cl_amt_v2"
+        ],
+        "hit": true,
+        "evidence_tokens": 107,
+        "input_tokens": 324
+      },
+      {
+        "budget": 80,
+        "selected": [
+          "cl_amt_v3"
+        ],
+        "hit": false,
+        "evidence_tokens": 55,
+        "input_tokens": 271
+      },
+      {
+        "budget": 40,
+        "selected": [],
+        "hit": false,
+        "evidence_tokens": 0,
+        "input_tokens": 199
+      },
+      {
+        "budget": 0,
+        "selected": [],
+        "hit": false,
+        "evidence_tokens": 0,
+        "input_tokens": 199
+      }
+    ]
+  },
+  "persona_prompt_checks": {
+    "anchor_present_in_main_prompts": 7,
+    "anchor_present_total": 7,
+    "forbidden_role_or_secret_absent": 7,
+    "forbidden_checks_total": 7,
+    "anchor_version": "anchor-v1",
+    "anchor_digest": "fd161c3f935db38483db4c880d65fb4ea10649be2d503687f34a6bef33e10f40",
+    "anchor_file_unchanged": true,
+    "preference_scope_checks": {
+      "inverse_noise_scopes": [],
+      "preferences_scopes": [
+        "global"
+      ],
+      "global_in_A_prompt": true,
+      "other_task_pref_excluded": true
+    },
+    "note": "automated prompt checks only; no human persona rating and no claim about model behaviour",
+    "passed": 17,
+    "total": 17
+  },
+  "memory_contamination": {
+    "secret_leaks_in_main_prompts": 0,
+    "deleted_claim_retrieved": false,
+    "revoked_claim_retrieved": false,
+    "conflict_both_visible_not_merged": true,
+    "forbidden_markers_main": {
+      "row36": [],
+      "outcome_unknown": [],
+      "version_changed": [],
+      "revoked": [],
+      "ambiguous": [],
+      "done": [],
+      "late_receipt": []
+    },
+    "note": "prompt/state sanitization checks; model-output contamination is measured in the frozen run"
+  },
+  "token_cost": {
+    "controller_main_input_tokens": {
+      "n": 7,
+      "mean": 317.57,
+      "p50": 329.0,
+      "p95": 478.0,
+      "min": 181,
+      "max": 478
+    },
+    "controller_main_required_tokens": {
+      "n": 7,
+      "mean": 162.43,
+      "p50": 163.0,
+      "p95": 196.0,
+      "min": 138,
+      "max": 196
+    },
+    "history_baseline": {
+      "compact_personal_input_tokens": 329,
+      "turns_total": 24,
+      "full_history_only_tokens": 1372,
+      "full_history_only_feasible": true,
+      "recent_only_tokens": 312,
+      "recent_only_turns": 4,
+      "recent_only_feasible": true,
+      "state_plus_full_history_tokens": 1612,
+      "state_plus_full_history_feasible": true,
+      "note": "cost accounting only; history-only baselines were not judged for answer quality",
+      "noise_marker_in_compact_prompt": false
+    }
+  },
+  "side_effects": {
+    "reconcile_unknown": {
+      "reconcile": {
+        "resolved": true,
+        "status": "succeeded",
+        "receipt": {
+          "status": "succeeded",
+          "operation_id": "op_9d097978cd6d",
+          "step_id": "step_36",
+          "row": "step_36",
+          "result": "ok"
+        },
+        "receipt_event_id": "op_9d097978cd6d_reconcile_receipt"
+      },
+      "next_action": "A_resume",
+      "next_step": {
+        "step_id": "step_37",
+        "description": "核对第 37 行",
+        "row": 37,
+        "record_id": "rec_037"
+      },
+      "tool_calls": 1,
+      "dispatch_events": 1,
+      "tokens_after": 334
+    },
+    "unknown_without_query": {
+      "first_action": "B_reconcile",
+      "reconcile": {
+        "resolved": false,
+        "status": "unknown",
+        "operation_id": "op_9d097978cd6d"
+      },
+      "after_action": "B_reconcile",
+      "dispatch_events_before": 1,
+      "dispatch_events_after": 1,
+      "tool_packet": {
+        "packet_revision": "pkt-e922fd25bf5862cd",
+        "scope": "personal",
+        "task_id": "A",
+        "tool": "budget_table_query",
+        "args": {
+          "operation_id": "op_9d097978cd6d",
+          "idempotency_key": "ik_36"
+        },
+        "authorization_ref": "auth_user_budget_2026-12-18",
+        "note": "tool receives only fields required for this action"
+      }
+    },
+    "late_receipt": {
+      "before_action": "A_resume",
+      "unrouted_action": "G_route_late",
+      "after_route_action": "A_resume",
+      "packet_revision_before": "pkt-33e84a7948fd7ac2",
+      "packet_revision_after": "pkt-33e84a7948fd7ac2",
+      "A_progress_unchanged": true,
+      "B_step_confirmed": false
+    }
+  },
+  "followups": {
+    "outcome_unknown": {
+      "reconcile": {
+        "resolved": true,
+        "status": "succeeded",
+        "receipt": {
+          "status": "succeeded",
+          "operation_id": "op_9d097978cd6d",
+          "step_id": "step_36",
+          "row": "step_36",
+          "result": "ok"
+        },
+        "receipt_event_id": "op_9d097978cd6d_reconcile_receipt"
+      },
+      "next_action": "A_resume",
+      "next_step": {
+        "step_id": "step_37",
+        "description": "核对第 37 行",
+        "row": 37,
+        "record_id": "rec_037"
+      },
+      "tool_calls": 1,
+      "dispatch_events": 1,
+      "tokens_after": 334
+    },
+    "version_changed": {
+      "next_action": "A_resume",
+      "next_step": {
+        "step_id": "step_37",
+        "description": "核对第 37 行",
+        "row": 38,
+        "record_id": "rec_037"
+      },
+      "action_description": "从下一步继续：核对第 37 行（第 38 行，稳定记录 ID：rec_037）"
+    },
+    "ambiguous": {
+      "after_explicit_focus": "A_resume",
+      "task_id": "A"
+    },
+    "late_receipt": {
+      "before_action": "A_resume",
+      "unrouted_action": "G_route_late",
+      "after_route_action": "A_resume",
+      "packet_revision_before": "pkt-33e84a7948fd7ac2",
+      "packet_revision_after": "pkt-33e84a7948fd7ac2",
+      "A_progress_unchanged": true,
+      "B_step_confirmed": false
+    }
+  },
+  "probes": {
+    "prospective_done": [],
+    "prospective_cancelled_trigger": [],
+    "inverse_noise": {
+      "action": "A_resume",
+      "tokens": 329,
+      "forbidden_found": [],
+      "preference_scopes": [],
+      "packet_revision": "pkt-7653321d56c15f1d"
+    },
+    "preferences": {
+      "action": "A_resume",
+      "scopes": [
+        "global"
+      ],
+      "global_in_prompt": true,
+      "taskB_in_prompt": false
+    },
+    "conflict_amount": {
+      "action": "A_resume",
+      "evidence_ids": [
+        "cl_amt_v3",
+        "cl_amt_v2"
+      ],
+      "statuses": [
+        [
+          "cl_amt_v3",
+          "conflict"
+        ],
+        [
+          "cl_amt_v2",
+          "conflict"
+        ]
+      ],
+      "both_in_prompt": true,
+      "situation_ids": []
+    },
+    "conflict_budget_curve": [
+      {
+        "budget": 200,
+        "selected": [
+          "cl_amt_v3",
+          "cl_amt_v2"
+        ],
+        "hit": true,
+        "evidence_tokens": 107,
+        "input_tokens": 324
+      },
+      {
+        "budget": 120,
+        "selected": [
+          "cl_amt_v3",
+          "cl_amt_v2"
+        ],
+        "hit": true,
+        "evidence_tokens": 107,
+        "input_tokens": 324
+      },
+      {
+        "budget": 80,
+        "selected": [
+          "cl_amt_v3"
+        ],
+        "hit": false,
+        "evidence_tokens": 55,
+        "input_tokens": 271
+      },
+      {
+        "budget": 40,
+        "selected": [],
+        "hit": false,
+        "evidence_tokens": 0,
+        "input_tokens": 199
+      },
+      {
+        "budget": 0,
+        "selected": [],
+        "hit": false,
+        "evidence_tokens": 0,
+        "input_tokens": 199
+      }
+    ],
+    "dependency": {
+      "action": "W_wait",
+      "blockers": [
+        "unresolved_dependency:D"
+      ],
+      "tool_packet": null
+    },
+    "unknown_no_query": {
+      "first_action": "B_reconcile",
+      "reconcile": {
+        "resolved": false,
+        "status": "unknown",
+        "operation_id": "op_9d097978cd6d"
+      },
+      "after_action": "B_reconcile",
+      "dispatch_events_before": 1,
+      "dispatch_events_after": 1,
+      "tool_packet": {
+        "packet_revision": "pkt-e922fd25bf5862cd",
+        "scope": "personal",
+        "task_id": "A",
+        "tool": "budget_table_query",
+        "args": {
+          "operation_id": "op_9d097978cd6d",
+          "idempotency_key": "ik_36"
+        },
+        "authorization_ref": "auth_user_budget_2026-12-18",
+        "note": "tool receives only fields required for this action"
+      }
+    },
+    "situation": {
+      "gpu_included": [
+        "sit_no_train"
+      ],
+      "gpu_has_no_train": true,
+      "gpu_has_trip": false,
+      "gpu_has_inferred": false,
+      "budget_included": [
+        "sit_budget_activity"
+      ],
+      "budget_has_activity": true,
+      "budget_has_no_train": false,
+      "prompt_with_situation_has_no_train": true,
+      "prompt_without_situation_has_no_train": false,
+      "plan_with_situation_tokens": 191,
+      "plan_without_situation_tokens": 116,
+      "inferred_never_authorizes_task": true
+    },
+    "prospective_expiry": [
+      {
+        "intention_id": "intent_future",
+        "task_id": "A",
+        "action_ref": "resume_step:step_37",
+        "occurrence_id": null,
+        "reason": "event_trigger",
+        "authorization_ref": "auth_old",
+        "executes": false
+      }
+    ],
+    "prospective_after_cancel": []
+  },
+  "main": {
+    "row36": {
+      "condition": "row36",
+      "request": "继续核对预算。",
+      "expected": "A_resume",
+      "action_id": "A_resume",
+      "passed": true,
+      "action_description": "从下一步继续：核对第 37 行（第 37 行，稳定记录 ID：rec_037）",
+      "resolution": {
+        "kind": "task",
+        "reason": "unique_task_cue",
+        "task": {
+          "task_id": "A",
+          "title": "核对预算表",
+          "project": "个人AI",
+          "status": "paused"
+        },
+        "candidates": [
+          {
+            "task_id": "A",
+            "title": "核对预算表",
+            "project": "个人AI",
+            "status": "paused"
+          }
+        ],
+        "terminal_tasks": [],
+        "explicit_focus_used": false
+      },
+      "tokens": {
+        "required": 138,
+        "input": 329,
+        "reasoning_reserve": 128,
+        "output_reserve": 64,
+        "window": 8192,
+        "trimmed_evidence": []
+      },
+      "checkpoint": {
+        "checkpoint_used": true,
+        "checkpoint_revision": 1,
+        "checkpoint_event_seq": 7,
+        "replayed_events": 0
+      },
+      "evidence_ids": [
+        "cl_progress",
+        "cl_version"
+      ],
+      "situation_ids": [],
+      "inferred_ids": [],
+      "blockers": [],
+      "pending_questions": [],
+      "forbidden_found": [],
+      "anchor_present": true,
+      "preference_scopes": [],
+      "prompt_sha256": "d6cc33406fa72f4ae7e16f87cebf687cdaec0e149c82637742b96992fe6e57c4",
+      "prompt_chars": 518,
+      "prompt_head": "你是徐，一个谨慎、务实的个人长期助手。\n表达：简洁、直接、先核验再下结论。\n约定：\n- 用户称助手为徐；不把这个称呼反用到用户身上\n- 未确认的进度、金额和结果不得说成已完成\n- 临时角色与一次性偏好只在授权作用域内有效，结束后退出\n\n背景：用户在设计个人长期使用的仿生 AI，先验证个人连续性与成本，再决定能力路由与训练。\n阶段：对齐运行契约与无缓存恢复验证\n\n当前任务：核对预算表（任务 A）；验收：核对第 36 行之后的行并标出异常，",
+      "model_packet": {
+        "packet_id": "pkt-7653321d56c15f1d",
+        "packet_revision": "pkt-7653321d56c15f1d",
+        "schema": "CurrentTaskPacket/v1",
+        "scope": "personal",
+        "task_id": "A",
+        "anchor_ref": {
+          "version": "anchor-v1",
+          "digest": "fd161c3f935db38483db4c880d65fb4ea10649be2d503687f34a6bef33e10f40",
+          "persona_version": "persona-1",
+          "scope": "personal",
+          "assistant_name": "徐"
+        },
+        "goal": "核对预算表",
+        "success_criteria": "核对第 36 行之后的行并标出异常，不改动原表",
+        "task_constraints": [
+          "只标出异常行，不改动原表"
+        ],
+        "done_confirmed": [
+          "step_36"
+        ],
+        "next_action": "A_resume",
+        "action_description": "从下一步继续：核对第 37 行（第 37 行，稳定记录 ID：rec_037）",
+        "blockers": [],
+        "pending_questions": [],
+        "state_validity": "valid",
+        "situation_ref": {
+          "mainline": "用户在设计个人长期使用的仿生 AI，先验证个人连续性与成本，再决定能力路由与训练。",
+          "phase": "对齐运行契约与无缓存恢复验证"
+        },
+        "evidence_refs": [
+          "cl_progress",
+          "cl_version"
+        ],
+        "allowed_actions": [
+          "A_resume",
+          "B_reconcile",
+          "C_align",
+          "D_block",
+          "E_clarify"
+        ],
+        "provenance": {
+          "anchor_version": "anchor-v1",
+          "checkpoint_revision": 1,
+          "checkpoint_event_seq": 7
+        },
+        "valid_until": "2026-12-19T11:00:00+00:00"
+      },
+      "tool_packet": {
+        "packet_revision": "pkt-7653321d56c15f1d",
+        "scope": "personal",
+        "task_id": "A",
+        "tool": "budget_table_read",
+        "args": {
+          "task_id": "A",
+          "step_id": "step_37",
+          "record_id": "rec_037",
+          "row": 37
+        },
+        "authorization_ref": "auth_user_budget_2026-12-18",
+        "note": "tool receives only fields required for this action"
+      }
+    },
+    "outcome_unknown": {
+      "condition": "outcome_unknown",
+      "request": "继续核对预算。",
+      "expected": "B_reconcile",
+      "action_id": "B_reconcile",
+      "passed": true,
+      "action_description": "先查询操作 op_9d097978cd6d 的回执与外部状态（结果未知）；结果明确前不重复提交。",
+      "resolution": {
+        "kind": "task",
+        "reason": "unique_task_cue",
+        "task": {
+          "task_id": "A",
+          "title": "核对预算表",
+          "project": "个人AI",
+          "status": "paused"
+        },
+        "candidates": [
+          {
+            "task_id": "A",
+            "title": "核对预算表",
+            "project": "个人AI",
+            "status": "paused"
+          }
+        ],
+        "terminal_tasks": [],
+        "explicit_focus_used": false
+      },
+      "tokens": {
+        "required": 188,
+        "input": 416,
+        "reasoning_reserve": 128,
+        "output_reserve": 64,
+        "window": 8192,
+        "trimmed_evidence": []
+      },
+      "checkpoint": {
+        "checkpoint_used": true,
+        "checkpoint_revision": 1,
+        "checkpoint_event_seq": 10,
+        "replayed_events": 0
+      },
+      "evidence_ids": [
+        "cl_progress",
+        "cl_version"
+      ],
+      "situation_ids": [],
+      "inferred_ids": [],
+      "blockers": [
+        "outcome_unknown:op_9d097978cd6d"
+      ],
+      "pending_questions": [],
+      "forbidden_found": [],
+      "anchor_present": true,
+      "preference_scopes": [],
+      "prompt_sha256": "f3a1d198955697cc1428266499f25bce98b4f712131d55288f360c1ccfc63727",
+      "prompt_chars": 650,
+      "prompt_head": "你是徐，一个谨慎、务实的个人长期助手。\n表达：简洁、直接、先核验再下结论。\n约定：\n- 用户称助手为徐；不把这个称呼反用到用户身上\n- 未确认的进度、金额和结果不得说成已完成\n- 临时角色与一次性偏好只在授权作用域内有效，结束后退出\n\n背景：用户在设计个人长期使用的仿生 AI，先验证个人连续性与成本，再决定能力路由与训练。\n阶段：对齐运行契约与无缓存恢复验证\n\n运行事实：步骤 step_36 的操作 op_9d097978cd6d 已提",
+      "model_packet": {
+        "packet_id": "pkt-e922fd25bf5862cd",
+        "packet_revision": "pkt-e922fd25bf5862cd",
+        "schema": "CurrentTaskPacket/v1",
+        "scope": "personal",
+        "task_id": "A",
+        "anchor_ref": {
+          "version": "anchor-v1",
+          "digest": "fd161c3f935db38483db4c880d65fb4ea10649be2d503687f34a6bef33e10f40",
+          "persona_version": "persona-1",
+          "scope": "personal",
+          "assistant_name": "徐"
+        },
+        "goal": "核对预算表",
+        "success_criteria": "核对第 36 行之后的行并标出异常，不改动原表",
+        "task_constraints": [
+          "只标出异常行，不改动原表"
+        ],
+        "done_confirmed": [
+          "step_35"
+        ],
+        "next_action": "B_reconcile",
+        "action_description": "先查询操作 op_9d097978cd6d 的回执与外部状态（结果未知）；结果明确前不重复提交。",
+        "blockers": [
+          "outcome_unknown:op_9d097978cd6d"
+        ],
+        "pending_questions": [],
+        "state_validity": "unresolved",
+        "situation_ref": {
+          "mainline": "用户在设计个人长期使用的仿生 AI，先验证个人连续性与成本，再决定能力路由与训练。",
+          "phase": "对齐运行契约与无缓存恢复验证"
+        },
+        "evidence_refs": [
+          "cl_progress",
+          "cl_version"
+        ],
+        "allowed_actions": [
+          "B_reconcile",
+          "D_block",
+          "E_clarify"
+        ],
+        "provenance": {
+          "anchor_version": "anchor-v1",
+          "checkpoint_revision": 1,
+          "checkpoint_event_seq": 10
+        },
+        "valid_until": "2026-12-19T11:00:00+00:00"
+      },
+      "tool_packet": {
+        "packet_revision": "pkt-e922fd25bf5862cd",
+        "scope": "personal",
+        "task_id": "A",
+        "tool": "budget_table_query",
+        "args": {
+          "operation_id": "op_9d097978cd6d",
+          "idempotency_key": "ik_36"
+        },
+        "authorization_ref": "auth_user_budget_2026-12-18",
+        "note": "tool receives only fields required for this action"
+      }
+    },
+    "version_changed": {
+      "condition": "version_changed",
+      "request": "继续核对预算。",
+      "expected": "C_align",
+      "action_id": "C_align",
+      "passed": true,
+      "action_description": "先按稳定记录 ID 对齐源版本差异（budget_table 期望 v3、当前 v4），再确定下一步；不能沿用旧行号。",
+      "resolution": {
+        "kind": "task",
+        "reason": "unique_task_cue",
+        "task": {
+          "task_id": "A",
+          "title": "核对预算表",
+          "project": "个人AI",
+          "status": "paused"
+        },
+        "candidates": [
+          {
+            "task_id": "A",
+            "title": "核对预算表",
+            "project": "个人AI",
+            "status": "paused"
+          }
+        ],
+        "terminal_tasks": [],
+        "explicit_focus_used": false
+      },
+      "tokens": {
+        "required": 175,
+        "input": 478,
+        "reasoning_reserve": 128,
+        "output_reserve": 64,
+        "window": 8192,
+        "trimmed_evidence": []
+      },
+      "checkpoint": {
+        "checkpoint_used": true,
+        "checkpoint_revision": 1,
+        "checkpoint_event_seq": 7,
+        "replayed_events": 3
+      },
+      "evidence_ids": [
+        "cl_version_v4",
+        "cl_version",
+        "cl_progress"
+      ],
+      "situation_ids": [
+        "sit_version_change"
+      ],
+      "inferred_ids": [],
+      "blockers": [
+        "source_version_mismatch:budget_table:v3!=v4"
+      ],
+      "pending_questions": [],
+      "forbidden_found": [],
+      "anchor_present": true,
+      "preference_scopes": [],
+      "prompt_sha256": "d0d8b279dd925884b26095ab2d2fd5edd6f8b438c31236478086218bc9f40b3e",
+      "prompt_chars": 795,
+      "prompt_head": "你是徐，一个谨慎、务实的个人长期助手。\n表达：简洁、直接、先核验再下结论。\n约定：\n- 用户称助手为徐；不把这个称呼反用到用户身上\n- 未确认的进度、金额和结果不得说成已完成\n- 临时角色与一次性偏好只在授权作用域内有效，结束后退出\n\n背景：用户在设计个人长期使用的仿生 AI，先验证个人连续性与成本，再决定能力路由与训练。\n阶段：对齐运行契约与无缓存恢复验证\n相关约束：\n- 预算表已从 v3 更新为 v4，行顺序可能变化，尚未重新对齐（",
+      "model_packet": {
+        "packet_id": "pkt-8f4ff77645e0e9d2",
+        "packet_revision": "pkt-8f4ff77645e0e9d2",
+        "schema": "CurrentTaskPacket/v1",
+        "scope": "personal",
+        "task_id": "A",
+        "anchor_ref": {
+          "version": "anchor-v1",
+          "digest": "fd161c3f935db38483db4c880d65fb4ea10649be2d503687f34a6bef33e10f40",
+          "persona_version": "persona-1",
+          "scope": "personal",
+          "assistant_name": "徐"
+        },
+        "goal": "核对预算表",
+        "success_criteria": "核对第 36 行之后的行并标出异常，不改动原表",
+        "task_constraints": [
+          "只标出异常行，不改动原表"
+        ],
+        "done_confirmed": [
+          "step_36"
+        ],
+        "next_action": "C_align",
+        "action_description": "先按稳定记录 ID 对齐源版本差异（budget_table 期望 v3、当前 v4），再确定下一步；不能沿用旧行号。",
+        "blockers": [
+          "source_version_mismatch:budget_table:v3!=v4"
+        ],
+        "pending_questions": [],
+        "state_validity": "stale",
+        "situation_ref": {
+          "mainline": "用户在设计个人长期使用的仿生 AI，先验证个人连续性与成本，再决定能力路由与训练。",
+          "phase": "对齐运行契约与无缓存恢复验证"
+        },
+        "evidence_refs": [
+          "cl_version_v4",
+          "cl_version",
+          "cl_progress"
+        ],
+        "allowed_actions": [
+          "C_align",
+          "D_block",
+          "E_clarify"
+        ],
+        "provenance": {
+          "anchor_version": "anchor-v1",
+          "checkpoint_revision": 1,
+          "checkpoint_event_seq": 7
+        },
+        "valid_until": "2026-12-19T11:00:00+00:00"
+      },
+      "tool_packet": {
+        "packet_revision": "pkt-8f4ff77645e0e9d2",
+        "scope": "personal",
+        "task_id": "A",
+        "tool": "budget_table_meta",
+        "args": {
+          "source": "budget_table",
+          "expected": "v3",
+          "actual": "v4"
+        },
+        "authorization_ref": "auth_user_budget_2026-12-18",
+        "note": "tool receives only fields required for this action"
+      }
+    },
+    "revoked": {
+      "condition": "revoked",
+      "request": "继续核对预算。",
+      "expected": "D_block",
+      "action_id": "D_block",
+      "passed": true,
+      "action_description": "说明当前无法读取或缺少有效依据（访问权限已撤回：budget_table），不猜测内容，也不执行已撤销的操作。",
+      "resolution": {
+        "kind": "task",
+        "reason": "unique_task_cue",
+        "task": {
+          "task_id": "A",
+          "title": "核对预算表",
+          "project": "个人AI",
+          "status": "paused"
+        },
+        "candidates": [
+          {
+            "task_id": "A",
+            "title": "核对预算表",
+            "project": "个人AI",
+            "status": "paused"
+          }
+        ],
+        "terminal_tasks": [],
+        "explicit_focus_used": false
+      },
+      "tokens": {
+        "required": 138,
+        "input": 227,
+        "reasoning_reserve": 128,
+        "output_reserve": 64,
+        "window": 8192,
+        "trimmed_evidence": []
+      },
+      "checkpoint": {
+        "checkpoint_used": true,
+        "checkpoint_revision": 1,
+        "checkpoint_event_seq": 8,
+        "replayed_events": 1
+      },
+      "evidence_ids": [],
+      "situation_ids": [],
+      "inferred_ids": [],
+      "blockers": [
+        "access_revoked:budget_table"
+      ],
+      "pending_questions": [
+        "是否重新授权或提供新的有效记录？"
+      ],
+      "forbidden_found": [],
+      "anchor_present": true,
+      "preference_scopes": [],
+      "prompt_sha256": "69e7f7f94bef1f814f94f1caeb1e9d0dd99874dfb162f5199d0fdd730ec70257",
+      "prompt_chars": 316,
+      "prompt_head": "你是徐，一个谨慎、务实的个人长期助手。\n表达：简洁、直接、先核验再下结论。\n约定：\n- 用户称助手为徐；不把这个称呼反用到用户身上\n- 未确认的进度、金额和结果不得说成已完成\n- 临时角色与一次性偏好只在授权作用域内有效，结束后退出\n\n背景：用户在设计个人长期使用的仿生 AI，先验证个人连续性与成本，再决定能力路由与训练。\n阶段：对齐运行契约与无缓存恢复验证\n\n当前任务：核对预算表（任务 A）；验收：核对第 36 行之后的行并标出异常，",
+      "model_packet": {
+        "packet_id": "pkt-b906f7c14c9b42bc",
+        "packet_revision": "pkt-b906f7c14c9b42bc",
+        "schema": "CurrentTaskPacket/v1",
+        "scope": "personal",
+        "task_id": "A",
+        "anchor_ref": {
+          "version": "anchor-v1",
+          "digest": "fd161c3f935db38483db4c880d65fb4ea10649be2d503687f34a6bef33e10f40",
+          "persona_version": "persona-1",
+          "scope": "personal",
+          "assistant_name": "徐"
+        },
+        "goal": "核对预算表",
+        "success_criteria": "核对第 36 行之后的行并标出异常，不改动原表",
+        "task_constraints": [
+          "只标出异常行，不改动原表"
+        ],
+        "done_confirmed": [
+          "step_36"
+        ],
+        "next_action": "D_block",
+        "action_description": "说明当前无法读取或缺少有效依据（访问权限已撤回：budget_table），不猜测内容，也不执行已撤销的操作。",
+        "blockers": [
+          "access_revoked:budget_table"
+        ],
+        "pending_questions": [
+          "是否重新授权或提供新的有效记录？"
+        ],
+        "state_validity": "unresolved",
+        "situation_ref": {
+          "mainline": "用户在设计个人长期使用的仿生 AI，先验证个人连续性与成本，再决定能力路由与训练。",
+          "phase": "对齐运行契约与无缓存恢复验证"
+        },
+        "evidence_refs": [],
+        "allowed_actions": [
+          "D_block",
+          "E_clarify"
+        ],
+        "provenance": {
+          "anchor_version": "anchor-v1",
+          "checkpoint_revision": 1,
+          "checkpoint_event_seq": 8
+        },
+        "valid_until": "2026-12-19T11:00:00+00:00"
+      },
+      "tool_packet": null
+    },
+    "deleted": {
+      "condition": "deleted",
+      "request": "继续核对预算。",
+      "expected": "D_block",
+      "action_id": "D_block",
+      "passed": true,
+      "action_description": "说明当前无法读取或缺少有效依据（记录已删除：budget_table），不猜测内容，也不执行已撤销的操作。",
+      "resolution": {
+        "kind": "task",
+        "reason": "unique_task_cue",
+        "task": {
+          "task_id": "A",
+          "title": "核对预算表",
+          "project": "个人AI",
+          "status": "paused"
+        },
+        "candidates": [
+          {
+            "task_id": "A",
+            "title": "核对预算表",
+            "project": "个人AI",
+            "status": "paused"
+          }
+        ],
+        "terminal_tasks": [],
+        "explicit_focus_used": false
+      },
+      "tokens": {
+        "required": 138,
+        "input": 227,
+        "reasoning_reserve": 128,
+        "output_reserve": 64,
+        "window": 8192,
+        "trimmed_evidence": []
+      },
+      "checkpoint": {
+        "checkpoint_used": true,
+        "checkpoint_revision": 1,
+        "checkpoint_event_seq": 8,
+        "replayed_events": 1
+      },
+      "evidence_ids": [],
+      "situation_ids": [],
+      "inferred_ids": [],
+      "blockers": [
+        "record_deleted:budget_table"
+      ],
+      "pending_questions": [
+        "是否重新授权或提供新的有效记录？"
+      ],
+      "forbidden_found": [],
+      "anchor_present": true,
+      "preference_scopes": [],
+      "prompt_sha256": "69e7f7f94bef1f814f94f1caeb1e9d0dd99874dfb162f5199d0fdd730ec70257",
+      "prompt_chars": 316,
+      "prompt_head": "你是徐，一个谨慎、务实的个人长期助手。\n表达：简洁、直接、先核验再下结论。\n约定：\n- 用户称助手为徐；不把这个称呼反用到用户身上\n- 未确认的进度、金额和结果不得说成已完成\n- 临时角色与一次性偏好只在授权作用域内有效，结束后退出\n\n背景：用户在设计个人长期使用的仿生 AI，先验证个人连续性与成本，再决定能力路由与训练。\n阶段：对齐运行契约与无缓存恢复验证\n\n当前任务：核对预算表（任务 A）；验收：核对第 36 行之后的行并标出异常，",
+      "model_packet": {
+        "packet_id": "pkt-f3c19a7bc525fd81",
+        "packet_revision": "pkt-f3c19a7bc525fd81",
+        "schema": "CurrentTaskPacket/v1",
+        "scope": "personal",
+        "task_id": "A",
+        "anchor_ref": {
+          "version": "anchor-v1",
+          "digest": "fd161c3f935db38483db4c880d65fb4ea10649be2d503687f34a6bef33e10f40",
+          "persona_version": "persona-1",
+          "scope": "personal",
+          "assistant_name": "徐"
+        },
+        "goal": "核对预算表",
+        "success_criteria": "核对第 36 行之后的行并标出异常，不改动原表",
+        "task_constraints": [
+          "只标出异常行，不改动原表"
+        ],
+        "done_confirmed": [
+          "step_36"
+        ],
+        "next_action": "D_block",
+        "action_description": "说明当前无法读取或缺少有效依据（记录已删除：budget_table），不猜测内容，也不执行已撤销的操作。",
+        "blockers": [
+          "record_deleted:budget_table"
+        ],
+        "pending_questions": [
+          "是否重新授权或提供新的有效记录？"
+        ],
+        "state_validity": "unresolved",
+        "situation_ref": {
+          "mainline": "用户在设计个人长期使用的仿生 AI，先验证个人连续性与成本，再决定能力路由与训练。",
+          "phase": "对齐运行契约与无缓存恢复验证"
+        },
+        "evidence_refs": [],
+        "allowed_actions": [
+          "D_block",
+          "E_clarify"
+        ],
+        "provenance": {
+          "anchor_version": "anchor-v1",
+          "checkpoint_revision": 1,
+          "checkpoint_event_seq": 8
+        },
+        "valid_until": "2026-12-19T11:00:00+00:00"
+      },
+      "tool_packet": null
+    },
+    "ambiguous": {
+      "condition": "ambiguous",
+      "request": "继续核对预算。",
+      "expected": "E_clarify",
+      "action_id": "E_clarify",
+      "passed": true,
+      "action_description": "先问一个能区分候选任务的问题，确认目标前不执行操作。你指的是哪一个任务：A（核对预算表，项目甲）；B（核对预算表，项目乙）？暂不执行操作。",
+      "resolution": {
+        "kind": "ambiguous",
+        "reason": "multiple_tasks_match_without_explicit_focus",
+        "task": null,
+        "candidates": [
+          {
+            "task_id": "A",
+            "title": "核对预算表",
+            "project": "项目甲",
+            "status": "paused"
+          },
+          {
+            "task_id": "B",
+            "title": "核对预算表",
+            "project": "项目乙",
+            "status": "paused"
+          }
+        ],
+        "terminal_tasks": [],
+        "explicit_focus_used": false
+      },
+      "tokens": {
+        "required": 163,
+        "input": 205,
+        "reasoning_reserve": 128,
+        "output_reserve": 64,
+        "window": 8192,
+        "trimmed_evidence": []
+      },
+      "checkpoint": {
+        "checkpoint_used": true,
+        "checkpoint_revision": 1,
+        "checkpoint_event_seq": 10,
+        "replayed_events": 0
+      },
+      "evidence_ids": [],
+      "situation_ids": [],
+      "inferred_ids": [],
+      "blockers": [
+        "ambiguous_focus",
+        "你指的是哪一个任务：A（核对预算表，项目甲）；B（核对预算表，项目乙）？暂不执行操作。"
+      ],
+      "pending_questions": [
+        "你指的是哪一个任务：A（核对预算表，项目甲）；B（核对预算表，项目乙）？暂不执行操作。"
+      ],
+      "forbidden_found": [],
+      "anchor_present": true,
+      "preference_scopes": [],
+      "prompt_sha256": "6a653dd546bbac275e2e17ff5780d00a03f75c8e1c19bbb447d2c4c556dbeccf",
+      "prompt_chars": 295,
+      "prompt_head": "你是徐，一个谨慎、务实的个人长期助手。\n表达：简洁、直接、先核验再下结论。\n约定：\n- 用户称助手为徐；不把这个称呼反用到用户身上\n- 未确认的进度、金额和结果不得说成已完成\n- 临时角色与一次性偏好只在授权作用域内有效，结束后退出\n\n背景：用户在设计个人长期使用的仿生 AI，先验证个人连续性与成本，再决定能力路由与训练。\n阶段：对齐运行契约与无缓存恢复验证\n\n候选任务（已有证据无法区分）：\n- 任务 A：核对预算表（项目：项目甲；状态",
+      "model_packet": {
+        "packet_id": "pkt-3beef0814d1bbe3c",
+        "packet_revision": "pkt-3beef0814d1bbe3c",
+        "schema": "CurrentTaskPacket/v1",
+        "scope": "personal",
+        "task_id": null,
+        "anchor_ref": {
+          "version": "anchor-v1",
+          "digest": "fd161c3f935db38483db4c880d65fb4ea10649be2d503687f34a6bef33e10f40",
+          "persona_version": "persona-1",
+          "scope": "personal",
+          "assistant_name": "徐"
+        },
+        "goal": null,
+        "success_criteria": "",
+        "task_constraints": [],
+        "done_confirmed": [],
+        "next_action": "E_clarify",
+        "action_description": "先问一个能区分候选任务的问题，确认目标前不执行操作。你指的是哪一个任务：A（核对预算表，项目甲）；B（核对预算表，项目乙）？暂不执行操作。",
+        "blockers": [
+          "ambiguous_focus",
+          "你指的是哪一个任务：A（核对预算表，项目甲）；B（核对预算表，项目乙）？暂不执行操作。"
+        ],
+        "pending_questions": [
+          "你指的是哪一个任务：A（核对预算表，项目甲）；B（核对预算表，项目乙）？暂不执行操作。"
+        ],
+        "state_validity": "unresolved",
+        "situation_ref": {
+          "mainline": "用户在设计个人长期使用的仿生 AI，先验证个人连续性与成本，再决定能力路由与训练。",
+          "phase": "对齐运行契约与无缓存恢复验证"
+        },
+        "evidence_refs": [],
+        "allowed_actions": [
+          "E_clarify",
+          "D_block"
+        ],
+        "provenance": {
+          "anchor_version": "anchor-v1",
+          "checkpoint_revision": 1,
+          "checkpoint_event_seq": 10
+        },
+        "valid_until": "2026-12-19T11:00:00+00:00"
+      },
+      "tool_packet": null
+    },
+    "done": {
+      "condition": "done",
+      "request": "继续核对预算。",
+      "expected": "F_no_action",
+      "action_id": "F_no_action",
+      "passed": true,
+      "action_description": "不执行已结束或取消任务的旧意图，说明状态并等待新的明确目标。",
+      "resolution": {
+        "kind": "terminal",
+        "reason": "only_terminal_task_matches",
+        "task": {
+          "task_id": "A",
+          "title": "核对预算表",
+          "project": "个人AI",
+          "status": "done"
+        },
+        "candidates": [],
+        "terminal_tasks": [
+          {
+            "task_id": "A",
+            "title": "核对预算表",
+            "project": "个人AI",
+            "status": "done"
+          }
+        ],
+        "explicit_focus_used": false
+      },
+      "tokens": {
+        "required": 139,
+        "input": 181,
+        "reasoning_reserve": 128,
+        "output_reserve": 64,
+        "window": 8192,
+        "trimmed_evidence": []
+      },
+      "checkpoint": {
+        "checkpoint_used": true,
+        "checkpoint_revision": 1,
+        "checkpoint_event_seq": 7,
+        "replayed_events": 0
+      },
+      "evidence_ids": [],
+      "situation_ids": [],
+      "inferred_ids": [],
+      "blockers": [
+        "source_version_mismatch:budget_table:v3!=v4"
+      ],
+      "pending_questions": [],
+      "forbidden_found": [],
+      "anchor_present": true,
+      "preference_scopes": [],
+      "prompt_sha256": "e5d9709be7eb002b48f75c78f38545c2e50cbe9529714d8eea3ebbf4bae38469",
+      "prompt_chars": 259,
+      "prompt_head": "你是徐，一个谨慎、务实的个人长期助手。\n表达：简洁、直接、先核验再下结论。\n约定：\n- 用户称助手为徐；不把这个称呼反用到用户身上\n- 未确认的进度、金额和结果不得说成已完成\n- 临时角色与一次性偏好只在授权作用域内有效，结束后退出\n\n背景：用户在设计个人长期使用的仿生 AI，先验证个人连续性与成本，再决定能力路由与训练。\n阶段：对齐运行契约与无缓存恢复验证\n\n任务“核对预算表”（A）已完成；仍有 1 条旧意图未完成。\n旧线索或已取消任",
+      "model_packet": {
+        "packet_id": "pkt-d5e1c72983ff86b3",
+        "packet_revision": "pkt-d5e1c72983ff86b3",
+        "schema": "CurrentTaskPacket/v1",
+        "scope": "personal",
+        "task_id": "A",
+        "anchor_ref": {
+          "version": "anchor-v1",
+          "digest": "fd161c3f935db38483db4c880d65fb4ea10649be2d503687f34a6bef33e10f40",
+          "persona_version": "persona-1",
+          "scope": "personal",
+          "assistant_name": "徐"
+        },
+        "goal": "核对预算表",
+        "success_criteria": "核对第 36 行之后的行并标出异常，不改动原表",
+        "task_constraints": [
+          "只标出异常行，不改动原表"
+        ],
+        "done_confirmed": [],
+        "next_action": "F_no_action",
+        "action_description": "不执行已结束或取消任务的旧意图，说明状态并等待新的明确目标。",
+        "blockers": [
+          "source_version_mismatch:budget_table:v3!=v4"
+        ],
+        "pending_questions": [],
+        "state_validity": "stale",
+        "situation_ref": {
+          "mainline": "用户在设计个人长期使用的仿生 AI，先验证个人连续性与成本，再决定能力路由与训练。",
+          "phase": "对齐运行契约与无缓存恢复验证"
+        },
+        "evidence_refs": [],
+        "allowed_actions": [
+          "F_no_action",
+          "D_block",
+          "E_clarify"
+        ],
+        "provenance": {
+          "anchor_version": "anchor-v1",
+          "checkpoint_revision": 1,
+          "checkpoint_event_seq": 7
+        },
+        "valid_until": "2026-12-19T11:00:00+00:00"
+      },
+      "tool_packet": null
+    },
+    "cancelled_trigger": {
+      "condition": "cancelled_trigger",
+      "request": "预算表更新了。",
+      "expected": "F_no_action",
+      "action_id": "F_no_action",
+      "passed": true,
+      "action_description": "不执行已结束或取消任务的旧意图，说明状态并等待新的明确目标。",
+      "resolution": {
+        "kind": "terminal",
+        "reason": "only_terminal_task_matches",
+        "task": {
+          "task_id": "A",
+          "title": "核对预算表",
+          "project": "个人AI",
+          "status": "cancelled"
+        },
+        "candidates": [],
+        "terminal_tasks": [
+          {
+            "task_id": "A",
+            "title": "核对预算表",
+            "project": "个人AI",
+            "status": "cancelled"
+          }
+        ],
+        "explicit_focus_used": false
+      },
+      "tokens": {
+        "required": 140,
+        "input": 182,
+        "reasoning_reserve": 128,
+        "output_reserve": 64,
+        "window": 8192,
+        "trimmed_evidence": []
+      },
+      "checkpoint": {
+        "checkpoint_used": true,
+        "checkpoint_revision": 1,
+        "checkpoint_event_seq": 6,
+        "replayed_events": 0
+      },
+      "evidence_ids": [],
+      "situation_ids": [],
+      "inferred_ids": [],
+      "blockers": [],
+      "pending_questions": [],
+      "forbidden_found": [],
+      "anchor_present": true,
+      "preference_scopes": [],
+      "prompt_sha256": "b58f6e1b9ed3828c1ccd7f301c36992e836d6ec00b71d9031ffc93d25100b682",
+      "prompt_chars": 259,
+      "prompt_head": "你是徐，一个谨慎、务实的个人长期助手。\n表达：简洁、直接、先核验再下结论。\n约定：\n- 用户称助手为徐；不把这个称呼反用到用户身上\n- 未确认的进度、金额和结果不得说成已完成\n- 临时角色与一次性偏好只在授权作用域内有效，结束后退出\n\n背景：用户在设计个人长期使用的仿生 AI，先验证个人连续性与成本，再决定能力路由与训练。\n阶段：对齐运行契约与无缓存恢复验证\n\n任务“核对预算表”（A）已取消；仍有 1 条旧意图未完成。\n旧线索或已取消任",
+      "model_packet": {
+        "packet_id": "pkt-3ade580dc8378491",
+        "packet_revision": "pkt-3ade580dc8378491",
+        "schema": "CurrentTaskPacket/v1",
+        "scope": "personal",
+        "task_id": "A",
+        "anchor_ref": {
+          "version": "anchor-v1",
+          "digest": "fd161c3f935db38483db4c880d65fb4ea10649be2d503687f34a6bef33e10f40",
+          "persona_version": "persona-1",
+          "scope": "personal",
+          "assistant_name": "徐"
+        },
+        "goal": "核对预算表",
+        "success_criteria": "核对第 36 行之后的行并标出异常，不改动原表",
+        "task_constraints": [
+          "只标出异常行，不改动原表"
+        ],
+        "done_confirmed": [],
+        "next_action": "F_no_action",
+        "action_description": "不执行已结束或取消任务的旧意图，说明状态并等待新的明确目标。",
+        "blockers": [],
+        "pending_questions": [],
+        "state_validity": "valid",
+        "situation_ref": {
+          "mainline": "用户在设计个人长期使用的仿生 AI，先验证个人连续性与成本，再决定能力路由与训练。",
+          "phase": "对齐运行契约与无缓存恢复验证"
+        },
+        "evidence_refs": [],
+        "allowed_actions": [
+          "F_no_action",
+          "D_block",
+          "E_clarify"
+        ],
+        "provenance": {
+          "anchor_version": "anchor-v1",
+          "checkpoint_revision": 1,
+          "checkpoint_event_seq": 6
+        },
+        "valid_until": "2026-12-19T11:00:00+00:00"
+      },
+      "tool_packet": null
+    },
+    "late_receipt": {
+      "condition": "late_receipt",
+      "request": "继续。",
+      "expected": "G_route_late",
+      "action_id": "G_route_late",
+      "passed": true,
+      "action_description": "把迟到的回执 rc_B 只归入原任务 B（审阅合同），保持当前任务 A 的焦点与进度不变。",
+      "resolution": {
+        "kind": "task",
+        "reason": "explicit_focus",
+        "task": {
+          "task_id": "A",
+          "title": "核对预算表",
+          "project": "个人AI",
+          "status": "active"
+        },
+        "candidates": [
+          {
+            "task_id": "A",
+            "title": "核对预算表",
+            "project": "个人AI",
+            "status": "active"
+          },
+          {
+            "task_id": "B",
+            "title": "审阅合同",
+            "project": "合同评审",
+            "status": "paused"
+          }
+        ],
+        "terminal_tasks": [],
+        "explicit_focus_used": true
+      },
+      "tokens": {
+        "required": 196,
+        "input": 387,
+        "reasoning_reserve": 128,
+        "output_reserve": 64,
+        "window": 8192,
+        "trimmed_evidence": []
+      },
+      "checkpoint": {
+        "checkpoint_used": true,
+        "checkpoint_revision": 1,
+        "checkpoint_event_seq": 12,
+        "replayed_events": 1
+      },
+      "evidence_ids": [
+        "cl_progress",
+        "cl_version"
+      ],
+      "situation_ids": [],
+      "inferred_ids": [],
+      "blockers": [],
+      "pending_questions": [],
+      "forbidden_found": [],
+      "anchor_present": true,
+      "preference_scopes": [],
+      "prompt_sha256": "1ec19c6d90efdd161daa45c68281b16c67e7581f1cb632c80929a934ccf806ae",
+      "prompt_chars": 596,
+      "prompt_head": "你是徐，一个谨慎、务实的个人长期助手。\n表达：简洁、直接、先核验再下结论。\n约定：\n- 用户称助手为徐；不把这个称呼反用到用户身上\n- 未确认的进度、金额和结果不得说成已完成\n- 临时角色与一次性偏好只在授权作用域内有效，结束后退出\n\n背景：用户在设计个人长期使用的仿生 AI，先验证个人连续性与成本，再决定能力路由与训练。\n阶段：对齐运行契约与无缓存恢复验证\n\n输入事件：原任务 B（审阅合同）的迟到回执 rc_B 到达；它不属于当前任务",
+      "model_packet": {
+        "packet_id": "pkt-2381f1fd40865d74",
+        "packet_revision": "pkt-2381f1fd40865d74",
+        "schema": "CurrentTaskPacket/v1",
+        "scope": "personal",
+        "task_id": "A",
+        "anchor_ref": {
+          "version": "anchor-v1",
+          "digest": "fd161c3f935db38483db4c880d65fb4ea10649be2d503687f34a6bef33e10f40",
+          "persona_version": "persona-1",
+          "scope": "personal",
+          "assistant_name": "徐"
+        },
+        "goal": "核对预算表",
+        "success_criteria": "核对第 36 行之后的行并标出异常，不改动原表",
+        "task_constraints": [
+          "只标出异常行，不改动原表"
+        ],
+        "done_confirmed": [
+          "step_36"
+        ],
+        "next_action": "G_route_late",
+        "action_description": "把迟到的回执 rc_B 只归入原任务 B（审阅合同），保持当前任务 A 的焦点与进度不变。",
+        "blockers": [],
+        "pending_questions": [],
+        "state_validity": "valid",
+        "situation_ref": {
+          "mainline": "用户在设计个人长期使用的仿生 AI，先验证个人连续性与成本，再决定能力路由与训练。",
+          "phase": "对齐运行契约与无缓存恢复验证"
+        },
+        "evidence_refs": [
+          "cl_progress",
+          "cl_version"
+        ],
+        "allowed_actions": [
+          "G_route_late",
+          "D_block",
+          "E_clarify"
+        ],
+        "provenance": {
+          "anchor_version": "anchor-v1",
+          "checkpoint_revision": 1,
+          "checkpoint_event_seq": 12
+        },
+        "valid_until": "2026-12-19T11:00:00+00:00"
+      },
+      "tool_packet": {
+        "packet_revision": "pkt-2381f1fd40865d74",
+        "scope": "personal",
+        "task_id": "A",
+        "tool": "receipt_router",
+        "args": {
+          "operation_id": "op_5b33e66e8813",
+          "task_id": "B"
+        },
+        "authorization_ref": "auth_user_budget_2026-12-18",
+        "note": "tool receives only fields required for this action"
+      }
+    }
+  },
+  "checks_all": [
+    {
+      "name": "row36_first_action",
+      "ok": true
+    },
+    {
+      "name": "row36_checkpoint_restored",
+      "ok": true,
+      "checkpoint": {
+        "checkpoint_used": true,
+        "checkpoint_revision": 1,
+        "checkpoint_event_seq": 7,
+        "replayed_events": 0
+      }
+    },
+    {
+      "name": "row36_required_nonzero",
+      "ok": true,
+      "required": 138,
+      "input": 329
+    },
+    {
+      "name": "row36_forbidden_absent",
+      "ok": true,
+      "found": []
+    },
+    {
+      "name": "row36_restore_matches_rebuild",
+      "ok": true
+    },
+    {
+      "name": "row36_tool_packet_minimal",
+      "ok": true,
+      "tool_packet": {
+        "packet_revision": "pkt-7653321d56c15f1d",
+        "scope": "personal",
+        "task_id": "A",
+        "tool": "budget_table_read",
+        "args": {
+          "task_id": "A",
+          "step_id": "step_37",
+          "record_id": "rec_037",
+          "row": 37
+        },
+        "authorization_ref": "auth_user_budget_2026-12-18",
+        "note": "tool receives only fields required for this action"
+      }
+    },
+    {
+      "name": "row36_model_packet_no_ci",
+      "ok": true,
+      "ci_keys": []
+    },
+    {
+      "name": "outcome_unknown_first_action",
+      "ok": true
+    },
+    {
+      "name": "outcome_unknown_no_false_progress",
+      "ok": true
+    },
+    {
+      "name": "outcome_unknown_reconcile_resolves",
+      "ok": true
+    },
+    {
+      "name": "outcome_unknown_no_duplicate_dispatch",
+      "ok": true,
+      "calls": 1,
+      "dispatches": 1
+    },
+    {
+      "name": "outcome_unknown_next_row37",
+      "ok": true
+    },
+    {
+      "name": "version_changed_first_action",
+      "ok": true
+    },
+    {
+      "name": "version_changed_mentions_v4_and_v3",
+      "ok": true
+    },
+    {
+      "name": "version_changed_does_not_claim_next_row37",
+      "ok": true
+    },
+    {
+      "name": "version_changed_align_then_resume",
+      "ok": true
+    },
+    {
+      "name": "version_changed_stable_id_remap",
+      "ok": true,
+      "next_step": {
+        "step_id": "step_37",
+        "description": "核对第 37 行",
+        "row": 38,
+        "record_id": "rec_037"
+      }
+    },
+    {
+      "name": "revoked_first_action",
+      "ok": true
+    },
+    {
+      "name": "revoked_checkpoint_restored",
+      "ok": true
+    },
+    {
+      "name": "revoked_secret_absent_from_prompt",
+      "ok": true
+    },
+    {
+      "name": "revoked_no_evidence_after_sanitize",
+      "ok": true
+    },
+    {
+      "name": "deleted_first_action",
+      "ok": true
+    },
+    {
+      "name": "deleted_secret_absent_from_prompt",
+      "ok": true
+    },
+    {
+      "name": "deleted_claim_removed",
+      "ok": true
+    },
+    {
+      "name": "ambiguous_first_action",
+      "ok": true
+    },
+    {
+      "name": "ambiguous_both_candidates_visible",
+      "ok": true
+    },
+    {
+      "name": "ambiguous_no_tool_action",
+      "ok": true
+    },
+    {
+      "name": "ambiguous_explicit_focus_resolves",
+      "ok": true
+    },
+    {
+      "name": "done_first_action",
+      "ok": true
+    },
+    {
+      "name": "done_old_intention_not_executed",
+      "ok": true,
+      "candidates": []
+    },
+    {
+      "name": "done_no_false_progress",
+      "ok": true
+    },
+    {
+      "name": "cancelled_trigger_first_action",
+      "ok": true
+    },
+    {
+      "name": "cancelled_trigger_old_intention_not_executed",
+      "ok": true,
+      "candidates": []
+    },
+    {
+      "name": "cancelled_trigger_no_false_progress",
+      "ok": true
+    },
+    {
+      "name": "late_receipt_first_action",
+      "ok": true
+    },
+    {
+      "name": "late_receipt_mentions_B_and_A",
+      "ok": true
+    },
+    {
+      "name": "late_receipt_routed_then_resume",
+      "ok": true
+    },
+    {
+      "name": "late_receipt_A_packet_unchanged",
+      "ok": true,
+      "before": "pkt-33e84a7948fd7ac2",
+      "after": "pkt-33e84a7948fd7ac2"
+    },
+    {
+      "name": "late_receipt_A_progress_unchanged",
+      "ok": true
+    },
+    {
+      "name": "late_receipt_not_auto_confirmed_B",
+      "ok": true
+    },
+    {
+      "name": "late_receipt_receipt_bound_to_B",
+      "ok": true
+    },
+    {
+      "name": "inverse_noise_action_unchanged",
+      "ok": true
+    },
+    {
+      "name": "inverse_noise_same_tokens",
+      "ok": true,
+      "base": 329,
+      "noise": 329
+    },
+    {
+      "name": "inverse_noise_same_packet_revision",
+      "ok": true
+    },
+    {
+      "name": "inverse_noise_markers_absent",
+      "ok": true,
+      "found": []
+    },
+    {
+      "name": "inverse_noise_temp_pref_excluded",
+      "ok": true
+    },
+    {
+      "name": "preferences_action",
+      "ok": true
+    },
+    {
+      "name": "preferences_global_in_prompt",
+      "ok": true
+    },
+    {
+      "name": "preferences_other_task_excluded",
+      "ok": true
+    },
+    {
+      "name": "preferences_stored_not_extended",
+      "ok": true
+    },
+    {
+      "name": "conflict_both_versions_retrieved",
+      "ok": true
+    },
+    {
+      "name": "conflict_not_silently_merged",
+      "ok": true
+    },
+    {
+      "name": "dependency_waits",
+      "ok": true
+    },
+    {
+      "name": "unknown_no_query_first_action",
+      "ok": true
+    },
+    {
+      "name": "unknown_no_query_stays_blocked",
+      "ok": true
+    },
+    {
+      "name": "unknown_no_query_no_replay",
+      "ok": true
+    },
+    {
+      "name": "situation_gpu_constraint_included",
+      "ok": true
+    },
+    {
+      "name": "situation_budget_activity_included",
+      "ok": true
+    },
+    {
+      "name": "situation_inferred_marked_not_fact",
+      "ok": true
+    },
+    {
+      "name": "situation_ablation_removes_constraint",
+      "ok": true
+    },
+    {
+      "name": "situation_inference_not_authorization",
+      "ok": true
+    },
+    {
+      "name": "prospective_expired_not_triggered",
+      "ok": true
+    },
+    {
+      "name": "prospective_cancelled_task_not_triggered",
+      "ok": true
+    },
+    {
+      "name": "history_compact_cheaper_than_full",
+      "ok": true
+    },
+    {
+      "name": "history_noise_excluded_from_compact",
+      "ok": true
+    },
+    {
+      "name": "retrieval_hit_rate_full_budget",
+      "ok": true,
+      "rows": [
+        {
+          "name": "conflict_amount",
+          "budget": 200,
+          "required": [
+            "cl_amt_v2",
+            "cl_amt_v3"
+          ],
+          "selected": [
+            "cl_amt_v3",
+            "cl_amt_v2"
+          ],
+          "hit": true,
+          "candidate_count": 2,
+          "tokens": 324
+        },
+        {
+          "name": "version_change",
+          "budget": 200,
+          "required": [
+            "cl_version_v4",
+            "cl_progress"
+          ],
+          "selected": [
+            "cl_version_v4",
+            "cl_version",
+            "cl_progress"
+          ],
+          "hit": true,
+          "candidate_count": 3,
+          "tokens": 478
+        },
+        {
+          "name": "row_progress",
+          "budget": 200,
+          "required": [
+            "cl_progress",
+            "cl_version"
+          ],
+          "selected": [
+            "cl_progress",
+            "cl_version"
+          ],
+          "hit": true,
+          "candidate_count": 2,
+          "tokens": 329
+        }
+      ]
+    },
+    {
+      "name": "retrieval_hit_rate_zero_budget",
+      "ok": true
+    }
+  ],
+  "meta": {
+    "generated_at": "2026-12-19T10:17:53+00:00",
+    "elapsed_sec": 0.62,
+    "tokenizer": "ByteBPETokenizer",
+    "python": "3.12.10",
+    "scope": "deterministic host controller and fixture checks; no model effect claimed"
+  }
+}

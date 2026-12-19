@@ -1,0 +1,29 @@
+# External reference artifacts (Adhara2 code is a git submodule; weights/artifacts are not tracked)
+external/adhara2_hf_artifacts/
+external/*/
+!external/Adhara2/
+
+# Earlier experiments and scratch data (not part of the Natlife repository)
+arch_proto/
+experiments/
+*.log
+
+# Python / tooling caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.tools/
+.env
+
+# Large model/checkpoint files
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.bin
+*.zip
+
+# Root scratch scripts (keep curated docs/code dirs only)
+/*.py
+/*.sh
+/*.ps1

@@ -1,0 +1,52 @@
+{
+  "probe": "LoRA feasibility smoke tests (pure in-house Adhara2 vs external reference Qwen3.5-0.8B)",
+  "date": "2026-12-19",
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.27.1",
+    "peft": "0.18.1",
+    "cuda_available": false,
+    "cpu_threads": 8,
+    "ram_gb": 34.2,
+    "ram_available_gb": 16.9
+  },
+  "route_decision": "pure_self_developed_Adhara2",
+  "adhara2_custom_lora": {
+    "model": "external/adhara2_hf_artifacts/hf_soul_full (Adhara2 0.3B, 342.4M parameters, float32, CPU)",
+    "load_sec": 3.7,
+    "adapter": "custom LoRA wrapper (no PEFT): blocks.*.attn.qkv_proj, attn.o_proj, ffn.w1, ffn.w2, ffn.w3",
+    "layers": 20,
+    "lora_modules": 100,
+    "r": 8,
+    "alpha": 16,
+    "base_frozen": true,
+    "trainable_parameters": 2611200,
+    "trainable_ratio_of_post_lora_total": 0.00757,
+    "rss_gb": 2.12,
+    "probe_batch": "2 padded short sequences (20 and 17 tokens), targets = full sequence (smoke only)",
+    "steps": 3,
+    "forward_sec": [0.17, 0.16, 0.16],
+    "backward_sec": [0.14, 0.13, 0.13],
+    "optimizer_sec": [0.03, 0.06, 0.02],
+    "loss": [14.6744, 12.6853, 10.6253],
+    "grad_norm": [5.6204, 4.905, 4.7828],
+    "notes": [
+      "custom LoRA wrapper works on AdharaNeuralBrain without modifying upstream files",
+      "loss currently covers prompt+answer (full sequence); real training should use masked loss over answer/action tokens",
+      "Adhara2 forward cross_entropy does not accept -100 ignore index; use logits + custom masked loss or patch in wrapper",
+      "tiny probe only; no convergence/eval yet"
+    ]
+  },
+  "external_reference_only": {
+    "model": "Qwen3.5-0.8B local (I:/AI-All/AI_Local/models/olmiao/models/qwen-0.8b/dir)",
+    "class": "Qwen3_5ForConditionalGeneration (multimodal VLM, 853M params)",
+    "lora": "PEFT r=8 alpha=16, q/k/v/o/gate/up/down, trainable 3,194,880 (0.373%)",
+    "forward_sec": 3.2,
+    "backward_sec": 203.7,
+    "note": "CPU fallback reference kernels; only a reference feasibility probe, NOT the project base route"
+  },
+  "other_models": {
+    "qwen4_35b": "only Hugging Face cache refs present; no full local weights; not practical for CPU LoRA"
+  }
+}

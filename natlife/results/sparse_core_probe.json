@@ -1,0 +1,111 @@
+{
+  "probe": "Natlife sparse core N0 contract",
+  "config": {
+    "d_model": 64,
+    "expert_hidden": 96,
+    "shared_hidden": 64,
+    "top_k": 2
+  },
+  "input_shape": [
+    2,
+    8,
+    64
+  ],
+  "torch": "2.15.0+cpu",
+  "records": [
+    {
+      "experts_total": 4,
+      "experts_promoted": 4,
+      "top_k": 2,
+      "total_params": 58372,
+      "active_expert_params": 33216,
+      "active_router_params": 260,
+      "active_params": 33476,
+      "active_ratio": 0.5735,
+      "forward_ms_mean": 1.385,
+      "backward_ms_mean": 0.87,
+      "birth_output_max_abs_change": null,
+      "timings": {
+        "forward_ms": [
+          2.596,
+          0.84,
+          0.718
+        ],
+        "backward_ms": [
+          1.215,
+          0.721,
+          0.675
+        ]
+      }
+    },
+    {
+      "experts_total": 8,
+      "experts_promoted": 4,
+      "top_k": 2,
+      "total_params": 108424,
+      "active_expert_params": 33216,
+      "active_router_params": 260,
+      "active_params": 33476,
+      "active_ratio": 0.3088,
+      "forward_ms_mean": 0.809,
+      "backward_ms_mean": 0.758,
+      "birth_output_max_abs_change": 0.0,
+      "timings": {
+        "forward_ms": [
+          0.668,
+          0.816,
+          0.944
+        ],
+        "backward_ms": [
+          0.703,
+          0.71,
+          0.862
+        ]
+      }
+    },
+    {
+      "experts_total": 16,
+      "experts_promoted": 4,
+      "top_k": 2,
+      "total_params": 208528,
+      "active_expert_params": 33216,
+      "active_router_params": 260,
+      "active_params": 33476,
+      "active_ratio": 0.1605,
+      "forward_ms_mean": 0.725,
+      "backward_ms_mean": 0.736,
+      "birth_output_max_abs_change": 0.0,
+      "timings": {
+        "forward_ms": [
+          0.719,
+          0.728,
+          0.729
+        ],
+        "backward_ms": [
+          0.794,
+          0.714,
+          0.699
+        ]
+      }
+    }
+  ],
+  "promotion_probe": {
+    "expert_id": 4,
+    "zero_output": true,
+    "experts_total": 16,
+    "experts_promoted": 5,
+    "active_expert_params": 33216,
+    "active_router_params": 325,
+    "active_params": 33541,
+    "output_max_abs_change": 0.23165051639080048,
+    "note": "promotion may change top-k selection; do it as validated rollout/version switch, not birth-time change"
+  },
+  "notes": [
+    "only the sparse FFN is measured here; attention/state adapters are not included",
+    "adding inert experts grows total_params while active_expert_params/active_router_params stay constant",
+    "birth invariance holds because candidate experts are zero-output and excluded from routing",
+    "promotion makes a zero-output expert routable; it can displace an old top-k expert, so promotion is a versioned switch",
+    "naive linear router reads one row per promoted expert: active router params grow with promotions; strict bounded active peak requires hierarchical/cached/habit routing (next design step)",
+    "top-k-only computation is covered by tests/test_natlife_core.py; not a language model, no capability claim"
+  ]
+}
