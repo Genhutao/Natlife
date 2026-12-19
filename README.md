@@ -16,6 +16,7 @@
 | 文档 | 内容 |
 |---|---|
 | [NATLIFE_ARCHITECTURE.md](NATLIFE_ARCHITECTURE.md) | Natlife 目标、硬约束、总体架构、稀疏专家、习惯路由、状态/情感/记忆、训练路线、Adhara2 迁移表、N0–N4 |
+| [NATLIFE_ACCEPTANCE.md](NATLIFE_ACCEPTANCE.md) | 验收矩阵（A0–A9）、DoD、证据、资源门槛项与当前进度 |
 | [ADHARA2_ARCHITECTURE_AUDIT.md](ADHARA2_ARCHITECTURE_AUDIT.md) | 为什么 Adhara2 作为工程底座够用、作为目标架构不够；方案 B 决策依据 |
 | [EMOTION_CORE_DESIGN.md](EMOTION_CORE_DESIGN.md) | 统一架构与 AI 情感核心设计、片状记忆/背书/权重更新边界 |
 | [MY_ARCHITECTURE_VISION.md](MY_ARCHITECTURE_VISION.md) | 早期个人 AI 架构总览与 Phase 0 背景 |
@@ -30,7 +31,9 @@
 natlife/                 Natlife 新核心原型
   sparse_core.py         共享专家 + 可增长 Top-k 稀疏专家（惰性出生、晋升、路由缓存支持）
   router.py              HabitRouteCache 习惯路由缓存
-  model.py               NatlifeModel：Adhara2 ByteBPE/GQA 注意力/RMSNorm + Natlife 稀疏 FFN
+  model.py               NatlifeModel：Adhara2 ByteBPE/GQA 注意力/RMSNorm + Natlife 稀疏 FFN + StateAdapter
+  emotion.py             一个情感核心 + 喜/怒/哀/惧四通道 + 四个表达头/行为倾向/语气（无激素模拟）
+  adapters.py            零初始化 StateAdapter；PatchMemoryBridge（gist-first/冲突/删除/特征）；compose_state_vector
   benchmark.py           N0 稀疏核心容量/active 峰值探针
   model_benchmark.py     N1 接线、出生安全、晋升/回滚、习惯缓存探针
   results/               上述探针 JSON
@@ -52,9 +55,9 @@ cd Natlife
 # 若克隆时未带 --recursive
 git submodule update --init --recursive
 
-# 全套确定性测试（当前 40 passed, 1 skipped；跳过项为可选的冻结权重测试）
+# 全套确定性测试（当前 46 passed, 1 skipped；跳过项为可选的冻结权重测试）
 python -m pytest tests/test_fusion_phase0.py tests/test_patch_memory.py \
-  tests/test_natlife_core.py tests/test_natlife_model.py -q
+  tests/test_natlife_core.py tests/test_natlife_model.py tests/test_natlife_adapters.py -q
 
 # N0 稀疏核心探针 / N1 模型接线探针
 python -m natlife.benchmark
@@ -69,16 +72,16 @@ python -m natlife.model_benchmark
 
 ## 当前验证边界（诚实声明）
 
-- **已验证**：稀疏 FFN 只计算 Top-k；惰性新专家零输出且不参与路由，出生 logits 不变；总专家 4→8→16 时 active expert 参数不变；晋升/回滚可恢复输出；习惯缓存命中只读 k 行 router（单 token 下与普通路由 logits 差约 1e-7）；masked CE（`-100` 忽略 prompt）可反向；片状记忆接口 7 项测试通过；Phase 0 宿主控制器 7/7 动作、67/67 检查。
-- **未验证/未完成**：真实规模模型预训练；稀疏路由 miss 路径的严格最坏情况上界（仍需层级路由/专家分页）；状态/情感/片状记忆适配器接入模型；真实行为/情感/习惯训练与评测；设备峰值内存/能耗；安全外部门控实现。详见 [NATLIFE_ARCHITECTURE.md](NATLIFE_ARCHITECTURE.md) §3.2、§9。
+- **已验证**：稀疏 FFN 只计算 Top-k；惰性新专家零输出且不参与路由，出生 logits 不变；总专家 4→8→16 时 active expert 参数不变；晋升/回滚可恢复输出；习惯缓存命中只读 k 行 router（单 token 下与普通路由 logits 差约 1e-7）；masked CE（`-100` 忽略 prompt）可反向；片状记忆接口 7 项测试通过；Phase 0 宿主控制器 7/7 动作、67/67 检查；情感核心/四通道/表达头、StateAdapter（零初始化出生安全，训练后状态影响输出）、PatchMemoryBridge（gist-first/冲突/删除/长度上界）接入模型，6 项适配器测试通过。
+- **未验证/未完成**：真实规模模型预训练；稀疏路由 miss 路径的严格最坏情况上界（仍需层级路由/专家分页）；真实行为/情感/习惯训练与评测；设备峰值内存/能耗；安全外部门控实现；完整离线巩固/成长闭环。详见 [NATLIFE_ACCEPTANCE.md](NATLIFE_ACCEPTANCE.md) 与 [NATLIFE_ARCHITECTURE.md](NATLIFE_ARCHITECTURE.md) §3.2、§9。
 - **不包含**：Qwen 或其他外部基座；Adhara2 权重/训练数据；个人数据；任何“已实现强能力”的宣称。
 
 ## 路线
 
 - N0：架构规格、片状记忆接口、情感设计、自定义 LoRA 探针、稀疏核心原型（已完成首轮）
 - N1：ByteBPE/注意力/稀疏 FFN 接线、出生安全、晋升/回滚、习惯缓存（已完成首轮）
-- N1b：规模/词表配比调整、层级/习惯路由 miss 约束、专家分页、状态/情感/记忆适配器、小规模行为训练
-- N2+：小规模 Natlife 预训练、离线巩固/成长闭环、设备部署与评测
+- N1b：状态/情感/片状记忆适配器接入（首轮已完成）；余项：层级/习惯路由 miss 约束、专家分页、小规模行为训练/评测
+- N2+：小规模 Natlife 预训练、离线巩固/成长闭环、设备部署与评测（资源门槛项，见验收清单）
 
 ## 许可
 

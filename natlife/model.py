@@ -20,6 +20,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from .adapters import StateAdapter
 from .router import HabitRouteCache
 from .sparse_core import NatlifeSparseConfig, NatlifeSparseFFN
 
@@ -55,6 +56,8 @@ class NatlifeConfig:
     shared_hidden: int = 64
     tie_embeddings: bool = True
     route_cache_size: int = 128
+    state_dim: int = 24
+    state_adapter_hidden: int = 64
 
     def attention_config(self) -> NeuralBrainConfig:
         return NeuralBrainConfig(
@@ -91,8 +94,12 @@ class NatlifeBlock(nn.Module):
         ))
 
     def forward(self, x: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor, *,
-                route_hint: tuple[int, ...] | list[int] | None = None
+                route_hint: tuple[int, ...] | list[int] | None = None,
+                state_mod: tuple[torch.Tensor, torch.Tensor] | None = None
                 ) -> tuple[torch.Tensor, torch.Tensor]:
+        if state_mod is not None:
+            gamma, beta = state_mod
+            x = x * (1.0 + gamma.unsqueeze(1)) + beta.unsqueeze(1)
         attn_out, _ = self.attn(self.norm1(x), cos, sin)
         x = x + attn_out
         sparse_out, aux = self.sparse(self.norm2(x), route_hint=route_hint)
@@ -127,6 +134,10 @@ class NatlifeModel(nn.Module):
         self.route_caches = [
             HabitRouteCache(self.config.route_cache_size) for _ in range(self.config.n_layers)
         ]
+        self.state_adapter = StateAdapter(
+            state_dim=self.config.state_dim, d_model=self.config.d_model,
+            n_layers=self.config.n_layers, hidden_dim=self.config.state_adapter_hidden,
+        )
         self.last_route_info: list[dict[str, Any]] = []
         self.last_loss: torch.Tensor | None = None
 
@@ -137,7 +148,8 @@ class NatlifeModel(nn.Module):
         )
 
     def forward(self, input_ids: torch.Tensor, *, labels: torch.Tensor | None = None,
-                route_cue: str | None = None) -> dict[str, Any]:
+                route_cue: str | None = None,
+                state_vec: torch.Tensor | None = None) -> dict[str, Any]:
         if input_ids.ndim != 2:
             raise ValueError("input_ids must be [batch, seq]")
         seq_len = input_ids.shape[1]
@@ -145,12 +157,25 @@ class NatlifeModel(nn.Module):
             raise ValueError(f"seq_len {seq_len} exceeds max_seq_len {self.config.max_seq_len}")
         x = self.tok_emb(input_ids)
         cos, sin = self._rope(seq_len, x.device)
+        if state_vec is None:
+            state_mods: list[tuple[torch.Tensor, torch.Tensor] | None] = [None] * len(self.blocks)
+        else:
+            if state_vec.ndim == 1:
+                state_vec = state_vec.unsqueeze(0)
+            if state_vec.shape[0] == 1 and input_ids.shape[0] > 1:
+                state_vec = state_vec.expand(input_ids.shape[0], -1)
+            if state_vec.shape[0] != input_ids.shape[0]:
+                raise ValueError("state_vec batch must match input_ids batch")
+            if state_vec.shape[-1] != self.config.state_dim:
+                raise ValueError(f"state_vec dim must be {self.config.state_dim}, got {state_vec.shape[-1]}")
+            mods_fp32 = self.state_adapter(state_vec.to(device=x.device, dtype=torch.float32))
+            state_mods = [(g.to(dtype=x.dtype), b.to(dtype=x.dtype)) for g, b in mods_fp32]
         aux_total = x.new_zeros(())
         route_info: list[dict[str, Any]] = []
         for i, block in enumerate(self.blocks):
             cache = self.route_caches[i]
             hint = cache.get(route_cue) if route_cue is not None else None
-            x, aux = block(x, cos, sin, route_hint=hint)
+            x, aux = block(x, cos, sin, route_hint=hint, state_mod=state_mods[i])
             aux_total = aux_total + aux
             sp = block.sparse
             if route_cue is not None and hint is None:

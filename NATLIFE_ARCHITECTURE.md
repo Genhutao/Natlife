@@ -76,12 +76,13 @@
 **N1 接线原型实测（Adhara2 ByteBPE + 注意力 + Natlife 稀疏 FFN）**（[natlife/model.py](natlife/model.py)、[natlife/model_benchmark.py](natlife/model_benchmark.py)、[结果 JSON](natlife/results/model_probe.json)）：
 
 - 模型：2 层、d_model=64、4 头（2 KV 头）、ByteBPE 32,768 词表；复用 Adhara2 `CausalSelfAttention`/RMSNorm/RoPE，FFN 换成 Natlife 共享专家 + Top-k 稀疏专家；5 项模型测试 + 7 项 core 测试通过；
-- 预算（4→8→16 总专家，新增惰性专家）：总参数 2,238,792→2,338,896→2,539,104；active expert 参数 66,432 不变；总 active 参数（router 模式）2,189,000 不变（其中 router 行仅 520 = 2 层 × 4 行 × 65）；habit 路由的总 active 参数 2,188,740（router 行 260）不变；出生 logits 变化 0.0；
-- 该 toy 设置中 32K 词表 embedding/输出头占 mandatory core 的绝大部分（2,122,048），所以 active 占比看起来很高（约 97.8%→86.2%），不能拿这个比例当真实模型结论；关键结论是“专家容量增长不影响 active expert/router 计数”；
-- 晋升/回滚：惰性出生 logits 变化 0.0；晋升零输出专家后 logits 变化 0.408（Top-k 替换），回滚后回到 0.0；
+- 预算（4→8→16 总专家，新增惰性专家；N1b 已含 StateAdapter）：总参数 2,257,032→2,357,136→2,557,344；active expert 参数 66,432 不变；总 active 参数（router 模式）2,207,240 不变（其中 router 行仅 520 = 2 层 × 4 行 × 65）；habit 路由的总 active 参数 2,206,980（router 行 260）不变；出生 logits 变化 0.0；
+- 该 toy 设置中 32K 词表 embedding/输出头占 mandatory core 的绝大部分（2,140,288），所以 active 占比看起来很高（约 97.8%→86.3%），不能拿这个比例当真实模型结论；关键结论是“专家容量增长不影响 active expert/router 计数”；
+- 晋升/回滚：惰性出生 logits 变化 0.0；晋升零输出专家后 logits 变化 0.478（Top-k 替换），回滚后回到 0.0；
 - 习惯缓存：单 token 同 cue 第一次走 router，第二次走 `habit_hint`，只读 2 行 router，logits 差约 1.2e-7；增长/晋升会清空缓存；
-- 训练探针：masked CE（prompt 标 -100）3 步 loss 10.38→10.08→9.86；前向约 5.2–8.8ms、反向约 9–12ms（CPU，tiny batch）；**只是接线/梯度验证，不是收敛或能力结果**；
-- 未完成：真实规模主干/预训练、层级路由（miss 路径仍 O(promoted)）、状态/情感/片状记忆适配器、真实对话/动作/情感训练、设备能耗；安全外部门控为止。
+- 训练探针：masked CE（prompt 标 -100）3 步 loss 10.38→10.08→9.86；前向约 5.2–8.3ms、反向约 6.9–11.0ms（CPU，tiny batch）；**只是接线/梯度验证，不是收敛或能力结果**；
+- **N1b 适配器（本轮）**：[natlife/emotion.py](natlife/emotion.py) 实现一个共享情感核心 + 喜/怒/哀/惧四通道 + 四个表达头/行为倾向/语气（无激素模拟，支持 prev 动力学）；[natlife/adapters.py](natlife/adapters.py) 实现零初始化 `StateAdapter`（AdaLN 调制，出生时带/不带 state logits 完全一致）、`PatchMemoryBridge`（gist-first 包/特征向量/冲突/删除/长度上界）与 `compose_state_vector`；接入 `NatlifeModel(state_vec=...)`。6 项适配器测试通过，含：情感核心可学习 appraisal→四通道映射、表达/行为随通道变化、状态适配器出生安全且训练后改变输出、记忆删除后状态与输出变化。
+- 未完成：真实规模主干/预训练、层级路由（miss 路径仍 O(promoted)）、真实行为/情感/习惯训练与评测、设备能耗；安全外部门控为止。
 
 **3.3 深度与条件计算**
 
@@ -147,7 +148,7 @@
 
 - **N0（已完成首轮）**：架构规格与接口合同；片状记忆接口（7 测试通过）、情感核心设计、自定义 LoRA 可行性（Adhara2，CPU ~0.3s/步探针）、稀疏核心原型（7 测试通过：惰性专家、Top-k 真稀疏、出生零扰动、active expert 参数恒定；见 §3.2 实测）。
 - **N1（接线原型已完成首轮）**：Natlife 稀疏核心已接入 Adhara2 ByteBPE + GQA 注意力/RMSNorm，形成 `NatlifeModel`；验证出生惰性、active 预算、晋升/回滚、习惯缓存与 masked loss（12 项 Natlife 测试通过，见 §3.2 实测）。
-- **N1b**：在接线原型上提高 d_model/词表比例或换小词表对照，接入真实训练/数据；实现层级/习惯路由的 miss 路径约束与专家分页；加状态/情感/片状记忆适配器；做小规模行为训练与评测。
+- **N1b（首轮已完成）**：情感核心 + 四通道/表达头、StateAdapter、PatchMemoryBridge 已接入 NatlifeModel（零初始化出生安全、删除/冲突传播、状态影响输出）；6 项适配器测试通过（见 §3.2）。**下一步 N1b 余项**：层级/习惯路由的 miss 路径约束与专家分页；小规模行为/情感/习惯训练与评测；安全外部门控与成本指标。
 - **N2**：小规模 Natlife 模型预训练/继续训练（先小参数，验证语言与路由）；准备数据/算力。
 - **N3**：状态/情感/片状记忆接口接入；行为/情感/习惯训练；Phase 0 与新增评测；个人设备峰值/能耗测量。
 - **N4**：习惯路由、离线巩固与成长闭环；专家分页/量化/设备部署；再决定规模与是否全面替换 Adhara2 基座。
