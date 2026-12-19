@@ -21,6 +21,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from .adapters import StateAdapter
+from .hierarchical import NatlifeHierarchicalSparseConfig, NatlifeHierarchicalSparseFFN
 from .router import HabitRouteCache
 from .sparse_core import NatlifeSparseConfig, NatlifeSparseFFN
 
@@ -58,6 +59,10 @@ class NatlifeConfig:
     route_cache_size: int = 128
     state_dim: int = 24
     state_adapter_hidden: int = 64
+    router_mode: str = "flat"       # "flat" or "hierarchical"
+    num_groups: int = 4
+    group_size: int = 4
+    top_groups: int = 1
 
     def attention_config(self) -> NeuralBrainConfig:
         return NeuralBrainConfig(
@@ -87,11 +92,21 @@ class NatlifeBlock(nn.Module):
         self.norm1 = RMSNorm(config.d_model)
         self.attn = CausalSelfAttention(attn_config, layer_idx=layer_idx)
         self.norm2 = RMSNorm(config.d_model)
-        self.sparse = NatlifeSparseFFN(NatlifeSparseConfig(
-            d_model=config.d_model, expert_hidden=config.expert_hidden,
-            shared_hidden=config.shared_hidden, top_k=config.top_k,
-            num_experts=config.initial_experts,
-        ))
+        if config.router_mode == "hierarchical":
+            self.sparse = NatlifeHierarchicalSparseFFN(NatlifeHierarchicalSparseConfig(
+                d_model=config.d_model, expert_hidden=config.expert_hidden,
+                shared_hidden=config.shared_hidden, top_k=config.top_k,
+                num_experts=config.initial_experts, num_groups=config.num_groups,
+                group_size=config.group_size, top_groups=config.top_groups,
+            ))
+        elif config.router_mode == "flat":
+            self.sparse = NatlifeSparseFFN(NatlifeSparseConfig(
+                d_model=config.d_model, expert_hidden=config.expert_hidden,
+                shared_hidden=config.shared_hidden, top_k=config.top_k,
+                num_experts=config.initial_experts,
+            ))
+        else:
+            raise ValueError(f"unknown router_mode {config.router_mode!r}")
 
     def forward(self, x: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor, *,
                 route_hint: tuple[int, ...] | list[int] | None = None,

@@ -1,0 +1,134 @@
+{
+  "probe": "Natlife Round 2 hierarchical router + cost metrics (tiny CPU model)",
+  "config": {
+    "d_model": 64,
+    "n_layers": 2,
+    "top_k": 2,
+    "num_groups": 4,
+    "group_size": 4,
+    "top_groups": 1,
+    "capacity": 16,
+    "vocab_size": 512
+  },
+  "growth_inert": [
+    {
+      "experts_total": 8,
+      "experts_promoted": 8,
+      "total_params": 294312,
+      "mandatory_core_params": 75904,
+      "active_expert_params": 66432,
+      "active_router_bound_params": 1040,
+      "active_total_router": 143376,
+      "active_total_habit": 142596,
+      "last_router_rows_read": 12,
+      "birth_logits_max_abs_change": null,
+      "forward_ms_mean": 3.912
+    },
+    {
+      "experts_total": 12,
+      "experts_promoted": 8,
+      "total_params": 393896,
+      "mandatory_core_params": 75904,
+      "active_expert_params": 66432,
+      "active_router_bound_params": 1040,
+      "active_total_router": 143376,
+      "active_total_habit": 142596,
+      "last_router_rows_read": 12,
+      "birth_logits_max_abs_change": 0.0,
+      "forward_ms_mean": 3.633
+    },
+    {
+      "experts_total": 16,
+      "experts_promoted": 8,
+      "total_params": 493480,
+      "mandatory_core_params": 75904,
+      "active_expert_params": 66432,
+      "active_router_bound_params": 1040,
+      "active_total_router": 143376,
+      "active_total_habit": 142596,
+      "last_router_rows_read": 12,
+      "birth_logits_max_abs_change": 0.0,
+      "forward_ms_mean": 5.207
+    }
+  ],
+  "promoted_16": {
+    "experts_total": 16,
+    "experts_promoted": 16,
+    "total_params": 493480,
+    "mandatory_core_params": 75904,
+    "active_expert_params": 66432,
+    "active_router_bound_params": 1040,
+    "active_total_router": 143376,
+    "active_total_habit": 142596,
+    "last_router_rows_read": 16,
+    "forward_ms_mean": 2.45
+  },
+  "flat_16": {
+    "experts_total": 16,
+    "experts_promoted": 16,
+    "total_params": 492960,
+    "mandatory_core_params": 75904,
+    "active_expert_params": 66432,
+    "active_router_bound_params": 2080,
+    "active_total_router": 144416,
+    "active_total_habit": 142596,
+    "last_router_rows_read": 32,
+    "forward_ms_mean": 3.68
+  },
+  "habit_cache": {
+    "first_sources": [
+      "hierarchical",
+      "hierarchical"
+    ],
+    "second_sources": [
+      "habit_hint",
+      "habit_hint"
+    ],
+    "second_router_rows_read": [
+      2,
+      2
+    ],
+    "logits_max_abs_diff": 0.0,
+    "miss_forward_ms": 1.84,
+    "hit_forward_ms": 1.196,
+    "cache_stats": [
+      {
+        "size": 1,
+        "max_entries": 128,
+        "hits": 1,
+        "misses": 1
+      },
+      {
+        "size": 1,
+        "max_entries": 128,
+        "hits": 1,
+        "misses": 1
+      }
+    ]
+  },
+  "steps": [
+    {
+      "loss": 6.1653,
+      "forward_ms": 3.02,
+      "backward_ms": 4.61
+    },
+    {
+      "loss": 5.8519,
+      "forward_ms": 3.05,
+      "backward_ms": 2.42
+    },
+    {
+      "loss": 5.7819,
+      "forward_ms": 2.34,
+      "backward_ms": 4.9
+    }
+  ],
+  "rss_gb": 0.307,
+  "notes": [
+    "tiny untrained model; not a capability or real-device result",
+    "hierarchical miss path rows read <= G + top_groups*S = 8; flat reads 16 at 16 experts",
+    "capacity is explicit (G*S=16); beyond capacity needs a new level/limit",
+    "inert growth preserves birth output and active expert/router budget; promotion is a versioned switch",
+    "RSS is process current RSS, not peak device memory or energy; energy estimation deferred"
+  ]
+}

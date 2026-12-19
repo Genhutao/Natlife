@@ -66,7 +66,7 @@
 - 负载均衡辅助损失、专家容量/分组、路由稳定性、专家版本与 P/A 元数据；
 - **出生安全（birth-safe）增长**：新增候选专家默认“惰性”：输出投影零初始化 + 不进入路由（`promoted_mask=False`），出生不改变旧输出；先在影子/离线数据上训练、验证，再通过 `promote_expert` 做**版本化晋升**（可能挤占旧 top-k，需要灰度/回滚）。增加惰性专家不改变 active 参数；新增 `k` 个专家仍只算 top-k。
 - **容量增长**：新增专家/LoRA/适配器；`A_active ≈ P_shared + k·P_expert + P_router_active + P_adapters`；若 k 或共享主干扩大，必须显式改预算；
-- **路由开销**：原型线性 router 每个 promoted 专家读一行，`P_router_active` 随 promoted 数增长（很小但非零）；严格“有界峰值”要求后续用层级/缓存/习惯路由约束选择成本；不能把专家计算解耦当作全模型峰值已恒定。
+- **路由开销与层级路由（Round 2 已实现）**：flat router 每个 promoted 专家读一行，`P_router_active` 随 promoted 数增长；新增 [natlife/hierarchical.py](natlife/hierarchical.py)（`router_mode="hierarchical"`）：专家按轮转分到 G 组 × S 槽（容量 G·S）；组路由读 G 行，选 top_groups 组后只在组内候选（≤top_groups·S）上做 top-k；**miss 路径每层读行 ≤ G + top_groups·S**，与容量内 promoted 专家数无关；容量满需新增层级/扩容。**真实设备上的专家分页/换入换出尚未实现**，当前只约束选路成本；habit 命中仍只读 k 行。
 - **专家按需加载**：个人设备上以存储/闪存保存大容量专家，按路由缓存热专家；路由层级化/组路由避免 `O(N)` 选择成本；路由成本计入激活预算。
 - 初始原型见 [natlife/sparse_core.py](natlife/sparse_core.py)：已验证“总参数增长、active expert 参数不变、惰性新专家出生零扰动、Top-k 真稀疏”；线性 router 开销与“晋升会改变路由”是已暴露的下一问题。
 
@@ -82,7 +82,13 @@
 - 习惯缓存：单 token 同 cue 第一次走 router，第二次走 `habit_hint`，只读 2 行 router，logits 差约 1.2e-7；增长/晋升会清空缓存；
 - 训练探针：masked CE（prompt 标 -100）3 步 loss 10.38→10.08→9.86；前向约 5.2–8.3ms、反向约 6.9–11.0ms（CPU，tiny batch）；**只是接线/梯度验证，不是收敛或能力结果**；
 - **N1b 适配器（本轮）**：[natlife/emotion.py](natlife/emotion.py) 实现一个共享情感核心 + 喜/怒/哀/惧四通道 + 四个表达头/行为倾向/语气（无激素模拟，支持 prev 动力学）；[natlife/adapters.py](natlife/adapters.py) 实现零初始化 `StateAdapter`（AdaLN 调制，出生时带/不带 state logits 完全一致）、`PatchMemoryBridge`（gist-first 包/特征向量/冲突/删除/长度上界）与 `compose_state_vector`；接入 `NatlifeModel(state_vec=...)`。6 项适配器测试通过，含：情感核心可学习 appraisal→四通道映射、表达/行为随通道变化、状态适配器出生安全且训练后改变输出、记忆删除后状态与输出变化。
-- 未完成：真实规模主干/预训练、层级路由（miss 路径仍 O(promoted)）、真实行为/情感/习惯训练与评测、设备能耗；安全外部门控为止。
+**Round 2 层级路由与成本探针**（[natlife/hierarchical.py](natlife/hierarchical.py)、[natlife/hierarchical_benchmark.py](natlife/hierarchical_benchmark.py)、[结果 JSON](natlife/results/hierarchical_probe.json)）：tiny 2 层 d=64 模型，G=4、S=4、top_groups=1、top_k=2、容量 16。
+
+- 8→12→16 总专家（新增惰性）：总参数 294,312→393,896→493,480；active expert 66,432 不变；active router 上界 1,040 不变；总 active（router 模式）143,376 不变；出生 logits 变化 0.0；每层 miss 读行 6（模型合计 12）；7 项层级测试通过；
+- 把 16 个专家全部 promoted 后：每层读行 8（= G+top_groups·S），模型合计 16；同规模 flat 每层 16 行、模型合计 32，router 上界 2,080（hierarchical 1,040）；
+- 习惯缓存：单 token 第二次 `habit_hint` 每层只读 2 行，logits 差 0.0；前向 miss 1.84ms → hit 1.20ms（tiny 单次，不作性能结论）；
+- 成本：masked loss 3 步 6.17→5.78（仅梯度/接线）；进程 RSS 约 0.31GB；**未测设备峰值/能耗/真实规模**；
+- 仍未完成：专家分页/真实 offload、超过 G·S 的层级扩展、真实行为/情感/习惯训练与评测、安全外部门控。
 
 **3.3 深度与条件计算**
 
@@ -148,7 +154,8 @@
 
 - **N0（已完成首轮）**：架构规格与接口合同；片状记忆接口（7 测试通过）、情感核心设计、自定义 LoRA 可行性（Adhara2，CPU ~0.3s/步探针）、稀疏核心原型（7 测试通过：惰性专家、Top-k 真稀疏、出生零扰动、active expert 参数恒定；见 §3.2 实测）。
 - **N1（接线原型已完成首轮）**：Natlife 稀疏核心已接入 Adhara2 ByteBPE + GQA 注意力/RMSNorm，形成 `NatlifeModel`；验证出生惰性、active 预算、晋升/回滚、习惯缓存与 masked loss（12 项 Natlife 测试通过，见 §3.2 实测）。
-- **N1b（首轮已完成）**：情感核心 + 四通道/表达头、StateAdapter、PatchMemoryBridge 已接入 NatlifeModel（零初始化出生安全、删除/冲突传播、状态影响输出）；6 项适配器测试通过（见 §3.2）。**下一步 N1b 余项**：层级/习惯路由的 miss 路径约束与专家分页；小规模行为/情感/习惯训练与评测；安全外部门控与成本指标。
+- **N1b（首轮已完成）**：情感核心 + 四通道/表达头、StateAdapter、PatchMemoryBridge 已接入 NatlifeModel（零初始化出生安全、删除/冲突传播、状态影响输出）；6 项适配器测试通过（见 §3.2）。
+- **Round 2（已完成首轮）**：层级分组路由（miss 每层 ≤ G+top_groups·S，容量内与 promoted 数无关）、习惯命中、成本/RSS 探针；7 项测试通过（见 §3.2）。**下一步**：专家分页/offload、容量超限层级扩展、习惯/深思仲裁闭环、小规模行为/情感/习惯训练与评测、安全外部门控。
 - **N2**：小规模 Natlife 模型预训练/继续训练（先小参数，验证语言与路由）；准备数据/算力。
 - **N3**：状态/情感/片状记忆接口接入；行为/情感/习惯训练；Phase 0 与新增评测；个人设备峰值/能耗测量。
 - **N4**：习惯路由、离线巩固与成长闭环；专家分页/量化/设备部署；再决定规模与是否全面替换 Adhara2 基座。

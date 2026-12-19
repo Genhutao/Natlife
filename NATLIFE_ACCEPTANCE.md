@@ -12,13 +12,13 @@
 |---|---|---|---|---|
 | A0 | 仓库与可复现 | GitHub 私有仓库同步；README 含快速开始；全套测试通过；无权重/密钥入库 | ✅ Done | [README.md](README.md)、GitHub `Genhutao/Natlife`；`40 passed, 1 skipped` |
 | A1 | 纯自研架构与工程底座 | 新核心架构文档；纯自研、无外部基座；Adhara2 作为工程 submodule；明确复用/替换边界 | ✅ Done | [NATLIFE_ARCHITECTURE.md](NATLIFE_ARCHITECTURE.md)、[ADHARA2_ARCHITECTURE_AUDIT.md](ADHARA2_ARCHITECTURE_AUDIT.md)、`.gitmodules` |
-| A2 | 稀疏容量与有界激活 | 真 Top-k 稀疏；惰性出生零扰动；总专家增长而 active expert 参数不变；习惯快路径只读 k 行；**miss 路径有界/层级路由**；晋升/回滚；专家分页/按需加载 | ⚠️ Partial | 已有 [natlife/sparse_core.py](natlife/sparse_core.py)、[natlife/model.py](natlife/model.py)、[natlife/router.py](natlife/router.py)、N0/N1 探针；缺：层级/预算约束的 miss 路径、专家分页、真实规模预算 |
+| A2 | 稀疏容量与有界激活 | 真 Top-k 稀疏；惰性出生零扰动；总专家增长而 active expert 参数不变；习惯快路径只读 k 行；**miss 路径有界/层级路由**；晋升/回滚；专家分页/按需加载 | ⚠️ Partial（层级路由 Done） | [natlife/hierarchical.py](natlife/hierarchical.py)：G=4/S=4/top_groups=1 时每层 miss ≤8 行（容量 16），flat 16 行；active 上界不变；7 项测试 + [hierarchical_probe.json](natlife/results/hierarchical_probe.json)；缺：真实专家分页/offload、超容量层级扩展、真实规模预算 |
 | A3 | 习惯/路径与深思仲裁 | 习惯/路径库（情境签名、P/A、版本、过期）；从重复成功轨迹离线形成；快路由命中；不确定/冲突/低 P/A 切深思；失效/回滚；不绕过权限 | ⚠️ Partial | 已有 `HabitRouteCache` 与命中测试；缺：持久化习惯库、形成/仲裁/过期/回滚闭环、与深思控制器联动 |
 | A4 | 状态/情感/片状记忆接口 | 片状记忆接口（gist/detail、冲突、删除、自测）；一个情感核心 + 四通道/表达头，内部状态驱动表达/行为；StateAdapter 将个人状态/情感/证据注入 NatlifeModel；零初始化出生安全；不模拟激素；安全外置 | ⚠️ Partial（接口/接线 Done） | 片状记忆 7 测试；[natlife/emotion.py](natlife/emotion.py) 情感核心+四通道/表达头+行为倾向；[natlife/adapters.py](natlife/adapters.py) StateAdapter/PatchMemoryBridge/compose；6 项适配器测试通过（含情感映射可学习、状态出生安全、记忆删除改变状态/输出）；缺：真实行为训练下的情感/状态效果验收（A6） |
 | A5 | 离线巩固与成长 | 记忆摘要/去重/冲突/删除传播；背书/自测；习惯固化；适配器/专家仅在验证通过后晋升；版本化、回滚；个人数据不进共享基座 | ⚠️ Partial | 片状记忆 consolidate/forget/self_test 已实现；模型侧晋升/回滚/惰性出生已有；缺：完整离线闭环（验证→晋升/回滚、习惯固化、适配器更新） |
 | A6 | 行为/情感/习惯训练与评测 | 纯自研数据上的小规模训练；评测状态→动作、回复 rubric、记忆接地、情感表达/行为、人格一致、习惯获得/失效、成本；独立 held-out；不夸大能力 | ❌ Planned | 目前只有 Phase 0 宿主控制器与冻结 Adhara2 对照、LoRA 可行性探针；缺 Natlife/自研行为训练与验收评测 |
 | A7 | 安全外部门控 | 外部门控不占激活核心/不是人格构成；权限、删除/撤销传播、迟到回执隔离、审计；不得被习惯/情感/记忆绕过 | ⚠️ Partial | `fusion` 已有操作意图/回执/对账/迟到隔离/删除清洗与 Phase 0 检查；缺 Natlife 层外部门控验收（集成到状态/习惯/动作路径） |
-| A8 | 设备与成本指标 | 定义目标配置；测 active 参数/峰值 RSS/延迟/能耗估计；习惯快路径相对普通路由的收益；容量增长下 active 峰值不升；给出诚实边界 | ⚠️ Partial | tiny N0/N1 探针有参数与毫秒；缺目标配置、RSS/能耗、习惯收益、真实规模评估 |
+| A8 | 设备与成本指标 | 定义目标配置；测 active 参数/峰值 RSS/延迟/能耗估计；习惯快路径相对普通路由的收益；容量增长下 active 峰值不升；给出诚实边界 | ⚠️ Partial | Round 2 已有 tiny 成本探针：active 上界、每层读行、forward/backward ms、RSS≈0.31GB、habit hit 1.20ms vs miss 1.84ms（单次 tiny，不作性能结论）；缺：目标设备配置、峰值内存/能耗测量、真实规模与多次统计 |
 | A9 | 文档/验收/同步 | 验收矩阵、测试命令、结果 JSON、限制说明；GitHub 同步 | ⚠️ In progress | 本文件；每轮更新并 push |
 
 ## 2. 资源门槛项（不混入本轮原型验收）
@@ -36,15 +36,23 @@
 - [x] A9：验收矩阵、README、架构文档更新；GitHub push
 - 下一轮：A2 miss 路径/层级路由与专家分页；A3 习惯/深思仲裁闭环；A5 离线巩固闭环；A6 行为训练/评测；A7 安全外部门控；A8 成本指标
 
-> 当前全套测试：**46 passed, 1 skipped**（`test_fusion_phase0.py`、`test_patch_memory.py`、`test_natlife_core.py`、`test_natlife_model.py`、`test_natlife_adapters.py`）。
+> 当前全套测试：**53 passed, 1 skipped**（`test_fusion_phase0.py`、`test_patch_memory.py`、`test_natlife_core.py`、`test_natlife_model.py`、`test_natlife_adapters.py`、`test_natlife_hierarchical.py`）。
 
-## 4. 复现命令
+## 4. 进度日志
+
+- **Round 1（完成）**：验收矩阵；N1b 情感核心/四通道/表达头、StateAdapter、PatchMemoryBridge 接入；6 项适配器测试；GitHub 同步。
+- **Round 2（完成首轮）**：A2 层级分组路由 `router_mode="hierarchical"`，容量 16 内 miss 每层 ≤8 行、active 上界不随 promoted 增长；习惯命中只读 k 行；成本/RSS 探针；7 项测试；GitHub 同步。剩余：专家分页/超容量层级、A3/A5/A6/A7 闭环。
+- **下一轮（Round 3）**：A3 习惯/路径与深思仲裁闭环（持久化习惯库、从成功轨迹形成、失效/回滚、深思触发信号）。
+
+## 5. 复现命令
 
 ```bash
 python -m pytest tests/test_fusion_phase0.py tests/test_patch_memory.py \
-  tests/test_natlife_core.py tests/test_natlife_model.py -q
+  tests/test_natlife_core.py tests/test_natlife_model.py \
+  tests/test_natlife_adapters.py tests/test_natlife_hierarchical.py -q
 python -m natlife.benchmark
 python -m natlife.model_benchmark
+python -m natlife.hierarchical_benchmark
 ```
 
 > 每次能力变更后更新本表与证据；只有全部在范围项（A0–A9）达到 Done 才可宣告本轮验收完成。
