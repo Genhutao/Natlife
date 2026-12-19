@@ -44,7 +44,6 @@ def main(argv: list[str] | None = None) -> int:
     p_before = lib.get(h["habit_id"]).p_value
     after_success = runtime.finish(d_habit, success=True, verified=True, a_value=0.8)
     d_conflict, out_conflict = runtime.act(ids, cues, signals={"conflict": True})
-    d_blocked, out_blocked = runtime.act(ids, cues, signals={"permission_ok": False})
     d_fail, out_fail = runtime.act(ids, cues)
     runtime.finish(d_fail, success=False, verified=True)
     after_fail = lib.get(h["habit_id"])
@@ -79,15 +78,14 @@ def main(argv: list[str] | None = None) -> int:
         "arbitration": {
             "conflict_mode": d_conflict.mode, "conflict_reason": d_conflict.reason,
             "conflict_model_sources": [r["source"] for r in out_conflict["route_info"]],
-            "blocked_mode": d_blocked.mode, "blocked_model_executed": out_blocked is not None,
         },
         "rollback": {"restored_status": rollback.status if rollback else None,
                      "restored_p": rollback.p_value if rollback else None,
                      "decision_after_rollback": d_after_rollback.mode},
         "expiry": {"before": before_expiry, "after": after_expiry, "expired_ids": expired_ids},
         "notes": ["tiny untrained model; arbitration/runtime mechanics only, no capability claim",
-                  "habit fast path uses route_hint; conflict/blocked do not force habit route",
-                  "external permission gate blocks before model execution"],
+                  "habit fast path uses route_hint; conflict/verify does not force habit route",
+                  "no content safety/refusal/permission restrictions (general chat model)"],
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")

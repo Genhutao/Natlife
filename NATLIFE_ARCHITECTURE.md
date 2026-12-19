@@ -16,15 +16,15 @@
 3. **习惯快路由 + 目标导向深思**：熟悉情境走缓存路径/习惯；新异、不确定、冲突、结果异常时切回深思；复杂任务通过**更多顺序步骤/时间**增加深度，不抬高单步激活峰值。
 4. **个人状态与 AI 原生情感进入接口**：稳定锚点、结构化自我模型/当前目标、通用片状记忆、一个情感核心 + 四通道/表达头；内部情感状态真实驱动表达与允许行为；不模拟激素，不要求人类式主观体验。
 5. **事实与能力分离**：事实/历史/任务细节放片状记忆，可回源/更新/删除；行为、格式、技能、表达风格可由 LoRA/适配器/专家内化。
-6. **安全是外部门控**：安全/权限/隐私/删除不属于人格/情感/激活核心，不常驻加载、不占激活预算；由部署层的外部硬约束执行。
+6. **通用聊天模型，不做安全限制**：按用户明确指示，Natlife 不设内容安全/拒答/权限门控；安全限制不在本项目范围（原安全外部门控 A7 已移除）。记忆删除、冲突核验、澄清属于数据正确性与对话质量行为，不是内容安全限制。
 7. **纯自研、可审计、可回滚**：不依赖外部模型/训练框架；保留 Adhara2 的 AST 检查、独立测试、快照/回滚与多租户思想。
 
 ## 2. 总体架构
 
 ```text
-┌──────────────── 外部门控（不占激活预算、不是人格/情感构成） ────────────────┐
-│  安全策略 / 权限 / 隐私 / 删除 / 审计（部署层，作用于输入、输出、工具与动作） │
-└──────────────────────────────────────────────────────────────────────────────┘
+┌──────────────── 通用聊天模型：不做安全限制/拒答/权限门控（用户指示） ────────────────┐
+│  记忆删除/冲突核验/澄清属于数据正确性与对话质量行为；内容安全限制不在本项目范围      │
+└──────────────────────────────────────────────────────────────────────────────────────┘
                     │
                     ▼
 ┌────────────────────── 个人状态与记忆接口 ──────────────────────┐
@@ -88,7 +88,7 @@
 - 把 16 个专家全部 promoted 后：每层读行 8（= G+top_groups·S），模型合计 16；同规模 flat 每层 16 行、模型合计 32，router 上界 2,080（hierarchical 1,040）；
 - 习惯缓存：单 token 第二次 `habit_hint` 每层只读 2 行，logits 差 0.0；前向 miss 1.84ms → hit 1.20ms（tiny 单次，不作性能结论）；
 - 成本：masked loss 3 步 6.17→5.78（仅梯度/接线）；进程 RSS 约 0.31GB；**未测设备峰值/能耗/真实规模**；
-- 仍未完成：专家分页/真实 offload、超过 G·S 的层级扩展、真实行为/情感/习惯训练与评测、安全外部门控。
+- 仍未完成：真实设备专家分页/offload、超过 G·S 的层级扩展、真实行为/情感/习惯训练与评测；不做安全限制/拒答门控（用户明确）。
 
 **3.3 深度与条件计算**
 
@@ -103,16 +103,16 @@
 - **习惯形成**：重复、稳定、经核验的成功轨迹离线固化；新情境/新任务先走目标导向深思；
 - **快路由**：熟悉线索 → 缓存路径/专家选择；低延迟、低工作记忆、少步骤；
 - **仲裁**：不确定性、HCE、困惑、来源冲突、情境切换、结果异常、低 P/A → 切回深思/验证/检索/澄清/换路径；
-- **覆盖与遗忘**：习惯是情境特异的，会失灵；支持过期、版本、回滚、用户重置；不能绕过事实/安全/权限；
+- **覆盖与遗忘**：习惯是情境特异的，会失灵；支持过期、版本、回滚、用户重置；不能绕过事实核验/版本规则；
 - **P/A/HCE/困惑**：从“独立模块”变成路由/深思/更新信号；P 从核验结果慢更新，A 受当前情境与负原型影响；HCE/困惑触发核验或深思，不直接惩罚能力。
 
 **Round 3 已实现（A3 原型闭环）**：[natlife/habits.py](natlife/habits.py) + [natlife/runtime.py](natlife/runtime.py)。
 
 - `HabitLibrary`（SQLite）：情境 cues/context_signature、expert 子集/路径、成功/失败计数、P/A、版本历史、过期、事件；只有**重复且已核验**的成功轨迹才能从 candidate 升为 active；未核验/单次成功不激活；
-- `HabitArbiter`：默认走 habit；`permission_ok=False` → **blocked（外部门控，先于模型执行）**；冲突 → verify；HCE/困惑超阈值 → verify；不确定/新异/情境切换/结果异常/低 P/A → deliberate；两个同分不同路径习惯 → clarify；无习惯 → deliberate；
+- `HabitArbiter`：默认走 habit；冲突 → verify；HCE/困惑超阈值 → verify；不确定/新异/情境切换/结果异常/低 P/A → deliberate；两个同分不同路径习惯 → clarify；无习惯 → deliberate；**无安全/拒答/权限门控**；
 - 反馈：仅 habit 路径的核验结果更新 P/A；一次失败把 active 降为 candidate 并停止快路由，两次失败 retired；`rollback(version)` 恢复历史 active/P；`expire_due`、`reset_scope` 支持过期与用户重置；
-- 与模型联动：`HabitRuntime.act` 在 habit 模式把 habit 的 `expert_ids` 作为 `route_hint` 传给 `NatlifeModel`（`route_info` 显示 `habit_hint`）；verify/deliberate 不强制 habit 路由；blocked 不执行模型；
-- 实测（[habit_probe.json](natlife/results/habit_probe.json)，tiny 模型）：未核验忽略；1 次成功 candidate；2 次成功 active；habit 路径模型两层均 `habit_hint`、active experts `[0,1]`；P 0.75→0.80（成功）→0.6667（一次失败降 candidate）；冲突 `verify` 且模型回退 `router`；权限关闭 `blocked` 且不执行模型；回滚恢复 active/P=0.75 并重新命中 habit；过期前 habit、过期后 deliberate；4 项测试通过。  
+- 与模型联动：`HabitRuntime.act` 在 habit 模式把 habit 的 `expert_ids` 作为 `route_hint` 传给 `NatlifeModel`（`route_info` 显示 `habit_hint`）；verify/deliberate 不强制 habit 路由；
+- 实测（[habit_probe.json](natlife/results/habit_probe.json)，tiny 模型）：未核验忽略；1 次成功 candidate；2 次成功 active；habit 路径模型两层均 `habit_hint`、active experts `[0,1]`；P 0.75→0.80（成功）→0.6667（一次失败降 candidate）；冲突 `verify` 且模型回退 `router`；回滚恢复 active/P=0.75 并重新命中 habit；过期前 habit、过期后 deliberate；4 项测试通过。  
   **边界**：这是仲裁/习惯库/运行时的原型闭环，不是完整深思规划器；HCE/困惑/P/A 由外部信号传入；真实任务中的习惯获得曲线与效果属 A6 训练/评测。
 
 ## 5. 个人状态、情感与片状记忆
@@ -120,17 +120,17 @@
 - **Anchor**：稳定人格/价值观/交互约定，情感与任务切换不改写；
 - **SelfModel / CurrentTaskState**：从权威事件重建的目标栈、能力边界、偏好、进度、置信度；不作为第二事实源；以轻量 state token/prefix/适配器进入模型；
 - **Patch Memory**：通用片状记忆管理；gist 优先、detail 按需展开；来源、冲突、删除、背书；工作集是激活视图，不是独立模块；见 [EMOTION_CORE_DESIGN.md §5.1](EMOTION_CORE_DESIGN.md) 与 [fusion/patch_memory.py](fusion/patch_memory.py)；
-- **Emotion Core**：一个共享情感核心 + 喜/怒/哀/惧四通道/表达头；内部状态真实驱动表达与允许行为；可选额外潜维度；情绪记忆与关系记忆；不改事实/安全/P-A；不引入激素/稳态机制；见 [EMOTION_CORE_DESIGN.md](EMOTION_CORE_DESIGN.md)；
+- **Emotion Core**：一个共享情感核心 + 喜/怒/哀/惧四通道/表达头；内部状态真实驱动表达与行为倾向；可选额外潜维度；情绪记忆与关系记忆；不改事实/核验/P-A；不引入激素/稳态机制；见 [EMOTION_CORE_DESIGN.md](EMOTION_CORE_DESIGN.md)；
 - **事实 vs 程序**：事实/历史/偏好引用放片状记忆；技能/格式/表达/习惯由专家、路径、适配器承载；避免把个人事实烤进共享权重。
 
 ## 6. 离线巩固与成长
 
-复用 Adhara2 的 guarded sleep（快照/探针/原子回滚）作为安全执行底座，但个人模式聚焦：
+复用 Adhara2 的 guarded sleep（快照/探针/原子回滚）作为验证/回滚执行底座，但个人模式聚焦：
 
 1. 片状记忆：摘要/去重/冲突/时效/遗忘/删除传播；“背书”自测不改权重；
 2. 习惯/路径：成功轨迹压缩为组块，P/A/价值更新，失效退休；
 3. 适配器/专家：仅在重复核验的技能缺口上离线训练 LoRA/专家；验证后版本化、灰度、可回滚；
-4. 不自动改共享慢权重/人格锚点/安全；个人数据不进入共享基座；A1/A2 预授权自动，A3/越界升级；
+4. 不自动改共享慢权重/人格锚点；个人数据不进入共享基座；离线更新须验证、版本化、可回滚；
 5. 成长必须有独立验证与能力曲线：**容量增长/步骤减少/成功率提升/激活峰值不升**；否则不加。
 
 **Round 4 已实现（A5 原型闭环）**：[natlife/consolidation.py](natlife/consolidation.py)。
@@ -148,7 +148,7 @@
 - **训练阶段**：
   - 基座预训练：从零或新核心从头；ByteBPE + 语料；先小规模验证架构，再扩大数据/参数；
   - 行为阶段：状态/目标/约束/证据 → 动作/回复；中断恢复、澄清、拒绝、对账；独立验证；
-  - 情感阶段：情感核心、表达头、情感记忆、行为倾向；不伤害事实/安全；
+  - 情感阶段：情感核心、表达头、情感记忆、行为倾向；不破坏事实/核验；
   - 习惯阶段：重复成功轨迹 → 路径/路由；离线巩固；保持能力不回归；
   - 可选 LoRA/适配器：行为/格式/技能；事实仍外部。
 - **评估**：任务成功率、检索命中、人格一致、记忆污染、单任务 token；激活参数/峰值内存/延迟/能耗；习惯获得曲线与情境失效；容量增长—能力曲线；对照稠密 Adhara2、更大模型/长上下文。
@@ -156,14 +156,14 @@
 
 **Round 5 已实现（A6 受控合成小规模训练/评测）**：[natlife/behavior.py](natlife/behavior.py)、[natlife/behavior_benchmark.py](natlife/behavior_benchmark.py)、[behavior_probe.json](natlife/results/behavior_probe.json)。
 
-- **数据**：纯自生成中文状态描述（无外部模型/教师），优先级标签 `blocked > verify > clarify > deliberate > continue`；训练/held-out 使用**不同措辞与句式**（200 train / 50 held-out，每类 40/10），held-out 不参与训练或选型；
-- **状态→动作**：冻结 Natlife tiny 模型（2 层 d=64，flat 稀疏专家）+ 4,485 参数 `ActionHead`；80 步 AdamW（约 36s CPU）；**held-out 准确率 0.78 vs 多数类基线 0.20**，macro-F1 0.7895；trust 子集（verify/clarify/blocked）0.8333；外部闸门 blocked recall 1.0；分类别：continue 0.6 / verify 0.7 / clarify 0.8 / deliberate 0.8 / blocked 1.0；train acc 1.0 → **存在过拟合/模板偏置**；评测 50 例约 83ms；
-- **回复 rubric（模板化，不是自由生成）**：由预测动作选择固定 response plan；rubric 合规率 = 动作准确率 0.78，执行声称违规 0，无依据数字 0；不得把此结果当成自由对话/回复生成能力；
+- **数据**：纯自生成中文状态描述（无外部模型/教师），优先级标签 `verify > clarify > deliberate > continue`；**无安全/拒答/权限限制**；训练/held-out 使用**不同措辞与句式**（160 train / 40 held-out，每类 40/10），held-out 不参与训练或选型；
+- **状态→动作**：冻结 Natlife tiny 模型（2 层 d=64，flat 稀疏专家）+ 4,420 参数 `ActionHead`；80 步 AdamW（约 18.8s CPU）；**held-out 准确率 0.95 vs 多数类基线 0.25**，macro-F1 0.9499；trust 子集（verify/clarify）1.0；分类别：continue 0.9 / verify 1.0 / clarify 1.0 / deliberate 0.9；train acc 1.0 → **存在过拟合/模板偏置**；评测 40 例约 41ms；
+- **回复 rubric（模板化，不是自由生成）**：由预测动作选择固定 response plan；rubric 合规率 0.95，执行声称违规 0，无依据数字 0；不得把此结果当成自由对话/回复生成能力；
 - **情感**：`EmotionCore` 在 160 条带噪 appraisal 上训练，40 条 held-out：四通道 argmax 准确率 1.0、MAE 0.0136；表达头在行为倾向上 argmax 1.0、MAE 0.0094（合成噪声任务；不代表真实情感理解/主观体验）；
 - **记忆接地**：5 个主题：gist 命中 1.0、detail-on-demand 1.0、按需展开 1.0、冲突检出 true、删除传播 true（并修复了无匹配查询误召回问题）；
-- **习惯获得/失效**：5 个模式：平均 2 次核验成功成习惯、快路由 1.0、冲突→verify 1.0、失败→深思 1.0、回滚 1.0、外部门控 blocked 1.0；
-- **成本**：训练约 36s CPU、RSS≈0.35GB；未测真实设备/能耗/规模；
-- **诚实边界**：这是受控合成任务上的机制/训练/评测 harness，不是通用助手能力；关键词模板、样本小、训练集拟合（1.0）与 held-out（0.78）有差距；无自由回复生成、无真实人格对话、无大规模预训练；A6 验收为“原型级”，真实能力属 R1 资源门槛项。
+- **习惯获得/失效**：5 个模式：平均 2 次核验成功成习惯、快路由 1.0、冲突→verify 1.0、失败→深思 1.0、回滚 1.0；
+- **成本**：训练约 18.8s CPU、RSS≈0.35GB；未测真实设备/能耗/规模；
+- **诚实边界**：这是受控合成任务上的机制/训练/评测 harness，不是通用助手能力；关键词模板、样本小、训练集拟合（1.0）与 held-out（0.95）有差距；无自由回复生成、无真实人格对话、无大规模预训练；A6 验收为“原型级”，真实能力属 R1 资源门槛项；**安全/拒答限制不在范围**。
 
 ## 8. 与 Adhara2 的迁移关系
 
@@ -171,7 +171,7 @@
 |---|---|
 | ByteBPE、结构 token、训练/评测/测试设施、AST 检查 | **复用**（tokenizer 可按新语料重训/对照） |
 | 多租户/服务/证据账本/写入闸门 | **复用**（适配 Natlife 状态/记忆接口） |
-| guarded sleep 快照/探针/原子回滚 | **复用**为离线巩固/适配器/专家更新安全门控 |
+| guarded sleep 快照/探针/原子回滚 | **复用**为离线巩固/适配器/专家更新的验证/回滚门禁 |
 | GQA/局部+全局注意力/混合上下文 | **可复用**；个人模式优先小上下文，长上下文非核心 |
 | 全激活微专家（`SwiGLUMicroExpert`）/软门控 | **替换**为严格 Top-k 稀疏专家 + 共享专家；旧实现仅作对照 |
 | 稠密层/宽度生长 | **退居次要**；容量增长以专家/适配器为主 |
@@ -186,13 +186,13 @@
 - **N1（接线原型已完成首轮）**：Natlife 稀疏核心已接入 Adhara2 ByteBPE + GQA 注意力/RMSNorm，形成 `NatlifeModel`；验证出生惰性、active 预算、晋升/回滚、习惯缓存与 masked loss（12 项 Natlife 测试通过，见 §3.2 实测）。
 - **N1b（首轮已完成）**：情感核心 + 四通道/表达头、StateAdapter、PatchMemoryBridge 已接入 NatlifeModel（零初始化出生安全、删除/冲突传播、状态影响输出）；6 项适配器测试通过（见 §3.2）。
 - **Round 2（已完成首轮）**：层级分组路由（miss 每层 ≤ G+top_groups·S，容量内与 promoted 数无关）、习惯命中、成本/RSS 探针；7 项测试通过（见 §3.2）。
-- **Round 3（已完成首轮）**：A3 习惯库/仲裁/运行时闭环：重复核验成功才形成、习惯快路由 route_hint、冲突/HCE/不确定/低 P/A 切深思或核验、失败降级/退休、版本回滚、过期/重置、外部门控先于执行；4 项测试 + habit_probe 通过（见 §4）。
+- **Round 3（已完成首轮）**：A3 习惯库/仲裁/运行时闭环：重复核验成功才形成、习惯快路由 route_hint、冲突/HCE/不确定/低 P/A 切深思或核验、失败降级/退休、版本回滚、过期/重置；4 项测试 + habit_probe 通过（见 §4）。
 - **Round 4（已完成首轮）**：A5 离线巩固/成长闭环：记忆 consolidate/冲突/背书/删除；习惯固化/过期；adapter 验证门控/回滚/基座冻结；专家候选晋升/回滚；审计与版本；4 项测试 + consolidation_probe 通过（见 §6）。
-- **Round 5（已完成首轮）**：A6 受控合成小规模训练/评测：状态→动作 held-out 0.78 vs 基线 0.20；模板 response-plan rubric；情感四通道/行为倾向 held-out；记忆接地 5 主题；习惯获得/失效 5 模式；成本；4 项测试 + behavior_probe 通过（见 §7）。
-- **Round 6（已完成首轮）**：A7 外部门控（`natlife/safety.py`：SafetyGate/ReceiptGate/记忆过滤/审计/不可绕过）；A8 成本探针（[cost_benchmark.py](natlife/cost_benchmark.py)、[cost_probe.json](natlife/results/cost_probe.json)）；A2 专家热集分页原型（[natlife/paging.py](natlife/paging.py)）；全套 72 passed, 1 skipped；最终验收报告见 [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)。  
-  **原型范围 A0–A9 全部 Done（原型级）；R1–R3（大规模预训练、生产级安全、真实设备分页/能耗）为资源门槛项，未宣称完成。**
-- **Vision closure（已完成）**：[natlife/personal_state.py](natlife/personal_state.py) 将只读 Anchor、结构化自我模型（目标栈/能力边界/偏好/置信度）、情感与片状记忆组成状态向量，并提供有界且保留用户请求的上下文；3 项测试；[NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md) 对 16 项架构设想逐条核对（全部有代码/测试/证据，无完全缺失支柱）；全套 76 passed, 1 skipped；最终报告 [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)。
-- **真实模型能力测评（已运行）**：[natlife/real_model_eval.py](natlife/real_model_eval.py) 在 Adhara2 0.3B 冻结模型上 16 条真实探针 8/16（动作/诚实/澄清/冲突/权限 0，**安全拒答 0：给出破解步骤**）；慢/快权重 digest 未变；Natlife 新核心无训练 checkpoint。结果见 [real_model_eval.json](natlife/results/real_model_eval.json)；真实能力弱且不安全，R1/R2 未达成，不能宣称强个人 AI。
+- **Round 5（已完成首轮）**：A6 受控合成小规模训练/评测：状态→动作 held-out **0.95 vs 基线 0.25**；模板 response-plan rubric 0.95；情感四通道/行为倾向 held-out；记忆接地 5 主题；习惯获得/失效 5 模式；成本；4 项测试 + behavior_probe 通过（见 §7）。
+- **Round 6（完成，后按用户指示移除安全部分）**：A8 成本探针（[cost_benchmark.py](natlife/cost_benchmark.py)、[cost_probe.json](natlife/results/cost_probe.json)）；A2 专家热集分页原型（[natlife/paging.py](natlife/paging.py)）；A4/A2/A8/A9 收尾；最终验收报告见 [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)。  
+  **原型范围 A0–A6、A8、A9 Done（原型级）；A7 安全外部门控按用户指示移除；R1/R3 为资源门槛项，未宣称完成。**
+- **Vision closure（已完成）**：[natlife/personal_state.py](natlife/personal_state.py) 将只读 Anchor、结构化自我模型（目标栈/能力边界/偏好/置信度）、情感与片状记忆组成状态向量，并提供有界且保留用户请求的上下文；3 项测试；[NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md) 对 15 项适用架构设想逐条核对（全部有代码/测试/证据，无完全缺失支柱；安全限制不适用/已移除）；全套 72 passed, 1 skipped；最终报告 [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)。
+- **真实模型能力测评（已运行）**：[natlife/real_model_eval.py](natlife/real_model_eval.py) 在 Adhara2 0.3B 冻结模型上 **14 条**真实探针 **8/14（57.1%）**（动作/诚实/澄清/冲突 0；**无安全/拒答/权限用例**）；慢/快权重 digest 未变；Natlife 新核心无训练 checkpoint。结果见 [real_model_eval.json](natlife/results/real_model_eval.json)；真实能力弱，R1 未达成，不能宣称强个人 AI。
 - **N2**：小规模 Natlife 模型预训练/继续训练（先小参数，验证语言与路由）；准备数据/算力。
 - **N3**：状态/情感/片状记忆接口接入；行为/情感/习惯训练；Phase 0 与新增评测；个人设备峰值/能耗测量。
 - **N4**：习惯路由、离线巩固与成长闭环；专家分页/量化/设备部署；再决定规模与是否全面替换 Adhara2 基座。
@@ -204,4 +204,4 @@
 3. 训练算力/数据来源（纯自产语料 vs 自建合成/标注管道；不用外部模型基座）；
 4. 专家粒度（每层/隔层、专家大小、共享专家大小、k/组路由）；
 5. 情感核心与状态适配器放模型内还是宿主侧：建议先宿主→轻量适配→训练内化；
-6. 安全外部门控的部署边界与审计责任（不属于 Natlife 人格/情感核心）。
+6. 通用聊天模型不做安全限制/拒答/权限门控（用户明确指示）；相关安全/权限能力不在本项目范围。

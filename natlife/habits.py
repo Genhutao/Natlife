@@ -8,8 +8,8 @@ A3 acceptance prototype:
 - fast path is chosen only when P/A are healthy and no conflict/novelty/uncertainty/
   HCE/confusion/context-shift/outcome-anomaly signal demands verification or
   deliberation;
-- safety/permissions are an external gate: permission_ok=False blocks even a
-  perfectly matching habit;
+- no content safety/refusal gate is applied here (Natlife is a general chat
+  model; safety restrictions are out of scope per the user's direction);
 - habits can fail, be retired, expired, reset, and rolled back.
 
 This module does not implement a full deliberative planner; it returns a
@@ -123,7 +123,7 @@ class Habit:
 
 @dataclass
 class HabitDecision:
-    mode: str                      # habit | deliberate | verify | clarify | blocked
+    mode: str                      # habit | deliberate | verify | clarify
     reason: str
     habit: dict[str, Any] | None
     expert_ids: list[int]
@@ -418,7 +418,7 @@ class HabitLibrary:
 
 
 class HabitArbiter:
-    """Fast habit vs deliberate/verify/clarify/blocked arbitration."""
+    """Fast habit vs deliberate/verify/clarify arbitration."""
 
     def __init__(self, library: HabitLibrary, *, min_p: float = 0.7, min_a: float = 0.3,
                  max_uncertainty: float = 0.35, max_hce: float = 0.4,
@@ -437,7 +437,7 @@ class HabitArbiter:
     @staticmethod
     def _signals(signals: dict[str, Any] | None) -> dict[str, Any]:
         sig = {
-            "permission_ok": True, "uncertainty": 0.0, "hce": 0.0, "confusion": 0.0,
+            "uncertainty": 0.0, "hce": 0.0, "confusion": 0.0,
             "novelty": 0.0, "conflict": False, "context_shift": False,
             "outcome_anomaly": False, "p_override": None, "a_override": None,
         }
@@ -448,8 +448,6 @@ class HabitArbiter:
                signals: dict[str, Any] | None = None,
                now: str | datetime | None = None) -> HabitDecision:
         sig = self._signals(signals)
-        if not sig["permission_ok"]:
-            return HabitDecision("blocked", "external_gate", None, [], "", 0.0, 0, sig)
         match = self.library.match(cues, scope=scope, now=now)
         habit = match["habit"]
         if habit is None:

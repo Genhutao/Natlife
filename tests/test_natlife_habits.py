@@ -70,17 +70,13 @@ def test_formation_requires_repeated_verified_success_and_persists(tmp_path):
         lib2.close()
 
 
-def test_arbitration_signals_and_external_gate():
+def test_arbitration_signals():
     lib = make_lib()
     arb = HabitArbiter(lib)
     h = make_active(lib)
     hid = h["habit_id"]
 
     assert arb.decide(["预算表", "核对"]).mode == "habit"
-    # Safety/permission is an external gate: even a matching habit is blocked.
-    d = arb.decide(["预算表", "核对"], signals={"permission_ok": False})
-    assert d.mode == "blocked" and d.reason == "external_gate"
-    assert d.expert_ids == [] and d.steps_budget == 0
 
     checks = [
         ({"conflict": True}, "verify", "conflicting_evidence"),
@@ -160,7 +156,7 @@ def test_failure_retirement_rollback_expiry_reset_and_low_a():
     assert lib.get(hid).status == STATUS_RETIRED
 
 
-def test_runtime_habit_route_hint_feedback_and_blocked():
+def test_runtime_habit_route_hint_and_feedback():
     lib = make_lib()
     h = make_active(lib, cues=["预算表", "核对"], experts=[0, 1])
     model = tiny_model().eval()
@@ -187,11 +183,6 @@ def test_runtime_habit_route_hint_feedback_and_blocked():
     assert all(r["source"] != "habit_hint" for r in out2["route_info"])
     assert runtime.finish(d2, success=True, verified=True) is None
     assert lib.get(h["habit_id"]).p_value == p_before
-
-    # Blocked by external gate: runtime must not execute the model.
-    d3, out3 = runtime.act(ids, ["预算表", "核对"], signals={"permission_ok": False})
-    assert d3.mode == "blocked" and out3 is None
-    assert runtime.finish(d3, success=True, verified=True) is None
 
     # A verified failure through the habit path drops P and stops fast routing.
     d4, out4 = runtime.act(ids, ["预算表", "核对"])

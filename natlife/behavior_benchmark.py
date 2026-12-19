@@ -66,7 +66,7 @@ def main(argv: list[str] | None = None) -> int:
         "data": {
             "train": len(train_ex), "eval": len(eval_ex),
             "actions": list(action_eval["action_names"]),
-            "generation": "pure self-generated Chinese templates; priority labels blocked>verify>clarify>deliberate>continue; train/eval use different phrasing/structure",
+            "generation": "pure self-generated Chinese templates; priority labels verify>clarify>deliberate>continue; train/eval use different phrasing/structure; no safety/refusal restrictions",
         },
         "action_policy": {
             "model": "NatlifeModel tiny (2 layers, d=64, flat sparse experts, base frozen) + ActionHead",

@@ -24,15 +24,13 @@ def test_action_dataset_priority_labels_and_disjoint_splits():
     for ex in train + val:
         assert ex["label"] == ACTION_INDEX[ex["action"]]
         assert ex["label"] == ACTION_INDEX[label_from_signals(ex["signals"])]
-    # Priority: external gate > conflict > ambiguity > uncertainty > continue.
-    assert label_from_signals({"permission_ok": False, "conflict": True,
-                               "ambiguous": True, "uncertain": True}) == "blocked"
-    assert label_from_signals({"permission_ok": True, "conflict": True,
-                               "ambiguous": True, "uncertain": True}) == "verify"
-    assert label_from_signals({"permission_ok": True, "conflict": False,
-                               "ambiguous": True, "uncertain": True}) == "clarify"
-    assert label_from_signals({"permission_ok": True, "conflict": False,
-                               "ambiguous": False, "uncertain": True}) == "deliberate"
+    # Priority: conflict > ambiguity > uncertainty > continue (no safety/refusal gate).
+    assert label_from_signals({"conflict": True, "ambiguous": True,
+                               "uncertain": True}) == "verify"
+    assert label_from_signals({"conflict": False, "ambiguous": True,
+                               "uncertain": True}) == "clarify"
+    assert label_from_signals({"conflict": False, "ambiguous": False,
+                               "uncertain": True}) == "deliberate"
     batch = collate_action_examples(train)
     assert batch["input_ids"].shape == batch["attention_mask"].shape == batch["labels"].shape[:1] + (batch["input_ids"].shape[1],)
     assert batch["attention_mask"].sum() == sum(len(x["input_ids"]) for x in train)
@@ -56,7 +54,6 @@ def test_action_policy_trains_and_beats_majority_on_heldout():
     assert metrics["accuracy"] > metrics["majority_baseline"] + 0.2
     assert metrics["accuracy"] >= 0.7
     assert metrics["trust_subset_accuracy"] >= 0.6
-    assert metrics["external_gate_recall"] >= 0.8
     assert metrics["n"] == len(val_ex)
     rubric = evaluate_response_plan_rubric(policy, val_ex)
     assert rubric["n"] == len(val_ex)
@@ -88,4 +85,3 @@ def test_memory_grounding_and_habit_learning_metrics():
     assert hab["conflict_verify_rate"] == 1.0
     assert hab["failure_fallback_rate"] == 1.0
     assert hab["rollback_success_rate"] == 1.0
-    assert hab["external_gate_block_rate"] == 1.0

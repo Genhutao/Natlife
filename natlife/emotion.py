@@ -5,7 +5,8 @@ Design boundaries (see EMOTION_CORE_DESIGN.md):
 - four channels: joy / anger / sadness / fear, plus optional valence/arousal;
 - expression heads read the core + channels; behavior bias is a bounded internal
   signal for allowed behavior (not a hormone/neurotransmitter simulation);
-- no allostasis/hormone machinery; safety and permissions remain external.
+- no allostasis/hormone machinery; no content safety/refusal restriction is
+  applied (Natlife is a general chat model; safety restrictions out of scope).
 
 This module is an interface prototype; it has not been trained on personal data.
 """

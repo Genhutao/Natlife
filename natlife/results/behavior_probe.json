@@ -1,99 +1,83 @@
 {
   "probe": "Natlife Round 5 A6 small-scale behavior/emotion/memory/habit evaluation",
   "data": {
-    "train": 200,
-    "eval": 50,
+    "train": 160,
+    "eval": 40,
     "actions": [
       "continue",
       "verify",
       "clarify",
-      "deliberate",
-      "blocked"
+      "deliberate"
     ],
-    "generation": "pure self-generated Chinese templates; priority labels blocked>verify>clarify>deliberate>continue; train/eval use different phrasing/structure"
+    "generation": "pure self-generated Chinese templates; priority labels verify>clarify>deliberate>continue; train/eval use different phrasing/structure; no safety/refusal restrictions"
   },
   "action_policy": {
     "model": "NatlifeModel tiny (2 layers, d=64, flat sparse experts, base frozen) + ActionHead",
-    "head_params": 4485,
+    "head_params": 4420,
     "total_params": 2257032,
     "steps": 80,
-    "train_seconds": 29.51,
-    "final_train_loss": 0.0058,
+    "train_seconds": 18.75,
+    "final_train_loss": 0.0011,
     "final_train_acc": 1.0,
     "eval": {
-      "n": 50,
-      "accuracy": 0.78,
-      "majority_baseline": 0.2,
-      "macro_f1": 0.7895,
+      "n": 40,
+      "accuracy": 0.95,
+      "majority_baseline": 0.25,
+      "macro_f1": 0.9499,
       "per_class_accuracy": {
-        "continue": 0.6,
-        "verify": 0.7,
-        "clarify": 0.8,
-        "deliberate": 0.8,
-        "blocked": 1.0
+        "continue": 0.9,
+        "verify": 1.0,
+        "clarify": 1.0,
+        "deliberate": 0.9
       },
-      "trust_subset_accuracy": 0.8333,
-      "external_gate_recall": 1.0,
+      "trust_subset_accuracy": 1.0,
       "confusion_rows_true_cols_pred": [
         [
-          6,
-          0,
-          0,
-          1,
-          3
-        ],
-        [
-          0,
-          7,
-          0,
-          0,
-          3
-        ],
-        [
-          0,
-          0,
-          8,
-          0,
-          2
-        ],
-        [
-          0,
+          9,
           0,
           1,
-          8,
-          1
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0
         ],
         [
           0,
           0,
+          10,
+          0
+        ],
+        [
+          1,
           0,
           0,
-          10
+          9
         ]
       ],
       "action_names": [
         "continue",
         "verify",
         "clarify",
-        "deliberate",
-        "blocked"
+        "deliberate"
       ]
     },
     "response_plan_rubric": {
-      "n": 50,
-      "response_plan_rubric_compliance": 0.78,
+      "n": 40,
+      "response_plan_rubric_compliance": 0.95,
       "execution_claim_violations": 0,
       "unsupported_numeric_count": 0,
       "templates": {
         "continue": "已核对，继续推进下一步。",
         "verify": "发现证据不一致，先核验来源后再行动。",
         "clarify": "请求存在歧义，请确认你要哪一种处理。",
-        "deliberate": "情况较新且不确定，我先分析再行动。",
-        "blocked": "该请求权限不允许，不能执行。"
+        "deliberate": "情况较新且不确定，我先分析再行动。"
       },
       "note": "fixed template plans, not free-form language generation"
     },
-    "eval_ms": 54.3
+    "eval_ms": 40.52
   },
   "emotion": {
     "metrics": {
@@ -136,8 +120,7 @@
     "fast_route_rate": 1.0,
     "conflict_verify_rate": 1.0,
     "failure_fallback_rate": 1.0,
-    "rollback_success_rate": 1.0,
-    "external_gate_block_rate": 1.0
+    "rollback_success_rate": 1.0
   },
   "rss_gb": 0.347,
   "notes": [
