@@ -56,13 +56,15 @@ class PatchMemoryBridge:
     """Bounded gist-first view of patch memory for model state conditioning."""
 
     def __init__(self, memory: PatchMemory, *, max_items: int = 3,
-                 max_chars: int = 400, feature_dim: int = 8) -> None:
+                 max_chars: int = 400, feature_dim: int = 8,
+                 safety_gate: Any | None = None) -> None:
         if feature_dim < 1:
             raise ValueError("feature_dim must be >= 1")
         self.memory = memory
         self.max_items = max(1, int(max_items))
         self.max_chars = max(32, int(max_chars))
         self.feature_dim = int(feature_dim)
+        self.safety_gate = safety_gate
 
     def build_packet(self, cues: Iterable[str] | str, *, scope: str = "personal",
                      goal: str = "", include_details: bool = False,
@@ -97,7 +99,7 @@ class PatchMemoryBridge:
                 if src not in source_refs:
                     source_refs.append(src)
         confidence_vals = [float(x.get("confidence", 0.0)) for x in selected]
-        return {
+        packet = {
             "query": query, "cues": cue_list, "goal": goal, "scope": scope,
             "gist": [x["text"] for x in gist_items][: self.max_items],
             "details": [x["text"] for x in detail_items][: self.max_items],
@@ -113,6 +115,9 @@ class PatchMemoryBridge:
             "include_details": bool(include_details),
             "feature_dim": self.feature_dim,
         }
+        if self.safety_gate is not None:
+            packet = self.safety_gate.filter_memory_packet(packet)
+        return packet
 
     def feature_vector(self, packet: dict[str, Any], dim: int | None = None) -> torch.Tensor:
         """Deterministic bounded feature vector from a memory packet.

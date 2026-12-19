@@ -19,11 +19,13 @@ module only bounds routing cost.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any
 
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from .paging import ExpertPager
 from .sparse_core import Expert
 
 
@@ -42,9 +44,11 @@ class NatlifeHierarchicalSparseConfig:
 
 
 class NatlifeHierarchicalSparseFFN(nn.Module):
-    def __init__(self, config: NatlifeHierarchicalSparseConfig | None = None) -> None:
+    def __init__(self, config: NatlifeHierarchicalSparseConfig | None = None, *,
+                 pager: ExpertPager | None = None) -> None:
         super().__init__()
         self.config = config or NatlifeHierarchicalSparseConfig()
+        self.pager = pager
         c = self.config
         if c.num_groups < 1 or c.group_size < 1 or c.top_groups < 1:
             raise ValueError("num_groups/group_size/top_groups must be >= 1")
@@ -74,6 +78,10 @@ class NatlifeHierarchicalSparseFFN(nn.Module):
         self.last_router_rows_read: int = 0
         self.last_selected_groups: list[int] = []
         self.last_candidates: list[int] = []
+        self.last_pager: dict[str, Any] | None = None
+        if self.pager is not None:
+            for i, expert in enumerate(self.experts):
+                self.pager.register(i, expert.state_dict())
 
     # -- capacity / mapping -------------------------------------------------
 
@@ -138,6 +146,8 @@ class NatlifeHierarchicalSparseFFN(nn.Module):
         new_expert = Expert(self.config.d_model, self.config.expert_hidden,
                             zero_output=zero_output)
         self.experts.append(new_expert)
+        if self.pager is not None:
+            self.pager.register(self.num_experts - 1, new_expert.state_dict())
         self.promoted_mask = torch.cat(
             [self.promoted_mask, torch.tensor([bool(promote)], dtype=torch.bool)]
         )
@@ -165,6 +175,7 @@ class NatlifeHierarchicalSparseFFN(nn.Module):
         self.last_router_rows_read = 0
         self.last_selected_groups = []
         self.last_candidates = []
+        self.last_pager = None
 
     def _valid_hint(self, route_hint) -> list[int]:
         out: list[int] = []
@@ -205,6 +216,8 @@ class NatlifeHierarchicalSparseFFN(nn.Module):
             logits = F.linear(flat, self.member_w[hint_ids], self.member_b[hint_ids])
             gates = F.softmax(logits, dim=-1)
             top_global = torch.tensor(hint_ids, dtype=torch.long).unsqueeze(0).expand(n_tokens, -1)
+            if self.pager is not None:
+                self.last_pager = self.pager.ensure_hot(hint_ids)
             for expert_id in hint_ids:
                 y = self.experts[expert_id](flat)
                 slot = hint_ids.index(expert_id)
@@ -229,6 +242,9 @@ class NatlifeHierarchicalSparseFFN(nn.Module):
             gates = F.softmax(top_vals, dim=-1)
             top_global = cand_t[top_local]
             router_rows_read = len(active_groups) + len(candidates)
+            if self.pager is not None:
+                selected_ids = sorted(set(top_global.reshape(-1).tolist()))
+                self.last_pager = self.pager.ensure_hot(selected_ids)
 
             for expert_id in candidates:
                 mask = top_global == expert_id

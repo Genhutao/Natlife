@@ -1,0 +1,82 @@
+{
+  "probe": "Natlife A8 cost/device probe",
+  "tiny_measured": {
+    "reps": 20,
+    "threads": 8,
+    "model": "Natlife tiny (2 layers, d=64, G=4/S=4, 8 promoted/16 capacity, state_dim=24)",
+    "total_params": 294312,
+    "active_params_router": 143376,
+    "active_params_habit": 142596,
+    "forward_ms": {
+      "mean": 3.854,
+      "p50": 4.136,
+      "p95": 5.283
+    },
+    "cpu_seconds_mean": 0.020313,
+    "energy_proxy": {
+      "assume_15w_mj": 0.305,
+      "assume_45w_mj": 0.914,
+      "assumption": "CPU process time * assumed package watts; not measured"
+    },
+    "habit_cache_ms": {
+      "miss_mean": 2.656,
+      "hit_mean": 2.657
+    },
+    "memory": {
+      "rss_gb": 0.298,
+      "peak_rss_gb": 0.298
+    }
+  },
+  "target_personal_v0_analytical": {
+    "config": {
+      "name": "personal-v0-analytical",
+      "vocab_size": 32768,
+      "d_model": 512,
+      "n_heads": 8,
+      "n_kv_heads": 2,
+      "n_layers": 8,
+      "top_k": 2,
+      "num_groups": 8,
+      "group_size": 8,
+      "top_groups": 1,
+      "initial_experts": 16,
+      "expert_hidden": 1536,
+      "shared_hidden": 512,
+      "state_dim": 24,
+      "state_adapter_hidden": 64,
+      "tie_embeddings": true
+    },
+    "capacity_experts": 64,
+    "initial_experts": 16,
+    "k_bound": 2,
+    "core_params": 26765376,
+    "active_expert_params": 25198592,
+    "active_router_params": 65664,
+    "total_params_initial": 228649600,
+    "total_params_capacity": 833415808,
+    "active_params": 52029632,
+    "active_ratio_initial": 0.2276,
+    "active_ratio_capacity": 0.0624,
+    "memory_fp32_gb": {
+      "initial": 0.915,
+      "capacity": 3.334,
+      "active": 0.208
+    },
+    "memory_bf16_gb": {
+      "initial": 0.457,
+      "capacity": 1.667,
+      "active": 0.104
+    },
+    "note": "analytical estimate for untrained architecture; not a measured device result"
+  },
+  "a6_reference": {
+    "train_seconds": 29.51,
+    "eval_ms": 54.3,
+    "rss_gb": 0.347
+  },
+  "notes": [
+    "tiny timings/RSS measured on this CPU machine; target personal-v0 is analytical only",
+    "energy is a CPU-time*assumed-watts proxy, not hardware power measurement",
+    "device peak memory/energy and real-scale latency remain R3/R1 resource-gated"
+  ]
+}

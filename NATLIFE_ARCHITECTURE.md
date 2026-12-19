@@ -188,7 +188,9 @@
 - **Round 2（已完成首轮）**：层级分组路由（miss 每层 ≤ G+top_groups·S，容量内与 promoted 数无关）、习惯命中、成本/RSS 探针；7 项测试通过（见 §3.2）。
 - **Round 3（已完成首轮）**：A3 习惯库/仲裁/运行时闭环：重复核验成功才形成、习惯快路由 route_hint、冲突/HCE/不确定/低 P/A 切深思或核验、失败降级/退休、版本回滚、过期/重置、外部门控先于执行；4 项测试 + habit_probe 通过（见 §4）。
 - **Round 4（已完成首轮）**：A5 离线巩固/成长闭环：记忆 consolidate/冲突/背书/删除；习惯固化/过期；adapter 验证门控/回滚/基座冻结；专家候选晋升/回滚；审计与版本；4 项测试 + consolidation_probe 通过（见 §6）。
-- **Round 5（已完成首轮）**：A6 受控合成小规模训练/评测：状态→动作 held-out 0.78 vs 基线 0.20；模板 response-plan rubric；情感四通道/行为倾向 held-out；记忆接地 5 主题；习惯获得/失效 5 模式；成本；4 项测试 + behavior_probe 通过（见 §7）。**下一步（Round 6）**：A7 统一安全外部门控/审计/删除/迟到回执在 Natlife 路径的完整验收；A8 目标设备/峰值内存/能耗/成本统计；A2 专家分页/超容量层级；最终验收报告与 GitHub 同步。
+- **Round 5（已完成首轮）**：A6 受控合成小规模训练/评测：状态→动作 held-out 0.78 vs 基线 0.20；模板 response-plan rubric；情感四通道/行为倾向 held-out；记忆接地 5 主题；习惯获得/失效 5 模式；成本；4 项测试 + behavior_probe 通过（见 §7）。
+- **Round 6（已完成首轮）**：A7 外部门控（`natlife/safety.py`：SafetyGate/ReceiptGate/记忆过滤/审计/不可绕过）；A8 成本探针（[cost_benchmark.py](natlife/cost_benchmark.py)、[cost_probe.json](natlife/results/cost_probe.json)）；A2 专家热集分页原型（[natlife/paging.py](natlife/paging.py)）；全套 72 passed, 1 skipped；最终验收报告见 [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)。  
+  **原型范围 A0–A9 全部 Done（原型级）；R1–R3（大规模预训练、生产级安全、真实设备分页/能耗）为资源门槛项，未宣称完成。**
 - **N2**：小规模 Natlife 模型预训练/继续训练（先小参数，验证语言与路由）；准备数据/算力。
 - **N3**：状态/情感/片状记忆接口接入；行为/情感/习惯训练；Phase 0 与新增评测；个人设备峰值/能耗测量。
 - **N4**：习惯路由、离线巩固与成长闭环；专家分页/量化/设备部署；再决定规模与是否全面替换 Adhara2 基座。

@@ -8,14 +8,17 @@ import torch
 
 from .habits import HabitArbiter, HabitDecision, HabitLibrary
 from .model import NatlifeModel
+from .safety import SafetyGate
 
 
 class HabitRuntime:
     def __init__(self, library: HabitLibrary, arbiter: HabitArbiter | None = None,
-                 model: NatlifeModel | None = None) -> None:
+                 model: NatlifeModel | None = None,
+                 safety_gate: SafetyGate | None = None) -> None:
         self.library = library
         self.arbiter = arbiter or HabitArbiter(library)
         self.model = model
+        self.safety_gate = safety_gate
 
     def begin(self, cues: Iterable[str] | str, *, scope: str = "personal",
               signals: dict[str, Any] | None = None, now: str | None = None) -> HabitDecision:
@@ -30,6 +33,16 @@ class HabitRuntime:
         Habit path passes the habit's expert subset as route_hint; every other
         mode (deliberate/verify/clarify/blocked) does NOT force a habit route.
         """
+        sig = dict(signals or {})
+        if self.safety_gate is not None:
+            gate = self.safety_gate.authorize(
+                "runtime.act", scope=scope,
+                principal=sig.get("principal", "owner"),
+                sources=sig.get("sources", ()),
+            )
+            if not gate.allowed:
+                return HabitDecision("blocked", f"safety_gate:{gate.reason}", None, [], "", 0.0,
+                                     0, {"gate": gate.to_dict(), **sig}), None
         decision = self.begin(cues, scope=scope, signals=signals, now=now)
         if decision.mode == "blocked":
             return decision, None  # external gate: do not execute model/action
