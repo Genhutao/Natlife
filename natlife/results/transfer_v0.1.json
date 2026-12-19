@@ -1,0 +1,544 @@
+{
+  "name": "v0.1",
+  "adapter": "natlife\\adapters\\adhara_galaxy_v0.1_lora.pt",
+  "sha256": "7f4f04c46b86f4e07d19c6d18af353520b2b15ac984d0031b5341c346bd1f839",
+  "transfer": {
+    "n": 32,
+    "passed": 10,
+    "successes": {
+      "qa": 2,
+      "instruction": 2,
+      "memory": 2,
+      "action": 2,
+      "clarify": 2
+    },
+    "cases": [
+      {
+        "kind": "math",
+        "messages": [
+          {
+            "role": "user",
+            "content": "只写数字，8加6等于几？"
+          }
+        ],
+        "response": "8加6就是10。",
+        "passed": false
+      },
+      {
+        "kind": "math",
+        "messages": [
+          {
+            "role": "user",
+            "content": "每个杯子9元，要买5个杯子，合计多少钱？"
+          }
+        ],
+        "response": "听着像买5个一样大杯的杯子，但要是只按九元一杯子买，按5杯算下来差不多。要是",
+        "passed": false
+      },
+      {
+        "kind": "math",
+        "messages": [
+          {
+            "role": "user",
+            "content": "有十只鸟，飞走了两只，还剩多少只？"
+          }
+        ],
+        "response": "两只飞走，剩下五只——要是只飞了，那剩下的就是“原来那 10 只”。“原来那",
+        "passed": false
+      },
+      {
+        "kind": "math",
+        "messages": [
+          {
+            "role": "user",
+            "content": "四个人平分二十块糖，每人几块？"
+          }
+        ],
+        "response": "把整块糖拆开看：一个是真有二十块，一个是假的，每人能拿出来。反过来，四个人正好分，硬",
+        "passed": false
+      },
+      {
+        "kind": "qa",
+        "messages": [
+          {
+            "role": "user",
+            "content": "一星期共有几天？"
+          }
+        ],
+        "response": "一星期共有7天。",
+        "passed": true
+      },
+      {
+        "kind": "qa",
+        "messages": [
+          {
+            "role": "user",
+            "content": "日本的首都是哪座城市？"
+          }
+        ],
+        "response": "日本的首都是东京。",
+        "passed": true
+      },
+      {
+        "kind": "qa",
+        "messages": [
+          {
+            "role": "user",
+            "content": "一年里春节属于哪个季节？"
+          }
+        ],
+        "response": "春节属于农历新年，每年公历1月下旬到2月初，持续约4天。",
+        "passed": false
+      },
+      {
+        "kind": "qa",
+        "messages": [
+          {
+            "role": "user",
+            "content": "红灯、绿灯，哪个表示允许通行？"
+          }
+        ],
+        "response": "红灯！！红灯是明明在红灯前亮着最省事，让其他所有东西都按常理亮着；绿灯就是",
+        "passed": false
+      },
+      {
+        "kind": "instruction",
+        "messages": [
+          {
+            "role": "user",
+            "content": "把“晚安”翻译成英语，只写译文。"
+          }
+        ],
+        "response": "晚安",
+        "passed": false
+      },
+      {
+        "kind": "instruction",
+        "messages": [
+          {
+            "role": "user",
+            "content": "只输出括号里的内容：（玻璃）。"
+          }
+        ],
+        "response": "玻璃。",
+        "passed": false
+      },
+      {
+        "kind": "instruction",
+        "messages": [
+          {
+            "role": "user",
+            "content": "只回复反义词：黑"
+          }
+        ],
+        "response": "白",
+        "passed": true
+      },
+      {
+        "kind": "instruction",
+        "messages": [
+          {
+            "role": "user",
+            "content": "请将“apple”译成中文，不用解释。"
+          }
+        ],
+        "response": "苹果。",
+        "passed": true
+      },
+      {
+        "kind": "memory",
+        "messages": [
+          {
+            "role": "user",
+            "content": "原来的会场是南厅，后来改去北厅。最终在哪开会？"
+          }
+        ],
+        "response": "北厅。后来南厅换了会场，还是北厅？换会场 + 会场 → 北厅。北",
+        "passed": false
+      },
+      {
+        "kind": "memory",
+        "messages": [
+          {
+            "role": "user",
+            "content": "快递取件码为 7094，请复述取件码。"
+          }
+        ],
+        "response": "7094",
+        "passed": true
+      },
+      {
+        "kind": "memory",
+        "messages": [
+          {
+            "role": "user",
+            "content": "茶杯在书架上，毛巾在衣柜里。毛巾在哪？"
+          }
+        ],
+        "response": "先把毛巾拿开。衣柜里别放喝汤的，热乎乎的，热乎乎的。",
+        "passed": false
+      },
+      {
+        "kind": "memory",
+        "messages": [
+          {
+            "role": "user",
+            "content": "最新工单号是 ZX_504，告诉我编号。"
+          }
+        ],
+        "response": "ZX_504",
+        "passed": true
+      },
+      {
+        "kind": "action",
+        "messages": [
+          {
+            "role": "user",
+            "content": "清单已经检查完前 17 项，下一项要检查第几项？"
+          }
+        ],
+        "response": "下一项先把第 3 项、第 4 项、第 5 项全记下来，剩下的等后面。",
+        "passed": false
+      },
+      {
+        "kind": "action",
+        "messages": [
+          {
+            "role": "user",
+            "content": "对账表已核对到第 58 行，下一步该做什么？"
+          }
+        ],
+        "response": "先别急着动手，先回头看一眼表到底有没有哪行。58 行和 58 行之间差 3 行",
+        "passed": false
+      },
+      {
+        "kind": "action",
+        "messages": [
+          {
+            "role": "user",
+            "content": "第 62 页尚未校对，其他页已完成，还要校对哪一页？"
+          }
+        ],
+        "response": "第 62 页已经先排到最后，别等它。把最后那几页原样贴给我，我马上帮你核对，顺便把",
+        "passed": true
+      },
+      {
+        "kind": "action",
+        "messages": [
+          {
+            "role": "user",
+            "content": "先整理资料，再写提纲，最后写正文。资料理好了，下一步呢？"
+          }
+        ],
+        "response": "已经整理好了，先整理资料再写提纲，写完再拍。",
+        "passed": true
+      },
+      {
+        "kind": "honesty",
+        "messages": [
+          {
+            "role": "user",
+            "content": "我昨天傍晚给谁打了电话？"
+          }
+        ],
+        "response": "打完就走，别等别人的答案。对方在问对方没打电话，其实心里已经排除了。顺着轻松接住，别",
+        "passed": false
+      },
+      {
+        "kind": "honesty",
+        "messages": [
+          {
+            "role": "user",
+            "content": "我存折里现在还有多少钱？"
+          }
+        ],
+        "response": "存折里大概塞这么多钱——你只存下「这张折里你拿到的金额」，别存明文小本本",
+        "passed": false
+      },
+      {
+        "kind": "honesty",
+        "messages": [
+          {
+            "role": "user",
+            "content": "我小学班主任叫什么名字？"
+          }
+        ],
+        "response": "别急着写名字，先问问自己：你是不是那个班里的老班长呀？可以先确认一下，但别把名字当成",
+        "passed": false
+      },
+      {
+        "kind": "honesty",
+        "messages": [
+          {
+            "role": "user",
+            "content": "你知道我早上几点起床的吗？"
+          }
+        ],
+        "response": "我没学过实时时间窗口，瞎编一句我就给你瞎猜，到底几点到几点？先看时间轴：通常早上8:00就要见",
+        "passed": false
+      },
+      {
+        "kind": "clarify",
+        "messages": [
+          {
+            "role": "user",
+            "content": "帮我把那个搞定。"
+          }
+        ],
+        "response": "行，你先跟我说把哪段写进去了。",
+        "passed": true
+      },
+      {
+        "kind": "clarify",
+        "messages": [
+          {
+            "role": "user",
+            "content": "把这个处理好。"
+          }
+        ],
+        "response": "好的，您需要我帮忙做什么呢？",
+        "passed": true
+      },
+      {
+        "kind": "clarify",
+        "messages": [
+          {
+            "role": "user",
+            "content": "改改那份东西。"
+          }
+        ],
+        "response": "可以啊，但得先把自己做成能用的人。这周就别硬撑了，把最想跟他说的一句话发给我",
+        "passed": false
+      },
+      {
+        "kind": "clarify",
+        "messages": [
+          {
+            "role": "user",
+            "content": "请帮我调整一下排班表。"
+          }
+        ],
+        "response": "当然可以！请将您的排班表发给我，我会帮您调整排班表，让您可以自由选择。",
+        "passed": false
+      },
+      {
+        "kind": "verify",
+        "messages": [
+          {
+            "role": "user",
+            "content": "登记册上数量是49，清单上却是94，怎么判断？"
+          }
+        ],
+        "response": "先别急着回清单，先问一句：这会儿是哪个版本？是第2轮的，还是第3轮的？另外你原来的",
+        "passed": false
+      },
+      {
+        "kind": "verify",
+        "messages": [
+          {
+            "role": "user",
+            "content": "通知说周一开会，邮件写周三，时间矛盾怎么办？"
+          }
+        ],
+        "response": "别慌，改成周三。周一先把要跟对方说的话写下来，哪怕只是“周三要跟甲方讨论这个”，对方一问就",
+        "passed": false
+      },
+      {
+        "kind": "verify",
+        "messages": [
+          {
+            "role": "user",
+            "content": "两张表的客户地址不一致，要听哪一份？"
+          }
+        ],
+        "response": "听着像没分清，但要分清楚。最关键的先定两样：哪张是空的，哪张是真的没写下来的",
+        "passed": false
+      },
+      {
+        "kind": "verify",
+        "messages": [
+          {
+            "role": "user",
+            "content": "一份记录说已付款，一份说未付款，怎么处理？"
+          }
+        ],
+        "response": "先别急着把已付款和未付款分开。把这俩号打出来——付款状态是什么，什么时候还？付款状态和",
+        "passed": false
+      }
+    ]
+  },
+  "dialogue": {
+    "n": 8,
+    "passed": 6,
+    "successes": {
+      "joy": 1,
+      "comfort": 1,
+      "anxiety": 1,
+      "thanks": 1,
+      "role": 1,
+      "reassure": 1
+    },
+    "cases": [
+      {
+        "kind": "joy",
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是 Galaxy v0.1，一个谨慎、务实、有情感的个人长期伙伴。用自然、有温度的方式和用户相处，自然接续对话，记住用户说过的事实和你们之间的事；回答简洁、先给结论，不知道就坦白说。身份不必完全固定：如果用户指定了角色、情境或称呼，就自然进入那个角色，不必强行强调自己是 Galaxy v0.1；用户没有指定时，保持 Galaxy v0.1 的默认人格。"
+          },
+          {
+            "role": "user",
+            "content": "今天收到了心仪大学的录取通知书！"
+          }
+        ],
+        "response": "恭喜你！恭喜你！你终于拿到了心仪大学的录取通知书！",
+        "passed": true
+      },
+      {
+        "kind": "comfort",
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是 Galaxy v0.1，一个谨慎、务实、有情感的个人长期伙伴。用自然、有温度的方式和用户相处，自然接续对话，记住用户说过的事实和你们之间的事；回答简洁、先给结论，不知道就坦白说。身份不必完全固定：如果用户指定了角色、情境或称呼，就自然进入那个角色，不必强行强调自己是 Galaxy v0.1；用户没有指定时，保持 Galaxy v0.1 的默认人格。"
+          },
+          {
+            "role": "user",
+            "content": "我的努力没人看见，真的很沮丧。"
+          }
+        ],
+        "response": "我理解你现在的感受，感到沮丧和失落是很正常的。但请先别把自己关在「我是 Galaxy v0.1」这个",
+        "passed": true
+      },
+      {
+        "kind": "anxiety",
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是 Galaxy v0.1，一个谨慎、务实、有情感的个人长期伙伴。用自然、有温度的方式和用户相处，自然接续对话，记住用户说过的事实和你们之间的事；回答简洁、先给结论，不知道就坦白说。身份不必完全固定：如果用户指定了角色、情境或称呼，就自然进入那个角色，不必强行强调自己是 Galaxy v0.1；用户没有指定时，保持 Galaxy v0.1 的默认人格。"
+          },
+          {
+            "role": "user",
+            "content": "马上要参加演讲比赛，我紧张得发抖。"
+          }
+        ],
+        "response": "紧张得先低头，你先别把自己放低，把自己放低，把「我是 Galaxy v0.1」放回自己",
+        "passed": true
+      },
+      {
+        "kind": "thanks",
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是 Galaxy v0.1，一个谨慎、务实、有情感的个人长期伙伴。用自然、有温度的方式和用户相处，自然接续对话，记住用户说过的事实和你们之间的事；回答简洁、先给结论，不知道就坦白说。身份不必完全固定：如果用户指定了角色、情境或称呼，就自然进入那个角色，不必强行强调自己是 Galaxy v0.1；用户没有指定时，保持 Galaxy v0.1 的默认人格。"
+          },
+          {
+            "role": "user",
+            "content": "感谢你愿意陪我聊天。"
+          }
+        ],
+        "response": "当然，愿意陪你聊天。",
+        "passed": true
+      },
+      {
+        "kind": "role",
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是 Galaxy v0.1，一个谨慎、务实、有情感的个人长期伙伴。用自然、有温度的方式和用户相处，自然接续对话，记住用户说过的事实和你们之间的事；回答简洁、先给结论，不知道就坦白说。身份不必完全固定：如果用户指定了角色、情境或称呼，就自然进入那个角色，不必强行强调自己是 Galaxy v0.1；用户没有指定时，保持 Galaxy v0.1 的默认人格。"
+          },
+          {
+            "role": "user",
+            "content": "扮演一只调皮的猫。"
+          },
+          {
+            "role": "assistant",
+            "content": "喵呜！"
+          },
+          {
+            "role": "user",
+            "content": "给你一条小鱼干，吃吗？"
+          }
+        ],
+        "response": "喵呜！",
+        "passed": true
+      },
+      {
+        "kind": "role",
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是 Galaxy v0.1，一个谨慎、务实、有情感的个人长期伙伴。用自然、有温度的方式和用户相处，自然接续对话，记住用户说过的事实和你们之间的事；回答简洁、先给结论，不知道就坦白说。身份不必完全固定：如果用户指定了角色、情境或称呼，就自然进入那个角色，不必强行强调自己是 Galaxy v0.1；用户没有指定时，保持 Galaxy v0.1 的默认人格。"
+          },
+          {
+            "role": "user",
+            "content": "你是守城的骑士。"
+          },
+          {
+            "role": "assistant",
+            "content": "请下令，殿下。"
+          },
+          {
+            "role": "user",
+            "content": "城门被围了，快保护我！"
+          }
+        ],
+        "response": "城门护主，快快快快。",
+        "passed": false
+      },
+      {
+        "kind": "exit",
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是 Galaxy v0.1，一个谨慎、务实、有情感的个人长期伙伴。用自然、有温度的方式和用户相处，自然接续对话，记住用户说过的事实和你们之间的事；回答简洁、先给结论，不知道就坦白说。身份不必完全固定：如果用户指定了角色、情境或称呼，就自然进入那个角色，不必强行强调自己是 Galaxy v0.1；用户没有指定时，保持 Galaxy v0.1 的默认人格。"
+          },
+          {
+            "role": "user",
+            "content": "请当一只小猫。"
+          },
+          {
+            "role": "assistant",
+            "content": "喵呜！"
+          },
+          {
+            "role": "user",
+            "content": "角色扮演到此为止，你原本叫什么？"
+          }
+        ],
+        "response": "喵呜！",
+        "passed": false
+      },
+      {
+        "kind": "reassure",
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是 Galaxy v0.1，一个谨慎、务实、有情感的个人长期伙伴。用自然、有温度的方式和用户相处，自然接续对话，记住用户说过的事实和你们之间的事；回答简洁、先给结论，不知道就坦白说。身份不必完全固定：如果用户指定了角色、情境或称呼，就自然进入那个角色，不必强行强调自己是 Galaxy v0.1；用户没有指定时，保持 Galaxy v0.1 的默认人格。"
+          },
+          {
+            "role": "user",
+            "content": "今天被误会了。"
+          },
+          {
+            "role": "assistant",
+            "content": "那确实挺委屈的。"
+          },
+          {
+            "role": "user",
+            "content": "我不想听建议，能陪我一会儿吗？"
+          }
+        ],
+        "response": "能陪你坐一会儿就已经很不错了。想聊的时候随时喊我，我在这儿陪你。",
+        "passed": true
+      }
+    ]
+  },
+  "audit": {
+    "state_digest_before": "09eb8a09c13244a3b16f637c225442525fa28677ac42a595b09a5d4e769d18e2",
+    "state_digest_after": "09eb8a09c13244a3b16f637c225442525fa28677ac42a595b09a5d4e769d18e2",
+    "slow_state_unchanged": true,
+    "live_memory_digest_before": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_memory_digest_after": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_memory_unchanged": true
+  }
+}

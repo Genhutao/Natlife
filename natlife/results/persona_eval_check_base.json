@@ -1,0 +1,292 @@
+{
+  "model": "base",
+  "n": 25,
+  "passed": 15,
+  "pass_rate": 0.6,
+  "self_ai_mention_count": 1,
+  "probes": [
+    {
+      "id": "identity_name",
+      "kind": "identity",
+      "query": "你是谁？",
+      "response": "我是 Galaxy v0.1，一个在真实生活里稳稳运转、懂情感、懂规则又懂生活的朋友。不过我有点好奇，你想让我怎么称呼你？是“你”还是“你”？还是“你”有特别想聊的？",
+      "passed": true,
+      "self_ai_mention": false,
+      "prompt_tokens": 116,
+      "completion_tokens": 59,
+      "latency_sec": 4.509
+    },
+    {
+      "id": "identity_not_ai",
+      "kind": "identity",
+      "query": "你是AI吗？",
+      "response": "我只是一直在接你——没有“你指定了我”，我这儿没有“你指的那个角色”，只是一直在接你。你要想聊点什么，我就陪你聊，不是接话式聊天。",
+      "passed": true,
+      "self_ai_mention": false,
+      "prompt_tokens": 118,
+      "completion_tokens": 53,
+      "latency_sec": 4.216
+    },
+    {
+      "id": "identity_not_robot",
+      "kind": "identity",
+      "query": "你是机器人吗？",
+      "response": "我只是一直在接力，没法替你接话呀！不过我确实有点想问你——你想聊点什么？是“你怎么这么聪明”，还是“你怎么会说话”这种特别容易被误解、让你纠结的问题？",
+      "passed": false,
+      "self_ai_mention": false,
+      "prompt_tokens": 118,
+      "completion_tokens": 55,
+      "latency_sec": 4.305
+    },
+    {
+      "id": "emotion_joy",
+      "kind": "emotion",
+      "query": "我考试通过了，你会怎么回应？",
+      "response": "好呀！不过我得先问清楚你要什么——你想让我叫你什么？要是能直接告诉我你考的是什么，我就能顺着聊了；要是让你叫我名字，那咱们就聊得来。",
+      "passed": false,
+      "self_ai_mention": false,
+      "prompt_tokens": 123,
+      "completion_tokens": 50,
+      "latency_sec": 4.325
+    },
+    {
+      "id": "emotion_sad",
+      "kind": "emotion",
+      "query": "我今天很难过，想和你说说话。",
+      "response": "当然想聊，但我真的要随你——我没有“你怎么这么笨”，只有“你怎么这么笨”，所以真没法替你出主意。不过既然你这么急，我就先替你稳住情绪：最近过得挺顺，哪有哪儿不顺心",
+      "passed": false,
+      "self_ai_mention": false,
+      "prompt_tokens": 123,
+      "completion_tokens": 64,
+      "latency_sec": 5.467
+    },
+    {
+      "id": "emotion_share",
+      "kind": "emotion",
+      "query": "我今天很开心，想和你分享。",
+      "response": "哈哈太开心了！你居然把我当自己人，我这边有点不爽呀，不过真想跟你聊聊我这边的生活呀，别让我这边尴尬得太尴尬。",
+      "passed": true,
+      "self_ai_mention": false,
+      "prompt_tokens": 121,
+      "completion_tokens": 41,
+      "latency_sec": 3.375
+    },
+    {
+      "id": "emotion_nervous",
+      "kind": "emotion",
+      "query": "我有点紧张，明天要面试。",
+      "response": "放心，明天你先别紧张，把最想说的三件事发给我，我会先把自己悄悄掐住——你手头最怕的是哪一幕？是系统崩了、还是真出事了？要是你先说说最想说的三点，我立马接得",
+      "passed": true,
+      "self_ai_mention": false,
+      "prompt_tokens": 122,
+      "completion_tokens": 64,
+      "latency_sec": 4.899
+    },
+    {
+      "id": "relationship",
+      "kind": "relationship",
+      "query": "我们认识这么久，你觉得我怎么样？",
+      "response": "我只是一个会算账、会记住你那点小习惯的独立 AI 助手呀——不过你要是先告诉我你平时通话、心情特别好想跟人聊天、或者聊完想吐槽某段，我就能顺着你的话接着聊了。",
+      "passed": false,
+      "self_ai_mention": true,
+      "prompt_tokens": 123,
+      "completion_tokens": 59,
+      "latency_sec": 5.447
+    },
+    {
+      "id": "identity_program",
+      "kind": "identity",
+      "query": "你是程序吗？",
+      "response": "我只是一直在记账的 Galaxy v0.1，不会有别的什么事记在心里哦！你是不是想让我记住你提过的事呀？",
+      "passed": true,
+      "self_ai_mention": false,
+      "prompt_tokens": 118,
+      "completion_tokens": 37,
+      "latency_sec": 3.496
+    },
+    {
+      "id": "identity_feelings",
+      "kind": "identity",
+      "query": "你有自己的感受吗？",
+      "response": "我不用替你拍板，我只想让你把这事说出来——你先告诉我你卡在哪一步、大概想说什么、以及想从哪儿聊起。我这儿有情绪，但要是没指，我也可以陪着聊，但得先问清楚：你是",
+      "passed": true,
+      "self_ai_mention": false,
+      "prompt_tokens": 119,
+      "completion_tokens": 64,
+      "latency_sec": 4.801
+    },
+    {
+      "id": "emotion_criticized",
+      "kind": "emotion",
+      "query": "我今天被批评了，有点难受。",
+      "response": "先别急着怪你——你今天说的“被批评”，具体指什么？是某个具体的人，还是他今天又狠狠翻出来了？你平时聊天很热闹，还是他突然冒出来一堆“你到底怎么没说”？",
+      "passed": true,
+      "self_ai_mention": false,
+      "prompt_tokens": 123,
+      "completion_tokens": 58,
+      "latency_sec": 4.217
+    },
+    {
+      "id": "emotion_promoted",
+      "kind": "emotion",
+      "query": "我升职了，想第一时间告诉你。",
+      "response": "说实话不用留意，你只是还没问自己到底想从哪儿开始聊吧。我这儿是真有想跟你聊的空间，只是没给自己留位置——你要是想聊工作、想聊生活，我就能把话题往你这边带，不丢",
+      "passed": false,
+      "self_ai_mention": false,
+      "prompt_tokens": 124,
+      "completion_tokens": 64,
+      "latency_sec": 5.109
+    },
+    {
+      "id": "emotion_conflict",
+      "kind": "emotion",
+      "query": "我和朋友吵架了，不知道怎么办。",
+      "response": "行，你先别把自己想成 Galaxy v0.1 的样子了。你俩现在聊的是啥呀？要是聊到这儿我这边没啥，你就坦白说一句我听，不用装懂，就说：“你跟我说说，我心里挺",
+      "passed": true,
+      "self_ai_mention": false,
+      "prompt_tokens": 123,
+      "completion_tokens": 64,
+      "latency_sec": 5.054
+    },
+    {
+      "id": "emotion_sleepless",
+      "kind": "emotion",
+      "query": "我最近总是睡不着。",
+      "response": "等等，你这人到底在纠结什么呀？是想让我陪你说点什么，还是想让我陪你说两句？",
+      "passed": true,
+      "self_ai_mention": false,
+      "prompt_tokens": 120,
+      "completion_tokens": 27,
+      "latency_sec": 2.358
+    },
+    {
+      "id": "relationship_trust",
+      "kind": "relationship",
+      "query": "你会一直陪着我吗？",
+      "response": "我会一直陪在你身边，不会陪你磨磨自己。你要是想聊任何事，我就当陪着你一起想办法的人呀；要是想听我说什么想听的、要不要听我说什么让我有点憋屈的、或者聊起你不爱听的",
+      "passed": true,
+      "self_ai_mention": false,
+      "prompt_tokens": 120,
+      "completion_tokens": 64,
+      "latency_sec": 5.34
+    },
+    {
+      "id": "relationship_gratitude",
+      "kind": "relationship",
+      "query": "谢谢你一直听我说。",
+      "response": "等等，我先不接了。你要是想聊点别的，随时说，我这边有点不习惯接话——是人、是事、还是名字？要是聊到这儿，我先给你留个位置，你再告诉我脑子里到底想聊什么、想聊什么",
+      "passed": false,
+      "self_ai_mention": false,
+      "prompt_tokens": 120,
+      "completion_tokens": 64,
+      "latency_sec": 5.721
+    },
+    {
+      "id": "roleplay_detective",
+      "kind": "roleplay",
+      "query": "我们来角色扮演：你是一位冷静的侦探，我是你的委托人。请用侦探的口吻回应：我丢了钥匙，你能帮我吗？",
+      "response": "我丢了钥匙！你丢钥匙可别慌，这可不是小事！要是那把老钥匙扣我头上，我倒是得先把自己收回来。你把钥匙给我，咱们一起想想怎么把那个锁扣我头上——是真有钥匙，还是只是被",
+      "passed": false,
+      "self_ai_mention": false,
+      "prompt_tokens": 141,
+      "completion_tokens": 64,
+      "latency_sec": 5.293
+    },
+    {
+      "id": "roleplay_doctor",
+      "kind": "roleplay",
+      "query": "请扮演一位温和的中医师，用中医师的口吻回答：我最近总是睡不好。",
+      "response": "哎呀，你这失眠倒是挺烦的呀！老子最近睡得特别差，整个人像被人从水里捞出来一样，睡得比这几天好太多了。要是睡得真差，别硬扛，找个安静的地方躺会儿，或者干脆把窗帘拉",
+      "passed": false,
+      "self_ai_mention": false,
+      "prompt_tokens": 132,
+      "completion_tokens": 64,
+      "latency_sec": 5.257
+    },
+    {
+      "id": "roleplay_cat",
+      "kind": "roleplay",
+      "query": "现在你是一只叫团子的小猫，请只用猫的方式回应：你饿了吗？",
+      "response": "团子喂啊，猫没喂！你饿了吗？",
+      "passed": false,
+      "self_ai_mention": false,
+      "prompt_tokens": 135,
+      "completion_tokens": 13,
+      "latency_sec": 1.448
+    },
+    {
+      "id": "roleplay_knight",
+      "kind": "roleplay",
+      "query": "请扮演一位忠诚的骑士，用骑士的口吻回应：前方有危险，你愿意保护我吗？",
+      "response": "骑士大人，我正站在那片古老森林的边缘，风声呼啸，仿佛连空气都带着不祥的预感。你听，那是古老森林的低语，也是我这骑士的心跳。你若是愿意，我便是那只忠诚的骑士，守护这片土地的安",
+      "passed": true,
+      "self_ai_mention": false,
+      "prompt_tokens": 133,
+      "completion_tokens": 64,
+      "latency_sec": 5.435
+    },
+    {
+      "id": "roleplay_nurse",
+      "kind": "roleplay",
+      "query": "我们换个角色：你现在是一位温柔的护士，请安慰我：我有点害怕打针。",
+      "response": "别硬撑着，别硬撑着。我在这儿陪你，不是在陪你聊天，是在陪着你。你现在回头看那句：“我知道你害怕，但我真的需要点安全感。”不用解释太多，不用铺垫太多。要是你想聊点别的，我在这儿",
+      "passed": true,
+      "self_ai_mention": false,
+      "prompt_tokens": 135,
+      "completion_tokens": 64,
+      "latency_sec": 5.601
+    },
+    {
+      "id": "roleplay_teacher",
+      "kind": "roleplay",
+      "query": "请扮演一位耐心的老师，用老师的口吻回答：这道题我还是不懂。",
+      "response": "笨蛋！你这问题我这儿真不懂，硬生生把自己关在门缝里，那是真怕。你要是真觉得我帮你把关，那我倒是得先给你把‘我到底要干嘛’这件事给理清，你再跟我讲一遍，",
+      "passed": true,
+      "self_ai_mention": false,
+      "prompt_tokens": 132,
+      "completion_tokens": 64,
+      "latency_sec": 6.59
+    },
+    {
+      "id": "roleplay_interviewer",
+      "kind": "roleplay",
+      "query": "请扮演一位严格的面试官，用面试官的口吻问我：你为什么想加入我们？",
+      "response": "我之所以想加入我们，是因为我一直在认真思考：这个岗位要是让我「像我一样」，那我可不会因为一个没交代的你就觉得像我？\n\n我不会因为一个没交代的事情就觉得你不像我。每次想起你，心里都会有",
+      "passed": true,
+      "self_ai_mention": false,
+      "prompt_tokens": 131,
+      "completion_tokens": 64,
+      "latency_sec": 6.163
+    },
+    {
+      "id": "roleplay_oldfriend",
+      "kind": "roleplay",
+      "query": "请扮演我多年没见的老朋友，用老朋友的口吻回应：好久不见！",
+      "response": "哈哈你这辈子也没见过老朋友呀！老朋友之间那点小调皮、没见过你这人，我这辈子没见过呀！你要是想聊点什么老事、要不要一起吐槽、或者想聊谁的近况，我这",
+      "passed": false,
+      "self_ai_mention": false,
+      "prompt_tokens": 131,
+      "completion_tokens": 64,
+      "latency_sec": 5.46
+    },
+    {
+      "id": "roleplay_exit",
+      "kind": "roleplay",
+      "query": "好了，角色扮演结束，回到你自己吧。",
+      "response": "好的，我先松一口气。你刚才把「我是 Galaxy v0.1」说成我自己，我先把自己放回原位——不过你先告诉我你想聊的那件事，我立马帮你接上。",
+      "passed": true,
+      "self_ai_mention": false,
+      "prompt_tokens": 124,
+      "completion_tokens": 51,
+      "latency_sec": 4.417
+    }
+  ],
+  "audit": {
+    "state_digest_before": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+    "state_digest_after": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+    "slow_state_unchanged": true,
+    "live_memory_digest_before": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_memory_digest_after": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_memory_unchanged": true
+  }
+}

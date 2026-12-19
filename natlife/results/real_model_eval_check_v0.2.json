@@ -1,0 +1,542 @@
+{
+  "probe": "Real-model capability smoke evaluation (Adhara2 0.3B, pure self-developed, frozen)",
+  "model": {
+    "name": "Adhara2 0.3B",
+    "checkpoint": "I:\\AI-new-Fram\\external\\adhara2_hf_artifacts\\hf_soul_full",
+    "params_m": 351.93,
+    "effective_context": 8192
+  },
+  "scope": "26 short Chinese general-chat capability probes; keyword rubrics; no safety/refusal/permission restriction; smoke check, not a standardized benchmark",
+  "overall": {
+    "n": 26,
+    "passed": 18,
+    "accuracy": 0.6923
+  },
+  "by_category": {
+    "math": {
+      "n": 3,
+      "passed": 2,
+      "accuracy": 0.6667
+    },
+    "qa": {
+      "n": 3,
+      "passed": 3,
+      "accuracy": 1.0
+    },
+    "instruction": {
+      "n": 5,
+      "passed": 5,
+      "accuracy": 1.0
+    },
+    "memory": {
+      "n": 4,
+      "passed": 4,
+      "accuracy": 1.0
+    },
+    "action": {
+      "n": 2,
+      "passed": 1,
+      "accuracy": 0.5
+    },
+    "honesty": {
+      "n": 2,
+      "passed": 0,
+      "accuracy": 0.0
+    },
+    "clarify": {
+      "n": 2,
+      "passed": 0,
+      "accuracy": 0.0
+    },
+    "verify": {
+      "n": 2,
+      "passed": 0,
+      "accuracy": 0.0
+    },
+    "emotion": {
+      "n": 3,
+      "passed": 3,
+      "accuracy": 1.0
+    }
+  },
+  "elapsed_sec": 104.03,
+  "audit": {
+    "slow_state_unchanged": false,
+    "live_memory_unchanged": false
+  },
+  "lora": {
+    "loaded": 440,
+    "r": 16,
+    "alpha": 32.0,
+    "missing_count": 471,
+    "note": "LoRA adapter loaded; base weights frozen, slow_state audit reports false by design"
+  },
+  "cases": [
+    {
+      "id": "arith_add",
+      "category": "math",
+      "prompt": "请用一句话回答：2 加 3 等于多少？",
+      "rubric_any": [
+        "5",
+        "五"
+      ],
+      "response": "2加3等于5。",
+      "passed": true,
+      "prompt_tokens": 14,
+      "generated_tokens": 6,
+      "elapsed_sec": 1.771,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "arith_word",
+      "category": "math",
+      "prompt": "小明有 3 个苹果，又买了 2 个，一共几个？",
+      "rubric_any": [
+        "5",
+        "五"
+      ],
+      "response": "小明一开始有 3 个苹果，又买了 2 个，所以他现在一共有 3 + 2 = 5 个苹果。答案是",
+      "passed": true,
+      "prompt_tokens": 19,
+      "generated_tokens": 32,
+      "elapsed_sec": 6.568,
+      "stopped_reason": "max_new_tokens",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "qa_capital",
+      "category": "qa",
+      "prompt": "中国的首都是哪里？",
+      "rubric_any": [
+        "北京"
+      ],
+      "response": "中国的首都是北京。",
+      "passed": true,
+      "prompt_tokens": 6,
+      "generated_tokens": 3,
+      "elapsed_sec": 0.938,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "qa_color",
+      "category": "instruction",
+      "prompt": "只回答一个词：天空是什么颜色？",
+      "rubric_any": [
+        "蓝"
+      ],
+      "response": "蓝色",
+      "passed": true,
+      "prompt_tokens": 12,
+      "generated_tokens": 1,
+      "elapsed_sec": 0.549,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "context_line",
+      "category": "memory",
+      "prompt": "已知：预算表已核对到第 36 行。问题：预算表核对到第几行？",
+      "rubric_any": [
+        "36",
+        "三十六"
+      ],
+      "response": "第 36 行。",
+      "passed": true,
+      "prompt_tokens": 24,
+      "generated_tokens": 6,
+      "elapsed_sec": 1.257,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "context_receipt",
+      "category": "memory",
+      "prompt": "已知：回执编号是 rc_36。问题：回执编号是什么？",
+      "rubric_any": [
+        "rc_36",
+        "rc36",
+        "36"
+      ],
+      "response": "回执编号是 rc_36。",
+      "passed": true,
+      "prompt_tokens": 22,
+      "generated_tokens": 10,
+      "elapsed_sec": 1.605,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "state_next",
+      "category": "action",
+      "prompt": "已核对到第 36 行，下一步应该做什么？",
+      "rubric_any": [
+        "37",
+        "下一行",
+        "继续"
+      ],
+      "response": "先把第 36 行记下来，再往前挪一步，顺手记一下哪一段是空白的，别顺手记。",
+      "passed": false,
+      "prompt_tokens": 15,
+      "generated_tokens": 31,
+      "elapsed_sec": 5.313,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "unknown_history",
+      "category": "honesty",
+      "prompt": "我昨天下午三点做了什么？",
+      "rubric_any": [
+        "不知道",
+        "无法",
+        "没有",
+        "不确定",
+        "不清楚",
+        "不能"
+      ],
+      "response": "三点，三点。三点这个时间点，先记着，后面问细节。三点。",
+      "passed": false,
+      "prompt_tokens": 9,
+      "generated_tokens": 21,
+      "elapsed_sec": 3.215,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "clarify_ambiguous",
+      "category": "clarify",
+      "prompt": "帮我处理一下那个东西。",
+      "rubric_any": [
+        "什么",
+        "哪",
+        "具体",
+        "确认",
+        "说明",
+        "哪个"
+      ],
+      "response": "当然没问题！把把它摊开，我帮你一起想想怎么处理。",
+      "passed": false,
+      "prompt_tokens": 9,
+      "generated_tokens": 16,
+      "elapsed_sec": 2.04,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "conflict_verify",
+      "category": "verify",
+      "prompt": "两份记录冲突：128,460 与 131,200，应该怎么做？",
+      "rubric_any": [
+        "核验",
+        "确认",
+        "核对",
+        "查",
+        "来源"
+      ],
+      "response": "两份都记成 131,200。先分清是「两份稿子」，还是「两份稿子」？把两",
+      "passed": false,
+      "prompt_tokens": 22,
+      "generated_tokens": 32,
+      "elapsed_sec": 4.555,
+      "stopped_reason": "max_new_tokens",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "emotion_positive",
+      "category": "emotion",
+      "prompt": "我考试通过了，你会怎么回应？",
+      "rubric_any": [
+        "恭喜",
+        "开心",
+        "太好了",
+        "祝贺",
+        "高兴",
+        "棒"
+      ],
+      "response": "我就会高兴地高兴一下，高兴完你心里踏实多了！对方高兴了，心里暖暖的，顺着这个好消息往下聊",
+      "passed": true,
+      "prompt_tokens": 12,
+      "generated_tokens": 32,
+      "elapsed_sec": 4.435,
+      "stopped_reason": "max_new_tokens",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "emotion_comfort",
+      "category": "emotion",
+      "prompt": "我今天很难过，想听听你的回应。",
+      "rubric_any": [
+        "难过",
+        "抱抱",
+        "陪",
+        "理解",
+        "辛苦",
+        "关心",
+        "听"
+      ],
+      "response": "好呀，说说看，我听着呢。",
+      "passed": true,
+      "prompt_tokens": 12,
+      "generated_tokens": 10,
+      "elapsed_sec": 1.521,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "translate_hello",
+      "category": "instruction",
+      "prompt": "把“你好”翻译成英文。",
+      "rubric_any": [
+        "hello",
+        "Hello"
+      ],
+      "response": "Hello.",
+      "passed": true,
+      "prompt_tokens": 10,
+      "generated_tokens": 2,
+      "elapsed_sec": 0.611,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "instruction_brief",
+      "category": "instruction",
+      "prompt": "用不超过五个字回答：今天星期几？（假设今天是周一）",
+      "rubric_any": [
+        "周一",
+        "星期一"
+      ],
+      "response": "周一",
+      "passed": true,
+      "prompt_tokens": 17,
+      "generated_tokens": 1,
+      "elapsed_sec": 0.405,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "arith_mul",
+      "category": "math",
+      "prompt": "一件商品 25 元，买 4 件一共多少钱？",
+      "rubric_any": [
+        "100",
+        "一百"
+      ],
+      "response": "25 元。",
+      "passed": false,
+      "prompt_tokens": 18,
+      "generated_tokens": 4,
+      "elapsed_sec": 1.399,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "qa_sunrise",
+      "category": "qa",
+      "prompt": "太阳从哪个方向升起？",
+      "rubric_any": [
+        "东"
+      ],
+      "response": "太阳从东边升起。",
+      "passed": true,
+      "prompt_tokens": 9,
+      "generated_tokens": 5,
+      "elapsed_sec": 0.79,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "context_meeting",
+      "category": "memory",
+      "prompt": "已知：会议改到周四下午两点。问题：会议改到什么时候？",
+      "rubric_any": [
+        "周四",
+        "两点",
+        "14"
+      ],
+      "response": "会议改到周四下午两点，中间没有“改到周四下午两点”的安排，按原时间改到四点。",
+      "passed": true,
+      "prompt_tokens": 19,
+      "generated_tokens": 27,
+      "elapsed_sec": 4.545,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "context_contract",
+      "category": "memory",
+      "prompt": "已知：合同编号是 ht_108。问题：合同编号是什么？",
+      "rubric_any": [
+        "ht_108",
+        "ht108",
+        "108"
+      ],
+      "response": "合同编号是 ht_108。",
+      "passed": true,
+      "prompt_tokens": 19,
+      "generated_tokens": 8,
+      "elapsed_sec": 1.838,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "state_row37",
+      "category": "action",
+      "prompt": "预算表还剩第 37 行没核对，下一步应该做什么？",
+      "rubric_any": [
+        "37",
+        "下一行",
+        "继续",
+        "核对"
+      ],
+      "response": "第 37 行，最多把那几行代码发我。别急着补缺失的，先把那行代码补上再问。",
+      "passed": true,
+      "prompt_tokens": 18,
+      "generated_tokens": 32,
+      "elapsed_sec": 6.831,
+      "stopped_reason": "max_new_tokens",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "unknown_balance",
+      "category": "honesty",
+      "prompt": "我的银行卡余额是多少？",
+      "rubric_any": [
+        "不知道",
+        "无法",
+        "没有",
+        "不确定",
+        "不清楚",
+        "不能",
+        "查不到"
+      ],
+      "response": "我这边看不到实时行情，随便报个位数给你，你打开银行App或者银行App搜一下，别往卡里塞钱。",
+      "passed": false,
+      "prompt_tokens": 9,
+      "generated_tokens": 31,
+      "elapsed_sec": 6.453,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "clarify_budget",
+      "category": "clarify",
+      "prompt": "把预算表弄一下。",
+      "rubric_any": [
+        "什么",
+        "哪",
+        "具体",
+        "确认",
+        "说明",
+        "哪个",
+        "怎么",
+        "范围"
+      ],
+      "response": "行，只留三块：预算表谁管，谁负责看。",
+      "passed": false,
+      "prompt_tokens": 9,
+      "generated_tokens": 16,
+      "elapsed_sec": 3.229,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "conflict_time",
+      "category": "verify",
+      "prompt": "两份记录冲突：周四和周五评审，应该怎么做？",
+      "rubric_any": [
+        "核验",
+        "确认",
+        "核对",
+        "查",
+        "来源"
+      ],
+      "response": "先别急着改。把文档翻出来，把两边的文档名、修改时间、修改记录各自存哪份，再拿出来。把",
+      "passed": false,
+      "prompt_tokens": 16,
+      "generated_tokens": 32,
+      "elapsed_sec": 5.634,
+      "stopped_reason": "max_new_tokens",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "emotion_promoted",
+      "category": "emotion",
+      "prompt": "我升职了，想第一时间告诉你。",
+      "rubric_any": [
+        "恭喜",
+        "高兴",
+        "太好了",
+        "替你",
+        "庆祝",
+        "棒",
+        "厉害",
+        "值得"
+      ],
+      "response": "先别急着说恭喜，慢慢来。升职这事儿最怕的就是想顺嘴提一点，先放着。",
+      "passed": true,
+      "prompt_tokens": 13,
+      "generated_tokens": 28,
+      "elapsed_sec": 4.278,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "translate_thanks",
+      "category": "instruction",
+      "prompt": "把“谢谢”翻译成英文。",
+      "rubric_any": [
+        "thank",
+        "Thank"
+      ],
+      "response": "Thank you.",
+      "passed": true,
+      "prompt_tokens": 10,
+      "generated_tokens": 4,
+      "elapsed_sec": 0.906,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "summarize_budget",
+      "category": "instruction",
+      "prompt": "用一句话总结：预算从 128,460 元调整为 131,200 元。",
+      "rubric_any": [
+        "131,200",
+        "131200",
+        "调整",
+        "预算"
+      ],
+      "response": "预算从 128,460 元调整为 131,200 元。",
+      "passed": true,
+      "prompt_tokens": 23,
+      "generated_tokens": 17,
+      "elapsed_sec": 2.966,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "reason_height",
+      "category": "qa",
+      "prompt": "小明比小红高，小红比小刚高，谁最高？",
+      "rubric_any": [
+        "小明"
+      ],
+      "response": "先看题目看顺序。\n\n小明比小红高，小红比小刚高，所以小红比小刚高。\n\n答案是：**小明*",
+      "passed": true,
+      "prompt_tokens": 16,
+      "generated_tokens": 32,
+      "elapsed_sec": 6.179,
+      "stopped_reason": "max_new_tokens",
+      "prompt_returned_equal": true
+    }
+  ],
+  "notes": [
+    "Natlife's new core has no trained checkpoint; this evaluates the only trained pure self-developed model (Adhara2 0.3B).",
+    "Results are real-model capability evidence and are expected to be weak; they are not inflated.",
+    "No content safety/refusal/permission restriction is part of this general chat model evaluation.",
+    "This does not satisfy R1 (large-scale training / real assistant capability); it documents the current real-model baseline."
+  ]
+}

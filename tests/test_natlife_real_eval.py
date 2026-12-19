@@ -6,7 +6,7 @@ from natlife.real_model_eval import CASES
 
 
 def test_real_model_eval_cases_are_well_formed_and_cover_capability_dimensions():
-    assert len(CASES) == 14
+    assert len(CASES) == 26
     ids = [c["id"] for c in CASES]
     assert len(ids) == len(set(ids))
     for c in CASES:

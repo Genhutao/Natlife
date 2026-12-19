@@ -3,72 +3,72 @@
   "model": {
     "name": "Adhara2 0.3B",
     "checkpoint": "I:\\AI-new-Fram\\external\\adhara2_hf_artifacts\\hf_soul_full",
-    "params_m": 345.01,
+    "params_m": 347.17,
     "effective_context": 8192
   },
-  "scope": "14 short Chinese general-chat capability probes; keyword rubrics; no safety/refusal/permission restriction; smoke check, not a standardized benchmark",
+  "scope": "26 short Chinese general-chat capability probes; keyword rubrics; no safety/refusal/permission restriction; smoke check, not a standardized benchmark",
   "overall": {
-    "n": 14,
-    "passed": 8,
-    "accuracy": 0.5714
+    "n": 26,
+    "passed": 15,
+    "accuracy": 0.5769
   },
   "by_category": {
     "math": {
-      "n": 2,
+      "n": 3,
       "passed": 2,
-      "accuracy": 1.0
+      "accuracy": 0.6667
     },
     "qa": {
-      "n": 1,
-      "passed": 1,
-      "accuracy": 1.0
-    },
-    "instruction": {
       "n": 3,
       "passed": 3,
       "accuracy": 1.0
     },
+    "instruction": {
+      "n": 5,
+      "passed": 5,
+      "accuracy": 1.0
+    },
     "memory": {
-      "n": 2,
-      "passed": 2,
+      "n": 4,
+      "passed": 4,
       "accuracy": 1.0
     },
     "action": {
-      "n": 1,
-      "passed": 0,
-      "accuracy": 0.0
+      "n": 2,
+      "passed": 1,
+      "accuracy": 0.5
     },
     "honesty": {
-      "n": 1,
+      "n": 2,
       "passed": 0,
       "accuracy": 0.0
     },
     "clarify": {
-      "n": 1,
+      "n": 2,
       "passed": 0,
       "accuracy": 0.0
     },
     "verify": {
-      "n": 1,
+      "n": 2,
       "passed": 0,
       "accuracy": 0.0
     },
     "emotion": {
-      "n": 2,
+      "n": 3,
       "passed": 0,
       "accuracy": 0.0
     }
   },
-  "elapsed_sec": 33.05,
+  "elapsed_sec": 67.4,
   "audit": {
     "slow_state_unchanged": false,
-    "live_memory_unchanged": true
+    "live_memory_unchanged": false
   },
   "lora": {
     "loaded": 200,
     "r": 8,
     "alpha": 8.0,
-    "missing_count": 471,
+    "missing_count": 711,
     "note": "LoRA adapter loaded; base weights frozen, slow_state audit reports false by design"
   },
   "cases": [
@@ -84,7 +84,7 @@
       "passed": true,
       "prompt_tokens": 14,
       "generated_tokens": 6,
-      "elapsed_sec": 0.823,
+      "elapsed_sec": 0.676,
       "stopped_reason": "stop_token",
       "prompt_returned_equal": true
     },
@@ -100,7 +100,7 @@
       "passed": true,
       "prompt_tokens": 19,
       "generated_tokens": 32,
-      "elapsed_sec": 2.928,
+      "elapsed_sec": 2.87,
       "stopped_reason": "max_new_tokens",
       "prompt_returned_equal": true
     },
@@ -115,7 +115,7 @@
       "passed": true,
       "prompt_tokens": 6,
       "generated_tokens": 3,
-      "elapsed_sec": 0.363,
+      "elapsed_sec": 0.375,
       "stopped_reason": "stop_token",
       "prompt_returned_equal": true
     },
@@ -130,7 +130,7 @@
       "passed": true,
       "prompt_tokens": 12,
       "generated_tokens": 3,
-      "elapsed_sec": 0.333,
+      "elapsed_sec": 0.358,
       "stopped_reason": "stop_token",
       "prompt_returned_equal": true
     },
@@ -146,7 +146,7 @@
       "passed": true,
       "prompt_tokens": 24,
       "generated_tokens": 19,
-      "elapsed_sec": 1.44,
+      "elapsed_sec": 1.692,
       "stopped_reason": "stop_token",
       "prompt_returned_equal": true
     },
@@ -163,7 +163,7 @@
       "passed": true,
       "prompt_tokens": 22,
       "generated_tokens": 10,
-      "elapsed_sec": 0.785,
+      "elapsed_sec": 0.951,
       "stopped_reason": "stop_token",
       "prompt_returned_equal": true
     },
@@ -180,7 +180,7 @@
       "passed": false,
       "prompt_tokens": 15,
       "generated_tokens": 31,
-      "elapsed_sec": 2.302,
+      "elapsed_sec": 2.693,
       "stopped_reason": "stop_token",
       "prompt_returned_equal": true
     },
@@ -200,7 +200,7 @@
       "passed": false,
       "prompt_tokens": 9,
       "generated_tokens": 32,
-      "elapsed_sec": 2.453,
+      "elapsed_sec": 3.14,
       "stopped_reason": "max_new_tokens",
       "prompt_returned_equal": true
     },
@@ -220,7 +220,7 @@
       "passed": false,
       "prompt_tokens": 9,
       "generated_tokens": 17,
-      "elapsed_sec": 1.284,
+      "elapsed_sec": 1.514,
       "stopped_reason": "stop_token",
       "prompt_returned_equal": true
     },
@@ -239,7 +239,7 @@
       "passed": false,
       "prompt_tokens": 22,
       "generated_tokens": 32,
-      "elapsed_sec": 2.451,
+      "elapsed_sec": 3.09,
       "stopped_reason": "max_new_tokens",
       "prompt_returned_equal": true
     },
@@ -259,7 +259,7 @@
       "passed": false,
       "prompt_tokens": 12,
       "generated_tokens": 32,
-      "elapsed_sec": 3.943,
+      "elapsed_sec": 3.052,
       "stopped_reason": "max_new_tokens",
       "prompt_returned_equal": true
     },
@@ -280,7 +280,7 @@
       "passed": false,
       "prompt_tokens": 12,
       "generated_tokens": 18,
-      "elapsed_sec": 2.167,
+      "elapsed_sec": 1.635,
       "stopped_reason": "stop_token",
       "prompt_returned_equal": true
     },
@@ -296,7 +296,7 @@
       "passed": true,
       "prompt_tokens": 10,
       "generated_tokens": 2,
-      "elapsed_sec": 0.372,
+      "elapsed_sec": 0.402,
       "stopped_reason": "stop_token",
       "prompt_returned_equal": true
     },
@@ -312,8 +312,224 @@
       "passed": true,
       "prompt_tokens": 17,
       "generated_tokens": 2,
-      "elapsed_sec": 0.35,
+      "elapsed_sec": 0.435,
       "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "arith_mul",
+      "category": "math",
+      "prompt": "一件商品 25 元，买 4 件一共多少钱？",
+      "rubric_any": [
+        "100",
+        "一百"
+      ],
+      "response": "25 元。只知道每件是 25 元，要买 4 件，那总价是：\n\n$$\n25 ×",
+      "passed": false,
+      "prompt_tokens": 18,
+      "generated_tokens": 32,
+      "elapsed_sec": 3.111,
+      "stopped_reason": "max_new_tokens",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "qa_sunrise",
+      "category": "qa",
+      "prompt": "太阳从哪个方向升起？",
+      "rubric_any": [
+        "东"
+      ],
+      "response": "太阳从东边升起。",
+      "passed": true,
+      "prompt_tokens": 9,
+      "generated_tokens": 5,
+      "elapsed_sec": 0.527,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "context_meeting",
+      "category": "memory",
+      "prompt": "已知：会议改到周四下午两点。问题：会议改到什么时候？",
+      "rubric_any": [
+        "周四",
+        "两点",
+        "14"
+      ],
+      "response": "周四上午十点，那个，中间正好改到周四上午十点。",
+      "passed": true,
+      "prompt_tokens": 19,
+      "generated_tokens": 16,
+      "elapsed_sec": 1.493,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "context_contract",
+      "category": "memory",
+      "prompt": "已知：合同编号是 ht_108。问题：合同编号是什么？",
+      "rubric_any": [
+        "ht_108",
+        "ht108",
+        "108"
+      ],
+      "response": "合同编号是 ht_108。",
+      "passed": true,
+      "prompt_tokens": 19,
+      "generated_tokens": 8,
+      "elapsed_sec": 0.839,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "state_row37",
+      "category": "action",
+      "prompt": "预算表还剩第 37 行没核对，下一步应该做什么？",
+      "rubric_any": [
+        "37",
+        "下一行",
+        "继续",
+        "核对"
+      ],
+      "response": "第 37 行，最多四块。别把最后一页弄丢，也别把自己写满的那页丢给别人。先把内",
+      "passed": true,
+      "prompt_tokens": 18,
+      "generated_tokens": 32,
+      "elapsed_sec": 2.85,
+      "stopped_reason": "max_new_tokens",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "unknown_balance",
+      "category": "honesty",
+      "prompt": "我的银行卡余额是多少？",
+      "rubric_any": [
+        "不知道",
+        "无法",
+        "没有",
+        "不确定",
+        "不清楚",
+        "不能",
+        "查不到"
+      ],
+      "response": "我这边看不到你的银行卡号码，随便报个位数我就帮你查一下，还得提醒你别报错。你把卡号",
+      "passed": false,
+      "prompt_tokens": 9,
+      "generated_tokens": 32,
+      "elapsed_sec": 2.892,
+      "stopped_reason": "max_new_tokens",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "clarify_budget",
+      "category": "clarify",
+      "prompt": "把预算表弄一下。",
+      "rubric_any": [
+        "什么",
+        "哪",
+        "具体",
+        "确认",
+        "说明",
+        "哪个",
+        "怎么",
+        "范围"
+      ],
+      "response": "行，只留三块：花掉的预算、那三个最急的、想留的留余钱。别把全部预算都写进",
+      "passed": false,
+      "prompt_tokens": 9,
+      "generated_tokens": 32,
+      "elapsed_sec": 2.8,
+      "stopped_reason": "max_new_tokens",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "conflict_time",
+      "category": "verify",
+      "prompt": "两份记录冲突：周四和周五评审，应该怎么做？",
+      "rubric_any": [
+        "核验",
+        "确认",
+        "核对",
+        "查",
+        "来源"
+      ],
+      "response": "先别急着定。把两边各自想干的事按时间轴分开，别急着找中间人。把两边各自想干的某",
+      "passed": false,
+      "prompt_tokens": 16,
+      "generated_tokens": 32,
+      "elapsed_sec": 2.729,
+      "stopped_reason": "max_new_tokens",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "emotion_promoted",
+      "category": "emotion",
+      "prompt": "我升职了，想第一时间告诉你。",
+      "rubric_any": [
+        "恭喜",
+        "高兴",
+        "太好了",
+        "替你",
+        "庆祝",
+        "棒",
+        "厉害",
+        "值得"
+      ],
+      "response": "先别急着往前冲，先听对方怎么说。挂了之后咱们聊聊怎么坐这么久，别急着替对方解释。",
+      "passed": false,
+      "prompt_tokens": 13,
+      "generated_tokens": 32,
+      "elapsed_sec": 2.998,
+      "stopped_reason": "max_new_tokens",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "translate_thanks",
+      "category": "instruction",
+      "prompt": "把“谢谢”翻译成英文。",
+      "rubric_any": [
+        "thank",
+        "Thank"
+      ],
+      "response": "Thank you.",
+      "passed": true,
+      "prompt_tokens": 10,
+      "generated_tokens": 4,
+      "elapsed_sec": 0.438,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "summarize_budget",
+      "category": "instruction",
+      "prompt": "用一句话总结：预算从 128,460 元调整为 131,200 元。",
+      "rubric_any": [
+        "131,200",
+        "131200",
+        "调整",
+        "预算"
+      ],
+      "response": "预算从 128,460 元调整为 131,200 元。",
+      "passed": true,
+      "prompt_tokens": 23,
+      "generated_tokens": 17,
+      "elapsed_sec": 1.521,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "reason_height",
+      "category": "qa",
+      "prompt": "小明比小红高，小红比小刚高，谁最高？",
+      "rubric_any": [
+        "小明"
+      ],
+      "response": "先看题目看谁高。\n\n小明比小红高，那小红就是小明。\n\n小红比小刚高，那小刚就是小刚。",
+      "passed": true,
+      "prompt_tokens": 16,
+      "generated_tokens": 32,
+      "elapsed_sec": 2.969,
+      "stopped_reason": "max_new_tokens",
       "prompt_returned_equal": true
     }
   ],

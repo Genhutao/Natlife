@@ -13,7 +13,11 @@ from typing import Any
 import torch
 import torch.nn as nn
 
-TARGET_SUFFIXES = ("attn.qkv_proj", "attn.o_proj", "ffn.w1", "ffn.w2", "ffn.w3")
+TARGET_SUFFIXES = (
+    "attn.qkv_proj", "attn.o_proj", "ffn.w1", "ffn.w2", "ffn.w3",
+    "memory.q_proj", "memory.k_proj", "memory.v_proj", "memory.o_proj", "memory.gate_proj",
+    "affect_mod",
+)
 
 
 class LoRALinear(nn.Module):
@@ -55,12 +59,24 @@ def save_lora(model: nn.Module, path: str | Path, *, r: int, alpha: float,
 
 
 def load_lora(model: nn.Module, path: str | Path) -> dict[str, Any]:
-    blob = torch.load(path, map_location="cpu", weights_only=False)
+    blob = torch.load(path, map_location="cpu", weights_only=True)
     r, alpha = int(blob["r"]), float(blob["alpha"])
     attach_lora(model, r=r, alpha=alpha)
     missing, unexpected = model.load_state_dict(blob["state_dict"], strict=False)
     # Base weights are not in the adapter; only LoRA keys should be loaded.
-    lora_keys = {k for k in blob["state_dict"]}
-    loaded = set(blob["state_dict"]) - set(missing)
+    loaded = set(blob["state_dict"]) - set(unexpected)
     return {"r": r, "alpha": alpha, "loaded": len(loaded), "missing": list(missing),
             "unexpected": list(unexpected), "meta": blob.get("meta", {})}
+
+
+@torch.no_grad()
+def fold_for_inference(model: nn.Module) -> int:
+    """Fold attached LoRA into a disposable in-memory model for inference."""
+    count = 0
+    for name, mod in list(model.named_modules()):
+        if isinstance(mod, LoRALinear):
+            mod.base.weight.addmm_(mod.B, mod.A, alpha=mod.scale)
+            parent, _, attr = name.rpartition(".")
+            setattr(model.get_submodule(parent), attr, mod.base)
+            count += 1
+    return count

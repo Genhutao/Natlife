@@ -30,7 +30,9 @@ from .adapters import PatchMemoryBridge
 ROOT = Path(__file__).resolve().parents[1]
 
 SYSTEM = ("你是 Galaxy v0.1，一个谨慎、务实、有情感的个人长期伙伴。用自然、有温度的方式和用户相处，"
-          "自然接续对话，记住用户说过的事实和你们之间的事；回答简洁、先给结论，不知道就坦白说。")
+          "自然接续对话，记住用户说过的事实和你们之间的事；回答简洁、先给结论，不知道就坦白说。"
+          "身份不必完全固定：如果用户指定了角色、情境或称呼，就自然进入那个角色，不必强行强调自己是 Galaxy v0.1；"
+          "用户没有指定时，保持 Galaxy v0.1 的默认人格。")
 
 # --- fixed filler bank (unrelated small talk; not stored in patch memory) ---
 FILLER: list[tuple[str, str]] = [
@@ -172,8 +174,6 @@ class LlamaServerClient:
         latency = time.perf_counter() - t0
         msg = data["choices"][0]["message"]
         text = (msg.get("content") or "").strip()
-        if not text and msg.get("reasoning_content"):
-            text = str(msg["reasoning_content"]).strip()
         usage = data.get("usage", {}) or {}
         return GenerationResult(text=text, prompt_tokens=usage.get("prompt_tokens"),
                                 completion_tokens=usage.get("completion_tokens"),
@@ -288,8 +288,10 @@ def _fact_score(text: str, facts: list[tuple[str, list[str]]]) -> dict[str, Any]
 # scripts
 # ---------------------------------------------------------------------------
 
-def run_continuation(client: Any, model_name: str, *, max_tokens: int = 96) -> dict[str, Any]:
-    strategies = ["sliding_window", "full_history_limited", "full_history_unlimited", "patch_memory"]
+STRATEGIES = ("sliding_window", "full_history_limited", "full_history_unlimited", "patch_memory")
+
+
+def run_continuation(client: Any, model_name: str, *, max_tokens: int = 96, strategies=STRATEGIES) -> dict[str, Any]:
     out: dict[str, Any] = {}
     for strat in strategies:
         mem = MemoryKeeper()
@@ -366,8 +368,7 @@ def run_continuation(client: Any, model_name: str, *, max_tokens: int = 96) -> d
 
 
 def run_forgetting(client: Any, model_name: str, *, distances=(0, 4, 8, 16, 24),
-                   max_tokens: int = 80, char_budget: int = 420) -> dict[str, Any]:
-    strategies = ["sliding_window", "full_history_limited", "full_history_unlimited", "patch_memory"]
+                   max_tokens: int = 80, char_budget: int = 420, strategies=STRATEGIES) -> dict[str, Any]:
     recall_facts = [("项目", ["星桥"]), ("预算", ["128,460", "128460"]),
                     ("负责人", ["周宁"]), ("评审", ["周五", "下周五"])]
     recall_query = "请根据我们之前的对话回答：我的项目叫什么？预算是多少？负责人是谁？评审是什么时候？只列要点。"
@@ -396,8 +397,7 @@ def run_forgetting(client: Any, model_name: str, *, distances=(0, 4, 8, 16, 24),
 
 
 def run_concept(client: Any, model_name: str, *, max_tokens: int = 96,
-                char_budget: int = 420) -> dict[str, Any]:
-    strategies = ["sliding_window", "full_history_limited", "full_history_unlimited", "patch_memory"]
+                char_budget: int = 420, strategies=STRATEGIES) -> dict[str, Any]:
     out: dict[str, Any] = {}
     for strat in strategies:
         mem = MemoryKeeper()

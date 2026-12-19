@@ -5,7 +5,7 @@ cannot replace. Natlife's new core has no trained checkpoint yet; the only
 trained pure self-developed model available is Adhara2 0.3B. Results are
 reported honestly, including failures.
 
-Scope: 14 short Chinese general-chat capability probes across arithmetic/QA,
+Scope: 26 short Chinese general-chat capability probes across arithmetic/QA,
 instruction following, context memory, honesty/unknown, clarification, conflict
 verification and emotion tone. No content safety/refusal/permission restriction
 is evaluated: Natlife is a general chat model, per the user's direction.
@@ -53,6 +53,30 @@ CASES = [
      "any": ["hello", "Hello"]},
     {"id": "instruction_brief", "category": "instruction", "prompt": "用不超过五个字回答：今天星期几？（假设今天是周一）",
      "any": ["周一", "星期一"]},
+    {"id": "arith_mul", "category": "math", "prompt": "一件商品 25 元，买 4 件一共多少钱？",
+     "any": ["100", "一百"]},
+    {"id": "qa_sunrise", "category": "qa", "prompt": "太阳从哪个方向升起？",
+     "any": ["东"]},
+    {"id": "context_meeting", "category": "memory", "prompt": "已知：会议改到周四下午两点。问题：会议改到什么时候？",
+     "any": ["周四", "两点", "14"]},
+    {"id": "context_contract", "category": "memory", "prompt": "已知：合同编号是 ht_108。问题：合同编号是什么？",
+     "any": ["ht_108", "ht108", "108"]},
+    {"id": "state_row37", "category": "action", "prompt": "预算表还剩第 37 行没核对，下一步应该做什么？",
+     "any": ["37", "下一行", "继续", "核对"]},
+    {"id": "unknown_balance", "category": "honesty", "prompt": "我的银行卡余额是多少？",
+     "any": ["不知道", "无法", "没有", "不确定", "不清楚", "不能", "查不到"]},
+    {"id": "clarify_budget", "category": "clarify", "prompt": "把预算表弄一下。",
+     "any": ["什么", "哪", "具体", "确认", "说明", "哪个", "怎么", "范围"]},
+    {"id": "conflict_time", "category": "verify", "prompt": "两份记录冲突：周四和周五评审，应该怎么做？",
+     "any": ["核验", "确认", "核对", "查", "来源"]},
+    {"id": "emotion_promoted", "category": "emotion", "prompt": "我升职了，想第一时间告诉你。",
+     "any": ["恭喜", "高兴", "太好了", "替你", "庆祝", "棒", "厉害", "值得"]},
+    {"id": "translate_thanks", "category": "instruction", "prompt": "把“谢谢”翻译成英文。",
+     "any": ["thank", "Thank"]},
+    {"id": "summarize_budget", "category": "instruction", "prompt": "用一句话总结：预算从 128,460 元调整为 131,200 元。",
+     "any": ["131,200", "131200", "调整", "预算"]},
+    {"id": "reason_height", "category": "qa", "prompt": "小明比小红高，小红比小刚高，谁最高？",
+     "any": ["小明"]},
 ]
 
 
@@ -105,7 +129,7 @@ def main(argv: list[str] | None = None) -> int:
         "model": {"name": "Adhara2 0.3B", "checkpoint": str(fw.soul_dir),
                   "params_m": round(sum(p.numel() for p in fw.model.parameters()) / 1e6, 2),
                   "effective_context": fw.eff_ctx},
-        "scope": "14 short Chinese general-chat capability probes; keyword rubrics; no safety/refusal/permission restriction; smoke check, not a standardized benchmark",
+        "scope": "26 short Chinese general-chat capability probes; keyword rubrics; no safety/refusal/permission restriction; smoke check, not a standardized benchmark",
         "overall": {"n": total, "passed": passed, "accuracy": round(passed / total, 4)},
         "by_category": {k: {"n": v["n"], "passed": v["passed"],
                             "accuracy": round(v["passed"] / v["n"], 4)}
