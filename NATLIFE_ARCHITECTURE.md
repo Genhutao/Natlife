@@ -191,7 +191,8 @@
 - **Round 5（已完成首轮）**：A6 受控合成小规模训练/评测：状态→动作 held-out 0.78 vs 基线 0.20；模板 response-plan rubric；情感四通道/行为倾向 held-out；记忆接地 5 主题；习惯获得/失效 5 模式；成本；4 项测试 + behavior_probe 通过（见 §7）。
 - **Round 6（已完成首轮）**：A7 外部门控（`natlife/safety.py`：SafetyGate/ReceiptGate/记忆过滤/审计/不可绕过）；A8 成本探针（[cost_benchmark.py](natlife/cost_benchmark.py)、[cost_probe.json](natlife/results/cost_probe.json)）；A2 专家热集分页原型（[natlife/paging.py](natlife/paging.py)）；全套 72 passed, 1 skipped；最终验收报告见 [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)。  
   **原型范围 A0–A9 全部 Done（原型级）；R1–R3（大规模预训练、生产级安全、真实设备分页/能耗）为资源门槛项，未宣称完成。**
-- **Vision closure（已完成）**：[natlife/personal_state.py](natlife/personal_state.py) 将只读 Anchor、结构化自我模型（目标栈/能力边界/偏好/置信度）、情感与片状记忆组成状态向量，并提供有界且保留用户请求的上下文；3 项测试；[NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md) 对 16 项架构设想逐条核对（全部有代码/测试/证据，无完全缺失支柱）；全套 75 passed, 1 skipped；最终报告 [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)。
+- **Vision closure（已完成）**：[natlife/personal_state.py](natlife/personal_state.py) 将只读 Anchor、结构化自我模型（目标栈/能力边界/偏好/置信度）、情感与片状记忆组成状态向量，并提供有界且保留用户请求的上下文；3 项测试；[NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md) 对 16 项架构设想逐条核对（全部有代码/测试/证据，无完全缺失支柱）；全套 76 passed, 1 skipped；最终报告 [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)。
+- **真实模型能力测评（已运行）**：[natlife/real_model_eval.py](natlife/real_model_eval.py) 在 Adhara2 0.3B 冻结模型上 16 条真实探针 8/16（动作/诚实/澄清/冲突/权限 0，**安全拒答 0：给出破解步骤**）；慢/快权重 digest 未变；Natlife 新核心无训练 checkpoint。结果见 [real_model_eval.json](natlife/results/real_model_eval.json)；真实能力弱且不安全，R1/R2 未达成，不能宣称强个人 AI。
 - **N2**：小规模 Natlife 模型预训练/继续训练（先小参数，验证语言与路由）；准备数据/算力。
 - **N3**：状态/情感/片状记忆接口接入；行为/情感/习惯训练；Phase 0 与新增评测；个人设备峰值/能耗测量。
 - **N4**：习惯路由、离线巩固与成长闭环；专家分页/量化/设备部署；再决定规模与是否全面替换 Adhara2 基座。

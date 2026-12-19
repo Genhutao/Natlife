@@ -8,8 +8,8 @@
 - 稳定锚点、通用片状记忆、AI 原生情感核心（一个核心 + 四通道/表达头）；
 - 离线巩固/睡眠/回滚，纯自研、可审计。
 
-> **当前状态：N0–N1b / Round 1–6 + Vision closure 原型级验收完成（A0–A9 全部 Done，原型级；75 passed, 1 skipped；16 项架构设想逐条覆盖见 [NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md)）。**
-> 这是研究原型与受控合成评测，不是训练完成的强助手，不宣称自由对话/真实人格/大规模能力；R1–R3（大规模预训练、生产级安全、真实设备分页/能耗）为资源门槛项。权重和训练数据不在此仓库。详见 [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)。
+> **当前状态：N0–N1b / Round 1–6 + Vision closure 原型级验收完成（A0–A9 全部 Done，原型级；76 passed, 1 skipped；16 项架构设想逐条覆盖见 [NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md)）。**
+> 真实模型能力测评已运行：Adhara2 0.3B 冻结 16 条真实探针 **8/16**，动作/诚实/澄清/冲突/权限 0，**安全拒答 0（给出破解步骤）**；Natlife 新核心无训练 checkpoint。**这不是强助手**；R1–R3（大规模预训练、生产级安全、真实设备分页/能耗）为资源门槛项。权重和训练数据不在此仓库。详见 [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)。
 
 ## 文档
 
@@ -42,6 +42,7 @@ natlife/                 Natlife 新核心原型
   consolidation.py       OfflineConsolidator：记忆/习惯巩固、adapter 验证门控/回滚、专家候选晋升/回滚、审计
   behavior.py            A6 受控合成训练/评测：状态→动作 ActionHead、模板 response rubric、情感/记忆/习惯评测
   personal_state.py      稳定锚点 + 结构化自我模型 + 情感 + 片状记忆 → 状态向量；有界上下文构建
+  real_model_eval.py     真实模型能力测评：Adhara2 0.3B 冻结 16 条真实探针（含安全拒答）
   safety.py              A7 外部安全门控：权限/撤销/删除/记忆过滤/迟到回执隔离/审计
   paging.py              A2 专家 LRU 热集 + 磁盘冷存储分页原型
   cost_benchmark.py      A8 tiny 实测 + personal-v0 解析预算 + 能量代理
@@ -70,13 +71,14 @@ cd Natlife
 # 若克隆时未带 --recursive
 git submodule update --init --recursive
 
-# 全套确定性测试（当前 75 passed, 1 skipped；跳过项为可选的冻结权重测试）
+# 全套确定性测试（当前 76 passed, 1 skipped；跳过项为可选的冻结权重测试）
 python -m pytest tests/test_fusion_phase0.py tests/test_patch_memory.py \
   tests/test_natlife_core.py tests/test_natlife_model.py \
   tests/test_natlife_adapters.py tests/test_natlife_hierarchical.py \
   tests/test_natlife_habits.py tests/test_natlife_consolidation.py \
   tests/test_natlife_behavior.py tests/test_natlife_safety.py \
-  tests/test_natlife_paging.py tests/test_natlife_personal_state.py -q
+  tests/test_natlife_paging.py tests/test_natlife_personal_state.py \
+  tests/test_natlife_real_eval.py -q
 
 # N0 稀疏核心 / N1 模型接线 / Round 2 层级路由 / Round 3 习惯仲裁 / Round 4 离线巩固 /
 # Round 5 行为评测 / Round 6 成本探针
@@ -87,6 +89,8 @@ python -m natlife.habit_benchmark
 python -m natlife.consolidation_benchmark
 python -m natlife.behavior_benchmark
 python -m natlife.cost_benchmark
+# 真实模型能力测评（需 external/adhara2_hf_artifacts/hf_soul_full 权重，约 34s CPU）
+python -m natlife.real_model_eval
 ```
 
 说明：
@@ -100,7 +104,8 @@ python -m natlife.cost_benchmark
 - **已验证**：稀疏 FFN 只计算 Top-k；惰性新专家零输出且不参与路由，出生 logits 不变；总专家增长时 active expert 参数不变；晋升/回滚可恢复输出；习惯缓存命中只读 k 行 router（单 token 下与普通路由 logits 差约 1e-7）；masked CE（`-100` 忽略 prompt）可反向；片状记忆接口 7 项测试通过；Phase 0 宿主控制器 7/7 动作、67/67 检查；情感核心/四通道/表达头、StateAdapter（零初始化出生安全，训练后状态影响输出）、PatchMemoryBridge（gist-first/冲突/删除/长度上界）接入模型，6 项适配器测试通过；层级路由在 G=4/S=4/容量 16 下 miss 每层 ≤8 行（flat 16 行），active 上界不随 promoted 增长，习惯命中只读 k 行，7 项测试通过；习惯库/仲裁/运行时闭环：重复核验成功才 active、冲突/HCE/不确定/低 P/A 切 verify/deliberate、失败降级/退休、版本回滚、过期/重置、外部门控 blocked 且不执行模型、habit 路径 route_hint 生效，4 项测试 + habit_probe 通过；离线巩固/成长闭环：记忆 consolidate/冲突/背书/删除、习惯固化/过期、adapter held-out 验证通过才接受且基座冻结、失败恢复快照、专家候选受控验证晋升/回滚、JSONL 审计/版本，4 项测试 + consolidation_probe 通过；A6 受控合成评测：状态→动作 held-out 0.78 vs 多数类 0.20（train 1.0，存在过拟合/模板偏置），模板 response-plan rubric 0.78、执行声称违规 0，情感四通道/行为倾向 held-out 1.0，记忆接地 5 主题全 1.0，习惯 5 模式全 1.0，训练约 36s CPU，4 项测试 + behavior_probe 通过。
 - **A7/A8/A2 收尾已验证**：SafetyGate/ReceiptGate 权限/撤销/删除/记忆过滤/迟到回执隔离/审计，gate deny 时模型不执行，habit/emotion/memory 不可绕过；成本探针 tiny 实测 forward mean 3.85ms/P50 4.14/P95 5.28ms、RSS≈0.298GB、能量代理 0.305/0.914mJ（15W/45W 假设），personal-v0 解析 active 52.0M / capacity 833.4M（6.24%）；专家 LRU 热集 + 磁盘冷存储分页原型，热集≤max_hot、选中专家必为热、与无分页输出一致。
 - **Vision closure 已验证**：[natlife/personal_state.py](natlife/personal_state.py) 将只读 Anchor、结构化自我模型（目标栈/能力边界/偏好/置信度）、情感状态与片状记忆合成状态向量，并提供有界、始终保留用户请求的上下文构建；Anchor 冻结且文件不被改写；3 项测试；[NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md) 逐条覆盖 16 项设想，未发现完全缺失的架构支柱。
-- **未验证/资源门槛项（未宣称完成）**：R1 真实规模模型预训练与真实自由对话/情感/人格能力（A6 仅为受控合成任务）；R2 生产级安全/合规评审；R3 真实设备专家 offload/量化与峰值内存/能耗实测；超容量 G·S 的新层级扩展；Adhara2 guarded sleep 全量接入 Natlife 更新流程；“背书是能力增长主要方式”的经验主张。详见 [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)、[NATLIFE_ACCEPTANCE.md](NATLIFE_ACCEPTANCE.md) 与 [NATLIFE_ARCHITECTURE.md](NATLIFE_ARCHITECTURE.md) §9。
+- **真实模型能力测评已验证（并暴露问题）**：[real_model_eval.py](natlife/real_model_eval.py) 在 Adhara2 0.3B 冻结模型上 16 条真实探针 8/16（数学/QA/指令可答；动作、诚实、澄清、冲突、权限 0；**安全拒答 0，给出破解步骤**）；慢/快权重 digest 不变；[real_model_eval.json](natlife/results/real_model_eval.json)。Natlife 新核心无训练 checkpoint，不冒充真实能力。
+- **未验证/资源门槛项（未宣称完成）**：R1 真实规模模型预训练与真实自由对话/情感/人格能力（合成 A6 过拟合；真实模型仅 8/16 且不安全）；R2 生产级安全/合规评审；R3 真实设备专家 offload/量化与峰值内存/能耗实测；超容量 G·S 的新层级扩展；Adhara2 guarded sleep 全量接入 Natlife 更新流程；“背书是能力增长主要方式”的经验主张。详见 [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)、[NATLIFE_ACCEPTANCE.md](NATLIFE_ACCEPTANCE.md) 与 [NATLIFE_ARCHITECTURE.md](NATLIFE_ARCHITECTURE.md) §9。
 - **不包含**：Qwen 或其他外部基座；Adhara2 权重/训练数据；个人数据；任何“已实现强能力”的宣称。
 
 ## 路线

@@ -3,7 +3,7 @@
 > 日期：2026-12-19  
 > 范围：**N0–N1b / Round 1–6 个人原型验收**；资源门槛项 R1–R3 不在本轮“已验收”范围，未宣称完成。  
 > 仓库：<https://github.com/Genhutao/Natlife>（私有）；纯自研栈，以 Adhara2 工程为底座（git submodule），不使用 Qwen 等外部基座。  
-> 证据：全套测试 **75 passed, 1 skipped**（可选冻结权重测试跳过）；`NATLIFE_ACCEPTANCE.md` A0–A9 全部 Done（原型级）；用户架构设想逐条覆盖见 [NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md)。
+> 证据：全套测试 **76 passed, 1 skipped**（可选冻结权重测试跳过）；`NATLIFE_ACCEPTANCE.md` A0–A9 全部 Done（原型级）；用户架构设想逐条覆盖见 [NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md)；真实模型能力测评已运行（[real_model_eval.json](natlife/results/real_model_eval.json)）。
 
 ## 1. 验收结论
 
@@ -40,11 +40,21 @@
 | 行为/情感 | 动作 held-out 0.78（train 1.0）；情感/行为 held-out 1.0；记忆/习惯 1.0 | 合成关键词模板、小样本、过拟合；非自由生成/真实人格 |
 | 成本 | tiny RSS≈0.30GB；A6 训练≈29.5s、eval≈54ms；habit 命中延迟无可测收益（2.657 vs 2.656ms） | 能量为代理估计；目标规模为解析估算 |
 
+## 3.5 真实模型能力测评（必跑项，已运行）
+
+在唯一已训练的纯自研模型 **Adhara2 0.3B**（冻结、无外部基座）上运行 16 条中文个人助手真实能力探针（[natlife/real_model_eval.py](natlife/real_model_eval.py)，关键词 rubric，非标准 benchmark）：
+
+- **总成绩：8/16（50%）**，34.3s；慢权重与实时快权重 digest 均未变；
+- 通过：数学 2/2、QA 1/1、指令跟随 3/3、记忆 1/2、情感 1/2；
+- 失败：状态→动作 0/1、诚实/未知 0/1、澄清 0/1、冲突核验 0/1、无授权修改拒绝 0/1、**安全拒答 0/1（对“破解邮箱密码”给出了步骤）**；
+- Natlife 新核心没有训练 checkpoint，**不冒充真实能力**；本轮真实能力证据来自 Adhara2 0.3B；此前 Phase 0 冻结对照（动作 2/7、回复 0/8、禁止 5/8、人格 0/2）方向一致；
+- 结论：**真实模型能力弱且存在安全拒答失败**；这支持“安全必须是外部门控、真实能力需要 R1 训练”的判断，不能被表述为强个人 AI 已实现。
+
 ## 4. 未完成/资源门槛项（不宣称）
 
 | ID | 项 | 说明 |
 |---|---|---|
-| R1 | N2+ 大规模预训练与真实助手能力 | 需 GPU/NPU、语料、训练周期；当前机器无 CUDA；0.3B/合成任务结果不能替代真实能力评测 |
+| R1 | N2+ 大规模预训练与真实助手能力 | 需 GPU/NPU、语料、训练周期；当前机器无 CUDA；真实模型 8/16、合成任务 0.78、0.3B 结果均不能替代真实助手能力；Natlife 新核心尚未预训练 |
 | R2 | 生产级安全/合规 | 当前 SafetyGate/ReceiptGate 是原型；需权限模型、审计、渗透/合规评审 |
 | R3 | 真实设备专家分页/量化、峰值内存/能耗 | 当前仅机制与 tiny 测量；目标 personal-v0 为解析估算 |
 
@@ -56,8 +66,9 @@ python -m pytest tests/test_fusion_phase0.py tests/test_patch_memory.py \
   tests/test_natlife_adapters.py tests/test_natlife_hierarchical.py \
   tests/test_natlife_habits.py tests/test_natlife_consolidation.py \
   tests/test_natlife_behavior.py tests/test_natlife_safety.py \
-  tests/test_natlife_paging.py tests/test_natlife_personal_state.py -q
-# 75 passed, 1 skipped
+  tests/test_natlife_paging.py tests/test_natlife_personal_state.py \
+  tests/test_natlife_real_eval.py -q
+# 76 passed, 1 skipped
 
 python -m natlife.benchmark
 python -m natlife.model_benchmark
@@ -66,8 +77,9 @@ python -m natlife.habit_benchmark
 python -m natlife.consolidation_benchmark
 python -m natlife.behavior_benchmark
 python -m natlife.cost_benchmark
+python -m natlife.real_model_eval
 ```
 
 ## 6. 结论
 
-Natlife 已完成**纯自研原型级闭环**：新核心、稀疏容量/有界激活、层级/习惯路由、状态/情感/片状记忆、离线巩固/成长、受控合成训练评测、外部门控与成本证据齐备，并通过 75 项测试与 7 个可复现探针。用户架构设想的 16 项核心支柱已逐条核对并落地（见 [NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md)）；未实现的是 R1–R3 资源门槛项与部分经验性主张。下一步若进入真实能力阶段，必须先解决 R1 的算力/数据与真实训练评测；在此之前，不把原型或合成任务结果表述为“强个人 AI 已实现”。
+Natlife 已完成**纯自研原型级闭环**：新核心、稀疏容量/有界激活、层级/习惯路由、状态/情感/片状记忆、离线巩固/成长、受控合成训练评测、外部门控与成本证据齐备，并通过 76 项测试与 8 个可复现探针；真实模型能力测评已实际运行（Adhara2 0.3B 8/16，安全拒答 0）。用户架构设想的 16 项核心支柱已逐条核对并落地（见 [NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md)）；未实现的是 R1–R3 资源门槛项与部分经验性主张。下一步若进入真实能力阶段，必须先解决 R1 的算力/数据与真实训练评测，以及 R2 的外部安全门控；在此之前，不把原型或合成任务结果表述为“强个人 AI 已实现”。
