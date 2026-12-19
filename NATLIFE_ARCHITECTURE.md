@@ -133,6 +133,16 @@
 4. 不自动改共享慢权重/人格锚点/安全；个人数据不进入共享基座；A1/A2 预授权自动，A3/越界升级；
 5. 成长必须有独立验证与能力曲线：**容量增长/步骤减少/成功率提升/激活峰值不升**；否则不加。
 
+**Round 4 已实现（A5 原型闭环）**：[natlife/consolidation.py](natlife/consolidation.py)。
+
+- `OfflineConsolidator.consolidate_memory`：调用片状记忆 consolidate / 冲突检测 / 背书自测，不改权重；`delete_source` 做来源删除并写审计；
+- `consolidate_habits`：批量回放核验轨迹形成/更新习惯，处理过期；未核验不激活；
+- `validate_and_update_adapter`：冻结全部基座参数，只训练 `StateAdapter`；在独立 validation probes 上比较前后 loss，满足 `delta ≤ -min_delta` 且单探针回归 ≤ `max_regression` 才接受并递增版本；否则恢复 adapter 快照；验证基座参数 digest 不变；
+- `validate_expert_candidate`：惰性候选先 promoted 做验证；仅当验证改善且无回归才保留晋升，否则 demote 回滚；记录版本/审计；基座参数不变；
+- `AuditLog`：JSONL 事件（memory_consolidated / habits_consolidated / adapter_update / expert_promotion / source_deleted），含版本与指标；
+- 实测（[consolidation_probe.json](natlife/results/consolidation_probe.json)，tiny 模型）：记忆 1 concept、1 conflict、3 条背书；习惯 2 条有效轨迹→1 active（未核验忽略）；adapter 更新 baseline 6.2504→6.0932（Δ−0.1572，held-out 最后 token probes），base_unchanged=true，accepted/version 1；专家门控（受控验证指标）good 1.0→0.5 接受、bad 1.0→1.2 拒绝回滚，base_unchanged=true；删除来源 1 patch；审计事件齐全；4 项测试通过。  
+  **边界**：tiny 未训练模型；adapter 更新只验证“验证门控/回滚/基座冻结”机制，不代表真实能力提升；专家门控使用受控验证指标（真实专家能力训练属 A6）；单 scope 原型，不是生产调度器；个人 adapter/专家不写共享基座。
+
 ## 7. 训练、数据与评估
 
 - **训练阶段**：
@@ -165,7 +175,8 @@
 - **N1（接线原型已完成首轮）**：Natlife 稀疏核心已接入 Adhara2 ByteBPE + GQA 注意力/RMSNorm，形成 `NatlifeModel`；验证出生惰性、active 预算、晋升/回滚、习惯缓存与 masked loss（12 项 Natlife 测试通过，见 §3.2 实测）。
 - **N1b（首轮已完成）**：情感核心 + 四通道/表达头、StateAdapter、PatchMemoryBridge 已接入 NatlifeModel（零初始化出生安全、删除/冲突传播、状态影响输出）；6 项适配器测试通过（见 §3.2）。
 - **Round 2（已完成首轮）**：层级分组路由（miss 每层 ≤ G+top_groups·S，容量内与 promoted 数无关）、习惯命中、成本/RSS 探针；7 项测试通过（见 §3.2）。
-- **Round 3（已完成首轮）**：A3 习惯库/仲裁/运行时闭环：重复核验成功才形成、习惯快路由 route_hint、冲突/HCE/不确定/低 P/A 切深思或核验、失败降级/退休、版本回滚、过期/重置、外部门控先于执行；4 项测试 + habit_probe 通过（见 §4）。**下一步**：A5 离线巩固/成长闭环（验证→晋升/回滚、习惯固化、适配器更新）、专家分页、A6 训练/评测、A7 完整安全门控。
+- **Round 3（已完成首轮）**：A3 习惯库/仲裁/运行时闭环：重复核验成功才形成、习惯快路由 route_hint、冲突/HCE/不确定/低 P/A 切深思或核验、失败降级/退休、版本回滚、过期/重置、外部门控先于执行；4 项测试 + habit_probe 通过（见 §4）。
+- **Round 4（已完成首轮）**：A5 离线巩固/成长闭环：记忆 consolidate/冲突/背书/删除；习惯固化/过期；adapter 验证门控/回滚/基座冻结；专家候选晋升/回滚；审计与版本；4 项测试 + consolidation_probe 通过（见 §6）。**下一步**：A6 纯自研小规模行为/情感/习惯训练与独立评测；专家分页；A7 完整安全门控与 A8 设备/成本指标。
 - **N2**：小规模 Natlife 模型预训练/继续训练（先小参数，验证语言与路由）；准备数据/算力。
 - **N3**：状态/情感/片状记忆接口接入；行为/情感/习惯训练；Phase 0 与新增评测；个人设备峰值/能耗测量。
 - **N4**：习惯路由、离线巩固与成长闭环；专家分页/量化/设备部署；再决定规模与是否全面替换 Adhara2 基座。

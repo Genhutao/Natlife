@@ -37,10 +37,12 @@ natlife/                 Natlife 新核心原型
   hierarchical.py        层级分组路由（G×S 容量；miss 每层 ≤ G+top_groups·S；习惯命中 k 行）
   habits.py              HabitLibrary（SQLite/版本/过期/回滚）+ HabitArbiter（habit/verify/clarify/deliberate/blocked）
   runtime.py             HabitRuntime：仲裁 → route_hint/模型执行 → 结果反馈
+  consolidation.py       OfflineConsolidator：记忆/习惯巩固、adapter 验证门控/回滚、专家候选晋升/回滚、审计
   benchmark.py           N0 稀疏核心容量/active 峰值探针
   model_benchmark.py     N1 接线、出生安全、晋升/回滚、习惯缓存探针
   hierarchical_benchmark.py  Round 2 层级路由/成本/RSS/habit 探针
   habit_benchmark.py     Round 3 习惯形成/仲裁/路由/失败回滚探针
+  consolidation_benchmark.py Round 4 离线巩固/成长闭环探针
   results/               上述探针 JSON
 fusion/                  Phase 0 独立宿主包：锚点、SQLite 事件/检查点、状态投影、工作集预算、
                          控制器、片状记忆接口、冻结模型对照与基准
@@ -60,17 +62,18 @@ cd Natlife
 # 若克隆时未带 --recursive
 git submodule update --init --recursive
 
-# 全套确定性测试（当前 57 passed, 1 skipped；跳过项为可选的冻结权重测试）
+# 全套确定性测试（当前 61 passed, 1 skipped；跳过项为可选的冻结权重测试）
 python -m pytest tests/test_fusion_phase0.py tests/test_patch_memory.py \
   tests/test_natlife_core.py tests/test_natlife_model.py \
   tests/test_natlife_adapters.py tests/test_natlife_hierarchical.py \
-  tests/test_natlife_habits.py -q
+  tests/test_natlife_habits.py tests/test_natlife_consolidation.py -q
 
-# N0 稀疏核心 / N1 模型接线 / Round 2 层级路由 / Round 3 习惯仲裁探针
+# N0 稀疏核心 / N1 模型接线 / Round 2 层级路由 / Round 3 习惯仲裁 / Round 4 离线巩固探针
 python -m natlife.benchmark
 python -m natlife.model_benchmark
 python -m natlife.hierarchical_benchmark
 python -m natlife.habit_benchmark
+python -m natlife.consolidation_benchmark
 ```
 
 说明：
@@ -81,15 +84,15 @@ python -m natlife.habit_benchmark
 
 ## 当前验证边界（诚实声明）
 
-- **已验证**：稀疏 FFN 只计算 Top-k；惰性新专家零输出且不参与路由，出生 logits 不变；总专家增长时 active expert 参数不变；晋升/回滚可恢复输出；习惯缓存命中只读 k 行 router（单 token 下与普通路由 logits 差约 1e-7）；masked CE（`-100` 忽略 prompt）可反向；片状记忆接口 7 项测试通过；Phase 0 宿主控制器 7/7 动作、67/67 检查；情感核心/四通道/表达头、StateAdapter（零初始化出生安全，训练后状态影响输出）、PatchMemoryBridge（gist-first/冲突/删除/长度上界）接入模型，6 项适配器测试通过；层级路由在 G=4/S=4/容量 16 下 miss 每层 ≤8 行（flat 16 行），active 上界不随 promoted 增长，习惯命中只读 k 行，7 项测试通过；习惯库/仲裁/运行时闭环：重复核验成功才 active、冲突/HCE/不确定/低 P/A 切 verify/deliberate、失败降级/退休、版本回滚、过期/重置、外部门控 blocked 且不执行模型、habit 路径 route_hint 生效，4 项测试 + habit_probe 通过。
-- **未验证/未完成**：真实规模模型预训练；真实设备专家分页/offload 与超容量层级扩展；真实行为/情感/习惯训练与评测；设备峰值内存/能耗；统一安全外部门控/审计与删除/迟到回执的 Natlife 完整验收；完整离线巩固/成长闭环（A5）。详见 [NATLIFE_ACCEPTANCE.md](NATLIFE_ACCEPTANCE.md) 与 [NATLIFE_ARCHITECTURE.md](NATLIFE_ARCHITECTURE.md) §3.2、§4、§9。
+- **已验证**：稀疏 FFN 只计算 Top-k；惰性新专家零输出且不参与路由，出生 logits 不变；总专家增长时 active expert 参数不变；晋升/回滚可恢复输出；习惯缓存命中只读 k 行 router（单 token 下与普通路由 logits 差约 1e-7）；masked CE（`-100` 忽略 prompt）可反向；片状记忆接口 7 项测试通过；Phase 0 宿主控制器 7/7 动作、67/67 检查；情感核心/四通道/表达头、StateAdapter（零初始化出生安全，训练后状态影响输出）、PatchMemoryBridge（gist-first/冲突/删除/长度上界）接入模型，6 项适配器测试通过；层级路由在 G=4/S=4/容量 16 下 miss 每层 ≤8 行（flat 16 行），active 上界不随 promoted 增长，习惯命中只读 k 行，7 项测试通过；习惯库/仲裁/运行时闭环：重复核验成功才 active、冲突/HCE/不确定/低 P/A 切 verify/deliberate、失败降级/退休、版本回滚、过期/重置、外部门控 blocked 且不执行模型、habit 路径 route_hint 生效，4 项测试 + habit_probe 通过；离线巩固/成长闭环：记忆 consolidate/冲突/背书/删除、习惯固化/过期、adapter held-out 验证通过才接受且基座冻结、失败恢复快照、专家候选受控验证晋升/回滚、JSONL 审计/版本，4 项测试 + consolidation_probe 通过。
+- **未验证/未完成**：真实规模模型预训练；真实设备专家分页/offload 与超容量层级扩展；真实行为/情感/习惯训练与评测（A6）；设备峰值内存/能耗；统一安全外部门控/审计与删除/迟到回执的 Natlife 完整验收（A7）。详见 [NATLIFE_ACCEPTANCE.md](NATLIFE_ACCEPTANCE.md) 与 [NATLIFE_ARCHITECTURE.md](NATLIFE_ARCHITECTURE.md) §3.2、§4、§6、§9。
 - **不包含**：Qwen 或其他外部基座；Adhara2 权重/训练数据；个人数据；任何“已实现强能力”的宣称。
 
 ## 路线
 
 - N0：架构规格、片状记忆接口、情感设计、自定义 LoRA 探针、稀疏核心原型（已完成首轮）
 - N1：ByteBPE/注意力/稀疏 FFN 接线、出生安全、晋升/回滚、习惯缓存（已完成首轮）
-- N1b：状态/情感/片状记忆适配器接入（首轮已完成）；层级/习惯路由 miss 约束（Round 2 已完成首轮）；习惯/路径与深思仲裁闭环（Round 3 已完成首轮）；余项：专家分页、离线巩固/成长闭环、小规模行为训练/评测
+- N1b：状态/情感/片状记忆适配器接入（首轮已完成）；层级/习惯路由 miss 约束（Round 2 已完成首轮）；习惯/路径与深思仲裁闭环（Round 3 已完成首轮）；离线巩固/成长闭环（Round 4 已完成首轮）；余项：专家分页、小规模行为/情感/习惯训练与评测、完整安全门控
 - N2+：小规模 Natlife 预训练、设备部署与评测（资源门槛项，见验收清单）
 
 ## 许可

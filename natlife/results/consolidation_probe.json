@@ -1,0 +1,71 @@
+{
+  "probe": "Natlife Round 4 offline consolidation/growth loop (tiny model)",
+  "memory": {
+    "concepts": 1,
+    "conflicts": 1,
+    "rehearsal_items": 3,
+    "weights_changed": false
+  },
+  "habits": {
+    "traces": 2,
+    "active_habits": 1
+  },
+  "adapter_update": {
+    "accepted": true,
+    "version": 1,
+    "baseline_val_loss": 6.250422,
+    "after_val_loss": 6.093224,
+    "delta": -0.157198,
+    "probe_max_regression": -0.132223,
+    "min_delta": 0.001,
+    "max_regression": 0.001,
+    "base_unchanged": true,
+    "adapter_changed": true,
+    "steps": 30,
+    "lr": 0.05
+  },
+  "expert_gate": {
+    "good": {
+      "candidate_id": 4,
+      "accepted": true,
+      "version": 1,
+      "baseline_val_loss": 1.0,
+      "after_val_loss": 0.5,
+      "delta": -0.5,
+      "probe_max_regression": 0.0,
+      "min_delta": 0.001,
+      "max_regression": 0.001,
+      "base_unchanged": true,
+      "promoted_after": true
+    },
+    "bad": {
+      "candidate_id": 5,
+      "accepted": false,
+      "version": 1,
+      "baseline_val_loss": 1.0,
+      "after_val_loss": 1.2,
+      "delta": 0.2,
+      "probe_max_regression": 0.0,
+      "min_delta": 0.001,
+      "max_regression": 0.001,
+      "base_unchanged": true,
+      "promoted_after": false
+    }
+  },
+  "deletion": {
+    "deleted_patch_ids": 1
+  },
+  "audit_events": [
+    "memory_consolidated",
+    "habits_consolidated",
+    "adapter_update",
+    "expert_promotion",
+    "expert_promotion",
+    "source_deleted"
+  ],
+  "notes": [
+    "tiny untrained model; adapter update uses held-out last-token probes; expert gate uses a controlled validation metric",
+    "no large-scale capability claim; shared/base weights verified unchanged by digest",
+    "memory consolidation/deletion and habit consolidation are real patch/habit operations"
+  ]
+}
