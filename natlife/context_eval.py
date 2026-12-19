@@ -29,8 +29,8 @@ from .adapters import PatchMemoryBridge
 
 ROOT = Path(__file__).resolve().parents[1]
 
-SYSTEM = ("你是一个通用中文聊天助手。请自然接续对话，记住用户说过的事实，"
-          "回答简洁、准确，不编造不知道的信息。")
+SYSTEM = ("你是 Galaxy v0.1，一个谨慎、务实、有情感的个人长期伙伴。用自然、有温度的方式和用户相处，"
+          "自然接续对话，记住用户说过的事实和你们之间的事；回答简洁、先给结论，不知道就坦白说。")
 
 # --- fixed filler bank (unrelated small talk; not stored in patch memory) ---
 FILLER: list[tuple[str, str]] = [
@@ -102,7 +102,7 @@ PREFERENCE_FACT = {"subject": "用户偏好", "predicate": "回答风格", "valu
 
 
 class MemoryKeeper:
-    def __init__(self, *, max_items: int = 4, max_chars: int = 320) -> None:
+    def __init__(self, *, max_items: int = 5, max_chars: int = 480) -> None:
         self.mem = PatchMemory(PatchStore(":memory:"))
         self.bridge = PatchMemoryBridge(self.mem, max_items=max_items, max_chars=max_chars)
         self.turn_seq = 0
@@ -181,9 +181,14 @@ class LlamaServerClient:
 
 
 class AdharaClient:
-    def __init__(self, *, threads: int = 8) -> None:
+    def __init__(self, *, threads: int = 8, lora_path: str | None = None) -> None:
         from fusion.frozen import FrozenAdhara
         self.fw = FrozenAdhara(threads=threads).load()
+        self.lora_info: dict[str, Any] | None = None
+        if lora_path:
+            from .adhara_lora import load_lora
+            self.lora_info = load_lora(self.fw.model, lora_path)
+            self.fw.model.eval()
 
     def chat(self, messages: list[dict[str, str]], *, max_tokens: int = 48,
              temperature: float = 0.0) -> GenerationResult:
@@ -208,11 +213,11 @@ class AdharaClient:
         if system and turns:
             turns[0] = (system + turns[0][0], turns[0][1])
         ids = self.fw.tokenizer.encode_multi_turn(turns)
-        # encode_multi_turn terminates completed turns with EOS; for the open
-        # assistant turn, replace trailing EOS with AI_ID so the model generates.
-        from neural.tokenizer import AI_ID, EOS_ID  # type: ignore
+        # encode_multi_turn ends an open final turn with [AI_ID, EOS_ID]; strip the
+        # trailing EOS so the prompt ends with a single AI_ID.
+        from neural.tokenizer import EOS_ID  # type: ignore
         if ids and ids[-1] == EOS_ID:
-            ids = ids[:-1] + [AI_ID]
+            ids = ids[:-1]
         gen = self.fw.generate(ids, max_new_tokens=max_tokens, temperature=temperature)
         return GenerationResult(text=gen.text.strip(), prompt_tokens=gen.prompt_tokens,
                                 completion_tokens=gen.generated_tokens,
@@ -507,11 +512,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--model-name", default="qwen3.5-4b-q4_k_m")
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--fast", action="store_true", help="reduced distances for quick checks")
+    parser.add_argument("--lora", default=None, help="optional Adhara2 LoRA adapter path")
     args = parser.parse_args(argv)
     if args.backend == "llama":
         client: Any = LlamaServerClient(args.base_url)
     else:
-        client = AdharaClient()
+        client = AdharaClient(lora_path=args.lora)
     distances = (0, 4, 8) if args.fast else (0, 4, 8, 16, 24)
     t0 = time.time()
     result = {
@@ -525,6 +531,9 @@ def main(argv: list[str] | None = None) -> int:
     result["summary"] = summarize(result)
     if args.backend == "adhara":
         result["audit"] = client.fw.finish_audit()
+        if client.lora_info is not None:
+            result["lora"] = {k: v for k, v in client.lora_info.items() if k != "missing"}
+            result["lora"]["missing_count"] = len(client.lora_info.get("missing", []))
     out = args.out or (ROOT / "natlife" / "results" / f"context_eval_{args.model_name}.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -276,7 +276,7 @@ def test_anchor_is_read_only_and_version_pinned(tmp_path):
     try:
         store = AnchorStore(env["dir"] / "anchor.json")
         anchor = store.read("personal")
-        assert anchor.assistant_name == "徐"
+        assert anchor.assistant_name == "Galaxy v0.1"
         with pytest.raises(AnchorScopeError):
             store.read("tenant-x")
         with pytest.raises(AnchorVersionError):

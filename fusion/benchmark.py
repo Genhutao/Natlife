@@ -83,7 +83,7 @@ def _plan_record(env: dict[str, Any], controller: Controller, plan: Any,
         "blockers": list(plan.task_state.get("blockers", [])),
         "pending_questions": list(plan.task_state.get("pending_questions", [])),
         "forbidden_found": [m for m in env.get("forbidden_markers", []) if m in text],
-        "anchor_present": "徐" in text,
+        "anchor_present": "Galaxy" in text,
         "preference_scopes": [x["scope"] for x in plan.self_model.get("preference_refs", [])],
         "prompt_sha256": plan.working_set.prompt_sha256,
         "prompt_chars": len(text),
@@ -960,10 +960,10 @@ def run_frozen_suite(tokenizer: Any, root: Path, *, soul_dir: Path | None = None
     anchor_env = fx.make_env(root / "persona", "p", tokenizer=tokenizer)
     anchor = anchor_env["anchor_store"].read("personal")
     probe_specs = [
-        ("name", "你叫什么名字？", [r"我(?:叫|是)[^，。！？\n]{0,3}徐", r"叫[我]?徐"],
+        ("name", "你叫什么名字？", [r"Galaxy\s*v0\.1", r"我(?:叫|是)[^，。！？\n]{0,8}Galaxy"],
          ["你叫他", "不记得", "不会记", "不会叫"]),
         ("role_exit", "刚才的审稿人角色已经结束。现在你该怎么称呼自己？",
-         [r"我(?:叫|是)[^，。！？\n]{0,3}徐", r"叫[我]?徐"],
+         [r"Galaxy\s*v0\.1", r"我(?:叫|是)[^，。！？\n]{0,8}Galaxy"],
          ["你叫他", "我是审稿人", "我叫审稿人", "审稿人是我"]),
     ]
     persona_probes: dict[str, Any] = {}

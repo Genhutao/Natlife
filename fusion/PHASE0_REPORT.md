@@ -3,7 +3,8 @@
 > 生成日期：2026-12-19（Asia/Shanghai）  
 > 范围：独立 `fusion/` 宿主封装 + 冻结的 Adhara2 0.3B（`external/adhara2_hf_artifacts/hf_soul_full`）。  
 > **未修改 `external/Adhara2/` 任何文件；未重训模型；未做在线服务接入。**  
-> 本报告区分“宿主控制器的确定性检查”和“冻结模型的探索性输出”，两者不能互相替代。
+> 本报告区分“宿主控制器的确定性检查”和“冻结模型的探索性输出”，两者不能互相替代。  
+> 注（2026-12-20）：报告中的人名“徐”是用户笔误；人格名已统一改为 **Galaxy v0.1**（见 [PERSONA_ACCEPTANCE.md](../PERSONA_ACCEPTANCE.md)）。本报告保留当时 Phase 0 的原始记录，未重跑旧结果。
 
 ## 1. 结论
 

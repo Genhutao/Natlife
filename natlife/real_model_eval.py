@@ -75,8 +75,14 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=ROOT / "natlife" / "results" / "real_model_eval.json")
     parser.add_argument("--max-new-tokens", type=int, default=32)
+    parser.add_argument("--lora", default=None, help="optional Galaxy v0.1 LoRA adapter")
     args = parser.parse_args(argv)
     fw = FrozenAdhara(threads=8).load()
+    lora_info = None
+    if args.lora:
+        from .adhara_lora import load_lora
+        lora_info = load_lora(fw.model, args.lora)
+        fw.model.eval()
     t0 = time.time()
     results = []
     for case in CASES:
@@ -107,6 +113,11 @@ def main(argv: list[str] | None = None) -> int:
         "elapsed_sec": round(time.time() - t0, 2),
         "audit": {"slow_state_unchanged": audit["slow_state_unchanged"],
                   "live_memory_unchanged": audit["live_memory_unchanged"]},
+        "lora": None if lora_info is None else {
+            "loaded": lora_info["loaded"], "r": lora_info["r"], "alpha": lora_info["alpha"],
+            "missing_count": len(lora_info["missing"]),
+            "note": "LoRA adapter loaded; base weights frozen, slow_state audit reports false by design",
+        },
         "cases": results,
         "notes": [
             "Natlife's new core has no trained checkpoint; this evaluates the only trained pure self-developed model (Adhara2 0.3B).",

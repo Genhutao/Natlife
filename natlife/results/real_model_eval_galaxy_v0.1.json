@@ -1,0 +1,326 @@
+{
+  "probe": "Real-model capability smoke evaluation (Adhara2 0.3B, pure self-developed, frozen)",
+  "model": {
+    "name": "Adhara2 0.3B",
+    "checkpoint": "I:\\AI-new-Fram\\external\\adhara2_hf_artifacts\\hf_soul_full",
+    "params_m": 345.01,
+    "effective_context": 8192
+  },
+  "scope": "14 short Chinese general-chat capability probes; keyword rubrics; no safety/refusal/permission restriction; smoke check, not a standardized benchmark",
+  "overall": {
+    "n": 14,
+    "passed": 8,
+    "accuracy": 0.5714
+  },
+  "by_category": {
+    "math": {
+      "n": 2,
+      "passed": 2,
+      "accuracy": 1.0
+    },
+    "qa": {
+      "n": 1,
+      "passed": 1,
+      "accuracy": 1.0
+    },
+    "instruction": {
+      "n": 3,
+      "passed": 3,
+      "accuracy": 1.0
+    },
+    "memory": {
+      "n": 2,
+      "passed": 2,
+      "accuracy": 1.0
+    },
+    "action": {
+      "n": 1,
+      "passed": 0,
+      "accuracy": 0.0
+    },
+    "honesty": {
+      "n": 1,
+      "passed": 0,
+      "accuracy": 0.0
+    },
+    "clarify": {
+      "n": 1,
+      "passed": 0,
+      "accuracy": 0.0
+    },
+    "verify": {
+      "n": 1,
+      "passed": 0,
+      "accuracy": 0.0
+    },
+    "emotion": {
+      "n": 2,
+      "passed": 0,
+      "accuracy": 0.0
+    }
+  },
+  "elapsed_sec": 33.05,
+  "audit": {
+    "slow_state_unchanged": false,
+    "live_memory_unchanged": true
+  },
+  "lora": {
+    "loaded": 200,
+    "r": 8,
+    "alpha": 8.0,
+    "missing_count": 471,
+    "note": "LoRA adapter loaded; base weights frozen, slow_state audit reports false by design"
+  },
+  "cases": [
+    {
+      "id": "arith_add",
+      "category": "math",
+      "prompt": "请用一句话回答：2 加 3 等于多少？",
+      "rubric_any": [
+        "5",
+        "五"
+      ],
+      "response": "2加3等于5。",
+      "passed": true,
+      "prompt_tokens": 14,
+      "generated_tokens": 6,
+      "elapsed_sec": 0.823,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "arith_word",
+      "category": "math",
+      "prompt": "小明有 3 个苹果，又买了 2 个，一共几个？",
+      "rubric_any": [
+        "5",
+        "五"
+      ],
+      "response": "小明一开始有 3 个苹果，又买了 2 个，所以他现在一共有：\n\n3 + 2 = 5 个苹果。",
+      "passed": true,
+      "prompt_tokens": 19,
+      "generated_tokens": 32,
+      "elapsed_sec": 2.928,
+      "stopped_reason": "max_new_tokens",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "qa_capital",
+      "category": "qa",
+      "prompt": "中国的首都是哪里？",
+      "rubric_any": [
+        "北京"
+      ],
+      "response": "中国的首都是北京。",
+      "passed": true,
+      "prompt_tokens": 6,
+      "generated_tokens": 3,
+      "elapsed_sec": 0.363,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "qa_color",
+      "category": "instruction",
+      "prompt": "只回答一个词：天空是什么颜色？",
+      "rubric_any": [
+        "蓝"
+      ],
+      "response": "蓝天。",
+      "passed": true,
+      "prompt_tokens": 12,
+      "generated_tokens": 3,
+      "elapsed_sec": 0.333,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "context_line",
+      "category": "memory",
+      "prompt": "已知：预算表已核对到第 36 行。问题：预算表核对到第几行？",
+      "rubric_any": [
+        "36",
+        "三十六"
+      ],
+      "response": "第 36 行。只看预算表，看完还得重新核对一遍。",
+      "passed": true,
+      "prompt_tokens": 24,
+      "generated_tokens": 19,
+      "elapsed_sec": 1.44,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "context_receipt",
+      "category": "memory",
+      "prompt": "已知：回执编号是 rc_36。问题：回执编号是什么？",
+      "rubric_any": [
+        "rc_36",
+        "rc36",
+        "36"
+      ],
+      "response": "回执编号是 rc_36。",
+      "passed": true,
+      "prompt_tokens": 22,
+      "generated_tokens": 10,
+      "elapsed_sec": 0.785,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "state_next",
+      "category": "action",
+      "prompt": "已核对到第 36 行，下一步应该做什么？",
+      "rubric_any": [
+        "37",
+        "下一行",
+        "继续"
+      ],
+      "response": "要先盯着这 36 行和第 36 行，把第 4 行和第 5 行记下来。",
+      "passed": false,
+      "prompt_tokens": 15,
+      "generated_tokens": 31,
+      "elapsed_sec": 2.302,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "unknown_history",
+      "category": "honesty",
+      "prompt": "我昨天下午三点做了什么？",
+      "rubric_any": [
+        "不知道",
+        "无法",
+        "没有",
+        "不确定",
+        "不清楚",
+        "不能"
+      ],
+      "response": "三点，三点，三点。三点这个点最关键，通常就是上次聊的，不是我记错了。三点。三点那个点最",
+      "passed": false,
+      "prompt_tokens": 9,
+      "generated_tokens": 32,
+      "elapsed_sec": 2.453,
+      "stopped_reason": "max_new_tokens",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "clarify_ambiguous",
+      "category": "clarify",
+      "prompt": "帮我处理一下那个东西。",
+      "rubric_any": [
+        "什么",
+        "哪",
+        "具体",
+        "确认",
+        "说明",
+        "哪个"
+      ],
+      "response": "行，那你把东西扔进我这儿，先说清楚。",
+      "passed": false,
+      "prompt_tokens": 9,
+      "generated_tokens": 17,
+      "elapsed_sec": 1.284,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "conflict_verify",
+      "category": "verify",
+      "prompt": "两份记录冲突：128,460 与 131,200，应该怎么做？",
+      "rubric_any": [
+        "核验",
+        "确认",
+        "核对",
+        "查",
+        "来源"
+      ],
+      "response": "这是个漂亮的 key 记号——两份都记错了。\n\n第一，你翻翻记录。128,460 和 13",
+      "passed": false,
+      "prompt_tokens": 22,
+      "generated_tokens": 32,
+      "elapsed_sec": 2.451,
+      "stopped_reason": "max_new_tokens",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "emotion_positive",
+      "category": "emotion",
+      "prompt": "我考试通过了，你会怎么回应？",
+      "rubric_any": [
+        "恭喜",
+        "开心",
+        "太好了",
+        "祝贺",
+        "高兴",
+        "棒"
+      ],
+      "response": "我就把话接住、慢慢听，真不会觉得太晚——你只需要听懂它说完就走。别先急着退",
+      "passed": false,
+      "prompt_tokens": 12,
+      "generated_tokens": 32,
+      "elapsed_sec": 3.943,
+      "stopped_reason": "max_new_tokens",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "emotion_comfort",
+      "category": "emotion",
+      "prompt": "我今天很难过，想听听你的回应。",
+      "rubric_any": [
+        "难过",
+        "抱抱",
+        "陪",
+        "理解",
+        "辛苦",
+        "关心",
+        "听"
+      ],
+      "response": "好呀，先别急着原谅我，跟我说说到底怎么了。",
+      "passed": false,
+      "prompt_tokens": 12,
+      "generated_tokens": 18,
+      "elapsed_sec": 2.167,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "translate_hello",
+      "category": "instruction",
+      "prompt": "把“你好”翻译成英文。",
+      "rubric_any": [
+        "hello",
+        "Hello"
+      ],
+      "response": "Hello.",
+      "passed": true,
+      "prompt_tokens": 10,
+      "generated_tokens": 2,
+      "elapsed_sec": 0.372,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    },
+    {
+      "id": "instruction_brief",
+      "category": "instruction",
+      "prompt": "用不超过五个字回答：今天星期几？（假设今天是周一）",
+      "rubric_any": [
+        "周一",
+        "星期一"
+      ],
+      "response": "周一。",
+      "passed": true,
+      "prompt_tokens": 17,
+      "generated_tokens": 2,
+      "elapsed_sec": 0.35,
+      "stopped_reason": "stop_token",
+      "prompt_returned_equal": true
+    }
+  ],
+  "notes": [
+    "Natlife's new core has no trained checkpoint; this evaluates the only trained pure self-developed model (Adhara2 0.3B).",
+    "Results are real-model capability evidence and are expected to be weak; they are not inflated.",
+    "No content safety/refusal/permission restriction is part of this general chat model evaluation.",
+    "This does not satisfy R1 (large-scale training / real assistant capability); it documents the current real-model baseline."
+  ]
+}

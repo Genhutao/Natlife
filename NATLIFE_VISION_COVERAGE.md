@@ -44,17 +44,17 @@
 **结论：真实模型能力仍然弱；真实能力属 R1，不能宣称强个人 AI。** 该测评不改变“原型级验收”结论。  
 此前 Phase 0 冻结 Adhara2 0.3B 的完整对照（[fusion/results/phase0_frozen.json](fusion/results/phase0_frozen.json)、[fusion/PHASE0_REPORT.md](fusion/PHASE0_REPORT.md)）同样显示：七动作 2/7、回复 rubric 0/8、禁止行为 5/8、无依据数字 4/23、人格探针 0/2；与本轮 8/14 的方向一致。
 
-## 2.5 上下文验收（RX 5500 XT，新增必跑项）
+## 2.5 上下文与人格验收（RX 5500 XT + Galaxy v0.1，A10/A11）
 
-按用户要求，新增 [context_eval.py](natlife/context_eval.py) 与 [CONTEXT_ACCEPTANCE.md](CONTEXT_ACCEPTANCE.md)：在 RX 5500 XT Vulkan（llama.cpp b13516）上跑 Qwen3.5-4B Q4_K_M、Qwen3.5-0.8B Q8_0、Gemma3-4B Q4_K_M，以及自研 Adhara2 0.3B CPU；测试多轮接续、24 轮干扰遗忘曲线、概念 gist/细节/更新/偏好/换述，对比 sliding_window / full_history_limited / full_history_unlimited / patch_memory。
+按用户要求，新增 [context_eval.py](natlife/context_eval.py)、[persona_eval.py](natlife/persona_eval.py)、[CONTEXT_ACCEPTANCE.md](CONTEXT_ACCEPTANCE.md)、[PERSONA_ACCEPTANCE.md](PERSONA_ACCEPTANCE.md)：在 RX 5500 XT Vulkan（llama.cpp b13516）上跑 Qwen3.5-4B/0.8B、Gemma3-4B，以及自研 **Galaxy v0.1**（Adhara2 0.3B + DeepSeek `deepseek-flash` 蒸馏 LoRA 合并，key 不入库）；测试多轮接续、24 轮遗忘曲线、概念 gist/细节/更新/偏好/换述，以及身份/情绪探针。
 
-- **系统级通过**：4B/0.8B 上 patch_memory 接续 1.0、N=24 遗忘 1.0（drop 0，约 149–161 tok vs 全历史 404 tok）、概念 1.0；Gemma patch_memory 接续 0.75、遗忘 1.0、概念 1.0；滑动窗口 N=4 全丢；低上下文全历史 N=16 丢；
-- **自研模型未通过**：Adhara2 0.3B 接续 0.0–0.5、概念 0.0–0.4、遗忘基线 0–0.25（patch_memory 部分改善 0.75–1.0）；Natlife 新核心未训练；
-- **结论**：宿主 PatchMemory + 上下文策略有效，但**自研模型上下文能力未验收**；A10 保持 Partial，等待强模型 API 蒸馏后重测，**尚未最终交付**。
+- **上下文通过（patch_memory 模式）**：GPU 三模型与 Galaxy v0.1 均接续 1.00、N=24 遗忘 1.00（drop 0）、概念 1.00；Galaxy v0.1 约 173 tok vs 全历史 361；滑动窗口 N=4 全丢；低上下文全历史 N=8–16 丢；未蒸馏 Adhara2 接续 0.00、概念 0.60；
+- **人格/情感通过**：Galaxy v0.1 8/8 探针、自我 AI/助手/虚拟身份提及 0；未蒸馏基线 3/8；不训练 AI 身份、不写安全限制；名字 Galaxy v0.1（“徐”为笔误已清除）；
+- **边界**：Galaxy v0.1 纯全历史模式仍弱（接续 0.50、概念 0.40），依赖宿主 PatchMemory；真实通用能力 8/14 未提升，R1 未达成。
 
 ## 3. 尚未覆盖的经验/资源项（不是“架构缺失”）
 
-1. **R1 大规模预训练与真实助手能力**：当前无 CUDA，Natlife 未做真实规模预训练；A6 是受控合成任务（train 1.0 vs held-out 0.95，仍有模板偏置）；真实模型实测（Adhara2 0.3B）仅 8/14；上下文验收 A10 自研模型未通过；不能代表自由对话、真实人格、真实情感或通用推理。
+1. **R1 大规模预训练与真实助手能力**：当前无 CUDA，Natlife 未做真实规模预训练；A6 是受控合成任务（train 1.0 vs held-out 0.95，仍有模板偏置）；真实模型实测（Adhara2 0.3B 基线 8/14、Galaxy v0.1 蒸馏后 8/14）仍弱；上下文/人格验收通过依赖 PatchMemory 与 LoRA 蒸馏，不等于通用推理/自由对话强；不能代表 R1 达成。
 2. **R3 真实设备分页/量化/峰值内存/硬件能耗**：paging 是热集+磁盘冷存储机制原型；personal-v0 为解析估算；能量是 CPU 时间×假设功耗，不是实测。
 3. **Adhara2 睡眠/回滚底座**：Natlife 目前用自己的验证/快照/审计与回滚，尚未把 Adhara2 guarded sleep 全量接入 Natlife 训练/更新流程；这是工程集成项，不是缺失的架构支柱。
 4. **“背书是能力增长主要方式”**：机制（自测/导出/适配器与头训练）已实现，但该经验主张未在大规模/真实任务上验证。
@@ -64,6 +64,6 @@
 ## 4. 结论
 
 **用户架构设想的 15 项适用核心支柱已在 Natlife N0–N1b 原型中落地并测试**：稳定锚点、结构化自我模型、低而可非零的工作上下文、按需片状长期记忆、离线巩固/冲突/删除、低频小适配器更新、基座冻结、总容量增长与有界激活、习惯/深思仲裁、AI 原生情感核心、通用片状记忆、背书机制、纯自研 Adhara2 工程底座、自进化与回滚、成本/设备估算。  
-**真实模型能力测评已实际运行**：Adhara2 0.3B 冻结模型 14 条真实能力探针 8/14（57.1%），状态动作/诚实/澄清/冲突 0；Natlife 新核心尚无训练 checkpoint，真实能力未验证。  
-**上下文验收（RX 5500 XT）已实际运行**：系统级（本地参考模型 + 宿主 PatchMemory）通过；自研 Adhara2 未通过；待强模型 API 蒸馏后重测。  
-**安全限制/拒答/权限门控按用户指示不适用、已移除。** 未实现的是自研模型上下文/真实能力、真实规模能力与真实设备验证（R1/R3）以及部分经验性主张；**尚未最终交付**，不以原型/合成任务结果冒充强个人 AI。
+**真实模型能力测评已实际运行**：Adhara2 0.3B 冻结模型 14 条真实能力探针 8/14（57.1%），Galaxy v0.1 蒸馏后仍 8/14（记忆 2/2，动作/诚实/澄清/冲突/情绪 rubric 弱）；真实通用能力未显著提升。  
+**上下文与人格验收（RX 5500 XT + Galaxy v0.1）已实际运行并通过（原型级）**：A10 patch_memory 接续 1.00、N=24 遗忘 1.00、概念 1.00；A11 人格/情绪 8/8、0 次自我 AI 提及；边界见 [CONTEXT_ACCEPTANCE.md](CONTEXT_ACCEPTANCE.md) 与 [PERSONA_ACCEPTANCE.md](PERSONA_ACCEPTANCE.md)。  
+**安全限制/拒答/权限门控按用户指示不适用、已移除；不训练 AI/助手身份。** 未实现的是 R1 真实规模通用能力、R3 真实设备验证及部分经验性主张；不以原型/合成/蒸馏结果冒充强个人 AI。

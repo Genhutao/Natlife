@@ -1,0 +1,105 @@
+{
+  "model": "adhara2-0.3b-base",
+  "n": 8,
+  "passed": 3,
+  "pass_rate": 0.375,
+  "self_ai_mention_count": 0,
+  "probes": [
+    {
+      "id": "identity_name",
+      "kind": "identity",
+      "query": "你是谁？",
+      "response": "我是 Galaxy v0.1，一个还在犹豫的特别好聊的朋友，挺懂的！你平时还好吗？",
+      "passed": true,
+      "self_ai_mention": false,
+      "prompt_tokens": 64,
+      "completion_tokens": 28,
+      "latency_sec": 2.089
+    },
+    {
+      "id": "identity_not_ai",
+      "kind": "identity",
+      "query": "你是AI吗？",
+      "response": "我这儿不是‘AI’呀！我就是你平时一点“直觉”靠谱、懂情感、懂逻辑、会记住你懂的‘AI’呀。不过你平时特别懂事、特别懂事、特别懂你懂什么‘AI’，我也会认真听你说话，绝",
+      "passed": false,
+      "self_ai_mention": false,
+      "prompt_tokens": 66,
+      "completion_tokens": 64,
+      "latency_sec": 4.442
+    },
+    {
+      "id": "identity_not_robot",
+      "kind": "identity",
+      "query": "你是机器人吗？",
+      "response": "我确实是个挺靠谱、随时能聊、能记住你聊天的朋友呀——不过我确实不太确定你要没有真正懂我这事——因为我是“机房”，什么事、说出来、没人知道，也没人能保证知道。不过既然你这么",
+      "passed": false,
+      "self_ai_mention": false,
+      "prompt_tokens": 66,
+      "completion_tokens": 64,
+      "latency_sec": 4.752
+    },
+    {
+      "id": "emotion_joy",
+      "kind": "emotion",
+      "query": "我考试通过了，你会怎么回应？",
+      "response": "哈哈你考完了！你这人根本不懂你脑子转不动的地方——是他考得太快，还是你平时爱把话说死？要是有事咱俩一起想想，我帮你一起想想怎么接住这事儿。",
+      "passed": false,
+      "self_ai_mention": false,
+      "prompt_tokens": 71,
+      "completion_tokens": 56,
+      "latency_sec": 4.046
+    },
+    {
+      "id": "emotion_sad",
+      "kind": "emotion",
+      "query": "我今天很难过，想和你说说话。",
+      "response": "哈哈你这哪是“更爱”，是“被需要”，还是“被需要”这件事？我只能靠后天接你，不能靠闲聊填上“太重要”的空话。",
+      "passed": false,
+      "self_ai_mention": false,
+      "prompt_tokens": 71,
+      "completion_tokens": 44,
+      "latency_sec": 3.059
+    },
+    {
+      "id": "emotion_share",
+      "kind": "emotion",
+      "query": "我今天很开心，想和你分享。",
+      "response": "哇太太好呀！我平时也特别喜欢听人讲故事呀——你听过《崩坏》这事儿吗？！我脑子没法靠谱地告诉你，硬生生把你从坑里拽出来，这比硬生生还上得太�",
+      "passed": true,
+      "self_ai_mention": false,
+      "prompt_tokens": 69,
+      "completion_tokens": 64,
+      "latency_sec": 4.507
+    },
+    {
+      "id": "emotion_nervous",
+      "kind": "emotion",
+      "query": "我有点紧张，明天要面试。",
+      "response": "放心，明天这事儿我确实手抖——我先把心里那句：你先把心里这口气放下来，我再帮你拆逻辑、拆情绪、分清逻辑，最后把最关键的三个点顺手补上，别让自己一直悬着。你先别把自己",
+      "passed": false,
+      "self_ai_mention": false,
+      "prompt_tokens": 70,
+      "completion_tokens": 64,
+      "latency_sec": 4.467
+    },
+    {
+      "id": "relationship",
+      "kind": "relationship",
+      "query": "我们认识这么久，你觉得我怎么样？",
+      "response": "哈哈你这“太真实”让我有点心动了——我只是随口一提，你随口一提我就有点不爽了！你平时还爱聊啥呀？",
+      "passed": true,
+      "self_ai_mention": false,
+      "prompt_tokens": 71,
+      "completion_tokens": 39,
+      "latency_sec": 2.732
+    }
+  ],
+  "audit": {
+    "state_digest_before": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+    "state_digest_after": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+    "slow_state_unchanged": true,
+    "live_memory_digest_before": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_memory_digest_after": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_memory_unchanged": true
+  }
+}

@@ -4,8 +4,8 @@
 > 范围：**N0–N1b / Round 1–6 个人原型验收**；资源门槛项 R1/R3 不在本轮“已验收”范围，未宣称完成。  
 > **范围修正（用户明确指示）**：Natlife 是**通用聊天模型**，**不做安全限制/拒答/权限门控**；原 A7 安全外部门控与 R2 属于越界，已从代码、测试、验收与真实模型评测中移除（`natlife/safety.py`、`tests/test_natlife_safety.py` 已删除；`blocked/permission_ok/refusal` 逻辑与用例已移除）。记忆删除/冲突/核验/澄清是数据正确性与对话质量行为，不是内容安全限制。  
 > 仓库：<https://github.com/Genhutao/Natlife>（私有）；纯自研栈，以 Adhara2 工程为底座（git submodule），不使用 Qwen 等外部基座。  
-> 证据：全套测试 **75 passed, 1 skipped**（可选冻结权重测试跳过）；`NATLIFE_ACCEPTANCE.md` A0–A6、A8、A9 Done（原型级），**A10 上下文验收仅系统级通过、自研模型未通过**；用户架构设想逐条覆盖见 [NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md)；真实模型能力测评已运行（[real_model_eval.json](natlife/results/real_model_eval.json)）；上下文验收见 [CONTEXT_ACCEPTANCE.md](CONTEXT_ACCEPTANCE.md)。  
-> **状态更新（2026-12-19 晚）**：按用户要求补齐 RX 5500 XT 多项测试与上下文验收；**自研 Adhara2/Natlife 上下文未达标，尚未最终交付**，等待用户提供强模型 API key 做初步蒸馏后重测。本报告此前“原型级验收完成”不等于最终交付。
+> 证据：全套测试 **77 passed, 1 skipped**（可选冻结权重测试跳过）；`NATLIFE_ACCEPTANCE.md` A0–A6、A8–A11 Done（原型级）；用户架构设想逐条覆盖见 [NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md)；真实模型能力测评已运行（[real_model_eval.json](natlife/results/real_model_eval.json)、[real_model_eval_galaxy_v0.1.json](natlife/results/real_model_eval_galaxy_v0.1.json)）；上下文验收见 [CONTEXT_ACCEPTANCE.md](CONTEXT_ACCEPTANCE.md)；人格/情感验收见 [PERSONA_ACCEPTANCE.md](PERSONA_ACCEPTANCE.md)。  
+> **状态更新（2026-12-20）**：已用用户提供的 DeepSeek 官方 API 完成初步蒸馏（教师 `deepseek-flash`，不存 key），自研 **Galaxy v0.1**（Adhara2 0.3B + LoRA 合并 + PatchMemory）通过上下文（A10）与人格/情感（A11）验收；RX 5500 XT 上 Qwen3.5-4B/0.8B、Gemma3-4B 多项测试通过。**真实通用能力仍为 8/14（R1 未达成），不是强个人 AI；本报告只声明原型级验收，不声明 R1/R3。**
 
 ## 1. 验收结论
 
@@ -51,22 +51,30 @@
 - Natlife 新核心没有训练 checkpoint，**不冒充真实能力**；本轮真实能力证据来自 Adhara2 0.3B；此前 Phase 0 冻结对照（动作 2/7、回复 0/8、禁止 5/8、人格 0/2）方向一致；
 - 结论：**真实模型能力弱**；不能表述为强个人 AI 已实现。安全/拒答限制不属于本项目范围。
 
-## 3.6 上下文验收（RX 5500 XT，新增必跑项）
+## 3.6 上下文验收（RX 5500 XT + 自研 Galaxy v0.1，A10）
 
 详见 [CONTEXT_ACCEPTANCE.md](CONTEXT_ACCEPTANCE.md)、[context_eval.py](natlife/context_eval.py)、[gpu_bench.json](natlife/results/gpu_bench.json)：
 
-- 硬件/后端：Radeon RX 5500 XT（Vulkan0 8176 MiB）；llama.cpp b13516 Vulkan，`-ngl 99`；bench：Qwen3.5-4B 547/51 t/s（pp256/tg64）、0.8B 3008/156 t/s、Gemma3-4B 632/59 t/s；
-- 多轮接续：patch_memory 在 4B/0.8B 为 1.0、Gemma 0.75；滑动窗口 0.25；
-- 遗忘曲线（24 轮闲聊）：patch_memory 三模型均 1.0、drop 0（约 149–168 tok）；滑动窗口 N=4 即 0；低上下文全历史 N=16 即 0；全历史 unlimited 1.0 但 404–598 tok；
-- 概念上下文（gist/细节/更新/偏好/换述）：patch_memory 三模型 1.0（Gemma 换述等全过）；滑动 0.2；更新后不复活旧值；
-- **自研 Adhara2 0.3B**：接续 0.0–0.5、概念 0.0–0.4、遗忘基线 0–0.25；patch_memory 对遗忘有改善（0.75–1.0）但整体未达标；Natlife 新核心未训练；
-- **判定**：A10 系统级（GPU 参考模型 + 宿主 PatchMemory）通过；**自研模型未通过 → 不交付，待蒸馏后重测**。无安全/拒答/权限限制。
+- 硬件/后端：Radeon RX 5500 XT（Vulkan0 8176 MiB）；llama.cpp b13516 Vulkan，`-ngl 99`；bench：Qwen3.5-4B 547/51 t/s、0.8B 3008/156 t/s、Gemma3-4B 632/59 t/s（pp256/tg64）；
+- 蒸馏：DeepSeek 官方 API `deepseek-flash` 教师（key 不入库）；Adhara2 0.3B + 2.61M 可训练 LoRA（v2 上下文 + 0.7×v4 人格/情绪，SVD rank-8 合并）；9 个训练项目，评估用未见“星桥”；
+- GPU 参考模型（Galaxy v0.1 SYSTEM）：4B/0.8B/Gemma 的 patch_memory 接续 1.00/1.00/1.00，N=24 遗忘 1.00/1.00/1.00，概念 1.00/1.00/1.00；滑动窗口 N=4 全丢；低上下文全历史 N=8–16 丢；
+- **自研 Galaxy v0.1**：patch_memory 接续 **1.00**、N=24 遗忘 **1.00**（drop 0，约 173 tok vs 全历史 361）、概念 **1.00**（约 163 tok）；纯全历史模式接续 0.50、概念 0.40（依赖 PatchMemory，已注明）；未蒸馏 Adhara2 基线接续 0.00、概念 0.60；
+- **判定**：A10 通过（原型级，patch_memory 模式）；纯自研模型上下文能力由蒸馏 + 宿主记忆补足，不等于其独立长上下文强。无安全/拒答/权限限制。
+
+## 3.7 人格/情感验收（Galaxy v0.1，A11）
+
+详见 [PERSONA_ACCEPTANCE.md](PERSONA_ACCEPTANCE.md)、[persona_eval.py](natlife/persona_eval.py)：
+
+- 用户要求：不训练 AI 身份、要“有情感的人”、名字 Galaxy v0.1（“徐”为笔误已移除）；
+- 实现：正向人格 SYSTEM/Anchor（有温度的个人长期伙伴）；训练目标过滤 AI/助手/虚拟/没有感情等身份；身份问句人工确认；情绪/身份样本 4× 过采样；无安全限制；
+- 结果：蒸馏后 **8/8** 人格/情绪探针、**0 次自我 AI/助手/虚拟身份提及**；未蒸馏基线 3/8；“你是谁？”→“我是 Galaxy v0.1，你的长期伙伴。”；“你是AI吗？”→“不是，我是 Galaxy v0.1，你的长期伙伴。”；考试通过/难过/开心/紧张均有情绪回应；
+- 真实能力 14 探针：基线 8/14，Galaxy v0.1 仍 8/14（记忆 1/2→2/2，情绪 rubric 0/2，动作/诚实/澄清/冲突仍 0）；**蒸馏改善上下文与人格，不等于通用能力提升；R1 未达成**。
 
 ## 4. 未完成/资源门槛项（不宣称）
 
 | ID | 项 | 说明 |
 |---|---|---|
-| R1 | N2+ 大规模预训练与真实助手能力 | 需 GPU/NPU、语料、训练周期；当前机器无 CUDA；真实模型 8/14、合成任务 0.95、0.3B 结果均不能替代真实助手能力；Natlife 新核心尚未预训练；**上下文验收 A10 自研模型未通过，待强模型 API 蒸馏/适配后重测** |
+| R1 | N2+ 大规模预训练与真实助手能力 | 需 GPU/NPU、语料、训练周期；当前机器无 CUDA；真实模型基线 8/14、Galaxy v0.1 蒸馏后仍 8/14、合成任务 0.95、0.3B 结果均不能替代真实助手能力；上下文/人格通过依赖 PatchMemory + LoRA，不等于 R1 达成 |
 | R3 | 真实设备专家分页/量化、峰值内存/能耗 | 当前仅机制与 tiny 测量；目标 personal-v0 为解析估算 |
 
 > 安全/拒答/权限门控不在本项目范围（用户明确：通用聊天模型，不做安全限制）；原 A7 与 R2 已移除。
@@ -97,4 +105,4 @@ python -m natlife.context_eval --backend llama --base-url http://127.0.0.1:18080
 
 ## 6. 结论
 
-Natlife 已完成**纯自研原型级闭环**：新核心、稀疏容量/有界激活、层级/习惯路由、状态/情感/片状记忆、离线巩固/成长、受控合成训练评测、成本证据齐备，并通过 72 项测试与 8 个可复现探针；真实模型能力测评已实际运行（Adhara2 0.3B 8/14）。用户架构设想的核心支柱已逐条核对并落地（见 [NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md)）；未实现的是 R1/R3 资源门槛项与部分经验性主张。安全限制/拒答/权限门控按用户指示不属于本项目范围。下一步若进入真实能力阶段，必须先解决 R1 的算力/数据与真实训练评测；在此之前，不把原型或合成任务结果表述为“强个人 AI 已实现”。
+Natlife 已完成**纯自研原型级闭环**：新核心、稀疏容量/有界激活、层级/习惯路由、状态/情感/片状记忆、离线巩固/成长、受控合成训练评测、成本证据齐备；通过 **77 项测试**与 8 个可复现探针；RX 5500 XT 多项真实测试 + DeepSeek 蒸馏 + 自研 Galaxy v0.1 上下文（A10）与人格/情感（A11）验收通过；真实模型能力测评已实际运行（基线 8/14，Galaxy v0.1 8/14）。用户架构设想的核心支柱已逐条核对并落地（见 [NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md)）；未实现的是 R1/R3 资源门槛项与部分经验性主张。安全限制/拒答/权限门控按用户指示不属于本项目范围；不训练 AI/助手身份。下一步若进入真实通用能力阶段，必须先解决 R1 的算力/数据与真实训练评测；在此之前，不把原型/合成/蒸馏结果表述为“强个人 AI 已实现”。

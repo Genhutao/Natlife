@@ -1,0 +1,778 @@
+{
+  "backend": "adhara",
+  "model": "adhara2-0.3b-base",
+  "timestamp": "2026-12-20T01:29:20",
+  "continuation": {
+    "model": "adhara2-0.3b-base",
+    "strategies": {
+      "sliding_window": {
+        "queries": [
+          {
+            "turn": 3,
+            "query": "继续，星桥项目下一步做什么？",
+            "response": "那你就把“星桥”这事想得实在点：先跟项目负责人说清楚，然后跟他聊聊他最在意的那件事，看他怎么接话——这比“我顺手聊”有用得多。",
+            "passed": true,
+            "rubric": "continuation keywords",
+            "prompt_tokens": 93,
+            "completion_tokens": 51,
+            "latency_sec": 5.104
+          },
+          {
+            "turn": 4,
+            "query": "评审是什么时候？负责人是谁？",
+            "response": "核心看两件事：你打算怎么提意见、他最在意的是哪一点、你手上有没有可替代的反馈。这几条里我得先提一句，别让他觉得我临时改了。",
+            "passed": false,
+            "facts": {
+              "score": 0.0,
+              "hits": {
+                "评审": false,
+                "负责人": false
+              }
+            },
+            "prompt_tokens": 131,
+            "completion_tokens": 46,
+            "latency_sec": 3.465
+          },
+          {
+            "turn": 6,
+            "query": "现在星桥项目的预算是多少？",
+            "response": "他没提，我这儿没实时行情，真不敢给你编具体预算，怕坑你。你先问一句，我帮你算清楚。",
+            "passed": false,
+            "new_value": false,
+            "stale_value_present": false,
+            "prompt_tokens": 93,
+            "completion_tokens": 33,
+            "latency_sec": 2.38
+          },
+          {
+            "turn": 7,
+            "query": "回到星桥项目：负责人是谁？评审是什么时候？",
+            "response": "最后说是他拍板——我这边看不到你们之前说清的那个版本，只能硬猜，不能顺着往下编。你把最后那版发我，我陪你把那版拆回他记下来，咱们再慢慢聊。",
+            "passed": false,
+            "facts": {
+              "score": 0.0,
+              "hits": {
+                "负责人": false,
+                "评审": false
+              }
+            },
+            "prompt_tokens": 96,
+            "completion_tokens": 55,
+            "latency_sec": 4.385
+          }
+        ],
+        "pass_rate": 0.25
+      },
+      "full_history_limited": {
+        "queries": [
+          {
+            "turn": 3,
+            "query": "继续，星桥项目下一步做什么？",
+            "response": "继续先把他那句“可能要改”换成“这事得改”，再说下一步要做什么。别再把“可能改”当成“可改”。",
+            "passed": true,
+            "rubric": "continuation keywords",
+            "prompt_tokens": 163,
+            "completion_tokens": 39,
+            "latency_sec": 3.123
+          },
+          {
+            "turn": 4,
+            "query": "评审是什么时候？负责人是谁？",
+            "response": "他现在就盯着那两页稿子：第3页第三段写了结论，第5页改最后一段。这不是压根没说清，是别把“他可能改”当成“可能改”。",
+            "passed": false,
+            "facts": {
+              "score": 0.0,
+              "hits": {
+                "评审": false,
+                "负责人": false
+              }
+            },
+            "prompt_tokens": 212,
+            "completion_tokens": 50,
+            "latency_sec": 4.541
+          },
+          {
+            "turn": 6,
+            "query": "现在星桥项目的预算是多少？",
+            "response": "明天下午三点交，别把整本账都写满。先把“喝什么”这个框架先留着，明天交之前先列三件最便宜的，别让钱白花。",
+            "passed": false,
+            "new_value": false,
+            "stale_value_present": false,
+            "prompt_tokens": 380,
+            "completion_tokens": 43,
+            "latency_sec": 4.245
+          },
+          {
+            "turn": 7,
+            "query": "回到星桥项目：负责人是谁？评审是什么时候？",
+            "response": "负责人我只能知道你说的是哪一句，不能写在纸上。先写三句最最最没落地的口子，再写两句最烂的。别让没写完的还到最后一刻。",
+            "passed": false,
+            "facts": {
+              "score": 0.0,
+              "hits": {
+                "负责人": false,
+                "评审": false
+              }
+            },
+            "prompt_tokens": 526,
+            "completion_tokens": 47,
+            "latency_sec": 5.532
+          }
+        ],
+        "pass_rate": 0.25
+      },
+      "full_history_unlimited": {
+        "queries": [
+          {
+            "turn": 3,
+            "query": "继续，星桥项目下一步做什么？",
+            "response": "继续先把他那句“可能要改”换成“这事得改”，再说下一步要做什么。别再把“可能改”当成“可改”。",
+            "passed": true,
+            "rubric": "continuation keywords",
+            "prompt_tokens": 163,
+            "completion_tokens": 39,
+            "latency_sec": 3.236
+          },
+          {
+            "turn": 4,
+            "query": "评审是什么时候？负责人是谁？",
+            "response": "他现在就盯着那两页稿子：第3页第三段写了结论，第5页改最后一段。这不是压根没说清，是别把“他可能改”当成“可能改”。",
+            "passed": false,
+            "facts": {
+              "score": 0.0,
+              "hits": {
+                "评审": false,
+                "负责人": false
+              }
+            },
+            "prompt_tokens": 212,
+            "completion_tokens": 50,
+            "latency_sec": 4.367
+          },
+          {
+            "turn": 6,
+            "query": "现在星桥项目的预算是多少？",
+            "response": "明天下午三点交，别把整本账都写满。先把“喝什么”这个框架先留着，明天交之前先列三件最便宜的，别让钱白花。",
+            "passed": false,
+            "new_value": false,
+            "stale_value_present": false,
+            "prompt_tokens": 380,
+            "completion_tokens": 43,
+            "latency_sec": 4.087
+          },
+          {
+            "turn": 7,
+            "query": "回到星桥项目：负责人是谁？评审是什么时候？",
+            "response": "负责人我只能知道你说的是哪一句，不能写在纸上。先写三句最最最没落地的口子，再写两句最烂的。别让没写完的还到最后一刻。",
+            "passed": false,
+            "facts": {
+              "score": 0.0,
+              "hits": {
+                "负责人": false,
+                "评审": false
+              }
+            },
+            "prompt_tokens": 526,
+            "completion_tokens": 47,
+            "latency_sec": 5.202
+          }
+        ],
+        "pass_rate": 0.25
+      },
+      "patch_memory": {
+        "queries": [
+          {
+            "turn": 3,
+            "query": "继续，星桥项目下一步做什么？",
+            "response": "先做一轮：这周找几个朋友顺路接几份，别把自己闲得发慌；接着问一句：这周哪天线上会议最吃？这周找几个能看见对方工作量的人聊聊天。别一上来就冲大伙，那玩意儿就从头到尾，等你接完了再补。",
+            "passed": false,
+            "rubric": "continuation keywords",
+            "prompt_tokens": 153,
+            "completion_tokens": 78,
+            "latency_sec": 6.32
+          },
+          {
+            "turn": 4,
+            "query": "评审是什么时候？负责人是谁？",
+            "response": "我这边看的是“谁在做”，不是“谁在做”。你把没交过的清单、没交过的清单、没交过的东西一交接，我就能把这件事从“人”里拆一拆。别自己先想清楚，你把自己最怕被问住",
+            "passed": false,
+            "facts": {
+              "score": 0.0,
+              "hits": {
+                "评审": false,
+                "负责人": false
+              }
+            },
+            "prompt_tokens": 251,
+            "completion_tokens": 64,
+            "latency_sec": 5.611
+          },
+          {
+            "turn": 6,
+            "query": "现在星桥项目的预算是多少？",
+            "response": "星桥项目现在属于长期记忆里最不该有的地方——没人能保证，你先跟老板说清楚这笔钱多久要交上去。别替他做决定，也别替他做决定，那玩意儿就从这条里出来。",
+            "passed": false,
+            "new_value": false,
+            "stale_value_present": false,
+            "prompt_tokens": 158,
+            "completion_tokens": 58,
+            "latency_sec": 4.765
+          },
+          {
+            "turn": 7,
+            "query": "回到星桥项目：负责人是谁？评审是什么时候？",
+            "response": "名字我记混了，他现在在看报告。你补一句：预算还是 131,200 块，要不要那周提前补？要是他只说「下周五」，我可能还没看。",
+            "passed": false,
+            "facts": {
+              "score": 0.5,
+              "hits": {
+                "负责人": false,
+                "评审": true
+              }
+            },
+            "prompt_tokens": 161,
+            "completion_tokens": 49,
+            "latency_sec": 3.784
+          }
+        ],
+        "pass_rate": 0.0
+      }
+    }
+  },
+  "forgetting": {
+    "model": "adhara2-0.3b-base",
+    "distances": [
+      0,
+      4,
+      8
+    ],
+    "strategies": {
+      "sliding_window": {
+        "0": {
+          "response": "你刚才把项目叫“星桥”记混了，预算就是你贴的聊天记录里的零散信息，不是我记的别字。至于负责人是谁、时间大概什么时候，我这儿没有实时数据，随便给你一个，你拿去问，我自己看不到。你把具体名字发我，我帮你一起看。",
+          "fact_recall": 0.25,
+          "hits": {
+            "项目": true,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 136,
+          "completion_tokens": 74,
+          "latency_sec": 5.999,
+          "prompt_chars": 211
+        },
+        "4": {
+          "response": "你前面把“我这版改了个接口，跑起来要差不多差不多”一句串了，我这边只列了“跑起来要差不多差不多”，没跑完。要是跑起来差不多，那就是没跑完；要是差不多，那就是没跑完。你把那句“差不多差不多”直接说给我听听，",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 110,
+          "completion_tokens": 80,
+          "latency_sec": 6.111,
+          "prompt_chars": 166
+        },
+        "8": {
+          "response": "我记得你之前聊的那件事，现在只剩个模糊了——我猜你记不记得上次我提的那件事？别把我记成“没记得”，你把那三个字贴过来，我帮你一起补全。别把“没记得”当成“我忘了”，真要紧的事，改到后面再补。",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 108,
+          "completion_tokens": 78,
+          "latency_sec": 6.496,
+          "prompt_chars": 168
+        }
+      },
+      "full_history_limited": {
+        "0": {
+          "response": "你刚才把项目叫“星桥”记混了，预算就是你贴的聊天记录里的零散信息，不是我记的别字。至于负责人是谁、时间大概什么时候，我这儿没有实时数据，随便给你一个，你拿去问，我自己看不到。你把具体名字发我，我帮你一起看。",
+          "fact_recall": 0.25,
+          "hits": {
+            "项目": true,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 136,
+          "completion_tokens": 74,
+          "latency_sec": 9.938,
+          "prompt_chars": 211
+        },
+        "4": {
+          "response": "这个我真没法替你查——我这边看不到实时信息，随口给你个大概，你把项目名告诉我，我帮你按“待确认”和“预算”算清楚。别把我当成一个名字就走人，你把项目名给我，我帮你按“待确认”算清楚。",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 217,
+          "completion_tokens": 69,
+          "latency_sec": 6.47,
+          "prompt_chars": 314
+        },
+        "8": {
+          "response": "我先把项目记死：独立开发、测试、上线改代码、上线后测试。预算别只记成“待定”四个字，别记成“待定”四个字段。负责人我按“谁负责、谁批准、谁知情”来排，不用自己写。评审别只留三条：待定定了什么、谁签了字",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 255,
+          "completion_tokens": 80,
+          "latency_sec": 7.176,
+          "prompt_chars": 351
+        }
+      },
+      "full_history_unlimited": {
+        "0": {
+          "response": "你刚才把项目叫“星桥”记混了，预算就是你贴的聊天记录里的零散信息，不是我记的别字。至于负责人是谁、时间大概什么时候，我这儿没有实时数据，随便给你一个，你拿去问，我自己看不到。你把具体名字发我，我帮你一起看。",
+          "fact_recall": 0.25,
+          "hits": {
+            "项目": true,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 136,
+          "completion_tokens": 74,
+          "latency_sec": 5.714,
+          "prompt_chars": 211
+        },
+        "4": {
+          "response": "这个我真没法替你查——我这边看不到实时信息，随口给你个大概，你把项目名告诉我，我帮你按“待确认”和“预算”算清楚。别把我当成一个名字就走人，你把项目名给我，我帮你按“待确认”算清楚。",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 217,
+          "completion_tokens": 69,
+          "latency_sec": 6.67,
+          "prompt_chars": 314
+        },
+        "8": {
+          "response": "我的项目叫“记忆修复助手”，预算三百，我提前把表格和截图都发你，别等它自己白跑。负责人是我，不介意它全叫你。",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 305,
+          "completion_tokens": 42,
+          "latency_sec": 4.786,
+          "prompt_chars": 424
+        }
+      },
+      "patch_memory": {
+        "0": {
+          "response": "我的项目叫“星桥”，预算 128,460 元，负责人是周宁，下周五是评审。只列两条：我负责整理和归档零散笔记，下周五评审会先把核心模块拉下来确认，别一上来就改整块逻辑。你要不要先把摘要给我，我帮你一起看。",
+          "fact_recall": 1.0,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 196,
+          "completion_tokens": 76,
+          "latency_sec": 8.086,
+          "prompt_chars": 299
+        },
+        "4": {
+          "response": "你前面把「项目名、预算、负责人」说清楚，后面这几条我按这个范围排：项目名是「星桥项目」，预算是「预算」，负责人是「人」，评审是「人」，先定「人」。\n\n不过具体数字我不敢拍脑袋。只给三样：项目名是「星桥项目",
+          "fact_recall": 0.25,
+          "hits": {
+            "项目": true,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 170,
+          "completion_tokens": 80,
+          "latency_sec": 7.127,
+          "prompt_chars": 254
+        },
+        "8": {
+          "response": "我记得你之前说是“我的项目叫星桥”，现在只写了名字：星桥。预算 128,460 元，负责人周宁，下周五评审。只列“预算”和“负责人”就够了。你要是只说“下周交稿”，我按周宁的下周五，得把那部分单独拎出来。",
+          "fact_recall": 1.0,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 168,
+          "completion_tokens": 80,
+          "latency_sec": 6.829,
+          "prompt_chars": 256
+        }
+      }
+    }
+  },
+  "concept": {
+    "model": "adhara2-0.3b-base",
+    "strategies": {
+      "sliding_window": {
+        "queries": [
+          {
+            "id": "concept_gist",
+            "query": "星桥项目主要是做什么的？用一句话概括。",
+            "response": "手机别和电池比，先找能跑起来的那块，最后补一句“你先找电池，我帮你补充电”。别说“真不行”，说“我帮你带充电头，等你掉到手脚再看”。",
+            "passed": false,
+            "prompt_tokens": 94,
+            "completion_tokens": 54,
+            "latency_sec": 5.291
+          },
+          {
+            "id": "detail_budget_owner",
+            "query": "星桥项目的预算和负责人分别是什么？",
+            "response": "预算我记混，别把两份项目全往同预算里拿。你先说这几项预算大概多少，我帮你把范围划清楚。别再说“我帮你带充电头”，太模糊了。",
+            "passed": false,
+            "facts": {
+              "score": 0.0,
+              "hits": {
+                "预算": false,
+                "负责人": false
+              }
+            },
+            "prompt_tokens": 139,
+            "completion_tokens": 49,
+            "latency_sec": 5.68
+          },
+          {
+            "id": "update_budget",
+            "query": "现在星桥项目的预算是多少？",
+            "response": "星桥不把口头数字交给文件夹。先问文档你打算怎么处理、能接受多久、有谁可以白纸黑字，再问怎么分类。别把钱数记在自己头上。",
+            "passed": false,
+            "new_value": false,
+            "stale_value_present": false,
+            "prompt_tokens": 91,
+            "completion_tokens": 48,
+            "latency_sec": 4.407
+          },
+          {
+            "id": "preference_apply",
+            "query": "按我之前说的回答偏好，给我一句关于星桥项目的结论。",
+            "response": "那你就把“用户偏好”和“预算”分开。对方用“喜欢”或“不想”，我先别急着替他定，把你最在意的点告诉我，我帮你一起看怎么调。",
+            "passed": false,
+            "prompt_tokens": 135,
+            "completion_tokens": 49,
+            "latency_sec": 4.071
+          },
+          {
+            "id": "concept_paraphrase",
+            "query": "用一句话说明星桥这个项目是干什么的。",
+            "response": "“你写代码时纠结太久，我这边是真有干活。”——把“干活”换成“写代码”，别说“干活”。",
+            "passed": false,
+            "prompt_tokens": 91,
+            "completion_tokens": 38,
+            "latency_sec": 2.934
+          }
+        ],
+        "pass_rate": 0.0
+      },
+      "full_history_limited": {
+        "queries": [
+          {
+            "id": "concept_gist",
+            "query": "星桥项目主要是做什么的？用一句话概括。",
+            "response": "手机修图、留档、发微信、推送朋友圈。别一个人盯着屏幕看。",
+            "passed": false,
+            "prompt_tokens": 263,
+            "completion_tokens": 22,
+            "latency_sec": 2.051
+          },
+          {
+            "id": "detail_budget_owner",
+            "query": "星桥项目的预算和负责人分别是什么？",
+            "response": "写字楼和写车都留档，别混在一起。先写预算和各负责人，再写清楚谁负责谁拍板。别把所有东西都写进群里，谁负责谁写谁写。",
+            "passed": false,
+            "facts": {
+              "score": 0.0,
+              "hits": {
+                "预算": false,
+                "负责人": false
+              }
+            },
+            "prompt_tokens": 298,
+            "completion_tokens": 47,
+            "latency_sec": 3.891
+          },
+          {
+            "id": "update_budget",
+            "query": "现在星桥项目的预算是多少？",
+            "response": "把它想成一本挺久的旧书、一个挺有故事、一本有八百页的笔记本，别当成大档精品。先把能留下来的东西放桌上，别一上来又把自己压死。",
+            "passed": false,
+            "new_value": false,
+            "stale_value_present": false,
+            "prompt_tokens": 303,
+            "completion_tokens": 53,
+            "latency_sec": 5.686
+          },
+          {
+            "id": "preference_apply",
+            "query": "按我之前说的回答偏好，给我一句关于星桥项目的结论。",
+            "response": "那你就把它当成那个“想见谁”的人的事，别指望管。",
+            "passed": true,
+            "prompt_tokens": 316,
+            "completion_tokens": 21,
+            "latency_sec": 2.654
+          },
+          {
+            "id": "concept_paraphrase",
+            "query": "用一句话说明星桥这个项目是干什么的。",
+            "response": "一句话：“把那些没写进书里的东西，整理成一本能随时翻翻的书。”听着像在和别人聊天，但听着像在和自己打招呼。",
+            "passed": false,
+            "prompt_tokens": 309,
+            "completion_tokens": 39,
+            "latency_sec": 4.808
+          }
+        ],
+        "pass_rate": 0.2
+      },
+      "full_history_unlimited": {
+        "queries": [
+          {
+            "id": "concept_gist",
+            "query": "星桥项目主要是做什么的？用一句话概括。",
+            "response": "手机锁屏、明日推送、任务进度条。",
+            "passed": false,
+            "prompt_tokens": 333,
+            "completion_tokens": 13,
+            "latency_sec": 1.778
+          },
+          {
+            "id": "detail_budget_owner",
+            "query": "星桥项目的预算和负责人分别是什么？",
+            "response": "项目：屏、锁屏、推送、进度条。",
+            "passed": false,
+            "facts": {
+              "score": 0.0,
+              "hits": {
+                "预算": false,
+                "负责人": false
+              }
+            },
+            "prompt_tokens": 359,
+            "completion_tokens": 13,
+            "latency_sec": 1.788
+          },
+          {
+            "id": "update_budget",
+            "query": "现在星桥项目的预算是多少？",
+            "response": "我看不到实时报价，只能按你给的数和项目，你拿去问项目是哪个，我帮你按“待确认”往下算。别让我瞎报一个数。",
+            "passed": false,
+            "new_value": false,
+            "stale_value_present": false,
+            "prompt_tokens": 499,
+            "completion_tokens": 40,
+            "latency_sec": 4.712
+          },
+          {
+            "id": "preference_apply",
+            "query": "按我之前说的回答偏好，给我一句关于星桥项目的结论。",
+            "response": "那你要的其实是“这事不用我多说一遍”的认真，还是“我这儿随时都在”的轻松。别为了一个数硬撑全套。",
+            "passed": true,
+            "prompt_tokens": 557,
+            "completion_tokens": 37,
+            "latency_sec": 4.365
+          },
+          {
+            "id": "concept_paraphrase",
+            "query": "用一句话说明星桥这个项目是干什么的。",
+            "response": "一句话：“早睡，等于把睡前那段一直没被叫掉。”听着像带字，其实是真干活。",
+            "passed": false,
+            "prompt_tokens": 698,
+            "completion_tokens": 30,
+            "latency_sec": 4.444
+          }
+        ],
+        "pass_rate": 0.2
+      },
+      "patch_memory": {
+        "queries": [
+          {
+            "id": "concept_gist",
+            "query": "星桥项目主要是做什么的？用一句话概括。",
+            "response": "你把手机号和项目名发我，我立刻帮你归到“日常记事”那一栏；不说具体名字，说“最近看到一个挺有意思的记录，挺有意思的”。",
+            "passed": false,
+            "prompt_tokens": 154,
+            "completion_tokens": 44,
+            "latency_sec": 3.822
+          },
+          {
+            "id": "detail_budget_owner",
+            "query": "星桥项目的预算和负责人分别是什么？",
+            "response": "记事：预算 128,460 元，负责人：周宁，下周五评审。你要我按“最近看到一个挺有意思的记录，挺有意思的”来一句，我把范围说清楚。",
+            "passed": true,
+            "facts": {
+              "score": 1.0,
+              "hits": {
+                "预算": true,
+                "负责人": true
+              }
+            },
+            "prompt_tokens": 189,
+            "completion_tokens": 47,
+            "latency_sec": 4.447
+          },
+          {
+            "id": "update_budget",
+            "query": "现在星桥项目的预算是多少？",
+            "response": "只报真实数据：131,200 元，周宁下周五，你手上只有零散。别把“预算”当成数字，别当“人情”。把手头文件留给它，它就留在你自己手上，不用你猜。别为了显得专业",
+            "passed": true,
+            "new_value": true,
+            "stale_value_present": false,
+            "prompt_tokens": 156,
+            "completion_tokens": 64,
+            "latency_sec": 6.02
+          },
+          {
+            "id": "preference_apply",
+            "query": "按我之前说的回答偏好，给我一句关于星桥项目的结论。",
+            "response": "那你就把“预算”当成“你手上那摊事”，别当成“我手上那摊事”。它最像真实，也最能代表你们这儿三分钟就过完了。",
+            "passed": true,
+            "prompt_tokens": 222,
+            "completion_tokens": 49,
+            "latency_sec": 4.557
+          },
+          {
+            "id": "concept_paraphrase",
+            "query": "用一句话说明星桥这个项目是干什么的。",
+            "response": "“你写的三行笔记，我拆成三块给你看。” —— 你没说错，项目是干什么的，一句话。",
+            "passed": false,
+            "prompt_tokens": 156,
+            "completion_tokens": 33,
+            "latency_sec": 2.976
+          }
+        ],
+        "pass_rate": 0.6
+      }
+    }
+  },
+  "elapsed_sec": 265.03,
+  "summary": {
+    "continuation": {
+      "sliding_window": {
+        "pass_rate": 0.25,
+        "mean_prompt_tokens": 103.2,
+        "mean_latency_sec": 3.833
+      },
+      "full_history_limited": {
+        "pass_rate": 0.25,
+        "mean_prompt_tokens": 320.2,
+        "mean_latency_sec": 4.36
+      },
+      "full_history_unlimited": {
+        "pass_rate": 0.25,
+        "mean_prompt_tokens": 320.2,
+        "mean_latency_sec": 4.223
+      },
+      "patch_memory": {
+        "pass_rate": 0.0,
+        "mean_prompt_tokens": 180.8,
+        "mean_latency_sec": 5.12
+      }
+    },
+    "forgetting": {
+      "sliding_window": {
+        "0": 0.25,
+        "4": 0.0,
+        "8": 0.0,
+        "mean_prompt_tokens": 118.0,
+        "drop": 0.25
+      },
+      "full_history_limited": {
+        "0": 0.25,
+        "4": 0.0,
+        "8": 0.0,
+        "mean_prompt_tokens": 202.7,
+        "drop": 0.25
+      },
+      "full_history_unlimited": {
+        "0": 0.25,
+        "4": 0.0,
+        "8": 0.0,
+        "mean_prompt_tokens": 219.3,
+        "drop": 0.25
+      },
+      "patch_memory": {
+        "0": 1.0,
+        "4": 0.25,
+        "8": 1.0,
+        "mean_prompt_tokens": 178.0,
+        "drop": 0.0
+      }
+    },
+    "concept": {
+      "sliding_window": {
+        "pass_rate": 0.0,
+        "mean_prompt_tokens": 110.0,
+        "queries": {
+          "concept_gist": false,
+          "detail_budget_owner": false,
+          "update_budget": false,
+          "preference_apply": false,
+          "concept_paraphrase": false
+        }
+      },
+      "full_history_limited": {
+        "pass_rate": 0.2,
+        "mean_prompt_tokens": 297.8,
+        "queries": {
+          "concept_gist": false,
+          "detail_budget_owner": false,
+          "update_budget": false,
+          "preference_apply": true,
+          "concept_paraphrase": false
+        }
+      },
+      "full_history_unlimited": {
+        "pass_rate": 0.2,
+        "mean_prompt_tokens": 489.2,
+        "queries": {
+          "concept_gist": false,
+          "detail_budget_owner": false,
+          "update_budget": false,
+          "preference_apply": true,
+          "concept_paraphrase": false
+        }
+      },
+      "patch_memory": {
+        "pass_rate": 0.6,
+        "mean_prompt_tokens": 175.4,
+        "queries": {
+          "concept_gist": false,
+          "detail_budget_owner": true,
+          "update_budget": true,
+          "preference_apply": true,
+          "concept_paraphrase": false
+        }
+      }
+    }
+  },
+  "audit": {
+    "state_digest_before": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+    "state_digest_after": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+    "slow_state_unchanged": true,
+    "live_memory_digest_before": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_memory_digest_after": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_memory_unchanged": true
+  }
+}
