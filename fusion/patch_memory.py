@@ -453,11 +453,21 @@ class PatchMemory:
         cue_list = [str(c) for c in ([cues] if isinstance(cues, str) else cues)]
         query = " ".join(cue_list + ([goal] if goal else []))
         ranked: list[tuple[float, str, Patch]] = []
+        cue_norms = [_norm(c) for c in cue_list if _norm(c)]
+        query_norm = _norm(query)
+        query_grams = {query_norm[i:i + 2] for i in range(len(query_norm) - 1)} if len(query_norm) >= 2 else set()
         for patch in self.store.list(scope=scope):
             if not self._active(patch, scope, now_dt):
                 continue
             if patch.type == "detail" and not include_details:
                 continue
+            if query:
+                hay = _norm(" ".join([patch.gist, patch.content, " ".join(patch.cues),
+                                      " ".join(patch.entities), str(patch.metadata.get("theme", ""))]))
+                matched = (any(c in hay for c in cue_norms) or any(g in hay for g in query_grams)
+                           or (len(query_norm) == 1 and query_norm in hay))
+                if not matched:
+                    continue
             score = self._score(patch, cue_list, goal)
             if not query:
                 score = 0.5 + 0.1 * patch.strength

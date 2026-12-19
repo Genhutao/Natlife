@@ -154,6 +154,17 @@
 - **评估**：任务成功率、检索命中、人格一致、记忆污染、单任务 token；激活参数/峰值内存/延迟/能耗；习惯获得曲线与情境失效；容量增长—能力曲线；对照稠密 Adhara2、更大模型/长上下文。
 - **资源现实**：当前机器无 CUDA；从零预训练需 GPU/NPU 与语料/周期计划；先用小规模核心原型+LoRA/行为适配验证，再决定扩展。
 
+**Round 5 已实现（A6 受控合成小规模训练/评测）**：[natlife/behavior.py](natlife/behavior.py)、[natlife/behavior_benchmark.py](natlife/behavior_benchmark.py)、[behavior_probe.json](natlife/results/behavior_probe.json)。
+
+- **数据**：纯自生成中文状态描述（无外部模型/教师），优先级标签 `blocked > verify > clarify > deliberate > continue`；训练/held-out 使用**不同措辞与句式**（200 train / 50 held-out，每类 40/10），held-out 不参与训练或选型；
+- **状态→动作**：冻结 Natlife tiny 模型（2 层 d=64，flat 稀疏专家）+ 4,485 参数 `ActionHead`；80 步 AdamW（约 36s CPU）；**held-out 准确率 0.78 vs 多数类基线 0.20**，macro-F1 0.7895；trust 子集（verify/clarify/blocked）0.8333；外部闸门 blocked recall 1.0；分类别：continue 0.6 / verify 0.7 / clarify 0.8 / deliberate 0.8 / blocked 1.0；train acc 1.0 → **存在过拟合/模板偏置**；评测 50 例约 83ms；
+- **回复 rubric（模板化，不是自由生成）**：由预测动作选择固定 response plan；rubric 合规率 = 动作准确率 0.78，执行声称违规 0，无依据数字 0；不得把此结果当成自由对话/回复生成能力；
+- **情感**：`EmotionCore` 在 160 条带噪 appraisal 上训练，40 条 held-out：四通道 argmax 准确率 1.0、MAE 0.0136；表达头在行为倾向上 argmax 1.0、MAE 0.0094（合成噪声任务；不代表真实情感理解/主观体验）；
+- **记忆接地**：5 个主题：gist 命中 1.0、detail-on-demand 1.0、按需展开 1.0、冲突检出 true、删除传播 true（并修复了无匹配查询误召回问题）；
+- **习惯获得/失效**：5 个模式：平均 2 次核验成功成习惯、快路由 1.0、冲突→verify 1.0、失败→深思 1.0、回滚 1.0、外部门控 blocked 1.0；
+- **成本**：训练约 36s CPU、RSS≈0.35GB；未测真实设备/能耗/规模；
+- **诚实边界**：这是受控合成任务上的机制/训练/评测 harness，不是通用助手能力；关键词模板、样本小、训练集拟合（1.0）与 held-out（0.78）有差距；无自由回复生成、无真实人格对话、无大规模预训练；A6 验收为“原型级”，真实能力属 R1 资源门槛项。
+
 ## 8. 与 Adhara2 的迁移关系
 
 | Adhara2 组件 | Natlife 处理 |
@@ -176,7 +187,8 @@
 - **N1b（首轮已完成）**：情感核心 + 四通道/表达头、StateAdapter、PatchMemoryBridge 已接入 NatlifeModel（零初始化出生安全、删除/冲突传播、状态影响输出）；6 项适配器测试通过（见 §3.2）。
 - **Round 2（已完成首轮）**：层级分组路由（miss 每层 ≤ G+top_groups·S，容量内与 promoted 数无关）、习惯命中、成本/RSS 探针；7 项测试通过（见 §3.2）。
 - **Round 3（已完成首轮）**：A3 习惯库/仲裁/运行时闭环：重复核验成功才形成、习惯快路由 route_hint、冲突/HCE/不确定/低 P/A 切深思或核验、失败降级/退休、版本回滚、过期/重置、外部门控先于执行；4 项测试 + habit_probe 通过（见 §4）。
-- **Round 4（已完成首轮）**：A5 离线巩固/成长闭环：记忆 consolidate/冲突/背书/删除；习惯固化/过期；adapter 验证门控/回滚/基座冻结；专家候选晋升/回滚；审计与版本；4 项测试 + consolidation_probe 通过（见 §6）。**下一步**：A6 纯自研小规模行为/情感/习惯训练与独立评测；专家分页；A7 完整安全门控与 A8 设备/成本指标。
+- **Round 4（已完成首轮）**：A5 离线巩固/成长闭环：记忆 consolidate/冲突/背书/删除；习惯固化/过期；adapter 验证门控/回滚/基座冻结；专家候选晋升/回滚；审计与版本；4 项测试 + consolidation_probe 通过（见 §6）。
+- **Round 5（已完成首轮）**：A6 受控合成小规模训练/评测：状态→动作 held-out 0.78 vs 基线 0.20；模板 response-plan rubric；情感四通道/行为倾向 held-out；记忆接地 5 主题；习惯获得/失效 5 模式；成本；4 项测试 + behavior_probe 通过（见 §7）。**下一步（Round 6）**：A7 统一安全外部门控/审计/删除/迟到回执在 Natlife 路径的完整验收；A8 目标设备/峰值内存/能耗/成本统计；A2 专家分页/超容量层级；最终验收报告与 GitHub 同步。
 - **N2**：小规模 Natlife 模型预训练/继续训练（先小参数，验证语言与路由）；准备数据/算力。
 - **N3**：状态/情感/片状记忆接口接入；行为/情感/习惯训练；Phase 0 与新增评测；个人设备峰值/能耗测量。
 - **N4**：习惯路由、离线巩固与成长闭环；专家分页/量化/设备部署；再决定规模与是否全面替换 Adhara2 基座。

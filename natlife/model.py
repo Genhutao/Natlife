@@ -213,7 +213,8 @@ class NatlifeModel(nn.Module):
                 "router_rows_read": sp.last_router_rows_read,
                 "active_experts": list(sp.last_active_experts),
             })
-        logits = self.lm_head(self.norm_f(x))
+        hidden = self.norm_f(x)
+        logits = self.lm_head(hidden)
         loss = None
         if labels is not None:
             if labels.shape != input_ids.shape:
@@ -226,7 +227,8 @@ class NatlifeModel(nn.Module):
             )
         self.last_route_info = route_info
         self.last_loss = loss
-        return {"logits": logits, "loss": loss, "aux_loss": aux_total / max(1, len(self.blocks)),
+        return {"logits": logits, "hidden": hidden, "loss": loss,
+                "aux_loss": aux_total / max(1, len(self.blocks)),
                 "route_info": route_info}
 
     # -- growth / routing methods -----------------------------------------
