@@ -164,7 +164,8 @@ class NatlifeModel(nn.Module):
 
     def forward(self, input_ids: torch.Tensor, *, labels: torch.Tensor | None = None,
                 route_cue: str | None = None,
-                state_vec: torch.Tensor | None = None) -> dict[str, Any]:
+                state_vec: torch.Tensor | None = None,
+                route_hint: tuple[int, ...] | list[int] | None = None) -> dict[str, Any]:
         if input_ids.ndim != 2:
             raise ValueError("input_ids must be [batch, seq]")
         seq_len = input_ids.shape[1]
@@ -189,11 +190,16 @@ class NatlifeModel(nn.Module):
         route_info: list[dict[str, Any]] = []
         for i, block in enumerate(self.blocks):
             cache = self.route_caches[i]
-            hint = cache.get(route_cue) if route_cue is not None else None
+            if route_hint is not None:
+                hint = list(route_hint)
+            elif route_cue is not None:
+                hint = cache.get(route_cue)
+            else:
+                hint = None
             x, aux = block(x, cos, sin, route_hint=hint, state_mod=state_mods[i])
             aux_total = aux_total + aux
             sp = block.sparse
-            if route_cue is not None and hint is None:
+            if route_cue is not None and hint is None and route_hint is None:
                 mass = torch.zeros(sp.num_experts, dtype=torch.float32, device=x.device)
                 if sp.last_top_idx is not None and sp.last_top_idx.numel() > 0:
                     mass.index_add_(0, sp.last_top_idx.reshape(-1),

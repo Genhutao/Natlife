@@ -106,6 +106,15 @@
 - **覆盖与遗忘**：习惯是情境特异的，会失灵；支持过期、版本、回滚、用户重置；不能绕过事实/安全/权限；
 - **P/A/HCE/困惑**：从“独立模块”变成路由/深思/更新信号；P 从核验结果慢更新，A 受当前情境与负原型影响；HCE/困惑触发核验或深思，不直接惩罚能力。
 
+**Round 3 已实现（A3 原型闭环）**：[natlife/habits.py](natlife/habits.py) + [natlife/runtime.py](natlife/runtime.py)。
+
+- `HabitLibrary`（SQLite）：情境 cues/context_signature、expert 子集/路径、成功/失败计数、P/A、版本历史、过期、事件；只有**重复且已核验**的成功轨迹才能从 candidate 升为 active；未核验/单次成功不激活；
+- `HabitArbiter`：默认走 habit；`permission_ok=False` → **blocked（外部门控，先于模型执行）**；冲突 → verify；HCE/困惑超阈值 → verify；不确定/新异/情境切换/结果异常/低 P/A → deliberate；两个同分不同路径习惯 → clarify；无习惯 → deliberate；
+- 反馈：仅 habit 路径的核验结果更新 P/A；一次失败把 active 降为 candidate 并停止快路由，两次失败 retired；`rollback(version)` 恢复历史 active/P；`expire_due`、`reset_scope` 支持过期与用户重置；
+- 与模型联动：`HabitRuntime.act` 在 habit 模式把 habit 的 `expert_ids` 作为 `route_hint` 传给 `NatlifeModel`（`route_info` 显示 `habit_hint`）；verify/deliberate 不强制 habit 路由；blocked 不执行模型；
+- 实测（[habit_probe.json](natlife/results/habit_probe.json)，tiny 模型）：未核验忽略；1 次成功 candidate；2 次成功 active；habit 路径模型两层均 `habit_hint`、active experts `[0,1]`；P 0.75→0.80（成功）→0.6667（一次失败降 candidate）；冲突 `verify` 且模型回退 `router`；权限关闭 `blocked` 且不执行模型；回滚恢复 active/P=0.75 并重新命中 habit；过期前 habit、过期后 deliberate；4 项测试通过。  
+  **边界**：这是仲裁/习惯库/运行时的原型闭环，不是完整深思规划器；HCE/困惑/P/A 由外部信号传入；真实任务中的习惯获得曲线与效果属 A6 训练/评测。
+
 ## 5. 个人状态、情感与片状记忆
 
 - **Anchor**：稳定人格/价值观/交互约定，情感与任务切换不改写；
@@ -155,7 +164,8 @@
 - **N0（已完成首轮）**：架构规格与接口合同；片状记忆接口（7 测试通过）、情感核心设计、自定义 LoRA 可行性（Adhara2，CPU ~0.3s/步探针）、稀疏核心原型（7 测试通过：惰性专家、Top-k 真稀疏、出生零扰动、active expert 参数恒定；见 §3.2 实测）。
 - **N1（接线原型已完成首轮）**：Natlife 稀疏核心已接入 Adhara2 ByteBPE + GQA 注意力/RMSNorm，形成 `NatlifeModel`；验证出生惰性、active 预算、晋升/回滚、习惯缓存与 masked loss（12 项 Natlife 测试通过，见 §3.2 实测）。
 - **N1b（首轮已完成）**：情感核心 + 四通道/表达头、StateAdapter、PatchMemoryBridge 已接入 NatlifeModel（零初始化出生安全、删除/冲突传播、状态影响输出）；6 项适配器测试通过（见 §3.2）。
-- **Round 2（已完成首轮）**：层级分组路由（miss 每层 ≤ G+top_groups·S，容量内与 promoted 数无关）、习惯命中、成本/RSS 探针；7 项测试通过（见 §3.2）。**下一步**：专家分页/offload、容量超限层级扩展、习惯/深思仲裁闭环、小规模行为/情感/习惯训练与评测、安全外部门控。
+- **Round 2（已完成首轮）**：层级分组路由（miss 每层 ≤ G+top_groups·S，容量内与 promoted 数无关）、习惯命中、成本/RSS 探针；7 项测试通过（见 §3.2）。
+- **Round 3（已完成首轮）**：A3 习惯库/仲裁/运行时闭环：重复核验成功才形成、习惯快路由 route_hint、冲突/HCE/不确定/低 P/A 切深思或核验、失败降级/退休、版本回滚、过期/重置、外部门控先于执行；4 项测试 + habit_probe 通过（见 §4）。**下一步**：A5 离线巩固/成长闭环（验证→晋升/回滚、习惯固化、适配器更新）、专家分页、A6 训练/评测、A7 完整安全门控。
 - **N2**：小规模 Natlife 模型预训练/继续训练（先小参数，验证语言与路由）；准备数据/算力。
 - **N3**：状态/情感/片状记忆接口接入；行为/情感/习惯训练；Phase 0 与新增评测；个人设备峰值/能耗测量。
 - **N4**：习惯路由、离线巩固与成长闭环；专家分页/量化/设备部署；再决定规模与是否全面替换 Adhara2 基座。

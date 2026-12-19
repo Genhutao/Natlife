@@ -1,0 +1,73 @@
+{
+  "probe": "Natlife Round 3 habit/arbitration/runtime closed-loop (tiny model)",
+  "formation": {
+    "unverified_ignored": true,
+    "after_one_success": "candidate",
+    "after_two_successes": "active",
+    "cues": [
+      "预算表",
+      "核对"
+    ],
+    "expert_ids": [
+      0,
+      1
+    ],
+    "version": 3
+  },
+  "habit_decision": {
+    "mode": "habit",
+    "reason": "habit_match",
+    "expert_ids": [
+      0,
+      1
+    ],
+    "steps_budget": 1,
+    "model_sources": [
+      "habit_hint",
+      "habit_hint"
+    ],
+    "model_active_experts": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "feedback": {
+    "p_before": 0.75,
+    "p_after_success": 0.8,
+    "status_after_one_failure": "candidate",
+    "p_after_one_failure": 0.6667
+  },
+  "arbitration": {
+    "conflict_mode": "verify",
+    "conflict_reason": "conflicting_evidence",
+    "conflict_model_sources": [
+      "router",
+      "router"
+    ],
+    "blocked_mode": "blocked",
+    "blocked_model_executed": false
+  },
+  "rollback": {
+    "restored_status": "active",
+    "restored_p": 0.75,
+    "decision_after_rollback": "habit"
+  },
+  "expiry": {
+    "before": "habit",
+    "after": "deliberate",
+    "expired_ids": [
+      "habit_0cf239669478"
+    ]
+  },
+  "notes": [
+    "tiny untrained model; arbitration/runtime mechanics only, no capability claim",
+    "habit fast path uses route_hint; conflict/blocked do not force habit route",
+    "external permission gate blocks before model execution"
+  ]
+}
