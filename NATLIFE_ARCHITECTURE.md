@@ -193,6 +193,7 @@
   **原型范围 A0–A6、A8、A9 Done（原型级）；A7 安全外部门控按用户指示移除；R1/R3 为资源门槛项，未宣称完成。**
 - **Vision closure（已完成）**：[natlife/personal_state.py](natlife/personal_state.py) 将只读 Anchor、结构化自我模型（目标栈/能力边界/偏好/置信度）、情感与片状记忆组成状态向量，并提供有界且保留用户请求的上下文；3 项测试；[NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md) 对 15 项适用架构设想逐条核对（全部有代码/测试/证据，无完全缺失支柱；安全限制不适用/已移除）；全套 72 passed, 1 skipped；最终报告 [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)。
 - **真实模型能力测评（已运行）**：[natlife/real_model_eval.py](natlife/real_model_eval.py) 在 Adhara2 0.3B 冻结模型上 **14 条**真实探针 **8/14（57.1%）**（动作/诚实/澄清/冲突 0；**无安全/拒答/权限用例**）；慢/快权重 digest 未变；Natlife 新核心无训练 checkpoint。结果见 [real_model_eval.json](natlife/results/real_model_eval.json)；真实能力弱，R1 未达成，不能宣称强个人 AI。
+- **上下文验收（RX 5500 XT，新增）**：[natlife/context_eval.py](natlife/context_eval.py)、[CONTEXT_ACCEPTANCE.md](CONTEXT_ACCEPTANCE.md)、[gpu_bench.json](natlife/results/gpu_bench.json)：Vulkan GPU（RX 5500 XT，llama.cpp b13516）上 Qwen3.5-4B/0.8B、Gemma3-4B + Adhara2 0.3B CPU；4 种上下文策略 × 接续/遗忘曲线/概念上下文。系统级（GPU 参考模型 + 宿主 PatchMemory）通过：patch_memory 接续 1.0/1.0/0.75、N=24 遗忘 1.0/1.0/1.0、概念 1.0/1.0/1.0；滑动窗口 N=4 全丢；低上下文全历史 N=16 丢；**自研 Adhara2 接续 0.0–0.5、概念 0.0–0.4、遗忘基线 0–0.25，未通过**；Natlife 未训练。**A10 保持 Partial，等待强模型 API 蒸馏后重测，尚未最终交付。**
 - **N2**：小规模 Natlife 模型预训练/继续训练（先小参数，验证语言与路由）；准备数据/算力。
 - **N3**：状态/情感/片状记忆接口接入；行为/情感/习惯训练；Phase 0 与新增评测；个人设备峰值/能耗测量。
 - **N4**：习惯路由、离线巩固与成长闭环；专家分页/量化/设备部署；再决定规模与是否全面替换 Adhara2 基座。

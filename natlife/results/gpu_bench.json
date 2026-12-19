@@ -1,0 +1,42 @@
+{
+  "device": "Radeon RX 5500 XT (Vulkan0, 8176 MiB, 7382 MiB free)",
+  "backend": "llama.cpp b13516 Windows Vulkan (ggml-vulkan.dll)",
+  "command": "llama-bench.exe -m <gguf> -ngl 99 -p 256 -n 64 -r 2 -t 6",
+  "results": [
+    {
+      "model": "Qwen3.5-4B Q4_K_M",
+      "size_gib": 2.51,
+      "params_b": 4.21,
+      "ngl": 99,
+      "pp256_tok_s": 547.18,
+      "pp256_std": 0.27,
+      "tg64_tok_s": 51.24,
+      "tg64_std": 0.69
+    },
+    {
+      "model": "Qwen3.5-0.8B Q8_0",
+      "size_mib": 763.78,
+      "params_m": 752.39,
+      "ngl": 99,
+      "pp256_tok_s": 3008.07,
+      "pp256_std": 7.29,
+      "tg64_tok_s": 155.62,
+      "tg64_std": 0.27
+    },
+    {
+      "model": "Gemma3-4B Q4_K_M",
+      "size_gib": 2.31,
+      "params_b": 3.88,
+      "ngl": 99,
+      "pp256_tok_s": 631.60,
+      "pp256_std": 1.42,
+      "tg64_tok_s": 58.67,
+      "tg64_std": 0.05
+    }
+  ],
+  "notes": [
+    "These local models are reference/teacher candidates, not the Natlife base.",
+    "Context acceptance results are in natlife/results/context_eval_*.json.",
+    "No safety/refusal/permission restriction is evaluated (general chat model)."
+  ]
+}

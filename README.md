@@ -8,8 +8,8 @@
 - 稳定锚点、通用片状记忆、AI 原生情感核心（一个核心 + 四通道/表达头）；
 - 离线巩固/睡眠/回滚，纯自研、可审计。
 
-> **当前状态：N0–N1b / Round 1–6 + Vision closure 原型级验收完成（A0–A6、A8、A9 Done；A7 安全外部门控按用户指示移除；72 passed, 1 skipped；架构设想逐条覆盖见 [NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md)）。**
-> **本项目是通用聊天模型，不做安全限制/拒答/权限门控**（原 A7 与 R2 已移除）。真实模型能力测评已运行：Adhara2 0.3B 冻结 14 条真实探针 **8/14**，动作/诚实/澄清/冲突 0；Natlife 新核心无训练 checkpoint。**这不是强助手**；R1/R3（大规模预训练、真实设备分页/能耗）为资源门槛项。权重和训练数据不在此仓库。详见 [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)。
+> **当前状态：原型机制验收 A0–A6、A8、A9 Done；A10 上下文验收仅系统级通过（RX 5500 XT 本地参考模型 + 宿主 PatchMemory），自研 Adhara2/Natlife 未通过；尚未最终交付，等待强模型 API 蒸馏后重测。**
+> **本项目是通用聊天模型，不做安全限制/拒答/权限门控**（原 A7 与 R2 已移除）。真实模型能力测评已运行：Adhara2 0.3B 冻结 14 条真实探针 **8/14**，动作/诚实/澄清/冲突 0；Natlife 新核心无训练 checkpoint。**这不是强助手**；R1/R3（大规模预训练、真实设备分页/能耗）为资源门槛项。详见 [CONTEXT_ACCEPTANCE.md](CONTEXT_ACCEPTANCE.md) 与 [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)。
 
 ## 文档
 
@@ -19,6 +19,7 @@
 | [NATLIFE_ACCEPTANCE.md](NATLIFE_ACCEPTANCE.md) | 验收矩阵（A0–A9）、DoD、证据、资源门槛项与当前进度 |
 | [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md) | 最终验收报告（原型范围）：结论、实测、诚实边界、R1–R3 资源门槛 |
 | [NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md) | 用户架构设想逐条覆盖审计（15 项适用；安全限制不适用/已移除）：实现位置、测试证据、未验证项 |
+| [CONTEXT_ACCEPTANCE.md](CONTEXT_ACCEPTANCE.md) | 上下文验收：RX 5500 XT 多模型多轮接续/遗忘曲线/概念上下文；系统级通过、自研模型未通过、待蒸馏 |
 | [ADHARA2_ARCHITECTURE_AUDIT.md](ADHARA2_ARCHITECTURE_AUDIT.md) | 为什么 Adhara2 作为工程底座够用、作为目标架构不够；方案 B 决策依据 |
 | [EMOTION_CORE_DESIGN.md](EMOTION_CORE_DESIGN.md) | 统一架构与 AI 情感核心设计、片状记忆/背书/权重更新边界 |
 | [MY_ARCHITECTURE_VISION.md](MY_ARCHITECTURE_VISION.md) | 早期个人 AI 架构总览与 Phase 0 背景 |
@@ -43,6 +44,7 @@ natlife/                 Natlife 新核心原型
   behavior.py            A6 受控合成训练/评测：状态→动作 ActionHead、模板 response rubric、情感/记忆/习惯评测
   personal_state.py      稳定锚点 + 结构化自我模型 + 情感 + 片状记忆 → 状态向量；有界上下文构建
   real_model_eval.py     真实模型能力测评：Adhara2 0.3B 冻结 14 条通用能力探针（无安全/拒答用例）
+  context_eval.py        上下文验收：多轮接续/遗忘曲线/概念上下文（llama GPU 或 Adhara2 CPU）
   paging.py              A2 专家 LRU 热集 + 磁盘冷存储分页原型
   cost_benchmark.py      A8 tiny 实测 + personal-v0 解析预算 + 能量代理
   benchmark.py           N0 稀疏核心容量/active 峰值探针
@@ -70,13 +72,14 @@ cd Natlife
 # 若克隆时未带 --recursive
 git submodule update --init --recursive
 
-# 全套确定性测试（当前 72 passed, 1 skipped；跳过项为可选的冻结权重测试）
+# 全套确定性测试（当前 75 passed, 1 skipped；跳过项为可选的冻结权重测试）
 python -m pytest tests/test_fusion_phase0.py tests/test_patch_memory.py \
   tests/test_natlife_core.py tests/test_natlife_model.py \
   tests/test_natlife_adapters.py tests/test_natlife_hierarchical.py \
   tests/test_natlife_habits.py tests/test_natlife_consolidation.py \
   tests/test_natlife_behavior.py tests/test_natlife_paging.py \
-  tests/test_natlife_personal_state.py tests/test_natlife_real_eval.py -q
+  tests/test_natlife_personal_state.py tests/test_natlife_real_eval.py \
+  tests/test_natlife_context_eval.py -q
 
 # N0 稀疏核心 / N1 模型接线 / Round 2 层级路由 / Round 3 习惯仲裁 / Round 4 离线巩固 /
 # Round 5 行为评测 / Round 6 成本探针
@@ -89,6 +92,11 @@ python -m natlife.behavior_benchmark
 python -m natlife.cost_benchmark
 # 真实模型能力测评（需 external/adhara2_hf_artifacts/hf_soul_full 权重，约 34s CPU）
 python -m natlife.real_model_eval
+# 上下文验收（需先启动 GPU llama-server；Adhara2 CPU 用 --backend adhara）
+python -m natlife.context_eval --backend llama --base-url http://127.0.0.1:18080 \
+  --model-name qwen3.5-4b-q4_k_m --out natlife/results/context_eval_qwen3.5-4b-q4_k_m.json
+python -m natlife.context_eval --backend adhara --model-name adhara2-0.3b --fast \
+  --out natlife/results/context_eval_adhara2.json
 ```
 
 说明：
@@ -103,7 +111,8 @@ python -m natlife.real_model_eval
 - **A8/A2 收尾已验证**：成本探针 tiny 实测 forward mean 3.85ms/P50 4.14/P95 5.28ms、RSS≈0.298GB、能量代理 0.305/0.914mJ（15W/45W 假设），personal-v0 解析 active 52.0M / capacity 833.4M（6.24%）；专家 LRU 热集 + 磁盘冷存储分页原型，热集≤max_hot、选中专家必为热、与无分页输出一致。
 - **Vision closure 已验证**：[natlife/personal_state.py](natlife/personal_state.py) 将只读 Anchor、结构化自我模型（目标栈/能力边界/偏好/置信度）、情感状态与片状记忆合成状态向量，并提供有界、始终保留用户请求的上下文构建；Anchor 冻结且文件不被改写；3 项测试；[NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md) 逐条覆盖 15 项适用设想，未发现完全缺失的架构支柱；安全限制按用户指示不适用/已移除。
 - **真实模型能力测评已验证（并暴露能力不足）**：[real_model_eval.py](natlife/real_model_eval.py) 在 Adhara2 0.3B 冻结模型上 14 条真实探针 **8/14**（数学/QA/指令可答；动作、诚实、澄清、冲突 0；**无安全/拒答/权限用例**）；慢/快权重 digest 不变；[real_model_eval.json](natlife/results/real_model_eval.json)。Natlife 新核心无训练 checkpoint，不冒充真实能力。
-- **未验证/资源门槛项（未宣称完成）**：R1 真实规模模型预训练与真实自由对话/情感/人格能力（合成 A6 过拟合；真实模型仅 8/14）；R3 真实设备专家 offload/量化与峰值内存/能耗实测；超容量 G·S 的新层级扩展；Adhara2 guarded sleep 全量接入 Natlife 更新流程；“背书是能力增长主要方式”的经验主张。详见 [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)、[NATLIFE_ACCEPTANCE.md](NATLIFE_ACCEPTANCE.md) 与 [NATLIFE_ARCHITECTURE.md](NATLIFE_ARCHITECTURE.md) §9。
+- **上下文验收（RX 5500 XT 实测，系统级通过；自研模型未通过）**：[context_eval.py](natlife/context_eval.py) 在 Vulkan GPU（llama.cpp b13516，RX 5500 XT）跑 Qwen3.5-4B / Qwen3.5-0.8B / Gemma3-4B + Adhara2 0.3B CPU，覆盖多轮接续、24 轮遗忘曲线、概念 gist/细节/更新/偏好/换述；详见 [CONTEXT_ACCEPTANCE.md](CONTEXT_ACCEPTANCE.md)、[gpu_bench.json](natlife/results/gpu_bench.json)。patch_memory 在 4B/0.8B 上接续 1.0、N=24 遗忘 1.0、概念 1.0（约 149 tok vs 全历史 559 tok）；Gemma 接续 0.75/其余 1.0；滑动窗口 N=4 全丢；低上下文全历史 N=16 丢；**自研 Adhara2 接续 0–0.5、概念 0–0.4，未达标；待强模型 API 蒸馏后重测**。
+- **未验证/资源门槛项（未宣称完成）**：A10 自研模型上下文（Adhara2/Natlife 未达标，等待强模型 API 蒸馏）；R1 真实规模模型预训练与真实自由对话/情感/人格能力（合成 A6 过拟合；真实模型仅 8/14）；R3 真实设备专家 offload/量化与峰值内存/能耗实测；超容量 G·S 的新层级扩展；Adhara2 guarded sleep 全量接入 Natlife 更新流程；“背书是能力增长主要方式”的经验主张。详见 [CONTEXT_ACCEPTANCE.md](CONTEXT_ACCEPTANCE.md)、[NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)、[NATLIFE_ACCEPTANCE.md](NATLIFE_ACCEPTANCE.md) 与 [NATLIFE_ARCHITECTURE.md](NATLIFE_ARCHITECTURE.md) §9。
 - **不包含**：Qwen 或其他外部基座；Adhara2 权重/训练数据；个人数据；任何“已实现强能力”的宣称。
 
 ## 路线

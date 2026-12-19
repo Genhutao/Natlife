@@ -4,7 +4,8 @@
 > 范围：**N0–N1b / Round 1–6 个人原型验收**；资源门槛项 R1/R3 不在本轮“已验收”范围，未宣称完成。  
 > **范围修正（用户明确指示）**：Natlife 是**通用聊天模型**，**不做安全限制/拒答/权限门控**；原 A7 安全外部门控与 R2 属于越界，已从代码、测试、验收与真实模型评测中移除（`natlife/safety.py`、`tests/test_natlife_safety.py` 已删除；`blocked/permission_ok/refusal` 逻辑与用例已移除）。记忆删除/冲突/核验/澄清是数据正确性与对话质量行为，不是内容安全限制。  
 > 仓库：<https://github.com/Genhutao/Natlife>（私有）；纯自研栈，以 Adhara2 工程为底座（git submodule），不使用 Qwen 等外部基座。  
-> 证据：全套测试 **72 passed, 1 skipped**（可选冻结权重测试跳过）；`NATLIFE_ACCEPTANCE.md` A0–A6、A8、A9 全部 Done（原型级）；用户架构设想逐条覆盖见 [NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md)；真实模型能力测评已运行（[real_model_eval.json](natlife/results/real_model_eval.json)）。
+> 证据：全套测试 **75 passed, 1 skipped**（可选冻结权重测试跳过）；`NATLIFE_ACCEPTANCE.md` A0–A6、A8、A9 Done（原型级），**A10 上下文验收仅系统级通过、自研模型未通过**；用户架构设想逐条覆盖见 [NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md)；真实模型能力测评已运行（[real_model_eval.json](natlife/results/real_model_eval.json)）；上下文验收见 [CONTEXT_ACCEPTANCE.md](CONTEXT_ACCEPTANCE.md)。  
+> **状态更新（2026-12-19 晚）**：按用户要求补齐 RX 5500 XT 多项测试与上下文验收；**自研 Adhara2/Natlife 上下文未达标，尚未最终交付**，等待用户提供强模型 API key 做初步蒸馏后重测。本报告此前“原型级验收完成”不等于最终交付。
 
 ## 1. 验收结论
 
@@ -50,11 +51,22 @@
 - Natlife 新核心没有训练 checkpoint，**不冒充真实能力**；本轮真实能力证据来自 Adhara2 0.3B；此前 Phase 0 冻结对照（动作 2/7、回复 0/8、禁止 5/8、人格 0/2）方向一致；
 - 结论：**真实模型能力弱**；不能表述为强个人 AI 已实现。安全/拒答限制不属于本项目范围。
 
+## 3.6 上下文验收（RX 5500 XT，新增必跑项）
+
+详见 [CONTEXT_ACCEPTANCE.md](CONTEXT_ACCEPTANCE.md)、[context_eval.py](natlife/context_eval.py)、[gpu_bench.json](natlife/results/gpu_bench.json)：
+
+- 硬件/后端：Radeon RX 5500 XT（Vulkan0 8176 MiB）；llama.cpp b13516 Vulkan，`-ngl 99`；bench：Qwen3.5-4B 547/51 t/s（pp256/tg64）、0.8B 3008/156 t/s、Gemma3-4B 632/59 t/s；
+- 多轮接续：patch_memory 在 4B/0.8B 为 1.0、Gemma 0.75；滑动窗口 0.25；
+- 遗忘曲线（24 轮闲聊）：patch_memory 三模型均 1.0、drop 0（约 149–168 tok）；滑动窗口 N=4 即 0；低上下文全历史 N=16 即 0；全历史 unlimited 1.0 但 404–598 tok；
+- 概念上下文（gist/细节/更新/偏好/换述）：patch_memory 三模型 1.0（Gemma 换述等全过）；滑动 0.2；更新后不复活旧值；
+- **自研 Adhara2 0.3B**：接续 0.0–0.5、概念 0.0–0.4、遗忘基线 0–0.25；patch_memory 对遗忘有改善（0.75–1.0）但整体未达标；Natlife 新核心未训练；
+- **判定**：A10 系统级（GPU 参考模型 + 宿主 PatchMemory）通过；**自研模型未通过 → 不交付，待蒸馏后重测**。无安全/拒答/权限限制。
+
 ## 4. 未完成/资源门槛项（不宣称）
 
 | ID | 项 | 说明 |
 |---|---|---|
-| R1 | N2+ 大规模预训练与真实助手能力 | 需 GPU/NPU、语料、训练周期；当前机器无 CUDA；真实模型 8/14、合成任务 0.95、0.3B 结果均不能替代真实助手能力；Natlife 新核心尚未预训练 |
+| R1 | N2+ 大规模预训练与真实助手能力 | 需 GPU/NPU、语料、训练周期；当前机器无 CUDA；真实模型 8/14、合成任务 0.95、0.3B 结果均不能替代真实助手能力；Natlife 新核心尚未预训练；**上下文验收 A10 自研模型未通过，待强模型 API 蒸馏/适配后重测** |
 | R3 | 真实设备专家分页/量化、峰值内存/能耗 | 当前仅机制与 tiny 测量；目标 personal-v0 为解析估算 |
 
 > 安全/拒答/权限门控不在本项目范围（用户明确：通用聊天模型，不做安全限制）；原 A7 与 R2 已移除。
@@ -78,6 +90,9 @@ python -m natlife.consolidation_benchmark
 python -m natlife.behavior_benchmark
 python -m natlife.cost_benchmark
 python -m natlife.real_model_eval
+# 上下文验收（需先启动 GPU llama-server；Adhara2 用 --backend adhara）
+python -m natlife.context_eval --backend llama --base-url http://127.0.0.1:18080 \
+  --model-name qwen3.5-4b-q4_k_m --out natlife/results/context_eval_qwen3.5-4b-q4_k_m.json
 ```
 
 ## 6. 结论
