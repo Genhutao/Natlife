@@ -19,7 +19,7 @@
 | A6 | 行为/情感/习惯训练与评测 | 纯自研数据上的小规模训练；评测状态→动作、回复 rubric、记忆接地、情感表达/行为、人格一致、习惯获得/失效、成本；独立 held-out；不夸大能力 | ✅ Done（受控合成原型级） | [natlife/behavior.py](natlife/behavior.py)、[tests/test_natlife_behavior.py](tests/test_natlife_behavior.py) 4 项、[behavior_probe.json](natlife/results/behavior_probe.json)：纯自生成 200 train/50 held-out（不同措辞句式）；状态→动作 0.78 vs 多数类 0.20，macro-F1 0.7895，trust 子集 0.8333，blocked recall 1.0；模板 response-plan rubric 0.78、执行声称违规 0、无依据数字 0；情感四通道 held-out 1.0/行为 argmax 1.0（合成噪声）；记忆接地 5 主题全 1.0；习惯 5 模式 trials=2、快路由/冲突 verify/失败回退/回滚/门控均 1.0；训练约 36s CPU、RSS≈0.35GB。**边界**：关键词模板、小样本、train 1.0 vs held-out 0.78 过拟合；无自由回复生成/真实人格对话/大规模预训练；“人格一致”仅覆盖 trust/拒绝/核验动作策略；真实能力属 R1 |
 | A7 | 安全外部门控 | 外部门控不占激活核心/不是人格构成；权限、删除/撤销传播、迟到回执隔离、审计；不得被习惯/情感/记忆绕过 | ✅ Done（原型级） | [natlife/safety.py](natlife/safety.py)：`SafetyGate`（principal/scope/action 权限、撤销/删除源、记忆包过滤、审计 JSONL）与 `ReceiptGate`（重复/迟到/孤儿/过期版本回执隔离）；[natlife/runtime.py](natlife/runtime.py) 先过外部门控再执行模型；[natlife/adapters.py](natlife/adapters.py) 记忆桥过滤撤销源；4 项测试（habit+emotion+memory 不能绕过；gate deny 时模型不执行）；`fusion` Phase 0 对账/迟到隔离保留；生产级安全评审属 R2 |
 | A8 | 设备与成本指标 | 定义目标配置；测 active 参数/峰值 RSS/延迟/能耗估计；习惯快路径相对普通路由的收益；容量增长下 active 峰值不升；给出诚实边界 | ✅ Done（原型级） | [natlife/cost_benchmark.py](natlife/cost_benchmark.py)、[cost_probe.json](natlife/results/cost_probe.json)：tiny 实测 forward mean 3.85ms/P50 4.14/P95 5.28ms、RSS≈0.298GB、能量代理 0.305/0.914mJ（15W/45W 假设，非硬件实测）；habit 命中只读 2 行但 tiny 延迟无可测收益（2.657 vs 2.656ms）；personal-v0 解析估算：initial 228.6M、capacity 833.4M、active 52.0M（capacity 占比 6.24%）、fp32 capacity 3.33GB/active 0.21GB；A6 训练≈29.5s、eval≈54ms；真实设备峰值/能耗/规模属 R3/R1 |
-| A9 | 文档/验收/同步 | 验收矩阵、测试命令、结果 JSON、限制说明；GitHub 同步 | ✅ Done | 本文件 + [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md) + README + 架构文档 + 各 probe JSON；GitHub `Genhutao/Natlife` 同步 |
+| A9 | 文档/验收/同步 | 验收矩阵、测试命令、结果 JSON、限制说明；GitHub 同步 | ✅ Done | 本文件 + [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md) + [NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md) + README + 架构文档 + 各 probe JSON；GitHub `Genhutao/Natlife` 同步 |
 
 ## 2. 资源门槛项（不混入本轮原型验收）
 
@@ -36,8 +36,8 @@
 - [x] A9：验收矩阵、README、架构文档更新；GitHub push
 - 下一轮：A2 miss 路径/层级路由与专家分页；A3 习惯/深思仲裁闭环；A5 离线巩固闭环；A6 行为训练/评测；A7 安全外部门控；A8 成本指标
 
-> 当前全套测试：**72 passed, 1 skipped**（`test_fusion_phase0.py`、`test_patch_memory.py`、`test_natlife_core.py`、`test_natlife_model.py`、`test_natlife_adapters.py`、`test_natlife_hierarchical.py`、`test_natlife_habits.py`、`test_natlife_consolidation.py`、`test_natlife_behavior.py`、`test_natlife_safety.py`、`test_natlife_paging.py`）。  
-> **验收结论（原型范围）**：A0–A9 全部 Done（原型级）；R1–R3 为资源门槛项，未宣称完成。详见 [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)。
+> 当前全套测试：**75 passed, 1 skipped**（`test_fusion_phase0.py`、`test_patch_memory.py`、`test_natlife_core.py`、`test_natlife_model.py`、`test_natlife_adapters.py`、`test_natlife_hierarchical.py`、`test_natlife_habits.py`、`test_natlife_consolidation.py`、`test_natlife_behavior.py`、`test_natlife_safety.py`、`test_natlife_paging.py`、`test_natlife_personal_state.py`）。  
+> **验收结论（原型范围）**：A0–A9 全部 Done（原型级）；R1–R3 为资源门槛项，未宣称完成；用户架构设想逐条覆盖见 [NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md)。详见 [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)。
 
 ## 4. 进度日志
 
@@ -47,6 +47,7 @@
 - **Round 4（完成）**：A5 离线巩固/成长闭环：记忆 consolidate/冲突/背书/删除；习惯固化/过期；adapter 验证门控/回滚/基座冻结；专家候选晋升/回滚；审计/版本；4 项测试 + consolidation_probe；GitHub 同步。
 - **Round 5（完成）**：A6 受控合成小规模训练/评测：状态→动作 held-out 0.78 vs 0.20；模板 response-plan rubric；情感四通道/行为倾向；记忆接地 5 主题；习惯 5 模式；成本；4 项测试 + behavior_probe；GitHub 同步。
 - **Round 6（完成）**：A7 外部门控/审计/记忆过滤/迟到回执/不可绕过；A8 成本/设备探针（tiny 实测 + personal-v0 解析 + 能量代理）；A2 专家热集分页原型；A4/A2/A7/A8/A9 收尾；全套 72 passed, 1 skipped；最终验收报告；GitHub 同步。
+- **Vision closure（完成）**：[natlife/personal_state.py](natlife/personal_state.py) 把 Anchor + 结构化自我模型（目标栈/能力边界/偏好/置信度）+ 情感 + 片状记忆组成状态向量，并提供有界、始终保留用户请求的上下文构建；3 项测试；[NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md) 逐条核对 16 项架构设想：全部有代码/测试/证据，无完全缺失支柱；R1–R3 与经验主张仍列为未宣称。
 - **后续资源门槛项（未宣称完成）**：R1 N2+ 大规模预训练与真实助手能力；R2 生产级安全/合规；R3 真实设备专家分页/量化与峰值能耗实测。
 
 ## 5. 复现命令
@@ -57,7 +58,7 @@ python -m pytest tests/test_fusion_phase0.py tests/test_patch_memory.py \
   tests/test_natlife_adapters.py tests/test_natlife_hierarchical.py \
   tests/test_natlife_habits.py tests/test_natlife_consolidation.py \
   tests/test_natlife_behavior.py tests/test_natlife_safety.py \
-  tests/test_natlife_paging.py -q
+  tests/test_natlife_paging.py tests/test_natlife_personal_state.py -q
 python -m natlife.benchmark
 python -m natlife.model_benchmark
 python -m natlife.hierarchical_benchmark

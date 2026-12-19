@@ -3,7 +3,7 @@
 > 日期：2026-12-19  
 > 范围：**N0–N1b / Round 1–6 个人原型验收**；资源门槛项 R1–R3 不在本轮“已验收”范围，未宣称完成。  
 > 仓库：<https://github.com/Genhutao/Natlife>（私有）；纯自研栈，以 Adhara2 工程为底座（git submodule），不使用 Qwen 等外部基座。  
-> 证据：全套测试 **72 passed, 1 skipped**（可选冻结权重测试跳过）；`NATLIFE_ACCEPTANCE.md` A0–A9 全部 Done（原型级）。
+> 证据：全套测试 **75 passed, 1 skipped**（可选冻结权重测试跳过）；`NATLIFE_ACCEPTANCE.md` A0–A9 全部 Done（原型级）；用户架构设想逐条覆盖见 [NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md)。
 
 ## 1. 验收结论
 
@@ -20,7 +20,7 @@
 | A1 | 纯自研架构/工程底座 | ✅ Done | [NATLIFE_ARCHITECTURE.md](NATLIFE_ARCHITECTURE.md)、[ADHARA2_ARCHITECTURE_AUDIT.md](ADHARA2_ARCHITECTURE_AUDIT.md) |
 | A2 | 稀疏容量与有界激活 | ✅ Done（原型级） | 惰性出生/晋升回滚/Top-k；层级路由每层 miss ≤8 行（flat 16）；LRU 热集分页 + 磁盘冷存储；[hierarchical_probe.json](natlife/results/hierarchical_probe.json) |
 | A3 | 习惯/路径与深思仲裁 | ✅ Done（原型级） | SQLite 习惯库、重复核验成功才激活、冲突/HCE/不确定/低 P/A 切 verify/deliberate、失败降级/退休、回滚/过期/重置、外部门控；[habit_probe.json](natlife/results/habit_probe.json) |
-| A4 | 状态/情感/片状记忆接口 | ✅ Done（原型级） | 片状记忆 gist/detail/冲突/删除/背书；一个情感核心 + 四通道/表达头；StateAdapter 零初始化出生安全；PatchMemoryBridge；6 项适配器测试 |
+| A4 | 状态/情感/片状记忆接口 | ✅ Done（原型级） | 片状记忆 gist/detail/冲突/删除/背书；一个情感核心 + 四通道/表达头；StateAdapter 零初始化出生安全；PatchMemoryBridge；6 项适配器测试；[natlife/personal_state.py](natlife/personal_state.py) 接入 Anchor/结构化自我模型（目标栈/能力边界/偏好/置信度）与有界上下文；3 项测试 |
 | A5 | 离线巩固与成长 | ✅ Done（原型级） | 记忆/习惯巩固；adapter held-out 验证门控与回滚、基座冻结；专家候选晋升/回滚；JSONL 审计/版本；[consolidation_probe.json](natlife/results/consolidation_probe.json) |
 | A6 | 行为/情感/习惯训练与评测 | ✅ Done（受控合成原型级） | 状态→动作 held-out **0.78 vs 多数类 0.20**；模板 response-plan rubric 0.78；情感四通道/行为 held-out 1.0；记忆接地 5 主题全 1.0；习惯 5 模式全 1.0；[behavior_probe.json](natlife/results/behavior_probe.json) |
 | A7 | 安全外部门控 | ✅ Done（原型级） | SafetyGate（权限/撤销/删除/记忆过滤/审计）+ ReceiptGate（重复/迟到/孤儿/过期版本隔离）；gate deny 时模型不执行；habit/emotion/memory 不可绕过；4 项测试 |
@@ -56,8 +56,8 @@ python -m pytest tests/test_fusion_phase0.py tests/test_patch_memory.py \
   tests/test_natlife_adapters.py tests/test_natlife_hierarchical.py \
   tests/test_natlife_habits.py tests/test_natlife_consolidation.py \
   tests/test_natlife_behavior.py tests/test_natlife_safety.py \
-  tests/test_natlife_paging.py -q
-# 72 passed, 1 skipped
+  tests/test_natlife_paging.py tests/test_natlife_personal_state.py -q
+# 75 passed, 1 skipped
 
 python -m natlife.benchmark
 python -m natlife.model_benchmark
@@ -70,4 +70,4 @@ python -m natlife.cost_benchmark
 
 ## 6. 结论
 
-Natlife 已完成**纯自研原型级闭环**：新核心、稀疏容量/有界激活、层级/习惯路由、状态/情感/片状记忆、离线巩固/成长、受控合成训练评测、外部门控与成本证据齐备，并通过 72 项测试与 7 个可复现探针。下一步若进入真实能力阶段，必须先解决 R1 的算力/数据与真实训练评测；在此之前，不把原型或合成任务结果表述为“强个人 AI 已实现”。
+Natlife 已完成**纯自研原型级闭环**：新核心、稀疏容量/有界激活、层级/习惯路由、状态/情感/片状记忆、离线巩固/成长、受控合成训练评测、外部门控与成本证据齐备，并通过 75 项测试与 7 个可复现探针。用户架构设想的 16 项核心支柱已逐条核对并落地（见 [NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md)）；未实现的是 R1–R3 资源门槛项与部分经验性主张。下一步若进入真实能力阶段，必须先解决 R1 的算力/数据与真实训练评测；在此之前，不把原型或合成任务结果表述为“强个人 AI 已实现”。
