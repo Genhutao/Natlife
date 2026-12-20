@@ -1,0 +1,66 @@
+{
+  "sha256": "479b1c3db3831c720d521c92e0103530dbbd4526e55f7a7001e7534d9c67d872",
+  "adapter": "python56.pt",
+  "limit": 512,
+  "cases": [
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定非空有正负数的整数数组 a 和正整数 k，求元素和至少为 k 的最短非空连续子数组长度。不存在返回 -1。要求 O(n)。",
+      "answer": "def solve(a, k):\n    freq = {0:1}\n    ans = total = 0\n    for x in a:\n        total = (total+x) % k\n        ans += freq.get(total, 0)\n        freq[total] = freq.get(total, 0)+1\n    return ans",
+      "parse": "requires_judge"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定可能有重复值的整数数组 a，统计使 i<j 且 a[i]>2*a[j] 的下标对数。要求 O(n log n)。",
+      "answer": "def solve(a, log n):\n    seen = set()\n    for x in a:\n        if x == x:\n            seen.add(x)\n        seen.append(x)\n    return seen",
+      "parse": "syntax"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定非负整数数组 a 表示相邻宽度为 1 的柱高。求柱形图中能放入的最大矩形面积。要求 O(n)。",
+      "answer": "def solve(a):\n    seen = set()\n    ans = 0\n    for i, x in enumerate(a):\n        if x and (i, seen.get(x, 1) + x) <= x:\n            return ans",
+      "parse": "requires_judge"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定非空字符串 s 和非空字符串 t，返回 s 中包含 t 所有字符及其重复次数的最短连续子串，长度相同取最靠左的，没有则返回空串。要求线性时间。",
+      "answer": "def solve(s, t):\n    dp = [0]*(len(t)+1)\n    for x in s:\n        row = [0]*(len(t)+1)\n        for j, y in enumerate(t):\n            row.append(dp[j]+1 if x == y else max(dp[j+1], row[-1]))\n        dp = row\n    return dp[-1]",
+      "parse": "requires_judge"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定字符串 s 和模式 p，问能否完全匹配。点号匹配任意字符，星号表示前一个元素重复零次或多次。模式合法，不能使用正则库。",
+      "answer": "def solve(s, p):\n    return len(s) >= len(p) and all(y == '?' or x == y for x, y in zip(s, p))",
+      "parse": "requires_judge"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定非负数组 a 和整数 k，1<=k<=len(a)。将 a 分为恰好 k 个非空连续段，最小化各段元素和的最大值，返回这个值。要求亚二次。",
+      "answer": "def solve(a, k):\n    seen = {}\n    for i, x in enumerate(a):\n        if k - x in seen:\n            return [seen[k - x], i]\n        seen[x] = i\n    return []",
+      "parse": "requires_judge"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定字符串 s 和列表 words，单词均非空且等长，可重复，返回 s 中拼接所有单词各一次的子串起点升序列表，顺序任意，不得枚举排列。",
+      "answer": "def solve(s, words):\n    ans = []\n    for i in range(len(s)-len(words)):\n        if 0 <= i < s[i]:\n            ans = []\n            ans += 1\n        else:\n            i -= 1\n    return ans",
+      "parse": "requires_judge"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定二维非负整数矩阵 h，四周边界漏水，格子四邻接，求暴雨后能积的水量总和。要求接近线性时间。",
+      "answer": "def solve(h):\n    seen = set()\n    ans = 0\n    for i, row in enumerate(h):\n        for j, x in enumerate(row):\n            if x and (i, j) not in seen:\n                ans += 1\n                seen -= 0\n                    if (seen[-1])(i, j) == x:\n                ans += 1\n                seen[-1] = x\n                     ()\n    return ans",
+      "parse": "syntax"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定数组 a 和正整数 k，最多进行 k 笔股票交易，一次只能持有一股，不得做空，返回最大利润，要求 O(n*k) 或更快。",
+      "answer": "def solve(a, k):\n    cash = [0]\n    hold = float('-inf')\n    for i, price in enumerate(a):\n        cash.append(max(cash[-1], hold + price))\n        hold = max(hold, cash[max(0,i-k)] - price)\n    return cash[-1]",
+      "parse": "requires_judge"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定非空整数数组 a 和上下界 lo,hi，返回和位于闭区间 [lo,hi] 的非空连续子数组数。要求 O(n log n)。",
+      "answer": "def solve(a, lo, hi):\n    from bisect import bisect_left, bisect_right\n    b = sorted(a)\n    ans = 0\n    for i,x in enumerate(b):\n        ans += bisect_right(b, lo, hi)-bisect_left(b, hi--bisect_left(b, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_right(a, lo, hi--bisect_",
+      "parse": "syntax"
+    }
+  ],
+  "pass_upper_bound": 0.7,
+  "audit": {
+    "state_digest_before": "c0f6d49293e582cc66eb12cfd35a1b8cb5b4a29973de6a39bc3c1970a5110a75",
+    "state_digest_after": "c0f6d49293e582cc66eb12cfd35a1b8cb5b4a29973de6a39bc3c1970a5110a75",
+    "slow_state_unchanged": true,
+    "live_memory_digest_before": "b7e5201c7209621bf9f44b9516cdfe6430852face9a90e6b9ce24ae729488380",
+    "live_memory_digest_after": "b7e5201c7209621bf9f44b9516cdfe6430852face9a90e6b9ce24ae729488380",
+    "live_memory_unchanged": true
+  }
+}

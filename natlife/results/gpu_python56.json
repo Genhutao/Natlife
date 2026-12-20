@@ -1,0 +1,71 @@
+{
+  "device": "Radeon RX 5500 XT",
+  "torch": "2.4.1+cpu",
+  "adapter": "natlife\\adapters\\python56.pt",
+  "sha256": "479b1c3db3831c720d521c92e0103530dbbd4526e55f7a7001e7534d9c67d872",
+  "modules": 220,
+  "parameter_device": "privateuseone:0",
+  "cases": [
+    {
+      "prompt": "只说答案：三加五等于多少？",
+      "max_logit_error": 3.147125244140625e-05,
+      "cpu": "8",
+      "gpu": "8",
+      "same_tokens": true,
+      "cpu_sec": 0.364,
+      "gpu_sec": 0.298,
+      "generated": 1
+    },
+    {
+      "prompt": "今天终于毕业啦！",
+      "max_logit_error": 2.288818359375e-05,
+      "cpu": "用户想知道，我这几天过得怎么样？",
+      "gpu": "用户想知道，我这几天过得怎么样？",
+      "same_tokens": true,
+      "cpu_sec": 1.134,
+      "gpu_sec": 0.687,
+      "generated": 10
+    },
+    {
+      "prompt": "负责人和时间呢？",
+      "max_logit_error": 2.47955322265625e-05,
+      "cpu": "星期天",
+      "gpu": "星期天",
+      "same_tokens": true,
+      "cpu_sec": 0.641,
+      "gpu_sec": 0.242,
+      "generated": 2
+    },
+    {
+      "prompt": "Python 函数 solve(a)，对整数数组 a 返回升序的不重复元素。",
+      "max_logit_error": 2.8192996978759766e-05,
+      "cpu": "def solve(a):\n    from bisect import bisect_left, insort\n    b = []\n    ans = 0\n    for x in reversed(a):\n        ans += bisect_left(b, x)\n        insort(b, x)\n    return ans",
+      "gpu": "def solve(a):\n    from bisect import bisect_left, insort\n    b = []\n    ans = 0\n    for x in reversed(a):\n        ans += bisect_left(b, x)\n        insort(b, x)\n    return ans",
+      "same_tokens": true,
+      "cpu_sec": 6.492,
+      "gpu_sec": 5.964,
+      "generated": 89
+    },
+    {
+      "prompt": "用 Python 写函数 solve(a,b) 返回两个整数的最大公因数。",
+      "max_logit_error": 2.3365020751953125e-05,
+      "cpu": "def solve(a, b):\n    while b:\n        a, b = b, a % b\n    return abs(a)",
+      "gpu": "def solve(a, b):\n    while b:\n        a, b = b, a % b\n    return abs(a)",
+      "same_tokens": true,
+      "cpu_sec": 3.101,
+      "gpu_sec": 2.421,
+      "generated": 41
+    },
+    {
+      "prompt": "请用 Python 实现 solve(a,k)，整数数组 a 的所有长度正好是 k 的子段里，最大的元素总和是多少？",
+      "max_logit_error": 2.1457672119140625e-05,
+      "cpu": "def solve(a, k):\n    left = total = ans = 0\n    for i, x in enumerate(a):\n        total += x\n        while left <= i and total > k:\n            total -= a[left]\n            left += 1\n        ans = max(ans, i - left + 1)\n    ",
+      "gpu": "def solve(a, k):\n    left = total = ans = 0\n    for i, x in enumerate(a):\n        total += x\n        while left <= i and total > k:\n            total -= a[left]\n            left += 1\n        ans = max(ans, i - left + 1)\n    ",
+      "same_tokens": true,
+      "cpu_sec": 8.526,
+      "gpu_sec": 5.855,
+      "generated": 112
+    }
+  ],
+  "passed": true
+}

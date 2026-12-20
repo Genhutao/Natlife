@@ -163,6 +163,7 @@ class NatlifeModel(nn.Module):
         )
 
     def forward(self, input_ids: torch.Tensor, *, labels: torch.Tensor | None = None,
+                project_logits: bool = True,
                 route_cue: str | None = None,
                 state_vec: torch.Tensor | None = None,
                 route_hint: tuple[int, ...] | list[int] | None = None) -> dict[str, Any]:
@@ -214,7 +215,9 @@ class NatlifeModel(nn.Module):
                 "active_experts": list(sp.last_active_experts),
             })
         hidden = self.norm_f(x)
-        logits = self.lm_head(hidden)
+        if labels is not None and not project_logits:
+            raise ValueError('labels require projected logits')
+        logits = self.lm_head(hidden) if project_logits else None
         loss = None
         if labels is not None:
             if labels.shape != input_ids.shape:

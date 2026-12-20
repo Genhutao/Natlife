@@ -70,6 +70,17 @@ def run(adapter, limit):
         from .reaction_practice import SYSTEM as reaction
 
         probes.extend((q, reaction) for q in ("！", "没让你回来呀", "？"))
+    if adapter.stem.startswith("python"):
+        from .python_practice import SYSTEM as programming
+
+        probes.extend(
+            (q, programming)
+            for q in (
+                "Python 函数 solve(a)，对整数数组 a 返回升序的不重复元素。",
+                "用 Python 写函数 solve(a,b) 返回两个整数的最大公因数。",
+                "请用 Python 实现 solve(a,k)，整数数组 a 的所有长度正好是 k 的子段里，最大的元素总和是多少？",
+            )
+        )
     if adapter.stem == "beat44":
         from .performance_practice import setting
 

@@ -1,0 +1,450 @@
+{
+  "sha256": "e6739af3096ee56aa342275914629b868f12fffe7d257f6b28088512441da100",
+  "standard": {
+    "n": 896,
+    "per_kind": 128,
+    "correct": 896,
+    "results": {
+      "direct": {
+        "full": 128,
+        "focus": 128,
+        "concept": 0,
+        "hop": 128,
+        "decay": 128,
+        "affect": 128,
+        "evidence": 128
+      },
+      "implicit": {
+        "full": 128,
+        "focus": 0,
+        "concept": 0,
+        "hop": 128,
+        "decay": 68,
+        "affect": 128,
+        "evidence": 128
+      },
+      "chain": {
+        "full": 128,
+        "focus": 128,
+        "concept": 0,
+        "hop": 0,
+        "decay": 128,
+        "affect": 128,
+        "evidence": 128
+      },
+      "implicit_chain": {
+        "full": 128,
+        "focus": 23,
+        "concept": 0,
+        "hop": 0,
+        "decay": 67,
+        "affect": 128,
+        "evidence": 128
+      },
+      "affect": {
+        "full": 128,
+        "focus": 98,
+        "concept": 33,
+        "hop": 32,
+        "decay": 100,
+        "affect": 33,
+        "evidence": 128
+      },
+      "expired": {
+        "full": 128,
+        "focus": 128,
+        "concept": 0,
+        "hop": 128,
+        "decay": 0,
+        "affect": 128,
+        "evidence": 128
+      },
+      "update": {
+        "full": 128,
+        "focus": 128,
+        "concept": 0,
+        "hop": 128,
+        "decay": 62,
+        "affect": 128,
+        "evidence": 128
+      }
+    },
+    "examples_of_errors": []
+  },
+  "rephrased": {
+    "n": 448,
+    "per_kind": 64,
+    "correct": 448,
+    "results": {
+      "direct": {
+        "full": 64,
+        "evidence": 64
+      },
+      "implicit": {
+        "full": 64,
+        "evidence": 64
+      },
+      "chain": {
+        "full": 64,
+        "evidence": 64
+      },
+      "implicit_chain": {
+        "full": 64,
+        "evidence": 64
+      },
+      "affect": {
+        "full": 64,
+        "evidence": 64
+      },
+      "expired": {
+        "full": 64,
+        "evidence": 64
+      },
+      "update": {
+        "full": 64,
+        "evidence": 64
+      }
+    },
+    "examples_of_errors": []
+  },
+  "long": {
+    "n": 448,
+    "per_kind": 64,
+    "correct": 448,
+    "results": {
+      "direct": {
+        "full": 64,
+        "evidence": 64
+      },
+      "implicit": {
+        "full": 64,
+        "evidence": 64
+      },
+      "chain": {
+        "full": 64,
+        "evidence": 64
+      },
+      "implicit_chain": {
+        "full": 64,
+        "evidence": 64
+      },
+      "affect": {
+        "full": 64,
+        "evidence": 64
+      },
+      "expired": {
+        "full": 64,
+        "evidence": 64
+      },
+      "update": {
+        "full": 64,
+        "evidence": 64
+      }
+    },
+    "examples_of_errors": []
+  },
+  "manual": [
+    {
+      "turns": [
+        "手机在盒子里。",
+        "盒子在卧室里。",
+        "雨伞在学校。"
+      ],
+      "query": "手机在哪个房间？",
+      "target": "卧室",
+      "token": "卧室",
+      "sources": [
+        null,
+        0,
+        1
+      ],
+      "gates": [
+        0.0,
+        1.0,
+        0.021
+      ],
+      "experts": [
+        1,
+        3
+      ],
+      "correct": true
+    },
+    {
+      "turns": [
+        "钥匙放在箱子。",
+        "箱子放在客厅。",
+        "先说说钥匙。"
+      ],
+      "query": "它在哪个房间？",
+      "target": "客厅",
+      "token": "客厅",
+      "sources": [
+        2,
+        0,
+        1
+      ],
+      "gates": [
+        1.0,
+        1.0,
+        0.023
+      ],
+      "experts": [
+        1,
+        3
+      ],
+      "correct": true
+    },
+    {
+      "turns": [
+        "钱包放在桌子。",
+        "手机放在书架。",
+        "钱包放在沙发。"
+      ],
+      "query": "钱包直接放在哪里？",
+      "target": "沙发",
+      "token": "沙发",
+      "sources": [
+        null,
+        2,
+        null
+      ],
+      "gates": [
+        0.0,
+        0.0,
+        0.238
+      ],
+      "experts": [
+        1,
+        3
+      ],
+      "correct": true
+    },
+    {
+      "turns": [
+        "妈妈把钢笔放进盒子。",
+        "盒子被送到了办公室。"
+      ],
+      "query": "钢笔最后在哪儿？",
+      "target": "办公室",
+      "token": "办公室",
+      "sources": [
+        null,
+        0,
+        1
+      ],
+      "gates": [
+        0.0,
+        1.0,
+        0.326
+      ],
+      "experts": [
+        1,
+        3
+      ],
+      "correct": true
+    },
+    {
+      "turns": [
+        "我的日记收在书架上。",
+        "书架在书房。",
+        "现在我们聊日记。"
+      ],
+      "query": "它在哪个房间？",
+      "target": "书房",
+      "token": "书房",
+      "sources": [
+        2,
+        0,
+        1
+      ],
+      "gates": [
+        1.0,
+        1.0,
+        0.023
+      ],
+      "experts": [
+        1,
+        2
+      ],
+      "correct": true
+    },
+    {
+      "turns": [
+        "小明的搭档是小红。",
+        "小红感觉难过。",
+        "小李感觉开心。"
+      ],
+      "query": "小明的搭档需要哪种回应？",
+      "target": "陪",
+      "token": "陪",
+      "sources": [
+        null,
+        0,
+        1
+      ],
+      "gates": [
+        0.001,
+        0.999,
+        0.995
+      ],
+      "experts": [
+        0,
+        2
+      ],
+      "correct": true
+    },
+    {
+      "turns": [
+        "小明的搭档是小红。",
+        "小红感觉开心。",
+        "小李感觉难过。"
+      ],
+      "query": "小明的搭档需要哪种回应？",
+      "target": "赞",
+      "token": "赞",
+      "sources": [
+        null,
+        0,
+        1
+      ],
+      "gates": [
+        0.001,
+        0.999,
+        0.995
+      ],
+      "experts": [
+        0,
+        2
+      ],
+      "correct": true
+    },
+    {
+      "turns": [
+        "小王跟小李一组。",
+        "小李很生气。"
+      ],
+      "query": "应该怎么回应小王的搭档？",
+      "target": "听",
+      "token": "听",
+      "sources": [
+        null,
+        0,
+        1
+      ],
+      "gates": [
+        0.001,
+        1.0,
+        0.994
+      ],
+      "experts": [
+        0,
+        3
+      ],
+      "correct": true
+    },
+    {
+      "turns": [
+        "手机在盒子里。",
+        "盒子在厨房。",
+        "刚才说的是手机。",
+        "钱包在桌子上。"
+      ],
+      "query": "它在哪个房间？",
+      "target": "厨房",
+      "token": "厨房",
+      "sources": [
+        2,
+        0,
+        1
+      ],
+      "gates": [
+        1.0,
+        1.0,
+        0.023
+      ],
+      "experts": [
+        1,
+        2
+      ],
+      "correct": true
+    },
+    {
+      "turns": [
+        "苹果放进箱子。",
+        "箱子搬到了客厅。",
+        "等等，换到厨房了。"
+      ],
+      "query": "苹果在哪个房间？",
+      "target": "厨房",
+      "token": "厨房",
+      "sources": [
+        null,
+        0,
+        2
+      ],
+      "gates": [
+        0.0,
+        1.0,
+        0.032
+      ],
+      "experts": [
+        1,
+        2
+      ],
+      "correct": true
+    },
+    {
+      "turns": [
+        "手机放在沙发。",
+        "手机没有放在卧室。"
+      ],
+      "query": "手机直接放在哪里？",
+      "target": "沙发",
+      "token": "沙发",
+      "sources": [
+        null,
+        0,
+        null
+      ],
+      "gates": [
+        0.0,
+        0.0,
+        0.025
+      ],
+      "experts": [
+        1,
+        3
+      ],
+      "correct": true
+    },
+    {
+      "turns": [
+        "我早上把书挪到书房了。",
+        "钥匙放在桌子上。"
+      ],
+      "query": "我的杯子在哪？",
+      "target": "问",
+      "token": "问",
+      "sources": [
+        null,
+        null,
+        0
+      ],
+      "gates": [
+        0.0,
+        0.0,
+        0.43
+      ],
+      "experts": [
+        0,
+        2
+      ],
+      "correct": true
+    }
+  ],
+  "manual_correct": 12,
+  "rates": [
+    2.7181761264801025,
+    0.9565682411193848
+  ]
+}

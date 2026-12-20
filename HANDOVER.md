@@ -1,5 +1,7 @@
 # Galaxy v0.1 交接记录
 
+> [N1 基模训练、计划与复现](N1_BASE_TRAINING.md) · [高难代码判题](CODE_JUDGE.md) · N1 实验权重和网页 Galaxy 仍分别验证。
+
 > [认知运行架构评估与实测](COGNITIVE_RUNTIME.md) · 空闲回顾支持记录回查，偏好按对象和时间更新。
 
 > [情感追问与角色连续性实测](RELATION_CHECK.md) · 网页增加 companion52、beat44、reaction48 三个按需加载的适配器。旧版验证数字保留作对照。

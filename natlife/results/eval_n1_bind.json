@@ -1,0 +1,608 @@
+{
+  "sha256": "8a59ef24f5f51f277b2ff6e54705e9550b7404a2eb4e979370e140b19ecc9348",
+  "standard": {
+    "n": 896,
+    "per_kind": 128,
+    "correct": 893,
+    "results": {
+      "direct": {
+        "full": 128,
+        "focus": 128,
+        "concept": 0,
+        "hop": 128,
+        "decay": 128,
+        "affect": 128,
+        "evidence": 128
+      },
+      "implicit": {
+        "full": 128,
+        "focus": 0,
+        "concept": 0,
+        "hop": 128,
+        "decay": 72,
+        "affect": 128,
+        "evidence": 128
+      },
+      "chain": {
+        "full": 128,
+        "focus": 128,
+        "concept": 0,
+        "hop": 0,
+        "decay": 128,
+        "affect": 128,
+        "evidence": 128
+      },
+      "implicit_chain": {
+        "full": 128,
+        "focus": 0,
+        "concept": 0,
+        "hop": 0,
+        "decay": 74,
+        "affect": 128,
+        "evidence": 128
+      },
+      "affect": {
+        "full": 128,
+        "focus": 85,
+        "concept": 33,
+        "hop": 29,
+        "decay": 100,
+        "affect": 33,
+        "evidence": 127
+      },
+      "expired": {
+        "full": 128,
+        "focus": 128,
+        "concept": 0,
+        "hop": 128,
+        "decay": 0,
+        "affect": 128,
+        "evidence": 128
+      },
+      "update": {
+        "full": 125,
+        "focus": 125,
+        "concept": 0,
+        "hop": 125,
+        "decay": 83,
+        "affect": 125,
+        "evidence": 125
+      }
+    },
+    "examples_of_errors": [
+      {
+        "turns": [
+          "把「湖」收进「霞」。",
+          "我指的是「珠」。",
+          "「珠」放在「湖」。",
+          "「瓜」装在「森」里。",
+          "「瓜」装在「泉」里。",
+          "再说说「瓜」。",
+          "「泉」装在「墨」里。",
+          "把「岛」收进「鹤」。"
+        ],
+        "query": "「瓜」放在哪个容器里？",
+        "target": "泉",
+        "first": 4,
+        "second": -100,
+        "focus": 5,
+        "switches": [
+          false,
+          false,
+          false
+        ],
+        "kind": "update",
+        "third": -100,
+        "actual": "森"
+      }
+    ]
+  },
+  "rephrased": {
+    "n": 448,
+    "per_kind": 64,
+    "correct": 446,
+    "results": {
+      "direct": {
+        "full": 64,
+        "evidence": 64
+      },
+      "implicit": {
+        "full": 64,
+        "evidence": 64
+      },
+      "chain": {
+        "full": 64,
+        "evidence": 64
+      },
+      "implicit_chain": {
+        "full": 64,
+        "evidence": 64
+      },
+      "affect": {
+        "full": 64,
+        "evidence": 64
+      },
+      "expired": {
+        "full": 64,
+        "evidence": 64
+      },
+      "update": {
+        "full": 62,
+        "evidence": 62
+      }
+    },
+    "examples_of_errors": [
+      {
+        "turns": [
+          "把「帆」收进「森」。",
+          "「帆」放在「岛」。",
+          "接下来聊「帕」。",
+          "「光」放在「浪」。",
+          "「帕」装在「光」里。",
+          "「珠」装在「粥」里。",
+          "我指的是「帆」。",
+          "把「岛」收进「岸」。"
+        ],
+        "query": "「帆」直接在哪个容器中？",
+        "target": "岛",
+        "first": 1,
+        "second": -100,
+        "focus": 6,
+        "switches": [
+          false,
+          false,
+          false
+        ],
+        "kind": "update",
+        "third": -100,
+        "actual": "森"
+      }
+    ]
+  },
+  "long": {
+    "n": 448,
+    "per_kind": 64,
+    "correct": 447,
+    "results": {
+      "direct": {
+        "full": 64,
+        "evidence": 64
+      },
+      "implicit": {
+        "full": 64,
+        "evidence": 64
+      },
+      "chain": {
+        "full": 64,
+        "evidence": 64
+      },
+      "implicit_chain": {
+        "full": 64,
+        "evidence": 64
+      },
+      "affect": {
+        "full": 64,
+        "evidence": 64
+      },
+      "expired": {
+        "full": 64,
+        "evidence": 64
+      },
+      "update": {
+        "full": 63,
+        "evidence": 63
+      }
+    },
+    "examples_of_errors": [
+      {
+        "turns": [
+          "「光」放在「鹤」。",
+          "「帕」放在「岸」。",
+          "我指的是「贝」。",
+          "把「梦」收进「明」。",
+          "「枣」放在「杉」。",
+          "把「瓜」收进「杉」。",
+          "把「羽」收进「鹤」。",
+          "「盐」装在「岸」里。",
+          "「沙」装在「岸」里。",
+          "「笋」装在「鹤」里。",
+          "「贝」装在「杉」里。",
+          "「岛」放在「岸」。",
+          "「帆」装在「泉」里。",
+          "「苗」放在「墨」。",
+          "「露」装在「鹤」里。",
+          "把「贝」收进「梦」。",
+          "「莲」放在「岸」。",
+          "「湖」放在「杉」。",
+          "「珠」装在「苗」里。",
+          "「糖」装在「岸」里。",
+          "把「棋」收进「杉」。",
+          "「森」装在「杉」里。",
+          "把「霞」收进「岸」。",
+          "「帘」放在「鹤」。",
+          "「琴」装在「杉」里。",
+          "「浪」放在「鹤」。",
+          "「池」装在「岸」里。",
+          "我指的是「珠」。"
+        ],
+        "query": "「贝」放在哪个容器里？",
+        "target": "梦",
+        "first": 15,
+        "second": -100,
+        "focus": 27,
+        "switches": [
+          false,
+          false,
+          false
+        ],
+        "kind": "update",
+        "third": -100,
+        "actual": "杉"
+      }
+    ]
+  },
+  "manual": [
+    {
+      "turns": [
+        "手机在盒子里。",
+        "盒子在卧室里。",
+        "雨伞在学校。"
+      ],
+      "query": "手机在哪个房间？",
+      "target": "卧室",
+      "token": "问",
+      "sources": [
+        null,
+        0,
+        1
+      ],
+      "gates": [
+        0.0,
+        1.0,
+        0.396
+      ],
+      "experts": [
+        0,
+        1
+      ],
+      "third": 2,
+      "support": [
+        0.6782602667808533,
+        0.27659475803375244
+      ],
+      "correct": false
+    },
+    {
+      "turns": [
+        "钥匙放在箱子。",
+        "箱子放在客厅。",
+        "先说说钥匙。"
+      ],
+      "query": "它在哪个房间？",
+      "target": "客厅",
+      "token": "客厅",
+      "sources": [
+        2,
+        0,
+        1
+      ],
+      "gates": [
+        0.998,
+        1.0,
+        0.416
+      ],
+      "experts": [
+        1,
+        3
+      ],
+      "third": null,
+      "support": [
+        0.9978724718093872,
+        0.00043211091542616487
+      ],
+      "correct": true
+    },
+    {
+      "turns": [
+        "钱包放在桌子。",
+        "手机放在书架。",
+        "钱包放在沙发。"
+      ],
+      "query": "钱包直接放在哪里？",
+      "target": "沙发",
+      "token": "沙发",
+      "sources": [
+        null,
+        2,
+        null
+      ],
+      "gates": [
+        0.0,
+        0.0,
+        0.442
+      ],
+      "experts": [
+        1,
+        3
+      ],
+      "third": 2,
+      "support": [
+        0.995535135269165,
+        6.417556505766697e-06
+      ],
+      "correct": true
+    },
+    {
+      "turns": [
+        "妈妈把钢笔放进盒子。",
+        "盒子被送到了办公室。"
+      ],
+      "query": "钢笔最后在哪儿？",
+      "target": "办公室",
+      "token": "问",
+      "sources": [
+        null,
+        null,
+        1
+      ],
+      "gates": [
+        0.002,
+        0.985,
+        0.316
+      ],
+      "experts": [
+        1,
+        2
+      ],
+      "third": null,
+      "support": [
+        0.0005989744095131755,
+        1.5440184142789803e-05
+      ],
+      "correct": false
+    },
+    {
+      "turns": [
+        "我的日记收在书架上。",
+        "书架在书房。",
+        "现在我们聊日记。"
+      ],
+      "query": "它在哪个房间？",
+      "target": "书房",
+      "token": "书房",
+      "sources": [
+        2,
+        0,
+        1
+      ],
+      "gates": [
+        0.998,
+        1.0,
+        0.416
+      ],
+      "experts": [
+        1,
+        2
+      ],
+      "third": null,
+      "support": [
+        0.9406156539916992,
+        0.059742577373981476
+      ],
+      "correct": true
+    },
+    {
+      "turns": [
+        "小明的搭档是小红。",
+        "小红感觉难过。",
+        "小李感觉开心。"
+      ],
+      "query": "小明的搭档需要哪种回应？",
+      "target": "陪",
+      "token": "陪",
+      "sources": [
+        null,
+        0,
+        1
+      ],
+      "gates": [
+        0.004,
+        0.981,
+        0.992
+      ],
+      "experts": [
+        0,
+        1
+      ],
+      "third": 2,
+      "support": [
+        0.9999784231185913,
+        6.872775202282355e-07
+      ],
+      "correct": true
+    },
+    {
+      "turns": [
+        "小明的搭档是小红。",
+        "小红感觉开心。",
+        "小李感觉难过。"
+      ],
+      "query": "小明的搭档需要哪种回应？",
+      "target": "赞",
+      "token": "赞",
+      "sources": [
+        null,
+        0,
+        1
+      ],
+      "gates": [
+        0.004,
+        0.981,
+        0.992
+      ],
+      "experts": [
+        0,
+        2
+      ],
+      "third": 2,
+      "support": [
+        0.9999780654907227,
+        3.878762981912587e-07
+      ],
+      "correct": true
+    },
+    {
+      "turns": [
+        "小王跟小李一组。",
+        "小李很生气。"
+      ],
+      "query": "应该怎么回应小王的搭档？",
+      "target": "听",
+      "token": "听",
+      "sources": [
+        null,
+        1,
+        1
+      ],
+      "gates": [
+        0.003,
+        0.991,
+        0.992
+      ],
+      "experts": [
+        0,
+        3
+      ],
+      "third": 1,
+      "support": [
+        0.8504539132118225,
+        0.13336968421936035
+      ],
+      "correct": true
+    },
+    {
+      "turns": [
+        "手机在盒子里。",
+        "盒子在厨房。",
+        "刚才说的是手机。",
+        "钱包在桌子上。"
+      ],
+      "query": "它在哪个房间？",
+      "target": "厨房",
+      "token": "厨房",
+      "sources": [
+        2,
+        0,
+        1
+      ],
+      "gates": [
+        0.998,
+        1.0,
+        0.416
+      ],
+      "experts": [
+        1,
+        2
+      ],
+      "third": null,
+      "support": [
+        0.9894877672195435,
+        0.0014241107273846865
+      ],
+      "correct": true
+    },
+    {
+      "turns": [
+        "苹果放进箱子。",
+        "箱子搬到了客厅。",
+        "等等，换到厨房了。"
+      ],
+      "query": "苹果在哪个房间？",
+      "target": "厨房",
+      "token": "厨房",
+      "sources": [
+        null,
+        0,
+        2
+      ],
+      "gates": [
+        0.0,
+        1.0,
+        0.403
+      ],
+      "experts": [
+        0,
+        1
+      ],
+      "third": 2,
+      "support": [
+        0.7217691540718079,
+        0.6858748197555542
+      ],
+      "correct": true
+    },
+    {
+      "turns": [
+        "手机放在沙发。",
+        "手机没有放在卧室。"
+      ],
+      "query": "手机直接放在哪里？",
+      "target": "沙发",
+      "token": "沙发",
+      "sources": [
+        null,
+        0,
+        null
+      ],
+      "gates": [
+        0.0,
+        0.0,
+        0.367
+      ],
+      "experts": [
+        1,
+        3
+      ],
+      "third": 0,
+      "support": [
+        0.9164053797721863,
+        0.0005484774010255933
+      ],
+      "correct": true
+    },
+    {
+      "turns": [
+        "我早上把书挪到书房了。",
+        "钥匙放在桌子上。"
+      ],
+      "query": "我的杯子在哪？",
+      "target": "问",
+      "token": "问",
+      "sources": [
+        null,
+        null,
+        0
+      ],
+      "gates": [
+        0.0,
+        0.0,
+        0.358
+      ],
+      "experts": [
+        0,
+        2
+      ],
+      "third": 0,
+      "support": [
+        0.02136673405766487,
+        1.8592588801880083e-08
+      ],
+      "correct": true
+    }
+  ],
+  "manual_correct": 10,
+  "rates": [
+    3.1486785411834717,
+    1.0932060480117798
+  ]
+}

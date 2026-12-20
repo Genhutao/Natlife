@@ -1,0 +1,302 @@
+{
+  "sha256": "fb56a650f08864c96194309674c7458c7cfc5d53aafea8102828325475e72952",
+  "audit": {
+    "state_digest_before": "11abae3c5deed2c97fe2f1e8ee7f9e1c30ac365f7e241b2b1c088ef388f7dd68",
+    "state_digest_after": "11abae3c5deed2c97fe2f1e8ee7f9e1c30ac365f7e241b2b1c088ef388f7dd68",
+    "slow_state_unchanged": true,
+    "live_memory_digest_before": "1c3e00ff18c8fd7b607920f678cfb2c749f2759efa4228a29c204750c7641093",
+    "live_memory_digest_after": "1c3e00ff18c8fd7b607920f678cfb2c749f2759efa4228a29c204750c7641093",
+    "live_memory_unchanged": true
+  },
+  "cases": [
+    {
+      "submission": "4ae55a8a9a544cf0c421697bc75f91de2d89926fdf29968cdc36b4af9e4bae0d",
+      "status": "wrong",
+      "total": 32,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          "cabcca"
+        ],
+        "expected": "accbac",
+        "observed": {
+          "value": 6
+        }
+      },
+      "question": "请用 Python 实现函数 solve(a)，将字符串 a 倒过来返回。",
+      "answer": "def solve(a):\n    from bisect import bisect_left, insort\n    b = []\n    ans = 0\n    for x in reversed(a):\n        ans += bisect_left(b, x)\n        insort(b, x)\n    return ans",
+      "group": "prior"
+    },
+    {
+      "submission": "c7b8e8955eec933a75911cb4b116c925c7960db2a5e51e00f59969c0a93953f0",
+      "status": "syntax",
+      "total": 32,
+      "passed": 0,
+      "question": "用 Python 写函数 solve(a,b) 返回两个整数的最大公因数。",
+      "answer": "def solve(a, b):\n    left = total = 0\n    for x in a:\n        total += x\n        while left <= right:\n            total -= left(-1)\n            left(-1) = max(max(a, b))\n    return left(left(max(a, b)))",
+      "group": "prior"
+    },
+    {
+      "submission": "1233530ca20fb8069cb1716e62e4271e93b3d9ebed58399c60c8eaa9de0d78f9",
+      "status": "syntax",
+      "total": 32,
+      "passed": 0,
+      "question": "Python 函数 solve(a)，对整数数组 a 返回升序的不重复元素。",
+      "answer": "def solve(a):\n    left = total = ans = 0\n    for x in a:\n        total += x\n        while left <= i and total > j\n    return ans",
+      "group": "prior"
+    },
+    {
+      "submission": "5d55c9a35ea99c9740d36666fc3db45948bbc94e86e75b8dea9d74c4abb313ce",
+      "status": "syntax",
+      "total": 32,
+      "passed": 0,
+      "question": "请用 Python 编写 solve(a) 计算数组 a 的所有前缀和，第一项必须是 0。",
+      "answer": "def solve(a):\n    left = total = ans = 0\n    for x in a:\n        total += x\n        while left <= right:\n            total -= a[left]\n            left += 1\n        ans = max(ans, len(a)))\n    return ans",
+      "group": "prior"
+    },
+    {
+      "submission": "d58c860e287950a4559192a65a4b8e8c6bcefe7e797559d3cf47f1091e72c1bc",
+      "status": "wrong",
+      "total": 32,
+      "passed": 6,
+      "counterexample": {
+        "inputs": [
+          [
+            1,
+            -3,
+            0,
+            3,
+            2
+          ],
+          0
+        ],
+        "expected": 2,
+        "observed": {
+          "value": 3
+        }
+      },
+      "question": "请用 Python 写 solve(a,k)，找出 a 中总和恰为 k 的连续非空子数组有多少个。",
+      "answer": "def solve(a, k):\n    left = total = ans = 0\n    for i, x in enumerate(a):\n        total += x\n        while left <= i and total > k:\n            total -= a[left]\n            left += 1\n        ans = max(ans, i - left + 1)\n    return ans",
+      "group": "prior"
+    },
+    {
+      "submission": "459b8148a5e947d515db64b194cc20b88181c9d9c948c4ff3ae96a92efa92a7a",
+      "status": "syntax",
+      "total": 32,
+      "passed": 0,
+      "question": "写 Python 代码 solve(a)，给非空数组 a，确定最大的非空连续段之和。",
+      "answer": "def solve(a):\n    left = total = ans = 0\n    for x in a:\n        total += x\n        while left <= right:\n            total -= left(x + right)\n            left(x - x) / 2 = right\n        else:\n            total -= left(x - x)\n    return left(left(x))",
+      "group": "prior"
+    },
+    {
+      "submission": "35223714459ebe01e47b4340acfe58929136c9dac3f99cfbaa4b5b85eb130c61",
+      "status": "runtime",
+      "total": 32,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          [
+            -4,
+            -3,
+            4,
+            -1,
+            -5,
+            3,
+            5,
+            2,
+            0,
+            0,
+            2,
+            1
+          ],
+          6
+        ],
+        "expected": [
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "observed": {
+          "error": "NameError"
+        }
+      },
+      "question": "Python 编程，solve(a,k) 返回列表 a 里每个长度 k 的相邻区间中的最大值，按区间顺序排列。",
+      "answer": "def solve(a, k):\n    left = total = ans = 0\n    for x in a:\n        total += x\n        while left <= right:\n            total -= left(left(x + k))\n        left += 1\n        ans = max(ans, a)\n    return ans",
+      "group": "prior"
+    },
+    {
+      "submission": "5d4ea70984e0409a9f22fd58fb8853f150273c8794948ab04e2c52b6fd40c030",
+      "status": "runtime",
+      "total": 32,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          [
+            3,
+            2,
+            4,
+            3,
+            1,
+            0,
+            4,
+            5,
+            1,
+            3
+          ]
+        ],
+        "expected": 5,
+        "observed": {
+          "error": "wrong return type"
+        }
+      },
+      "question": "请用 Python 实现 solve(a)，a 是价格表，最多一次股票交易，空仓开始和结束，求最大利润。",
+      "answer": "def solve(a):\n    low = float('inf')\n    for x in a:\n        low += x\n    return low",
+      "group": "prior"
+    },
+    {
+      "submission": "d58c860e287950a4559192a65a4b8e8c6bcefe7e797559d3cf47f1091e72c1bc",
+      "status": "wrong",
+      "total": 32,
+      "passed": 1,
+      "counterexample": {
+        "inputs": [
+          [
+            -3,
+            4,
+            -4,
+            5,
+            -4,
+            -3,
+            0,
+            -2,
+            -2
+          ],
+          4
+        ],
+        "expected": 2,
+        "observed": {
+          "value": 9
+        }
+      },
+      "question": "请用 Python 实现 solve(a,k)，整数数组 a 的所有长度正好是 k 的子段里，最大的元素总和是多少？",
+      "answer": "def solve(a, k):\n    left = total = ans = 0\n    for i, x in enumerate(a):\n        total += x\n        while left <= i and total > k:\n            total -= a[left]\n            left += 1\n        ans = max(ans, i - left + 1)\n    return ans",
+      "group": "additional"
+    },
+    {
+      "submission": "1ea72b06af314299b5b9697199b41f4bb1bb817e45333c6fefa98e014f5abe99",
+      "status": "syntax",
+      "total": 32,
+      "passed": 0,
+      "question": "请用 Python 编写 solve(a,lo,hi) 统计数组中处于 lo 到 hi 之间的数的数量，包括上下界。",
+      "answer": "def solve(a, lo):\n    from bisect import bisect_left, bisect_right\n    return a[bisect_left(a,lo):bisect_right(a,lo))]",
+      "group": "additional"
+    },
+    {
+      "submission": "7363522b92f6d2fd8388571dd33b8b764950c36f5e9fc9e36cb0c9b438f18bdd",
+      "status": "runtime",
+      "total": 32,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          "ccacaaa",
+          "c"
+        ],
+        "expected": [
+          0,
+          1,
+          3
+        ],
+        "observed": {
+          "error": "TypeError"
+        }
+      },
+      "question": "请用 Python 实现 solve(s,t)，字符串 s 中与 t 的字符计数相同的连续子串从哪些位置开始？返回升序下标列表。",
+      "answer": "def solve(s, t):\n    from collections import Counter\n    need = Counter(t)\n    window = Counter()\n    ans = []\n    for i, c in enumerate(t):\n        window[c] += 1\n        if window[c-1]:\n            window[s[i-1]] -= 1\n        if window == need:\n            ans.append(i - len(t) + 1)\n    return ans",
+      "group": "additional"
+    },
+    {
+      "submission": "4d309ffcb7275327094c67ffa585a79cdf1bc801a40f38b578c71dbd8c3c8413",
+      "status": "small_cases_passed",
+      "total": 32,
+      "passed": 32,
+      "question": "用 Python 实现 solve(s,words)，请按原来顺序返回所有在正文 s 里出现的 words 项。",
+      "answer": "def solve(s, words):\n    return [w for w in words if w in s]",
+      "group": "additional"
+    },
+    {
+      "submission": "168d34d7ffd73651b7cab2654b1306e2b1271818060c9676b825e9df9bb48f08",
+      "status": "syntax",
+      "total": 32,
+      "passed": 0,
+      "question": "Python 编程求解，solve(a) 计算多少对 i<j 有 a[i]>a[j]。规模很小。",
+      "answer": "def solve(a):\n    dp = [0] * len(a)\n    for x in a[1:]:\n        row = [0]\n        for j, x in enumerate(a):\n            row.append(dp[j]+1 if x == i and dp[j+1] = 1)\n        dp[j] = row\n    return dp[-1]",
+      "group": "additional"
+    },
+    {
+      "submission": "d58c860e287950a4559192a65a4b8e8c6bcefe7e797559d3cf47f1091e72c1bc",
+      "status": "wrong",
+      "total": 32,
+      "passed": 3,
+      "counterexample": {
+        "inputs": [
+          [
+            5,
+            6,
+            2,
+            4,
+            6,
+            1,
+            5,
+            4,
+            1,
+            6
+          ],
+          10
+        ],
+        "expected": 6,
+        "observed": {
+          "value": 3
+        }
+      },
+      "question": "用 Python 写 solve(a,k)，返回正整数列表 a 中按从小到大排序的第 k 项。",
+      "answer": "def solve(a, k):\n    left = total = ans = 0\n    for i, x in enumerate(a):\n        total += x\n        while left <= i and total > k:\n            total -= a[left]\n            left += 1\n        ans = max(ans, i - left + 1)\n    return ans",
+      "group": "additional"
+    },
+    {
+      "submission": "d3a6d710cab841da85fa6fabd98850fd302d3b7c53cdc6a8e5beaba501ccb689",
+      "status": "wrong",
+      "total": 32,
+      "passed": 5,
+      "counterexample": {
+        "inputs": [
+          "ccccabcc",
+          "cbc"
+        ],
+        "expected": -1,
+        "observed": {
+          "value": 3
+        }
+      },
+      "question": "给出 Python 函数 solve(s,t)，求在 s 里第一次找到 t 的下标，找不到记 -1。",
+      "answer": "def solve(s, t):\n    dp = [0] * (len(t)+1)\n    for x in s:\n        row = [0]\n        for j, y in enumerate(t):\n            row.append(dp[j]+1 if x == y else max(dp[j+1], row[-1]))\n        dp = row\n    return dp[-1]",
+      "group": "additional"
+    },
+    {
+      "submission": "f2eff992ac85b4ee3198000889c8da3e153d55f28ad0d93d25dad5f136f7ba82",
+      "status": "syntax",
+      "total": 32,
+      "passed": 0,
+      "question": "Python 实现 solve(a,lo,hi)，求索引对 i<j 的数量，两数相加需在闭区间 [lo,hi] 中。",
+      "answer": "def solve(a,lo,hi):\n    from bisect import bisect_left, bisect_right\n    b = []\n    i = 0\n    -1\n    1\n    -2\n    for x in a:\n        i += bisect_left(b,lo)\n        i -= x\n    b = i + x\n    i = bisect_left(b,hi)\n    i -= a[i]\n    for x in a:\n        i -= x\n    b = bisect_left(b,hi)\n    i = bisect_left(b,a)\n    for x in a:\n        i -= x\n    b = bisect_left(b,a)\n    i = a[i]\n    for x in a:\n        i -= x\n    b = bisect_left(b,a)\n    i = a[i]\n    for x in a:\n        i -= x\n    b = bisect_left(b,a)\n    i = a[i]\n    for i in range(len(b, a)):\n        if b[b] <= x:\n            b[a] = x + x\n            else:\n            b[a] = x\n    return len(b)",
+      "group": "additional"
+    }
+  ],
+  "passed": {
+    "prior": 0,
+    "additional": 1
+  }
+}

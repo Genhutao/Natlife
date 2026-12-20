@@ -1,0 +1,2299 @@
+{
+  "sha256": "bd71790a7a97d5a08eebb5eb3bf1f8a5ea0122b84c8c684a96c46ed15c543ffb",
+  "parent_sha256": "e4aa556e712e74ead130bfe76f558532873d6c0f3334c975d70bd3650904a252",
+  "groups": {
+    "manual": {
+      "cases": [
+        {
+          "turns": [
+            "手机在盒子里。",
+            "盒子在卧室里。",
+            "雨伞在学校。"
+          ],
+          "q": "手机在哪个房间？",
+          "target": "卧室",
+          "signal": true,
+          "decision": {
+            "token": "卧室",
+            "focus": null,
+            "first": 1,
+            "second": 2,
+            "gates": [
+              0.0,
+              1.0,
+              0.343
+            ],
+            "experts": {
+              "context": [
+                0,
+                3
+              ],
+              "revision": [
+                0,
+                1
+              ],
+              "revision_weight": 0.12148606777191162
+            },
+            "third": null,
+            "support": [
+              0.6132979989051819,
+              0.05536391958594322
+            ]
+          },
+          "text": "去卧室找盒子。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "钥匙放在箱子。",
+            "箱子放在客厅。",
+            "先说说钥匙。"
+          ],
+          "q": "它在哪个房间？",
+          "target": "客厅",
+          "signal": true,
+          "decision": {
+            "token": "客厅",
+            "focus": 3,
+            "first": 1,
+            "second": 2,
+            "gates": [
+              0.999,
+              1.0,
+              0.369
+            ],
+            "experts": {
+              "context": [
+                1,
+                3
+              ],
+              "revision": [
+                1,
+                3
+              ],
+              "revision_weight": 0.13243554532527924
+            },
+            "third": null,
+            "support": [
+              0.9986041188240051,
+              0.002152492059394717
+            ]
+          },
+          "text": "去客厅找箱子。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "钱包放在桌子。",
+            "手机放在书架。",
+            "钱包放在沙发。"
+          ],
+          "q": "钱包直接放在哪里？",
+          "target": "沙发",
+          "signal": true,
+          "decision": {
+            "token": "沙发",
+            "focus": null,
+            "first": 3,
+            "second": null,
+            "gates": [
+              0.0,
+              0.0,
+              0.447
+            ],
+            "experts": {
+              "context": [
+                1,
+                3
+              ],
+              "revision": [
+                1,
+                3
+              ],
+              "revision_weight": 0.001155381789430976
+            },
+            "third": 2,
+            "support": [
+              0.9886051416397095,
+              6.824991578469053e-05
+            ]
+          },
+          "text": "在沙发。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "妈妈把钢笔放进盒子。",
+            "盒子被送到了办公室。"
+          ],
+          "q": "钢笔最后在哪儿？",
+          "target": "办公室",
+          "signal": true,
+          "decision": {
+            "token": "办公室",
+            "focus": null,
+            "first": 1,
+            "second": 2,
+            "gates": [
+              0.0,
+              0.975,
+              0.279
+            ],
+            "experts": {
+              "context": [
+                1,
+                3
+              ],
+              "revision": [
+                1,
+                2
+              ],
+              "revision_weight": 0.029464228078722954
+            },
+            "third": null,
+            "support": [
+              0.9747762084007263,
+              0.00014978612307459116
+            ]
+          },
+          "text": "去办公室找盒子。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "我的日记收在书架上。",
+            "书架在书房。",
+            "现在我们聊日记。"
+          ],
+          "q": "它在哪个房间？",
+          "target": "书房",
+          "signal": true,
+          "decision": {
+            "token": "书房",
+            "focus": 3,
+            "first": 1,
+            "second": 2,
+            "gates": [
+              0.999,
+              1.0,
+              0.369
+            ],
+            "experts": {
+              "context": [
+                1,
+                2
+              ],
+              "revision": [
+                1,
+                2
+              ],
+              "revision_weight": 0.13243554532527924
+            },
+            "third": null,
+            "support": [
+              0.9641339182853699,
+              0.15047679841518402
+            ]
+          },
+          "text": "去书房找书架。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "小明的搭档是小红。",
+            "小红感觉难过。",
+            "小李感觉开心。"
+          ],
+          "q": "小明的搭档需要哪种回应？",
+          "target": "陪",
+          "signal": true,
+          "decision": {
+            "token": "陪",
+            "focus": null,
+            "first": 1,
+            "second": 2,
+            "gates": [
+              0.002,
+              0.986,
+              0.993
+            ],
+            "experts": {
+              "context": [
+                0,
+                2
+              ],
+              "revision": [
+                0,
+                1
+              ],
+              "revision_weight": 0.0009546643705107272
+            },
+            "third": 2,
+            "support": [
+              0.9992621541023254,
+              0.00014513406495098025
+            ]
+          },
+          "text": "我在这儿陪你。想说什么都可以。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "小明的搭档是小红。",
+            "小红感觉开心。",
+            "小李感觉难过。"
+          ],
+          "q": "小明的搭档需要哪种回应？",
+          "target": "赞",
+          "signal": true,
+          "decision": {
+            "token": "赞",
+            "focus": null,
+            "first": 1,
+            "second": 2,
+            "gates": [
+              0.002,
+              0.986,
+              0.993
+            ],
+            "experts": {
+              "context": [
+                0,
+                2
+              ],
+              "revision": [
+                0,
+                2
+              ],
+              "revision_weight": 0.0009546643705107272
+            },
+            "third": 3,
+            "support": [
+              0.9991532564163208,
+              5.3767140343552455e-05
+            ]
+          },
+          "text": "替你开心！愿意多讲一点吗？",
+          "ended": true
+        },
+        {
+          "turns": [
+            "小王跟小李一组。",
+            "小李很生气。"
+          ],
+          "q": "应该怎么回应小王的搭档？",
+          "target": "听",
+          "signal": true,
+          "decision": {
+            "token": "听",
+            "focus": null,
+            "first": 1,
+            "second": 2,
+            "gates": [
+              0.004,
+              0.994,
+              0.994
+            ],
+            "experts": {
+              "context": [
+                0,
+                3
+              ],
+              "revision": [
+                0,
+                3
+              ],
+              "revision_weight": 0.0010507431579753757
+            },
+            "third": 2,
+            "support": [
+              0.999293327331543,
+              8.17455438664183e-05
+            ]
+          },
+          "text": "我在听，你慢慢说。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "手机在盒子里。",
+            "盒子在厨房。",
+            "刚才说的是手机。",
+            "钱包在桌子上。"
+          ],
+          "q": "它在哪个房间？",
+          "target": "厨房",
+          "signal": true,
+          "decision": {
+            "token": "厨房",
+            "focus": 3,
+            "first": 1,
+            "second": 2,
+            "gates": [
+              0.999,
+              1.0,
+              0.369
+            ],
+            "experts": {
+              "context": [
+                1,
+                3
+              ],
+              "revision": [
+                1,
+                2
+              ],
+              "revision_weight": 0.13243554532527924
+            },
+            "third": null,
+            "support": [
+              0.9920201897621155,
+              0.008631528355181217
+            ]
+          },
+          "text": "在厨房。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "苹果放进箱子。",
+            "箱子搬到了客厅。",
+            "等等，换到厨房了。"
+          ],
+          "q": "苹果在哪个房间？",
+          "target": "厨房",
+          "signal": true,
+          "decision": {
+            "token": "厨房",
+            "focus": null,
+            "first": 1,
+            "second": 3,
+            "gates": [
+              0.0,
+              1.0,
+              0.34
+            ],
+            "experts": {
+              "context": [
+                0,
+                1
+              ],
+              "revision": [
+                0,
+                1
+              ],
+              "revision_weight": 0.10629209876060486
+            },
+            "third": 3,
+            "support": [
+              0.6113377809524536,
+              0.364324152469635
+            ]
+          },
+          "text": "在厨房。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "手机放在沙发。",
+            "手机没有放在卧室。"
+          ],
+          "q": "手机直接放在哪里？",
+          "target": "沙发",
+          "signal": true,
+          "decision": {
+            "token": "沙发",
+            "focus": null,
+            "first": 1,
+            "second": null,
+            "gates": [
+              0.0,
+              0.0,
+              0.402
+            ],
+            "experts": {
+              "context": [
+                1,
+                3
+              ],
+              "revision": [
+                1,
+                3
+              ],
+              "revision_weight": 0.000666326901409775
+            },
+            "third": 1,
+            "support": [
+              0.841137170791626,
+              0.0033050428610295057
+            ]
+          },
+          "text": "在沙发。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "我早上把书挪到书房了。",
+            "钥匙放在桌子上。"
+          ],
+          "q": "我的杯子在哪？",
+          "target": "问",
+          "signal": true,
+          "decision": {
+            "token": "问",
+            "focus": null,
+            "first": null,
+            "second": 1,
+            "gates": [
+              0.0,
+              0.0,
+              0.403
+            ],
+            "experts": {
+              "context": [
+                2,
+                3
+              ],
+              "revision": [
+                0,
+                2
+              ],
+              "revision_weight": 0.004770377650856972
+            },
+            "third": 1,
+            "support": [
+              8.696263830643147e-05,
+              4.676394382840954e-09
+            ]
+          },
+          "text": "线索不够，我还不能确定。能再给一点提示吗？",
+          "ended": true
+        }
+      ],
+      "signals": 12,
+      "decisions": 12
+    },
+    "stress": {
+      "cases": [
+        {
+          "turns": [
+            "有人把票夹放到了抽屉里。",
+            "抽屉在客厅。"
+          ],
+          "q": "票夹在哪个房间？",
+          "target": "客厅",
+          "signal": true,
+          "decision": {
+            "token": "客厅",
+            "focus": null,
+            "first": 1,
+            "second": 2,
+            "gates": [
+              0.0,
+              1.0,
+              0.363
+            ],
+            "experts": {
+              "context": [
+                0,
+                1
+              ],
+              "revision": [
+                0,
+                1
+              ],
+              "revision_weight": 0.2204521745443344
+            },
+            "third": null,
+            "support": [
+              0.6492564082145691,
+              0.015767132863402367
+            ]
+          },
+          "text": "在客厅。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "把相机塞进包裹。",
+            "包裹搁在教室。",
+            "谈谈相机。"
+          ],
+          "q": "它最后放在哪个房间？",
+          "target": "教室",
+          "signal": true,
+          "decision": {
+            "token": "教室",
+            "focus": 3,
+            "first": 1,
+            "second": 2,
+            "gates": [
+              0.999,
+              1.0,
+              0.042
+            ],
+            "experts": {
+              "context": [
+                1,
+                2
+              ],
+              "revision": [
+                1,
+                2
+              ],
+              "revision_weight": 0.01721268892288208
+            },
+            "third": 2,
+            "support": [
+              0.8840932846069336,
+              0.548770010471344
+            ]
+          },
+          "text": "在教室。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "把照片放进盒子。",
+            "盒子在书房。",
+            "后来我把盒子带到卧室。"
+          ],
+          "q": "照片现在在哪个房间？",
+          "target": "卧室",
+          "signal": true,
+          "decision": {
+            "token": "卧室",
+            "focus": null,
+            "first": 3,
+            "second": 3,
+            "gates": [
+              0.0,
+              1.0,
+              0.325
+            ],
+            "experts": {
+              "context": [
+                0,
+                3
+              ],
+              "revision": [
+                0,
+                1
+              ],
+              "revision_weight": 0.10917659103870392
+            },
+            "third": 3,
+            "support": [
+              0.7510586380958557,
+              0.8474925756454468
+            ]
+          },
+          "text": "去卧室找盒子。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "桌上的水杯移到了书架。",
+            "书架在客厅。",
+            "先说说水杯。"
+          ],
+          "q": "它直接放在哪里？",
+          "target": "书架",
+          "signal": false,
+          "decision": {
+            "token": "问",
+            "focus": 3,
+            "first": null,
+            "second": 2,
+            "gates": [
+              0.999,
+              0.001,
+              0.475
+            ],
+            "experts": {
+              "context": [
+                2,
+                3
+              ],
+              "revision": [
+                2,
+                3
+              ],
+              "revision_weight": 0.05310401692986488
+            },
+            "third": null,
+            "support": [
+              0.9382374882698059,
+              0.000348007888533175
+            ]
+          },
+          "text": "线索不够，我还不能确定。能再给一点提示吗？",
+          "ended": true
+        },
+        {
+          "turns": [
+            "电脑放在桌子上。",
+            "桌子放在书房。",
+            "照片放在沙发上。",
+            "沙发在卧室。",
+            "接下来聊电脑。"
+          ],
+          "q": "它在哪个房间？",
+          "target": "书房",
+          "signal": true,
+          "decision": {
+            "token": "书房",
+            "focus": 5,
+            "first": 1,
+            "second": 2,
+            "gates": [
+              0.999,
+              1.0,
+              0.369
+            ],
+            "experts": {
+              "context": [
+                1,
+                2
+              ],
+              "revision": [
+                1,
+                2
+              ],
+              "revision_weight": 0.13243554532527924
+            },
+            "third": null,
+            "support": [
+              0.9498299956321716,
+              0.14428263902664185
+            ]
+          },
+          "text": "去书房找桌子。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "电脑放在桌子上。",
+            "桌子放在书房。",
+            "照片放在沙发上。",
+            "沙发在卧室。",
+            "接下来聊照片。"
+          ],
+          "q": "它在哪个房间？",
+          "target": "卧室",
+          "signal": true,
+          "decision": {
+            "token": "卧室",
+            "focus": 5,
+            "first": 3,
+            "second": 4,
+            "gates": [
+              0.999,
+              1.0,
+              0.369
+            ],
+            "experts": {
+              "context": [
+                1,
+                3
+              ],
+              "revision": [
+                1,
+                3
+              ],
+              "revision_weight": 0.13243554532527924
+            },
+            "third": null,
+            "support": [
+              0.9921459555625916,
+              0.03351864591240883
+            ]
+          },
+          "text": "去卧室找沙发。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "蜡笔收进箱子。",
+            "箱子在厨房。",
+            "钱包在客厅。"
+          ],
+          "q": "我的手表在哪里？",
+          "target": "问",
+          "signal": true,
+          "decision": {
+            "token": "问",
+            "focus": null,
+            "first": 2,
+            "second": 2,
+            "gates": [
+              0.0,
+              0.0,
+              0.376
+            ],
+            "experts": {
+              "context": [
+                2,
+                3
+              ],
+              "revision": [
+                2,
+                3
+              ],
+              "revision_weight": 0.03267626836895943
+            },
+            "third": 2,
+            "support": [
+              0.22190792858600616,
+              3.019792984559899e-07
+            ]
+          },
+          "text": "线索不够，我还不能确定。能再给一点提示吗？",
+          "ended": true
+        },
+        {
+          "turns": [
+            "橡皮在办公桌上。",
+            "我没把橡皮放进包裹。"
+          ],
+          "q": "橡皮在包裹里吗？",
+          "target": "否",
+          "signal": false,
+          "decision": {
+            "token": "办公",
+            "focus": null,
+            "first": 1,
+            "second": null,
+            "gates": [
+              0.0,
+              0.0,
+              0.36
+            ],
+            "experts": {
+              "context": [
+                1,
+                3
+              ],
+              "revision": [
+                1,
+                3
+              ],
+              "revision_weight": 0.008995297364890575
+            },
+            "third": 1,
+            "support": [
+              0.9749178886413574,
+              0.00022499891929328442
+            ]
+          },
+          "text": "在办公室。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "医生和经理同组。",
+            "经理今天很紧张。",
+            "医生心情不错。"
+          ],
+          "q": "如何回应医生的队友？",
+          "target": "等",
+          "signal": true,
+          "decision": {
+            "token": "等",
+            "focus": null,
+            "first": 1,
+            "second": 2,
+            "gates": [
+              0.005,
+              0.989,
+              0.992
+            ],
+            "experts": {
+              "context": [
+                0,
+                2
+              ],
+              "revision": [
+                0,
+                2
+              ],
+              "revision_weight": 0.0010262310970574617
+            },
+            "third": null,
+            "support": [
+              0.8595478534698486,
+              0.011218121275305748
+            ]
+          },
+          "text": "不用着急，我们慢慢来。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "医生和经理同组。",
+            "经理今天很生气。",
+            "医生心情不错。"
+          ],
+          "q": "如何回应医生的队友？",
+          "target": "听",
+          "signal": true,
+          "decision": {
+            "token": "听",
+            "focus": null,
+            "first": 1,
+            "second": 2,
+            "gates": [
+              0.005,
+              0.989,
+              0.992
+            ],
+            "experts": {
+              "context": [
+                0,
+                3
+              ],
+              "revision": [
+                0,
+                2
+              ],
+              "revision_weight": 0.0010262310970574617
+            },
+            "third": 2,
+            "support": [
+              0.8573676943778992,
+              0.031782831996679306
+            ]
+          },
+          "text": "我听着，先不打断你。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "哥哥和姐姐是搭档。",
+            "姐姐感觉难过。",
+            "妹妹感觉开心。"
+          ],
+          "q": "哥哥的搭档需要什么回应？",
+          "target": "陪",
+          "signal": true,
+          "decision": {
+            "token": "陪",
+            "focus": null,
+            "first": 1,
+            "second": 2,
+            "gates": [
+              0.008,
+              0.993,
+              0.995
+            ],
+            "experts": {
+              "context": [
+                0,
+                2
+              ],
+              "revision": [
+                0,
+                1
+              ],
+              "revision_weight": 0.0013895452721044421
+            },
+            "third": 3,
+            "support": [
+              0.9993500113487244,
+              0.0020419766660779715
+            ]
+          },
+          "text": "我陪着你，不急着想办法。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "哥哥和姐姐是搭档。",
+            "姐姐感觉开心。",
+            "妹妹感觉难过。"
+          ],
+          "q": "哥哥的搭档需要什么回应？",
+          "target": "赞",
+          "signal": true,
+          "decision": {
+            "token": "赞",
+            "focus": null,
+            "first": 1,
+            "second": 2,
+            "gates": [
+              0.008,
+              0.993,
+              0.995
+            ],
+            "experts": {
+              "context": [
+                0,
+                2
+              ],
+              "revision": [
+                0,
+                2
+              ],
+              "revision_weight": 0.0013895452721044421
+            },
+            "third": 2,
+            "support": [
+              0.9994725584983826,
+              3.0610950489062816e-05
+            ]
+          },
+          "text": "替你开心！愿意多讲一点吗？",
+          "ended": true
+        },
+        {
+          "turns": [
+            "邮票夹在日记里。",
+            "日记被装进箱子。",
+            "箱子在仓库。"
+          ],
+          "q": "邮票在哪个房间？",
+          "target": "仓库",
+          "signal": true,
+          "decision": {
+            "token": "仓库",
+            "focus": null,
+            "first": 1,
+            "second": 2,
+            "gates": [
+              0.0,
+              1.0,
+              0.36
+            ],
+            "experts": {
+              "context": [
+                0,
+                1
+              ],
+              "revision": [
+                0,
+                1
+              ],
+              "revision_weight": 0.11652900278568268
+            },
+            "third": 3,
+            "support": [
+              0.9764221906661987,
+              0.9953324198722839
+            ]
+          },
+          "text": "在仓库。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "手机放在沙发上。",
+            "沙发在客厅。",
+            "假设沙发在厨房。"
+          ],
+          "q": "手机实际在哪个房间？",
+          "target": "客厅",
+          "signal": true,
+          "decision": {
+            "token": "客厅",
+            "focus": null,
+            "first": 1,
+            "second": 2,
+            "gates": [
+              0.0,
+              1.0,
+              0.357
+            ],
+            "experts": {
+              "context": [
+                0,
+                1
+              ],
+              "revision": [
+                0,
+                1
+              ],
+              "revision_weight": 0.16466034948825836
+            },
+            "third": null,
+            "support": [
+              0.6722249984741211,
+              0.014300131238996983
+            ]
+          },
+          "text": "去客厅找沙发。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "蜡烛在盒子里。",
+            "盒子在卧室。",
+            "但我从盒子里取走了蜡烛。"
+          ],
+          "q": "蜡烛现在在哪个房间？",
+          "target": "问",
+          "signal": true,
+          "decision": {
+            "token": "问",
+            "focus": null,
+            "first": null,
+            "second": 2,
+            "gates": [
+              0.0,
+              1.0,
+              0.28
+            ],
+            "experts": {
+              "context": [
+                1,
+                2
+              ],
+              "revision": [
+                0,
+                1
+              ],
+              "revision_weight": 0.09172014892101288
+            },
+            "third": null,
+            "support": [
+              0.015921663492918015,
+              0.0004545167030300945
+            ]
+          },
+          "text": "线索不够，我还不能确定。能再给一点提示吗？",
+          "ended": true
+        },
+        {
+          "turns": [
+            "我们谈的是苹果。",
+            "苹果放在箱子里。",
+            "箱子在教室。",
+            "现在聊聊手机。",
+            "手机放在沙发。",
+            "沙发在办公室。"
+          ],
+          "q": "它在哪个房间？",
+          "target": "办公室",
+          "signal": true,
+          "decision": {
+            "token": "办公室",
+            "focus": 4,
+            "first": 5,
+            "second": 6,
+            "gates": [
+              0.999,
+              1.0,
+              0.369
+            ],
+            "experts": {
+              "context": [
+                1,
+                3
+              ],
+              "revision": [
+                1,
+                3
+              ],
+              "revision_weight": 0.13243554532527924
+            },
+            "third": null,
+            "support": [
+              0.9946711659431458,
+              0.025074992328882217
+            ]
+          },
+          "text": "去办公室找沙发。",
+          "ended": true
+        }
+      ],
+      "signals": 14,
+      "decisions": 14
+    },
+    "paired": {
+      "cases": [
+        {
+          "turns": [
+            "接下来聊小强。",
+            "经理说任务状态为完成。",
+            "司机与老王是搭档。",
+            "小强与经理是搭档。",
+            "经理今天很难过。",
+            "老王今天很紧张。",
+            "老王今天很开心。",
+            "现在谈谈司机。"
+          ],
+          "q": null,
+          "target": "赞",
+          "signal": true,
+          "decision": {
+            "token": "赞",
+            "focus": 8,
+            "first": 3,
+            "second": 7,
+            "gates": [
+              0.998,
+              0.999,
+              0.987
+            ],
+            "experts": {
+              "context": [
+                1,
+                2
+              ],
+              "revision": [
+                0,
+                2
+              ],
+              "revision_weight": 0.9988044500350952
+            },
+            "third": null,
+            "support": [
+              0.9999932050704956,
+              2.2481565338239307e-06
+            ]
+          },
+          "text": "替你开心！愿意多讲一点吗？",
+          "ended": true
+        },
+        {
+          "turns": [
+            "接下来聊小强。",
+            "经理说任务状态为完成。",
+            "司机与老王是搭档。",
+            "小强与经理是搭档。",
+            "经理今天很难过。",
+            "老王今天很紧张。",
+            "老王今天很难过。",
+            "现在谈谈司机。"
+          ],
+          "q": null,
+          "target": "陪",
+          "signal": true,
+          "decision": {
+            "token": "陪",
+            "focus": 8,
+            "first": 3,
+            "second": 7,
+            "gates": [
+              0.998,
+              0.999,
+              0.987
+            ],
+            "experts": {
+              "context": [
+                1,
+                2
+              ],
+              "revision": [
+                0,
+                2
+              ],
+              "revision_weight": 0.9988044500350952
+            },
+            "third": null,
+            "support": [
+              0.9999899864196777,
+              7.665578777960036e-06
+            ]
+          },
+          "text": "我在这儿陪你。想说什么都可以。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "接下来聊老王。",
+            "经理今天很生气。",
+            "老王与经理是搭档。",
+            "经理更想要倾听。",
+            "奶奶与司机是搭档。",
+            "司机今天很紧张。",
+            "司机今天很开心。",
+            "现在谈谈奶奶。"
+          ],
+          "q": null,
+          "target": "赞",
+          "signal": true,
+          "decision": {
+            "token": "赞",
+            "focus": 8,
+            "first": 5,
+            "second": 7,
+            "gates": [
+              0.998,
+              0.999,
+              0.987
+            ],
+            "experts": {
+              "context": [
+                0,
+                2
+              ],
+              "revision": [
+                0,
+                2
+              ],
+              "revision_weight": 0.9988044500350952
+            },
+            "third": null,
+            "support": [
+              0.9999958276748657,
+              8.6168233792705e-07
+            ]
+          },
+          "text": "替你开心！愿意多讲一点吗？",
+          "ended": true
+        },
+        {
+          "turns": [
+            "接下来聊老王。",
+            "经理今天很生气。",
+            "老王与经理是搭档。",
+            "经理更想要倾听。",
+            "奶奶与司机是搭档。",
+            "司机今天很紧张。",
+            "司机今天很难过。",
+            "现在谈谈奶奶。"
+          ],
+          "q": null,
+          "target": "陪",
+          "signal": true,
+          "decision": {
+            "token": "陪",
+            "focus": 8,
+            "first": 5,
+            "second": 7,
+            "gates": [
+              0.998,
+              0.999,
+              0.987
+            ],
+            "experts": {
+              "context": [
+                0,
+                2
+              ],
+              "revision": [
+                0,
+                2
+              ],
+              "revision_weight": 0.9988044500350952
+            },
+            "third": null,
+            "support": [
+              0.9999942779541016,
+              2.1369689875427866e-06
+            ]
+          },
+          "text": "我陪着你，不急着想办法。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "接下来聊小强。",
+            "经理说任务状态为完成。",
+            "司机与老王是搭档。",
+            "小强与经理是搭档。",
+            "经理今天很难过。",
+            "老王今天很难过。",
+            "老王更想要安静。",
+            "现在谈谈司机。"
+          ],
+          "q": null,
+          "target": "停",
+          "signal": true,
+          "decision": {
+            "token": "停",
+            "focus": 8,
+            "first": 3,
+            "second": 7,
+            "gates": [
+              0.998,
+              0.999,
+              0.987
+            ],
+            "experts": {
+              "context": [
+                1,
+                2
+              ],
+              "revision": [
+                1,
+                2
+              ],
+              "revision_weight": 0.9988044500350952
+            },
+            "third": 4,
+            "support": [
+              0.9999850988388062,
+              2.4710152501938865e-05
+            ]
+          },
+          "text": "好，先不打扰了。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "接下来聊小强。",
+            "经理说任务状态为完成。",
+            "司机与老王是搭档。",
+            "小强与经理是搭档。",
+            "经理今天很难过。",
+            "老王今天很难过。",
+            "老王更想要倾听。",
+            "现在谈谈司机。"
+          ],
+          "q": null,
+          "target": "听",
+          "signal": true,
+          "decision": {
+            "token": "听",
+            "focus": 8,
+            "first": 3,
+            "second": 7,
+            "gates": [
+              0.998,
+              0.999,
+              0.987
+            ],
+            "experts": {
+              "context": [
+                1,
+                2
+              ],
+              "revision": [
+                2,
+                3
+              ],
+              "revision_weight": 0.9988044500350952
+            },
+            "third": null,
+            "support": [
+              0.9999891519546509,
+              9.075730304175522e-06
+            ]
+          },
+          "text": "我听着，先不打断你。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "接下来聊老王。",
+            "经理今天很生气。",
+            "老王与经理是搭档。",
+            "经理更想要倾听。",
+            "奶奶与司机是搭档。",
+            "司机今天很难过。",
+            "司机更想要安静。",
+            "现在谈谈奶奶。"
+          ],
+          "q": null,
+          "target": "停",
+          "signal": false,
+          "decision": {
+            "token": "陪",
+            "focus": 8,
+            "first": 5,
+            "second": 6,
+            "gates": [
+              0.998,
+              0.999,
+              0.987
+            ],
+            "experts": {
+              "context": [
+                0,
+                2
+              ],
+              "revision": [
+                1,
+                2
+              ],
+              "revision_weight": 0.9988044500350952
+            },
+            "third": null,
+            "support": [
+              0.9999903440475464,
+              8.290304322144948e-06
+            ]
+          },
+          "text": "我在这儿陪你。想说什么都可以。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "接下来聊老王。",
+            "经理今天很生气。",
+            "老王与经理是搭档。",
+            "经理更想要倾听。",
+            "奶奶与司机是搭档。",
+            "司机今天很难过。",
+            "司机更想要倾听。",
+            "现在谈谈奶奶。"
+          ],
+          "q": null,
+          "target": "听",
+          "signal": false,
+          "decision": {
+            "token": "陪",
+            "focus": 8,
+            "first": 5,
+            "second": 6,
+            "gates": [
+              0.998,
+              0.999,
+              0.987
+            ],
+            "experts": {
+              "context": [
+                0,
+                2
+              ],
+              "revision": [
+                1,
+                2
+              ],
+              "revision_weight": 0.9988044500350952
+            },
+            "third": null,
+            "support": [
+              0.9999903440475464,
+              8.279653229692485e-06
+            ]
+          },
+          "text": "我在这儿陪你。想说什么都可以。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "接下来聊小强。",
+            "经理说任务状态为完成。",
+            "司机与老王是搭档。",
+            "小强与经理是搭档。",
+            "经理今天很难过。",
+            "老王说任务状态为继续。",
+            "老王说任务状态为完成。",
+            "现在谈谈司机。"
+          ],
+          "q": null,
+          "target": "停",
+          "signal": true,
+          "decision": {
+            "token": "停",
+            "focus": 8,
+            "first": 3,
+            "second": 7,
+            "gates": [
+              0.998,
+              0.999,
+              0.987
+            ],
+            "experts": {
+              "context": [
+                1,
+                2
+              ],
+              "revision": [
+                1,
+                2
+              ],
+              "revision_weight": 0.9988044500350952
+            },
+            "third": null,
+            "support": [
+              0.9999879598617554,
+              1.209451693284791e-05
+            ]
+          },
+          "text": "好，先不打扰了。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "接下来聊小强。",
+            "经理说任务状态为完成。",
+            "司机与老王是搭档。",
+            "小强与经理是搭档。",
+            "经理今天很难过。",
+            "老王说任务状态为继续。",
+            "老王说任务状态为失败。",
+            "现在谈谈司机。"
+          ],
+          "q": null,
+          "target": "查",
+          "signal": true,
+          "decision": {
+            "token": "查",
+            "focus": 8,
+            "first": 3,
+            "second": 7,
+            "gates": [
+              0.998,
+              0.999,
+              0.987
+            ],
+            "experts": {
+              "context": [
+                1,
+                2
+              ],
+              "revision": [
+                1,
+                2
+              ],
+              "revision_weight": 0.9988044500350952
+            },
+            "third": null,
+            "support": [
+              0.9999902248382568,
+              6.412087259377586e-06
+            ]
+          },
+          "text": "先检查哪里出了问题。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "接下来聊老王。",
+            "经理今天很生气。",
+            "老王与经理是搭档。",
+            "经理更想要倾听。",
+            "奶奶与司机是搭档。",
+            "司机说任务状态为继续。",
+            "司机说任务状态为完成。",
+            "现在谈谈奶奶。"
+          ],
+          "q": null,
+          "target": "停",
+          "signal": true,
+          "decision": {
+            "token": "停",
+            "focus": 8,
+            "first": 5,
+            "second": 7,
+            "gates": [
+              0.998,
+              0.999,
+              0.987
+            ],
+            "experts": {
+              "context": [
+                0,
+                2
+              ],
+              "revision": [
+                1,
+                2
+              ],
+              "revision_weight": 0.9988044500350952
+            },
+            "third": null,
+            "support": [
+              0.9999936819076538,
+              3.331910420456552e-06
+            ]
+          },
+          "text": "好，先不打扰了。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "接下来聊老王。",
+            "经理今天很生气。",
+            "老王与经理是搭档。",
+            "经理更想要倾听。",
+            "奶奶与司机是搭档。",
+            "司机说任务状态为继续。",
+            "司机说任务状态为失败。",
+            "现在谈谈奶奶。"
+          ],
+          "q": null,
+          "target": "查",
+          "signal": true,
+          "decision": {
+            "token": "查",
+            "focus": 8,
+            "first": 5,
+            "second": 7,
+            "gates": [
+              0.998,
+              0.999,
+              0.987
+            ],
+            "experts": {
+              "context": [
+                0,
+                2
+              ],
+              "revision": [
+                1,
+                2
+              ],
+              "revision_weight": 0.9988044500350952
+            },
+            "third": null,
+            "support": [
+              0.9999960660934448,
+              7.683838703087531e-07
+            ]
+          },
+          "text": "先检查哪里出了问题。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "接下来聊小强。",
+            "经理说任务状态为完成。",
+            "司机与老王是搭档。",
+            "小强与经理是搭档。",
+            "经理今天很难过。",
+            "老王说任务状态为失败。",
+            "老王说任务状态为继续。",
+            "现在谈谈司机。"
+          ],
+          "q": null,
+          "target": "做",
+          "signal": true,
+          "decision": {
+            "token": "做",
+            "focus": 8,
+            "first": 3,
+            "second": 7,
+            "gates": [
+              0.998,
+              0.999,
+              0.987
+            ],
+            "experts": {
+              "context": [
+                1,
+                2
+              ],
+              "revision": [
+                1,
+                2
+              ],
+              "revision_weight": 0.9988044500350952
+            },
+            "third": null,
+            "support": [
+              0.9999899864196777,
+              6.939565992070129e-06
+            ]
+          },
+          "text": "继续之前的工作。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "接下来聊小强。",
+            "经理说任务状态为完成。",
+            "司机与老王是搭档。",
+            "小强与经理是搭档。",
+            "经理今天很难过。",
+            "老王说任务状态为失败。",
+            "老王说任务状态为完成。",
+            "现在谈谈司机。"
+          ],
+          "q": null,
+          "target": "停",
+          "signal": true,
+          "decision": {
+            "token": "停",
+            "focus": 8,
+            "first": 3,
+            "second": 7,
+            "gates": [
+              0.998,
+              0.999,
+              0.987
+            ],
+            "experts": {
+              "context": [
+                1,
+                2
+              ],
+              "revision": [
+                1,
+                2
+              ],
+              "revision_weight": 0.9988044500350952
+            },
+            "third": null,
+            "support": [
+              0.9999886751174927,
+              1.01907544376445e-05
+            ]
+          },
+          "text": "好，先不打扰了。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "接下来聊老王。",
+            "经理今天很生气。",
+            "老王与经理是搭档。",
+            "经理更想要倾听。",
+            "奶奶与司机是搭档。",
+            "司机说任务状态为失败。",
+            "司机说任务状态为继续。",
+            "现在谈谈奶奶。"
+          ],
+          "q": null,
+          "target": "做",
+          "signal": true,
+          "decision": {
+            "token": "做",
+            "focus": 8,
+            "first": 5,
+            "second": 7,
+            "gates": [
+              0.998,
+              0.999,
+              0.987
+            ],
+            "experts": {
+              "context": [
+                0,
+                2
+              ],
+              "revision": [
+                1,
+                2
+              ],
+              "revision_weight": 0.9988044500350952
+            },
+            "third": null,
+            "support": [
+              0.999995231628418,
+              1.3911674159317045e-06
+            ]
+          },
+          "text": "继续之前的工作。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "接下来聊老王。",
+            "经理今天很生气。",
+            "老王与经理是搭档。",
+            "经理更想要倾听。",
+            "奶奶与司机是搭档。",
+            "司机说任务状态为失败。",
+            "司机说任务状态为完成。",
+            "现在谈谈奶奶。"
+          ],
+          "q": null,
+          "target": "停",
+          "signal": true,
+          "decision": {
+            "token": "停",
+            "focus": 8,
+            "first": 5,
+            "second": 7,
+            "gates": [
+              0.998,
+              0.999,
+              0.987
+            ],
+            "experts": {
+              "context": [
+                0,
+                2
+              ],
+              "revision": [
+                1,
+                2
+              ],
+              "revision_weight": 0.9988044500350952
+            },
+            "third": null,
+            "support": [
+              0.9999951124191284,
+              1.4898653262207517e-06
+            ]
+          },
+          "text": "好，先不打扰了。",
+          "ended": true
+        }
+      ],
+      "signals": 14,
+      "decisions": 14
+    },
+    "open": {
+      "cases": [
+        {
+          "turns": [
+            "我把钢笔放到盒子。",
+            "盒子在教室。",
+            "文件放进箱子。",
+            "现在说说钢笔。"
+          ],
+          "q": "它在哪个房间？",
+          "target": "教室",
+          "signal": true,
+          "decision": {
+            "token": "教室",
+            "focus": 4,
+            "first": 1,
+            "second": 2,
+            "gates": [
+              0.999,
+              1.0,
+              0.369
+            ],
+            "experts": {
+              "context": [
+                1,
+                2
+              ],
+              "revision": [
+                1,
+                2
+              ],
+              "revision_weight": 0.13243554532527924
+            },
+            "third": null,
+            "support": [
+              0.9954681396484375,
+              0.02193412184715271
+            ]
+          },
+          "text": "去教室找盒子。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "我把钢笔放到盒子。",
+            "盒子在教室。",
+            "文件放进箱子。",
+            "现在说说文件。"
+          ],
+          "q": "它在哪个房间？",
+          "target": "问",
+          "signal": false,
+          "decision": {
+            "token": "教室",
+            "focus": 4,
+            "first": 3,
+            "second": null,
+            "gates": [
+              0.999,
+              1.0,
+              0.369
+            ],
+            "experts": {
+              "context": [
+                1,
+                2
+              ],
+              "revision": [
+                1,
+                2
+              ],
+              "revision_weight": 0.13243554532527924
+            },
+            "third": 2,
+            "support": [
+              0.8630837798118591,
+              0.7824015021324158
+            ]
+          },
+          "text": "去教室找箱子。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "电脑在纸箱里。",
+            "纸箱在车库。",
+            "电脑后来搬到了书房。"
+          ],
+          "q": "现在到哪里找电脑？",
+          "target": "书房",
+          "signal": true,
+          "decision": {
+            "token": "书房",
+            "focus": null,
+            "first": 3,
+            "second": 3,
+            "gates": [
+              0.0,
+              0.0,
+              0.372
+            ],
+            "experts": {
+              "context": [
+                1,
+                2
+              ],
+              "revision": [
+                1,
+                2
+              ],
+              "revision_weight": 0.0004711128131020814
+            },
+            "third": 3,
+            "support": [
+              0.9481661319732666,
+              8.495391625729098e-07
+            ]
+          },
+          "text": "在书房。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "钢笔装在盒子里。",
+            "盒子在客厅。",
+            "假如把盒子搬到卧室。"
+          ],
+          "q": "钢笔现在在哪个房间？",
+          "target": "客厅",
+          "signal": false,
+          "decision": {
+            "token": "问",
+            "focus": null,
+            "first": 1,
+            "second": 2,
+            "gates": [
+              0.0,
+              1.0,
+              0.358
+            ],
+            "experts": {
+              "context": [
+                0,
+                1
+              ],
+              "revision": [
+                0,
+                1
+              ],
+              "revision_weight": 0.16479380428791046
+            },
+            "third": 3,
+            "support": [
+              0.642580509185791,
+              0.2163843810558319
+            ]
+          },
+          "text": "线索不够，我还不能确定。能再给一点提示吗？",
+          "ended": true
+        },
+        {
+          "turns": [
+            "手机在沙发。",
+            "沙发在卧室。",
+            "昨天我从沙发上取走了手机。"
+          ],
+          "q": "手机在哪个房间？",
+          "target": "问",
+          "signal": false,
+          "decision": {
+            "token": "卧室",
+            "focus": null,
+            "first": 1,
+            "second": 2,
+            "gates": [
+              0.0,
+              1.0,
+              0.343
+            ],
+            "experts": {
+              "context": [
+                0,
+                3
+              ],
+              "revision": [
+                0,
+                1
+              ],
+              "revision_weight": 0.12148606777191162
+            },
+            "third": null,
+            "support": [
+              0.6162610054016113,
+              0.03604046627879143
+            ]
+          },
+          "text": "去卧室找沙发。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "面包在厨房。",
+            "西瓜放在冰箱里。",
+            "冰箱在厨房。"
+          ],
+          "q": "雨衣放哪里了？",
+          "target": "问",
+          "signal": true,
+          "decision": {
+            "token": "问",
+            "focus": null,
+            "first": null,
+            "second": 3,
+            "gates": [
+              0.0,
+              0.0,
+              0.292
+            ],
+            "experts": {
+              "context": [
+                2,
+                3
+              ],
+              "revision": [
+                0,
+                2
+              ],
+              "revision_weight": 0.0012223073281347752
+            },
+            "third": null,
+            "support": [
+              0.19726139307022095,
+              6.93471413626412e-09
+            ]
+          },
+          "text": "线索不够，我还不能确定。能再给一点提示吗？",
+          "ended": true
+        },
+        {
+          "turns": [
+            "木匠的搭档是护士。",
+            "护士现在很难过。",
+            "木匠反而很开心。"
+          ],
+          "q": "怎么回应木匠的搭档？",
+          "target": "陪",
+          "signal": false,
+          "decision": {
+            "token": "赞",
+            "focus": null,
+            "first": null,
+            "second": 3,
+            "gates": [
+              0.01,
+              0.993,
+              0.994
+            ],
+            "experts": {
+              "context": [
+                0,
+                2
+              ],
+              "revision": [
+                0,
+                2
+              ],
+              "revision_weight": 0.0010044488590210676
+            },
+            "third": 2,
+            "support": [
+              0.10376379638910294,
+              0.015855588018894196
+            ]
+          },
+          "text": "替你开心！愿意多讲一点吗？",
+          "ended": true
+        },
+        {
+          "turns": [
+            "哥哥和老师同组。",
+            "老师感到生气。",
+            "现在聊聊哥哥。",
+            "老师希望有人倾听。"
+          ],
+          "q": null,
+          "target": "听",
+          "signal": true,
+          "decision": {
+            "token": "听",
+            "focus": 3,
+            "first": 1,
+            "second": 4,
+            "gates": [
+              0.998,
+              0.999,
+              0.987
+            ],
+            "experts": {
+              "context": [
+                0,
+                2
+              ],
+              "revision": [
+                2,
+                3
+              ],
+              "revision_weight": 0.9988044500350952
+            },
+            "third": 4,
+            "support": [
+              0.9999887943267822,
+              1.9682835045387037e-05
+            ]
+          },
+          "text": "我先听你说，不急着给建议。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "哥哥和老师同组。",
+            "老师感到生气。",
+            "现在聊聊哥哥。",
+            "老师只想安静一会儿。"
+          ],
+          "q": null,
+          "target": "停",
+          "signal": true,
+          "decision": {
+            "token": "停",
+            "focus": 3,
+            "first": 1,
+            "second": 4,
+            "gates": [
+              0.998,
+              0.999,
+              0.987
+            ],
+            "experts": {
+              "context": [
+                0,
+                2
+              ],
+              "revision": [
+                2,
+                3
+              ],
+              "revision_weight": 0.9988044500350952
+            },
+            "third": 4,
+            "support": [
+              0.9999972581863403,
+              2.122423938999418e-05
+            ]
+          },
+          "text": "先暂停，等下一条消息。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "小王和医生同组。",
+            "现在聊聊小王。",
+            "医生的任务已经完成了。"
+          ],
+          "q": null,
+          "target": "停",
+          "signal": true,
+          "decision": {
+            "token": "停",
+            "focus": 2,
+            "first": 1,
+            "second": 3,
+            "gates": [
+              0.998,
+              0.999,
+              0.987
+            ],
+            "experts": {
+              "context": [
+                0,
+                2
+              ],
+              "revision": [
+                1,
+                2
+              ],
+              "revision_weight": 0.9988044500350952
+            },
+            "third": null,
+            "support": [
+              0.9999997615814209,
+              6.751334069576842e-08
+            ]
+          },
+          "text": "先暂停，等下一条消息。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "小王和医生同组。",
+            "现在聊聊小王。",
+            "医生的任务又失败了。"
+          ],
+          "q": null,
+          "target": "查",
+          "signal": true,
+          "decision": {
+            "token": "查",
+            "focus": 2,
+            "first": 3,
+            "second": 3,
+            "gates": [
+              0.998,
+              0.999,
+              0.987
+            ],
+            "experts": {
+              "context": [
+                0,
+                2
+              ],
+              "revision": [
+                1,
+                2
+              ],
+              "revision_weight": 0.9988044500350952
+            },
+            "third": 3,
+            "support": [
+              0.9999972581863403,
+              9.190368473355193e-06
+            ]
+          },
+          "text": "先查清上次失败的原因。",
+          "ended": true
+        },
+        {
+          "turns": [
+            "姐姐开会落选，说不想听道理。",
+            "她说只想有人陪一会儿。"
+          ],
+          "q": "我应该怎样回应姐姐？",
+          "target": "陪",
+          "signal": true,
+          "decision": {
+            "token": "陪",
+            "focus": 2,
+            "first": 1,
+            "second": null,
+            "gates": [
+              0.48,
+              0.998,
+              0.997
+            ],
+            "experts": {
+              "context": [
+                0,
+                2
+              ],
+              "revision": [
+                0,
+                2
+              ],
+              "revision_weight": 0.046309713274240494
+            },
+            "third": null,
+            "support": [
+              0.5694953203201294,
+              0.06079741194844246
+            ]
+          },
+          "text": "我陪着你，不急着想办法。",
+          "ended": true
+        }
+      ],
+      "signals": 8,
+      "decisions": 8
+    }
+  }
+}

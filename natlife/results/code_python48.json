@@ -1,0 +1,66 @@
+{
+  "sha256": "fb56a650f08864c96194309674c7458c7cfc5d53aafea8102828325475e72952",
+  "adapter": "python48.pt",
+  "limit": 512,
+  "cases": [
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定非空有正负数的整数数组 a 和正整数 k，求元素和至少为 k 的最短非空连续子数组长度。不存在返回 -1。要求 O(n)。",
+      "answer": "def solve(a, k):\n    left, right = 0, len(a)\n    lo = hi = ans = 0\n    while left <= right:\n        if a[left] <= k:\n            left.append(a[left])\n            lo = max(lo, a[left])\n        else:\n            left.append(a[left])\n    return left",
+      "parse": "requires_judge"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定可能有重复值的整数数组 a，统计使 i<j 且 a[i]>2*a[j] 的下标对数。要求 O(n log n)。",
+      "answer": "def solve(a, log n):\n    dp = [0] * (log n)\n    for x in a:\n        row = [0]\n        for j, x in enumerate(a):\n            row.append(dp[j]+1 if x == 0 or x + 1 for x.get(row[-1]))\n        dp = row\n    return dp[-1]",
+      "parse": "syntax"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定非负整数数组 a 表示相邻宽度为 1 的柱高。求柱形图中能放入的最大矩形面积。要求 O(n)。",
+      "answer": "def solve(a):\n    dp = [0] * [len(a)] * len(a)\n    dp[0] = 0\n    for x in a:\n        row = [0]\n        for j, x in enumerate(a):\n            row.append(dp[j]+1 if x == 0 or x + 1 if x == 1)\n        dp[j] = row\n    return dp[-1]",
+      "parse": "syntax"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定非空字符串 s 和非空字符串 t，返回 s 中包含 t 所有字符及其重复次数的最短连续子串，长度相同取最靠左的，没有则返回空串。要求线性时间。",
+      "answer": "def solve(s, t):\n    dp = [0] * (len(t)+1)\n    for x in s:\n        row = [0]\n        for j, y in enumerate(t):\n            row.append(dp[j]+1 if x == y else max(dp[j+1], row[-1]))\n        dp = row\n    return dp[-1]",
+      "parse": "requires_judge"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定字符串 s 和模式 p，问能否完全匹配。点号匹配任意字符，星号表示前一个元素重复零次或多次。模式合法，不能使用正则库。",
+      "answer": "def solve(s, p):\n    return [w for w in s] if w in s, {} else [w for w in s[w]]",
+      "parse": "syntax"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定非负数组 a 和整数 k，1<=k<=len(a)。将 a 分为恰好 k 个非空连续段，最小化各段元素和的最大值，返回这个值。要求亚二次。",
+      "answer": "def solve(a, k):\n    left = total = ans = 0\n    for i, x in enumerate(a):\n        total += x\n        while left <= i and total > k:\n            total -= a[left]\n            left += 1\n        ans = max(ans, i - left + 1)\n    return ans",
+      "parse": "requires_judge"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定字符串 s 和列表 words，单词均非空且等长，可重复，返回 s 中拼接所有单词各一次的子串起点升序列表，顺序任意，不得枚举排列。",
+      "answer": "def solve(s, words):\n    dp = [True] + [False] * len(s)\n    for i in range(len(s)):\n        if dp[i]:\n            for w in words:\n                if s.startswith(w, i):\n                    dp[i+len(w)] = True\n    return dp[-1]",
+      "parse": "requires_judge"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定二维非负整数矩阵 h，四周边界漏水，格子四邻接，求暴雨后能积的水量总和。要求接近线性时间。",
+      "answer": "def solve(h):\n    dp = [float('inf')] * len(h[0])\n    dp[0] = 0\n    for row in h:\n        for j, x in enumerate(row):\n            dp[j] = x + min(dp[j], dp[j-1] if j else float('inf'))\n    return dp[-1]",
+      "parse": "requires_judge"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定数组 a 和正整数 k，最多进行 k 笔股票交易，一次只能持有一股，不得做空，返回最大利润，要求 O(n*k) 或更快。",
+      "answer": "def solve(a, k):\n    left = total = ans = 0\n    for i, x in enumerate(a):\n        total += x\n        while left <= i and total > k:\n            total -= a[left]\n            left += 1\n        ans = max(ans, i - left + 1)\n    return ans",
+      "parse": "requires_judge"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定非空整数数组 a 和上下界 lo,hi，返回和位于闭区间 [lo,hi] 的非空连续子数组数。要求 O(n log n)。",
+      "answer": "def solve(a, lo, hi):\n    lo, lo = 1, log(1)\n    hi = lo + 1\n    return lo",
+      "parse": "requires_judge"
+    }
+  ],
+  "pass_upper_bound": 0.7,
+  "audit": {
+    "state_digest_before": "11abae3c5deed2c97fe2f1e8ee7f9e1c30ac365f7e241b2b1c088ef388f7dd68",
+    "state_digest_after": "11abae3c5deed2c97fe2f1e8ee7f9e1c30ac365f7e241b2b1c088ef388f7dd68",
+    "slow_state_unchanged": true,
+    "live_memory_digest_before": "1c3e00ff18c8fd7b607920f678cfb2c749f2759efa4228a29c204750c7641093",
+    "live_memory_digest_after": "1c3e00ff18c8fd7b607920f678cfb2c749f2759efa4228a29c204750c7641093",
+    "live_memory_unchanged": true
+  }
+}

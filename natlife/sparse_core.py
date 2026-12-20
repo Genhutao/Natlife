@@ -228,7 +228,7 @@ class NatlifeSparseFFN(nn.Module):
             active_b = self.router_b[hint_ids]
             logits = F.linear(flat, active_w, active_b)          # [N, k_hint]
             gates = F.softmax(logits, dim=-1)
-            top_global = torch.tensor(hint_ids, dtype=torch.long).unsqueeze(0).expand(n_tokens, -1)
+            top_global = torch.tensor(hint_ids, dtype=torch.long, device=flat.device).unsqueeze(0).expand(n_tokens, -1)
             for expert_id in hint_ids:
                 y = self.experts[expert_id](flat)               # all tokens route to each hinted expert
                 slot = hint_ids.index(expert_id)
@@ -245,7 +245,7 @@ class NatlifeSparseFFN(nn.Module):
             k = min(self.config.top_k, len(promoted_ids))
             top_vals, top_local = torch.topk(logits, k=k, dim=-1)
             gates = F.softmax(top_vals, dim=-1)
-            top_global = torch.tensor(promoted_ids, dtype=torch.long)[top_local]
+            top_global = torch.tensor(promoted_ids, dtype=torch.long, device=flat.device)[top_local]
 
             for expert_id in promoted_ids:
                 mask = top_global == expert_id
@@ -253,11 +253,20 @@ class NatlifeSparseFFN(nn.Module):
                     continue
                 rows, slots = torch.nonzero(mask, as_tuple=True)
                 y = self.experts[expert_id](flat[rows])
-                out = out.index_add(0, rows, y * gates[rows, slots].unsqueeze(-1))
+                update = y * gates[rows, slots].unsqueeze(-1)
+                if flat.device.type == "privateuseone" and not torch.is_grad_enabled():
+                    # DirectML lacks index_add. Top-k gives each expert distinct token rows.
+                    out[rows] = out[rows] + update
+                else:
+                    out = out.index_add(0, rows, update)
                 active.add(expert_id)
 
             if len(promoted_ids) > 1:
-                counts = torch.bincount(top_local.reshape(-1), minlength=len(promoted_ids)).float()
+                if flat.device.type == "privateuseone":
+                    bins = torch.arange(len(promoted_ids), device=flat.device)
+                    counts = (top_local.reshape(-1, 1) == bins).float().sum(0)
+                else:
+                    counts = torch.bincount(top_local.reshape(-1), minlength=len(promoted_ids)).float()
                 frac = counts / float(n_tokens * k)
                 aux = float(len(promoted_ids)) * torch.sum(frac * probs.mean(dim=0))
             else:

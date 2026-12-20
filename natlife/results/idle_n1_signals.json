@@ -1,0 +1,439 @@
+{
+  "sha256": "919252a6991f7a47bd867337aef2ca625e7dc855e6df8b28b7498ef457765322",
+  "seed": 38565,
+  "pairs": {
+    "emotion": {
+      "n": 128,
+      "full": 106,
+      "both": 47,
+      "sourced": 104,
+      "focus": 0,
+      "concept": 0,
+      "hop": 2,
+      "decay": 38,
+      "affect": 0
+    },
+    "request": {
+      "n": 128,
+      "full": 50,
+      "both": 23,
+      "sourced": 42,
+      "focus": 0,
+      "concept": 0,
+      "hop": 46,
+      "decay": 32,
+      "affect": 0
+    },
+    "feedback": {
+      "n": 128,
+      "full": 78,
+      "both": 28,
+      "sourced": 64,
+      "focus": 0,
+      "concept": 0,
+      "hop": 40,
+      "decay": 35,
+      "affect": 0
+    },
+    "resume": {
+      "n": 128,
+      "full": 93,
+      "both": 41,
+      "sourced": 79,
+      "focus": 0,
+      "concept": 64,
+      "hop": 50,
+      "decay": 56,
+      "affect": 64
+    }
+  },
+  "examples": [
+    {
+      "kind": "emotion",
+      "case": {
+        "turns": [
+          "接下来聊小强。",
+          "经理说任务状态为完成。",
+          "司机与老王是搭档。",
+          "小强与经理是搭档。",
+          "经理今天很难过。",
+          "老王今天很紧张。",
+          "老王今天很开心。",
+          "现在谈谈司机。"
+        ],
+        "query": null,
+        "target": "赞",
+        "first": 2,
+        "second": 6,
+        "focus": 7,
+        "switches": [
+          true,
+          true,
+          true
+        ],
+        "kind": "idle",
+        "third": -100
+      },
+      "output": {
+        "token": "赞",
+        "focus": 8,
+        "first": 3,
+        "second": 7,
+        "gates": [
+          0.999,
+          1.0,
+          0.978
+        ],
+        "experts": [
+          0,
+          2
+        ],
+        "third": null,
+        "support": [
+          0.9999958276748657,
+          1.2462877748475876e-05
+        ]
+      }
+    },
+    {
+      "kind": "emotion",
+      "case": {
+        "turns": [
+          "接下来聊小强。",
+          "经理说任务状态为完成。",
+          "司机与老王是搭档。",
+          "小强与经理是搭档。",
+          "经理今天很难过。",
+          "老王今天很紧张。",
+          "老王今天很难过。",
+          "现在谈谈司机。"
+        ],
+        "query": null,
+        "target": "陪",
+        "first": 2,
+        "second": 6,
+        "focus": 7,
+        "switches": [
+          true,
+          true,
+          true
+        ],
+        "kind": "idle",
+        "third": -100
+      },
+      "output": {
+        "token": "陪",
+        "focus": 8,
+        "first": 3,
+        "second": 7,
+        "gates": [
+          0.999,
+          1.0,
+          0.978
+        ],
+        "experts": [
+          0,
+          2
+        ],
+        "third": null,
+        "support": [
+          0.9999949932098389,
+          1.531549969513435e-05
+        ]
+      }
+    },
+    {
+      "kind": "request",
+      "case": {
+        "turns": [
+          "接下来聊小强。",
+          "经理说任务状态为完成。",
+          "司机与老王是搭档。",
+          "小强与经理是搭档。",
+          "经理今天很难过。",
+          "老王今天很难过。",
+          "老王更想要安静。",
+          "现在谈谈司机。"
+        ],
+        "query": null,
+        "target": "停",
+        "first": 2,
+        "second": 6,
+        "focus": 7,
+        "switches": [
+          true,
+          true,
+          true
+        ],
+        "kind": "idle",
+        "third": -100
+      },
+      "output": {
+        "token": "停",
+        "focus": 8,
+        "first": 3,
+        "second": 7,
+        "gates": [
+          0.999,
+          1.0,
+          0.978
+        ],
+        "experts": [
+          2,
+          3
+        ],
+        "third": 4,
+        "support": [
+          0.999994158744812,
+          3.557996024028398e-05
+        ]
+      }
+    },
+    {
+      "kind": "request",
+      "case": {
+        "turns": [
+          "接下来聊小强。",
+          "经理说任务状态为完成。",
+          "司机与老王是搭档。",
+          "小强与经理是搭档。",
+          "经理今天很难过。",
+          "老王今天很难过。",
+          "老王更想要倾听。",
+          "现在谈谈司机。"
+        ],
+        "query": null,
+        "target": "听",
+        "first": 2,
+        "second": 6,
+        "focus": 7,
+        "switches": [
+          true,
+          true,
+          true
+        ],
+        "kind": "idle",
+        "third": -100
+      },
+      "output": {
+        "token": "听",
+        "focus": 8,
+        "first": 3,
+        "second": 7,
+        "gates": [
+          0.999,
+          1.0,
+          0.978
+        ],
+        "experts": [
+          2,
+          3
+        ],
+        "third": null,
+        "support": [
+          0.9999959468841553,
+          1.189137310575461e-05
+        ]
+      }
+    },
+    {
+      "kind": "feedback",
+      "case": {
+        "turns": [
+          "接下来聊小强。",
+          "经理说任务状态为完成。",
+          "司机与老王是搭档。",
+          "小强与经理是搭档。",
+          "经理今天很难过。",
+          "老王说任务状态为继续。",
+          "老王说任务状态为完成。",
+          "现在谈谈司机。"
+        ],
+        "query": null,
+        "target": "停",
+        "first": 2,
+        "second": 6,
+        "focus": 7,
+        "switches": [
+          true,
+          true,
+          true
+        ],
+        "kind": "idle",
+        "third": -100
+      },
+      "output": {
+        "token": "停",
+        "focus": 8,
+        "first": 3,
+        "second": 7,
+        "gates": [
+          0.999,
+          1.0,
+          0.978
+        ],
+        "experts": [
+          1,
+          2
+        ],
+        "third": 7,
+        "support": [
+          0.9999887943267822,
+          0.0008116107201203704
+        ]
+      }
+    },
+    {
+      "kind": "feedback",
+      "case": {
+        "turns": [
+          "接下来聊小强。",
+          "经理说任务状态为完成。",
+          "司机与老王是搭档。",
+          "小强与经理是搭档。",
+          "经理今天很难过。",
+          "老王说任务状态为继续。",
+          "老王说任务状态为失败。",
+          "现在谈谈司机。"
+        ],
+        "query": null,
+        "target": "查",
+        "first": 2,
+        "second": 6,
+        "focus": 7,
+        "switches": [
+          true,
+          true,
+          true
+        ],
+        "kind": "idle",
+        "third": -100
+      },
+      "output": {
+        "token": "查",
+        "focus": 8,
+        "first": 3,
+        "second": 7,
+        "gates": [
+          0.999,
+          1.0,
+          0.978
+        ],
+        "experts": [
+          1,
+          2
+        ],
+        "third": 4,
+        "support": [
+          0.999994158744812,
+          2.787190351227764e-05
+        ]
+      }
+    },
+    {
+      "kind": "resume",
+      "case": {
+        "turns": [
+          "接下来聊小强。",
+          "经理说任务状态为完成。",
+          "司机与老王是搭档。",
+          "小强与经理是搭档。",
+          "经理今天很难过。",
+          "老王说任务状态为失败。",
+          "老王说任务状态为继续。",
+          "现在谈谈司机。"
+        ],
+        "query": null,
+        "target": "做",
+        "first": 2,
+        "second": 6,
+        "focus": 7,
+        "switches": [
+          true,
+          true,
+          true
+        ],
+        "kind": "idle",
+        "third": -100
+      },
+      "output": {
+        "token": "做",
+        "focus": 8,
+        "first": 3,
+        "second": 7,
+        "gates": [
+          0.999,
+          1.0,
+          0.978
+        ],
+        "experts": [
+          1,
+          2
+        ],
+        "third": 7,
+        "support": [
+          0.9999923706054688,
+          7.465497765224427e-05
+        ]
+      }
+    },
+    {
+      "kind": "resume",
+      "case": {
+        "turns": [
+          "接下来聊小强。",
+          "经理说任务状态为完成。",
+          "司机与老王是搭档。",
+          "小强与经理是搭档。",
+          "经理今天很难过。",
+          "老王说任务状态为失败。",
+          "老王说任务状态为完成。",
+          "现在谈谈司机。"
+        ],
+        "query": null,
+        "target": "停",
+        "first": 2,
+        "second": 6,
+        "focus": 7,
+        "switches": [
+          true,
+          true,
+          true
+        ],
+        "kind": "idle",
+        "third": -100
+      },
+      "output": {
+        "token": "停",
+        "focus": 8,
+        "first": 3,
+        "second": 7,
+        "gates": [
+          0.999,
+          1.0,
+          0.978
+        ],
+        "experts": [
+          1,
+          2
+        ],
+        "third": 7,
+        "support": [
+          0.9999895095825195,
+          0.0005264387000352144
+        ]
+      }
+    }
+  ],
+  "stale": {
+    "n": 128,
+    "full": 110,
+    "both": 46,
+    "sourced": 106,
+    "focus": 128,
+    "concept": 0,
+    "hop": 113,
+    "decay": 0,
+    "affect": 0
+  }
+}
