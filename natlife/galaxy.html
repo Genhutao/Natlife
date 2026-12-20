@@ -317,7 +317,7 @@ function panel(s){
   const x=s.self_state;
   if(x)$('selfState').textContent=x.name+' · '+x.goal+' · '+(x.branch||'就绪')+'　'+Object.entries(x.channels).map(([k,v])=>k+' '+v.toFixed(2)).join(' / ')+'。数值为模型对对话情绪的估计。话题回顾 '+x.reviews+' 次，自由联想 '+x.wild+' 次。';
   $('l2').textContent=s.l2;$('l3').textContent=s.l3;
-  $('idleInfo').textContent=(s.error?'空闲任务异常，请点击现在回顾重试。':s.idle?'网页打开时，静置约 45 秒会整理记忆、回顾或自由联想。':'空闲活动已暂停。')+' 联想内容不作为事实。';
+  $('idleInfo').textContent=(s.error?'空闲任务异常，请点击现在回顾重试。':s.idle?'网页打开时，静置约 45 秒会整理记忆、回顾或自由联想。':'空闲活动已暂停。')+' 联想仅供核对。出现来源编号时，可问“你刚才联想到了什么？”查看本轮依据。';
   $('pause').textContent=s.idle?'暂停空闲活动':'恢复空闲活动';
   $('review').disabled=!!active||s.learning;
   $('learnInfo').textContent='联想检索参数 '+s.weights.toLocaleString()+' · 待训练纠错 '+s.pending+' 条 · '+(s.learning?'训练中':s.trial?'试用 '+s.trial+'%':s.trained?'正在使用个人权重':'当前使用基础技能')+' · 版本 '+s.version+(s.last?' · '+({rollback:'已回滚',canary:'试用中',reject:'候选未通过',promote:'已转正'}[s.last]||s.last):'');

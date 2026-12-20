@@ -17,6 +17,7 @@ from .bond_practice import SYSTEM as BOND_SYSTEM
 from .companion_practice import BINARY
 from .conversation_practice import CONTEXT
 from .dialogue_focus import (
+    CHANGE,
     COMPANY,
     CORRECTION,
     DENY,
@@ -35,7 +36,10 @@ from .experience_eval import CONTROLS
 from .galaxy_api import Chat, decode
 from .galaxy_runtime import ADAPTERS, EXIT_ROLE, FACTUAL, SOCIAL, Galaxy
 from .habits import HabitArbiter, HabitLibrary
+from .idle_evidence import ASK_REVIEW, associate
 from .life_memory import SENSITIVE, LifeMemory, overview
+from .preferences import preference
+from .preferences import response as preference_response
 from .python_practice import SYSTEM as PYTHON_SYSTEM
 from .reaction_practice import SYSTEM as REACTION_SYSTEM
 from .respond import Focus, is_bid, is_reaction, performance, performance_input, resolve
@@ -144,6 +148,8 @@ class WebLife:
         self.manual = None
         self.current_engine = None
         self.plan_lock = asyncio.Lock()
+        self.association = None
+        self.reviewed = deque(maxlen=3)
         self.learning = False
 
     async def start(self):
@@ -225,6 +231,15 @@ class WebLife:
                 return ""
             seed = self.situated.seed()
             turn = (self.situated.generation, self.situated.turn)
+            link = associate(seed, self.memory, recent=self.reviewed) if seed else None
+            if link:
+                text = link.describe(self.memory)
+                if text:
+                    self.association = link
+                    self.reviewed.append(link.source)
+                    self.situated.review_count += 1
+                    self.note("空闲核对" if link.conflict else "空闲联想来源", text)
+                    return text
             if seed:
                 text = await self.work.reply(
                     self.work.planner,
@@ -249,6 +264,8 @@ class WebLife:
             return text
 
     def clear_context(self):
+        self.association = None
+        self.reviewed.clear()
         self.work.recent_goal = ""
         self.situated.clear()
         self.idle.ideas.clear()
@@ -487,6 +504,16 @@ class WebLife:
                 msgs = scoped
                 q = msgs[-1]["content"]
                 sensitive = bool(SENSITIVE.search(q))
+        if scope and ASK_REVIEW.fullmatch(q) and not CHANGE.match(prompt.text.strip()):
+            summary = self.association.describe(self.memory) if self.association else ""
+            step("联想回查", "已核对仍有效的用户记录" if summary else "没有能核对的来源")
+            output(summary or "这轮还没有关联到能核对的旧记录。", "stop")
+            emit(dict(source="L1 联想回查"))
+            return
+        self.association = None
+        self.reviewed.clear()
+        if not scope or CHANGE.match(prompt.text.strip()):
+            self.clear_context()
         focus = Focus(msgs)
         if not role and not prompt.practice and not EXIT_ROLE.search(q):
             focus = resolve(msgs)
@@ -516,6 +543,21 @@ class WebLife:
             self.work.recent_goal = q[:140]
         else:
             self.work.recent_goal = ""
+        if not (role or prompt.practice or sensitive or focus.recovered or bid) and preference(q):
+            result = preference_response(q, self.memory.rows("episode") if scope else ())
+            if result:
+                answer, refs = result
+                if refs:
+                    step("偏好更新", "对照先前表述 " + refs[0][-8:] + "，按本次表述理解")
+                else:
+                    step("偏好确认", "保留原句中的否定")
+                if scope:
+                    ids = self.memory.remember(q)
+                    if ids:
+                        step("L2 经历", "保存当前表述 " + ids[0][-8:])
+                output(answer, "stop")
+                emit(dict(source="偏好确认"))
+                return
         lookup = q
         if (
             scope

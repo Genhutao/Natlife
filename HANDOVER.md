@@ -1,5 +1,7 @@
 # Galaxy v0.1 交接记录
 
+> [认知运行架构评估与实测](COGNITIVE_RUNTIME.md) · 空闲回顾支持记录回查，偏好按对象和时间更新。
+
 > [情感追问与角色连续性实测](RELATION_CHECK.md) · 网页增加 companion52、beat44、reaction48 三个按需加载的适配器。旧版验证数字保留作对照。
 
 > 对话更新见 [多轮实测](DIALOGUE_CHECK.md)。网页按需加载 repair44、repair52、python40，完整训练还用到中间权重 repair48。下文旧版数据保留作对照。

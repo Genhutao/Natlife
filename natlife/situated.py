@@ -9,6 +9,7 @@ import torch
 
 from .dialogue_focus import CHANGE, DENY, LISTEN
 from .emotion import NatlifeEmotion
+from .idle_evidence import anchors
 from .life_memory import SENSITIVE, grams
 
 CUES = [
@@ -133,8 +134,14 @@ class Situated:
 
     def review(self, seed, idea):
         self.review_count += 1
-        common = grams(seed) & grams(idea)
-        if common and not SENSITIVE.search(idea):
+        keys = anchors(seed)
+        common = keys & anchors(idea)
+        if (
+            common
+            and (len(common) >= 2 or len(keys) == 1)
+            and not SENSITIVE.search(idea)
+            and idea.strip().endswith(("？", "?"))
+        ):
             return f"依据「{seed[:52]}」 · 设想：{idea[:92]}"
         # Keep the source and a real outstanding check visible if the draft drifted.
         if self.aim == "复核先前判断":

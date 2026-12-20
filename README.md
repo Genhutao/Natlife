@@ -1,5 +1,7 @@
 # Natlife
 
+> [认知运行架构评估与实测](COGNITIVE_RUNTIME.md) · 空闲回顾支持记录回查，偏好按对象和时间更新。
+
 > [情感追问与角色连续性实测](RELATION_CHECK.md) · 网页增加 companion52、beat44、reaction48 三个按需加载的适配器。旧版验证数字保留作对照。
 
 本仓库原创部分采用 [GNU Affero 通用公共许可证第 3 版](LICENSE)（AGPL-3.0-only）。第三方代码、子模块和模型资产保留各自的许可证。外部 [Adhara2](https://github.com/umr-xiaomai/Adhara2) 子模块附带 Apache-2.0 许可证。

@@ -13,6 +13,7 @@ import torch
 from fusion.patch_memory import Patch, PatchMemory, PatchStore
 
 from .dialogue_focus import CORRECTION, DENY, MOVEMENT, prior_preference, relocation
+from .preferences import preference, requested, response, statements
 from .recall_cues import SALIENCE, CueIndex, meal, triggers
 
 DAY = re.compile(
@@ -179,9 +180,13 @@ class LifeMemory:
             )
         ):
             return []
-        if not explicit and not re.search(
-            r"了|过|去|叫|喜欢|在|是|住|偏好|习惯|负责|最近|正在|名字|放|改|工作|学习|练习|阅读|见|今天|昨天|昨晚|前天|早上|晚上",
-            text,
+        if (
+            not explicit
+            and not preference(text)
+            and not re.search(
+                r"了|过|去|叫|喜欢|在|是|住|偏好|习惯|负责|最近|正在|名字|放|改|工作|学习|练习|阅读|见|今天|昨天|昨晚|前天|早上|晚上",
+                text,
+            )
         ):
             return []
         existing = self.rows("episode")
@@ -222,7 +227,11 @@ class LifeMemory:
                 self.forget(existing[-1].patch_id)
                 existing.pop()
             if any(e.time_ref == day.isoformat() and e.gist == gist[:160] for e in existing):
-                continue
+                # A -> not A -> A on one day is a new update, even if the sentence repeats.
+                pref = preference(gist)
+                prior = statements(existing, pref[0]) if pref else []
+                if not prior or prior[-1][1] == pref[1] or prior[-1][0].time_ref != day.isoformat():
+                    continue
             # A direct correction replaces a previous version of the same fact.
             slot = re.match(
                 r"(?:更正[，,:：]?)?(我叫|我的名字是|我住在|我的.{1,10}叫|.{1,10}项目(?:的)?预算(?:是|改为))",
@@ -332,6 +341,13 @@ class LifeMemory:
 
     def recall(self, text, today=None):
         day = day_for(text, today or date.today())
+        if requested(text):
+            result = response(text, self.rows("episode"))
+            return (
+                Recall(*result, "L2 偏好")
+                if result
+                else Recall("我没找到你对这个对象明确表达过的偏好。", [], "无记录")
+            )
         if not ASK.search(text) and not re.search("记不记得|找找|回想|以前聊|之前说过|昨天的事", text):
             return None
         if re.search(
