@@ -1,0 +1,26 @@
+# bin/
+
+This directory ships the rebuilt Galaxy Person Hub binary for zero-config auto-start:
+
+- Windows: `bin/galaxy_person.exe` (bundled here; rebuilt from `galaxy_plugin/`, including the
+  concept-map endpoints and the L4 memory-gate / overthinking-circuit endpoints)
+
+Auto-start checks `bin/galaxy_person.exe` before the repository build directories, so a
+profile-installed copy of this bundle still finds a runnable Hub. Linux/macOS builds can place
+`bin/galaxy_person` beside it.
+
+Lookup order when neither `config.binaryPath` nor `GALAXY_PERSON_BIN` is set:
+
+1. `bin/galaxy_person.exe`, `bin/galaxy_person`
+2. `../galaxy_plugin/build/galaxy_person.exe`, `../galaxy_plugin/build/Release/galaxy_person.exe`
+   (and the same without `.exe`)
+3. `galaxy_person(.exe)` on `PATH`
+
+An explicit `binaryPath` or `GALAXY_PERSON_BIN` is the only candidate (no fallback search).
+When `home` is not configured, auto-start uses `<repo>/.galaxy-person` (or
+`GALAXY_PERSON_HOME` / `config.home`); it never falls back to `~/.galaxy-person` while a
+workspace root is detectable.
+
+Rebuild instructions: build `galaxy_plugin/` with CMake (the build writes
+`galaxy_plugin/build/galaxy_person.exe`) and copy the new binary here. See
+`galaxy_plugin/API.md` for CLI flags and endpoints.

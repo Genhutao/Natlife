@@ -1,0 +1,51 @@
+{
+  "name": "dsh-galaxy-person",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Galaxy Person Hub adapter for DeepSeek Harness: 19 galaxy_* host tools (chat, memory, world, persona, outbox, concept-map self_core/timeline/world_model, L4 memory gate l4_gate, ext_world hook), compact persona/self_core/L4 memory-entry/world/memory prompt section, /api/galaxy backend proxy, DSH bridge prepare/observe, and a React dashboard panel.",
+  "license": "MIT",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "bin",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "galaxy-person",
+    "persona",
+    "memory",
+    "world",
+    "outbox"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

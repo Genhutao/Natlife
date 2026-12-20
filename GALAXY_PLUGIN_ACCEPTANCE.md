@@ -1,0 +1,89 @@
+# Galaxy Person Hub C++ 插件 · 最终验收报告
+
+> 日期：2026-12-21（Asia/Shanghai）｜工作区：`I:\AI-new-Fram`  
+> 目标：完成插件制作任务；**插件处理本体最终用 C++ 实现**；不依赖 harness；对外暴露多平台 API；交付 DSH harness 插件；提供左侧侧边栏与详细事件/状态展示；整个插件完全回归验证跑通。  
+> 追加要求：轻量融合《智慧生命体》概念图（不做重型 3D，只留小 API 接口给他人接入扩展）；L4 精髓=**L3 恢复层 → L4 绑定层的记忆入口随话题持续性/强度/线索热度逐渐打开**；**高/低功耗是过思考回路**，多数话只走表层，记忆只是潜意识背景影响，不是每句必引用；L4 与线索相互联动。
+
+## 1. 最终交付
+
+| 交付物 | 位置 | 说明 |
+|---|---|---|
+| C++20 处理本体 | `galaxy_plugin/`（`src/` 约 8.3k 行 C++，`third_party/` 内置 httplib/nlohmann/SQLite） | 单进程 PersonHub；唯一写者/事实源；独立于 DSH |
+| 构建产物 | `galaxy_plugin/build/galaxy_person.exe`（3,093,504 bytes） | MSVC 19.44 / CMake 3.31.6 / Ninja；`scripts/build_windows.bat` 可复现 |
+| Web 面板 | `galaxy_plugin/web/index.html`（468,325 bytes，单文件无 CDN） | 左侧栏 12 面板 + 详细事件/状态 + L4 门控卡 + 对话回执 |
+| DSH 插件（已安装） | `dsh-galaxy-person/`（`bin/galaxy_person.exe` 随包） | 19 个 `galaxy_*` 工具、pre-step/systemPrompt、`/api/galaxy` 代理、`assistant/message`/`session/event` 写回、React 面板；已 `install_bundle` 到 `desktop` profile |
+| 契约/文档 | `galaxy_plugin/API.md`、`README.md`、`docs/CONCEPT_MAP_INTEGRATION.md`、`dsh-galaxy-person/README.md`、`docs/DETAIL.md` | API、构建、概念图/L4 融合、DSH 使用 |
+| 测试 | `src/selftest.cpp`、`tests/test_galaxy_plugin.py`、`tests/test_l4_gate.py`、`tests/test_dsh_plugin.mjs` | 见 §2 |
+| 截图 | `galaxy_plugin/docs/screenshots/` | 总览/自我核心（含 L4 绑定）/对话/事件/人格/世界/记忆等 |
+
+> 旧 Python 原型（`galaxy_plugin/*.py`）已删除；最终实现只有 C++。后文“Python 单进程”等为历史设计背景，实际以 C++ 为准。
+
+## 2. 回归验证结果（最终二进制/UI）
+
+| 验证 | 命令 | 结果 |
+|---|---|---|
+| C++ 内置自测（12 组） | `galaxy_plugin/build/galaxy_person.exe --selftest` | **ALL PASSED**（cues/parser/prompt/persona/memory/world/mock/scripted/DSH/local worker/**L4 gate**/budget） |
+| 插件 HTTP/API 回归 | `python -m pytest tests/test_galaxy_plugin.py -q` | **76 passed, 0 failed**（48.37s；含 UI 契约、L4 gate 接口 smoke、上游/本地 mock、并发等） |
+| L4 门控专项 | `python -m pytest tests/test_l4_gate.py -q` | **4 passed**（渐开/低高功耗/话题切换/绑定/线索热度/预览只读/接口重置/cook-after-put） |
+| 全仓回归 | `python -m pytest tests -q --disable-warnings` | **241 passed, 2 skipped, 197 subtests passed**（90.51s；含旧路径、插件、其他并行工作未提交测试；无失败） |
+| DSH 插件 mock | `node --test tests/test_dsh_plugin.mjs` | **21 passed, 0 failed**（~3.3s，多次复跑）；`node --check` 通过 |
+| Web 面板（Playwright headless Chromium） | 见 §3 | 12 导航项、L4 卡/对话回执/事件抽屉/世界动作/聊天/9 组人格/响应式 1280×800 均通过；0 页面错误、0 console error |
+| DSH 实装/实跑 | 见 §4 | 已安装 applied；autoStart 成功；pre-step/observe 实跑；面板视觉因 Web 鉴权未能截图（见 §6） |
+
+> 说明：`tests/` 中另有并行工作（其他 agent）的未提交测试/代码；全仓 241 passed 为当前工作区实际结果。本次只提交本任务文件（见 §7）。
+
+## 3. Web 面板验证
+
+- 12 个左侧栏入口：总览 / 自我核心 / 对话 / 人格 / 事件 / 线索 / 世界 / 动作 / 记忆 / Outbox / 本地 Worker / 设置；`view-*` 路由、2.5s 轮询、暂停、手动刷新、toast、loading/error/empty、右侧详情抽屉、ESC 关闭。
+- **对话**：新建会话、3 轮 mock 对话（打开书/记住/难过）、角色扮演、动作结果、记忆写入、state_updates、引用、warnings、prompt hash、本轮事件、self_state、原始回执；**L4 入口行**在回执中显示回路/开放度/持续/强度/L3/L4/容量/活跃线索。
+- **自我核心**：五枢（忆/脑/觉/识/我）、情绪、价值观、时间河、世界模型（observed vs predicted）、脉、扩展钩子；**L4 记忆入口卡**：高功耗深思、开放度 0.64、L4 绑定 2、已绑定 2、活跃线索热度、绑定记忆（`用户喜欢清淡的鱼` strength 0.84 / hits 2 / via 清淡；`用户小时候养过一条鱼` strength 0.46）；低功耗/高功耗配色区分；空态。
+- **事件**：64 条事件、分类/主题/线程/q/limit、点击行打开完整载荷/证据/ID 抽屉（截图 `03-events.png`）；`world_action` + `world_observed` 均出现。
+- **世界**：对象/容器/观察；`做饭` 预设执行成功（截图 `05-world.png`）；`put fish → pot` 后 `cook` 成功；二次 `cook` 失败并回读；失败 `put` 不改 pot。
+- **人格**：9 组槽位、提案/确认/拒绝/回滚/长期角色晋升；**记忆**：列表/搜索/新增/更正/遗忘/巩固；**Outbox/Worker/设置**：入队/投递/失败、六类任务、Key 管理；**线索**：cue 聚合与反查。
+- 截图：`galaxy_plugin/docs/screenshots/`（`01-overview.png`、`03-events.png`、`04-persona.png`、`05-world.png`、`07-memory.png`、`11-selfcore.png`、`12-l4-chat.png`、`14-selfcore-1280.png` 等）。UI 队友另用 Playwright 验证 L4 23/23、12 视图、390×844 移动端无横向溢出、XSS 转义。
+
+## 4. L4 记忆入口（用户纠正的落地）
+
+**设计**（`src/l4_gate.cpp`、`l4_gate`/`l4_bindings`/`l4_cue_heat` 表、`docs/CONCEPT_MAP_INTEGRATION.md §2.5`）：
+
+- **L3 恢复层**：当前线索/表层关联恢复出的少量记忆；不等于已绑定。
+- **L4 绑定层**：话题持续性（连续轮次、线索重叠、延续标记“继续/接着/刚才”）、强度（情绪/强调/明确回忆词/具体线索）与**线索热度**共同推动入口渐开；高功耗回路开启后 L4 才启用，记忆带 `binding_strength/hits/via_cues` 绑定；旧绑定可在低线索重叠时作为“潜意识”浮现，未用则衰减；话题切换时入口回落、持久性重置、绑定衰减。
+- **高/低功耗过思考回路**：`circuit=low_power|high_power`。低功耗：只走表层，`l4_quota=0`，最多 1–3 条 L3 背景影响；高功耗：容量 2–8，L3+L4；首轮/切换话题不会直接深开（两轮 1.9999 的浮点累积已用 1.9 阈值容错）。
+- **不是每句都引用记忆**：提示词 `memory`/`l4`/`constraints` 明确“多数话只走表层；记忆是潜意识背景影响，不是每句必引用/不要把全部记忆倒出”；`citations` 只在确实依赖记忆时填写；低功耗 `citations` 可为空。
+- **线索联动**：`l4_cue_heat` 记录 cue 热度/hits；活跃线索展示为可读短语（过滤 stop-char n-gram 噪声）；hot cues 作为检索种子带出旧记忆；绑定记录 `via_cues`；`thread_cues` 显示线索热度；话题键取活跃可读线索。
+- **可观测/可操作**：`GET/POST/DELETE /api/l4-gate`（POST 支持 `persist:false` 预览）；`/api/self-core.l4_gate`、`/api/state.self_core.l4_gate`；chat/context/dsh_prepare 返回 `l4_gate`；assistant/chat_completed/dsh_prepare 事件带摘要；Web 自我核心卡 + 对话回执；DSH `galaxy_l4_gate` 工具/提示块/面板。
+- **实测**：三幕演示（`L4 记忆入口演示`）：T1 低功耗 `openness≈0.29, l4=0`；T2 低功耗 `openness≈0.43, l4=0`；T3 高功耗 `L4-open, openness≈0.64, gate_size 7, L4 绑定 2, 已绑定 2`（`用户喜欢清淡的鱼` strength 0.84/hits 2/via 清淡；`用户小时候养过一条鱼` strength 0.46/hits 1）；T5 切换天气后回低功耗、持久性重置、L4=0。`--selftest`、`tests/test_l4_gate.py`、`tests/test_galaxy_plugin.py::TestConceptAdditions::test_l4_memory_gate_endpoint_and_projections` 覆盖。
+
+**其他修正**：`cook` 支持“鱼在冰箱直接做”或“先 take→put 进锅再做”；鱼被拿着时提示先放锅；已 cooking 再 cook 失败；失败 put 不改 pot；预测分支同步。修复 UI 报告的“put fish→pot 后 cook 失败”。
+
+## 5. DSH 插件实装/实跑
+
+- `plugin_manager install_bundle` target `I:\AI-new-Fram\dsh-galaxy-person` → `stage:"enable"`, `changed:true`, `application:"applied"`, `warnings:[]`；profile `package.json` 增加 `"dsh-galaxy-person": "link:I:/AI-new-Fram/dsh-galaxy-person"` 且 bundles 列表包含 `dsh-galaxy-person`。
+- DSH 日志：`[galaxy-person] 自动启动后端：I:\AI-new-Fram\dsh-galaxy-person\bin\galaxy_person.exe --home I:\AI-new-Fram\.galaxy-person --port 18083 (pid=..., cwd=I:\AI-new-Fram)`；`后端已就绪`；`plugins.summary entries=246 enabled=218 active=218 failed=0`。
+- 实时 pre-step：当前会话线程 `thr_dsh_4558799087c1` 与子代理线程均写入 `user_message → local_worker_job ×2 → prompt_compiled → dsh_prepare`；子代理 `thr_dsh_a3f5b3e04030` 还写入 `assistant_message`（"OK."）+ `dsh_observe`；gate 状态落库（`low_power, openness 0.251, L4-opening, persistence 1.0`）。
+- 19 工具（含 `galaxy_l4_gate`、`galaxy_self_core`、`galaxy_timeline`、`galaxy_world_model`、`galaxy_ext_world`）；DSH 队友对最终后端实跑：L4 8/8、concept 13/13、client render 38/38；21 mock 测试覆盖工具/代理/pre-step/observe/autoStart/面板注册。
+- 备注：pre-step 采用 `autoStart:false`（避免每步阻塞）；首次打开面板/调用工具/安装激活时 autoStart。DSH 新后端已复制到 `dsh-galaxy-person/bin/galaxy_person.exe`（3,093,504 bytes，与 build 一致）。
+
+## 6. 未实测/限制（如实）
+
+- **真实上游/本地 LLM 的语义对话复核未做**：当前环境无 `GALAXY_UPSTREAM_API_KEY`，本地 Worker 端点（18081）未启用；因此多轮语义（否认/改口/指代/情绪/角色）只在 mock 契约与状态层验证（3 轮浏览器对话、L4 三幕、scripted 契约、pytest 76+4）。上游/本地 Worker 协议用本地 mock OpenAI 服务验证（含 Authorization、回退链、SSE、L4/记忆/校验/巩固/敏感/本地主生成）。需要真实 key/本地模型时按 README 配置即可，未把 mock 结果冒充真实模型成绩。
+- **DSH 面板实时视觉未截图**：DSH Web GUI 需要 `dsh web` 打印的鉴权 URL；本会话只拿到 `http://127.0.0.1:61421`（401），未去提取/绕过凭据。已通过：安装 applied、日志 autoStart、实时 pre-step/observe、mock 测试 21/21、队友用真实后端+最小 hook 的 38/38 渲染 smoke、client 模块加载测试。用户打开 DSH 左侧栏「Galaxy 人格」即可看实际主题/图标/面板。
+- **不做重型 3D**：无内置 3D 渲染/物理/具身；只提供 `GET /api/world/model` 推演投影 + `POST /api/ext/world` 小接口（observation/state/action；action 支持内部执行或外部已执行上报）+ `GET /api/extensions`；已在 pytest/selftest 覆盖。外部 3D/具身/其他个体可据此接入扩展。
+- 世界模型是确定性分支投影，不是完整规划器/仿真器；预测永不直接改世界。
+- POSIX 构建的上游 HTTPS 未内置（Windows WinHTTP 已验证；Linux/macOS 需补 OpenSSL/curl）；核心/HTTP/本地 mock 跨平台。
+- 本 DSH 会话沙箱禁止原生进程写工作区外（`%TEMP%`/`~/.galaxy-person` 报 Access denied）；测试/联调 home 放工作区（`.tmp/`、`tests/.tmp/`、`.galaxy-person`）；普通桌面环境默认 `~/.galaxy-person` 可用，不可写时代码自动回退 `<cwd>/.galaxy-person`。
+- 不宣称意识/主观体验/官方 R1；不训练主模型权重；不做激素/生理仿真；不新增通用安全/拒绝/许可门禁；长期角色/关系写人格需确认（core）并可审计/回滚；角色剧情动作仅模拟；敏感信息不入记忆；密钥只走 env/本机 config，不入库、不提交。
+
+## 7. 变更/提交范围
+
+本任务新增/修改：`galaxy_plugin/**`、`dsh-galaxy-person/**`、`tests/galaxy_test_servers.py`、`tests/test_galaxy_plugin.py`、`tests/test_l4_gate.py`、`tests/test_dsh_plugin.mjs`、`GALAXY_PLUGIN_ACCEPTANCE.md`、`.gitignore`、`UNIFIED_PERSON_ARCHITECTURE_PLAN.md`（v1.4 说明）。未提交/未改动其他并行工作文件（`natlife/` 等未提交改动保持原样）。
+
+复现命令：
+```bash
+cd I:\AI-new-Fram
+cmd.exe /c "galaxy_plugin\scripts\build_windows.bat"
+galaxy_plugin\build\galaxy_person.exe --selftest
+python -m pytest tests/test_galaxy_plugin.py tests/test_l4_gate.py -q
+node --test tests/test_dsh_plugin.mjs
+galaxy_plugin\build\galaxy_person.exe --home .tmp/home --port 18083   # 打开 http://127.0.0.1:18083/
+```

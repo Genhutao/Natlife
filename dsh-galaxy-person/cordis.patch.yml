@@ -1,0 +1,12 @@
+# Galaxy Person Hub — DSH host bundle patch.
+# The row id (`galaxy-person`) is what the Web Client uses as the sidebar/main
+# panel key; `name` must equal the installed package name so the Loader can
+# resolve `dsh-galaxy-person`.
+- insert:
+    - id: galaxy-person
+      name: 'dsh-galaxy-person'
+      config:
+        backendUrl: 'http://127.0.0.1:18083'
+        autoStart: true
+        binaryPath: ''
+        home: ''

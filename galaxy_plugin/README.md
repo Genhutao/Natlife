@@ -1,0 +1,188 @@
+# Galaxy Person Hub — C++20 独立插件（最终实现）
+
+> 一个跑在**已有模型 API** 之上的“人格 / 记忆 / 世界 / 动作 / 提示词”中枢插件。
+> 处理本体是 **C++20 单进程服务**，不依赖 DSH 或任何 harness；DSH 插件 `dsh-galaxy-person`
+> 只是它的薄适配 + 工具/面板层。同一份状态同时服务 Web 面板、OpenAI 兼容代理、平台 ingress、
+> DSH 工具与外部 3D/具身适配器。
+
+- 设计来源：`../UNIFIED_PERSON_ARCHITECTURE_PLAN.md`（v1.3/v1.4）
+- API 契约：`API.md`
+- 概念图轻量融合：`docs/CONCEPT_MAP_INTEGRATION.md`
+- DSH 插件：`../dsh-galaxy-person/`
+- 验收报告：`../GALAXY_PLUGIN_ACCEPTANCE.md`
+
+## 1. 定位与边界
+
+- **不是本地模型部署**：主语言生成调用已有 OpenAI 兼容上游（DeepSeek/OpenAI/任意兼容端点）；无 key 时用确定性 mock，方便离线演示与回归。
+- **本地 LLM 承担部分工作**：`LocalWorker` 可选接本地 OpenAI 兼容端点（默认 `http://127.0.0.1:18081/v1`，模型 `galaxy-v0.1`），负责 L4 候选、记忆抽取、输出校验、敏感分类、巩固、动作摘要与可选主生成；不可用时降级为启发式并留 `local_worker_fallback:<kind>` 与 job 记录。
+- **单中枢**：`PersonHub` 是唯一协调者/写者/事实源；EventLog 是事实源；persona/world/memory/actions/outbox/prompt 都是它的投影与执行环，不是平行脚本。
+- **L4 不是固定 top-k，也不是每句都引用记忆**：正常说话多数只走**低功耗表层**（low-power surface talk），潜意识冒出来的记忆只是**背景影响**；L3 恢复层由当前线索/表层关联恢复少量记忆，随着话题**持续性**、**强度**与**线索热度**上升，高功耗过思考回路才逐渐打开 L4 绑定层（`L4 绑定` 带 strength/hits/via_cues，切换话题回落并衰减）。`GET/POST/DELETE /api/l4-gate` 可查看/预览/重置；提示词明确“记忆是背景影响，不是每句必引用”，`citations` 只在确实依赖记忆时填写。详见 `docs/CONCEPT_MAP_INTEGRATION.md` §2.5。
+- **动作不后置**：模型输出 `actions` 后 Hub 立即执行并写入 `ActionLedger`；成功才改世界；失败、角色扮演模拟、待发 Outbox 都入账；`SelfActionState` 让下一轮知道自己做过/失败/未完成什么。
+- **长期角色/关系可写入人格**：非核心按可塑性缓慢更新；`core.identity/values/boundaries` 只生成待确认提案，确认后生效，支持审计/回滚；长期角色晋升写 `persistent_roles`，确认后激活。
+- **无通用安全/拒绝/许可门禁**：人格边界参与取舍，但不新增内容安全拒答；角色扮演支持、身份不固定；不宣称拥有意识或官方 R1 身份；不做激素/生理仿真。
+- **3D 不做重型专门对接**：只提供轻量世界模型投影与 `POST /api/ext/world` 小接口，供 3D/具身/其他个体接入扩展（见 `docs/CONCEPT_MAP_INTEGRATION.md`）。
+
+## 2. 模块
+
+| 模块 | 文件 | 说明 |
+|---|---|---|
+| 配置 | `src/config.cpp` | CLI > env > `$home/config.json` > 默认；默认 home `~/.galaxy-person`，不可写时回退 `<cwd>/.galaxy-person` |
+| 存储 | `src/db.cpp` | SQLite WAL；单写者；表：events/threads/thread_links/persona_*/role_sessions/persistent_roles/memory/world_*/actions/outbox/feedback/local_jobs/prompt_versions |
+| 事件/线索 | `src/events.cpp` | 线程、事件、cue 提取、roleplay 检测、时间线/线索聚合；EventLog 唯一事实源 |
+| 人格 | `src/persona.cpp` | 9 组槽位、默认 Galaxy v0.1、可塑性、提案/确认/拒绝、长期角色、历史与回滚 |
+| 记忆 | `src/memory.cpp` | 抽取/来源/epistemic/敏感拒绝/角色隔离/跨线程隔离/搜索/遗忘/更正 |
+| L4 门控 | `src/l4_gate.cpp` | 线索热度联动；L3 恢复层→L4 绑定层渐开；低/高功耗过思考回路；绑定持久化/衰减；话题切换回落；`l4_gate`/`l4_bindings`/`l4_cue_heat` |
+| 世界/动作 | `src/world.cpp` | 房间对象与容器；动作校验/执行；ActionLedger + SelfActionState；统一 Outbox |
+| Provider/Worker | `src/providers.cpp` | WinHTTP 上游客户端；MockProvider（可脚本）；OpenAICompat；ProviderRouter 回退；LocalWorker 六类任务 |
+| 提示词 | `src/prompt.cpp` | 输出契约解析；PromptCompiler（persona/role/relationship/self_core/thread_cues/world/actions/memory/l4/constraints/output_contract/extra_system）；预算/裁剪/哈希/版本；世界模型推演 |
+| 中枢 | `src/hub.cpp`, `src/hub_chat.cpp` | 所有业务：chat/ingress/v1/DSH/人格/世界/动作/记忆/Outbox/反馈/本地 Worker/上下文 |
+| 概念投影 | `src/hub_concept.cpp` | `/api/self-core`、`/api/timeline`、`/api/world/model`、`/api/pulse`、`/api/extensions`、`/api/ext/world` |
+| HTTP/API | `src/api.cpp` | 路由、认证、CORS、静态 UI、OpenAI 兼容（含 SSE）、错误形状 |
+| 自测 | `src/selftest.cpp` | `--selftest` 内置 11 组 C++ 回归 |
+| Web UI | `web/index.html` | 单文件暗色面板：左侧栏 + 详细事件/状态；无 CDN/外部依赖 |
+
+## 3. 构建
+
+依赖已随仓库放在 `third_party/`（见 `third_party/README.md`）：`cpp-httplib`、`nlohmann/json`、SQLite amalgamation。
+
+### Windows（MSVC，已验证）
+
+```bat
+REM 方式一：脚本（默认 VSBT 路径 F:\AI-All\OLY\.tools\vsbt；可用 set VSBT=... 覆盖）
+galaxy_plugin\scripts\build_windows.bat
+
+REM 方式二：自己开 x64 Native Tools Command Prompt
+cmake -S galaxy_plugin -B galaxy_plugin/build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build galaxy_plugin/build --parallel 8
+```
+
+产物：`galaxy_plugin/build/galaxy_person.exe`（约 2.6 MB；Web UI 会复制到 `build/web/`）。
+需要 Visual Studio 2022 Build Tools（MSVC 14.44 已验证）、CMake ≥ 3.20、Ninja。
+
+### Linux / macOS（源码可移植；HTTPS 上游需自行补 OpenSSL/curl）
+
+```bash
+cmake -S galaxy_plugin -B galaxy_plugin/build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build galaxy_plugin/build
+```
+
+POSIX 下本地 HTTP（mock/本地 Worker）可工作；上游 HTTPS 客户端当前仅在 Windows 走 WinHTTP。
+如需在 POSIX 连 HTTPS 上游，可在 `src/providers.cpp` 的 POSIX 分支接入 OpenSSL 或 curl；其余核心逻辑与平台无关。
+
+## 4. 运行
+
+```bash
+# 默认：127.0.0.1:18083，home ~/.galaxy-person（不可写则回退 ./.galaxy-person）
+./galaxy_plugin/build/galaxy_person.exe
+
+# 指定 home/端口（推荐；本项目测试与 DSH 联调均用工作区内 home）
+./galaxy_plugin/build/galaxy_person.exe --home .tmp/home --port 18083
+
+# 自测
+./galaxy_plugin/build/galaxy_person.exe --selftest
+
+# 查看配置/帮助
+./galaxy_plugin/build/galaxy_person.exe --print-config
+./galaxy_plugin/build/galaxy_person.exe --help
+```
+
+打开 `http://127.0.0.1:18083/` 即 Web 面板。
+
+### 接入已有模型 API
+
+```bash
+export GALAXY_UPSTREAM_API_KEY=sk-...            # 只在环境/本机 config.json，不入库
+export GALAXY_UPSTREAM_BASE_URL=https://api.deepseek.com/v1
+export GALAXY_UPSTREAM_MODEL=deepseek-chat
+./galaxy_plugin/build/galaxy_person.exe --home .tmp/home
+```
+
+无 key 时自动用确定性 mock（`MockProvider`）。`provider: "auto|upstream|local|mock"` 可按请求覆盖；失败按 local → mock 回退并写入 warnings/provider.fallback。
+
+### 本地 LLM Worker（可选，默认关闭）
+
+```bash
+export GALAXY_LOCAL_ENABLED=1
+export GALAXY_LOCAL_BASE_URL=http://127.0.0.1:18081/v1
+export GALAXY_LOCAL_MODEL=galaxy-v0.1
+export GALAXY_MAIN_PROVIDER=auto   # auto|upstream|local|mock；local 可让本地模型承担主生成
+```
+
+启用后：L4/记忆抽取/校验/敏感分类/巩固/动作摘要走本地 LLM；失败降级启发式并留痕。本地 Worker 不直接改状态。
+
+### 鉴权
+
+默认本机免鉴权。设置 `GALAXY_PLUGIN_API_KEY` 后，`/api/*` 与 `/v1/*` 需要 `Authorization: Bearer <key>` 或 `X-Galaxy-Key`；`/health`、`/` 保持开放。Web 面板在“设置”里填 Key（仅存 localStorage）。
+
+### 其他环境变量
+
+`GALAXY_PLUGIN_HOME`、`GALAXY_PLUGIN_HOST`、`GALAXY_PLUGIN_PORT`、`GALAXY_UPSTREAM_TIMEOUT`、
+`GALAXY_UPSTREAM_TEMPERATURE`、`GALAXY_UPSTREAM_MAX_TOKENS`、`GALAXY_LOCAL_API_KEY`、
+`GALAXY_LOCAL_TIMEOUT`、`GALAXY_MAIN_PROVIDER`、`GALAXY_PLUGIN_PROMPT_MAX_CHARS`、
+`GALAXY_MOCK_SCRIPT`、`GALAXY_PLUGIN_WEB_DIR`、`GALAXY_LOG_REQUESTS`。
+
+## 5. 多平台接入面
+
+| 接入方式 | 入口 | 说明 |
+|---|---|---|
+| Web 面板 | `GET /` | 左侧栏：总览/对话/人格/事件/线索/世界/动作/记忆/Outbox/本地 Worker/设置/自我核心 |
+| 平台 ingress | `POST /api/ingress/{platform}` | wechat/qq/telegram/discord/slack/cli/generic/任意平台名；无 thread_id 时按 platform+channel+user_id 确定性建线程；`auto_outbox`/`auto_deliver` |
+| 通道别名 | `POST /api/channels/{channel}` | 同 ingress；`GET /api/channels` 列通道与待发 |
+| OpenAI 兼容代理 | `POST /v1/chat/completions`、`GET /v1/models` | 任意客户端把 base_url 指过来；支持 `messages` 历史、SSE、`galaxy` 扩展、`X-Galaxy-Thread`；`internal_notes` 不下发 |
+| DSH 桥 | `POST /api/dsh/prepare`、`POST /api/dsh/observe` | DSH 插件 pre-step 取上下文、assistant/message 写回；幂等 |
+| 3D/具身/外部世界 | `POST /api/ext/world`、`GET /api/extensions` | 小接口：上报观察/外部已执行动作，或让 Hub 执行内置世界动作；不做内置 3D |
+| 本地 Worker | `GET/POST /api/local/worker`、`/api/local/jobs` | 六类任务 + 状态/日志 |
+| 统一 Outbox | `GET/POST /api/outbox`、`POST /api/outbox/{id}/deliver` | 幂等入队、投递成功/失败/回执、重试计数 |
+
+完整请求/响应形状见 `API.md`。所有输入/输出经 PersonHub；外部适配器不直接写数据库。
+
+## 6. Web 面板
+
+单文件 `web/index.html`，暗色、无 CDN。左侧栏固定导航；轮询 2.5s + 手动刷新；错误/空态/加载态；所有未信任文本转义。
+
+- **总览**：人格摘要、运行模式、SelfActionState、计数、最近事件、待确认提案、待发 Outbox、会话、线索。
+- **对话**：会话列表/新建、角色扮演与角色 mask、provider 选择、发送消息；展示回复、动作结果（成功/失败/模拟）、记忆写入、Outbox、state_updates、引用、warnings、prompt hash、本轮事件、self_state、原始回执；反馈表单。
+- **人格**：9 组槽位、待确认提案确认/拒绝、历史回滚、长期角色晋升、核心提案/非核心更新。
+- **事件**：分类/主题/线程/q/limit 筛选；完整载荷、cues、evidence、状态；点击行看详情。
+- **线索**：cue 聚合与事件反查。
+- **世界**：对象/容器/观察 + 动作执行与结果；角色扮演模拟。
+- **动作**：账本、SelfActionState、失败/待发详情。
+- **记忆**：列表/搜索/添加/更正/遗忘/巩固；角色/线程隔离提示。
+- **Outbox**：入队、投递成功/失败、回执、重试。
+- **本地 Worker**：状态、六类任务运行、job 历史。
+- **设置**：公开配置（密钥掩码）、API Key（localStorage）、后端信息、扩展接口提示。
+- **自我核心**（概念图融合）：我/忆/脑/觉/识、情绪、价值观、时间河、世界模型预测分支、脉、反馈环、扩展钩子；**L4 记忆入口 / 过思考回路**卡片（低功耗表层/高功耗深思、开放度、持续性、强度、容量、活跃线索热度、绑定记忆）；对话回执显示本轮 L4 入口状态。
+
+## 7. 测试与回归
+
+```bash
+# 1) C++ 自测（隔离工作区临时 home；12 组，含 L4 门控与 cook-after-put）
+./galaxy_plugin/build/galaxy_person.exe --selftest
+
+# 2) HTTP/API 回归（76 用例 + L4 门控 4 用例；自动启动 exe + mock 上游/本地服务）
+python -m pytest tests/test_galaxy_plugin.py tests/test_l4_gate.py -q
+
+# 3) DSH 插件 mock 测试
+node --test tests/test_dsh_plugin.mjs
+
+# 4) 既有仓库回归（不破坏旧路径）
+python -m pytest tests -q --disable-warnings
+```
+
+注意：本 DSH 会话中，原生进程向工作区外写入会被拒绝（`Access is denied`）；测试与联调请把
+`--home` 放在工作区内（如 `.tmp/`、`tests/.tmp/`）。普通桌面环境默认 `~/.galaxy-person` 可用；
+不可写时代码会自动回退到 `<cwd>/.galaxy-person` 并打印提示。
+
+## 8. 已知限制
+
+- 不做 3D 渲染/物理/具身控制；`/api/ext/world` 是扩展钩子，不是完整 3D 引擎。
+- 世界模型是确定性分支投影，不是完整规划器/仿真器；预测分支不直接改世界。
+- POSIX 构建的上游 HTTPS 未内置（Windows 已用 WinHTTP 验证真实 HTTPS 调用能力；回归用本地 mock 上游验证协议）。
+- 本地 LLM 的可选主生成依赖外部本地端点；未启用时启发式/上游/mock 正常工作。
+- 不宣称意识/主观体验；不训练模型权重；不内置激素/生理仿真。
+- 长期角色/关系写入人格需要确认（核心）；非核心按可塑性渐变；所有变更可审计/回滚。
+- 不新增通用安全/拒绝/许可门禁；请按你的实际部署与合规要求在外层自行处理。
+
+## 9. 第三方依赖
+
+见 `third_party/README.md`：`cpp-httplib`（MIT）、`nlohmann/json`（MIT）、SQLite（Public Domain）。

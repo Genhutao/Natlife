@@ -13,6 +13,10 @@
 > 6. **必须有中枢结构，禁止乱分片**：**PersonHub 是唯一协调者**——事件总线/状态/能力注册/调度/动作账本/记忆/提示词/Outbox/审计都在中枢；代理、DSH 插件、本地 LLM Worker、kbmem、通道、Web 面板都是“外设/能力”，只能通过中枢读写；一个档案一个 Hub、一个写者、一个事实源、一个 outbox、一个提示词编译器。
 >
 > **本文是完整架构计划**（设计/契约/路线/验收），不改代码、不重训；所有“已有/原型/参考/待建”按证据标注。**若后文个别 v1.1 表述与本节冲突，以本节 v1.2 决策为准**；主要冲突处已同步修订。
+>
+> **v1.4 实施说明（2026-12-20，最终实现）**：用户明确最终需用 **C++** 实现，并补充《智慧生命体》概念图轻量融合。最终交付以 **C++20 单进程 PersonHub**（`galaxy_plugin/`）为处理本体；DSH 插件 `dsh-galaxy-person` 为薄适配/工具/面板层；不再保留 Python 插件实现。契约见 [`galaxy_plugin/API.md`](galaxy_plugin/API.md)，实现/构建见 [`galaxy_plugin/README.md`](galaxy_plugin/README.md)，概念图融合（五枢投影、时间河、世界模型、情绪/价值观、脉、反馈环与 `POST /api/ext/world` 小接口；不做重型 3D）见 [`galaxy_plugin/docs/CONCEPT_MAP_INTEGRATION.md`](galaxy_plugin/docs/CONCEPT_MAP_INTEGRATION.md)，验收见 [`GALAXY_PLUGIN_ACCEPTANCE.md`](GALAXY_PLUGIN_ACCEPTANCE.md)。后文“Python 单进程”等描述为当时设计背景，实际实现以 C++ 为准。
+>
+> **L4 记忆入口补充（用户纠正，已实现）**：L4 不是固定 top-k 记忆注入，也不是每句都引用记忆。L3 恢复层=表层线索恢复；随着话题持续性、强度与线索热度上升，高/低功耗**过思考回路**切换，L4 绑定层逐渐打开；多数话只走低功耗表层，潜意识记忆只是背景影响，不是每句必引用；切换话题入口回落、绑定衰减。实现见 `galaxy_plugin/src/l4_gate.*`、`tests/test_l4_gate.py` 与概念图文档 §2.5；`/api/l4-gate`、提示词 `memory`/`l4`/`self_core`/`thread_cues`、Web 自我核心/对话回执与 DSH 工具同步展示。
 
 ---
 
