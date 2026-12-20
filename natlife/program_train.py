@@ -46,7 +46,7 @@ def split():
     return train, validation
 
 
-def lesson_modules(breadth=False):
+def lesson_modules(breadth=False, algorithms=False):
     from . import sequence_curriculum, window_curriculum
 
     modules = (sequence_curriculum, window_curriculum)
@@ -54,25 +54,55 @@ def lesson_modules(breadth=False):
         from . import graph_lessons, structured_lessons
 
         modules += (graph_lessons, structured_lessons)
+    if algorithms:
+        from . import algorithm_lessons
+
+        modules += (algorithm_lessons,)
     return modules
 
 
-def compositional_rows(breadth=False):
-    for mod in lesson_modules(breadth):
+def compositional_rows(breadth=False, algorithms=False):
+    for mod in lesson_modules(breadth, algorithms):
         for q, p, family in mod.samples():
             yield q, p, family
 
 
-def train(steps=3600, bs=12, seed=38143, grounded=False, resume=False, compose=False, breadth=False):
+def train(
+    steps=3600,
+    bs=12,
+    seed=38143,
+    grounded=False,
+    resume=False,
+    compose=False,
+    breadth=False,
+    algorithms=False,
+):
     torch.set_num_threads(4)
     torch.manual_seed(seed)
     rng = random.Random(seed)
+    if algorithms:
+        from .algorithm_lessons import samples as algorithm_samples
+
+        audit = json.loads((ROOT / "results" / "algorithm_corpus.json").read_text(encoding="utf8"))
+        check = hashlib.sha256()
+        programs = set()
+        for instruction, source, category in algorithm_samples():
+            check.update(json.dumps([instruction, source, category], ensure_ascii=False).encode())
+            programs.add(source)
+        if (
+            audit["stream_sha256"] != check.hexdigest()
+            or audit["failures"]
+            or audit["totals"]["accepted"] != len(programs)
+            or not programs
+        ):
+            raise ValueError("algorithm curriculum changed or failed verification")
+        breadth = True
     compose = compose or breadth
     data, val = split()
     families = {}
     if compose:
         grounded = True
-        for q, p, family in compositional_rows(breadth):
+        for q, p, family in compositional_rows(breadth, algorithms):
             data.append((q, p))
             families[p] = family
     words = vocabulary(p for q, p in data)
@@ -81,7 +111,11 @@ def train(steps=3600, bs=12, seed=38143, grounded=False, resume=False, compose=F
         from .compositional_code import load_contextual, warm_start
         from .program_model import load_program
 
-        parent = ROOT / "adapters" / ("n1_composition.pt" if breadth else "n1_grounded.pt")
+        parent = (
+            ROOT
+            / "adapters"
+            / ("n1_breadth.pt" if algorithms else "n1_composition.pt" if breadth else "n1_grounded.pt")
+        )
         model = warm_start((load_contextual if breadth else load_program)(parent), words)
     else:
         model = ProgramN1(words)
@@ -91,7 +125,7 @@ def train(steps=3600, bs=12, seed=38143, grounded=False, resume=False, compose=F
     if compose:
         name = "n1_composition"
     if breadth:
-        name = "n1_breadth"
+        name = "n1_algorithms" if algorithms else "n1_breadth"
     path = ROOT / "adapters" / (name + ".pt")
     groups = {p: i for i, p in enumerate(sorted({p for _, p in data}))}
     if compose:
@@ -105,7 +139,15 @@ def train(steps=3600, bs=12, seed=38143, grounded=False, resume=False, compose=F
         params += list(objective.parameters())
     opt = torch.optim.AdamW(
         params,
-        lr=0.00072 if breadth else 0.00092 if compose else 0.0012 if grounded else 0.002,
+        lr=0.00061
+        if algorithms
+        else 0.00072
+        if breadth
+        else 0.00092
+        if compose
+        else 0.0012
+        if grounded
+        else 0.002,
         weight_decay=0.01,
     )
     lr = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps, 0.00018)
@@ -236,4 +278,5 @@ if __name__ == "__main__":
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--compose", action="store_true")
     ap.add_argument("--breadth", action="store_true")
+    ap.add_argument("--algorithms", action="store_true")
     train(**vars(ap.parse_args()))

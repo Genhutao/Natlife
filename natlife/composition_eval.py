@@ -16,11 +16,11 @@ from .concept_train import ROOT
 from .continual import digest
 
 
-def cases(seed, breadth=False):
+def cases(seed, breadth=False, algorithms=False):
     from .program_train import lesson_modules, split
 
     # Preserve probe order and selections for the first two modules.
-    seq, window, *extra = lesson_modules(breadth)
+    seq, window, *extra = lesson_modules(breadth, algorithms)
     modules = (window, seq, *extra)
     rng = random.Random(seed)
     old = set(p for q, p in split()[0])
@@ -49,7 +49,7 @@ def run(name="n1_composition", seed=412):
     if checksum != training["sha256"]:
         raise ValueError("training identity mismatch")
     model = load_contextual(path)
-    evaluation, old = cases(seed, name == "n1_breadth")
+    evaluation, old = cases(seed, name in ("n1_breadth", "n1_algorithms"), name == "n1_algorithms")
     questions = [prompt(q) for _, _, _, variants, _ in evaluation for q in variants]
     generated = []
     for offset in range(0, len(questions), 16):
@@ -120,6 +120,9 @@ def run(name="n1_composition", seed=412):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "name", nargs="?", choices=("n1_composition", "n1_breadth"), default="n1_composition"
+        "name",
+        nargs="?",
+        choices=("n1_composition", "n1_breadth", "n1_algorithms"),
+        default="n1_composition",
     )
     run(**vars(parser.parse_args()))

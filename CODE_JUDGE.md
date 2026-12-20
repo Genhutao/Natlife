@@ -1,5 +1,36 @@
 # Galaxy 代码能力复核
 
+## 追加十三类课程后的复测
+
+新增加的[训练程序](natlife/algorithm_lessons.py)共 312 份，每份有三种中文和一种英文问法。它们只用于训练。[离线验证](natlife/results/algorithm_corpus.json)运行了 3,216 个小例，逐个核对类型和内容。训练开始时再次校对输入摘要。复测用的 144 个组合仍来自前十六类，题面选择、样例与提交次数保持不变。
+
+| 指标 | 十六类 | 追加后 |
+|---|---:|---:|
+| 训练表述 / 不同程序 | 2,744 / 682 | 3,992 / 994 |
+| 总参数 / 可训练参数 | 3,103,182 / 3,080,782 | 3,134,512 / 3,112,112 |
+| 旧练习留出问法逐字一致 | 97/106 | 101/106 |
+| 组合程序四种表述逐字一致 | 558/576 | 562/576 |
+| 组合整题小样例全部通过 | 139/144 | 139/144 |
+| 组合逐个小样例 | 3,945/4,048 | 3,928/4,048 |
+| 独立高难题整题通过 | 0/20 | 0/20 |
+| 独立题逐个小样例 | 42/1,373 | 0/1,373 |
+| RX 5500 XT 与 CPU 输出一致 | 6/6 | 6/6 |
+
+新权重在组合题中仍错了 1 道网格扩散和 4 道离线统计。独立高难的 20 份输出中有 11 份语法错误，另 9 份运行时出错。5 份代码逐字复现了训练程序。样例数分母按准备的总数计算，遇到语法或运行错误不代表已经执行每一例。增加同类练习未改善高难泛化，保留旧权重作对照。本轮未替换聊天模型。
+
+[训练](natlife/results/train_n1_algorithms.json) · [组合](natlife/results/n1_algorithms_combinations.json) · [独立](natlife/results/program_n1_algorithms.json) · [GPU](natlife/results/gpu_n1_algorithms.json)
+
+准备本文下方的 n1_breadth 和判题环境后执行。
+
+```powershell
+python -m natlife.algorithm_verify
+python -m natlife.program_train --algorithms --steps 15600
+python -m natlife.program_eval n1_algorithms
+python -m natlife.composition_eval n1_algorithms
+$env:PYTHONPATH="$PWD/.tools/torch241"
+python -m natlife.program_gpu n1_algorithms
+```
+
 ## 组合训练与独立任务
 
 N1 在两组独立高难算法题上仍为 **0/20**。这两组题已经看过结果，继续复测属于回归。另一个实验固定题型，留出条件、目标或运算的整组组合，检查在同一类程序里能否组合出没有见过的解法。不能用这个实验的通过率代替目标中的独立高难完成率。
