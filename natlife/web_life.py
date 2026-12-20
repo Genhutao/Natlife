@@ -12,6 +12,9 @@ from pathlib import Path
 
 from .autonomy import GalaxyWork, Mode, NeuralPolicy, Outcome, Scheduler, repeated
 from .batch_decode import client_for
+from .bond_practice import DIRECT
+from .bond_practice import SYSTEM as BOND_SYSTEM
+from .companion_practice import BINARY
 from .conversation_practice import CONTEXT
 from .dialogue_focus import (
     COMPANY,
@@ -34,6 +37,8 @@ from .galaxy_runtime import ADAPTERS, EXIT_ROLE, FACTUAL, SOCIAL, Galaxy
 from .habits import HabitArbiter, HabitLibrary
 from .life_memory import SENSITIVE, LifeMemory, overview
 from .python_practice import SYSTEM as PYTHON_SYSTEM
+from .reaction_practice import SYSTEM as REACTION_SYSTEM
+from .respond import Focus, is_bid, is_reaction, performance, performance_input, resolve
 from .scenes import dramatic, scene_messages, scene_role
 from .situated import Situated
 
@@ -47,6 +52,9 @@ LABELS = {
     "personal": "个人技能",
     "scenes": "戏剧角色",
     "python": "Python 草稿",
+    "companion": "情感与自我",
+    "performance": "角色互动",
+    "reaction": "情绪接续",
 }
 CATEGORIES = [
     ("翻译", r"翻译|译成|译文"),
@@ -72,10 +80,16 @@ def choose(messages, practice=False):
     role, _ = scene_role(messages)
     if practice:
         return "skills"
+    if performance(role, q):
+        return "performance"
     if dramatic(role):
         return "scenes"
     if role or EXIT_ROLE.search(q):
         return Galaxy.prepare(messages)[0]
+    if is_reaction(messages):
+        return "reaction"
+    if is_bid(q):
+        return "companion"
     if re.search("python", q, re.I) and re.search("实现|函数|代码|编程|写|算法|求解", q):
         return "python"
     if COMPANY.search(q) or (
@@ -342,6 +356,16 @@ class WebLife:
         )
         return {"skill": bool(version), "good": good}
 
+    async def specialist(self, name):
+        # Foreground work is serialized. Bound resident replicas on the 32 GB host.
+        if name in self.repair:
+            self.repair[name] = self.repair.pop(name)
+            return self.repair[name]
+        while len(self.repair) >= 3:
+            self.repair.pop(next(iter(self.repair)))
+        self.repair[name] = await asyncio.to_thread(client_for, ADAPTERS / (name + ".pt"), self.threads)
+        return self.repair[name]
+
     async def local_stream(self, client, messages, prompt):
         ids = messages_to_prompt_ids(client.fw.tokenizer, messages)
         limit = min(prompt.limit, client.fw.eff_ctx - len(ids))
@@ -463,6 +487,24 @@ class WebLife:
                 msgs = scoped
                 q = msgs[-1]["content"]
                 sensitive = bool(SENSITIVE.search(q))
+        focus = Focus(msgs)
+        if not role and not prompt.practice and not EXIT_ROLE.search(q):
+            focus = resolve(msgs)
+            if focus.missing:
+                step("问题回查", "当前历史没有可接续的问题")
+                output("你希望我回答哪一个问题？请把原问题再发一次。", "stop")
+                emit(dict(source="L1 澄清"))
+                return
+            if focus.style:
+                msgs = focus.messages
+                q = msgs[-1]["content"]
+                if focus.recovered:
+                    step("问题回查", "回到上一条用户问题，略过答复格式指令")
+                if focus.style == "binary":
+                    step("回答格式", "仅回答能或不能")
+                if focus.recovered and any(t.private for t in prompt.history):
+                    scope = False
+        bid = not role and not prompt.practice and is_bid(q)
         if not role and not prompt.practice and not sensitive:
             signal = self.situated.observe(q, store=scope)
             if signal is not None:
@@ -488,7 +530,7 @@ class WebLife:
                 overview(q, prompt.focus or [t.user for t in prompt.history if not t.private])
                 or self.memory.recall(lookup)
             )
-            if scope
+            if scope and not bid
             else None
         )
         moved = (
@@ -554,12 +596,20 @@ class WebLife:
         version = None
         client = None
         prepared = msgs
-        if lane == "python":
-            if "python40" not in self.repair:
-                self.repair["python40"] = await asyncio.to_thread(
-                    client_for, ADAPTERS / "python40.pt", self.threads
-                )
-            client = self.repair["python40"]
+        if lane == "reaction":
+            client = await self.specialist("reaction48")
+            prepared = [dict(role="system", content=REACTION_SYSTEM), dict(role="user", content=q)]
+            step("情绪接续", "上文是对话中的情感提问，未指定角色")
+        elif lane == "performance":
+            client = await self.specialist("beat44")
+            prepared = performance_input(role, msgs)
+            step("角色持续", "保留当前角色，不根据模型上一条回复退出")
+        elif lane == "companion":
+            client = await self.specialist("companion52")
+            suffix = {"direct": DIRECT, "binary": BINARY}.get(focus.style, "")
+            prepared = [dict(role="system", content=BOND_SYSTEM + suffix), dict(role="user", content=q)]
+        elif lane == "python":
+            client = await self.specialist("python40")
             prepared = [dict(role="system", content=PYTHON_SYSTEM), dict(role="user", content=q)]
             step("代码草稿", "本机独立生成，尚未运行或验证")
         elif lane == "scenes":
@@ -578,11 +628,7 @@ class WebLife:
                     or (EVIDENCE.search(q) and not msgs[-2]["content"].startswith("你"))
                     else "repair44"
                 )
-                if weight not in self.repair:
-                    self.repair[weight] = await asyncio.to_thread(
-                        client_for, ADAPTERS / (weight + ".pt"), self.threads
-                    )
-                client = self.repair[weight]
+                client = await self.specialist(weight)
                 step("多轮接续", "使用对话修正与指代分支")
             else:
                 client = self.dialogue
@@ -619,7 +665,7 @@ class WebLife:
             mode = "adaptive"
             step("模型调度", "连续自主模式，每次根据结果重新选择，点击停止可打断")
         if mode == "auto":
-            if prompt.practice or fast or role or lane == "python":
+            if prompt.practice or fast or role or lane in ("companion", "reaction", "python"):
                 mode = "act"
             else:
                 from .autonomy import State
@@ -723,7 +769,7 @@ class WebLife:
         if not state.outputs:
             return
         answer = state.outputs[-1]
-        if scope and answer:
+        if scope and answer and not focus.recovered and lane not in ("companion", "reaction"):
             visible = []
             for t in reversed(prompt.history):
                 if t.private:
@@ -732,7 +778,13 @@ class WebLife:
             added = self.memory.remember(q, users=visible)
             if added:
                 step("L2 经历", f"保存 {len(added)} 条用户陈述，可查看与遗忘")
-        if not sensitive and not role and answer.strip() and not SENSITIVE.search(answer):
+        if (
+            not sensitive
+            and not role
+            and not focus.recovered
+            and answer.strip()
+            and not SENSITIVE.search(answer)
+        ):
             if version or signature:
                 self.feedback[rid] = (q, answer, lane, version, signature)
                 if len(self.feedback) > 128:

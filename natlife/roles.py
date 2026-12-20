@@ -1,9 +1,13 @@
 """Explicit role changes and compact session state. Never construct an answer here."""
 
-from dataclasses import asdict, dataclass
 import json
 import re
+from dataclasses import asdict, dataclass
 
+KEEP_ROLE = re.compile(
+    r"(?:没(?:有)?(?:让|叫|要|说|要求)|谁(?:让|叫)|别|不要|不许|不准|不用|不能|不想让|别再|请勿)(?:你|再|突然|随便|自己|擅自|就|现在|给我|又|[ ，,])*"
+    r"(?:回来|回到|出戏|跳出|退场|结束|停止|退出|切回|恢复|变回)|继续(?:演|扮演)|保持(?:人设|角色)|别崩人设"
+)
 EXIT_ROLE = re.compile(
     r"(?<!别)(?<!不要)出戏|不演了|别演了|不用演了|不再扮演|不要扮演|停止扮演|结束扮演|退出扮演|结束角色|退出角色|"
     r"角色.{0,8}(结束|到此为止)|回到你自己|做回你自己|恢复默认身份|停止角色|不玩角色扮演了|退出扮演|解除角色|回到默认|不演啦|别扮演了|取消扮演|解除扮演|回到原来的你"
@@ -70,6 +74,8 @@ def restore(message):
 def change(text, previous=None):
     """A new role supersedes preceding identities, even after a long dialogue."""
     text = text.strip()
+    if previous and KEEP_ROLE.search(text) and not re.search("但(?:是)?现在|不过现在", text):
+        return previous
     if EXIT_ROLE.search(text):
         return None
     if previous and PROFILE.search(text) and not re.search(r"[吗嘛？?]|扮演|角色扮演", text):

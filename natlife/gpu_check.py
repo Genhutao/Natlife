@@ -8,10 +8,10 @@ from unittest.mock import patch
 
 import torch
 
+from .adhara_lora import fold_for_inference
 from .context_eval import SYSTEM, AdharaClient
 from .continual import digest
 from .distill import messages_to_prompt_ids
-from .adhara_lora import fold_for_inference
 
 
 def rotation(width, device):
@@ -61,11 +61,33 @@ def run(adapter, limit):
     model = fw.model
     count = fold_for_inference(model)
     items = []
-    for q, system in [
+    probes = [
         ("只说答案：三加五等于多少？", ""),
         ("今天终于毕业啦！", SYSTEM),
         ("负责人和时间呢？", SYSTEM + "\n【长期记忆摘要】\n潮音项目由颜清负责，周日评审。"),
-    ]:
+    ]
+    if adapter.stem == "reaction48":
+        from .reaction_practice import SYSTEM as reaction
+
+        probes.extend((q, reaction) for q in ("！", "没让你回来呀", "？"))
+    if adapter.stem == "beat44":
+        from .performance_practice import setting
+
+        probes.extend((q, setting("小猫")) for q in ("喜欢我嘛喵", "！", "没让你回来呀"))
+    if adapter.stem == "companion52":
+        from .bond_practice import DIRECT
+        from .bond_practice import SYSTEM as companion
+        from .companion_practice import BINARY
+
+        probes.extend(
+            [
+                ("你爱我吗", companion),
+                ("你爱我吗", companion + DIRECT),
+                ("你可以理解我的话吗", companion + BINARY),
+                ("你现在能听到我房间里的声音吗", companion + BINARY),
+            ]
+        )
+    for q, system in probes:
         msgs = ([dict(role="system", content=system)] if system else []) + [dict(role="user", content=q)]
         ids = messages_to_prompt_ids(fw.tokenizer, msgs)
         items.append((ids, q, decode(model, ids, limit)))
