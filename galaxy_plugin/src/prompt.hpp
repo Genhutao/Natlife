@@ -34,6 +34,7 @@ struct PromptInput {
     json persona = json::object();
     json persistent_roles = json::array();
     json world = json::object();
+    json phone = json::object();  // phone inbox projection (gated by whether phone is held)
     json self_state = json::object();
     json memory_search = json::object();
     json l4 = json::object();

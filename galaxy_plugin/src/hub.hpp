@@ -54,6 +54,12 @@ struct OpenAIResult {
     std::string sse;
 };
 
+// External messaging platforms (QQ/Bilibili/WeChat/Telegram/Discord/Slack/SMS/...)
+// are phone-gated: their messages land on the phone inbox and only become visible
+// / trigger the AI after it has the phone (take phone / phone_look). Direct
+// conversation channels (web/dsh/openai/cli/generic) keep immediate ingress.
+bool is_phone_gated_platform(const std::string& platform);
+
 class PersonHub {
 public:
     explicit PersonHub(Config cfg);
@@ -91,9 +97,10 @@ public:
     json feedback(const json& body);
     json feedback_list(int limit);
 
-    // world / actions / outbox
+    // world / actions / outbox / phone inbox
     json world();
     json world_act(const json& body);
+    json phone_inbox(const std::string& thread_id, const std::string& status, int limit);
     json actions(const std::string& thread_id, int limit);
     json action_record(const json& body);
     json self_state(const std::string& thread_id, int limit);
@@ -163,6 +170,18 @@ private:
 
     json ensure_thread_locked(const std::string& thread_id, const std::string& kind, const std::string& title,
                               const std::string& summary = "", const json& tags = json::array());
+    // phone inbox / device gating helpers (phone.cpp)
+    json phone_summary_locked(const std::string& thread_id = "", const std::string& status = "", int limit = 50);
+    json phone_enqueue_locked(const std::string& platform, const std::string& channel, const std::string& sender,
+                              const std::string& user_id, const std::string& content, const std::string& kind,
+                              const std::string& external_message_id, const std::string& thread_id, const json& meta);
+    json phone_deliver_pending_locked(const std::string& trigger, const std::string& skip_message_id = "");
+    json phone_reply_locked(const std::string& content, const std::string& message_id, const std::string& channel,
+                            const std::string& to, const std::string& thread_id);
+    json execute_action_locked(const std::string& intent, const std::string& target, const json& params,
+                               const std::string& thread_id, const std::string& actor, bool roleplay);
+    json phone_prompt_locked(const std::string& thread_id);
+    bool phone_held_locked();
     json history_from_thread(const std::string& thread_id, bool roleplay, const std::string& exclude_event_id = "");
     json normalize_role_input(const json& raw);
     json store_prompt_locked(const CompiledPrompt& compiled, const std::string& provider, const std::string& thread_id,

@@ -71,6 +71,7 @@
 - **过思考回路**：`circuit = low_power | high_power`。低功耗：`l4_quota=0`，只保留 1–3 条 L3 背景影响；
   高功耗：入口容量 2–8，L3 恢复 + L4 绑定；明确回忆/高强度 + 话题持续才会进入高功耗；首轮/切换话题
   不会直接深开。多数回合应停留在低功耗表层，这是正常人的说话方式。
+- **默契交互（tacit interaction，L3/L4 不机械过滤）**：L4 不只给“明确动机”让表层审查；它额外贴上一组 `tacit`——**画面 / 感受 / 联想**（`imagery` / `feelings` / `associations`），由表层文字流自然接住/秒懂。例：表层想发散，潜意识贴出“终末地”的画面与“熟悉、放松”的感受，文字流自然冒出“我想到了终末地”，而不是“潜意识下达动机：去聊终末地 → 表层审查是否允许”。规则：贴片不是动机指令/引用清单；对不上就忽略；不解释“因为 L4 提示”；不逐条复述；低功耗时只是淡淡背景，高功耗时更清晰。实现：`providers.cpp` 的 `build_tacit`（《标题》/匹配线索/gist → 联想；mood+门控 → 感受；无记忆时用非泛化活跃线索）、`prompt.cpp` 的 `L4 潜意识贴片` 段与约束 9、`self_core.core.jue.tacit`、`local_worker.l4.tacit`、`context.l4.tacit`；真实模型验证 T1 “是《终末地》吗？”、T3 “不是凭空冒出来的——是你自己递的线头…我脑子里就顺着这个拐到《终末地》去了”。
 - **可观测**：`GET /api/l4-gate`、`POST /api/l4-gate`（可 `persist:false` 预览）、`DELETE /api/l4-gate`；
   `GET /api/self-core.l4_gate`、`/api/state.self_core.l4_gate`；chat/context/dsh_prepare 返回 `l4_gate`；
   assistant/chat_completed/dsh_prepare 事件带 gate 摘要；Web 自我核心面板与聊天回执展示入口状态、

@@ -7,6 +7,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include <set>
 #include <sstream>
 
 #ifdef _WIN32
@@ -444,6 +445,16 @@ ProviderResult OpenAICompatProvider::chat(const json& messages, int max_tokens, 
             }
         }
         text = trim(text);
+        // Some reasoning/JSON-mode gateways occasionally return an empty JSON
+        // container ("{}"/"[]") with finish_reason=stop; treat it like empty
+        // content and retry with a larger budget instead of feeding "{}" to the
+        // contract parser.
+        if (text == "{}" || text == "[]") {
+            last_err = "upstream returned empty JSON container (finish_reason=" +
+                       (finish_reason.empty() ? "?" : finish_reason) + ", max_tokens=" + std::to_string(used_max) + ")";
+            if (ai + 1 < static_cast<int>(attempts.size())) continue;
+            throw ProviderError(last_err + "; a reasoning model may need a larger max_tokens");
+        }
         if (!text.empty()) {
             json usage = data.value("usage", json::object());
             ProviderResult out;
@@ -601,8 +612,122 @@ std::optional<json> LocalWorker::call_local_json(const std::string& prompt, doub
     }
 }
 
+namespace {
+
+// "默契交互" (tacit interaction): L4 does not hand L3 a list of explicit motives
+// to filter; it attaches a few images / feelings / associations. L3 (the main
+// text flow) either naturally catches one ("我想到了终末地") or ignores it.
+std::string tacit_title_from_gist(const std::string& gist) {
+    struct Pair { const char* open; const char* close; };
+    static const Pair pairs[] = {{"《", "》"}, {"「", "」"}, {"“", "”"}, {"\"", "\""}};
+    for (const auto& p : pairs) {
+        size_t a = gist.find(p.open);
+        if (a == std::string::npos) continue;
+        a += std::strlen(p.open);
+        size_t b = gist.find(p.close, a);
+        if (b == std::string::npos || b <= a) continue;
+        std::string t = trim(gist.substr(a, b - a));
+        if (!t.empty()) return utf8_truncate(t, 24);
+    }
+    return "";
+}
+
+double tacit_mood(const json& persona) {
+    if (!persona.is_object()) return 0.0;
+    json t = persona.value("temperament", json::object());
+    if (!t.is_object() || t.empty()) {
+        json g = persona.value("groups", json::object());
+        if (g.is_object()) t = g.value("temperament", json::object());
+    }
+    return t.is_object() ? jnum(t, "mood", 0.0) : 0.0;
+}
+
+json build_tacit(const json& gate, const json& memory_items, const json& persona) {
+    bool high = gate.is_object() && jstr(gate, "circuit", "low_power") == "high_power";
+    double mood = tacit_mood(persona);
+    double intensity = jnum(gate, "intensity", 0.0);
+    bool explicit_recall = jbool(gate, "explicit_recall", false);
+
+    // Generic filler cues/phrases that read like noise rather than an image.
+    static const std::vector<std::string> generic_parts = {
+        "想点", "想什么", "再想", "随便", "发散", "目的", "什么", "怎么", "可以", "一下",
+        "这个", "那个", "然后", "还是", "就是", "不要", "没有", "有点", "现在", "今天",
+        "刚才", "继续", "说说", "聊聊", "一点", "一些", "不用", "感觉", "觉得", "知道",
+        "时候", "想到", "不用有", "散地", "地想", "散地想"};
+    auto is_generic = [&](const std::string& cue) {
+        for (const auto& g : generic_parts) if (cue.find(g) != std::string::npos) return true;
+        return false;
+    };
+    json associations = json::array();
+    json imagery = json::array();
+    std::set<std::string> seen;
+    auto add_assoc = [&](const std::string& assoc, const std::string& source, const std::string& layer, double strength) {
+        if (assoc.empty() || seen.count(assoc) || associations.size() >= 3) return;
+        seen.insert(assoc);
+        associations.push_back({{"text", utf8_truncate(assoc, 24)}, {"source", source}, {"layer", layer},
+                                {"strength", round4(strength)}});
+        imagery.push_back("「" + utf8_truncate(assoc, 24) + "」的画面");
+    };
+    if (memory_items.is_array()) {
+        // Prefer bound/L4 memories, then L3 surface memories; each memory contributes
+        // at most one association (title in 《》, matched cue, or gist fragment).
+        for (int pass = 0; pass < 2; ++pass) {
+            for (const auto& m : memory_items) {
+                if (!m.is_object()) continue;
+                bool bound = jstr(m, "layer", "") == "L4" || jbool(m, "bound", false);
+                if ((pass == 0) != bound) continue;
+                std::string gist = jstr(m, "gist", "");
+                std::string assoc = tacit_title_from_gist(gist);
+                if (assoc.empty()) {
+                    auto mc = as_string_array(m.value("matched_cues", json::array()));
+                    for (const auto& c : mc) {
+                        if (c.empty() || is_generic(c) || utf8_len(c) < 2) continue;
+                        assoc = c;
+                        break;
+                    }
+                }
+                if (assoc.empty()) {
+                    std::string frag = utf8_truncate(gist, 14);
+                    if (!frag.empty() && !is_generic(frag)) assoc = frag;
+                }
+                add_assoc(assoc, "memory:" + jstr(m, "id", ""), jstr(m, "layer", bound ? "L4" : "L3"),
+                          jnum(m, "binding_strength", jnum(m, "score", 0.0)));
+            }
+        }
+    }
+    if (associations.empty() && gate.is_object()) {
+        // No memory matched: let the active cue heat (or current cues) attach a
+        // faint image, without turning it into a motive; generic filler cues are skipped.
+        for (const auto& c : gate.value("active_cues", json::array())) {
+            if (!c.is_object()) continue;
+            std::string cue = jstr(c, "cue", "");
+            if (cue.empty() || is_generic(cue)) continue;
+            if (utf8_len(cue) < 2) continue;
+            add_assoc(cue, "cue:" + cue, "cue", jnum(c, "heat", 0.0));
+            if (associations.size() >= 2) break;
+        }
+    }
+    json feelings = json::array();
+    if (mood > 0.2) feelings.push_back("轻松、想靠近");
+    else if (mood < -0.2) feelings.push_back("有点沉、想被接住");
+    else feelings.push_back("平静、熟悉");
+    if (explicit_recall) feelings.push_back("怀旧、温热");
+    if (high) feelings.push_back("专注、有点想确认");
+    else feelings.push_back(intensity > 0.55 ? "微微起伏、想说点什么" : "淡淡的、不急着说清");
+    json tacit = {
+        {"mode", high ? "high_power" : "low_power"},
+        {"associations", associations},
+        {"imagery", imagery},
+        {"feelings", feelings},
+        {"note", "潜意识贴片：只贴画面/感受/联想，不是动机指令；由表层自然接住/秒懂；对不上就忽略。"},
+    };
+    return tacit;
+}
+
+}  // namespace
+
 json LocalWorker::l4_heuristic(const std::string& query, const json& memory_items, const json& self_state,
-                               const json& world, const json& gate) {
+                               const json& world, const json& gate, const json& persona) {
     json candidates = json::array();
     auto add = [&](const std::string& text, const std::string& kind, const std::string& source, double conf) {
         candidates.push_back({{"text", utf8_truncate(text, 120)}, {"kind", kind}, {"source", source}, {"confidence", conf}});
@@ -625,12 +750,11 @@ json LocalWorker::l4_heuristic(const std::string& query, const json& memory_item
             if (!m.is_object()) continue;
             bool is_l4 = jstr(m, "layer", "") == "L4" || jbool(m, "bound", false);
             if (high && is_l4 && added < 2) {
-                add("记忆入口渐开（" + jstr(gate, "mode_label", "高功耗深思") + "，开放度 " +
-                        num_str(jnum(gate, "openness", 0.0)) + "）：浮现出「" + utf8_truncate(jstr(m, "gist", ""), 60) + "」",
+                add("潜意识贴片（高功耗，画面/联想，不是动机）：「" + utf8_truncate(jstr(m, "gist", ""), 60) + "」",
                     "memory_binding", "l4_gate:" + jstr(m, "id", ""), clampd(jnum(m, "binding_strength", 0.6), 0.0, 1.0));
                 ++added;
             } else if (!high && added < 1 && (jnum(m, "score", 0.0) >= 0.20 || jbool(m, "bound", false))) {
-                add("潜意识背景（低功耗表层，不必说出口）：「" + utf8_truncate(jstr(m, "gist", ""), 60) + "」",
+                add("潜意识贴片（低功耗背景，不必说出口）：「" + utf8_truncate(jstr(m, "gist", ""), 60) + "」",
                     "subconscious", "l3:" + jstr(m, "id", ""), clampd(jnum(m, "binding_strength", 0.4), 0.0, 0.6));
                 ++added;
             }
@@ -669,7 +793,9 @@ json LocalWorker::l4_heuristic(const std::string& query, const json& memory_item
     if (candidates.empty()) add("回应用户当前问题，必要时澄清", "reply", "query", 0.6);
     json summary = json::array();
     for (size_t i = 0; i < candidates.size() && i < 2; ++i) summary.push_back(candidates[i].value("text", ""));
+    json tacit = build_tacit(has_gate ? gate : json::object(), memory_items, persona);
     return json{{"candidates", candidates}, {"summary", join(summary.get<std::vector<std::string>>(), "；")},
+                {"tacit", tacit},
                 {"worker", "heuristic"}, {"model", nullptr}, {"fallback", false}, {"job_id", nullptr}, {"ms", 0.0},
                 {"memory_gate", has_gate ? gate : json(nullptr)}};
 }
@@ -700,12 +826,11 @@ json LocalWorker::l4_brief(const std::string& query, const std::vector<std::stri
             if (!m.is_object()) continue;
             bool is_l4 = jstr(m, "layer", "") == "L4" || jbool(m, "bound", false);
             if (high && is_l4 && added < 2) {
-                add("记忆入口渐开（" + jstr(gate, "mode_label", "高功耗深思") + "，开放度 " +
-                        num_str(jnum(gate, "openness", 0.0)) + "）：浮现出「" + utf8_truncate(jstr(m, "gist", ""), 60) + "」",
+                add("潜意识贴片（高功耗，画面/联想，不是动机）：「" + utf8_truncate(jstr(m, "gist", ""), 60) + "」",
                     "memory_binding", "l4_gate:" + jstr(m, "id", ""), clampd(jnum(m, "binding_strength", 0.6), 0.0, 1.0));
                 ++added;
             } else if (!high && added < 1 && (jnum(m, "score", 0.0) >= 0.20 || jbool(m, "bound", false))) {
-                add("潜意识背景（低功耗表层，不必说出口）：「" + utf8_truncate(jstr(m, "gist", ""), 60) + "」",
+                add("潜意识贴片（低功耗背景，不必说出口）：「" + utf8_truncate(jstr(m, "gist", ""), 60) + "」",
                     "subconscious", "l3:" + jstr(m, "id", ""), clampd(jnum(m, "binding_strength", 0.4), 0.0, 0.6));
                 ++added;
             }
@@ -742,6 +867,7 @@ json LocalWorker::l4_brief(const std::string& query, const std::vector<std::stri
         }
     }
     if (candidates.empty()) add("回应用户当前问题，必要时澄清", "reply", "query", 0.6);
+    json tacit = build_tacit(has_gate ? gate : json::object(), memory_items, persona);
 
     std::string worker = "heuristic";
     std::string model;
@@ -749,11 +875,14 @@ json LocalWorker::l4_brief(const std::string& query, const std::vector<std::stri
     std::string err;
     if (local_) {
         std::string prompt =
-            "L4 候选生成（只输出 JSON）：{\"candidates\":[{\"text\":\"...\",\"kind\":\"...\",\"confidence\":0.0}]}。\n"
+            "L4 候选生成（只输出 JSON）：{\"candidates\":[{\"text\":\"...\",\"kind\":\"...\",\"confidence\":0.0}],"
+            "\"tacit\":{\"imagery\":[\"画面片段\"],\"feelings\":[\"感受\"],\"associations\":[\"联想词\"]}}。\n"
             "用户：" + query + "\n线索：" + jdump(json(cues)) + "\n最近动作：" + jstr(self_state, "summary", "") + "\n"
             "记忆：" + jdump(memory_items) + "\n世界：" + jdump(world.value("scene", json(nullptr))) + "\n"
             "记忆入口（L4 门控/过思考回路，低功耗=表层为主，记忆只是潜意识背景影响；高功耗=逐渐绑定 L4）：" + jdump(gate) + "\n"
             "规则：多数话只走表层；低功耗时不必硬用记忆；高功耗时也只挑自然相关的；L4 是背景影响，不是每句必须引用。\n"
+            "默契交互：tacit 只贴画面/感受/联想（如“终末地”“熟悉的画面”“放松、想继续”），不要写成“应该/必须/去聊”的动机指令；"
+            "它只是让表层自然想到/带出，不是引用清单。\n"
             "只给 1-3 个候选，不要直接回复用户。";
         double lms = 0;
         auto data = call_local_json(prompt, lms, err);
@@ -779,11 +908,37 @@ json LocalWorker::l4_brief(const std::string& query, const std::vector<std::stri
                 model = cfg_.local_model;
             }
         }
+        if (data && data->contains("tacit") && (*data)["tacit"].is_object()) {
+            const json& lt = (*data)["tacit"];
+            auto clean_arr = [](const json& v, size_t max_n) {
+                json out = json::array();
+                if (v.is_array()) {
+                    for (const auto& x : v) {
+                        if (x.is_string() && !trim(x.get<std::string>()).empty()) out.push_back(utf8_truncate(trim(x.get<std::string>()), 80));
+                        else if (x.is_object() && x.contains("text") && x["text"].is_string()) out.push_back(utf8_truncate(trim(x["text"].get<std::string>()), 80));
+                        if (out.size() >= max_n) break;
+                    }
+                }
+                return out;
+            };
+            json li = clean_arr(lt.value("imagery", json::array()), 4);
+            json lf = clean_arr(lt.value("feelings", json::array()), 3);
+            json la = clean_arr(lt.value("associations", json::array()), 3);
+            if (!li.empty()) tacit["imagery"] = li;
+            if (!lf.empty()) tacit["feelings"] = lf;
+            if (!la.empty()) {
+                json assoc = json::array();
+                for (const auto& a : la) assoc.push_back({{"text", a}, {"source", "local_worker"}, {"layer", jstr(tacit, "mode", "low_power")}, {"strength", 0.6}});
+                tacit["associations"] = assoc;
+            }
+            tacit["worker"] = "local";
+        }
         if (worker != "local") fallback = true;
     }
     json summary = json::array();
     for (size_t i = 0; i < candidates.size() && i < 2; ++i) summary.push_back(candidates[i].value("text", ""));
     json out = {{"candidates", candidates}, {"summary", join(summary.get<std::vector<std::string>>(), "；")},
+                {"tacit", tacit},
                 {"worker", worker}, {"model", model.empty() ? json(nullptr) : json(model)},
                 {"fallback", fallback}, {"memory_gate", has_gate ? gate : json(nullptr)}};
     if (!err.empty()) out["local_error"] = utf8_truncate(err, 200);

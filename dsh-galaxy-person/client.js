@@ -309,6 +309,22 @@ window.__ModuleLoader__.load({
       return ''
     }
 
+    function phoneStatusTone(status) {
+      const s = String(status || '').toLowerCase()
+      if (s === 'replied') return 'ok'
+      if (s === 'delivered') return 'info'
+      if (s === 'pending') return 'warn'
+      return ''
+    }
+
+    function phoneStatusLabel(status) {
+      const s = String(status || '').toLowerCase()
+      if (s === 'replied') return '已回复'
+      if (s === 'delivered') return '已送达待回复'
+      if (s === 'pending') return '排队/未读'
+      return s || '未知'
+    }
+
     function safeJsonParse(text, fallback) {
       try {
         return JSON.parse(text)
@@ -853,6 +869,16 @@ window.__ModuleLoader__.load({
       const gateNote = (gateWrapper && gateWrapper.note) || (gateState && gateState.note) || ''
       const gateThread = (gateState && gateState.thread_id) || (gate && gate.thread_id) || threadId || ''
 
+      // L4 tacit imagery / feelings / associations (默契交互：贴片不是动机指令).
+      const tacitText = (value) => (typeof value === 'string' ? value : (isObj(value) ? String(value.text || value.label || '') : '')).trim()
+      const tacitRaw = isObj(jue.tacit) ? jue.tacit : (sc && isObj(sc.l4) && isObj(sc.l4.tacit) ? sc.l4.tacit : null)
+      const tacitImagery = asArray(tacitRaw && tacitRaw.imagery).map(tacitText).filter(Boolean)
+      const tacitFeelings = asArray(tacitRaw && tacitRaw.feelings).map(tacitText).filter(Boolean)
+      const tacitAssociations = asArray(tacitRaw && tacitRaw.associations).map(tacitText).filter(Boolean)
+      const tacit = tacitImagery.length || tacitFeelings.length || tacitAssociations.length
+        ? { mode: (tacitRaw && tacitRaw.mode) || '', imagery: tacitImagery, feelings: tacitFeelings, associations: tacitAssociations, note: (tacitRaw && tacitRaw.note) || '' }
+        : null
+
       return h('div', { className: 'gp-tab' },
         h(PollBanner, { poll, label: '读取自我核心' }),
         !data && poll.loading ? h(Empty, null, '正在读取自我核心与时间河…') : null,
@@ -956,6 +982,16 @@ window.__ModuleLoader__.load({
                       asArray(binding.via_cues).length ? h('span', { className: 'gp-faint' }, `经由线索：${asArray(binding.via_cues).slice(0, 6).join('、')}`) : null)))
                     : h('span', { className: 'gp-faint' }, '暂无绑定记忆；低功耗表层或话题刚开始时，L4 绑定层尚未形成。')))
               : h('p', { className: 'gp-muted' }, '还没有 L4 门控记录；发起一次对话后开始累积话题持续性与线索热度。'),
+            tacit
+              ? h('div', { className: 'gp-col', style: { gap: '4px', marginTop: '4px' } },
+                h('span', { className: 'gp-faint' }, `默契贴片（${tacit.mode === 'high_power' ? '高功耗深思' : tacit.mode === 'low_power' ? '低功耗表层' : '潜意识'}；只贴画面/感受/联想，不是动机指令，也不是引用清单）`),
+                h('div', { className: 'gp-chips' }, [
+                  ...tacit.imagery.slice(0, 3).map((item, index) => h('span', { key: `tacit-img-${index}`, className: 'gp-chip static' }, `画面 · ${shortText(item, 42)}`)),
+                  ...tacit.feelings.slice(0, 3).map((item, index) => h('span', { key: `tacit-feel-${index}`, className: 'gp-chip static' }, `感受 · ${shortText(item, 42)}`)),
+                  ...tacit.associations.slice(0, 5).map((item, index) => h('span', { key: `tacit-assoc-${index}`, className: 'gp-chip static' }, `联想 · ${shortText(item, 42)}`)),
+                ]),
+                h('p', { className: 'gp-faint gp-preline' }, tacit.note || '潜意识贴片：只贴画面/感受/联想，不是动机指令；由表层自然接住/秒懂；对不上就忽略。'),
+                h('p', { className: 'gp-faint' }, '若与当前话头自然对上，就像念头自己冒出来一样带出，不解释“因为L4提示”，不逐条复述；对不上就忽略。')) : null,
             h('p', { className: 'gp-faint gp-preline' }, gateNote || '记忆是背景影响，不是每句必引用；低功耗表层多数话只走表层，高功耗深思时才逐渐绑定 L4；切换话题入口回落并衰减；L3 恢复不等于已绑定。'),
             h('p', { className: 'gp-faint' }, '高/低功耗是过思考回路，不是内容安全门禁；记忆入口随话题持续、强度与线索热度渐变，切换话题会回落。')),
 
@@ -1748,7 +1784,17 @@ window.__ModuleLoader__.load({
 
     function WorldTab(props) {
       const { api, refreshTick, threadId } = props
-      const poll = usePolling(() => api('world'), [refreshTick])
+      const poll = usePolling(async () => {
+        const world = await api('world')
+        // /api/world now carries phone summary + messages; fall back to /api/phone for older Hubs.
+        if (world && !isObj(world.phone)) {
+          try {
+            const phone = await api('phone', { query: { thread_id: threadId || undefined } })
+            if (isObj(phone)) return { ...world, phone }
+          } catch { /* keep the world payload */ }
+        }
+        return world
+      }, [refreshTick, threadId])
       const data = isObj(poll.data) ? poll.data : null
       const [intent, setIntent] = useState('look')
       const [target, setTarget] = useState('')
@@ -1763,10 +1809,27 @@ window.__ModuleLoader__.load({
       const observations = asArray(data && data.observations)
       const selfState = data && isObj(data.self_state) ? data.self_state : null
       const scene = data && data.scene && isObj(data.scene) ? data.scene : null
+      const phone = data && isObj(data.phone) ? data.phone : null
+      const phoneHeld = Boolean(phone && phone.held === true)
+      const phoneState = phone && isObj(phone.state) ? phone.state : {}
+      const phoneMessages = asArray(phone && phone.messages)
       const objectNames = {}
       for (const object of objects) if (object && object.id) objectNames[object.id] = object.name || object.id
       const containerLabels = { fridge: '冰箱', pot: '锅' }
       const containerName = (container) => (container && (container.name || objectNames[container.id] || containerLabels[container.id] || container.id)) || '?'
+      const PHONE_PRESETS = [
+        { label: '拿手机（take phone）', intent: 'take', target: 'phone', params: '{}' },
+        { label: '看手机（phone_look）', intent: 'phone_look', target: 'phone', params: '{}' },
+        { label: '回消息（phone_reply）', intent: 'phone_reply', target: 'phone', params: '{"content":"","message_id":""}' },
+        { label: '放回书桌（put phone）', intent: 'put', target: 'phone', params: '{"container":"desk"}' },
+      ]
+      const applyPreset = (preset) => {
+        setIntent(preset.intent)
+        setTarget(preset.target)
+        setParamsText(preset.params)
+        setActError('')
+        setActResult(null)
+      }
 
       const submit = async (event) => {
         if (event) event.preventDefault()
@@ -1853,9 +1916,49 @@ window.__ModuleLoader__.load({
                 h('h3', null, '自我状态'),
                 h('p', { className: 'gp-muted gp-preline' }, selfState.summary || '暂无动作')) : null)),
 
+          phone ? h('section', { className: 'gp-card' },
+            h('div', { className: 'gp-row between' },
+              h('div', { className: 'gp-col', style: { gap: '2px' } },
+                h('h2', null, '手机与外部消息'),
+                h('span', { className: 'gp-faint' }, '外部平台（QQ / Bilibili / 微信 / Telegram / Discord / Slack / 电话 / 群聊…）消息先落在手机上；手机门控未通过时只排队，不触发 AI')),
+              h('div', { className: 'gp-row' },
+                h(Badge, { tone: phoneHeld ? 'ok' : 'warn' }, phoneHeld ? '手机在手上' : '未拿在手上'),
+                h(Badge, null, `位置 ${phone.location || '?'}`),
+                h(Badge, null, `屏幕 ${phoneState.screen || '?'}`),
+                h(Badge, { tone: Number(phone.pending) > 0 ? 'warn' : '' }, `排队/未读 ${phone.pending === undefined || phone.pending === null ? '—' : phone.pending}`),
+                h(Badge, { tone: Number(phone.unanswered) > 0 ? 'info' : '' }, `待回复 ${phone.unanswered === undefined || phone.unanswered === null ? '—' : phone.unanswered}`),
+                h('button', { type: 'button', className: 'sm', onClick: poll.reload }, '刷新'))),
+            phoneHeld
+              ? null
+              : h('div', { className: 'gp-banner warn' },
+                h('span', { className: 'gp-grow' }, '手机未拿在手上：外部消息只在手机上排队，AI 还看不到、也不会触发回复。点下方「拿手机（take phone）」后才会送达并触发 AI；phone_look / phone_reply 需要手机在手。')),
+            phoneMessages.length
+              ? h('ul', { className: 'gp-list gp-scroll' }, phoneMessages.slice(0, 20).map((message, index) => {
+                const status = message.status || 'pending'
+                return h('li', { key: message.id || `pmsg-${index}`, className: 'gp-item' },
+                  h('div', { className: 'gp-itemhead' },
+                    h(Badge, { tone: phoneStatusTone(status) }, `${status} · ${phoneStatusLabel(status)}`),
+                    h('span', { className: 'gp-mono gp-faint' }, message.id || 'pmsg'),
+                    h('strong', null, `${message.platform || '?'} · ${message.sender || message.user_id || '?'}`),
+                    h(Badge, null, message.kind === 'notification' ? '通知' : '消息'),
+                    h('span', { className: 'gp-grow' }),
+                    h('span', { className: 'gp-faint' }, fmtTime(message.received_at))),
+                  h('p', { className: 'gp-preline' }, message.content || '（无内容）'),
+                  h('div', { className: 'gp-row', style: { gap: '6px' } },
+                    message.thread_id ? h('span', { className: 'gp-faint gp-mono' }, `thread ${message.thread_id}`) : null,
+                    message.delivered_at ? h('span', { className: 'gp-faint' }, `送达 ${fmtTime(message.delivered_at)}`) : null,
+                    message.replied_at ? h('span', { className: 'gp-faint' }, `已回复 ${fmtTime(message.replied_at)}`) : null,
+                    message.reply_outbox_id ? h('span', { className: 'gp-faint gp-mono' }, `reply_outbox=${message.reply_outbox_id}`) : null))
+              }))
+              : h('div', { className: 'gp-empty' }, '手机收件箱为空：外部平台消息会先落在这里；拿到手机后才会送达并触发 AI 回复。'),
+            h('p', { className: 'gp-faint gp-preline' }, `${phone.note || '外部平台消息先落在手机上；只有 AI 拿到手机（take phone / phone_look）后才会看到内容并触发回复；phone_look / phone_reply 需要手机在手。'} 回复用 phone_reply（content + 可选 message_id）进入 Outbox；手机放回书桌（put phone {container:"desk"}）后外部消息重新排队。`)) : null,
+
           h('section', { className: 'gp-card' },
             h('h2', null, '执行世界动作'),
-            h('p', { className: 'gp-muted' }, '动作只改变 Galaxy 的模拟世界并记入动作账本，不是现实世界操作；只有成功且非角色扮演的动作才改库存/状态；失败会记录并不改世界。'),
+            h('p', { className: 'gp-muted' }, '动作只改变 Galaxy 的模拟世界并记入动作账本，不是现实世界操作；只有成功且非角色扮演的动作才改库存/状态；失败会记录并不改世界。手机门控：take phone 拿到手机并送达排队消息；phone_look / phone_reply 需要手机在手；phone_reply 用 params.content（可选 message_id）回复并进入 Outbox；put phone {container:"desk"} 放回书桌并让外部消息重新排队。'),
+            h('div', { className: 'gp-row' },
+              h('span', { className: 'gp-faint' }, '手机预设（点击填入表单，不直接执行）：'),
+              PHONE_PRESETS.map((preset) => h('button', { key: preset.intent, type: 'button', className: 'sm', onClick: () => applyPreset(preset) }, preset.label))),
             h('form', { className: 'gp-form', onSubmit: submit },
               h('div', { className: 'gp-formrow' },
                 h(Field, { label: 'intent（动作）', grow: true },
@@ -1868,7 +1971,7 @@ window.__ModuleLoader__.load({
                     h('datalist', { id: 'gp-world-targets' }, objects.map((object) => h('option', { key: object.id, value: object.id }, object.name || object.id)),
                       containers.map((container) => h('option', { key: container.id, value: container.id }, containerName(container))))))),
               h('div', { className: 'gp-formrow' },
-                h(Field, { label: 'params（JSON 对象，可选）', grow: true, hint: '例如 {"container":"fridge"}、{"to":"desk"}、{"content":"好"}' },
+                h(Field, { label: 'params（JSON 对象，可选）', grow: true, hint: '例如 {"container":"fridge"}、{"to":"desk"}、{"content":"好的","message_id":"pmsg_..."}（phone_reply）、{"container":"desk"}（put phone）' },
                   h('input', { value: paramsText, className: 'gp-mono', placeholder: '{}', onChange: (event) => setParamsText(event.target.value) })),
                 h(Check, { checked: roleplay, onChange: setRoleplay }, '角色扮演动作（仅模拟，不改世界）'),
                 h('button', { type: 'submit', className: 'primary', disabled: busy }, busy ? '执行中…' : '执行动作')),

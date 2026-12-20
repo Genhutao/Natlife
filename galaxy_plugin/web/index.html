@@ -997,6 +997,78 @@ body.drawer-open { overflow: hidden; }
 .receipt-l4.high .l4-cur-dot { color: var(--violet); }
 .receipt-l4-note { font-size: 11px; color: var(--muted); line-height: 1.5; }
 
+/* ---------- 手机与外部消息（phone gating） ---------- */
+.phone-root { min-width: 0; }
+.phone-card { position: relative; overflow: hidden; border-color: rgba(245, 189, 85, .36); background: linear-gradient(135deg, rgba(245, 189, 85, .055), rgba(124, 156, 255, .05) 55%, transparent 86%), #111828; }
+.phone-card.held { border-color: rgba(95, 224, 208, .42); background: linear-gradient(135deg, rgba(95, 224, 208, .07), rgba(124, 156, 255, .055) 55%, transparent 86%), #111828; }
+.phone-grid { display: grid; grid-template-columns: minmax(0, 352px) minmax(0, 1fr); gap: 15px; align-items: start; }
+.phone-side { min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+.phone-inbox-wrap { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.phone-state-badge { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; border: 1px solid transparent; vertical-align: middle; white-space: nowrap; }
+.phone-state-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: 0 0 6px; }
+.phone-state-badge.desk { background: rgba(245, 189, 85, .12); color: #ffe0a0; border-color: rgba(245, 189, 85, .4); }
+.phone-state-badge.held { background: rgba(95, 224, 208, .13); color: #a9f2e9; border-color: rgba(95, 224, 208, .44); }
+.phone-gate-hint { font-size: 12px; line-height: 1.6; }
+.phone-gate-hint code { font-size: 11px; background: rgba(0, 0, 0, .25); padding: 1px 5px; border-radius: 4px; }
+.phone-status-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.phone-stat { background: rgba(255, 255, 255, .028); border: 1px solid var(--border-soft); border-radius: 9px; padding: 6px 8px; min-width: 0; }
+.phone-stat .k { font-size: 9.5px; color: var(--faint); letter-spacing: .3px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.phone-stat .v { font-size: 13px; font-weight: 750; color: var(--text); font-family: var(--mono); line-height: 1.3; overflow-wrap: anywhere; margin-top: 1px; }
+.phone-stat .v.hot { color: var(--warn); }
+.phone-stat .v.warn { color: var(--warn); }
+.phone-last-reply { font-size: 11.5px; color: var(--text-2); background: rgba(255, 255, 255, .028); border: 1px dashed var(--border); border-radius: 8px; padding: 5px 8px; overflow-wrap: anywhere; line-height: 1.5; }
+.phone-quick { background: rgba(255, 255, 255, .022); border: 1px solid var(--border-soft); border-radius: 9px; padding: 8px 9px; }
+.phone-quick .hint { line-height: 1.6; }
+.phone-inbox-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.phone-inbox { display: flex; flex-direction: column; gap: 7px; max-height: 440px; overflow-y: auto; padding-right: 3px; }
+.phone-msg { border: 1px solid var(--border-soft); border-left: 2px solid var(--info); border-radius: 9px; background: rgba(255, 255, 255, .024); padding: 7px 9px; min-width: 0; }
+.phone-msg.pending { border-left-color: var(--warn); background: rgba(245, 189, 85, .035); }
+.phone-msg.delivered { border-left-color: var(--info); }
+.phone-msg.replied { border-left-color: var(--success); background: rgba(79, 214, 160, .03); }
+.phone-msg-head { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.phone-msg-sender { font-size: 12px; font-weight: 650; color: var(--text); overflow-wrap: anywhere; }
+.phone-msg-time { margin-left: auto; font-size: 10.5px; color: var(--faint); white-space: nowrap; }
+.phone-msg-content { font-size: 13px; color: var(--text); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 4px; }
+.phone-msg-meta { display: flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; margin-top: 5px; font-size: 10.5px; color: var(--muted); }
+.phone-msg-meta .mono { font-family: var(--mono); font-size: 10px; color: var(--faint); }
+.phone-msg-meta .chip { min-height: 18px; padding: 0 5px; font-size: 10px; }
+.phone-inbox-foot { margin-top: 2px; }
+.phone-mini-list { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.phone-mini-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; padding: 4px 6px; border-radius: 7px; background: rgba(255, 255, 255, .024); border: 1px solid var(--border-soft); }
+.phone-mini-row .phone-mini-content { flex: 1 1 140px; min-width: 0; color: var(--text-2); overflow-wrap: anywhere; }
+.phone-mini-card.held { border-color: rgba(95, 224, 208, .34); }
+
+/* ---------- 默契贴片（L4 潜意识） ---------- */
+.tacit-block { margin-top: 10px; border: 1px dashed rgba(183, 156, 255, .44); background: rgba(183, 156, 255, .05); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.tacit-block.low { border-color: rgba(95, 224, 208, .4); background: rgba(95, 224, 208, .04); }
+.tacit-head { display: flex; align-items: center; gap: 5px 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.tacit-title { font-size: 12.5px; font-weight: 750; color: var(--text); letter-spacing: .2px; }
+.tacit-mode { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border-radius: 99px; font-size: 10.5px; font-weight: 700; border: 1px solid transparent; white-space: nowrap; }
+.tacit-mode::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; flex: 0 0 5px; }
+.tacit-mode.high { background: rgba(183, 156, 255, .15); color: #e4daff; border-color: rgba(183, 156, 255, .5); }
+.tacit-mode.low { background: rgba(95, 224, 208, .12); color: #a9f2e9; border-color: rgba(95, 224, 208, .42); }
+.tacit-rows { display: flex; flex-direction: column; gap: 5px; }
+.tacit-row { display: flex; align-items: flex-start; gap: 7px; min-width: 0; }
+.tacit-k { flex: 0 0 32px; width: 32px; font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: .5px; padding-top: 2px; }
+.tacit-row .chip-row { flex: 1 1 auto; min-width: 0; }
+.tacit-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 7px; background: rgba(255, 255, 255, .04); border: 1px solid var(--border-soft); font-size: 11.5px; line-height: 1.45; color: var(--text-2); overflow-wrap: anywhere; max-width: 100%; }
+.tacit-chip.imagery { background: rgba(183, 156, 255, .09); border-color: rgba(183, 156, 255, .3); color: #e6ddff; }
+.tacit-block.low .tacit-chip.imagery { background: rgba(95, 224, 208, .08); border-color: rgba(95, 224, 208, .28); color: #d5fbf6; }
+.tacit-chip.feeling { background: rgba(245, 189, 85, .07); border-color: rgba(245, 189, 85, .28); color: #ffe3b0; }
+.tacit-chip.assoc { background: rgba(111, 180, 255, .07); border-color: rgba(111, 180, 255, .26); color: #cfe6ff; }
+.tacit-layer { font-family: var(--mono); font-size: 9px; font-weight: 700; padding: 0 3px; border-radius: 3px; background: rgba(0, 0, 0, .28); color: var(--muted); }
+.tacit-str { font-family: var(--mono); font-size: 9.5px; color: var(--faint); }
+.tacit-rule { font-size: 11px; color: var(--muted); line-height: 1.6; margin-top: 7px; padding-top: 6px; border-top: 1px dashed var(--border-soft); overflow-wrap: anywhere; }
+.tacit-rule strong { color: var(--text-2); }
+.receipt-tacit { margin-top: 6px; border: 1px dashed rgba(183, 156, 255, .42); background: rgba(183, 156, 255, .045); border-radius: 9px; padding: 6px 9px; display: flex; flex-direction: column; gap: 4px; }
+.receipt-tacit.low { border-color: rgba(95, 224, 208, .38); background: rgba(95, 224, 208, .035); }
+.receipt-tacit-head { display: flex; align-items: center; gap: 5px 7px; flex-wrap: wrap; }
+.receipt-tacit-title { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: .4px; text-transform: uppercase; }
+.tacit-inline { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.tacit-inline-row { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.tacit-inline .tacit-k { flex: 0 0 auto; width: auto; padding-top: 0; font-size: 10px; }
+.tacit-inline .tacit-chip { padding: 1px 6px; font-size: 10.5px; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 1220px) {
   .hero-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1009,6 +1081,7 @@ body.drawer-open { overflow: hidden; }
   .topbar { padding: 11px 18px; }
   .overview-cols, .world-layout, .two-col, .two-col.even, .settings-grid { grid-template-columns: minmax(0, 1fr); }
   .sc-cols, .sc-two { grid-template-columns: minmax(0, 1fr); }
+  .phone-grid { grid-template-columns: minmax(0, 1fr); }
   .faculty-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .faculty-card, .faculty-card.wide { grid-column: span 1; }
   .pulse-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1080,6 +1153,7 @@ body.drawer-open { overflow: hidden; }
   .identity-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .by-status { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .l4-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phone-status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ss-cols { grid-template-columns: minmax(0, 1fr); }
   .worker-status-grid { grid-template-columns: minmax(0, 1fr); }
   .topbar-actions { width: 100%; justify-content: space-between; }
@@ -1512,10 +1586,14 @@ body.drawer-open { overflow: hidden; }
 
       <!-- ================= 世界 ================= -->
       <section class="view" id="view-world" data-view-panel="world" aria-label="世界">
-        <div class="world-layout">
-          <div id="world-data" class="stack">
-            <div class="card"><div class="state loading"><span class="spinner" aria-hidden="true"></span><span>加载世界状态…</span></div></div>
+        <div class="stack">
+          <div id="phone-root" class="phone-root">
+            <div class="card"><div class="state loading"><span class="spinner" aria-hidden="true"></span><span>加载手机与外部消息…</span></div></div>
           </div>
+          <div class="world-layout">
+            <div id="world-data" class="stack">
+              <div class="card"><div class="state loading"><span class="spinner" aria-hidden="true"></span><span>加载世界状态…</span></div></div>
+            </div>
           <div class="stack">
             <section class="card">
               <div class="card-head">
@@ -1530,10 +1608,13 @@ body.drawer-open { overflow: hidden; }
                   <button type="button" class="preset-chip" data-act="world-preset" data-intent="take" data-target="fridge_fish_01" data-params="{}">拿鱼</button>
                   <button type="button" class="preset-chip" data-act="world-preset" data-intent="put" data-target="fridge_fish_01" data-params='{"container":"pot"}'>把鱼放进锅</button>
                   <button type="button" class="preset-chip" data-act="world-preset" data-intent="cook" data-target="pot" data-params="{}">做饭</button>
+                  <button type="button" class="preset-chip" data-act="world-preset" data-intent="take" data-target="phone" data-params="{}">拿手机</button>
                   <button type="button" class="preset-chip" data-act="world-preset" data-intent="phone_look" data-target="phone" data-params="{}">看手机</button>
+                  <button type="button" class="preset-chip" data-act="world-preset" data-intent="put" data-target="phone" data-params='{"container":"desk"}'>放回书桌</button>
                   <button type="button" class="preset-chip" data-act="world-preset" data-intent="read" data-target="book" data-params="{}">读书</button>
                   <button type="button" class="preset-chip" data-act="world-preset" data-intent="rest" data-target="bed" data-params="{}">休息</button>
                 </div>
+                <div class="hint">手机门控：外部平台消息先落在手机上；<code>take phone</code> 拿到手机后 <code>phone_look</code> / <code>phone_reply</code> 才可用（未拿手机时会失败：<code>phone is not held; take the phone first</code>）。<code>put phone {"container":"desk"}</code> 放回书桌后，新消息重新只入队不触发 AI。</div>
                 <div class="form-grid cols-2">
                   <label class="field"><span>意图 intent（必填）</span>
                     <select id="world-intent">
@@ -1554,7 +1635,7 @@ body.drawer-open { overflow: hidden; }
                     <input type="text" id="world-target" list="world-target-list" placeholder="对象 / 容器 ID，如 fridge_fish_01、pot" autocomplete="off">
                   </label>
                   <label class="field span-2"><span>参数 params（JSON 对象）</span>
-                    <textarea id="world-params" rows="2" spellcheck="false" placeholder='例如 put 用 {"container":"pot"}；move 用 {"to":"desk"}；phone_reply 用 {"content":"..."}'>{}</textarea>
+                    <textarea id="world-params" rows="2" spellcheck="false" placeholder='例如 put 用 {"container":"pot"}；move 用 {"to":"desk"}；phone_reply 用 {"content":"...","message_id":"pmsg_..."}'>{}</textarea>
                   </label>
                   <label class="field"><span>关联会话 thread（可选）</span>
                     <select id="world-thread" data-thread-select="all" data-all-label="不关联会话"></select>
@@ -1584,6 +1665,7 @@ body.drawer-open { overflow: hidden; }
               <div id="world-result"><div class="state empty"><div class="state-title">尚未执行动作</div><div class="state-sub">在上方选择意图与目标，或点击快捷预设后执行。</div></div></div>
             </section>
           </div>
+        </div>
         </div>
       </section>
 
@@ -2040,7 +2122,8 @@ body.drawer-open { overflow: hidden; }
     persona_confirmed: '人格确认', persona_rejected: '人格拒绝', persona_rollback: '人格回滚',
     role_promoted: '角色晋升', action_recorded: '动作记录', feedback: '反馈',
     assistant_message: '助手消息', chat_completed: '对话完成', ingress_received: '消息接入',
-    dsh_prepare: 'DSH 准备', dsh_observe: 'DSH 观察'
+    dsh_prepare: 'DSH 准备', dsh_observe: 'DSH 观察',
+    phone_message_received: '手机消息到达', phone_message_delivered: '手机消息送达'
   };
 
   var TOPIC_CATEGORY = {
@@ -2052,6 +2135,7 @@ body.drawer-open { overflow: hidden; }
     persona_rejected: 'persona', persona_rollback: 'persona', role_promoted: 'persona',
     memory_written: 'memory', memory_forgotten: 'memory', memory_corrected: 'memory',
     memory_consolidated: 'memory', world_action: 'world', world_observed: 'world',
+    phone_message_received: 'world', phone_message_delivered: 'world',
     action_recorded: 'actions', outbox_enqueued: 'outbox', outbox_delivered: 'outbox',
     local_worker_job: 'local', feedback: 'feedback'
   };
@@ -2306,6 +2390,11 @@ body.drawer-open { overflow: hidden; }
         if (intent || target) return (intent || '动作') + (target ? ' → ' + target : '') + (status ? ' · ' + status : '') + (p.simulated ? '（模拟）' : '');
       }
       if (event.topic === 'outbox_delivered' && p.status) return 'outbox ' + p.status + (p.error ? '：' + p.error : '');
+      if (event.topic === 'phone_message_received') return '外部消息 ' + (p.platform || '—') + ' · ' + (p.sender || '—') + '：' + fmtVal(p.content || '', 70) + (p.status === 'pending' ? '（待送达 · 对 AI 不可见）' : '');
+      if (event.topic === 'phone_message_delivered') return '送达 ' + (p.platform || '—') + ' · ' + (p.sender || '—') + '：' + fmtVal(p.content || '', 70) + (p.trigger ? '（' + p.trigger + '）' : '');
+      if (event.topic === 'ingress_received' && p.platform) {
+        return '外部接入 ' + p.platform + ' · ' + (p.sender || '—') + '：' + fmtVal(p.text || '', 58) + (p.queued ? '（已入队 · gated=' + (p.gated || 'phone') + '，未触发 AI）' : (p.triggered ? '（已触发 AI 回合）' : ''));
+      }
       if (event.topic === 'prompt_compiled') {
         var pr = isObj(p.prompt) ? p.prompt : p;
         return 'prompt ' + shortId(pr.hash || '', 18) + (pr.chars !== undefined ? ' · ' + pr.chars + ' 字符' : '') + (pr.estimated_tokens !== undefined ? ' · ≈' + pr.estimated_tokens + ' tokens' : '');
@@ -2942,7 +3031,7 @@ body.drawer-open { overflow: hidden; }
   /* ============================================================
    *  总览 Overview
    * ============================================================ */
-  P.overview = { data: null };
+  P.overview = { data: null, phone: null };
 
   function miniProposalHtml(p) {
     p = p || {};
@@ -2958,7 +3047,38 @@ body.drawer-open { overflow: hidden; }
     </div>`;
   }
 
-  function overviewHtml(st) {
+  function overviewPhoneHtml(phone) {
+    if (!isObj(phone)) return '';
+    var held = phone.held === true || phone.location === 'held';
+    var msgs = arr(phone.messages);
+    var st = isObj(phone.state) ? phone.state : {};
+    var pending = num(phone.pending, 0), unread = num(phone.unread, 0), unanswered = num(phone.unanswered, 0), total = num(phone.total, msgs.length);
+    var preview = msgs.slice(0, 3);
+    return `<section class="card phone-mini-card ${held ? 'held' : 'desk'}">
+      <div class="card-head">
+        <div>
+          <div class="card-title">手机与外部消息 <span class="phone-state-badge ${held ? 'held' : 'desk'}">${held ? '已拿在手上 · held' : '在书桌 · 未拿（desk）'}</span></div>
+          <div class="card-sub">${held ? '手机在手上：已送达消息对 AI 可见并可回复；回复经 phone_reply 入队 Outbox。' : '未拿手机：QQ / Bilibili / 微信等外部消息只入队落盘，内容对 AI 不可见、不触发回复；先 take phone 才会送达。'}</div>
+        </div>
+        <button type="button" class="btn ghost xs" data-act="goto-view" data-view="world">手机与消息 →</button>
+      </div>
+      <div class="row" style="gap:5px;">
+        ${badge('位置 ' + (phone.location || (held ? 'held' : 'desk')), held ? 'cyan' : 'neutral')}
+        ${badge('屏幕 ' + (st.screen || 'home'), 'neutral')}
+        ${badge('未读 ' + unread, unread > 0 ? 'warn' : 'neutral')}
+        ${badge('待送达 ' + pending, pending > 0 ? 'warn' : 'neutral')}
+        ${badge('待回复 ' + unanswered, unanswered > 0 ? 'info' : 'neutral')}
+        <span class="muted small">共 ${esc(total)} 条</span>
+      </div>
+      ${preview.length ? `<div class="phone-mini-list">${preview.map(function (m) {
+        m = m || {};
+        return `<div class="phone-mini-row"><span class="chip mono">${esc(m.platform || '—')}</span><span class="phone-mini-content">${esc(fmtVal(m.content || '', 44))}</span>${badge(m.status === 'pending' ? '待送达' : (m.status === 'replied' ? '已回复' : '已送达'), m.status === 'pending' ? 'warn' : (m.status === 'replied' ? 'success' : 'info'))}</div>`;
+      }).join('')}${msgs.length > 3 ? `<div class="hint">还有 ${msgs.length - 3} 条…</div>` : ''}</div>` : '<div class="hint mt-6">手机里还没有外部消息；未拿手机时新消息只入队，不触发 AI。</div>'}
+      ${held ? '' : '<div class="hint mt-6" style="color:var(--warn);">外部消息内容当前对 AI 不可见；到「世界」面板 <code>take phone</code> 拿手机后才会送达并进入上下文。</div>'}
+    </section>`;
+  }
+
+  function overviewHtml(st, phone) {
     st = st || {};
     var persona = st.persona || {};
     var counts = st.counts || {};
@@ -2969,6 +3089,7 @@ body.drawer-open { overflow: hidden; }
     var outbox = arr(st.pending_outbox);
     var threads = arr(st.threads);
     var cues = arr(st.cues);
+    var phoneCard = overviewPhoneHtml(phone);
     var upMode = up.mode || (up.configured ? 'upstream' : 'mock');
     var lwMode = lw.mode || (lw.provider_configured ? 'local+fallback' : 'heuristic');
     var identity = persona.identity || (persona.groups && persona.groups.core && persona.groups.core.identity) || '—';
@@ -3139,6 +3260,7 @@ body.drawer-open { overflow: hidden; }
           </div>
           ${outboxHtml}
         </section>
+        ${phoneCard}
         <section class="card">
           <div class="card-head">
             <div><div class="card-title">会话 Threads <span class="badge tone-info">${num(counts.threads, threads.length)}</span></div><div class="card-sub">最近 10 个会话</div></div>
@@ -3162,16 +3284,21 @@ body.drawer-open { overflow: hidden; }
     if (!root) return;
     var st = P.overview.data;
     if (!st) return;
-    renderIfChanged(root, JSON.stringify(st), function (el) { el.innerHTML = overviewHtml(st); });
+    renderIfChanged(root, JSON.stringify(st) + '|' + JSON.stringify(P.overview.phone || null), function (el) { el.innerHTML = overviewHtml(st, P.overview.phone); });
   }
 
   panels.overview = {
     busy: false,
     mounted: true,
     refresh: async function () {
-      var st;
+      var st, phone = null;
       try {
-        st = await api('/api/state');
+        var res = await Promise.all([
+          api('/api/state'),
+          api('/api/phone?limit=50').catch(function () { return null; })
+        ]);
+        st = res[0];
+        phone = res[1];
       } catch (err) {
         if (!P.overview.data) {
           var root = $('#overview-root');
@@ -3180,6 +3307,7 @@ body.drawer-open { overflow: hidden; }
         throw err;
       }
       P.overview.data = st;
+      P.overview.phone = phone;
       P.overview.loaded = true;
       applyShellState(st);
       renderOverview();
@@ -3432,6 +3560,7 @@ body.drawer-open { overflow: hidden; }
     metaPairs.push(['roleplay', r.roleplay ? 'true' : 'false']);
     html += kvGrid(metaPairs);
     html += l4ReceiptHtml(r);
+    html += l4TacitReceiptHtml(r);
 
     if (warnings.length) {
       html += `<div class="warn-strip mt-10"><strong>警告 warnings</strong><ul class="warn-list">${warnings.map(function (w) { return `<li>${esc(typeof w === 'string' ? w : safeJson(w, 0))}</li>`; }).join('')}</ul></div>`;
@@ -4763,7 +4892,7 @@ body.drawer-open { overflow: hidden; }
   /* ============================================================
    *  世界 World
    * ============================================================ */
-  P.world = { data: null, error: null, result: null };
+  P.world = { data: null, error: null, result: null, phone: null, phoneError: null };
 
   function worldObjectName(id, map) {
     if (map && map[id]) return map[id].name || id;
@@ -4868,6 +4997,112 @@ body.drawer-open { overflow: hidden; }
     var html = ids.map(function (id) { return `<option value="${esc(id)}"></option>`; }).join('');
     if (dl.innerHTML !== html) dl.innerHTML = html;
   }
+  function phonePlatformTone(platform) {
+    var map = { qq: 'info', bilibili: 'rose', wechat: 'success', telegram: 'info', discord: 'violet', slack: 'warn', phone: 'cyan', sms: 'cyan', group: 'warn' };
+    return map[String(platform || '').toLowerCase()] || 'neutral';
+  }
+  function phoneStatusBadge(status) {
+    var s = String(status || 'pending');
+    if (s === 'pending') return badge('待送达 · 未上屏', 'warn', 'status: pending（消息已落在手机，尚未送达；对 AI 不可见，不触发回复）');
+    if (s === 'delivered') return badge('已送达 · 待回复', 'info', 'status: delivered（AI 拿手机后可见，进入上下文）');
+    if (s === 'replied') return badge('已回复', 'success', 'status: replied（已通过 phone_reply 入队 Outbox）');
+    return badge(s, 'neutral', 'status: ' + s);
+  }
+  function phoneMsgHtml(m) {
+    m = m || {};
+    var status = m.status || 'pending';
+    var platform = m.platform || 'external';
+    var kind = m.kind || 'message';
+    var evId = m.user_event_id || m.event_id || m.delivered_event_id || '';
+    return `<div class="phone-msg ${esc(status)}">
+      <div class="phone-msg-head">
+        ${badge(platform, phonePlatformTone(platform), 'platform: ' + platform)}
+        ${kind === 'notification' ? badge('通知 notification', 'violet') : badge('消息 message', 'neutral')}
+        ${phoneStatusBadge(status)}
+        <span class="phone-msg-sender">${esc(m.sender || m.user_id || '未知发送者')}${m.channel ? ` <span class="muted">· ${esc(m.channel)}</span>` : ''}</span>
+        <span class="phone-msg-time">${timeHtml(m.received_at)}</span>
+      </div>
+      <div class="phone-msg-content">${esc(m.content || '（空内容）')}</div>
+      <div class="phone-msg-meta">
+        <span class="mono" title="message_id">${esc(m.id || '')}</span>
+        ${m.thread_id ? threadChip(m.thread_id) : ''}
+        ${m.delivered_at ? `<span>送达 ${esc(fmtShort(m.delivered_at))}</span>` : ''}
+        ${m.replied_at ? `<span>回复 ${esc(fmtShort(m.replied_at))}</span>` : ''}
+        ${m.reply_outbox_id ? `<button type="button" class="chip mono chip-btn" data-act="goto-view" data-view="outbox" title="查看 Outbox 中的回复（${esc(m.reply_outbox_id)}）">reply outbox ${esc(shortId(m.reply_outbox_id, 16))} →</button>` : ''}
+        ${m.external_message_id ? `<span>external ${esc(shortId(m.external_message_id, 16))}</span>` : ''}
+        ${evId ? `<button type="button" class="link-btn xs" data-act="open-event" data-id="${esc(evId)}">查看事件 →</button>` : ''}
+      </div>
+    </div>`;
+  }
+  function phoneHtml(ph) {
+    ph = isObj(ph) ? ph : {};
+    var held = ph.held === true || ph.location === 'held';
+    var msgs = arr(ph.messages);
+    var st = isObj(ph.state) ? ph.state : {};
+    var pending = num(ph.pending, 0), unread = num(ph.unread, 0), unanswered = num(ph.unanswered, 0), total = num(ph.total, msgs.length);
+    var screen = st.screen || 'home';
+    var screenZh = screen === 'chat' ? '聊天中' : (screen === 'on' ? '亮屏' : '息屏');
+    return `<section class="card phone-card ${held ? 'held' : 'desk'}" id="phone-card">
+      <div class="phone-grid">
+        <div class="phone-side">
+          <div class="card-head" style="margin-bottom:0;">
+            <div>
+              <div class="card-title">手机与外部消息 <span class="phone-state-badge ${held ? 'held' : 'desk'}">${held ? '已拿在手上 · held' : '在书桌 · 未拿（desk）'}</span></div>
+              <div class="card-sub">外部消息门控：QQ / Bilibili / 微信 / Telegram / Discord / Slack / 短信 / 群聊等先落在手机上；只有 AI 拿到手机后才可见并触发回复。</div>
+            </div>
+          </div>
+          <div class="callout ${held ? 'info' : 'warn'} phone-gate-hint">
+            <strong>${held ? '手机在手上（门控打开）：' : '未拿手机（门控关闭）：'}</strong>${held ? '已送达的消息进入上下文，AI 可查看并按需 <code>phone_reply</code>（回复入队 Outbox）；未回复消息仍待处理。' : '外部消息只入队落盘，<strong>内容对 AI 不可见</strong>、不会触发 AI 回合；先 <code>take phone</code> 拿手机才会送达并进入上下文。未拿手机时 <code>phone_look</code> / <code>phone_reply</code> 会失败：<code>phone is not held; take the phone first</code>。'}
+          </div>
+          <div class="phone-status-grid">
+            <div class="phone-stat"><div class="k">位置 location</div><div class="v">${esc(ph.location || (held ? 'held' : 'desk'))}</div></div>
+            <div class="phone-stat"><div class="k">屏幕 screen</div><div class="v">${esc(screen)} · ${esc(screenZh)}</div></div>
+            <div class="phone-stat"><div class="k">未读 unread</div><div class="v ${unread > 0 ? 'hot' : ''}">${esc(unread)}</div></div>
+            <div class="phone-stat"><div class="k">待送达 pending</div><div class="v ${pending > 0 ? 'warn' : ''}">${esc(pending)}</div></div>
+            <div class="phone-stat"><div class="k">待回复 unanswered</div><div class="v ${unanswered > 0 ? 'hot' : ''}">${esc(unanswered)}</div></div>
+            <div class="phone-stat"><div class="k">消息总数 total</div><div class="v">${esc(total)}</div></div>
+          </div>
+          ${st.last_reply ? `<div class="phone-last-reply"><span class="muted small">最近回复：</span>${esc(fmtVal(st.last_reply, 150))}</div>` : ''}
+          <div class="phone-quick">
+            <div class="cue-row-label">快捷动作（先填入「执行世界动作」表单，再点「执行动作」）</div>
+            <div class="btn-row">
+              <button type="button" class="btn ${held ? 'ghost' : 'primary'} sm" data-act="world-preset" data-intent="take" data-target="phone" data-params="{}" title="take phone：拿到手机、亮屏并送达待送达消息">拿手机 take phone</button>
+              <button type="button" class="btn ghost sm" data-act="world-preset" data-intent="phone_look" data-target="phone" data-params="{}" title="phone_look：需手机在手上；查看消息与待回复">看手机 phone_look</button>
+              <button type="button" class="btn ghost sm" data-act="world-preset" data-intent="put" data-target="phone" data-params='{"container":"desk"}' title="put phone {container:'desk'}：放回书桌、熄屏；新消息重新只入队">放回书桌 put phone</button>
+            </div>
+            <div class="hint mt-6">回消息：选 <code>phone_reply</code>，target 填 <code>phone</code>，params 填 <code>{"content":"…","message_id":"pmsg_…"}</code>（message_id 可省略，默认最近待回复消息）；<code>phone_reply</code> 会把回复入队 Outbox 并把该消息标记为 replied。若在对话中由模型调用 <code>phone_reply</code>，同样入队（与 auto_outbox 去重）。</div>
+          </div>
+          ${ph.note ? `<div class="hint">${esc(ph.note)}</div>` : ''}
+        </div>
+        <div class="phone-inbox-wrap">
+          <div class="phone-inbox-head">
+            <div class="card-title" style="font-size:13.5px;">收件箱 Inbox <span class="badge tone-info">${msgs.length}</span>${pending > 0 ? `<span class="badge tone-warn">${pending} 条待送达</span>` : ''}${unanswered > 0 ? `<span class="badge tone-cyan">${unanswered} 条待回复</span>` : ''}${held ? '' : '<span class="badge tone-neutral">未拿手机 · 内容对 AI 不可见</span>'}</div>
+            <div class="btn-row"><button type="button" class="btn ghost xs" data-act="phone-refresh">刷新手机</button></div>
+          </div>
+          ${msgs.length ? `<div class="phone-inbox">${msgs.map(phoneMsgHtml).join('')}</div>` : `<div class="state empty" style="padding:18px 10px;"><div class="state-title">手机里还没有外部消息</div><div class="state-sub">QQ / Bilibili / 微信 / Telegram / Discord / Slack / 短信 / 群聊等外部平台消息（POST /api/ingress/{platform}）会先落在手机上。未拿手机时只入队、不触发 AI；拿手机（take phone）后才会送达并进入上下文。</div></div>`}
+          <div class="hint phone-inbox-foot">状态说明：<strong>待送达</strong> = 消息已落在手机但未上屏，AI 不可见、不触发回复；<strong>已送达</strong> = 拿手机后进入上下文，可 <code>phone_reply</code>；<strong>已回复</strong> = 回复已入队 Outbox（可在 Outbox 投递）。放回书桌后新消息重新只入队。</div>
+        </div>
+      </div>
+    </section>`;
+  }
+  function renderPhone() {
+    var el = $('#phone-root');
+    if (!el) return;
+    var ph = P.world.phone;
+    var err = P.world.phoneError;
+    if (!ph) {
+      if (err) {
+        renderIfChanged(el, 'err|' + errMessage(err), function (node) { node.innerHTML = `<div class="card">${errorHtml('加载手机与外部消息失败：' + errMessage(err))}</div>`; });
+      } else {
+        renderIfChanged(el, 'none', function (node) { node.innerHTML = `<div class="card"><div class="state empty" style="padding:14px;"><div class="state-title">手机状态不可用</div><div class="state-sub">/api/phone 暂未返回数据；请稍后刷新。</div></div></div>`; });
+      }
+      return;
+    }
+    var sig = JSON.stringify(ph) + '|' + (err ? 'e' : '');
+    renderIfChanged(el, sig, function (node) {
+      node.innerHTML = (err ? `<div class="warn-strip" style="margin-bottom:10px;">/api/phone 刷新失败，已回退 /api/world 内嵌手机状态：${esc(errMessage(err))}</div>` : '') + phoneHtml(ph);
+    });
+  }
   function renderWorld() {
     var root = $('#world-data');
     if (!root) return;
@@ -4878,20 +5113,36 @@ body.drawer-open { overflow: hidden; }
   }
   async function refreshWorld() {
     try { await refreshThreads(); } catch (e) { /* non-fatal */ }
-    var data;
-    try {
-      data = await api('/api/world');
-    } catch (err) {
-      P.world.error = err;
+    var data = null, phone = null, wErr = null, pErr = null;
+    await Promise.all([
+      api('/api/world').then(function (d) { data = d; }, function (e) { wErr = e; }),
+      api('/api/phone?limit=100').then(function (d) { phone = d; }, function (e) { pErr = e; })
+    ]);
+    if (!data) {
+      P.world.error = wErr;
       if (!P.world.data) {
         var el = $('#world-data');
-        if (el) { el.innerHTML = `<div class="card">${errorHtml(errMessage(err))}</div>`; invalidate(el); }
+        if (el) { el.innerHTML = `<div class="card">${errorHtml(errMessage(wErr))}</div>`; invalidate(el); }
       }
-      throw err;
+      if (phone) { P.world.phone = phone; P.world.phoneError = null; }
+      else if (wErr) { P.world.phoneError = pErr || null; }
+      renderPhone();
+      throw wErr;
     }
     P.world.data = data;
     P.world.error = null;
+    if (phone) {
+      P.world.phone = phone;
+      P.world.phoneError = null;
+    } else if (isObj(data.phone)) {
+      P.world.phone = data.phone;
+      P.world.phoneError = pErr || null;
+    } else {
+      P.world.phoneError = pErr || null;
+      if (!P.world.phone && pErr) P.world.phone = null;
+    }
     renderWorld();
+    renderPhone();
   }
   function renderWorldResult() {
     var el = $('#world-result');
@@ -6334,9 +6585,73 @@ body.drawer-open { overflow: hidden; }
       </div>
     </div>`;
   }
-  function l4GateCardHtml(gate, gateErr, threadId) {
+  function tacitModeInfo(mode) {
+    var high = String(mode || '').toLowerCase().indexOf('high') >= 0;
+    return { high: high, cls: high ? 'high' : 'low', label: high ? '高功耗' : '低功耗', raw: high ? 'high_power' : 'low_power' };
+  }
+  function tacitContent(t) {
+    if (!isObj(t)) return null;
+    var assoc = arr(t.associations).filter(function (x) { return x && (typeof x === 'string' ? x.trim() : (x.text || '').trim()); });
+    var imagery = arr(t.imagery).filter(function (x) { return x !== null && x !== undefined && String(x).trim() !== ''; });
+    var feelings = arr(t.feelings).filter(function (x) { return x !== null && x !== undefined && String(x).trim() !== ''; });
+    if (!assoc.length && !imagery.length && !feelings.length) return null;
+    return { assoc: assoc, imagery: imagery, feelings: feelings, mode: t.mode || 'low_power', note: t.note || '' };
+  }
+  function tacitAssocMeta(a) {
+    if (!isObj(a)) return '';
+    var parts = [];
+    if (a.layer) parts.push(String(a.layer));
+    if (a.strength !== undefined) parts.push('strength ' + fmtNum(a.strength, 2));
+    if (a.source) parts.push(String(a.source));
+    return parts.join(' · ');
+  }
+  function tacitChipHtml(x, cls, showStrength) {
+    if (!isObj(x)) return `<span class="tacit-chip ${cls}">${esc(String(x))}</span>`;
+    return `<span class="tacit-chip ${cls}" title="${esc(tacitAssocMeta(x))}">${esc(x.text || '—')}${x.layer ? `<span class="tacit-layer">${esc(x.layer)}</span>` : ''}${showStrength && x.strength !== undefined ? `<span class="tacit-str">${esc(fmtNum(x.strength, 2))}</span>` : ''}</span>`;
+  }
+  function l4TacitBlockHtml(tacit) {
+    var tc = tacitContent(tacit);
+    if (!tc) return '';
+    var mi = tacitModeInfo(tc.mode);
+    var rule = '只是潜意识贴上的画面 / 感受 / 联想，不是动机指令或引用清单；表层自然接住 / 秒懂（如“我想到了终末地”），不解释“因为 L4 提示”，对不上就忽略。';
+    function row(label, items, cls, showStrength, max) {
+      if (!items.length) return '';
+      var show = items.slice(0, max || 8);
+      return `<div class="tacit-row"><span class="tacit-k">${esc(label)}</span><div class="chip-row">${show.map(function (x) { return tacitChipHtml(x, cls, showStrength); }).join('')}${items.length > show.length ? `<span class="chip more" title="${esc(items.slice(show.length).map(function (x) { return isObj(x) ? (x.text || '') : String(x); }).join('、'))}">+${items.length - show.length}</span>` : ''}</div></div>`;
+    }
+    return `<div class="tacit-block ${mi.cls}" id="tacit-block" title="${esc(tc.note || '潜意识贴片')}">
+      <div class="tacit-head"><span class="tacit-title">默契贴片（L4 潜意识）</span><span class="tacit-mode ${mi.cls}" title="tacit.mode: ${esc(mi.raw)}">${esc(mi.label)}</span><span class="muted small">只贴画面 / 感受 / 联想，不是动机指令</span></div>
+      <div class="tacit-rows">
+        ${row('画面', tc.imagery, 'imagery', false, 8)}
+        ${row('感受', tc.feelings, 'feeling', false, 8)}
+        ${row('联想', tc.assoc, 'assoc', true, 8)}
+      </div>
+      <div class="tacit-rule"><strong>默契规则：</strong>${esc(rule)}</div>
+    </div>`;
+  }
+  function l4TacitReceiptHtml(r) {
+    var lw = r && r.local_worker;
+    var tacit = (isObj(lw) && isObj(lw.l4)) ? lw.l4.tacit : null;
+    var tc = tacitContent(tacit);
+    if (!tc) return '';
+    var mi = tacitModeInfo(tc.mode);
+    function chips(items, cls, max) {
+      var show = items.slice(0, max || 3);
+      return show.map(function (x) { return tacitChipHtml(x, cls, cls === 'assoc'); }).join('') + (items.length > show.length ? `<span class="chip more" title="${esc(items.slice(show.length).map(function (x) { return isObj(x) ? (x.text || '') : String(x); }).join('、'))}">+${items.length - show.length}</span>` : '');
+    }
+    return `<div class="receipt-tacit ${mi.cls}">
+      <div class="receipt-tacit-head"><span class="tacit-mode ${mi.cls}" title="tacit.mode: ${esc(mi.raw)}">${esc(mi.label)}</span><span class="receipt-tacit-title">默契贴片 · L4 潜意识</span><span class="muted small">不是动机指令 / 引用清单；表层自然接住，对不上就忽略</span></div>
+      <div class="tacit-inline">
+        ${tc.imagery.length ? `<span class="tacit-inline-row"><span class="tacit-k">画面</span>${chips(tc.imagery, 'imagery', 3)}</span>` : ''}
+        ${tc.feelings.length ? `<span class="tacit-inline-row"><span class="tacit-k">感受</span>${chips(tc.feelings, 'feeling', 3)}</span>` : ''}
+        ${tc.assoc.length ? `<span class="tacit-inline-row"><span class="tacit-k">联想</span>${chips(tc.assoc, 'assoc', 3)}</span>` : ''}
+      </div>
+    </div>`;
+  }
+  function l4GateCardHtml(gate, gateErr, threadId, tacit) {
     gate = isObj(gate) ? gate : {};
     var state = isObj(gate.state) ? gate.state : null;
+    var tacitHtml = l4TacitBlockHtml(tacit);
     var bindings = arr(gate.bindings);
     var activeCues = arr(gate.active_cues).length ? arr(gate.active_cues) : (state ? arr(state.active_cues) : []);
     var explain = '<strong>怎么读：</strong>L3 恢复层 = 表层线索（当下话题的直接线索恢复）；L4 绑定层 = 高功耗回路下逐渐绑定的记忆；<strong>多数话只走表层</strong>；<strong>记忆只是背景影响，不是每句必引用</strong>；<strong>切换话题会回落并衰减</strong>。';
@@ -6353,6 +6668,7 @@ body.drawer-open { overflow: hidden; }
         <div class="l4-empty-inline">${esc(emptyMsg)}</div>
         ${gateErr && gate.note ? `<div class="hint mt-6" style="color:var(--warn);">/api/l4-gate 暂不可用（${esc(errMessage(gateErr))}），已回退 self-core 内嵌 l4_gate。</div>` : ''}
         <div class="l4-explain">${explain}</div>
+        ${tacitHtml}
       </section>`;
     }
     var tid = state.thread_id || gate.thread_id || threadId || '';
@@ -6406,6 +6722,7 @@ body.drawer-open { overflow: hidden; }
         ${bindings.length ? `<div class="l4-bindings">${bindings.map(l4BindingHtml).join('')}</div>` : '<div class="l4-empty-inline">尚未绑定记忆 — 低功耗表层只走 L3 恢复层；当话题持续、强度升高进入高功耗回路后，相关记忆才会逐渐绑定为 L4（不是每句都引用）。</div>'}
       </div>
       <div class="l4-explain">${explain}${merged.topic_key ? ` 话题键：<span class="mono">${esc(merged.topic_key)}</span>` : ''}${merged.last_turn_at ? ` · 最近回合：${timeHtml(merged.last_turn_at)}` : ''}${gateErr ? ` <span style="color:var(--warn);">（/api/l4-gate 暂不可用：${esc(errMessage(gateErr))}，已回退 self-core）</span>` : ''}</div>
+      ${tacitHtml}
     </section>`;
   }
   function l4ReceiptHtml(r) {
@@ -6694,7 +7011,8 @@ body.drawer-open { overflow: hidden; }
       ${sc.feedback_loop ? `<div class="callout info mt-10"><strong>反馈回路：</strong>${esc(sc.feedback_loop)}</div>` : ''}
     </section>`;
 
-    var l4Html = l4GateCardHtml(gate, gateErr, app.selectedThreadId);
+    var tacit = isObj(jue.tacit) ? jue.tacit : null;
+    var l4Html = l4GateCardHtml(gate, gateErr, app.selectedThreadId, tacit);
     return `${heroHtml}
       ${l4Html}
       <div class="faculty-grid">${yiHtml}${naoHtml}${jueHtml}${shiHtml}${woHtml}</div>
@@ -6888,6 +7206,7 @@ body.drawer-open { overflow: hidden; }
       case 'persona-cancel-edit': cancelPersonaEdit(el); break;
       case 'world-preset': applyWorldPreset(el.dataset.intent || 'look', el.dataset.target || '', el.dataset.params || '{}'); break;
       case 'world-refresh': await refreshActive({ silent: false }); break;
+      case 'phone-refresh': await refreshActive({ silent: false }); break;
       case 'action-open': openActionDetail(el.dataset.id); break;
       case 'actions-reset': {
         var at = $('#actions-thread'); if (at) at.value = '';

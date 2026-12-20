@@ -284,9 +284,9 @@ json PersonHub::context_impl_locked(const json& body, bool ensure_thread) {
                         : (looks_roleplay(text) || (role.is_object() && !jstr(role, "name", "").empty()));
     std::vector<std::string> cues = extract_cues(text, jstrs(body, "cues"));
     json history = json::array();
-    if (thread.is_object()) history = history_from_thread(thread_id, roleplay);
+    if (thread.is_object()) history = history_from_thread(thread_id, roleplay || !cfg_.strict_roleplay_isolation);
     if (history.empty() && body.contains("history") && body["history"].is_array()) history = body["history"];
-    bool allow_roleplay = roleplay || jbool(body, "allow_roleplay", false);
+    bool allow_roleplay = roleplay || jbool(body, "allow_roleplay", false) || !cfg_.strict_roleplay_isolation;
     bool allow_cross = jbool(body, "allow_cross_thread", false);
     GateOptions go;
     go.thread_id = thread_id;
@@ -305,7 +305,7 @@ json PersonHub::context_impl_locked(const json& body, bool ensure_thread) {
     json roles = persona_.persistent_roles(true);
     json links = json::array();
     if (!thread_id.empty()) for (const auto& l : threads_.links(thread_id)) links.push_back(l);
-    json l4 = worker_.l4_heuristic(text, search["items"], ss, world, gate_state);
+    json l4 = worker_.l4_heuristic(text, search["items"], ss, world, gate_state, proj);
 
     PromptInput pi;
     pi.user_text = text;
@@ -319,6 +319,7 @@ json PersonHub::context_impl_locked(const json& body, bool ensure_thread) {
     pi.persona = proj;
     pi.persistent_roles = roles;
     pi.world = world;
+    pi.phone = phone_prompt_locked(thread_id);
     pi.self_state = ss;
     pi.memory_search = search;
     pi.l4 = l4;
@@ -349,6 +350,7 @@ json PersonHub::context_impl_locked(const json& body, bool ensure_thread) {
                 {"memory_search", search},
                 {"l4_gate", gate_state},
                 {"l4", l4},
+                {"phone", pi.phone},
                 {"self_state", ss},
                 {"warnings", warnings}};
 }
@@ -436,8 +438,18 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
     }
     bool roleplay = p.has_roleplay ? p.roleplay : (looks_roleplay(p.text) || (role.is_object() && !jstr(role, "name", "").empty()));
 
+    // Device gating: if the phone is already in hand, any queued external messages
+    // are delivered before history/prompt so this turn can see them. When the
+    // phone is not held, external messages stay queued on the phone and invisible.
+    if (phone_held_locked()) {
+        json delivered = phone_deliver_pending_locked("chat_start");
+        for (const auto& e : delivered.value("event_ids", json::array())) {
+            if (e.is_string()) event_ids.push_back(e.get<std::string>());
+        }
+    }
+
     std::vector<std::string> cues = extract_cues(p.text, p.cues);
-    json history = history_from_thread(tid, roleplay);
+    json history = history_from_thread(tid, roleplay || !cfg_.strict_roleplay_isolation);
     if (history.empty() && p.external_history.is_array() && !p.external_history.empty()) history = p.external_history;
 
     EventInput ue;
@@ -448,11 +460,16 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
     ue.roleplay = roleplay;
     ue.payload = {{"text", p.text}, {"platform", p.platform}, {"user_id", p.user_id}, {"role", role},
                   {"cues", cues}, {"metadata", p.metadata}, {"roleplay", roleplay}};
+    if (p.metadata.is_object()) {
+        if (p.metadata.contains("source")) ue.payload["source"] = p.metadata["source"];
+        if (p.metadata.contains("phone_message_id")) ue.payload["phone_message_id"] = p.metadata["phone_message_id"];
+        if (jbool(p.metadata, "external", false)) ue.payload["external"] = true;
+    }
     json user_ev = events_.append(ue);
     event_ids.push_back(user_ev["id"]);
     std::string user_event_id = user_ev["id"];
 
-    bool allow_roleplay = roleplay || p.allow_roleplay;
+    bool allow_roleplay = roleplay || p.allow_roleplay || !cfg_.strict_roleplay_isolation;
     bool allow_cross = p.allow_cross_thread;
     GateOptions go;
     go.thread_id = tid;
@@ -488,6 +505,7 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
     pi.persona = proj;
     pi.persistent_roles = roles;
     pi.world = world;
+    pi.phone = phone_prompt_locked(tid);
     pi.self_state = ss;
     pi.memory_search = search;
     pi.l4 = l4;
@@ -537,7 +555,10 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
         std::string target = jstr(a, "target", "");
         json params = a.value("params", json::object());
         if (!params.is_object()) params = json::object();
-        json result = world_.execute(intent, target, params, tid, "Galaxy v0.1", roleplay);
+        json result = execute_action_locked(intent, target, params, tid, "Galaxy v0.1", roleplay);
+        for (const auto& e : result.value("delivered_event_ids", json::array())) {
+            if (e.is_string()) event_ids.push_back(e.get<std::string>());
+        }
         bool ok = jbool(result, "ok", false);
         std::string status = jstr(result, "status", ok ? "executed" : "failed");
         std::string error = jstr(result, "error", "");
@@ -622,6 +643,22 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
             outbox_items.push_back(item);
         } catch (const std::invalid_argument& e) {
             warnings.push_back("outbox_invalid:" + std::string(e.what()));
+        }
+    }
+    // phone_reply actions enqueue an outbox item inside the action loop; surface it
+    // in the chat response too (its outbox_enqueued event was already appended).
+    for (const auto& ar : action_results) {
+        if (!ar.is_object()) continue;
+        json eff = ar.value("effects", json::object());
+        std::string oid = jstr(eff, "outbox_id", "");
+        if (oid.empty()) continue;
+        bool seen = false;
+        for (const auto& x : outbox_ids) if (x == oid) seen = true;
+        if (seen) continue;
+        auto item = outbox_.get(oid);
+        if (item) {
+            outbox_items.push_back(*item);
+            outbox_ids.push_back(oid);
         }
     }
 
@@ -832,6 +869,7 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
                 {"summary", l4.value("summary", "")}, {"candidates", l4.value("candidates", json::array())},
                 {"job_id", l4.value("job_id", json(nullptr))}, {"ms", l4.value("ms", 0.0)},
                 {"fallback", l4.value("fallback", false)}, {"memory_gate", gate_state},
+                {"tacit", l4.value("tacit", json::object())},
                 {"event_id", l4_ev["id"]}}},
         {"memory", {{"worker", local_mem.value("worker", "heuristic")}, {"model", local_mem.value("model", json(nullptr))},
                     {"job_id", local_mem.value("job_id", json(nullptr))}, {"ms", local_mem.value("ms", 0.0)},
@@ -881,6 +919,7 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
         {"unknown_citations", unknown_citations},
         {"provider", meta},
         {"l4_gate", gate_state},
+        {"phone", phone_summary_locked("", "", 20)},
         {"local_worker", lw},
         {"prompt", prompt_resp},
         {"self_state", ss_fresh},
@@ -915,27 +954,167 @@ json PersonHub::ingress(const std::string& raw_platform, const json& body) {
     p.thread_id = tid;
     if (p.title.empty()) p.title = platform + "/" + (user_id.empty() ? "default" : user_id);
     if (p.kind.empty()) p.kind = "platform";
-    EventInput ing_ev;
-    ing_ev.topic = "ingress_received";
-    ing_ev.producer = "ingress";
-    ing_ev.thread_id = tid;
-    ing_ev.cues = extract_cues(p.text, p.cues);
-    ing_ev.payload = {{"platform", platform}, {"channel", channel}, {"user_id", user_id},
-                      {"thread_id", tid}, {"text", utf8_truncate(p.text, 500)}};
-    json ing_event = events_.append(ing_ev);
-    json res = chat_impl_locked(p);
+    bool gated = is_phone_gated_platform(platform);
+    std::string sender = bstr(body, "sender", bstr(body, "from", bstr(body, "nickname", "")));
+    if (sender.empty()) sender = user_id;
+    std::string msg_kind = bstr(body, "kind", "message");
+    if (msg_kind != "notification") msg_kind = "message";
+    std::string ext_msg_id = bstr(body, "message_id", bstr(body, "msg_id", ""));
+    std::vector<std::string> event_ids;
+    std::string phone_msg_id;
+    bool triggered = false;
+    json res = json::object();
+    std::string formatted_text = p.text;
+
+    if (gated) {
+        // External platform message: land on the phone first. It is NOT a direct
+        // user turn and does NOT trigger the AI until the AI holds the phone.
+        if (!threads_.get(tid)) {
+            auto th = ensure_thread_locked(tid, "platform", p.title);
+            EventInput te;
+            te.topic = "thread_created";
+            te.producer = "hub";
+            te.thread_id = tid;
+            te.payload = {{"thread_id", tid}, {"title", th.value("title", "")}, {"kind", "platform"},
+                          {"platform", platform}, {"source", "phone"}};
+            event_ids.push_back(events_.append(te)["id"]);
+        }
+        json meta = p.metadata.is_object() ? p.metadata : json::object();
+        meta["channel"] = channel;
+        meta["user_id"] = user_id;
+        meta["sender"] = sender;
+        json msg = phone_enqueue_locked(platform, channel, sender, user_id, p.text, msg_kind, ext_msg_id, tid, meta);
+        phone_msg_id = jstr(msg, "id", "");
+        if (!phone_held_locked()) {
+            EventInput ie;
+            ie.topic = "ingress_received";
+            ie.producer = "ingress";
+            ie.thread_id = tid;
+            ie.cues = extract_cues(p.text, p.cues);
+            ie.payload = {{"platform", platform}, {"channel", channel}, {"user_id", user_id},
+                          {"thread_id", tid}, {"text", utf8_truncate(p.text, 500)},
+                          {"queued", true}, {"triggered", false}, {"gated", "phone"},
+                          {"message_id", phone_msg_id}, {"sender", sender}, {"kind", msg_kind}};
+            json iev = events_.append(ie);
+            event_ids.push_back(iev["id"]);
+            json summary = phone_summary_locked(tid, "", 20);
+            return json{
+                {"ok", true}, {"platform", platform}, {"thread_id", tid},
+                {"queued", true}, {"triggered", false}, {"gated", "phone"},
+                {"message_id", phone_msg_id},
+                {"event_id", iev["id"]}, {"event_ids", event_ids},
+                {"reply", ""}, {"speech", ""}, {"roleplay", false},
+                {"actions", json::array()}, {"action_results", json::array()},
+                {"memory_writes", json::array()}, {"outbox", json::array()},
+                {"citations", json::array()}, {"warnings", json::array()},
+                {"provider", {{"mode", "queued"}}},
+                {"phone", summary},
+                {"note", "外部消息已落在手机上；AI 拿到手机（take phone / phone_look）后才会看到内容并触发回复。当前手机位置：" + jstr(summary, "location", "?") + "。"},
+            };
+        }
+        // Phone is held: deliver older queued messages, mark this one delivered,
+        // then let the external message trigger an AI turn.
+        json old = phone_deliver_pending_locked("ingress_trigger", phone_msg_id);
+        for (const auto& e : old.value("event_ids", json::array())) if (e.is_string()) event_ids.push_back(e.get<std::string>());
+        std::string now = now_iso();
+        db_.exec("UPDATE phone_messages SET status='delivered', delivered_at=? WHERE id=?", json::array({now, phone_msg_id}));
+        {
+            auto ph = db_.one("SELECT state_json FROM world_objects WHERE id='phone'");
+            json st = ph ? jload(jstr(*ph, "state_json", "{}"), json::object()) : json::object();
+            if (!st.is_object()) st = json::object();
+            st["screen"] = "on";
+            st["unread"] = static_cast<int>(db_.scalar_int("SELECT COUNT(*) AS n FROM phone_messages WHERE status='pending'"));
+            db_.exec("UPDATE world_objects SET state_json=?, version=version+1, updated_at=? WHERE id='phone'",
+                     json::array({jdump(st), now}));
+        }
+        EventInput de;
+        de.topic = "phone_message_delivered";
+        de.producer = "phone";
+        de.thread_id = tid;
+        de.cues = extract_cues(p.text);
+        de.payload = {{"message_id", phone_msg_id}, {"platform", platform}, {"sender", sender},
+                      {"content", utf8_truncate(p.text, 1000)}, {"kind", msg_kind}, {"thread_id", tid},
+                      {"trigger", "ingress_trigger"}, {"status", "delivered"}, {"external", true}};
+        event_ids.push_back(events_.append(de)["id"]);
+        formatted_text = "[" + platform + (sender.empty() ? "" : " " + sender) + "] " + p.text;
+        p.text = formatted_text;
+        p.metadata = meta;
+        p.metadata["phone_message_id"] = phone_msg_id;
+        p.metadata["source"] = "phone";
+        p.metadata["external"] = true;
+        p.metadata["sender"] = sender;
+        EventInput ie;
+        ie.topic = "ingress_received";
+        ie.producer = "ingress";
+        ie.thread_id = tid;
+        ie.cues = extract_cues(p.text, p.cues);
+        ie.payload = {{"platform", platform}, {"channel", channel}, {"user_id", user_id},
+                      {"thread_id", tid}, {"text", utf8_truncate(p.text, 500)},
+                      {"queued", false}, {"triggered", true}, {"gated", "phone"},
+                      {"message_id", phone_msg_id}, {"sender", sender}, {"kind", msg_kind}};
+        event_ids.push_back(events_.append(ie)["id"]);
+        res = chat_impl_locked(p);
+        triggered = true;
+    } else {
+        // Direct conversation channel (web/dsh/openai/cli/generic): immediate turn.
+        EventInput ing_ev;
+        ing_ev.topic = "ingress_received";
+        ing_ev.producer = "ingress";
+        ing_ev.thread_id = tid;
+        ing_ev.cues = extract_cues(p.text, p.cues);
+        ing_ev.payload = {{"platform", platform}, {"channel", channel}, {"user_id", user_id},
+                          {"thread_id", tid}, {"text", utf8_truncate(p.text, 500)},
+                          {"queued", false}, {"triggered", true}, {"gated", "direct"}};
+        json ing_event = events_.append(ing_ev);
+        event_ids.push_back(ing_event["id"]);
+        res = chat_impl_locked(p);
+        triggered = true;
+    }
 
     bool auto_deliver = jbool(body, "auto_deliver", false);
     bool auto_outbox = jbool(body, "auto_outbox", false) || auto_deliver;
     json outbox_items = res.value("outbox", json::array());
-    std::vector<std::string> event_ids;
-    event_ids.push_back(ing_event["id"]);
     for (const auto& e : res.value("event_ids", json::array())) if (e.is_string()) event_ids.push_back(e.get<std::string>());
     std::vector<std::string> warnings;
     for (const auto& w : res.value("warnings", json::array())) if (w.is_string()) warnings.push_back(w.get<std::string>());
+    bool model_replied = false;
+    json model_reply_oids = json::array();
+    for (const auto& ar : res.value("action_results", json::array())) {
+        if (!ar.is_object()) continue;
+        if (jstr(ar, "intent", "") == "phone_reply" && jbool(ar, "ok", false)) {
+            model_replied = true;
+            std::string oid = jstr(ar.value("effects", json::object()), "outbox_id", "");
+            if (!oid.empty()) model_reply_oids.push_back(oid);
+        }
+    }
     if (auto_outbox) {
         std::string speech = res.value("speech", "");
-        if (!speech.empty()) {
+        if (model_replied) {
+            // The model already replied via phone_reply (its outbox item is routed
+            // to the platform/sender). Do NOT duplicate its meta speech via auto_outbox.
+            if (auto_deliver) {
+                for (const auto& oid : model_reply_oids) {
+                    std::string o = oid.get<std::string>();
+                    auto item_opt = outbox_.get(o);
+                    if (!item_opt || jstr(*item_opt, "status", "") != "pending") continue;
+                    json target = item_opt->value("target", json::object());
+                    std::string ch = jstr(target, "channel", platform);
+                    json delivered = outbox_.deliver(o, true, {{"delivered_by", "ingress"}, {"platform", ch}}, "", "ingress");
+                    json act = ledger_.record("outbox", "send", ch, target, "executed",
+                                              {{"outbox_id", o}, {"receipt", delivered.value("receipt", json::object())}},
+                                              {{"channel", ch}}, tid, "ingress", false);
+                    EventInput de;
+                    de.topic = "outbox_delivered";
+                    de.producer = "ingress";
+                    de.thread_id = tid;
+                    de.payload = {{"outbox_id", o}, {"status", "sent"},
+                                  {"receipt", delivered.value("receipt", json::object())},
+                                  {"action_id", act["id"]}, {"auto", true}, {"origin", "phone_reply"}};
+                    event_ids.push_back(events_.append(de)["id"]);
+                    for (auto& x : outbox_items) if (jstr(x, "id", "") == o) x = delivered;
+                }
+            }
+        } else if (!speech.empty()) {
             json target = body.contains("outbox_target") && body["outbox_target"].is_object() ? body["outbox_target"] : json::object();
             std::string ch = jstr(target, "channel", platform);
             std::string to = jstr(target, "to", user_id.empty() ? "default" : user_id);
@@ -978,10 +1157,13 @@ json PersonHub::ingress(const std::string& raw_platform, const json& body) {
     }
     json event_ids_json = json::array();
     for (const auto& e : event_ids) event_ids_json.push_back(e);
-    return json{
+    json out = {
         {"ok", true},
         {"platform", platform},
         {"thread_id", tid},
+        {"queued", false},
+        {"triggered", triggered},
+        {"gated", gated ? "phone" : "direct"},
         {"event_id", res.value("event_id", json(nullptr))},
         {"reply", res.value("speech", "")},
         {"speech", res.value("speech", "")},
@@ -994,22 +1176,29 @@ json PersonHub::ingress(const std::string& raw_platform, const json& body) {
         {"warnings", warnings},
         {"provider", res.value("provider", json::object())},
         {"event_ids", event_ids_json},
+        {"phone", phone_summary_locked(tid, "", 20)},
     };
+    if (gated) {
+        out["message_id"] = phone_msg_id;
+        out["note"] = "手机在手上：外部消息已触发本轮 AI 回复；可用 auto_outbox/auto_deliver 或模型 phone_reply/outbox 回复。";
+    }
+    return out;
 }
 
 json PersonHub::channels() {
     std::lock_guard<std::recursive_mutex> lock(mu_);
     json channels = json::array({
-        {{"name", "web"}, {"description", "Standalone Web UI and generic HTTP clients"}},
-        {{"name", "wechat"}, {"description", "WeChat-style adapter; POST /api/ingress/wechat"}},
-        {{"name", "qq"}, {"description", "QQ-style adapter; POST /api/ingress/qq"}},
-        {{"name", "telegram"}, {"description", "Telegram adapter; POST /api/ingress/telegram"}},
-        {{"name", "discord"}, {"description", "Discord adapter; POST /api/ingress/discord"}},
-        {{"name", "slack"}, {"description", "Slack adapter; POST /api/ingress/slack"}},
-        {{"name", "phone"}, {"description", "Phone / SMS-style adapter"}},
-        {{"name", "group"}, {"description", "Group chat adapter"}},
-        {{"name", "cli"}, {"description", "CLI / script adapter"}},
-        {{"name", "generic"}, {"description", "Any custom platform using POST /api/ingress/{platform}"}},
+        {{"name", "web"}, {"gating", "direct"}, {"description", "Standalone Web UI and generic HTTP clients"}},
+        {{"name", "wechat"}, {"gating", "phone"}, {"description", "WeChat-style adapter; POST /api/ingress/wechat; messages land on the phone inbox (AI must take phone / phone_look first)"}},
+        {{"name", "qq"}, {"gating", "phone"}, {"description", "QQ adapter; POST /api/ingress/qq; phone-gated external inbox"}},
+        {{"name", "bilibili"}, {"gating", "phone"}, {"description", "Bilibili adapter; POST /api/ingress/bilibili; phone-gated external inbox"}},
+        {{"name", "telegram"}, {"gating", "phone"}, {"description", "Telegram adapter; POST /api/ingress/telegram; phone-gated external inbox"}},
+        {{"name", "discord"}, {"gating", "phone"}, {"description", "Discord adapter; POST /api/ingress/discord; phone-gated external inbox"}},
+        {{"name", "slack"}, {"gating", "phone"}, {"description", "Slack adapter; POST /api/ingress/slack; phone-gated external inbox"}},
+        {{"name", "phone"}, {"gating", "phone"}, {"description", "Phone / SMS-style adapter; phone-gated external inbox"}},
+        {{"name", "group"}, {"gating", "phone"}, {"description", "Group chat adapter; phone-gated external inbox"}},
+        {{"name", "cli"}, {"gating", "direct"}, {"description", "CLI / script adapter"}},
+        {{"name", "generic"}, {"gating", "direct"}, {"description", "Any custom direct adapter using POST /api/ingress/generic; external platforms should use their own name to get phone gating"}},
     });
     std::map<std::string, int64_t> pending;
     for (const auto& o : outbox_.list("pending", 500)) {
@@ -1214,9 +1403,15 @@ json PersonHub::dsh_prepare_impl_locked(const json& body) {
     bool roleplay = bhas(body, "roleplay")
                         ? jbool(body, "roleplay", false)
                         : (looks_roleplay(text) || (role.is_object() && !jstr(role, "name", "").empty()));
+    if (!reused && phone_held_locked()) {
+        json delivered = phone_deliver_pending_locked("dsh_prepare");
+        for (const auto& e : delivered.value("event_ids", json::array())) {
+            if (e.is_string()) event_ids.push_back(e.get<std::string>());
+        }
+    }
     std::vector<std::string> cues = extract_cues(text, jstrs(body, "cues"));
     std::string exclude_id = reused ? jstr(user_ev, "id", "") : "";
-    json history = history_from_thread(thread_id, roleplay, exclude_id);
+    json history = history_from_thread(thread_id, roleplay || !cfg_.strict_roleplay_isolation, exclude_id);
 
     std::string user_event_id;
     if (!reused) {
@@ -1257,7 +1452,7 @@ json PersonHub::dsh_prepare_impl_locked(const json& body) {
     go.text = text;
     go.cues = cues;
     go.roleplay = roleplay;
-    go.allow_roleplay = roleplay || jbool(body, "allow_roleplay", false);
+    go.allow_roleplay = roleplay || jbool(body, "allow_roleplay", false) || !cfg_.strict_roleplay_isolation;
     go.allow_cross_thread = jbool(body, "allow_cross_thread", false);
     go.persist = !reused;  // idempotent replay must not open/decay the gate twice
     json gate_res = l4_gate_.prepare(go, memory_);
@@ -1285,6 +1480,7 @@ json PersonHub::dsh_prepare_impl_locked(const json& body) {
     pi.persona = proj;
     pi.persistent_roles = roles;
     pi.world = world;
+    pi.phone = phone_prompt_locked(thread_id);
     pi.self_state = ss;
     pi.memory_search = search;
     pi.l4 = l4;
@@ -1342,6 +1538,7 @@ json PersonHub::dsh_prepare_impl_locked(const json& body) {
         {"estimated_tokens", cp.estimated_tokens},
         {"l4_gate", gate_state},
         {"l4", l4},
+        {"phone", phone_prompt_locked(thread_id)},
         {"memory_search", search},
         {"memory_writes", memory_writes},
         {"memory_skipped", memory_skipped},

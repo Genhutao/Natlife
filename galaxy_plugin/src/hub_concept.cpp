@@ -27,6 +27,7 @@ std::string event_epistemic(const json& e) {
     if (topic == "outbox_delivered") return jstr(p, "status", "") == "sent" ? "executed" : "failed";
     if (topic == "outbox_enqueued") return "pending";
     if (topic == "world_observed") return "observed";
+    if (topic == "phone_message_received" || topic == "phone_message_delivered") return "observed";
     if (topic == "memory_written" || topic == "memory_consolidated") {
         if (roleplay) return "roleplay";
         std::string src = jstr(p, "source", "user_said");
@@ -60,6 +61,14 @@ std::string event_summary(const json& e) {
         return s;
     }
     if (topic == "world_observed") return "感知：" + utf8_truncate(jstr(p, "text", ""), 90);
+    if (topic == "phone_message_received") {
+        return "手机消息待查看：" + jstr(p, "platform", "") + (jstr(p, "sender", "").empty() ? "" : " " + jstr(p, "sender", "")) +
+               "：" + utf8_truncate(jstr(p, "content", ""), 70);
+    }
+    if (topic == "phone_message_delivered") {
+        return "手机消息送达：" + jstr(p, "platform", "") + (jstr(p, "sender", "").empty() ? "" : " " + jstr(p, "sender", "")) +
+               "：" + utf8_truncate(jstr(p, "content", ""), 70);
+    }
     if (topic == "memory_written" || topic == "memory_consolidated") return "记忆：" + utf8_truncate(jstr(p, "gist", ""), 90);
     if (topic == "memory_forgotten") return "遗忘：" + jstr(p, "memory_id", "");
     if (topic == "memory_corrected") return "更正：" + utf8_truncate(jstr(p, "new_gist", ""), 80);
@@ -99,6 +108,12 @@ json event_delta(const json& e) {
     } else if (topic == "world_observed") {
         d = {{"observation_id", p.value("observation_id", json(nullptr))}, {"text", utf8_truncate(jstr(p, "text", ""), 200)},
              {"source", p.value("source", "")}, {"external", p.value("external", false)}};
+        if (p.contains("noticed")) d["noticed"] = p["noticed"];
+    } else if (topic == "phone_message_received" || topic == "phone_message_delivered") {
+        d = {{"message_id", p.value("message_id", json(nullptr))}, {"platform", p.value("platform", "")},
+             {"sender", p.value("sender", "")}, {"content", utf8_truncate(jstr(p, "content", ""), 200)},
+             {"kind", p.value("kind", "message")}, {"status", p.value("status", "")},
+             {"trigger", p.value("trigger", "")}, {"thread_id", p.value("thread_id", "")}};
     } else if (topic == "memory_written" || topic == "memory_consolidated") {
         d = {{"memory_id", p.value("memory_id", json(nullptr))}, {"kind", p.value("kind", "")},
              {"gist", utf8_truncate(jstr(p, "gist", ""), 200)}, {"source", p.value("source", "")},
@@ -198,6 +213,7 @@ json PersonHub::pulse_locked() {
         {"intuition", "觉 / 本地 Worker", "", 0},
         {"self", "识 / 自省与边界", "", 0},
         {"pulse", "脉 / 异步通信", "", 0},
+        {"phone", "手机 / 外部消息", "", 0},
         {"feedback", "反馈", "", 0},
     };
     auto bump = [&](const std::string& name, const std::string& at) {
@@ -224,6 +240,7 @@ json PersonHub::pulse_locked() {
         if (topic == "action_recorded" || topic == "world_action" || topic == "chat_completed") bump("brain", at);
         if (topic.rfind("persona_", 0) == 0 || topic == "role_promoted" || topic == "role_set" || topic == "role_cleared") bump("self", at);
         if (topic == "outbox_enqueued" || topic == "outbox_delivered" || topic == "ingress_received") bump("pulse", at);
+        if (topic.rfind("phone_", 0) == 0 || topic == "ingress_received") bump("phone", at);
         if (topic == "feedback") bump("feedback", at);
     }
     json modules = json::array();
@@ -246,6 +263,9 @@ json PersonHub::pulse_locked() {
         {"outbox", stats},
         {"pending_outbox", stats.value("pending", 0)},
         {"pending_by_channel", channels},
+        {"phone", {{"pending", db_.scalar_int("SELECT COUNT(*) AS n FROM phone_messages WHERE status='pending'")},
+                   {"delivered", db_.scalar_int("SELECT COUNT(*) AS n FROM phone_messages WHERE status='delivered'")},
+                   {"total", db_.scalar_int("SELECT COUNT(*) AS n FROM phone_messages")}}},
         {"local_jobs", db_.scalar_int("SELECT COUNT(*) AS n FROM local_jobs")},
         {"local_worker_mode", worker_.available() ? "local+fallback" : "heuristic"},
         {"async_note", "脉：各模块可独立收发；所有异步消息经 Outbox/事件日志；动作执行后由感知重新确认结果。"},
@@ -354,7 +374,7 @@ json PersonHub::self_core_locked() {
     json gate_bindings = gate_info.value("bindings", json::array());
     json gate_active = gate_info.value("active_cues", json::array());
     json l4 = worker_.l4_heuristic(last_user, search.value("items", json::array()), ss, world,
-                                   gate_state.is_object() ? gate_state : json::object());
+                                   gate_state.is_object() ? gate_state : json::object(), profile);
     json memory_items = json::array();
     for (const auto& m : memory_.list("", false, 4)) {
         memory_items.push_back({{"id", m.value("id", "")}, {"kind", m.value("kind", "")},
@@ -450,6 +470,7 @@ json PersonHub::self_core_locked() {
                                  {"provider_configured", lw.value("provider_configured", false)},
                                  {"model", lw.value("model", cfg_.local_model)}}},
                      {"candidates", l4.value("candidates", json::array())},
+                     {"tacit", l4.value("tacit", json::object())},
                      {"worker_used", l4.value("worker", "heuristic")},
                      {"memory_gate", gate_state},
                      {"gate_bindings", gate_bindings},
@@ -521,8 +542,11 @@ json PersonHub::ext_world(const json& body) {
     if (kind == "observation" || kind == "state") {
         if (text.empty()) text = kind == "state" ? "外部世界状态更新" : "外部世界观察";
         json observation = nullptr;
+        // noticed:false lets an adapter submit a raw external stimulus that only
+        // enters the AI's context after a `look` action (perception gating).
+        bool noticed = jbool(body, "noticed", true);
         if (kind == "observation") {
-            observation = world_.observe(text, thread_id, "external:" + source, jnum(body, "salience", 0.5), true);
+            observation = world_.observe(text, thread_id, "external:" + source, jnum(body, "salience", 0.5), noticed);
         }
         EventInput in;
         in.topic = "world_observed";
@@ -531,7 +555,7 @@ json PersonHub::ext_world(const json& body) {
         in.roleplay = roleplay;
         in.cues = extract_cues(text);
         in.payload = {{"text", utf8_truncate(text, 500)}, {"source", source}, {"payload", payload},
-                      {"external", true}, {"kind", kind}, {"epistemic", "observed"},
+                      {"external", true}, {"kind", kind}, {"epistemic", "observed"}, {"noticed", noticed},
                       {"observation_id", observation.is_object() ? observation.value("id", json(nullptr)) : json(nullptr)}};
         json ev = events_.append(in);
         event_ids.push_back(ev["id"]);
@@ -562,7 +586,10 @@ json PersonHub::ext_world(const json& body) {
                       {"executed_externally", true}};
             status = "executed";
         } else {
-            result = world_.execute(intent, target, params, thread_id, "ext:" + source, roleplay);
+            result = execute_action_locked(intent, target, params, thread_id, "ext:" + source, roleplay);
+            for (const auto& e : result.value("delivered_event_ids", json::array())) {
+                if (e.is_string()) event_ids.push_back(e.get<std::string>());
+            }
             ok = jbool(result, "ok", false);
             status = jstr(result, "status", ok ? "executed" : "failed");
             error = jstr(result, "error", "");
@@ -626,6 +653,8 @@ json PersonHub::extensions() {
              {"description", "DSH plugin bridge: prepare context and observe replies; see dsh-galaxy-person."}},
             {{"name", "outbox"}, {"method", "POST"}, {"path", "/api/outbox"},
              {"description", "Unified outbox for async channels; deliver with receipt."}},
+            {{"name", "phone-inbox"}, {"method", "GET"}, {"path", "/api/phone"},
+             {"description", "Phone-gated external inbox (QQ/Bilibili/WeChat/Telegram/Discord/Slack/SMS/group...): external ingress messages land here and become visible/trigger only after take phone / phone_look; reply via phone_reply/outbox."}},
         })},
         {"notes", "The plugin body is standalone C++; DSH is a thin adapter. Concept-map faculties (忆/脑/觉/识/我) are projections over the same hub, not separate agents."},
     };

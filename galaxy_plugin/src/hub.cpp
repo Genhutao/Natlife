@@ -559,16 +559,6 @@ json PersonHub::feedback(const json& body) {
              json::array({fid, thread_id.empty() ? json(nullptr) : json(thread_id), nullptr,
                           utf8_truncate(query, 1000), utf8_truncate(output, 4000),
                           target.empty() ? json(nullptr) : json(target), verified ? 1 : 0, now}));
-    EventInput in;
-    in.topic = "feedback";
-    in.producer = "user";
-    in.thread_id = thread_id;
-    in.payload = {{"feedback_id", fid}, {"query", query}, {"output", output}, {"target", target},
-                  {"verified", verified}, {"rating", body.value("rating", json(nullptr))},
-                  {"text", body_str(body, "text", "")}};
-    json ev = events_.append(in);
-    db_.exec("UPDATE feedback SET event_id=? WHERE id=?", json::array({ev["id"], fid}));
-
     json adjustments = json::array();
     std::vector<std::string> warnings;
     json raw_adj = body.contains("adjustments") && body["adjustments"].is_array() ? body["adjustments"] : json::array();
@@ -645,6 +635,18 @@ json PersonHub::feedback(const json& body) {
             warnings.push_back(std::string("relationship_invalid:") + e.what());
         }
     }
+    // Append the feedback event after adjustments/relationship so the event
+    // payload (and the joined feedback list) carries the full feedback detail.
+    EventInput in;
+    in.topic = "feedback";
+    in.producer = "user";
+    in.thread_id = thread_id;
+    in.payload = {{"feedback_id", fid}, {"query", query}, {"output", output}, {"target", target},
+                  {"verified", verified}, {"rating", body.value("rating", json(nullptr))},
+                  {"text", body_str(body, "text", "")}, {"adjustments", adjustments},
+                  {"relationship", relationship}, {"warnings", warnings}};
+    json ev = events_.append(in);
+    db_.exec("UPDATE feedback SET event_id=? WHERE id=?", json::array({ev["id"], fid}));
     json result = {{"ok", true}, {"feedback_id", fid}, {"event_id", ev["id"]},
                    {"adjustments", adjustments}, {"relationship", relationship}, {"warnings", warnings}};
     return result;
@@ -654,10 +656,21 @@ json PersonHub::feedback_list(int limit) {
     std::lock_guard<std::recursive_mutex> lock(mu_);
     if (limit <= 0) limit = 50;
     if (limit > 500) limit = 500;
-    auto rows = db_.query("SELECT * FROM feedback ORDER BY rowid DESC LIMIT ?", json::array({limit}));
+    // Join the feedback event payload so list rows carry rating/text/adjustments/
+    // relationship/warnings (the feedback table itself only stores the core row).
+    auto rows = db_.query("SELECT f.*, e.payload_json AS _event_payload FROM feedback f "
+                          "LEFT JOIN events e ON e.id = f.event_id ORDER BY f.rowid DESC LIMIT ?",
+                          json::array({limit}));
     json arr = json::array();
     for (auto r : rows) {
+        json payload = jload(jstr(r, "_event_payload", "{}"), json::object());
+        r.erase("_event_payload");
         r["verified"] = jbool(r, "verified", true);
+        r["rating"] = payload.value("rating", json(nullptr));
+        r["text"] = payload.value("text", "");
+        r["adjustments"] = payload.value("adjustments", json::array());
+        r["relationship"] = payload.value("relationship", json::object());
+        r["warnings"] = payload.value("warnings", json::array());
         arr.push_back(r);
     }
     return json{{"ok", true}, {"items", arr}, {"count", arr.size()}};
@@ -671,6 +684,7 @@ json PersonHub::world() {
     std::lock_guard<std::recursive_mutex> lock(mu_);
     json w = world_.look("room", true);
     w["self_state"] = ledger_.self_state("", 8);
+    w["phone"] = phone_summary_locked("", "", 30);
     w["ok"] = true;
     return w;
 }
@@ -689,7 +703,7 @@ json PersonHub::world_act(const json& body) {
     std::string thread_id = body_str(body, "thread_id", "");
     bool roleplay = jbool(body, "roleplay", false);
     std::string actor = body_str(body, "actor", "Galaxy v0.1");
-    json result = world_.execute(intent, target, params, thread_id, actor, roleplay);
+    json result = execute_action_locked(intent, target, params, thread_id, actor, roleplay);
     bool ok = jbool(result, "ok", false);
     std::string status = jstr(result, "status", ok ? "executed" : "failed");
     std::string error = jstr(result, "error", "");
@@ -723,6 +737,9 @@ json PersonHub::world_act(const json& body) {
     out["action_id"] = action["id"];
     out["action"] = action;
     out["event_id"] = ev["id"];
+    if (result.contains("delivered_event_ids")) out["delivered_event_ids"] = result["delivered_event_ids"];
+    if (result.contains("delivered")) out["delivered"] = result["delivered"];
+    out["phone"] = phone_summary_locked(thread_id, "", 20);
     out["self_state"] = ledger_.self_state(thread_id, cfg_.action_limit);
     return out;
 }

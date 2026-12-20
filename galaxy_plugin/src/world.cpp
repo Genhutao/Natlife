@@ -136,9 +136,23 @@ WorldStore::Validation WorldStore::validate_action(const std::string& raw_intent
     std::string intent = lower_trim(raw_intent);
     std::string target = trim(raw_target);
     json params = raw_params.is_object() ? raw_params : json::object();
-    if (intent == "look" || intent == "phone_look" || intent == "rest" || intent == "clean") {
+    if (intent == "look" || intent == "rest" || intent == "clean") {
         v.ok = true;
         v.clean = {{"intent", intent}, {"target", target}, {"params", params}};
+        return v;
+    }
+    if (intent == "phone_look") {
+        auto phone = get_object("phone");
+        if (!phone) {
+            v.error = "phone not found";
+            return v;
+        }
+        if (phone->value("location", "") != "held") {
+            v.error = "phone is not held; take the phone first";
+            return v;
+        }
+        v.ok = true;
+        v.clean = {{"intent", "phone_look"}, {"target", "phone"}};
         return v;
     }
     if (intent == "take" || intent == "pick") {
@@ -259,13 +273,18 @@ WorldStore::Validation WorldStore::validate_action(const std::string& raw_intent
         return v;
     }
     if (intent == "phone_reply") {
-        if (!get_object("phone")) {
+        auto phone = get_object("phone");
+        if (!phone) {
             v.error = "phone not found";
             return v;
         }
         std::string text = trim(jstr(params, "content", jstr(params, "text", "")));
         if (text.empty()) {
             v.error = "phone_reply requires content";
+            return v;
+        }
+        if (phone->value("location", "") != "held") {
+            v.error = "phone is not held; take the phone first";
             return v;
         }
         v.ok = true;
@@ -388,6 +407,13 @@ json WorldStore::execute(const std::string& raw_intent, const std::string& raw_t
             if (jstr(v.clean, "source", "fridge") == "fridge") effects["removed_from_fridge"] = "fridge_fish_01";
             else effects["from_pot"] = true;
             observation = "锅里炖上了鱼，厨房飘出香味";
+        } else if (intent == "look") {
+            // Looking around makes previously unnoticed external observations
+            // part of the AI's noticed world (perception gating).
+            int unnoted = static_cast<int>(db.scalar_int("SELECT COUNT(*) AS n FROM world_observations WHERE scene_id='room' AND noticed=0"));
+            db.exec("UPDATE world_observations SET noticed=1 WHERE scene_id='room' AND noticed=0");
+            effects = {{"looked", true}, {"noticed_observations", unnoted}};
+            observation = unnoted > 0 ? "环顾四周，注意到了之前没留意的动静" : "环顾四周，房间里一切如常";
         } else if (intent == "clean") {
             auto pot = get_object("pot");
             json state = pot ? pot->value("state", json::object()) : json::object();
@@ -534,8 +560,10 @@ json Outbox::deliver(const std::string& id, bool success, const json& receipt, c
         return out;
     }
     std::string now = now_iso();
-    std::string status = success ? "sent" : "failed";
     int retry = static_cast<int>(jint(*row, "retry_count", 0)) + (success ? 0 : 1);
+    // Five failed deliveries move the item to the dead-letter state; it then
+    // behaves as final (like sent) so adapters stop retrying.
+    std::string status = success ? "sent" : (retry >= 5 ? "dead" : "failed");
     db.exec("UPDATE outbox SET status=?, sent_at=?, receipt_json=?, retry_count=?, error=? WHERE id=?",
             json::array({status, success ? json(now) : json(nullptr), jdump(receipt), retry,
                          error.empty() ? json(nullptr) : json(error), id}));

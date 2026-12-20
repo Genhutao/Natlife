@@ -30,6 +30,8 @@ adapters can call the API directly.
 `thread_created`, `thread_linked`, `thread_renamed`, `role_set`, `role_cleared`, `user_message`,
 `prompt_compiled`, `local_worker_job`, `world_action`, `world_observed` (emitted for each executed
 non-roleplay world action with a non-empty observation; payload `{action_id,intent,target,observation,source}`),
+`phone_message_received` (external message landed on the phone inbox, not yet visible to AI),
+`phone_message_delivered` (message revealed/delivered after `take phone`/`phone_look` or held ingress),
 `memory_written`,
 `memory_forgotten`, `memory_corrected`, `memory_consolidated`, `outbox_enqueued`,
 `outbox_delivered`, `persona_proposed`, `persona_updated`, `persona_confirmed`,
@@ -39,7 +41,7 @@ Event categories for `GET /api/events?category=`:
 - `conversation`: user_message, assistant_message, thread_created, thread_renamed, thread_linked, role_set, role_cleared, prompt_compiled, chat_completed, ingress_received, dsh_prepare, dsh_observe
 - `persona`: persona_proposed, persona_updated, persona_confirmed, persona_rejected, persona_rollback, role_promoted
 - `memory`: memory_written, memory_forgotten, memory_corrected, memory_consolidated
-- `world`: world_action, world_observed
+- `world`: world_action, world_observed, phone_message_received, phone_message_delivered
 - `actions`: action_recorded
 - `outbox`: outbox_enqueued, outbox_delivered
 - `local`: local_worker_job
@@ -134,6 +136,9 @@ succeeds with `effects:{location:"desk", from_put:true}` and `observation:"把�
 ### Health / config / state
 - `GET /health` → `{ok:true,name:"galaxy-person",version:"1.0.0",time,upstream:{configured,mode,model,base_url},local_worker:{enabled,provider_configured,mode,model},threads,events}`
 - `GET /api/config` → public config (secrets masked): `{ok:true, version, home, db_path, host, port, upstream:{base_url,model,api_key_set,timeout,temperature,max_tokens}, local:{enabled,base_url,model,api_key_set,timeout}, main_provider, kb:{enabled,url}, max_history_turns, max_history_chars, memory_limit, action_limit, prompt_max_chars, auto_consolidate, strict_roleplay_isolation, api_key_set}`
+  - `strict_roleplay_isolation` (default `true`, env `GALAXY_PLUGIN_STRICT_ROLEPLAY_ISOLATION`): when `false`, roleplay memories and roleplay history participate in normal retrieval/history (explicit opt-out); default keeps them isolated.
+  - `auto_consolidate` (default `false`, env `GALAXY_PLUGIN_AUTO_CONSOLIDATE`): **reserved** for a future automatic consolidation policy; currently consolidation is explicit via `POST /api/memory/consolidate` (the flag does not auto-write).
+  - `kb` (`enabled:false` by default, env `GALAXY_KB_ENABLED`/`GALAXY_KB_URL`/`GALAXY_KB_TIMEOUT`): **reserved external knowledge-base hook** (kbmem/8765 in the architecture plan); no KB retrieval is wired into prompts yet, so enabling it does not affect chat.
 - `GET /api/state` →
 ```json
 {"ok":true,"version":"1.0.0","time":"...",
@@ -180,18 +185,21 @@ default (`auto|upstream|local|mock`).
 
 ### Feedback
 - `POST /api/feedback` `{thread_id?,query?,output?,target?,verified?,rating?,text?,adjustments?:[{group,field,value,reason?,mode?}],relationship?:{person?,closeness?,trust?,abandonment_sensitivity?},evidence?}` → `{ok:true,feedback_id,event_id,adjustments:[...],relationship:{...},warnings:[]}`. Records a feedback row + event; applies adjustments via persona update mode `feedback` (core still proposes), relationship via update_relationship.
-- `GET /api/feedback?limit=50` → `{ok:true,items:[...],count}`.
+- `GET /api/feedback?limit=50` → `{ok:true,items:[...],count}`. Each row joins the `feedback` event payload, so it carries `rating`, `text`, `adjustments`, `relationship`, `warnings` in addition to the core row (`id,thread_id,event_id,query,output,target,verified,created_at`).
 
 ### World / actions / outbox
-- `GET /api/world` → `{ok:true,scene,objects,containers,observations,ticks,self_state}`
-- `POST /api/world/act` `{intent,target?,params?,thread_id?,roleplay?:false,actor?}` → `{ok,status,simulated?,roleplay?,intent,target,effects,observation?,error?,action_id,action,event_id,self_state}`. Domain failure returns HTTP 200 with `ok:false,status:"failed",error`. Missing intent → 400.
+- `GET /api/world` → `{ok:true,scene,objects,containers,observations,ticks,self_state,phone}`. `phone` is the phone-gated inbox summary (see below).
+- `GET /api/phone?thread_id=&status=&limit=50` → `{ok:true,location:"desk|held",held,state:{screen,unread,last_reply?},unread,pending,unanswered,messages:[{id:"pmsg_...",thread_id,platform,channel,sender,user_id,content,kind:"message|notification",status:"pending|delivered|replied",external_message_id?,received_at,delivered_at?,replied_at?,reply_outbox_id?,meta,event_id?,user_event_id?,delivered_event_id?}],total,note}`. External platform messages (QQ/Bilibili/WeChat/Telegram/Discord/Slack/SMS/group/…) land here first; the AI only sees them / triggers on them after it has the phone (`take phone` / `phone_look`).
+- `POST /api/world/act` `{intent,target?,params?,thread_id?,roleplay?:false,actor?}` → `{ok,status,simulated?,roleplay?,intent,target,effects,observation?,error?,action_id,action,event_id,self_state,phone?,delivered?,delivered_event_ids?}`. Domain failure returns HTTP 200 with `ok:false,status:"failed",error`. Missing intent → 400.
+  Phone actions: `take phone` moves it to `held`, sets `screen:"on"`, delivers pending external messages (`effects.delivered`, `effects.message_ids`; observation `拿到了手机，屏幕亮起：有 N 条新消息` or `…没有新消息`). `phone_look` and `phone_reply` require the phone **in hand** (`ok:false,error:"phone is not held; take the phone first"` otherwise); `phone_look` lists delivered/unanswered messages; `phone_reply` (`params.content`, optional `params.message_id`, `channel`, `to`) enqueues an Outbox reply to the message's platform/sender (`effects:{reply_queued,content,outbox_id,channel,to,platform,message_id?}`, observation `在手机上回复 …`), marks the message `replied`, sets `screen:"chat"`/`last_reply`. `put phone {container:"desk"}` (or `move phone`) puts it back: `effects.screen:"home"`, observation `把手机放回了书桌，屏幕熄了`; external messages then queue again.
+  `look` marks unnoted external observations as noticed (`effects:{looked:true,noticed_observations:N}`; observation `环顾四周…`); only noticed observations enter the prompt world section. External observation with `noticed:false` stays out of the AI context until `look`.
 - `GET /api/actions?thread_id=&limit=50` → `{ok:true,actions:[...newest first...],count,self_state}`
 - `GET /api/actions/self-state?thread_id=&limit=8` → `{ok:true,did,pending,failed,pending_outbox,summary}`
 - `POST /api/actions` `{kind?,intent?,target?,params?,status?,result?,effect?,thread_id?,roleplay?,error?,evidence?,idempotency_key?}` → `{ok:true,action,event_id}` (records arbitrary tool/autonomous action; status default executed).
 - `GET /api/outbox?status=&limit=50` → `{ok:true,items:[...],count,by_status:{pending,sent,failed,dead}}`
 - `POST /api/outbox` `{channel,to?,content,kind?,thread_id?,target?,idempotency_key?,evidence?}` → `{ok:true,item,event_id}`; 400 missing content/channel.
 - `GET /api/outbox/{id}` → `{ok:true,item}`; 404.
-- `POST /api/outbox/{id}/deliver` `{success?:true,receipt?,error?,actor?}` → `{ok:<success>,already_final?,item,action?,event_id?}`. `ok` reflects delivery success; already final returns `{ok:true,already_final:true,item}`.
+- `POST /api/outbox/{id}/deliver` `{success?:true,receipt?,error?,actor?}` → `{ok:<success>,already_final?,item,action?,event_id?}`. `ok` reflects delivery success; already final returns `{ok:true,already_final:true,item}`. Five failed deliveries move the item to `status:"dead"` (dead-letter; final like `sent`, further deliveries return `already_final`); `by_status.dead` counts them.
 
 ### Memory
 - `GET /api/memory?thread_id=&limit=100&include_deleted=false&kind=` → `{ok:true,items:[...newest first...],count}`. With `thread_id`, returns that thread + global (`thread_id IS NULL`) rows.
@@ -287,22 +295,17 @@ default (`auto|upstream|local|mock`).
   consumed in order by the mock provider (used by tests).
 
 ### Platform ingress / channels
-- `POST /api/ingress/{platform}` (platform is any URL-safe name: `generic`, `wechat`, `qq`,
-  `telegram`, `discord`, `slack`, `cli`, `web`, ...). Body:
-```json
-{"text":"...","user_id":"alice","channel":"room-1","thread_id":"optional",
- "roleplay":false,"role":{...},"cues":[],"metadata":{},
- "auto_outbox":false,"auto_deliver":false,"outbox_target":{"channel":"wechat","to":"alice"},
- "provider":"auto","title":"optional"}
-```
-  Without `thread_id`, thread id is deterministic from platform+channel+user_id, so a platform
-  user keeps one continuous thread across turns. `auto_outbox:true` enqueues the speech to the
-  outbox; `auto_deliver:true` also marks it sent with a receipt (the platform adapter is
-  responsible for actual transport; the hub records the delivery).
-  Response: `{ok:true,platform,thread_id,event_id,reply,speech,roleplay,actions,action_results,
-  memory_writes,outbox,citations,warnings,provider}` — **no** `internal_notes` or prompt.
-- `POST /api/channels/{channel}` → alias of ingress with `platform=channel` (body `platform` ignored).
-- `GET /api/channels` → `{ok:true,channels:[{name,description}],ingress_endpoint:"/api/ingress/{platform}",pending_outbox:[{channel,count}]}`.
+- `POST /api/ingress/{platform}` (platform is any URL-safe name). **Two gating modes:**
+  - **Direct conversation channels** (`web`, `dsh`, `openai`, `cli`, `generic`, `api`, `test`, `system`, `internal`, `local`, `debug`, `mock`, `playground`): immediate turn, as before.
+  - **Phone-gated external platforms** (everything else, e.g. `qq`, `bilibili`, `wechat`, `weixin`, `telegram`, `discord`, `slack`, `phone`, `sms`, `group`, `whatsapp`, `email`, `weibo`, `douyin`, `xiaohongshu`, `kook`, `feishu`, `dingtalk`, `line`, `messenger`, `instagram`, `twitter`, `x`, `matrix`, `irc`, `teams`, …): messages land on the **phone inbox** first and do **not** become `user_message` / trigger the AI while the phone is not in the AI's hand.
+    * **Phone NOT held** (default: phone on desk): returns `{ok:true,platform,thread_id,queued:true,triggered:false,gated:"phone",message_id:"pmsg_...",event_id,event_ids,reply:"",speech:"",roleplay:false,actions:[],action_results:[],memory_writes:[],outbox:[],citations:[],warnings:[],provider:{mode:"queued"},phone:{...},note}`. Events: `ingress_received` (`queued:true`) + `phone_message_received`; thread is created (deterministic `thr_<platform>_<hash(channel|user_id)>`) but no AI turn/provider call occurs. `auto_outbox`/`auto_deliver` have nothing to send yet.
+    * **Phone held** (`take phone` already executed): older pending messages are delivered, this message is marked delivered, then an AI turn is triggered: `{ok:true,...,queued:false,triggered:true,gated:"phone",message_id,reply,speech,...,event_id,...}`; user message text is formatted `[platform sender] content` with `source:"phone"`, `external:true`, `phone_message_id`; events `phone_message_delivered` + `ingress_received(triggered:true)` + chat events.
+    * `auto_outbox:true` enqueues the reply speech to `{channel:platform,to:user_id}`; `auto_deliver:true` also marks it sent with receipt. **If the model already replied via a `phone_reply` action, auto_outbox does not duplicate its meta speech**: the `phone_reply` outbox item is the one surfaced/delivered (`auto_deliver` marks that item sent).
+  - Body: `{"text":"...","user_id":"alice","sender":"昵称","channel":"room-1","thread_id":"optional","message_id":"external-id","kind":"message|notification","roleplay":false,"role":{...},"cues":[],"metadata":{},"auto_outbox":false,"auto_deliver":false,"outbox_target":{"channel":"qq","to":"alice"},"provider":"auto","title":"optional"}`. `sender` defaults to `user_id`; `kind:"notification"` marks non-reply notifications (same inbox/gating; user_message prefix `[platform sender 通知]`).
+  - Response (triggered/direct): `{ok:true,platform,thread_id,queued:false,triggered:true,gated:"direct|phone",event_id,reply,speech,roleplay,actions,action_results,memory_writes,outbox,citations,warnings,provider,event_ids,phone}` — **no** `internal_notes` or prompt. Queued response is described above.
+- `POST /api/channels/{channel}` → alias of ingress with `platform=channel` (body `platform` ignored); external channel names (wechat/qq/bilibili/discord/telegram/slack/phone/group/…) are phone-gated, `generic` is direct.
+- `GET /api/channels` → `{ok:true,channels:[{name,gating:"direct"|"phone",description}],ingress_endpoint:"/api/ingress/{platform}",pending_outbox:[{channel,count}]}`.
+- Typical external adapter loop: deliver inbound platform message to `/api/ingress/{platform}` → if `queued`, it waits on the phone; when the AI takes/looks at the phone it is delivered and can be answered with `phone_reply` (Outbox item) → adapter polls `/api/outbox?status=pending` and calls `/api/outbox/{id}/deliver` with the real transport receipt. If the phone is already held, ingress triggers the AI immediately and the reply/outbox comes back in the same response.
 
 ### DSH bridge endpoints
 - `POST /api/dsh/prepare` `{thread_id,text,user_id?,session_id?,event_id?,roleplay?,cues?,idempotency_key?,platform?:"dsh",title?}`:
@@ -341,6 +344,8 @@ gate and decays bindings. Cues are the shared seed: cue heat (repeated cues, con
 recency) feeds the gate, hot cues can surface memories as background influence, and bindings record
 `via_cues`. Low-power turns never force citations; `citations` only list memories actually relied on.
 
+**Tacit interaction (默契交互)**: L4 does not only hand the main text flow explicit motives to filter. `l4.tacit` attaches a few non-directive **imagery / feelings / associations** derived from the current vague intent + cues + bound memories, e.g. `{"mode":"low_power|high_power","associations":[{"text":"终末地","source":"memory:mem_x","layer":"L4","strength":0.62}],"imagery":["「终末地」的画面"],"feelings":["平静、熟悉","淡淡的、不急着说清"],"note":"潜意识贴片：只贴画面/感受/联想，不是动机指令；由表层自然接住/秒懂；对不上就忽略。"}`. The `l4` prompt section renders a `L4 潜意识贴片（默契交互；不是动机指令，也不是引用清单）` block with usage: if it naturally matches the current thread, let the thought surface as if it came by itself ("我想到了终末地"); do not explain "because L4 prompted me", do not audit/recite each item, ignore what doesn't fit. Low power = faint background; high power = clearer. Memory hints in `candidates` are reworded as `潜意识贴片…（不是动机）`; operational candidates (repair/outbox/care/continuity/drive/reply) remain. `tacit` is exposed in `/api/context` `l4.tacit`, `/api/chat` `local_worker.l4.tacit`, `/api/self-core` `core.jue.tacit`, `/api/dsh/prepare` `l4.tacit`; constraints rule 9 states the tacit rule. Heuristic derivation: association = 《title》 in gist, else matched cue, else gist fragment; imagery = `「assoc」的画面`; feelings from persona mood + gate (explicit recall/high power/intensity); if no memory matched, active cues are used unless they are generic filler. Local Worker may supply `tacit` in its JSON; heuristic fills gaps.
+
 Gate state fields: `thread_id, openness (0..1), stage ("L3-recovery"|"L4-opening"|"L4-open"|"L4-deep"),
 circuit ("low_power"|"high_power"), mode_label ("低功耗表层"|"高功耗深思"), persistence, intensity,
 gate_size (1..8), min_score, l3_quota, l4_quota, influence (0..1), continuity, overlap, topic_key,
@@ -355,8 +360,8 @@ bound_ids, updated_at`.
   `memory_search.items` are ordered `l3` then `l4`; each item carries `layer:"L3"|"L4"`,
   `binding_strength`, `bound`, `via_cues`, `influence`. `persist:false` is a read-only preview.
 - `DELETE /api/l4-gate?thread_id=` → `{ok,thread_id,reset:true}` (clears gate, bindings, cue heat).
-- `GET /api/self-core` adds `l4_gate:{state,bindings,active_cues,note}` and `core.jue.memory_gate/gate_bindings`;
-  `GET /api/state.self_core.l4_gate` mirrors it. `GET /api/chat` adds `l4_gate` + `local_worker.l4.memory_gate`;
+- `GET /api/self-core` adds `l4_gate:{state,bindings,active_cues,note}`, `core.jue.memory_gate/gate_bindings` and `core.jue.tacit`;
+  `GET /api/state.self_core.l4_gate` mirrors it. `GET /api/chat` adds `l4_gate`, `phone`, `local_worker.l4.memory_gate` and `local_worker.l4.tacit`;
   `POST /api/context` and `POST /api/dsh/prepare` add `l4_gate`; `assistant_message`/`dsh_prepare` payloads carry a gate summary.
 - Prompt: `memory` section labels `L3 恢复层` vs `L4 绑定层`, prints the gate state and says memory is a
   background influence, not a per-sentence citation requirement; `l4` section prints the gate + candidates
@@ -399,13 +404,13 @@ hook is provided for 3D/embodiment/external-world adapters.
   Modules: sense, self_core, time_river, world, memory, brain, intuition, self, pulse, feedback.
 - `GET /api/extensions` → `{ok,name,version,hooks:[{name,method,path,description,kinds?}],notes}` listing the small integration hooks.
 - `POST /api/ext/world` → small extension hook for 3D/embodiment/external-world adapters. **No built-in 3D renderer.**
-  Body: `{source?,kind:"observation|state|action",text?,payload?,thread_id?,roleplay?,salience?,intent?,target?,params?,executed?:false,effects?,observation?}`.
-  - `observation`/`state`: appends `world_observed` event (producer `ext:<source>`, external:true); observation also writes a `world_observations` row. Response `{ok:true,kind,external:true,source,thread_id,event_id,observation?,event_ids,self_state}`.
+  Body: `{source?,kind:"observation|state|action",text?,payload?,thread_id?,roleplay?,salience?,noticed?:true,intent?,target?,params?,executed?:false,effects?,observation?}`.
+  - `observation`/`state`: appends `world_observed` event (producer `ext:<source>`, external:true, `noticed`); observation also writes a `world_observations` row. `noticed:false` keeps a raw external stimulus out of the AI prompt until a `look` action marks it noticed; `noticed` defaults to `true`. Response `{ok:true,kind,external:true,source,thread_id,event_id,observation?,event_ids,self_state}`.
   - `action` with `executed:false` (default): executes through the same world validator/ledger (`mode:"execute"`), appends `world_action` (+ `world_observed` when observation non-empty), returns same fields as `/api/world/act` plus `mode/external/source/event_ids`.
   - `action` with `executed:true`: adapter reports an already-executed external action; recorded in the ledger and `world_action` with `external:true`, `mode:"report"`, without mutating the built-in room; optional observation row. Response `{ok,kind:"action",mode:"report",external:true,source,thread_id,intent,target,effects,observation,error,action_id,action,event_id,observation_row,event_ids,self_state}`.
   - Invalid kind/missing intent → 400. Unknown source is sanitized to a short id.
 
-Prompt section names (for `/api/context`, `/api/dsh/prepare`, chat prompt): `persona`, `role` (when role or roleplay), `relationship`, `self_core`, `thread_cues`, `world`, `actions`, `memory`, `l4`, `constraints`, `output_contract`, plus `extra_system` when caller system messages exist. `self_core` projects 我/忆/脑/觉/识 + emotion/values/time-river/world-model/pulse; `world` includes observed facts plus predicted branches; `actions` includes self-state and arbitration rules. All section objects carry `{name,title,text,chars,hash}` with `chars` = Unicode code points.
+Prompt section names (for `/api/context`, `/api/dsh/prepare`, chat prompt): `persona`, `role` (when role or roleplay), `relationship`, `self_core`, `thread_cues`, `world`, `phone`, `actions`, `memory`, `l4`, `constraints`, `output_contract`, plus `extra_system` when caller system messages exist. `phone` is the device-gated inbox projection: while the phone is not held it only says "手机在desk（未拿在手上）…看不到消息内容" (no message content/unread count); while held it lists delivered/replied messages and tells the model to reply via `phone_reply`/outbox. `world` masks phone unread/screen when not held and only includes `noticed` observations; `constraints` carries the device/perception gating rule. `self_core` projects 我/忆/脑/觉/识 + emotion/values/time-river/world-model/pulse; `world` includes observed facts plus predicted branches; `actions` includes self-state and arbitration rules. All section objects carry `{name,title,text,chars,hash}` with `chars` = Unicode code points.
 
 `GET /api/state` additionally includes `self_core` (same projection; compact limits).
 

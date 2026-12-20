@@ -399,7 +399,14 @@ int run_selftest() {
             wf.thread_id = tid;
             wf.category = "world";
             check(hub2.events(wf)["count"].get<int>() >= 3, "world_action events emitted for each action");
-            // internal notes hidden from ingress and v1
+            // external platform ingress is phone-gated: queued while the phone is on the desk
+            json queued_ing = hub2.ingress("qq", {{"text", "外部消息"}, {"user_id", "bob"}, {"channel", "room1"}});
+            check(jbool(queued_ing, "queued", false), "external ingress queues while phone not held");
+            check(jstr(queued_ing, "speech", "").empty(), "queued external message does not trigger AI");
+            json take_phone = hub2.world_act({{"intent", "take"}, {"target", "phone"}});
+            check(jbool(take_phone, "ok", false), "take phone");
+            check(take_phone["effects"].value("delivered", 0) >= 1, "take phone delivers queued external messages");
+            // internal notes hidden from ingress and v1 (phone is held -> triggers immediately)
             json ing = hub2.ingress("wechat", {{"text", "你是谁"}, {"user_id", "alice"}, {"channel", "room1"}, {"auto_outbox", true}});
             check(jbool(ing, "ok", false), "ingress ok");
             check(!ing.contains("internal_notes"), "ingress hides internal_notes");
@@ -526,6 +533,10 @@ int run_selftest() {
             check(ctx.contains("l4_gate") && ctx["l4_gate"].is_object(), "context exposes l4_gate");
             check(ctx["system"].get<std::string>().find("记忆入口") != std::string::npos, "prompt has memory gate section");
             check(ctx["system"].get<std::string>().find("低功耗") != std::string::npos, "prompt explains low power surface");
+            check(ctx["l4"].contains("tacit") && ctx["l4"]["tacit"].is_object(), "l4 exposes tacit imagery/feelings/associations");
+            check(ctx["system"].get<std::string>().find("默契交互") != std::string::npos, "prompt explains tacit interaction");
+            check(ctx["system"].get<std::string>().find("潜意识贴片") != std::string::npos, "prompt renders tacit block");
+            check(ctx["l4"]["tacit"].value("associations", json::array()).size() >= 1, "tacit associations derive from memories/cues");
             // Low-power candidate is only a background influence (subconscious / care), never forced.
             auto lowc = gh.l4_gate_evaluate({{"thread_id", tid}, {"text", "嗯，随便聊聊吧"}});
             check(lowc["state"].value("l4_count", 0) == 0, "casual turn stays L4 closed");

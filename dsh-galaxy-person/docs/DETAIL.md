@@ -6,36 +6,64 @@ Outbox 和事件日志由 Hub 统一保存，插件只做适配与展示。
 
 ## 功能
 
-- **19 个 `galaxy_*` 工具**：
+- **20 个 `galaxy_*` 工具**：
   - 对话/状态/动作/Outbox：`galaxy_chat`、`galaxy_state`、`galaxy_context`、
     `galaxy_actions_recent`、`galaxy_outbox_send`；
-  - 记忆/世界：`galaxy_mem_save`、`galaxy_memory_search`、`galaxy_world_look`、
-    `galaxy_world_act`；
+  - 记忆/世界：`galaxy_mem_save`、`galaxy_memory_search`、`galaxy_world_look`（含手机位置/
+    是否在手与外部消息门控：手机在手才显示收件箱消息，未拿在手上只显示排队数量并隐藏内容）、
+    `galaxy_world_act`（含手机动作：`take phone`、`phone_look`、`phone_reply`、`put phone`）；
   - 人格：`galaxy_persona_get`、`galaxy_persona_propose`、`galaxy_persona_confirm`、
     `galaxy_persona_update`、`galaxy_persona_promote_role`；
   - 概念图（自我核心/时间线/世界模型）/L4 门控/扩展钩子：`galaxy_self_core`
-    （GET `/api/self-core`，五枢 + 情绪/价值观/时间河/世界模型/脉 + **L4 记忆入口**摘要）、
+    （GET `/api/self-core`，五枢 + 情绪/价值观/时间河/世界模型/脉 + **L4 记忆入口**摘要 +
+    **L4 默契贴片**：`core.jue.tacit` 的画面/感受/联想与说明）、
     `galaxy_timeline`（GET `/api/timeline`，带认识论标签的时间线·时间河）、
     `galaxy_l4_gate`（GET `/api/l4-gate`，读取当前/指定线程的 L4 记忆入口与过思考回路：
-    回路·开放度·阶段·持续性·强度·容量·L3/L4·活跃线索热度·绑定记忆 + 说明）、
+    回路·开放度·阶段·持续性·强度·容量·L3/L4·活跃线索热度·绑定记忆 + 说明；保持只管门控，
+    不混入默契贴片）、
     `galaxy_world_model`（GET `/api/world/model`，已观察 vs 预测分支）、`galaxy_ext_world`
-    （POST `/api/ext/world`，3D/具身/外部世界适配器钩子）。
+    （POST `/api/ext/world`，3D/具身/外部世界适配器钩子）；
+  - 手机收件箱：`galaxy_phone_inbox`（GET `/api/phone`，收件箱观察视图：手机位置/是否在手、
+    屏幕、未读/待处理/待回复、消息列表 platform/sender/kind/status/content/`reply_outbox_id` +
+    门控说明与空状态；支持 `thread_id`/`status`/`limit`，省略 `thread_id` 时优先映射线程，
+    该线程无手机消息则回落全局收件箱）。
   工具只回传简洁中文文本；后端不可用时返回 `失败：...`，不会让宿主崩溃。
 - **每一步前准备**：`agent/pre-step` 取当前轮真实用户消息（优先用本轮 claim 的消息，其次回溯
   `agent.session` 的 `user/message`，过滤插件/系统注入），以
   `thr_dsh_<sha256(sessionId)[:12]>` 线程和 `dsh:<sessionId>:<seq>` 幂等键调用
   `POST /api/dsh/prepare`（约 900ms 超时）；失败时沿用旧缓存，不阻塞本轮。
 - **系统提示段**：装配提示词时注入 `【Galaxy 人格中枢】` 紧凑块（人格/自我核心/关系与情绪/
-  世界与动作/记忆证据 `[mem_id]`/**L4 记忆入口**/L4 候选/角色面具/工具契约），截断到约 2600 字，
-  不写进对话历史。其中 **【自我核心】** 来自 `/api/dsh/prepare` 的 `self_core` 段，投影
-  我/忆/脑/觉/识 + 情绪/价值观/时间河/世界模型/脉；按段名选择，不会与「关系与长期角色」或
-  角色面具混淆。五枢是同一中枢的功能投影，不是五个独立人格，也不代表意识宣称；预测与角色
-  扮演不等于事实。
+  世界与动作/**手机与外部消息**/记忆证据 `[mem_id]`/**L4 记忆入口**/**L4 默契贴片**/L4 候选/
+  角色面具/工具契约），截断到约 2600 字，不写进对话历史。其中 **【自我核心】** 来自 `/api/dsh/prepare` 的 `self_core`
+  段，投影 我/忆/脑/觉/识 + 情绪/价值观/时间河/世界模型/脉；按段名选择，不会与「关系与长期
+  角色」或角色面具混淆。五枢是同一中枢的功能投影，不是五个独立人格，也不代表意识宣称；
+  预测与角色扮演不等于事实。
+- **手机与外部消息（设备门控）**：prompt 块中的 **【手机与外部消息】** 来自 prepare 的 `phone`
+  字段（缺省时回退 `phone` 段文本）：未拿手机时只写手机位置/屏幕与门控提示（不泄露消息内容），
+  明确“**没拿手机时不要声称看到/回复外部消息**”；手机在手时列出已送达的外部消息与回复指引
+  （`phone_reply` params.content + 可选 message_id，或 outbox；不要只用 speech 假装已发送；
+  手机放回桌上后重新排队）。工具契约同步包含手机门控与 `phone_reply/outbox` 约束。
 - **L4 记忆入口（过思考回路）**：prompt 块中的 **【L4 记忆入口】** 来自 prepare 的 `l4_gate`
   （含 `local_worker.l4.memory_gate`）：当前回路（**低功耗表层** / **高功耗深思**）、开放度、
   阶段、话题持续性、强度、容量、L3/L4 计数、活跃线索热度、绑定记忆与理由；并明确写入
   “**记忆是背景影响，不是每句必引用**；多数话只走表层，高功耗深思时才逐渐绑定 L4”。
   多数话只走 L3 恢复层；切换话题入口回落并衰减；L3 恢复不等于已绑定。
+- **L4 默契贴片（默契交互）**：prompt 块中的 **【L4 默契贴片】** 来自 `prepare.l4.tacit`：
+  只贴**画面 / 感受 / 联想**（`imagery` / `feelings` / `associations`）与模式（低功耗表层 /
+  高功耗深思），不下发硬性动机。块内写明：只是潜意识贴片，不是动机、也不是引用清单；若与
+  当前话头自然对上，就像念头自己冒出来一样带出（如表层自然接住/秒懂），**不要解释“因为L4
+  提示”**，不要逐条审查或复述；对不上就忽略。`L4 候选` 块仍保留给操作性候选；记忆证据块
+  注明候选只作背景/贴片影响、不是必须引用的指令。`galaxy_self_core` 同步投影 `core.jue.tacit`
+  （画面/感受/联想 + note + 用法）；`galaxy_l4_gate` 仍只返回门控。真实模型上的“T1 记忆引用 /
+  T3 不泄露 L4 提示”验证由后端/自测完成，本插件负责原样透传与展示。
+- **手机门控（外部消息）**：外部平台入口
+  `POST /api/ingress/{qq|bilibili|wechat|telegram|discord|slack|phone|group|...}` 在手机未在手上
+  时只入队（`queued:true, triggered:false, gated:"phone"`，不触发 AI 回合）；手机在手时才送达
+  并触发 AI。直接通道（`web`/`dsh`/`openai`/`cli`/`generic`）不受影响。`take phone` 拿到手机并
+  送达排队消息；`phone_look` / `phone_reply` 需手机在手，否则失败
+  `phone is not held; take the phone first`；`phone_reply` 以 `params.content`（可带
+  `message_id`）把回复入 Outbox 发往平台/发送方；`put phone {container:"desk"}` 放回书桌并让
+  外部消息重新排队。面板与工具都按此门控展示/约束。
 - **回复写回**：监听 `assistant/message` 与 `session/event` 中的 `assistant/message` 事件，
   把助手文本以 `dsh-assistant:<sessionId>:<seq>` 幂等键发到 `POST /api/dsh/observe`（异步、不阻塞）；
   工具消息、空文本、角色扮演以外不需要的内容会跳过。同一事件两路都到达时只发一次。
@@ -52,7 +80,9 @@ Outbox 和事件日志由 Hub 统一保存，插件只做适配与展示。
   - 自我核心（概念图）：座右铭与五枢（我/忆/脑/觉/识）、情绪与注意、价值观与取舍、**L4 记忆
     入口 · 过思考回路**卡片（回路徽标 低功耗表层/高功耗深思、开放度/阶段/持续性/强度/容量/
     L3/L4/影响权重/轮次、活跃线索热度 chips、绑定记忆 gist/强度/命中/经由线索、判定理由与
-    说明）、时间线（时间河，带 epistemic 标签的最近事件）、世界模型（已观察 vs 预测分支，明确
+    说明；若 `core.jue.tacit` 存在则在卡片内加一行 **默契贴片**：画面/感受/联想 chips + note +
+    “自然接住/秒懂、不解释因为L4提示、对不上就忽略”规则，不打断现有卡片）、时间线（时间河，
+    带 epistemic 标签的最近事件）、世界模型（已观察 vs 预测分支，明确
     predicted 不是事实）、脉/异步通信模块与 Outbox 统计、扩展接口说明（`POST /api/ext/world`、
     `GET /api/extensions`；**无内置 3D 渲染器**，3D/具身适配器通过钩子接入）。
   - 对话：线程选择/新建、roleplay 开关、角色名/细节、provider 选择、发送并展示
@@ -60,6 +90,10 @@ Outbox 和事件日志由 Hub 统一保存，插件只做适配与展示。
   - 人格：9 组展示、提案确认/驳回、历史回滚、长期角色提升、提案与直接更新表单；
     确认/提升为长期角色只在用户明确点击后提交。
   - 事件：分类/topic/关键词/线程筛选，点击查看完整事件 JSON；线索可跳到相关事件。
+  - 世界：场景/物件/容器/观察 + **手机与外部消息**卡片（手机在手上/未拿在手上徽标、位置、屏幕、
+    排队/未读、待回复、收件箱列表含 status 徽标 排队/未读·已送达待回复·已回复 与 reply_outbox、
+    未拿手机时的门控提示与空状态、门控说明）；世界动作表单带手机预设按钮（拿手机 take phone、
+    看手机 phone_look、回消息 phone_reply、放回书桌 put phone），点击只填表单不直接执行。
   - 记忆：搜索、新增、纠正、遗忘；Outbox：入队、投递成功/失败；本地 Worker：
     l4/extract_memory/validate/consolidate/summarize_actions/sensitive 与作业列表。
   - 世界动作与人格/记忆/Outbox 操作都有成功/失败回执；所有不可信文本以 React 子节点渲染。
@@ -113,6 +147,15 @@ Outbox 和事件日志由 Hub 统一保存，插件只做适配与展示。
   记忆”的认知回路，不是内容审核或许可门禁；记忆入口随话题持续性与强度/线索热度渐变，
   切换话题会回落并衰减；低功耗表层下 L4 绑定不会形成，L3 恢复不等于已绑定；记忆是背景影响，
   不是每句必引用。`galaxy_l4_gate` 只读；评估/预览/重置走 `/api/l4-gate`（POST/DELETE）。
+- **L4 默契贴片不是动机指令**：`tacit` 只贴画面/感受/联想，不包含“必须去/必须说”的硬性
+  动机；插件 prompt 块显式要求“自然接住/秒懂、不解释因为L4提示、不逐条复述、对不上忽略”，
+  但这是提示层引导，不是硬性过滤；真实模型是否自然带出/是否泄露提示由后端模型与自测验证
+  （本插件只透传字段并展示）。
+- **手机门控是设备/感知门控，不是内容审核**：外部消息（QQ/Bilibili/微信/Telegram/Discord/
+  Slack/电话/群聊等）在手机未拿在手上时只排队、不触发 AI；`galaxy_world_look` 未拿手机时隐藏
+  消息内容，只给位置/排队数量与门控规则；`galaxy_phone_inbox` 是显式收件箱观察视图（手机不在
+  手上也能看到队列与门控说明），工具描述要求不要据此声称已看到/回复，需先 `take phone`/
+  `phone_look`。`phone_reply` 只入 Outbox，不直接发到平台；真实发送仍需通道适配器。
 - **无内置 3D 渲染器**：插件与面板都不渲染 3D；3D/具身/外部世界适配器通过
   `POST /api/ext/world` 接入（`GET /api/extensions` 可列出全部钩子；模型侧用
   `galaxy_ext_world`），`executed:true` 只上报已执行动作，不改变内置房间。
@@ -128,29 +171,38 @@ Outbox 和事件日志由 Hub 统一保存，插件只做适配与展示。
 - **`auth: 'required'`**：按 DSH 2.0.24-next 现行插件写法传给 `webServer.register`；该版本
   host 不解析此字段（路由鉴权由宿主/部署负责），因此代理路由的可达性取决于 DSH Web 服务器
   的监听范围（默认仅本机回环）。
-- **面板未在真实浏览器 + 已安装 DSH 中做视觉验收**；本包提供 21 项 mock 测试、语法检查、
+- **面板未在真实浏览器 + 已安装 DSH 中做视觉验收**；本包提供 22 项 mock 测试、语法检查、
   真实后端工具/自动启动冒烟与最小渲染器下的 11 个页签渲染冒烟，安装后的图标/详情页/主题
   渲染由 DSH 安装方验证。
 
 ## English summary
 
 `dsh-galaxy-person` is a thin DSH adapter over the local Galaxy Person Hub (default
-`http://127.0.0.1:18083`). It registers 19 `galaxy_*` tools — chat/state/context, memory, world,
+`http://127.0.0.1:18083`). It registers 20 `galaxy_*` tools — chat/state/context, memory, world,
 actions, persona, outbox, plus concept-map projections (`galaxy_self_core`, `galaxy_timeline`,
-`galaxy_world_model`), the L4 memory-gate reader (`galaxy_l4_gate`) and the external-world hook
-(`galaxy_ext_world`) — calls `/api/dsh/prepare` before each agent step, injects a compact
-`【Galaxy 人格中枢】` system-prompt section (≈2600 chars) including `self_core` (我/忆/脑/觉/识 +
-emotion/values/time-river/world-model/pulse) and `【L4 记忆入口】` (low-power surface /
-high-power deliberation circuit, openness, stage, persistence, intensity, gate size, L3/L4,
-active cue heat, bound memories, “记忆是背景影响，不是每句必引用”), records assistant replies
-via `/api/dsh/observe`, proxies `/api/galaxy/*` to the backend, and adds a “Galaxy 人格” sidebar
-panel with overview, 自我核心 (self-core + L4 gate card), chat, persona review/rollback/promote,
-event inspector, cues, world actions, action ledger, memory, outbox and local worker views. The
-Hub must be running or auto-started from a discovered binary (the bundle ships
-`bin/galaxy_person.exe` and defaults auto-start `--home` to `<repo>/.galaxy-person`); no safety
-gate is added; world actions are ledgered/simulated, outbox items are only delivered by a channel
-adapter, and there is **no built-in 3D renderer** (3D/embodiment adapters connect through
-`POST /api/ext/world`; list hooks with `GET /api/extensions`). The concept-map faculties are
-projections over the same Hub, not separate agents or a consciousness claim; the low/high-power
-circuit is an overthinking/memory-entry model, not a content safety gate. See `README.md` for the
-file map and test command.
+`galaxy_world_model`), the L4 memory-gate reader (`galaxy_l4_gate`), the phone inbox
+(`galaxy_phone_inbox`) and the external-world hook (`galaxy_ext_world`) — calls `/api/dsh/prepare`
+before each agent step, injects a compact `【Galaxy 人格中枢】` system-prompt section (≈2600 chars)
+including `self_core` (我/忆/脑/觉/识 + emotion/values/time-river/world-model/pulse),
+`【手机与外部消息】` (phone-gated external messages: location/gating when the phone is away;
+delivered messages + `phone_reply`/outbox guidance when held; “没拿手机时不要声称看到/回复外部
+消息”), `【L4 记忆入口】` (low-power surface / high-power deliberation circuit, openness, stage,
+persistence, intensity, gate size, L3/L4, active cue heat, bound memories, “记忆是背景影响，不是
+每句必引用”), and `【L4 默契贴片】` (tacit imagery/feelings/associations from `l4.tacit`: “只是
+贴片不是动机/引用清单；若自然对上就像念头自己冒出来一样带出，不解释‘因为L4提示’，不逐条
+复述；对不上就忽略”, never “必须去” directives; memory candidates noted as background/tacit,
+not must-cite commands), records assistant replies via `/api/dsh/observe`, proxies `/api/galaxy/*` to the
+backend, and adds a “Galaxy 人格” sidebar panel with overview, 自我核心 (self-core + L4 gate
+card), chat, persona review/rollback/promote, event inspector, cues, world actions (plus a
+手机与外部消息 card and phone action presets), action ledger, memory, outbox and local worker
+views. The Hub must be running or auto-started from a discovered binary (the bundle ships
+`bin/galaxy_person.exe` and defaults auto-start `--home` to `<repo>/.galaxy-person`); external
+platform ingress (`qq`/`bilibili`/`wechat`/`telegram`/`discord`/`slack`/`phone`/`group`…) is
+**phone-gated** (queued only until `take phone`; `phone_look`/`phone_reply` require the phone to be
+held; `put phone {container:"desk"}` re-queues), while direct `web`/`dsh`/`openai`/`cli`/`generic`
+channels are unchanged; world actions are ledgered/simulated, outbox items (including `phone_reply`
+replies) are only delivered by a channel adapter, and there is **no built-in 3D renderer**
+(3D/embodiment adapters connect through `POST /api/ext/world`; list hooks with
+`GET /api/extensions`). The concept-map faculties are projections over the same Hub, not separate
+agents or a consciousness claim; the low/high-power circuit is an overthinking/memory-entry model,
+not a content safety gate. See `README.md` for the file map and test command.

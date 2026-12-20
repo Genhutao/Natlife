@@ -15,6 +15,8 @@ These cover the design the user emphasized:
 
 from __future__ import annotations
 
+import json
+
 import pytest
 
 from galaxy_test_servers import GalaxyServer, find_free_port  # noqa: F401
@@ -195,6 +197,56 @@ def test_l4_gate_endpoint_preview_and_reset(server):
     # Unknown thread: evaluate works from scratch; missing thread_id -> 400.
     bad = c.post("/api/l4-gate", json={"text": "hi"}, expect=400)
     assert bad["ok"] is False
+
+
+def test_tacit_interaction_attaches_imagery_feelings_associations(server):
+    """L4 "默契交互": subconscious attaches imagery/feelings/associations instead of
+    explicit motives for L3 to filter; the text flow can naturally catch one
+    ("我想到了终末地")."""
+    c = server.client
+    t = c.post("/api/threads", json={"title": "默契交互"})
+    tid = t["thread"]["id"]
+    c.post("/api/memory", json={
+        "kind": "episode", "gist": "用户今天一直在玩《终末地》，有点停不下来",
+        "cues": ["终末地", "游戏", "停不下来"], "thread_id": tid,
+    })
+    ctx = c.post("/api/context", json={"text": "今天一直在玩一个游戏，有点停不下来", "thread_id": tid})
+    l4 = ctx["l4"]
+    tacit = l4["tacit"]
+    assert tacit["mode"] == "low_power"
+    assoc = [a["text"] for a in tacit["associations"]]
+    assert "终末地" in assoc, f"tacit should surface the 《终末地》 title, got {assoc}"
+    assert any("终末地" in x for x in tacit["imagery"])
+    assert tacit["feelings"], "tacit feelings should be present"
+    assert "不是动机" in tacit["note"] and "自然接住" in tacit["note"]
+    # No directive/motive wording in the tacit layer or memory hints.
+    blob = json.dumps(tacit, ensure_ascii=False)
+    for bad in ("应该", "必须", "去聊", "请说", "你需要"):
+        assert bad not in blob, f"tacit must not be a motive command; found {bad!r} in {blob}"
+    for cand in l4["candidates"]:
+        if cand["kind"] in ("memory_binding", "subconscious"):
+            assert "贴片" in cand["text"] and "应该" not in cand["text"]
+
+    sys = ctx["system"]
+    assert "L4 潜意识贴片" in sys and "默契交互" in sys
+    assert "终末地" in sys
+    assert "我想到了终末地" in sys, "prompt should illustrate natural catching, not motive filtering"
+    assert "不是“必须去做/必须说”的动机" in sys
+    assert "不要解释“因为L4提示" in sys
+    assert "默契交互" in ctx["system"] and "潜意识贴片" in sys
+
+    # A high-power continuation makes the tacit layer high_power (clearer贴片).
+    r1 = c.post("/api/chat", json={"text": "今天一直在玩一个游戏，有点停不下来", "thread_id": tid})
+    assert r1["local_worker"]["l4"]["tacit"]["associations"], "chat response should expose the tacit layer"
+    assert any("终末地" in a["text"] for a in r1["local_worker"]["l4"]["tacit"]["associations"])
+    sc = c.get("/api/self-core")
+    assert "tacit" in sc["core"]["jue"] and sc["core"]["jue"]["tacit"]["associations"]
+    c.post("/api/chat", json={"text": "我真的记得《终末地》，一直在玩，很重要", "thread_id": tid})
+    ctx2 = c.post("/api/context", json={"text": "继续说说终末地", "thread_id": tid})
+    assert ctx2["l4_gate"]["circuit"] == "high_power"
+    assert ctx2["l4"]["tacit"]["mode"] == "high_power"
+    assert "终末地" in [a["text"] for a in ctx2["l4"]["tacit"]["associations"]]
+    assert "默契贴片" in ctx2["system"] and "高功耗" in ctx2["system"]
 
 
 def test_cook_after_put_and_failed_put_do_not_mutate(server):

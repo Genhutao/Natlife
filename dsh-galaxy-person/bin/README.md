@@ -3,7 +3,9 @@
 This directory ships the rebuilt Galaxy Person Hub binary for zero-config auto-start:
 
 - Windows: `bin/galaxy_person.exe` (bundled here; rebuilt from `galaxy_plugin/`, including the
-  concept-map endpoints and the L4 memory-gate / overthinking-circuit endpoints)
+  concept-map endpoints, the L4 memory-gate / overthinking-circuit endpoints, L4 tacit
+  默契交互 fields (`l4.tacit` / `core.jue.tacit`) and the phone-gated external-message endpoints:
+  `/api/phone`, `/api/ingress/{platform}`, phone actions)
 
 Auto-start checks `bin/galaxy_person.exe` before the repository build directories, so a
 profile-installed copy of this bundle still finds a runnable Hub. Linux/macOS builds can place

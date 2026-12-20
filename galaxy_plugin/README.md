@@ -17,6 +17,8 @@
 - **本地 LLM 承担部分工作**：`LocalWorker` 可选接本地 OpenAI 兼容端点（默认 `http://127.0.0.1:18081/v1`，模型 `galaxy-v0.1`），负责 L4 候选、记忆抽取、输出校验、敏感分类、巩固、动作摘要与可选主生成；不可用时降级为启发式并留 `local_worker_fallback:<kind>` 与 job 记录。
 - **单中枢**：`PersonHub` 是唯一协调者/写者/事实源；EventLog 是事实源；persona/world/memory/actions/outbox/prompt 都是它的投影与执行环，不是平行脚本。
 - **L4 不是固定 top-k，也不是每句都引用记忆**：正常说话多数只走**低功耗表层**（low-power surface talk），潜意识冒出来的记忆只是**背景影响**；L3 恢复层由当前线索/表层关联恢复少量记忆，随着话题**持续性**、**强度**与**线索热度**上升，高功耗过思考回路才逐渐打开 L4 绑定层（`L4 绑定` 带 strength/hits/via_cues，切换话题回落并衰减）。`GET/POST/DELETE /api/l4-gate` 可查看/预览/重置；提示词明确“记忆是背景影响，不是每句必引用”，`citations` 只在确实依赖记忆时填写。详见 `docs/CONCEPT_MAP_INTEGRATION.md` §2.5。
+- **L4 默契交互（tacit interaction）**：潜意识不只下发“明确动机”让表层过滤，而是贴上一小组**画面 / 感受 / 联想**（`tacit`，非指令、非引用清单）；表层文字流自己决定接不接——若与当前话头自然对上，就像念头自己冒出来一样带出（如“我想到了终末地”），不解释“因为 L4 提示”、不逐条审查/复述，对不上就忽略。低功耗时只是淡淡背景，高功耗时更清晰；真实模型实测 T1 自然问“是《终末地》吗？”、T3 自然解释“是你自己递的线头…脑子里就顺着这个拐到《终末地》去了”。
+- **设备/感知门控（外部消息）**：QQ/Bilibili/微信/Telegram/Discord/Slack/短信/群聊等外部平台消息**不会直接注入 AI**，而是先落在手机的 `phone_messages` 收件箱（`queued:true`，不触发 AI、无 `user_message`）；AI 只有拿到手机（`take phone` 会送达未读；`phone_look` 查看）后才能看到内容/触发回复；`phone_look`/`phone_reply` 需要手机在手；回复走 `phone_reply` → Outbox（平台/发送者路由），`put phone` 放回书桌后外部消息重新排队；没拿手机时提示词不泄露内容/未读，AI 被问应说还没拿手机。直接对话渠道（web/dsh/openai/cli/generic）仍即时。外部观察可用 `noticed:false` 延迟到 `look` 才进入上下文。
 - **动作不后置**：模型输出 `actions` 后 Hub 立即执行并写入 `ActionLedger`；成功才改世界；失败、角色扮演模拟、待发 Outbox 都入账；`SelfActionState` 让下一轮知道自己做过/失败/未完成什么。
 - **长期角色/关系可写入人格**：非核心按可塑性缓慢更新；`core.identity/values/boundaries` 只生成待确认提案，确认后生效，支持审计/回滚；长期角色晋升写 `persistent_roles`，确认后激活。
 - **无通用安全/拒绝/许可门禁**：人格边界参与取舍，但不新增内容安全拒答；角色扮演支持、身份不固定；不宣称拥有意识或官方 R1 身份；不做激素/生理仿真。
@@ -32,6 +34,7 @@
 | 人格 | `src/persona.cpp` | 9 组槽位、默认 Galaxy v0.1、可塑性、提案/确认/拒绝、长期角色、历史与回滚 |
 | 记忆 | `src/memory.cpp` | 抽取/来源/epistemic/敏感拒绝/角色隔离/跨线程隔离/搜索/遗忘/更正 |
 | L4 门控 | `src/l4_gate.cpp` | 线索热度联动；L3 恢复层→L4 绑定层渐开；低/高功耗过思考回路；绑定持久化/衰减；话题切换回落；`l4_gate`/`l4_bindings`/`l4_cue_heat` |
+| 手机/外部消息 | `src/phone.cpp` | 外部平台（QQ/Bilibili/微信/Telegram/Discord/Slack/SMS/群聊…）消息先入手机 `phone_messages` 收件箱；AI 拿到手机（`take phone`/`phone_look`）后才可见/触发；`phone_reply`→Outbox；放回手机重新排队；`look` 让未注意观察入上下文 |
 | 世界/动作 | `src/world.cpp` | 房间对象与容器；动作校验/执行；ActionLedger + SelfActionState；统一 Outbox |
 | Provider/Worker | `src/providers.cpp` | WinHTTP 上游客户端；MockProvider（可脚本）；OpenAICompat；ProviderRouter 回退；LocalWorker 六类任务 |
 | 提示词 | `src/prompt.cpp` | 输出契约解析；PromptCompiler（persona/role/relationship/self_core/thread_cues/world/actions/memory/l4/constraints/output_contract/extra_system）；预算/裁剪/哈希/版本；世界模型推演 |
@@ -121,20 +124,24 @@ export GALAXY_MAIN_PROVIDER=auto   # auto|upstream|local|mock；local 可让本�
 `GALAXY_PLUGIN_HOME`、`GALAXY_PLUGIN_HOST`、`GALAXY_PLUGIN_PORT`、`GALAXY_UPSTREAM_TIMEOUT`、
 `GALAXY_UPSTREAM_TEMPERATURE`、`GALAXY_UPSTREAM_MAX_TOKENS`、`GALAXY_LOCAL_API_KEY`、
 `GALAXY_LOCAL_TIMEOUT`、`GALAXY_MAIN_PROVIDER`、`GALAXY_PLUGIN_PROMPT_MAX_CHARS`、
+`GALAXY_PLUGIN_STRICT_ROLEPLAY_ISOLATION`、`GALAXY_PLUGIN_AUTO_CONSOLIDATE`、`GALAXY_KB_*`、
 `GALAXY_MOCK_SCRIPT`、`GALAXY_PLUGIN_WEB_DIR`、`GALAXY_LOG_REQUESTS`。
+
+> 预留/未激活：`GALAXY_KB_*`（外部知识库 kbmem 接口，默认关闭，当前不注入提示词）；`GALAXY_PLUGIN_AUTO_CONSOLIDATE`（默认 false；巩固目前手动 `POST /api/memory/consolidate`）。`strict_roleplay_isolation` 已接线（false 时角色扮演记忆/历史可进入普通检索/历史，默认 true 隔离）。详见 `GALAXY_PLUGIN_CAPABILITY_AUDIT.md`。
 
 ## 5. 多平台接入面
 
 | 接入方式 | 入口 | 说明 |
 |---|---|---|
 | Web 面板 | `GET /` | 左侧栏：总览/对话/人格/事件/线索/世界/动作/记忆/Outbox/本地 Worker/设置/自我核心 |
-| 平台 ingress | `POST /api/ingress/{platform}` | wechat/qq/telegram/discord/slack/cli/generic/任意平台名；无 thread_id 时按 platform+channel+user_id 确定性建线程；`auto_outbox`/`auto_deliver` |
-| 通道别名 | `POST /api/channels/{channel}` | 同 ingress；`GET /api/channels` 列通道与待发 |
+| 平台 ingress | `POST /api/ingress/{platform}` | **外部平台**（qq/bilibili/wechat/telegram/discord/slack/phone/group/任意非直接平台名）先入手机收件箱，AI 拿到手机后才可见/触发；**直接渠道**（web/dsh/openai/cli/generic）即时；无 thread_id 时按 platform+channel+user_id 确定性建线程；`auto_outbox`/`auto_deliver`；模型已用 `phone_reply` 时 auto_outbox 不重复发 meta speech |
+| 手机收件箱 | `GET /api/phone`、`/api/world.phone` | 手机位置/held/screen/unread/pending/unanswered + `pmsg_` 消息列表；`take phone`/`phone_look`/`phone_reply`/`put phone`；`queued` 不触发 AI |
+| 通道别名 | `POST /api/channels/{channel}` | 同 ingress；`GET /api/channels` 列通道（含 `gating: direct|phone`）与待发 |
 | OpenAI 兼容代理 | `POST /v1/chat/completions`、`GET /v1/models` | 任意客户端把 base_url 指过来；支持 `messages` 历史、SSE、`galaxy` 扩展、`X-Galaxy-Thread`；`internal_notes` 不下发 |
 | DSH 桥 | `POST /api/dsh/prepare`、`POST /api/dsh/observe` | DSH 插件 pre-step 取上下文、assistant/message 写回；幂等 |
 | 3D/具身/外部世界 | `POST /api/ext/world`、`GET /api/extensions` | 小接口：上报观察/外部已执行动作，或让 Hub 执行内置世界动作；不做内置 3D |
 | 本地 Worker | `GET/POST /api/local/worker`、`/api/local/jobs` | 六类任务 + 状态/日志 |
-| 统一 Outbox | `GET/POST /api/outbox`、`POST /api/outbox/{id}/deliver` | 幂等入队、投递成功/失败/回执、重试计数 |
+| 统一 Outbox | `GET/POST /api/outbox`、`POST /api/outbox/{id}/deliver` | 幂等入队、投递成功/失败/回执、重试计数；连续 5 次失败进 `dead` 死信（final） |
 
 完整请求/响应形状见 `API.md`。所有输入/输出经 PersonHub；外部适配器不直接写数据库。
 
@@ -147,7 +154,7 @@ export GALAXY_MAIN_PROVIDER=auto   # auto|upstream|local|mock；local 可让本�
 - **人格**：9 组槽位、待确认提案确认/拒绝、历史回滚、长期角色晋升、核心提案/非核心更新。
 - **事件**：分类/主题/线程/q/limit 筛选；完整载荷、cues、evidence、状态；点击行看详情。
 - **线索**：cue 聚合与事件反查。
-- **世界**：对象/容器/观察 + 动作执行与结果；角色扮演模拟。
+- **世界**：对象/容器/观察 + 动作执行与结果；角色扮演模拟；**手机与外部消息卡**（位置/held/screen/未读/待回复、平台来源与状态、门控说明、收件箱列表）。
 - **动作**：账本、SelfActionState、失败/待发详情。
 - **记忆**：列表/搜索/添加/更正/遗忘/巩固；角色/线程隔离提示。
 - **Outbox**：入队、投递成功/失败、回执、重试。
@@ -161,8 +168,8 @@ export GALAXY_MAIN_PROVIDER=auto   # auto|upstream|local|mock；local 可让本�
 # 1) C++ 自测（隔离工作区临时 home；12 组，含 L4 门控与 cook-after-put）
 ./galaxy_plugin/build/galaxy_person.exe --selftest
 
-# 2) HTTP/API 回归（76 用例 + L4 门控 4 用例；自动启动 exe + mock 上游/本地服务）
-python -m pytest tests/test_galaxy_plugin.py tests/test_l4_gate.py -q
+# 2) HTTP/API 回归（插件 76 + L4 门控 4 + 手机门控 6 + 能力细节 6；自动启动 exe + mock 上游/本地服务）
+python -m pytest tests/test_galaxy_plugin.py tests/test_l4_gate.py tests/test_phone_gate.py tests/test_capability_details.py -q
 
 # 3) DSH 插件 mock 测试
 node --test tests/test_dsh_plugin.mjs

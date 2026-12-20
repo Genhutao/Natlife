@@ -39,6 +39,7 @@ const EXPECTED_TOOLS = [
   'galaxy_persona_promote_role',
   'galaxy_persona_propose',
   'galaxy_persona_update',
+  'galaxy_phone_inbox',
   'galaxy_self_core',
   'galaxy_state',
   'galaxy_timeline',
@@ -130,6 +131,25 @@ const L4_GATE_STATE = {
   note: '记忆入口随话题持续性与强度/线索热度逐渐打开；高/低功耗是过思考回路；多数话只走表层，记忆是背景影响。',
 }
 
+const PHONE_NOTE = '外部平台（QQ/Bilibili/微信/Telegram/Discord/Slack/短信/群聊等）的消息先落在手机上；只有 AI 拿到手机（take phone / phone_look）后才会看到内容并触发回复。phone_look/phone_reply 需要手机在手。'
+
+const PHONE_MESSAGES = [
+  { id: 'pmsg_001', platform: 'qq', channel: 'qq', sender: 'Alice', user_id: 'alice', content: '在吗？晚上一起吃饭', kind: 'message', status: 'pending', received_at: '2026-12-20T10:00:00.000Z', delivered_at: null, replied_at: null, reply_outbox_id: null, thread_id: 'thr_qq_abc' },
+  { id: 'pmsg_002', platform: 'wechat', channel: 'wechat', sender: 'Bob', user_id: 'bob', content: '群通知：明天开会', kind: 'notification', status: 'delivered', received_at: '2026-12-20T10:01:00.000Z', delivered_at: '2026-12-20T10:02:00.000Z', replied_at: null, reply_outbox_id: null, thread_id: 'thr_wechat_def' },
+  { id: 'pmsg_003', platform: 'bilibili', channel: 'bilibili', sender: 'Carol', user_id: 'carol', content: '视频更新了', kind: 'message', status: 'replied', received_at: '2026-12-20T09:00:00.000Z', delivered_at: '2026-12-20T09:01:00.000Z', replied_at: '2026-12-20T09:02:00.000Z', reply_outbox_id: 'out_reply_1', thread_id: 'thr_bilibili_ghi' },
+]
+
+const L4_TACIT = {
+  mode: 'high_power',
+  associations: [
+    { text: '清蒸', source: 'memory:mem_001', layer: 'L4', strength: 0.86 },
+    { text: '鱼', source: 'memory:mem_001', layer: 'L4', strength: 0.72 },
+  ],
+  imagery: ['「清蒸」的画面'],
+  feelings: ['平静、熟悉', '专注、有点想确认'],
+  note: '潜意识贴片：只贴画面/感受/联想，不是动机指令；由表层自然接住/秒懂；对不上就忽略。',
+}
+
 const PERSONA_GROUPS = {
   core: { identity: 'Galaxy v0.1', values: ['谨慎', '务实', '有温度'], boundaries: ['不虚构执行'] },
   temperament: { mood: 0.1, arousal: 0.4, threat_sensitivity: 0.5 },
@@ -142,17 +162,34 @@ const PERSONA_GROUPS = {
   plasticity: { core: 0.1, temperament: 0.3, expression: 0.8 },
 }
 
-function prepareResponse(body) {
+function prepareResponse(body, options = {}) {
   const threadId = body.thread_id || 'thr_prepare_default'
   const huge = String(body.text || '').includes('巨大')
   const dynamicGist = `用户提到：${shortText(body.text || '', 40)}`
   const filler = '人格与世界细节。'.repeat(400)
+  const phoneHeld = options.phoneHeld === true
+  const phoneField = phoneHeld
+    ? {
+      held: true, location: 'held', state: { screen: 'on', unread: 0 }, pending: 0, unanswered: 1,
+      messages: [PHONE_MESSAGES[1], PHONE_MESSAGES[0]],
+      note: PHONE_NOTE,
+      gating_note: '手机在手上：以下外部消息已送达；回复请用 phone_reply（params.content + 可选 message_id）或 outbox，不要只靠 speech 假装已发送。',
+    }
+    : {
+      held: false, location: 'desk', state: { screen: 'off', unread: 0 }, pending: null, unanswered: null,
+      messages: [], note: PHONE_NOTE,
+      gating_note: '手机不在手上：外部消息只在拿到手机后才可见；没拿手机时不要声称看到/回复了外部消息。',
+    }
+  const phoneSection = phoneHeld
+    ? '手机与外部消息（设备门控）：\n手机在手上（held）；屏幕=on；未读=0；待回复=1。\n手机上的外部消息（旧→新；delivered=待回复，replied=已回复，pending=未读）：\n- [pmsg_002] (wechat, from Bob, delivered, 2026-12-20T10:01:00.000Z) 群通知：明天开会\n- [pmsg_001] (qq, from Alice, delivered, 2026-12-20T10:00:00.000Z) 在吗？晚上一起吃饭\n回复外部消息：用 phone_reply（params: {content:"...", message_id?:"pmsg_..."}）或 outbox（channel=平台, to=发送方）；phone_reply 会进入 Outbox 由通道适配器投递，不要只用 speech 假装已发送。手机放回桌上后外部消息重新排队，需再次拿到手机才能看到。'
+    : '手机与外部消息（设备门控）：\n手机在desk（未拿在手上）。QQ/Bilibili/微信/Telegram/Discord/Slack/短信/群聊等外部消息只会先落在手机上；没拿到手机时你看不到消息内容，也不知道有没有新消息；不要声称看到、收到或回复了外部消息。被问到就说还没拿手机；想查看就先 take phone（拿到后可 phone_look）。'
   const selfCoreText = '脑以思，忆以承，觉以应，识以知我。\n- 我：identity=Galaxy v0.1；由 PersonHub 统一协调。\n- 忆：本轮检索到 1 条记忆证据；时间河事件数=5。\n- 脑：主模型=auto；推理参考 L4 与动作状态。\n- 觉：L4 worker=heuristic；候选=reply:回应用户。\n- 识：边界=不虚构执行；自我状态=说：你好。\n- 情绪：mood=0，arousal=0.4 → 注意较均衡。\n- 价值观：谨慎、务实；core 变更需用户确认。\n- 脉：发件箱/本地 Worker 异步收发。'
   const sections = [
     { name: 'persona', title: '人格与身份', text: huge ? `身份：Galaxy v0.1；价值观：谨慎、务实、有温度。${filler}` : '身份：Galaxy v0.1；价值观：谨慎、务实、有温度；边界：不虚构执行。' },
     { name: 'self_core', title: '自我核心（忆·脑·觉·识·我）', text: huge ? `${selfCoreText}${filler}` : selfCoreText },
     { name: 'relationship', title: '关系与情绪', text: huge ? `对用户：信任 0.6，亲近 0.5；当前情绪：平静。${filler}` : '对用户：信任 0.6，亲近 0.5；当前情绪：平静' },
     { name: 'world', title: '世界与场景', text: huge ? `场景：房间；锅在厨房；冰箱里有鱼。${filler}` : '场景：房间；锅在厨房；冰箱里有鱼' },
+    { name: 'phone', title: '手机与外部消息（设备门控）', text: huge ? `${phoneSection}${filler}` : phoneSection },
     { name: 'actions', title: '自我动作', text: '最近做了：说：你好；失败：cook:pot；待发 1 条：晚安' },
     { name: 'memory', title: '记忆证据', text: huge ? `- 用户喜欢鱼 [mem_001]\n- ${dynamicGist} [mem_dyn]\n- ${filler}` : `- 用户喜欢鱼 [mem_001]\n- ${dynamicGist} [mem_dyn]` },
     { name: 'l4', title: 'L4 候选', text: huge ? `想聊聊做饭；问问晚饭吃什么。${filler}` : '想聊聊做饭；问问晚饭吃什么' },
@@ -173,9 +210,15 @@ function prepareResponse(body) {
     hash: 'hash_abc123',
     chars: 1234,
     estimated_tokens: 300,
-    l4: { worker: 'heuristic', summary: '想聊聊做饭', candidates: [{ text: '问问晚饭吃什么', kind: 'curiosity', confidence: 0.6 }] },
+    l4: {
+      worker: 'heuristic',
+      summary: '潜意识贴片（高功耗，画面/联想，不是动机）：「用户喜欢鱼」',
+      candidates: [{ text: '问问晚饭吃什么', kind: 'curiosity', confidence: 0.6 }],
+      tacit: L4_TACIT,
+    },
     // /api/dsh/prepare returns the flat gate state; bindings are recovered from memory_search.items.
     l4_gate: { ...L4_GATE_STATE, thread_id: threadId, active_cues: L4_GATE_ACTIVE_CUES },
+    phone: phoneField,
     local_worker: { l4: { job_id: 'job_l4', worker: 'heuristic', fallback: false, memory_gate: { ...L4_GATE_STATE, thread_id: threadId, active_cues: L4_GATE_ACTIVE_CUES }, event_id: 'evt_l4' } },
     memory_search: {
       query: body.text,
@@ -301,6 +344,45 @@ function timelineFixture(url) {
 function createMockBackend() {
   const requests = []
   const state = { delayPrepareMs: 650 }
+  let phoneHeld = false
+  const phoneMessages = PHONE_MESSAGES.map((message) => ({ ...message }))
+  const phonePending = () => phoneMessages.filter((message) => message.status === 'pending').length
+  const phoneUnanswered = () => phoneMessages.filter((message) => message.status === 'delivered').length
+  const phoneSummary = ({ threadId = '', status = '', limit = 50 } = {}) => {
+    const pending = phonePending()
+    const unanswered = phoneUnanswered()
+    let messages = phoneMessages.map((message) => ({ ...message }))
+    if (threadId) messages = messages.filter((message) => message.thread_id === threadId)
+    if (status) messages = messages.filter((message) => message.status === status)
+    const max = Number(limit) > 0 ? Math.min(200, Math.trunc(Number(limit))) : 50
+    return {
+      ok: true,
+      held: phoneHeld,
+      location: phoneHeld ? 'held' : 'desk',
+      state: phoneHeld ? { screen: 'on', unread: 0 } : { screen: 'home', unread: pending },
+      unread: pending,
+      pending,
+      unanswered,
+      messages: messages.slice(0, max),
+      total: phoneMessages.length,
+      note: PHONE_NOTE,
+    }
+  }
+  const phonePrompt = () => {
+    const summary = phoneSummary()
+    if (phoneHeld) {
+      return {
+        held: true, location: 'held', state: { screen: 'on', unread: 0 }, pending: 0, unanswered: phoneUnanswered(),
+        messages: summary.messages, note: PHONE_NOTE,
+        gating_note: '手机在手上：以下外部消息已送达；回复请用 phone_reply（params.content + 可选 message_id）或 outbox，不要只靠 speech 假装已发送。',
+      }
+    }
+    return {
+      held: false, location: 'desk', state: { screen: 'off', unread: 0 }, pending: null, unanswered: null,
+      messages: [], note: PHONE_NOTE,
+      gating_note: '手机不在手上：外部消息只在拿到手机后才可见；没拿手机时不要声称看到/回复了外部消息。',
+    }
+  }
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url || '/', 'http://127.0.0.1')
     const pathname = url.pathname
@@ -343,7 +425,7 @@ function createMockBackend() {
 
     if (method === 'POST' && pathname === '/api/dsh/prepare') {
       if (String(body?.text || '').includes('慢')) await delay(state.delayPrepareMs)
-      return send(200, prepareResponse(body || {}))
+      return send(200, prepareResponse(body || {}, { phoneHeld }))
     }
 
     if (method === 'POST' && pathname === '/api/dsh/observe') {
@@ -375,9 +457,18 @@ function createMockBackend() {
 
     if (method === 'POST' && pathname === '/api/context') return send(200, contextResponse(body || {}))
 
+    if (method === 'GET' && pathname === '/api/phone') {
+      return send(200, phoneSummary({
+        threadId: url.searchParams.get('thread_id') || '',
+        status: url.searchParams.get('status') || '',
+        limit: Number(url.searchParams.get('limit') || 50),
+      }))
+    }
+
     if (method === 'GET' && pathname === '/api/world') {
       return send(200, {
         ok: true,
+        phone: phoneSummary(),
         scene: { id: 'room', name: '房间', description: '卧室、书桌与厨房一角' },
         objects: [
           { id: 'pot', type: 'object', name: '锅', location: 'kitchen', state: { clean: true, contents: [] }, visibility: 'visible' },
@@ -398,6 +489,86 @@ function createMockBackend() {
     }
 
     if (method === 'POST' && pathname === '/api/world/act') {
+      const actIntent = String(body?.intent || '')
+      const actTarget = String(body?.target || '')
+      if ((actIntent === 'take' || actIntent === 'pick') && actTarget === 'phone') {
+        for (const message of phoneMessages) {
+          if (message.status === 'pending') {
+            message.status = 'delivered'
+            message.delivered_at = '2026-12-20T10:05:00.000Z'
+          }
+        }
+        phoneHeld = true
+        const delivered = phoneMessages
+          .filter((message) => message.delivered_at === '2026-12-20T10:05:00.000Z')
+          .map((message) => ({ ...message, user_event_id: `evt_${message.id}` }))
+        return send(200, {
+          ok: true, status: 'executed', simulated: false, roleplay: body?.roleplay === true,
+          intent: 'take', target: 'phone',
+          effects: { location: 'held', screen: 'on', delivered: delivered.length, unread: 0, message_ids: delivered.map((message) => message.id) },
+          observation: delivered.length ? `拿到了手机，屏幕亮起：有 ${delivered.length} 条新消息` : '拿到了手机，屏幕亮起：没有新消息',
+          delivered, phone: phoneSummary(), action_id: 'act_take_phone', action: { id: 'act_take_phone', status: 'executed' },
+          event_id: 'evt_take_phone', self_state: SELF_STATE,
+        })
+      }
+      if ((actIntent === 'put' || actIntent === 'place') && actTarget === 'phone') {
+        phoneHeld = false
+        const pending = phonePending()
+        return send(200, {
+          ok: true, status: 'executed', simulated: false, roleplay: body?.roleplay === true,
+          intent: 'put', target: 'phone',
+          effects: { from_put: true, location: 'desk', screen: 'home', unread: pending },
+          observation: '把手机放回了书桌，屏幕熄了', phone: phoneSummary(),
+          action_id: 'act_put_phone', action: { id: 'act_put_phone', status: 'executed' },
+          event_id: 'evt_put_phone', self_state: SELF_STATE,
+        })
+      }
+      if (actIntent === 'phone_look' || actIntent === 'phone_reply') {
+        if (!phoneHeld) {
+          return send(200, {
+            ok: false, status: 'failed', simulated: false, roleplay: body?.roleplay === true,
+            intent: actIntent, target: 'phone', effects: {}, observation: '',
+            error: 'phone is not held; take the phone first', action_id: 'act_phone_fail',
+            action: { id: 'act_phone_fail', status: 'failed' }, event_id: 'evt_phone_fail', self_state: SELF_STATE,
+          })
+        }
+        if (actIntent === 'phone_look') {
+          return send(200, {
+            ok: true, status: 'executed', simulated: false, roleplay: body?.roleplay === true,
+            intent: 'phone_look', target: 'phone',
+            effects: { screen: 'on', pending: phonePending(), unanswered: phoneUnanswered() },
+            observation: `手机屏幕亮起：有 ${phonePending() + phoneUnanswered()} 条外部消息待处理`,
+            phone: phoneSummary(), action_id: 'act_phone_look', action: { id: 'act_phone_look', status: 'executed' },
+            event_id: 'evt_phone_look', self_state: SELF_STATE,
+          })
+        }
+        const content = String(body?.params?.content || body?.params?.text || '').trim()
+        if (!content) return send(400, { ok: false, error: 'phone_reply requires params.content', code: 'bad_request' })
+        const messageId = String(body?.params?.message_id || '')
+        let target = messageId ? phoneMessages.find((message) => message.id === messageId) : null
+        if (messageId && !target) return send(400, { ok: false, error: `phone message not found: ${messageId}`, code: 'bad_request' })
+        if (!target) target = phoneMessages.find((message) => message.status === 'delivered') || phoneMessages.find((message) => message.status === 'replied') || null
+        if (!target) {
+          return send(200, {
+            ok: false, status: 'failed', intent: 'phone_reply', target: 'phone', effects: {}, observation: '',
+            error: 'no phone message to reply', action_id: 'act_phone_fail', action: { id: 'act_phone_fail', status: 'failed' },
+            event_id: 'evt_phone_fail', self_state: SELF_STATE,
+          })
+        }
+        target.status = 'replied'
+        target.replied_at = '2026-12-20T10:06:00.000Z'
+        target.reply_outbox_id = 'out_reply_1'
+        return send(200, {
+          ok: true, status: 'executed', simulated: false, roleplay: body?.roleplay === true,
+          intent: 'phone_reply', target: 'phone',
+          effects: { reply_queued: true, message_id: target.id, outbox_id: 'out_reply_1', channel: target.platform, platform: target.platform, to: target.user_id, content },
+          observation: `在手机上回复 ${target.platform} ${target.sender}：${content}`,
+          outbox: { id: 'out_reply_1', target: { channel: target.platform, platform: target.platform, to: target.user_id }, status: 'pending', content },
+          message: { id: target.id, status: target.status, reply_outbox_id: target.reply_outbox_id, replied_at: target.replied_at },
+          phone: phoneSummary(), action_id: 'act_phone_reply', action: { id: 'act_phone_reply', status: 'executed' },
+          event_id: 'evt_phone_reply', self_state: SELF_STATE,
+        })
+      }
       if (body?.target === 'missing' || body?.intent === 'explode') {
         return send(200, {
           ok: false, status: 'failed', simulated: false, roleplay: body?.roleplay === true,
@@ -656,6 +827,7 @@ function createMockBackend() {
             worker_used: 'heuristic',
             memory_gate: { ...L4_GATE_STATE, active_cues: L4_GATE_ACTIVE_CUES },
             gate_bindings: L4_GATE_BINDINGS,
+            tacit: L4_TACIT,
             note: '觉：直觉、技能与修复候选；只作候选，不直接执行。L4 门控与线索热度联动；低功耗表层时记忆只是背景影响。',
           },
           shi: {
@@ -832,6 +1004,12 @@ function createMockBackend() {
         port: address.port,
         requests,
         state,
+        resetPhone() {
+          phoneHeld = false
+          for (let index = 0; index < phoneMessages.length; index += 1) {
+            phoneMessages[index] = { ...PHONE_MESSAGES[index] }
+          }
+        },
         close: () => new Promise((done) => {
           try { server.closeAllConnections?.() } catch { /* noop */ }
           server.close(() => done())
@@ -1000,6 +1178,7 @@ const MINIMAL_TOOL_ARGS = {
   galaxy_outbox_send: { content: '测试待发' },
   galaxy_self_core: {},
   galaxy_l4_gate: {},
+  galaxy_phone_inbox: {},
   galaxy_timeline: { limit: 10 },
   galaxy_world_model: {},
   galaxy_ext_world: { kind: 'observation', text: '外部观察' },
@@ -1225,7 +1404,7 @@ test('runtime files pass node --check', async () => {
 // 3. apply(): tools, section, route, listeners
 // ---------------------------------------------------------------------------
 
-test('apply registers the 19 tools, prompt section, proxy route and listeners', async () => {
+test('apply registers the 20 tools, prompt section, proxy route and listeners', async () => {
   backend.requests.length = 0
   const { mock, dispose } = applyPlugin()
   assert.deepEqual(pluginModule.inject, ['tools'])
@@ -1262,6 +1441,14 @@ test('apply registers the 19 tools, prompt section, proxy route and listeners', 
   assert.match(mock.tools.get('galaxy_l4_gate').description, /L4 记忆入口|过思考回路/)
   assert.match(mock.tools.get('galaxy_l4_gate').description, /低功耗表层|高功耗深思/)
   assert.match(mock.tools.get('galaxy_l4_gate').description, /记忆是背景影响/)
+  assert.match(mock.tools.get('galaxy_phone_inbox').description, /手机收件箱|外部消息门控/)
+  assert.match(mock.tools.get('galaxy_phone_inbox').description, /手机未拿在手上|手机门控|take phone/)
+  assert.match(mock.tools.get('galaxy_world_look').description, /手机门控|手机/)
+  assert.match(mock.tools.get('galaxy_world_act').description, /phone_reply/)
+  assert.match(mock.tools.get('galaxy_world_act').description, /phone is not held|需要手机在手/)
+  assert.match(mock.tools.get('galaxy_world_act').description, /put phone \{container:"desk"\}/)
+  assert.match(mock.tools.get('galaxy_world_act').parameters.properties.params.description, /message_id/)
+  assert.match(mock.tools.get('galaxy_world_act').parameters.properties.params.description, /container.*desk/)
 
   assert.equal(mock.sections.length, 1)
   const section = sectionFrom(mock)
@@ -1350,6 +1537,23 @@ test('agent/pre-step extracts the last real user message, filters plugin/system 
   assert.ok(text.includes('容量=5（L3 2 / L4 2）'), 'gate size + L3/L4 counts in prompt block')
   assert.ok(text.includes('活跃线索=鱼(0.91/4)'), 'active cue heat/hits in prompt block')
   assert.ok(text.includes('绑定=用户喜欢鱼 [mem_001](0.86)'), 'bound memory evidence in prompt block')
+  assert.ok(text.includes('【手机与外部消息】'), 'phone gating block heading')
+  assert.ok(text.includes('手机在desk（未拿在手上）'), 'phone state when not held')
+  assert.ok(text.includes('没拿手机时不要声称看到/回复外部消息'), 'phone gating rule in prompt block')
+  assert.ok(text.includes('take phone') && text.includes('phone_reply') && text.includes('outbox'), 'phone action guidance in prompt block')
+  assert.ok(!text.includes('在吗？晚上一起吃饭'), 'queued external message content must not leak while the phone is not held')
+  assert.ok(text.includes('外部消息受手机门控') && text.includes('没拿手机时不要声称看到或回复外部消息'), 'tool contract mentions phone gating')
+  assert.ok(text.includes('【L4 默契贴片】'), 'L4 tacit block heading')
+  assert.ok(text.includes('画面=「清蒸」的画面'), 'tacit imagery in prompt block')
+  assert.ok(text.includes('感受=平静、熟悉；专注、有点想确认'), 'tacit feelings in prompt block')
+  assert.ok(text.includes('联想=清蒸、鱼'), 'tacit associations in prompt block')
+  assert.ok(text.includes('不是动机') && text.includes('也不是引用清单'), 'tacit is not a motive or citation list')
+  assert.ok(text.includes('自然接住') && text.includes('秒懂'), 'tacit natural pickup / instant understanding')
+  assert.ok(text.includes('不要解释') && text.includes('因为L4提示'), 'tacit no meta explanation')
+  assert.ok(text.includes('对不上就忽略'), 'tacit ignore rule')
+  assert.ok(!text.includes('必须去'), 'prompt block must not contain directive 必须去')
+  assert.ok(text.includes('不是必须引用的指令'), 'memory candidates are background/tacit, not commands')
+  assert.ok(text.includes('【L4 候选】'), 'operational L4 candidates block retained alongside tacit')
   const roleBlock = text.split('【角色面具】')[1] || ''
   assert.ok(roleBlock.includes('角色面具：无'), 'role mask shows none')
   assert.ok(!roleBlock.includes('信任 0.6'), 'relationship section must not leak into the role-mask block')
@@ -2018,6 +2222,13 @@ test('concept-map tools render self_core, timeline, world_model and the ext_worl
   assert.ok(text.includes('绑定记忆（2）'))
   assert.ok(text.includes('用户喜欢鱼 [mem_001]（强度 0.86 / 命中 3 / 线索 鱼、清蒸）'))
   assert.ok(text.includes('说明：L4 记忆入口'))
+  assert.ok(text.includes('【L4 默契贴片】'))
+  assert.ok(text.includes('模式：高功耗深思（high_power）'))
+  assert.ok(text.includes('画面：「清蒸」的画面'))
+  assert.ok(text.includes('感受：平静、熟悉；专注、有点想确认'))
+  assert.ok(text.includes('联想：清蒸、鱼'))
+  assert.ok(text.includes('说明：潜意识贴片：只贴画面/感受/联想，不是动机指令'))
+  assert.ok(text.includes('自然接住/秒懂') && text.includes('因为L4提示') && text.includes('对不上就忽略'))
   assert.ok(text.includes('活跃记忆 3 / 总 4'))
   assert.ok(text.includes('用户喜欢鱼'))
   assert.ok(text.includes('mem_001'))
@@ -2144,6 +2355,7 @@ test('galaxy_l4_gate returns mapped-thread gate state, bindings, cue heat and a 
   assert.ok(text.includes('说明：L4 记忆入口'))
   assert.ok(text.includes('记忆是背景影响，不是每句必引用'))
   assert.ok(text.includes('低功耗表层多数话只走表层，高功耗深思时才逐渐绑定 L4'))
+  assert.ok(!text.includes('默契贴片'), 'galaxy_l4_gate stays gate-focused (no tacit block)')
 
   // Explicit thread_id overrides the mapped thread.
   text = await gateTool.execute({ thread_id: 'thr_explicit_gate' }, exec)
@@ -2165,6 +2377,145 @@ test('galaxy_l4_gate returns mapped-thread gate state, bindings, cue heat and a 
   assert.equal(request.search, '')
   assert.ok(fresh.includes('【L4 记忆入口 · 过思考回路】'))
   assert.ok(fresh.includes('回路：高功耗深思（high_power）'))
+})
+
+// ---------------------------------------------------------------------------
+// 10d. Phone-gated external messages: galaxy_phone_inbox / world_look / world_act
+// ---------------------------------------------------------------------------
+
+test('galaxy_phone_inbox, world_look and world_act enforce phone gating for external messages', async () => {
+  backend.requests.length = 0
+  const { mock } = applyPlugin()
+  try {
+    const sessionId = 'sess-phone-001'
+    const agent = createAgent(sessionId, [userEvent(1, '手机放哪了？')])
+    const exec = { agent }
+    const mapped = threadIdFor(sessionId)
+    const inbox = mock.tools.get('galaxy_phone_inbox')
+    const worldLook = mock.tools.get('galaxy_world_look')
+    const worldAct = mock.tools.get('galaxy_world_act')
+
+    // 1) Not held: world_look masks message content and explains the phone gate.
+    let text = await worldLook.execute({}, exec)
+    assert.ok(text.includes('手机：位置 desk（未拿在手上）'))
+    assert.ok(text.includes('排队待处理 1 条'))
+    assert.ok(text.includes('未拿手机时看不到消息内容'))
+    assert.ok(text.includes('手机门控：'))
+    assert.ok(text.includes('take phone') && text.includes('phone_reply'))
+    assert.ok(!text.includes('在吗？晚上一起吃饭'), 'message content must be masked while the phone is not held')
+    assert.ok(!text.includes('群通知：明天开会'))
+
+    // 2) Explicit platform thread: inbox observer view shows queued messages + gating note.
+    text = await inbox.execute({ thread_id: 'thr_qq_abc', limit: 10 }, exec)
+    let request = backend.requests.filter((r) => r.method === 'GET' && r.path === '/api/phone').at(-1)
+    assert.equal(request.search, '?limit=10&thread_id=thr_qq_abc')
+    assert.ok(text.startsWith('【手机与外部消息】'))
+    assert.ok(text.includes('手机：位置 desk（未拿在手上）'))
+    assert.ok(text.includes('屏幕 home'))
+    assert.ok(text.includes('未读 1') && text.includes('待回复 1') && text.includes('待处理 1'))
+    assert.ok(text.includes('状态：手机不在手上'))
+    assert.ok(text.includes('[pmsg_001] qq·Alice（message；pending）'))
+    assert.ok(text.includes('在吗？晚上一起吃饭'))
+    assert.ok(text.includes('线程 thr_qq_abc'))
+    assert.ok(text.includes('收件箱观察视图'))
+    assert.ok(text.includes('门控说明：') && text.includes('phone_look/phone_reply 需要手机在手'))
+    assert.ok(text.includes('操作：take phone'))
+
+    // 3) Status filter + explicit empty thread (no global fallback for explicit thread_id).
+    text = await inbox.execute({ thread_id: 'thr_qq_abc', status: 'pending', limit: 5 }, exec)
+    request = backend.requests.filter((r) => r.method === 'GET' && r.path === '/api/phone').at(-1)
+    assert.equal(request.search, '?limit=5&status=pending&thread_id=thr_qq_abc')
+    assert.ok(text.includes('[pmsg_001]'))
+    text = await inbox.execute({ thread_id: 'thr_none', limit: 5 }, exec)
+    assert.ok(text.includes('收件箱为空'))
+    assert.ok(text.includes('状态：手机不在手上'))
+
+    // 4) Mapped DSH thread has no phone messages -> fall back to the global inbox (2 requests).
+    await mock.listener('agent/pre-step')({ agent, messages: [], turn: 1, step: 1 }, async () => 'next')
+    const before = backend.requests.filter((r) => r.method === 'GET' && r.path === '/api/phone').length
+    text = await inbox.execute({ limit: 20 }, exec)
+    const phoneReqs = backend.requests.filter((r) => r.method === 'GET' && r.path === '/api/phone').slice(before)
+    assert.equal(phoneReqs.length, 2, 'mapped empty thread retries without thread_id')
+    assert.equal(phoneReqs[0].search, `?limit=20&thread_id=${encodeURIComponent(mapped)}`)
+    assert.equal(phoneReqs[1].search, '?limit=20')
+    assert.ok(text.includes(`当前会话线程 ${mapped} 没有手机消息，已展示全局手机收件箱`))
+    assert.ok(text.includes('[pmsg_001]') && text.includes('[pmsg_002]') && text.includes('[pmsg_003]'))
+    assert.ok(text.includes('[pmsg_002] wechat·Bob（notification；delivered；delivered='))
+    assert.ok(text.includes('[pmsg_003] bilibili·Carol（message；replied；reply_outbox=out_reply_1；replied='))
+
+    // 5) phone_look / phone_reply fail while the phone is not held.
+    text = await worldAct.execute({ intent: 'phone_look', target: 'phone' }, exec)
+    assert.ok(text.startsWith('失败：phone_look phone 未执行——phone is not held; take the phone first'), text)
+    text = await worldAct.execute({ intent: 'phone_reply', target: 'phone', params: { content: '好呀' } }, exec)
+    assert.ok(text.startsWith('失败：phone_reply phone 未执行——phone is not held; take the phone first'), text)
+
+    // 6) take phone delivers queued messages; world_look now shows the inbox.
+    text = await worldAct.execute({ intent: 'take', target: 'phone' }, exec)
+    let actRequest = backend.requests.filter((r) => r.method === 'POST' && r.path === '/api/world/act').at(-1)
+    assert.deepEqual(actRequest.body, { intent: 'take', target: 'phone', thread_id: mapped })
+    assert.ok(text.includes('已执行：take phone'))
+    assert.ok(text.includes('拿到了手机，屏幕亮起：有 1 条新消息'))
+    assert.ok(text.includes('message_ids') && text.includes('pmsg_001'))
+    assert.ok(text.includes('act_take_phone'))
+    text = await worldLook.execute({}, exec)
+    assert.ok(text.includes('手机：位置 held（在手上）'))
+    assert.ok(text.includes('手机消息（最新在前）'))
+    assert.ok(text.includes('[pmsg_001] qq·Alice（message；delivered）：在吗？晚上一起吃饭'))
+    assert.ok(text.includes('[pmsg_002] wechat·Bob（notification；delivered）：群通知：明天开会'))
+    assert.ok(text.includes('手机门控：回复外部消息用 phone_reply'))
+
+    // 7) Held: inbox shows held/on state; pre-step phone block includes messages + reply guidance.
+    text = await inbox.execute({ limit: 10 }, exec)
+    assert.ok(text.includes('手机：位置 held（在手上）'))
+    assert.ok(text.includes('屏幕 on'))
+    assert.ok(text.includes('[pmsg_001] qq·Alice（message；delivered'))
+    const session2 = 'sess-phone-held'
+    const agent2 = createAgent(session2, [])
+    const next = await mock.listener('agent/pre-step')({
+      agent: agent2,
+      messages: [{ role: 'user', content: [{ type: 'text', text: '看看手机消息' }], source: { kind: 'user' } }],
+      turn: 1, step: 1,
+    }, async () => 'next')
+    assert.equal(next, 'next')
+    const block = sectionFrom(mock).text({ agent: agent2 })
+    assert.ok(block.includes('【手机与外部消息】'))
+    assert.ok(block.includes('手机在手上'))
+    assert.ok(block.includes('在吗？晚上一起吃饭'))
+    assert.ok(block.includes('phone_reply') && block.includes('outbox'))
+    assert.ok(block.includes('手机放回桌上后外部消息重新排队'))
+    assert.ok(block.length <= 2600, `held phone block length ${block.length} <= 2600`)
+
+    // 8) phone_look succeeds; phone_reply queues an Outbox reply; states update.
+    text = await worldAct.execute({ intent: 'phone_look', target: 'phone' }, exec)
+    assert.ok(text.includes('已执行：phone_look phone'))
+    assert.ok(text.includes('手机屏幕亮起：有 2 条外部消息待处理'))
+    text = await worldAct.execute({ intent: 'phone_reply', target: 'phone', params: { content: '好呀，晚上见', message_id: 'pmsg_001' } }, exec)
+    actRequest = backend.requests.filter((r) => r.method === 'POST' && r.path === '/api/world/act').at(-1)
+    assert.deepEqual(actRequest.body, { intent: 'phone_reply', target: 'phone', params: { content: '好呀，晚上见', message_id: 'pmsg_001' }, thread_id: mapped })
+    assert.ok(text.includes('已执行：phone_reply phone'))
+    assert.ok(text.includes('在手机上回复 qq Alice：好呀，晚上见'))
+    assert.ok(text.includes('reply_queued') && text.includes('out_reply_1'))
+    assert.ok(text.includes('act_phone_reply'))
+    text = await worldLook.execute({}, exec)
+    assert.ok(text.includes('[pmsg_001] qq·Alice（message；replied）：在吗？晚上一起吃饭；reply_outbox=out_reply_1'))
+    text = await inbox.execute({ status: 'replied' }, exec)
+    request = backend.requests.filter((r) => r.method === 'GET' && r.path === '/api/phone').at(-1)
+    assert.equal(request.search, '?limit=50&status=replied')
+    assert.ok(text.includes('[pmsg_001] qq·Alice（message；replied；reply_outbox=out_reply_1'))
+    assert.ok(text.includes('replied='))
+
+    // 9) put phone back on desk -> world_look masks content again.
+    text = await worldAct.execute({ intent: 'put', target: 'phone', params: { container: 'desk' } }, exec)
+    actRequest = backend.requests.filter((r) => r.method === 'POST' && r.path === '/api/world/act').at(-1)
+    assert.deepEqual(actRequest.body, { intent: 'put', target: 'phone', params: { container: 'desk' }, thread_id: mapped })
+    assert.ok(text.includes('已执行：put phone'))
+    assert.ok(text.includes('把手机放回了书桌'))
+    text = await worldLook.execute({}, exec)
+    assert.ok(text.includes('手机：位置 desk（未拿在手上）'))
+    assert.ok(!text.includes('在吗？晚上一起吃饭'), 'content is masked again after putting the phone down')
+  } finally {
+    backend.resetPhone?.()
+  }
 })
 
 // ---------------------------------------------------------------------------
@@ -2328,6 +2679,12 @@ test('client.js loads through mock __ModuleLoader__, requires only react, and re
   }
   for (const marker of ['L4 记忆入口', '过思考回路', '高功耗深思', '低功耗表层', 'l4-gate', '绑定记忆', '活跃线索热度', 'via_cues']) {
     assert.ok(source.includes(marker), `L4 gate panel should include ${marker}`)
+  }
+  for (const marker of ['手机与外部消息', '手机门控', 'take phone', 'phone_look', 'phone_reply', '拿手机（take phone）', '看手机（phone_look）', '放回书桌（put phone）', '排队/未读', '已送达待回复', '已回复', 'reply_outbox=', '收件箱']) {
+    assert.ok(source.includes(marker), `phone panel should include ${marker}`)
+  }
+  for (const marker of ['默契贴片', '潜意识贴片', '画面 ·', '感受 ·', '联想 ·', '不是动机指令', '因为L4提示', '自然接住/秒懂']) {
+    assert.ok(source.includes(marker), `tacit panel should include ${marker}`)
   }
   assert.ok(source.includes('approved'), 'confirm/reject API payloads')
   assert.ok(source.includes('approved: false') || source.includes('approved: true') || source.includes('{ proposal_id: id, approved }'))

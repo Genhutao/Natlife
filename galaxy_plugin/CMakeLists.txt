@@ -36,6 +36,7 @@ add_executable(galaxy_person
   src/memory.cpp
   src/l4_gate.cpp
   src/world.cpp
+  src/phone.cpp
   src/providers.cpp
   src/prompt.cpp
   src/hub.cpp

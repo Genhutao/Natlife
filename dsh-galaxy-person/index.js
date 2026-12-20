@@ -53,7 +53,9 @@ const DEFAULT_AUTO_HOME = REPO_ROOT ? join(REPO_ROOT, '.galaxy-person') : ''
 const PATCH_PREFIX = '/api/galaxy'
 const SECTION_NAME = 'galaxy-person'
 const BLOCK_TITLE = '【Galaxy 人格中枢】'
-const TOOL_CONTRACT = '需要做世界动作、记忆、发件箱或人格操作时调用 galaxy_* 工具；未调用工具不要声称已执行；内部简报不要原样泄露给用户。'
+const TOOL_CONTRACT = '需要做世界动作、记忆、发件箱或人格操作时调用 galaxy_* 工具；未调用工具不要声称已执行；外部消息受手机门控，没拿手机时不要声称看到或回复外部消息，回复用 phone_reply/outbox；内部简报不要原样泄露给用户。'
+
+const PHONE_GATING_HINT = '外部消息（QQ/Bilibili/微信/Telegram/Discord/Slack/电话/群聊等）先落在手机上；take phone 拿到手机后才会送达并触发 AI；phone_look/phone_reply 需要手机在手；没拿手机时不要声称看到或回复外部消息；回复用 phone_reply（params.content + 可选 message_id）或 outbox；put phone {container:"desk"} 放回书桌后外部消息重新排队。'
 
 const DEFAULTS = {
   backendUrl: 'http://127.0.0.1:18083',
@@ -75,15 +77,15 @@ const DEFAULTS = {
 }
 
 const PROMPT_INTENTS = [
-  'take / pick（拿起目标物件）',
-  'put / place（把手中物件放进容器，params.container 或 params.to）',
+  'take / pick（拿起目标物件；take phone 拿到手机并送达排队的外部消息）',
+  'put / place（把手中物件放进容器，params.container 或 params.to；put phone {container:"desk"} 放回书桌并让外部消息重新排队）',
   'move（移动到某处，params.to）',
   'use / cook（对目标使用/烹饪）',
   'clean（清洁）',
   'read（阅读）',
   'rest（休息）',
-  'phone_look（看手机）',
-  'phone_reply（回手机消息，params.content 或 params.text）',
+  'phone_look（看手机；需要手机在手，否则失败）',
+  'phone_reply（回手机消息，params.content 必填、params.message_id 可选；需要手机在手；回复入 Outbox 到平台/发送人）',
   'look（观察）',
 ]
 
@@ -478,7 +480,10 @@ function describeMemory(prepare, memorySection) {
     lines.push(`- ${shortText(gist, 110)}${id ? ` [${id}]` : ''}`)
     if (lines.length >= 5) break
   }
-  if (lines.length) return lines.join('\n')
+  if (lines.length) {
+    lines.push('（记忆候选只作背景/贴片影响，不是必须引用的指令；对不上就不引用。）')
+    return lines.join('\n')
+  }
   return memorySection ? shortText(memorySection, 420) : ''
 }
 
@@ -502,6 +507,51 @@ function describeL4(prepare, l4Section) {
     return shortText(sanitizeBlockText(l4), 240)
   }
   return l4Section ? shortText(l4Section, 300) : ''
+}
+
+// ---------------------------------------------------------------------------
+// L4 tacit imagery / feelings / associations (默契交互：贴片不是动机指令)
+// ---------------------------------------------------------------------------
+
+function normalizeTacit(raw) {
+  if (!isObject(raw)) return null
+  const textOf = (value) => (typeof value === 'string' ? value : (isObject(value) ? String(value.text || value.label || '') : ''))
+  const imagery = asArray(raw.imagery).map(textOf).map((item) => item.trim()).filter(Boolean)
+  const feelings = asArray(raw.feelings).map(textOf).map((item) => item.trim()).filter(Boolean)
+  const associations = asArray(raw.associations).map(textOf).map((item) => item.trim()).filter(Boolean)
+  if (!imagery.length && !feelings.length && !associations.length) return null
+  return { mode: String(raw.mode || ''), imagery, feelings, associations, note: String(raw.note || '').trim() }
+}
+
+function tacitModeLabel(mode) {
+  if (mode === 'high_power') return '高功耗深思'
+  if (mode === 'low_power') return '低功耗表层'
+  return mode || '潜意识'
+}
+
+/** Compact 默契贴片 block for the 【Galaxy 人格中枢】 prompt section (from prepare.l4.tacit). */
+function describeTacit(prepare) {
+  const tacit = normalizeTacit(prepare?.l4?.tacit)
+  if (!tacit) return ''
+  const bits = []
+  if (tacit.mode) bits.push(`模式=${tacitModeLabel(tacit.mode)}`)
+  if (tacit.imagery.length) bits.push(`画面=${tacit.imagery.slice(0, 3).join('；')}`)
+  if (tacit.feelings.length) bits.push(`感受=${tacit.feelings.slice(0, 3).join('；')}`)
+  if (tacit.associations.length) bits.push(`联想=${tacit.associations.slice(0, 6).join('、')}`)
+  const rule = '只是潜意识贴片，不是动机、也不是引用清单；若与当前话头自然对上，就像念头自己冒出来一样带出（如“我想到了终末地”），表层自然接住/秒懂，不要解释“因为L4提示/潜意识让我说”，不要逐条审查或复述；对不上就忽略。'
+  return `${bits.join('；')}。${rule}`
+}
+
+/** Detailed tacit lines shared by galaxy_self_core. */
+function tacitDetailLines(tacit) {
+  const lines = []
+  lines.push(`模式：${tacitModeLabel(tacit.mode)}${tacit.mode ? `（${tacit.mode}）` : ''}`)
+  if (tacit.imagery.length) lines.push(`画面：${tacit.imagery.join('；')}`)
+  if (tacit.feelings.length) lines.push(`感受：${tacit.feelings.join('；')}`)
+  if (tacit.associations.length) lines.push(`联想：${tacit.associations.join('、')}`)
+  if (tacit.note) lines.push(`说明：${tacit.note}`)
+  lines.push('用法：只是潜意识贴片，不是动机、也不是引用清单；若与当前话头自然对上，就像念头自己冒出来一样带出（表层自然接住/秒懂），不要解释“因为L4提示”，不要逐条复述；对不上就忽略。')
+  return lines
 }
 
 function describeRole(prepare, roleSection) {
@@ -674,6 +724,105 @@ function renderL4Gate(data, fallbackThreadId) {
   return ['【L4 记忆入口 · 过思考回路】', ...gateDetailLines(gate, (isObject(data) ? data.thread_id : '') || fallbackThreadId || '')].join('\n')
 }
 
+// ---------------------------------------------------------------------------
+// Phone-gated external messages (QQ/Bilibili/WeChat/Telegram/Discord/Slack/SMS/group…)
+// ---------------------------------------------------------------------------
+
+/** Compact phone block for the 【Galaxy 人格中枢】 prompt section (from prepare.phone). */
+function describePhone(prepare) {
+  const phone = isObject(prepare?.phone) ? prepare.phone : null
+  if (phone) {
+    const held = phone.held === true
+    const location = phone.location || '?'
+    const state = isObject(phone.state) ? phone.state : {}
+    if (!held) {
+      const gating = phone.gating_note || '手机不在手上：外部消息只在拿到手机后才可见。'
+      return `手机在${location}（未拿在手上）；屏幕=${state.screen || 'off'}；${gating} 没拿手机时不要声称看到/回复外部消息；想查看先 take phone（拿到后可 phone_look）；回复用 phone_reply（params.content + 可选 message_id）或 outbox。`
+    }
+    const messages = asArray(phone.messages)
+    const bits = [`手机在手上；屏幕=${state.screen || 'on'}；未读=${phone.pending ?? 0}；待回复=${phone.unanswered ?? 0}`]
+    if (messages.length) {
+      bits.push(`消息（${messages.length}；旧→新）：${messages.slice(0, 4).map((m) => `[${m.id || 'pmsg'}] ${m.platform || '?'}·${m.sender || m.user_id || '?'}（${m.status || '?'}）：${shortText(m.content || '', 70)}`).join('；')}`)
+    } else {
+      bits.push('手机上没有外部消息')
+    }
+    bits.push('回复用 phone_reply（params.content + 可选 message_id）或 outbox（channel=平台, to=发送方），不要只用 speech 假装已发送；手机放回桌上后外部消息重新排队')
+    return `${bits.join('；')}。`
+  }
+  const phoneSection = asArray(prepare?.sections).find((section) => section && section.name === 'phone')
+  if (phoneSection && typeof phoneSection.text === 'string' && phoneSection.text.trim()) {
+    return shortText(sanitizeBlockText(phoneSection.text), 380)
+  }
+  return `手机与外部消息（设备门控）：外部消息（QQ/Bilibili/微信/Telegram/Discord/Slack/电话/群聊等）先落在手机上；拿手机（take phone）后才能看到并回复；没拿手机时不要声称看到/回复外部消息；回复用 phone_reply（params.content + 可选 message_id）或 outbox。`
+}
+
+function phoneMessageLine(message, maxContent = 150) {
+  if (!isObject(message)) return ''
+  const metaBits = []
+  if (message.kind) metaBits.push(String(message.kind))
+  if (message.status) metaBits.push(String(message.status))
+  if (message.reply_outbox_id) metaBits.push(`reply_outbox=${message.reply_outbox_id}`)
+  if (message.replied_at) metaBits.push(`replied=${fmtTime(message.replied_at)}`)
+  if (message.delivered_at) metaBits.push(`delivered=${fmtTime(message.delivered_at)}`)
+  const head = `[${message.id || 'pmsg'}] ${message.platform || '?'}·${message.sender || message.user_id || '?'}（${metaBits.join('；') || '?'}）${message.received_at ? ` ${fmtTime(message.received_at)}` : ''}`
+  const tail = message.thread_id ? `；线程 ${message.thread_id}` : ''
+  return `${head}：${shortText(message.content || '', maxContent)}${tail}`
+}
+
+/** Render /api/phone (observer inbox view) for the galaxy_phone_inbox tool. */
+function renderPhoneInbox(data, options = {}) {
+  const phone = isObject(data) ? data : {}
+  const held = phone.held === true
+  const location = phone.location || '?'
+  const state = isObject(phone.state) ? phone.state : {}
+  const messages = asArray(phone.messages)
+  const lines = ['【手机与外部消息】']
+  lines.push(`手机：位置 ${location}（${held ? '在手上' : '未拿在手上'}）｜屏幕 ${state.screen || '?'}｜未读 ${phone.unread ?? '—'}｜待回复 ${phone.unanswered ?? '—'}｜待处理 ${phone.pending ?? '—'}｜消息 ${messages.length}/${phone.total ?? '?'}`)
+  if (options.fallbackAll) {
+    lines.push(`（当前会话线程 ${options.requestedThread || '?'} 没有手机消息，已展示全局手机收件箱；外部消息按平台线程归属。）`)
+  }
+  if (!held) {
+    lines.push('状态：手机不在手上——外部消息只在手机队列中排队，AI 尚未看到、也不会触发回复；查看/回复前先 take phone（拿到后可 phone_look）。以下为收件箱观察视图，不要据此声称已看到或回复外部消息。')
+  }
+  if (!messages.length) {
+    lines.push(held ? '收件箱为空：没有外部消息。' : '收件箱为空：没有排队的外部消息。')
+  } else {
+    lines.push(`收件箱（${messages.length} 条；最新在前）：`)
+    for (const message of messages.slice(0, 20)) {
+      const line = phoneMessageLine(message, 160)
+      if (line) lines.push(`- ${line}`)
+    }
+    if (messages.length > 20) lines.push(`（仅显示前 20 条，共 ${messages.length} 条；可用 status/limit 过滤或缩小范围）`)
+  }
+  const note = typeof phone.note === 'string' && phone.note ? phone.note : PHONE_GATING_HINT
+  lines.push(`门控说明：${shortText(note, 220)}`)
+  lines.push('操作：take phone 拿到手机（外部消息送达并触发 AI）；phone_look 看手机；phone_reply {content, message_id?} 回复并入 Outbox；put phone {container:"desk"} 放回书桌（外部消息重新排队）。')
+  return lines.join('\n')
+}
+
+/** Gated phone lines for galaxy_world_look: masks message content unless the phone is held. */
+function renderPhoneWorldLines(phone) {
+  if (!isObject(phone)) return []
+  const held = phone.held === true
+  const location = phone.location || '?'
+  const state = isObject(phone.state) ? phone.state : {}
+  const messages = asArray(phone.messages)
+  if (!held) {
+    return [
+      `手机：位置 ${location}（未拿在手上）｜屏幕 ${state.screen || 'off'}｜排队待处理 ${phone.pending ?? messages.length} 条（未拿手机时看不到消息内容，也不会触发 AI）`,
+      `手机门控：${PHONE_GATING_HINT}`,
+    ]
+  }
+  const lines = [`手机：位置 ${location}（在手上）｜屏幕 ${state.screen || 'on'}｜未读 ${phone.pending ?? phone.unread ?? '?'}｜待回复 ${phone.unanswered ?? '?'}｜消息 ${messages.length}/${phone.total ?? '?'}`]
+  if (messages.length) {
+    lines.push('手机消息（最新在前）：' + messages.slice(0, 8).map((message) => `[${message.id || 'pmsg'}] ${message.platform || '?'}·${message.sender || message.user_id || '?'}（${message.kind || 'message'}；${message.status || '?'}）：${shortText(message.content || '', 90)}${message.reply_outbox_id ? `；reply_outbox=${message.reply_outbox_id}` : ''}`).join('；'))
+  } else {
+    lines.push('手机消息：暂无外部消息。')
+  }
+  lines.push('手机门控：回复外部消息用 phone_reply（params.content + 可选 message_id）或 outbox（channel=平台, to=发送方），不要只用 speech 假装已发送；手机放回桌上后外部消息重新排队（put phone {container:"desk"}）。')
+  return lines
+}
+
 /**
  * Build the compact 【Galaxy 人格中枢】 section from a /api/dsh/prepare result.
  * Returns '' when there is no usable prepare payload.
@@ -721,8 +870,10 @@ export function buildPromptBlock(prepare, options = {}) {
   if (selfSummary) worldParts.push(`自我状态：${selfSummary}`)
   else if (actionSection) worldParts.push(shortText(actionSection, 220))
   const worldBlock = worldParts.join('\n')
+  const phoneBlock = describePhone(prepare)
   const memoryBlock = describeMemory(prepare, memorySection)
   const gateBlock = describeL4Gate(prepare)
+  const tacitBlock = describeTacit(prepare)
   const l4Block = describeL4(prepare, l4Section)
 
   const cues = asArray(prepare.cues).map((cue) => shortText(sanitizeBlockText(cue), 16)).filter(Boolean).slice(0, 8)
@@ -734,14 +885,16 @@ export function buildPromptBlock(prepare, options = {}) {
     const text = sanitizeBlockText(body)
     if (text) blocks.push({ label, text, cap })
   }
-  push('人格', personaText || '未获取到人格段（可调用 galaxy_persona_get 查询）', 430)
-  push('自我核心', selfCoreText || '未获取到自我核心投影（可调用 galaxy_self_core 查询）', 510)
-  push('关系/情绪', relationBlock || '未获取到关系/情绪段', 170)
-  push('世界/动作', worldBlock || '未获取到世界/动作状态', 370)
-  push('记忆证据', memoryBlock || '暂无可引用的记忆证据', 340)
-  push('L4 记忆入口', gateBlock, 360)
-  push('L4 候选', l4Block || '暂无 L4 候选', 160)
-  push('角色面具', roleBlock, 110)
+  push('人格', personaText || '未获取到人格段（可调用 galaxy_persona_get 查询）', 380)
+  push('自我核心', selfCoreText || '未获取到自我核心投影（可调用 galaxy_self_core 查询）', 410)
+  push('关系/情绪', relationBlock || '未获取到关系/情绪段', 140)
+  push('世界/动作', worldBlock || '未获取到世界/动作状态', 310)
+  push('手机与外部消息', phoneBlock, 330)
+  push('记忆证据', memoryBlock || '暂无可引用的记忆证据', 280)
+  push('L4 记忆入口', gateBlock, 300)
+  push('L4 默契贴片', tacitBlock, 240)
+  push('L4 候选', l4Block || '暂无 L4 候选', 100)
+  push('角色面具', roleBlock, 70)
 
   // Reserve room for the fixed tool contract so it is never truncated away.
   const contract = `【工具契约】${TOOL_CONTRACT}`
@@ -843,6 +996,13 @@ function renderSelfCore(data) {
   lines.push('【L4 记忆入口】')
   if (l4Gate) lines.push(...gateDetailLines(l4Gate, ''))
   else lines.push('状态：暂无 L4 门控信息（发起一次对话或调用 galaxy_l4_gate 查询）')
+
+  // L4 tacit imagery/feelings/associations (默契交互：贴片不是动机指令).
+  const tacit = normalizeTacit(jue.tacit || data?.l4?.tacit)
+  if (tacit) {
+    lines.push('【L4 默契贴片】')
+    lines.push(...tacitDetailLines(tacit))
+  }
 
   const selfState = isObject(shi.self_state) ? shi.self_state : null
   const shiBits = []
@@ -1991,6 +2151,8 @@ export function apply(ctx, rawConfig = {}) {
     }
     const selfSummary = describeSelfState(data?.self_state)
     if (selfSummary) lines.push(`自我状态：${selfSummary}`)
+    const phone = isObject(data?.phone) ? data.phone : null
+    if (phone) lines.push(...renderPhoneWorldLines(phone))
     if (threadId) lines.push(`当前线程：${threadId}`)
     return lines.join('\n')
   }
@@ -2229,7 +2391,7 @@ export function apply(ctx, rawConfig = {}) {
 
   registerTool({
     name: 'galaxy_world_look',
-    description: '查看 Galaxy 模拟世界的当前状态：场景、物件位置与状态、容器及内容物、最近观察、自我动作状态。只读；要改变世界/做动作请用 galaxy_world_act。',
+    description: '查看 Galaxy 模拟世界的当前状态：场景、物件位置与状态、容器及内容物、最近观察、自我动作状态，以及手机门控状态（手机位置/是否在手；拿在手上时显示外部消息收件箱，未拿在手上时只提示排队数量并隐藏消息内容）。只读；外部消息（QQ/Bilibili/微信/Telegram/Discord/Slack/电话/群聊等）受手机门控，要查看/回复手机消息需先用 galaxy_world_act take phone（或 phone_look）；要改变世界/做动作请用 galaxy_world_act；收件箱观察视图可用 galaxy_phone_inbox。',
     parameters: {
       type: 'object',
       properties: {
@@ -2247,13 +2409,13 @@ export function apply(ctx, rawConfig = {}) {
 
   registerTool({
     name: 'galaxy_world_act',
-    description: `在 Galaxy 模拟世界里执行一个动作并记入动作账本。可用 intent：${PROMPT_INTENTS.join('；')}。只有成功且非角色扮演的动作才改变世界；失败会如实返回并不改世界；roleplay:true 时返回 simulated 且不改世界。动作是模拟世界内的操作，不是现实世界行为。`,
+    description: `在 Galaxy 模拟世界里执行一个动作并记入动作账本。可用 intent：${PROMPT_INTENTS.join('；')}。手机门控：take phone 拿到手机并送达排队的外部消息（观察“拿到了手机，屏幕亮起：有 N 条新消息”）；phone_look / phone_reply 需要手机在手，否则返回失败 “phone is not held; take the phone first”；phone_reply 需要 params.content，可带 params.message_id 指定回复哪条外部消息，回复会入 Outbox 到对应平台/发送人；put phone {container:"desk"} 放回书桌并使外部消息重新排队。只有成功且非角色扮演的动作才改变世界；失败会如实返回并不改世界；roleplay:true 时返回 simulated 且不改世界。动作是模拟世界内的操作，不是现实世界行为。`,
     parameters: {
       type: 'object',
       properties: {
-        intent: { type: 'string', description: `动作意图，例如 take / put / move / use / cook / clean / read / rest / phone_look / phone_reply / look` },
-        target: { type: 'string', description: '目标物件或容器 id（如 fridge_fish_01、pot、fridge、book、phone、bed）' },
-        params: { type: 'object', additionalProperties: true, description: '可选：动作参数，例如 {"container":"fridge"}、{"to":"desk"}、{"content":"好的"}' },
+        intent: { type: 'string', description: `动作意图，例如 take / put / move / use / cook / clean / read / rest / phone_look / phone_reply / look；take phone 拿手机、phone_look 看手机、phone_reply 回外部消息、put phone {container:"desk"} 放回书桌` },
+        target: { type: 'string', description: '目标物件或容器 id（如 fridge_fish_01、pot、fridge、book、phone、bed；手机相关动作 target 用 phone）' },
+        params: { type: 'object', additionalProperties: true, description: '可选：动作参数，例如 {"container":"fridge"}（put）、{"to":"desk"}（move）、{"content":"好的","message_id":"pmsg_..."}（phone_reply，message_id 可省略）、{"container":"desk"}（put phone 放回书桌）' },
         roleplay: { type: 'boolean', description: '可选：角色扮演动作（只模拟，不改变世界）' },
         thread_id: { type: 'string', description: '可选：归属线程；省略时使用当前 DSH 会话映射的线程' },
       },
@@ -2535,7 +2697,54 @@ export function apply(ctx, rawConfig = {}) {
     },
   })
 
-  // ----- concept-map projections & extension hook --------------------------
+  // ----- concept-map projections, phone inbox & extension hook -------------
+
+  registerTool({
+    name: 'galaxy_phone_inbox',
+    description: '查看手机收件箱与外部消息门控状态（GET /api/phone）：手机位置/是否在手、屏幕、未读数、待回复/待处理数，以及外部平台（QQ/Bilibili/微信/Telegram/Discord/Slack/电话/群聊等）消息列表（platform、sender、kind、status、content、reply_outbox_id）。外部消息先落在手机上：手机未拿在手上时只在排队、不会触发 AI，不要据此声称已看到/回复；先 take phone / phone_look。可用 thread_id/status/limit 过滤；省略 thread_id 时优先使用当前 DSH 会话映射线程，若该线程没有手机消息则展示全局收件箱（收件箱观察视图）。',
+    parameters: {
+      type: 'object',
+      properties: {
+        thread_id: { type: 'string', description: '可选：按外部平台线程过滤；省略时优先当前 DSH 会话映射线程，无消息则回落全局收件箱' },
+        status: { type: 'string', enum: ['pending', 'delivered', 'replied'], description: '可选：按消息状态过滤（pending=排队/未读，delivered=已送达待回复，replied=已回复）' },
+        limit: { type: 'integer', description: '可选：最多返回条数，默认 50，范围 1-200' },
+      },
+      required: [],
+    },
+    async run(args, exec) {
+      checkAbort(exec)
+      const explicit = typeof args.thread_id === 'string' ? args.thread_id.trim() : ''
+      const mapped = mappedThread(exec)
+      let threadId = explicit || mapped || ''
+      const limit = clampInt(args.limit, 50, 1, 200)
+      const status = typeof args.status === 'string' && ['pending', 'delivered', 'replied'].includes(args.status) ? args.status : ''
+      const buildQuery = () => {
+        const query = new URLSearchParams()
+        query.set('limit', String(limit))
+        if (status) query.set('status', status)
+        if (threadId) query.set('thread_id', threadId)
+        return query.toString()
+      }
+      let data = ensureOk(await callBackend('GET', `/api/phone?${buildQuery()}`, undefined, cfg.requestTimeoutMs, { signal: exec.signal }), '读取手机收件箱失败')
+      let fallbackAll = false
+      let requestedThread = ''
+      // Phone messages live on platform threads; a DSH-conversation mapping often
+      // has none. Fall back to the global inbox when the mapped thread is empty
+      // but the phone inbox is not (explicit thread_id stays strict).
+      if (!explicit && threadId && asArray(data.messages).length === 0 && Number(data.total || 0) > 0) {
+        requestedThread = threadId
+        threadId = ''
+        const all = await callBackend('GET', `/api/phone?${buildQuery()}`, undefined, cfg.requestTimeoutMs, { signal: exec.signal })
+        if (all && all.ok !== false) {
+          data = all
+          fallbackAll = true
+        } else {
+          requestedThread = ''
+        }
+      }
+      return renderPhoneInbox(data, { fallbackAll, requestedThread })
+    },
+  })
 
   registerTool({
     name: 'galaxy_l4_gate',

@@ -40,7 +40,11 @@ struct Config {
     int action_limit = 6;
     int prompt_max_chars = 9000;
 
-    bool auto_consolidate = true;
+    // auto_consolidate is reserved for a future automatic consolidation policy;
+    // consolidation is currently explicit via POST /api/memory/consolidate.
+    bool auto_consolidate = false;
+    // When true (default), roleplay memories/history are isolated from normal
+    // turns; when false they participate in normal search/history (explicit opt-out).
     bool strict_roleplay_isolation = true;
     std::string default_thread_kind = "conversation";
 

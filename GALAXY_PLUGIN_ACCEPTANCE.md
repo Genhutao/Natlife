@@ -23,14 +23,16 @@
 | 验证 | 命令 | 结果 |
 |---|---|---|
 | C++ 内置自测（12 组） | `galaxy_plugin/build/galaxy_person.exe --selftest` | **ALL PASSED**（cues/parser/prompt/persona/memory/world/mock/scripted/DSH/local worker/**L4 gate**/budget） |
-| 插件 HTTP/API 回归 | `python -m pytest tests/test_galaxy_plugin.py -q` | **76 passed, 0 failed**（48.37s；含 UI 契约、L4 gate 接口 smoke、上游/本地 mock、并发等） |
-| L4 门控专项 | `python -m pytest tests/test_l4_gate.py -q` | **4 passed**（渐开/低高功耗/话题切换/绑定/线索热度/预览只读/接口重置/cook-after-put） |
-| 全仓回归 | `python -m pytest tests -q --disable-warnings` | **258 passed, 2 skipped, 197 subtests passed**（95.79s；含旧路径、插件、其他并行工作未提交测试；无失败） |
-| DSH 插件 mock | `node --test tests/test_dsh_plugin.mjs` | **21 passed, 0 failed**（~3.3s，多次复跑）；`node --check` 通过 |
-| Web 面板（Playwright headless Chromium） | 见 §3 | 12 导航项、L4 卡/对话回执/事件抽屉/世界动作/聊天/9 组人格/响应式 1280×800 均通过；0 页面错误、0 console error |
-| DSH 实装/实跑 | 见 §4 | 已安装 applied；autoStart 成功；pre-step/observe 实跑；面板视觉因 Web 鉴权未能截图（见 §6） |
+| 插件 HTTP/API 回归 | `python -m pytest tests/test_galaxy_plugin.py -q` | **79 passed, 0 failed**（43.66s；含 UI 契约、L4 gate 接口 smoke、手机门控 3 项、上游/本地 mock、并发等） |
+| L4 门控专项 | `python -m pytest tests/test_l4_gate.py -q` | **5 passed**（渐开/低高功耗/话题切换/绑定/线索热度/预览只读/接口重置/cook-after-put/**默契交互 tacit**） |
+| 手机门控专项 | `python -m pytest tests/test_phone_gate.py -q` | **6 passed**（排队不触发/未拿手机提示词不泄露/take 送达/put 重新排队/held ingress/phone_reply 路由/auto_outbox 去重/direct generic/noticed+look） |
+| 能力细节专项 | `python -m pytest tests/test_capability_details.py -q` | **6 passed**（反馈列表 join/隔离开关/Outbox 死信/预留开关/角色门控/look 观察） |
+| 全仓回归 | `python -m pytest tests -q --disable-warnings` | **343 passed, 2 skipped, 1191 subtests passed**（100.12s；含旧路径、插件、其他并行工作未提交测试；无失败） |
+| DSH 插件 mock | `node --test tests/test_dsh_plugin.mjs` | **22 passed, 0 failed**（02:29 版；本轮 tacit 小改后以队友最终报告为准，见 §5）；`node --check` 通过 |
+| Web 面板（Playwright headless Chromium） | 见 §3 | 12 导航项、L4 卡/对话回执/事件抽屉/世界动作/聊天/9 组人格/手机卡/响应式 1280×800/390 移动端均通过；0 页面错误、0 console error |
+| DSH 实装/实跑 | 见 §4 | 已安装 applied；autoStart 成功；pre-step/observe 实跑；20 工具；面板视觉因 Web 鉴权未能截图（见 §7） |
 
-> 说明：`tests/` 中另有并行工作（其他 agent）的未提交测试/代码；全仓 241 passed 为当前工作区实际结果。本次只提交本任务文件（见 §7）。
+> 说明：`tests/` 中另有并行工作（其他 agent）的未提交测试/代码；全仓 343 passed 为当前工作区实际结果。本次只提交本任务文件（见 §8）。
 
 ## 3. Web 面板验证
 
@@ -40,7 +42,9 @@
 - **事件**：64 条事件、分类/主题/线程/q/limit、点击行打开完整载荷/证据/ID 抽屉（截图 `03-events.png`）；`world_action` + `world_observed` 均出现。
 - **世界**：对象/容器/观察；`做饭` 预设执行成功（截图 `05-world.png`）；`put fish → pot` 后 `cook` 成功；二次 `cook` 失败并回读；失败 `put` 不改 pot。
 - **人格**：9 组槽位、提案/确认/拒绝/回滚/长期角色晋升；**记忆**：列表/搜索/新增/更正/遗忘/巩固；**Outbox/Worker/设置**：入队/投递/失败、六类任务、Key 管理；**线索**：cue 聚合与反查。
-- 截图：`galaxy_plugin/docs/screenshots/`（`01-overview.png`、`03-events.png`、`04-persona.png`、`05-world.png`、`07-memory.png`、`11-selfcore.png`、`12-l4-chat.png`、`14-selfcore-1280.png` 等）。UI 队友另用 Playwright 验证 L4 23/23、12 视图、390×844 移动端无横向溢出、XSS 转义。
+- **手机与外部消息卡**（世界面板 + 总览迷你卡）：未拿手机（门控关闭：只入队、内容对 AI 不可见、不触发 AI、`phone_look`/`phone_reply` 会失败）↔ 已拿在手上（门控打开：已送达进入上下文、可 `phone_reply`）；位置/屏幕/未读/待送达/待回复/总数、收件箱平台/kind/状态/内容/时间/`pmsg_id`/回复 Outbox/事件链接、快捷动作（拿手机/看手机/放回书桌/回消息提示）；UI 队友 Playwright 手机专项 **38/38**（含 held ingress、phone_reply、put 重新排队、通知、空态、390 移动端）。
+- **L4 默契贴片**：自我核心 L4 卡新增 `默契贴片（L4 潜意识）`（模式/画面/感受/联想 chips + 规则），对话回执新增 `默契贴片 · L4 潜意识` 行；来自 `core.jue.tacit` / `local_worker.l4.tacit`，缺失时隐藏；UI 队友 tacit 专项 23/24（唯一"失败"是其回归断言假设 home 里有 outbox 消息，实际为空态，非 UI bug）；0 console/page error。
+- 截图：`galaxy_plugin/docs/screenshots/`（`01-overview.png`、`03-events.png`、`04-persona.png`、`05-world.png`、`07-memory.png`、`11-selfcore.png`、`12-l4-chat.png`、`14-selfcore-1280.png`、`15-real-web-chat.png`、`16-real-web-selfcore.png` 等）。UI 队友另用 Playwright 验证 L4 23/23、12 视图、390×844 移动端无横向溢出、XSS 转义。
 
 ## 4. L4 记忆入口（用户纠正的落地）
 
@@ -56,12 +60,35 @@
 
 **其他修正**：`cook` 支持“鱼在冰箱直接做”或“先 take→put 进锅再做”；鱼被拿着时提示先放锅；已 cooking 再 cook 失败；失败 put 不改 pot；预测分支同步。修复 UI 报告的“put fish→pot 后 cook 失败”。
 
+## 4.5 手机 / 外部消息门控（用户纠正的落地）
+
+用户指出：真实接入外部消息（QQ、Bilibili 等）时，**这些信息必须在 AI 拿到手机后才能触发**；并据此完善"相对应的其他"。
+
+- **外部平台 → 手机收件箱**：QQ/Bilibili/微信/Telegram/Discord/Slack/短信/群聊等（`is_phone_gated_platform`，除 `web/dsh/openai/cli/generic` 等直接渠道外的平台）的 ingress 消息先写入 `phone_messages` + `phone_message_received` 事件；手机不在手上时返回 `{queued:true, triggered:false, gated:"phone", message_id:"pmsg_...", phone:{...}, reply:""}`，**不产生 `user_message`/`assistant_message`、不调用模型、不泄露内容/未读**。手机在手上时（`take phone` 已执行）才触发 AI 回合（`triggered:true`）。
+- **手机动作**：`take phone` → 手机 `held`、`screen:"on"`、送达所有 pending（`effects.delivered/message_ids`，observation `拿到了手机，屏幕亮起：有 N 条新消息`）；`phone_look`/`phone_reply` 需要手机在手（否则 `phone is not held; take the phone first`）；`phone_look` 列出已送达/待回复消息；`phone_reply`（`content` + 可选 `message_id`）→ Outbox 路由到 `platform`/`sender`，消息置 `replied`、`screen:"chat"`；`put phone {container:"desk"}` 放回书桌（`screen:"home"`、`把手机放回了书桌，屏幕熄了`），外部消息重新排队。
+- **提示词门控**：新增 `phone` 段；未拿手机时仅说"手机在desk（未拿在手上）…看不到消息内容"（不含内容/未读/是否存在）；`world` 段对未拿手机屏蔽 `unread`/`screen`；`constraints` 增加设备/感知门控规则；拿到手机后 `phone` 段列消息并指示用 `phone_reply`/outbox 回复。**未拿手机时 AI 应否认知道外部消息**（真实模型实测："我还没拿到手机，所以看不到…我现在去拿手机看看"）。
+- **历史/回复/去重**：送达后追加 `phone_message_delivered` + `user_message`（`[qq 小林] 内容`，`source:"phone"`、`phone_message_id`、`external:true`）；`phone_reply` 的 Outbox 项在 chat 响应 `outbox` 中可见；held ingress + 模型 `phone_reply` + `auto_outbox` 不重复发 meta speech（只发 `phone_reply` 项；`auto_deliver` 可把它标 sent）。
+- **类比的"其他"**：`POST /api/ext/world` observation 支持 `noticed:false`（外部原始刺激）；`look` 动作把未注意观察标为 noticed（`effects.noticed_observations`）并让它们进入 `world` 提示词；未注意观察在 `/api/world` 可见（noticed=false）但不进 AI 上下文；`phone_look`/`look`/`world` 预测分支同步；`/api/world` 新增 `phone` 收件箱投影，`GET /api/phone` 独立查询；事件类别 `world` 增加 `phone_message_received`/`phone_message_delivered`；`pulse` 增加 `phone` 模块与计数。
+- **验证**：`tests/test_phone_gate.py` 6 项（排队不触发/未拿手机提示词不泄露/take 送达/put 回桌重新排队/held ingress 触发/phone_reply 路由与 message_id/auto_outbox 去重/direct generic 仍即时/noticed:false+look）；`--selftest` 增加 queued→take→held ingress；真实模型 5 轮（见 §6.4）；`tests/test_galaxy_plugin.py` 的旧 ingress/phone 用例按新语义更新（先 take phone 或断言前缀）。
+- **反馈列表/死信/隔离**：`GET /api/feedback` join 事件载荷（rating/text/adjustments/relationship/warnings）；Outbox 连续 5 次失败进入 `dead`（final）；`strict_roleplay_isolation=false` 可让角色扮演记忆/历史进入普通检索/历史（默认 true 隔离，env 可切）；`auto_consolidate` 默认 false 并标注预留；KB 标注预留。测试见 `tests/test_capability_details.py` 6 项。
+
+## 4.6 L4 默契交互（tacit interaction，用户补充的可选优化）
+
+- **评估**：用户指出“L4 下发明确动机 → L3 硬性过滤”太机械；更像真人的是潜意识只贴**画面/感受/联想**，表层文字流自然接住/秒懂（如突然想到“终末地”）。结论：门控/绑定/线索机制保留，在 L4→L3 表达层增加非指令贴片层；不是推翻 L4，而是把它从“动机清单”改成“潜意识贴片”。
+- **实现**：`build_tacit`（`providers.cpp`）从当前话头/线索/绑定记忆生成 `tacit:{mode:"low_power|high_power", associations:[{text,source,layer,strength}], imagery:["「终末地」的画面"], feelings:["平静、熟悉",...], note:"…不是动机指令；由表层自然接住/秒懂；对不上就忽略。"}`；联想来源=记忆 gist 中《标题》→匹配线索→gist 片段；无记忆时用非泛化活跃线索（过滤“想点/随便/发散/散地想”等）；感受来自 persona mood + 门控（明确回忆/高功耗/强度）；记忆候选改写为“潜意识贴片…不是动机”；提示词 `l4` 段新增 `L4 潜意识贴片（默契交互；不是动机指令，也不是引用清单）` 与用法（自然带出，不解释“因为L4提示”，不逐条复述，对不上忽略）；约束 9；`core.jue.tacit`、`local_worker.l4.tacit`、`context.l4.tacit`；DSH prompt/工具与 UI 卡同步（见 §5/§3）。
+- **真实模型实测**（`deepseek-v4.1-flash-eco`，记忆“用户今天一直在玩《终末地》，有点停不下来”，用户不提名）：
+  - T1 “今天一直在玩一个游戏，有点停不下来。”→ 模型：“…是《终末地》吗？玩到哪一步了？”（引用记忆；`tacit.associations=["终末地"]`）；
+  - T2 “继续随便发散地想点什么吧，不用有目的。”→ 自然从游戏飘到雨夜城/鱼/书（自由联想）；
+  - T3 “你怎么突然想到终末地的？”→“不是凭空冒出来的——是你自己递的线头。你说‘一直在玩一个游戏，有点停不下来’，我脑子里就顺着这个拐到《终末地》去了…”（**没有**“因为 L4 提示/潜意识让我说”，也没有逐条审查/复述；引用记忆 1 条）。
+  - T3 首跑上游返回空 JSON `{}`（`invalid_json_fallback`）；Provider 增加“空 JSON 容器重试”后复跑正常。
+- **验证**：`--selftest`（tacit 字段/默契交互/潜意识贴片/联想非空）；`tests/test_l4_gate.py::test_tacit_interaction_attaches_imagery_feelings_associations`（终末地标题提取、无“应该/必须/去聊”等指令词、提示词用法、低/高功耗 mode、chat/self-core 暴露）；真实模型 T1–T3。边界：`tacit` 是文本启发式贴片（非图像/情绪生成模型）；真实模型是否“自然接住”受模型影响。
+
 ## 5. DSH 插件实装/实跑
 
 - `plugin_manager install_bundle` target `I:\AI-new-Fram\dsh-galaxy-person` → `stage:"enable"`, `changed:true`, `application:"applied"`, `warnings:[]`；profile `package.json` 增加 `"dsh-galaxy-person": "link:I:/AI-new-Fram/dsh-galaxy-person"` 且 bundles 列表包含 `dsh-galaxy-person`。
 - DSH 日志：`[galaxy-person] 自动启动后端：I:\AI-new-Fram\dsh-galaxy-person\bin\galaxy_person.exe --home I:\AI-new-Fram\.galaxy-person --port 18083 (pid=..., cwd=I:\AI-new-Fram)`；`后端已就绪`；`plugins.summary entries=246 enabled=218 active=218 failed=0`。
 - 实时 pre-step：当前会话线程 `thr_dsh_4558799087c1` 与子代理线程均写入 `user_message → local_worker_job ×2 → prompt_compiled → dsh_prepare`；子代理 `thr_dsh_a3f5b3e04030` 还写入 `assistant_message`（"OK."）+ `dsh_observe`；gate 状态落库（`low_power, openness 0.251, L4-opening, persistence 1.0`）。
-- 19 工具（含 `galaxy_l4_gate`、`galaxy_self_core`、`galaxy_timeline`、`galaxy_world_model`、`galaxy_ext_world`）；DSH 队友对最终后端实跑：L4 8/8、concept 13/13、client render 38/38；21 mock 测试覆盖工具/代理/pre-step/observe/autoStart/面板注册。
+- **20 工具**（19 + 本轮 `galaxy_phone_inbox`；含 `galaxy_l4_gate`、`galaxy_self_core`、`galaxy_timeline`、`galaxy_world_model`、`galaxy_ext_world`、`galaxy_world_act` 手机动作）；**22 mock 测试**覆盖工具/代理/pre-step/observe/autoStart/面板注册/手机门控/默契贴片。DSH 队友对最终后端实跑：手机门控 15/15、tacit 9/9、L4 8/8、concept 13/13、client render 35–39/39；prompt 块含 `【手机与外部消息】`（未拿手机不泄露内容；拿在手上列消息+回复指引）、`【L4 默契贴片】`（画面/感受/联想+自然接住/秒懂规则）、`【L4 候选】`；`galaxy_self_core` 渲染 L4 入口+默契贴片；`galaxy_phone_inbox` 支持 mapped-thread 回退全局收件箱；`galaxy_world_look` 未拿手机时屏蔽消息内容。
 - 备注：pre-step 采用 `autoStart:false`（避免每步阻塞）；首次打开面板/调用工具/安装激活时 autoStart。DSH 新后端已复制到 `dsh-galaxy-person/bin/galaxy_person.exe`（3,093,504 bytes，与 build 一致）。
 
 ## 6. 真实上游模型复核（`deepseek-v4.1-flash-eco` @ `https://amr-link.open-design.ai/v1`）
@@ -78,6 +105,10 @@
 | T2 动作已完成，回复却写“我去把书拿起来…拿起来之后我再跟你说一声”（将来时） | `actions` 提示词明确：本轮 actions 已在生成前执行，用已完成时态描述，不要写“我去/待会再告诉你”；失败如实说 | 复跑：“书我已经拿起来了，现在在我手上。刚才我做了两件事…” |
 | `/v1` 代理问“用一句话说明你现在是什么身份”被误判为角色扮演（“你是一/你现在是”命中） | `looks_roleplay` 先识别身份提问（你是什么身份/你现在是什么/你是谁/你叫什么/你是老师吗…）不进入角色扮演；强标记（扮演/角色扮演/口吻/你是一位…）优先；新增退出语（不用扮演了/退出角色/恢复正常…）自动清除角色并写 `role_cleared` | 复测：身份提问 `roleplay:false` 正常回答；扮演骑士 `roleplay:true`；角色退出 `roleplay:false, role:null`；`/v1` SSE 正常 `[DONE]` |
 | 真实对话到 T5/T7 出现 `prompt_truncated` | 默认 `prompt_max_chars` 7000 → 9000（仍可 env/config 覆盖）；预算测试仍用 900 显式验证截断 | 聚焦复跑 T1–T5 无 `prompt_truncated`、无 warnings |
+| 外部 QQ/Bilibili 消息此前会直接注入 AI/触发回合（用户纠正：必须先拿到手机） | 新增手机收件箱 + 设备门控：外部 ingress 先排队（`queued:true`，不触发 AI、提示词不泄露）；`take phone` 送达；`phone_look`/`phone_reply` 需在手；`put phone` 回桌重新排队；held ingress 才触发；`phone_reply`→Outbox；`look` 揭示未注意观察 | 真实模型 5 轮：没拿手机时答"我还没拿到手机，所以看不到…我现在去拿手机看看"（take phone 送达 2 条）；下一轮准确报出 QQ/B站内容；`phone_reply` 带 `message_id` → Outbox `qq/u_lin`；held ingress 真实回复且 auto_outbox 去重后仅 1 条 Outbox；pytest 6 项通过 |
+| held ingress + `phone_reply` + `auto_outbox` 会重复入队（`phone_reply` 项 + meta speech 项） | auto_outbox 检测到模型已 `phone_reply` 时不再入队 speech；`auto_deliver` 改为投递 `phone_reply` 项 | 真实复跑/专项测试仅 1 条 Outbox，内容为 `phone_reply` 正文 |
+| 反馈列表只有裸行（无 rating/text/adjustments/relationship），UI 只能显示"列表未返回文本字段" | `GET /api/feedback` join `feedback` 事件载荷；反馈事件在 adjustments/relationship 计算后追加并带完整细节 | `test_capability_details` 校验列表与事件载荷；UI 既有渲染自动显示 |
+| Outbox `dead` 状态从不产生；`strict_roleplay_isolation` 配置未接线；`auto_consolidate` 默认 true 但无行为 | 5 次失败进 `dead`（final）；隔离开关接入搜索/历史（env 可切）；`auto_consolidate` 默认 false + 标注预留；KB 标注预留 | 专项测试通过；配置/文档如实说明 |
 
 ### 6.2 10 轮真实多轮语义复核（`thr_e82ba12253a8c86c`，全部经 `/api/chat` 真实上游）
 
@@ -107,10 +138,30 @@
 - T1 单轮触发 attachment 0.515/0.506 的小幅变化（可塑性范围内）；情绪轮 T6/T7 模型未主动写 mood state_updates（未强制）。
 - `natlife.dialogue_chain` 属另一条 natlife 本地权重/训练链路（会改 `natlife/results/chain_current.json`），本次未运行；本插件用真实上游多轮 + 真实网页多轮完成同类语义复核，未把 mock 结果冒充真实模型。
 
+### 6.4 真实模型手机门控场景（用户纠正的直接验证）
+
+真实上游 + 真实后端，手机初始在书桌；QQ（小林："今晚七点老地方吃饭，来吗？"）与 B 站通知（"你关注的 UP 主更新了"）先经 ingress 排队（`queued:true`，2 条 pending，无 AI 回合、无 user_message/assistant_message）。直接对话 4 轮：
+
+| 轮次 | 用户 | 真实模型实际输出（摘要） | 动作/结果 |
+|---|---|---|---|
+| T1 | 刚才是不是有人给我发QQ消息？ | “我还没拿到手机，所以看不到有没有新消息——QQ 之类的外部消息都先落在手机上。我现在去拿手机看看。” | `take phone` executed；送达 2 条；**回复未泄露任何消息内容** |
+| T2 | 你拿一下手机看看有没有人找我。 | “拿到了，手机就在我手上。有两条：小林在QQ上问「今晚七点老地方吃饭，来吗？」，还有一条B站提醒说你关注的UP主更新了。要我帮你回小林吗？” | `phone_look` executed；内容与入站一致 |
+| T3 | 谁发的？说了什么？ | “QQ 是小林发的，原话：「今晚七点老地方吃饭，来吗？」另外一条不是人找：B站系统提醒…” | 无动作；说话人/来源区分正确 |
+| T4 | 帮我回复小林：今晚不去了，改天约。 | “已经帮你回小林了：「今晚不去了，改天约。」” | `phone_reply`（带 `message_id`）→ Outbox `qq/u_lin`；消息 `replied`；`unanswered` 2→1 |
+
+随后手机在手上时再发 QQ ingress（小王："在吗？看到回我"，`auto_outbox:true`）：`triggered:true`，真实模型输出“在，刚看到。什么事？”，`phone_reply` 自动入 Outbox；去重后仅 1 条 Outbox（`qq/u_wang`）；`phone_reply` 与 auto_outbox 不重复。**自动信号（queued/triggered/actions/outbox/phone 状态）与人工语义阅读均通过**；"没拿手机→否认/解释→拿手机→看到→回复"的因果顺序符合用户要求。
+
+### 6.5 真实模型默契交互实验（用户补充的可选优化）
+
+见 §4.6：T1 自然问“是《终末地》吗？”（引用记忆）；T2 自由发散；T3 “不是凭空冒出来的——是你自己递的线头…我脑子里就顺着这个拐到《终末地》去了”，无“L4提示”泄露、无逐条复述。T3 首跑空 JSON `{}` 已由 Provider 空容器重试修复。
+
 ## 7. 未实测/限制（如实）
 
 - **本地 Worker 真实本地模型未测**：本机无已启动的本地 OpenAI 兼容端点（18081 未启用）；本地 Worker/本地主生成协议用 mock OpenAI 服务验证（含 Authorization、回退链、SSE、L4/记忆/校验/巩固/敏感/本地主生成）。真实上游已测（§6）；本地模型按 README 配置 `GALAXY_LOCAL_*` 即可。
 - **DSH 面板实时视觉未截图**：DSH Web GUI 需要 `dsh web` 打印的鉴权 URL；本会话只拿到 `http://127.0.0.1:61421`（401），未去提取/绕过凭据。已通过：安装 applied、日志 autoStart、实时 pre-step/observe、mock 测试 21/21、队友用真实后端+最小 hook 的 38/38 渲染 smoke、client 模块加载测试。用户打开 DSH 左侧栏「Galaxy 人格」即可看实际主题/图标/面板。
+- **手机门控的边界**：外部消息先入手机收件箱；`take phone` 送达 pending 后，内容在**下一轮**提示词/历史中可见（`take phone` 本身不会再递归触发一轮 AI；手机已在手上时的外部 ingress 才立即触发）；`phone_look`/`phone_reply` 仅要求手机 `held`，没有位置/距离模型；内置世界只有"手机"这一种外部终端；没有内置 QQ/Bilibili/微信等真实协议客户端与网络发送器——ingress 收适配器转发、Outbox 由适配器 `deliver` 回执（明确契约，不冒充已接通真实平台服务器）。
+- **预留未接线**：`kb_enabled/kb_url/kb_timeout` 是外部知识库（kbmem/8765）预留钩子，当前不注入提示词；`auto_consolidate` 默认 false 且不自动写入（巩固请用 `POST /api/memory/consolidate`）；`strict_roleplay_isolation` 已接线。详见 `GALAXY_PLUGIN_CAPABILITY_AUDIT.md`。
+- **世界是紧凑演示房间**：6 对象/2 容器；无通用物理/多房间/agent 位置约束；世界模型是确定性预测分支而非完整规划器；记忆检索是线索/n-gram + L4 绑定，非向量语义检索；真实模型多来源记忆会重复（待跨来源语义去重）。
 - **不做重型 3D**：无内置 3D 渲染/物理/具身；只提供 `GET /api/world/model` 推演投影 + `POST /api/ext/world` 小接口（observation/state/action；action 支持内部执行或外部已执行上报）+ `GET /api/extensions`；已在 pytest/selftest 覆盖。外部 3D/具身/其他个体可据此接入扩展。
 - 世界模型是确定性分支投影，不是完整规划器/仿真器；预测永不直接改世界。
 - POSIX 构建的上游 HTTPS 未内置（Windows WinHTTP 已验证；Linux/macOS 需补 OpenSSL/curl）；核心/HTTP/本地 mock 跨平台。
@@ -119,7 +170,7 @@
 
 ## 8. 变更/提交范围
 
-本任务新增/修改：`galaxy_plugin/**`、`dsh-galaxy-person/**`、`tests/galaxy_test_servers.py`、`tests/test_galaxy_plugin.py`、`tests/test_l4_gate.py`、`tests/test_dsh_plugin.mjs`、`GALAXY_PLUGIN_ACCEPTANCE.md`、`.gitignore`、`UNIFIED_PERSON_ARCHITECTURE_PLAN.md`（v1.4 说明）。未提交/未改动其他并行工作文件（`natlife/` 等未提交改动保持原样）。
+本任务新增/修改：`galaxy_plugin/**`（含 `src/phone.cpp`）、`dsh-galaxy-person/**`、`tests/galaxy_test_servers.py`、`tests/test_galaxy_plugin.py`、`tests/test_l4_gate.py`、`tests/test_phone_gate.py`、`tests/test_capability_details.py`、`tests/test_dsh_plugin.mjs`、`GALAXY_PLUGIN_ACCEPTANCE.md`、`GALAXY_PLUGIN_CAPABILITY_AUDIT.md`、`.gitignore`、`UNIFIED_PERSON_ARCHITECTURE_PLAN.md`（v1.4 说明）。未提交/未改动其他并行工作文件（`natlife/` 等未提交改动保持原样）。
 
 复现命令：
 ```bash

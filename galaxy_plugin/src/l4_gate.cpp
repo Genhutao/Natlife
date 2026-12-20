@@ -355,7 +355,10 @@ json L4Gate::prepare(const GateOptions& o, MemoryStore& memory) {
     int extra = 0;
     for (const auto& [cue, h] : hot_list) {
         if (extra >= 2) break;
-        if (h.heat >= 0.55 && !cur_set.count(cue) && persist >= 2.0) {
+        // A cue that was hot in the previous turn can still carry the topic as a
+        // faint associative seed when the topic persists (subconscious surfacing),
+        // even if the current sentence doesn't repeat it.
+        if (h.heat >= 0.24 && !cur_set.count(cue) && persist >= 2.0) {
             search_cues.push_back(cue);
             ++extra;
         }

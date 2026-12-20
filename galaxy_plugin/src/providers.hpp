@@ -96,7 +96,7 @@ public:
     json status();
     json recent_jobs(int limit = 20);
     json l4_heuristic(const std::string& query, const json& memory_items, const json& self_state, const json& world,
-                      const json& gate = json::object());
+                      const json& gate = json::object(), const json& persona = json::object());
 
     json l4_brief(const std::string& query, const std::vector<std::string>& cues, const json& memory_items,
                   const json& self_state, const json& world, const json& persona, const std::string& thread_id = "",

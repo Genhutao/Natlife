@@ -151,6 +151,9 @@ Config Config::load(const std::string& home_override, const std::string& host_ov
     if (env_present("GALAXY_LOCAL_TIMEOUT")) c.local_timeout = parse_double(env_str("GALAXY_LOCAL_TIMEOUT"), c.local_timeout);
     if (env_present("GALAXY_KB_ENABLED")) c.kb_enabled = parse_bool(env_str("GALAXY_KB_ENABLED"), c.kb_enabled);
     env_s("GALAXY_KB_URL", c.kb_url);
+    if (env_present("GALAXY_KB_TIMEOUT")) c.kb_timeout = parse_double(env_str("GALAXY_KB_TIMEOUT"), c.kb_timeout);
+    if (env_present("GALAXY_PLUGIN_AUTO_CONSOLIDATE")) c.auto_consolidate = parse_bool(env_str("GALAXY_PLUGIN_AUTO_CONSOLIDATE"), c.auto_consolidate);
+    if (env_present("GALAXY_PLUGIN_STRICT_ROLEPLAY_ISOLATION")) c.strict_roleplay_isolation = parse_bool(env_str("GALAXY_PLUGIN_STRICT_ROLEPLAY_ISOLATION"), c.strict_roleplay_isolation);
     env_s("GALAXY_PLUGIN_API_KEY", c.api_key);
     env_s("GALAXY_MAIN_PROVIDER", c.main_provider);
     if (env_present("GALAXY_PLUGIN_PROMPT_MAX_CHARS")) c.prompt_max_chars = parse_int(env_str("GALAXY_PLUGIN_PROMPT_MAX_CHARS"), c.prompt_max_chars);

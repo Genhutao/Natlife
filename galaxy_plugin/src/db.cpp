@@ -173,6 +173,25 @@ CREATE TABLE IF NOT EXISTS l4_bindings (
   PRIMARY KEY(thread_id, memory_id)
 );
 CREATE INDEX IF NOT EXISTS idx_l4_bindings_thread ON l4_bindings(thread_id, strength);
+CREATE TABLE IF NOT EXISTS phone_messages (
+  id TEXT PRIMARY KEY,
+  thread_id TEXT,
+  platform TEXT NOT NULL,
+  channel TEXT,
+  sender TEXT,
+  user_id TEXT,
+  content TEXT NOT NULL,
+  kind TEXT NOT NULL DEFAULT 'message',
+  status TEXT NOT NULL DEFAULT 'pending',
+  external_message_id TEXT,
+  received_at TEXT NOT NULL,
+  delivered_at TEXT,
+  replied_at TEXT,
+  reply_outbox_id TEXT,
+  meta_json TEXT NOT NULL DEFAULT '{}'
+);
+CREATE INDEX IF NOT EXISTS idx_phone_messages_status ON phone_messages(status);
+CREATE INDEX IF NOT EXISTS idx_phone_messages_thread ON phone_messages(thread_id);
 )SQL";
 
 std::string col_name(sqlite3_stmt* stmt, int i) {

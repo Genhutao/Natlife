@@ -17,6 +17,8 @@
 > **v1.4 实施说明（2026-12-20，最终实现）**：用户明确最终需用 **C++** 实现，并补充《智慧生命体》概念图轻量融合。最终交付以 **C++20 单进程 PersonHub**（`galaxy_plugin/`）为处理本体；DSH 插件 `dsh-galaxy-person` 为薄适配/工具/面板层；不再保留 Python 插件实现。契约见 [`galaxy_plugin/API.md`](galaxy_plugin/API.md)，实现/构建见 [`galaxy_plugin/README.md`](galaxy_plugin/README.md)，概念图融合（五枢投影、时间河、世界模型、情绪/价值观、脉、反馈环与 `POST /api/ext/world` 小接口；不做重型 3D）见 [`galaxy_plugin/docs/CONCEPT_MAP_INTEGRATION.md`](galaxy_plugin/docs/CONCEPT_MAP_INTEGRATION.md)，验收见 [`GALAXY_PLUGIN_ACCEPTANCE.md`](GALAXY_PLUGIN_ACCEPTANCE.md)。后文“Python 单进程”等描述为当时设计背景，实际实现以 C++ 为准。
 >
 > **L4 记忆入口补充（用户纠正，已实现）**：L4 不是固定 top-k 记忆注入，也不是每句都引用记忆。L3 恢复层=表层线索恢复；随着话题持续性、强度与线索热度上升，高/低功耗**过思考回路**切换，L4 绑定层逐渐打开；多数话只走低功耗表层，潜意识记忆只是背景影响，不是每句必引用；切换话题入口回落、绑定衰减。实现见 `galaxy_plugin/src/l4_gate.*`、`tests/test_l4_gate.py` 与概念图文档 §2.5；`/api/l4-gate`、提示词 `memory`/`l4`/`self_core`/`thread_cues`、Web 自我核心/对话回执与 DSH 工具同步展示。
+>
+> **设备门控与默契交互补充（用户纠正，已实现）**：① 真实外部消息（QQ/Bilibili/微信/Telegram/Discord/Slack/短信/群聊等）先落在手机收件箱，**AI 拿到手机（`take phone`/`phone_look`）后**才可见/触发；未拿手机时 `queued:true`、不触发 AI、提示词不泄露内容/未读；`phone_reply` 路由到平台/发送者并写 Outbox；`put phone` 回桌重新排队；`look` 让 `noticed:false` 的外部观察入上下文（`src/phone.cpp`、`tests/test_phone_gate.py`、`/api/phone`）。② L4 **默契交互**：潜意识不只下发“明确动机”，而是贴 `tacit` 画面/感受/联想（非指令、非引用清单），由表层自然接住/秒懂（如“我想到了终末地”）；`core.jue.tacit`、`local_worker.l4.tacit`、提示词 `L4 潜意识贴片` 段与 DSH/UI 展示（真实模型 T1/T3 已验证）。③ 审计发现的反馈列表详情、Outbox 死信、`strict_roleplay_isolation` 接线、`auto_consolidate`/KB 预留标注见 `GALAXY_PLUGIN_CAPABILITY_AUDIT.md`。
 
 ---
 

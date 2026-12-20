@@ -358,6 +358,9 @@ int run_server(Config cfg) {
 
     // ---------------- world / actions / outbox ----------------
     GET("/api/world", [&hub](const httplib::Request&, httplib::Response& res) { send_json(res, 200, hub.world()); });
+    GET("/api/phone", [&hub](const httplib::Request& req, httplib::Response& res) {
+        send_json(res, 200, hub.phone_inbox(qp(req, "thread_id"), qp(req, "status"), qint(req, "limit", 50)));
+    });
     POST("/api/world/act", [&hub](const httplib::Request& req, httplib::Response& res) {
         send_json(res, 200, hub.world_act(parse_body(req)));
     });

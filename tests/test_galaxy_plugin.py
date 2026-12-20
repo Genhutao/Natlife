@@ -39,13 +39,15 @@ Sections (one test class each, matching the acceptance checklist):
     confirm+reject, rollback snapshots, non-core plasticity scaling, long-term
     role promote/confirm/rollback, history/proposals, feedback endpoint.
 10. :class:`TestContextPrompt` -- context sections (persona/role/relationship/
-    thread_cues/world/actions/memory/l4/constraints/output_contract), prompt
-    versions/hash stability, next-prompt self-state readback.
+    self_core/thread_cues/world/phone/actions/memory/l4/constraints/
+    output_contract), prompt versions/hash stability, next-prompt self-state
+    readback.
 11. :class:`TestOpenAIProxy` -- ``/v1/models``, non-stream + SSE completions,
     messages history, content arrays, system -> extra_system, ``X-Galaxy-Thread``,
     internal notes stripping, auth (401/200), OpenAI error shape.
 12. :class:`TestIngressChannels` -- deterministic ingress thread continuity,
-    auto_outbox/auto_deliver, no internal notes, channels list + alias.
+    direct vs phone-gated platforms, auto_outbox/auto_deliver, no internal
+    notes, channels list + alias.
 13. :class:`TestUpstreamProvider` -- mock upstream OpenAICompatProvider:
     Authorization/model/prompt verification, response/usage, fallback to mock
     on upstream 500 with ``provider_fallback``.
@@ -59,9 +61,18 @@ Sections (one test class each, matching the acceptance checklist):
 17. :class:`TestConceptAdditions` -- light smoke for the additive concept-map
     endpoints (`/api/self-core`, `/api/timeline`, `/api/world/model`,
     `/api/pulse`, `/api/extensions`, `POST /api/ext/world`), the extra
-    `self_core` prompt section, and the additive L4 memory gate
-    (`GET/POST/DELETE /api/l4-gate` + its chat/context/self-core projections);
+    `self_core` prompt section, the additive L4 memory gate
+    (`GET/POST/DELETE /api/l4-gate` + its chat/context/self-core projections),
+    and the tacit-interaction patch (`l4.tacit` in chat/context/self-core/
+    dsh_prepare + the prompt's "L4 潜意识贴片" block; no new endpoint);
     existing shapes must remain intact.
+18. :class:`TestPhoneGating` -- phone-gated external messages: external
+    platforms (`wechat`/`qq`/`bilibili`/...) land in the `/api/phone` inbox and
+    do not trigger the AI while the phone is on the desk; `take phone` delivers
+    pending messages; `phone_look`/`phone_reply` require the phone in hand; a
+    held phone lets external ingress trigger an AI turn; `put phone` re-gates;
+    prompt `phone`/`world` sections mask inbox content while not held; direct
+    platforms (`generic`/`web`/`cli`) stay immediate.
 
 Ambiguities in API.md are resolved toward the project's Python reference
 prototype (``galaxy_plugin/*.py``) and the lead's written clarifications;
@@ -79,7 +90,16 @@ non-breaking deviations tolerated by the tests (reported to the lead):
   variant and 400 carries a non-null ``code`` (tests accept both variants while
   requiring the OpenAI envelope);
 * `/api/world/act` takes canonical ids while chat-contract actions normalize
-  ``object:``/``container:``/``world:`` prefixes and Chinese aliases.
+  ``object:``/``container:``/``world:`` prefixes and Chinese aliases;
+* external platforms are phone-gated (default: phone on desk → queued response
+  with empty reply/speech and `provider.mode:"queued"`; no AI turn), so tests
+  that need an immediate external turn call `take phone` first; `generic`/`web`/
+  `cli` are direct;
+* phone inbox rows expose `delivered_event_id` optionally; the `take phone`
+  response's `delivered[]` list always carries it;
+* `GET /api/phone` returns newest messages first; `world_observed` events are
+  emitted for executed non-roleplay actions with observations (including
+  `take phone`/`phone_look`/`phone_reply`).
 """
 
 from __future__ import annotations
@@ -184,6 +204,7 @@ KNOWN_TOPICS = {
     "persona_updated", "persona_confirmed", "persona_rejected", "persona_rollback",
     "role_promoted", "action_recorded", "feedback", "assistant_message",
     "chat_completed", "ingress_received", "dsh_prepare", "dsh_observe",
+    "phone_message_received", "phone_message_delivered",
 }
 CATEGORY_TOPICS: dict[str, set[str]] = {
     "conversation": {
@@ -196,7 +217,7 @@ CATEGORY_TOPICS: dict[str, set[str]] = {
         "persona_rejected", "persona_rollback", "role_promoted",
     },
     "memory": {"memory_written", "memory_forgotten", "memory_corrected", "memory_consolidated"},
-    "world": {"world_action", "world_observed"},
+    "world": {"world_action", "world_observed", "phone_message_received", "phone_message_delivered"},
     "actions": {"action_recorded"},
     "outbox": {"outbox_enqueued", "outbox_delivered"},
     "local": {"local_worker_job"},
@@ -228,7 +249,7 @@ ACTION_KEYS = {
     "created_at", "executed_at", "error",
 }
 SECTION_BASE_NAMES = {
-    "persona", "relationship", "thread_cues", "world", "actions", "memory",
+    "persona", "relationship", "thread_cues", "world", "phone", "actions", "memory",
     "l4", "constraints", "output_contract",
 }
 OUTPUT_CONTRACT_KEYS = (
@@ -784,7 +805,8 @@ class TestHealthConfigState:
     def test_ui_html_contract(self, server: GalaxyServer):
         """Acceptance: GET / serves the standalone dark UI with the required
         sidebar labels (11 original panels + additive 自我核心), view containers,
-        endpoint hooks (incl. concept-map endpoints) and no external assets."""
+        endpoint hooks (incl. concept-map, L4-gate and phone-gating endpoints /
+        markers), tacit-interaction chip markers and no external assets."""
         response = server.client.get_response("/")
         assert response.status == 200, f"GET / failed: HTTP {response.status}"
         assert response.content_type.lower().startswith("text/html"), response.content_type
@@ -802,6 +824,9 @@ class TestHealthConfigState:
         for label in ("总览", "对话", "人格", "事件", "线索", "世界", "动作", "记忆",
                       "Outbox", "设置", "自我核心"):
             assert label in html, f"sidebar label missing: {label}"
+        # Phone-gating visibility markers (world panel card).
+        assert "手机与外部消息" in html, "phone-gating card title missing"
+        assert re.search(r"id=[\"']phone-root[\"']", html), "phone-root container missing"
         assert re.search(r"本地\s*Worker", html), "sidebar label missing: 本地 Worker"
         for view_id in ("view-overview", "view-chat", "view-persona", "view-events",
                         "view-cues", "view-world", "view-actions", "view-memory",
@@ -823,8 +848,16 @@ class TestHealthConfigState:
             "/api/extensions", "/api/ext/world",
             # additive L4 memory-gate visualization panel
             "/api/l4-gate",
+            # additive phone-gating inbox card
+            "/api/phone",
         ):
             assert endpoint in html, f"UI does not reference endpoint {endpoint}"
+        for phone_topic in ("phone_message_received", "phone_message_delivered"):
+            assert phone_topic in html, f"UI does not visualize phone topic {phone_topic}"
+        # Tacit-interaction chip markers (L4 subconscious imagery/feelings; no new endpoint).
+        for marker in ("默契贴片", "默契贴片（L4 潜意识）", "L4 潜意识", "tacit-block",
+                       "receipt-tacit", "我想到了终末地", "不是动机指令"):
+            assert marker in html, f"UI tacit marker missing: {marker}"
         assert "/api/outbox/" in html and "deliver" in html, "outbox deliver hook missing"
         for field in ("action_results", "memory_writes", "citations", "warnings", "prompt"):
             assert field in html, f"chat display field hook missing: {field}"
@@ -2161,6 +2194,9 @@ class TestWorldActions:
         assert objects["bed"]["state"]["made"] is False
         assert objects["bed"]["state"]["rested"] is True
 
+        # phone_look requires the phone in hand: take it first.
+        take_phone = world_act(client, "take", "phone", thread_id=tid)
+        assert take_phone["ok"] is True and take_phone["effects"].get("location") == "held"
         # phone_look
         look = world_act(client, "phone_look", thread_id=tid)
         assert look["ok"] is True and look["status"] == "executed"
@@ -2207,21 +2243,21 @@ class TestWorldActions:
         assert set(containers["pot"]["inventory"]) == {"fridge_fish_01", "book"}
         assert objects["book"]["location"] == "pot"
 
-        # Ledger + events + self-state agree: 10 actions -> 10 world_action events.
+        # Ledger + events + self-state agree: 11 actions (incl. take phone) -> 11 world_action events.
         ledger = client.get("/api/actions", params={"thread_id": tid, "limit": 100})["actions"]
         world_actions = [a for a in ledger if a["kind"] == "world"]
-        assert len(world_actions) == 10
+        assert len(world_actions) == 11
         assert all(a["status"] == "executed" for a in world_actions)
         assert all(a["error"] is None for a in world_actions)
         events = get_events(client, thread_id=tid)
         world_events = [e for e in events if e["topic"] == "world_action"]
-        assert len(world_events) == 10, "exactly one world_action event per executed action"
+        assert len(world_events) == 11, "exactly one world_action event per executed action"
         assert any(e["topic"] == "world_observed" for e in events)
         world = client.get("/api/world")
         assert world["observations"], "observations should accumulate"
         ss = client.get("/api/actions/self-state", params={"thread_id": tid, "limit": 20})
         assert ss["failed"] == [] and ss["pending"] == []
-        assert len(ss["did"]) == 10
+        assert len(ss["did"]) == 11
         assert all(d["status"] == "executed" for d in ss["did"])
         assert ss["summary"] == "；".join(d["label"] for d in ss["did"][:4])
         assert take["action_id"] in {d["action_id"] for d in ss["did"]}
@@ -2284,40 +2320,45 @@ class TestWorldActions:
         f_unknown = act_fails("teleport", "moon", expect_error_tokens=("unknown", "未知", "intent"))
         assert world_fingerprint(client) == fp_after_cook
 
-        # 7) phone_reply without content
+        # 7) phone_reply without content; phone actions require the phone in hand
         f_phone = act_fails("phone_reply", expect_error_tokens=("content", "内容", "text"))
+        assert world_fingerprint(client) == fp_after_cook
+        f_phone_look = act_fails("phone_look", expect_error_tokens=("held", "拿", "手机"))
+        assert world_fingerprint(client) == fp_after_cook
+        f_phone_held = act_fails("phone_reply", params={"content": "没拿手机也想回"},
+                                 expect_error_tokens=("held", "拿", "手机"))
         assert world_fingerprint(client) == fp_after_cook
 
         # Missing/blank intent is a request error (400), not a domain failure.
         assert_api_error(client.post_response("/api/world/act", {}), 400)
         assert_api_error(client.post_response("/api/world/act", {"intent": "   "}), 400)
 
-        # 10 act calls total: 2 executed + 8 failed.
+        # 12 act calls total: 2 executed + 10 failed.
         events = get_events(client, thread_id=tid)
         world_events = [e for e in events if e["topic"] == "world_action"]
-        assert len(world_events) == 10, f"one event per proposed action, got {len(world_events)}"
+        assert len(world_events) == 12, f"one event per proposed action, got {len(world_events)}"
         failed_payloads = [e for e in world_events
                            if "failed" in json.dumps(e["payload"], ensure_ascii=False)]
-        assert len(failed_payloads) == 8, "failed world actions must be recorded as failed events"
+        assert len(failed_payloads) == 10, "failed world actions must be recorded as failed events"
         ledger = client.get("/api/actions", params={"thread_id": tid, "limit": 100})["actions"]
         world_actions = [a for a in ledger if a["kind"] == "world"]
-        assert len(world_actions) == 10
+        assert len(world_actions) == 12
         failed_ledger = [a for a in world_actions if a["status"] == "failed"]
         executed_ledger = [a for a in world_actions if a["status"] == "executed"]
-        assert len(failed_ledger) == 8 and len(executed_ledger) == 2
+        assert len(failed_ledger) == 10 and len(executed_ledger) == 2
         failed_ids = {a["id"] for a in failed_ledger}
-        for resp in (f_put, f_take, f_container, f_move, f_cook, f_use, f_unknown, f_phone):
+        for resp in (f_put, f_take, f_container, f_move, f_cook, f_use, f_unknown, f_phone, f_phone_look, f_phone_held):
             assert resp["action_id"] in failed_ids
         assert all(a["error"] for a in failed_ledger)
 
-        # Self-state exposes all 8 failures and the next context reads them back.
-        ss = client.get("/api/actions/self-state", params={"thread_id": tid, "limit": 8})
-        assert len(ss["failed"]) == 8, ss["failed"]
+        # Self-state exposes all 10 failures and the next context reads them back.
+        ss = client.get("/api/actions/self-state", params={"thread_id": tid, "limit": 20})
+        assert len(ss["failed"]) == 10, ss["failed"]
         assert failed_ids <= {entry_action_id(d) for d in ss["failed"]}
         assert ss["pending"] == []
         ctx = client.post("/api/context", {"text": "刚才怎么了", "thread_id": tid})
         assert ctx["ok"] is True
-        assert len(ctx["self_state"]["failed"]) == 8
+        assert len(ctx["self_state"]["failed"]) == 10
         actions_text = section_text(ctx, "actions")
         assert any(tok in actions_text for tok in ("put", "book", "cook", "失败", "ghost")), actions_text[:600]
         # World section reflects the real post-failure state: pot cooking, fish gone, book held.
@@ -3847,11 +3888,11 @@ class TestPersona:
 
 class TestContextPrompt:
     """Acceptance: /api/context previews the compiled prompt with the required
-    sections (persona/role/relationship/thread_cues/world/actions/memory/l4/
-    constraints/output_contract + extra_system), has deterministic hashes,
-    appends no events and stores no prompt version; chat stores prompt versions
-    with full detail endpoints; budget truncation warns; the next prompt knows
-    previous did/failed/pending."""
+    sections (persona/role/relationship/self_core/thread_cues/world/phone/
+    actions/memory/l4/constraints/output_contract + extra_system), has
+    deterministic hashes, appends no events and stores no prompt version; chat
+    stores prompt versions with full detail endpoints; budget truncation warns;
+    the next prompt knows previous did/failed/pending."""
 
     def test_context_sections_hashes_no_side_effects_and_role(self, server: GalaxyServer):
         client = server.client
@@ -4496,7 +4537,10 @@ class TestIngressChannels:
     (platform, channel, user_id), returns the compact platform response (no
     internal_notes/prompt), supports auto_outbox/auto_deliver, and
     /api/channels lists adapters + pending outbox; /api/channels/{channel} is
-    an ingress alias with platform=channel."""
+    an ingress alias with platform=channel.  Direct platforms (`generic`/`web`/
+    `cli`) trigger the AI immediately; external platforms (`wechat`/`qq`/...)
+    are phone-gated (see TestPhoneGating) and auto_outbox/auto_deliver tests
+    take the phone first."""
 
     def test_ingress_deterministic_thread_continuity_and_shape(self, server: GalaxyServer):
         client = server.client
@@ -4506,6 +4550,9 @@ class TestIngressChannels:
         })
         assert first["ok"] is True
         assert first["platform"] == "generic"
+        # generic is a direct-conversation channel: immediate turn, not phone-gated.
+        assert first.get("gated") == "direct"
+        assert first.get("queued") is False and first.get("triggered") is True
         tid = first["thread_id"]
         assert tid.startswith("thr_")
         assert first["event_id"].startswith("evt_")
@@ -4550,21 +4597,32 @@ class TestIngressChannels:
         other_platform = client.post("/api/ingress/wechat", {
             "text": "微信来的", "user_id": "alice", "channel": "room-1",
         })
+        # wechat is phone-gated: with the phone on the desk the message is only
+        # queued (deterministic thread still assigned), no AI turn runs.
         assert other_platform["platform"] == "wechat"
+        assert other_platform["queued"] is True and other_platform["triggered"] is False
+        assert other_platform["gated"] == "phone"
+        assert other_platform["reply"] == "" and other_platform["speech"] == ""
         distinct = {other_user["thread_id"], other_channel["thread_id"], other_platform["thread_id"]}
         assert len(distinct) == 3 and tid not in distinct
-        # Same (wechat, room-1, alice) is stable across turns.
+        # Same (wechat, room-1, alice) is stable across turns (both queued).
         wechat_again = client.post("/api/ingress/wechat", {
             "text": "微信第二句", "user_id": "alice", "channel": "room-1",
         })
         assert wechat_again["thread_id"] == other_platform["thread_id"]
+        assert wechat_again["queued"] is True and wechat_again["gated"] == "phone"
+        wechat_thread = client.get(f"/api/threads/{other_platform['thread_id']}")
+        wechat_topics = [e["topic"] for e in wechat_thread["events"]]
+        assert "phone_message_received" in wechat_topics
+        assert "user_message" not in wechat_topics and "assistant_message" not in wechat_topics
 
-        # Platform is any URL-safe name.
+        # Platform is any URL-safe name; telegram is also phone-gated.
         telegram = client.post("/api/ingress/telegram", {
             "text": "tg", "user_id": "u", "channel": "c",
         })
         assert telegram["ok"] is True and telegram["platform"] == "telegram"
         assert telegram["thread_id"].startswith("thr_")
+        assert telegram["queued"] is True and telegram["gated"] == "phone"
 
         # Empty/missing text -> 400.
         assert_api_error(client.post_response("/api/ingress/generic", {"user_id": "x", "channel": "c"}), 400)
@@ -4580,6 +4638,9 @@ class TestIngressChannels:
         ]
         srv = make_server(script=script)
         client = srv.client
+        # External platforms are phone-gated: take the phone so ingress triggers
+        # the AI immediately for this auto_outbox/auto_deliver contract test.
+        assert client.post("/api/world/act", {"intent": "take", "target": "phone"})["ok"] is True
 
         # auto_outbox: enqueue speech, pending, internal notes stripped.
         t1 = client.post("/api/ingress/wechat", {
@@ -4666,6 +4727,9 @@ class TestIngressChannels:
         assert "wechat" in names or "generic" in names, names
         assert isinstance(channels["pending_outbox"], list)
 
+        # External platforms are phone-gated: take the phone first so the
+        # wechat/discord alias messages trigger an AI turn in this test.
+        assert client.post("/api/world/act", {"intent": "take", "target": "phone"})["ok"] is True
         # /api/channels/{channel} is an ingress alias; body platform is ignored.
         alias = client.post("/api/channels/wechat", {
             "text": "你好", "user_id": "u9", "channel": "room-9",
@@ -4683,7 +4747,7 @@ class TestIngressChannels:
         assert via_ingress["thread_id"] == alias_tid
         detail = client.get(f"/api/threads/{alias_tid}")
         assert [e["payload"]["text"] for e in detail["events"] if e["topic"] == "user_message"] == [
-            "你好", "第二句",
+            "[wechat u9] 你好", "[wechat u9] 第二句",
         ]
         # Different user / different channel alias -> separate threads.
         other_user = client.post("/api/ingress/wechat", {
@@ -5590,7 +5654,10 @@ class TestConceptAdditions:
     pulse/extensions projections and the external-world hook return their
     documented shapes and feed the same event log / world / ledger; the
     additive L4 memory gate exposes its cue-linked state/bindings through
-    ``/api/l4-gate`` and the chat/context/self-core projections.
+    ``/api/l4-gate`` and the chat/context/self-core projections, and the
+    ``l4.tacit`` patch (imagery/feelings/associations, explicitly not a motive
+    command) is projected in chat/context/self-core/dsh_prepare and in the
+    prompt's l4 section.
 
     These are intentionally light smoke tests (the task-3 checklist predates the
     concept-map additions): they assert documented keys + cross-consistency, not
@@ -5770,6 +5837,21 @@ class TestConceptAdditions:
         assert isinstance(lw_l4.get("memory_gate"), dict)
         assert lw_l4["memory_gate"]["circuit"] == gate1["circuit"]
         assert lw_l4["memory_gate"]["turn_count"] == 1
+        # Tacit interaction: low power first turn -> faint subconscious patch,
+        # imagery/feelings/associations only, explicitly not a motive command.
+        tacit1 = lw_l4.get("tacit")
+        assert isinstance(tacit1, dict), "chat l4 should expose a tacit patch"
+        for key in ("mode", "associations", "imagery", "feelings", "note"):
+            assert key in tacit1, f"tacit missing {key}"
+        assert tacit1["mode"] == "low_power"
+        assert isinstance(tacit1["associations"], list)
+        assert isinstance(tacit1["imagery"], list) and tacit1["imagery"]
+        assert isinstance(tacit1["feelings"], list) and tacit1["feelings"]
+        assert isinstance(tacit1["note"], str) and "不是动机" in tacit1["note"]
+        for assoc in tacit1["associations"]:
+            assert {"text", "source", "layer", "strength"} <= set(assoc)
+            assert assoc["layer"] in ("L3", "L4")
+            assert assoc["text"] and assoc["source"]
 
         # Continuation + explicit recall raises the gate (high power, L4 binding).
         second = client.post("/api/chat", {
@@ -5789,6 +5871,13 @@ class TestConceptAdditions:
         assert state2["circuit"] == "high_power" and state2["l4_quota"] > 0
         assert state2["stage"] in {"L4-opening", "L4-open", "L4-deep"}
         assert 0.0 <= state2["openness"] <= 1.0
+        # High-power turn: the tacit patch becomes clearer and binds to L4.
+        tacit2 = second["local_worker"]["l4"].get("tacit")
+        assert isinstance(tacit2, dict) and tacit2["mode"] == "high_power"
+        assert tacit2["imagery"] and tacit2["feelings"]
+        assert tacit2["associations"], "high-power tacit patch should carry bound associations"
+        assert any(a["layer"] == "L4" for a in tacit2["associations"]), tacit2["associations"]
+        assert "不是动机" in tacit2["note"]
         assert isinstance(state2["active_cues"], list) and state2["active_cues"]
         assert gate2["active_cues"] == state2["active_cues"]
         assert all({"cue", "heat", "hits", "current"} <= set(c) for c in gate2["active_cues"])
@@ -5843,17 +5932,31 @@ class TestConceptAdditions:
         assert gate_proj["state"] and gate_proj["bindings"]
         assert "memory_gate" in self_core["core"]["jue"]
         assert "gate_bindings" in self_core["core"]["jue"]
+        assert isinstance(self_core["core"]["jue"].get("tacit"), dict), "self-core core.jue.tacit missing"
+        assert self_core["core"]["jue"]["tacit"].get("mode") in ("low_power", "high_power")
         state = client.get("/api/state")
         assert state["self_core"]["l4_gate"]["state"]
         ctx = client.post("/api/context", {"text": "继续星桥项目预算", "thread_id": tid})
         assert isinstance(ctx.get("l4_gate"), dict) and ctx["l4_gate"].get("stage")
         memory_text = section_text(ctx, "memory")
         assert ("L3 恢复层" in memory_text) or ("L4 绑定层" in memory_text), memory_text[:400]
+        # Prompt l4 section renders the tacit block as imagery/feelings/associations
+        # with the "not a motive command" usage rule; constraints carries the rule too.
+        assert isinstance(ctx.get("l4", {}).get("tacit"), dict)
+        l4_text = section_text(ctx, "l4")
+        assert "L4 潜意识贴片" in l4_text, l4_text[:500]
+        assert "不是动机指令" in l4_text
+        for label in ("画面", "感受", "联想"):
+            assert label in l4_text, f"tacit block missing {label}"
+        assert "我想到了" in l4_text
+        constraints_text = section_text(ctx, "constraints")
+        assert ("默契" in constraints_text) or ("潜意识" in constraints_text)
         prep = client.post("/api/dsh/prepare", {
             "thread_id": tid, "text": "星桥项目预算继续", "idempotency_key": "gate-dsh-1",
         })
         assert prep["ok"] is True and isinstance(prep.get("l4_gate"), dict)
         assert prep["l4_gate"].get("stage") or prep["l4_gate"].get("circuit")
+        assert isinstance(prep.get("l4", {}).get("tacit"), dict), "dsh_prepare l4.tacit missing"
 
         # DELETE resets gate, bindings and cue heat.
         reset = client.delete("/api/l4-gate", params={"thread_id": tid})
@@ -5965,3 +6068,297 @@ class TestConceptAdditions:
             "kind": "action", "source": "robot",
         }), 400)
         assert_api_error(client.post_response("/api/ext/world", {"kind": "bogus"}), 400)
+
+
+# ===========================================================================
+# 18. Phone-gated external messages (inbox, take/look/reply, prompt masking)
+# ===========================================================================
+
+class TestPhoneGating:
+    """Acceptance (additive phone-gating feature, API.md phone sections):
+    external platform messages land in the phone inbox and do not trigger the
+    AI while the phone is on the desk; taking the phone delivers pending
+    messages; phone_look/phone_reply require the phone in hand; a held phone
+    lets external ingress trigger an AI turn; putting the phone back re-gates;
+    the prompt's phone/world sections mask inbox content while not held.
+    """
+
+    def test_external_ingress_queues_take_phone_delivers_and_reply_flow(self, server: GalaxyServer):
+        client = server.client
+        # Empty inbox: phone on desk, nothing unread/pending.
+        empty = client.get("/api/phone")
+        assert empty["ok"] is True
+        assert empty["location"] == "desk" and empty["held"] is False
+        assert empty["state"]["screen"] == "home" and empty["state"]["unread"] == 0
+        assert empty["unread"] == 0 and empty["pending"] == 0
+        assert empty["messages"] == [] and empty["total"] == 0
+        assert isinstance(empty["note"], str) and empty["note"]
+        world = client.get("/api/world")
+        assert world["phone"]["held"] is False and world["phone"]["location"] == "desk"
+        assert world["phone"]["pending"] == 0
+
+        # External platform (wechat) while phone is NOT held: queued, no AI turn.
+        queued = client.post("/api/ingress/wechat", {
+            "text": "你好，在吗", "user_id": "alice", "sender": "小爱",
+            "channel": "room-1",
+        })
+        assert queued["ok"] is True
+        assert queued["platform"] == "wechat"
+        assert queued["queued"] is True and queued["triggered"] is False
+        assert queued["gated"] == "phone"
+        assert queued["reply"] == "" and queued["speech"] == ""
+        assert queued["provider"]["mode"] == "queued"
+        assert queued["message_id"].startswith("pmsg_")
+        assert queued["event_id"].startswith("evt_")
+        assert queued["outbox"] == [] and queued["actions"] == []
+        assert "internal_notes" not in queued
+        assert "prompt" not in queued
+        tid = queued["thread_id"]
+        assert tid.startswith("thr_wechat_")
+        assert queued["phone"]["held"] is False and queued["phone"]["pending"] == 1
+        assert queued["phone"]["unread"] == 1
+        events = get_events(client, thread_id=tid)
+        topics = [e["topic"] for e in events]
+        assert "ingress_received" in topics and "phone_message_received" in topics
+        assert "thread_created" in topics
+        assert "user_message" not in topics
+        assert "assistant_message" not in topics and "chat_completed" not in topics
+        ing = next(e for e in events if e["topic"] == "ingress_received")
+        assert ing["payload"].get("queued") is True and ing["payload"].get("triggered") is False
+        pmr = next(e for e in events if e["topic"] == "phone_message_received")
+        assert queued["message_id"] in json.dumps(pmr["payload"], ensure_ascii=False)
+
+        # Inbox holds the pending message; status/thread filters work.
+        inbox = client.get("/api/phone", params={"thread_id": tid})
+        assert inbox["held"] is False and inbox["pending"] == 1 and inbox["unread"] == 1
+        assert len(inbox["messages"]) == 1
+        msg = inbox["messages"][0]
+        for key in ("id", "thread_id", "platform", "channel", "sender", "user_id", "content",
+                    "kind", "status", "received_at", "meta"):
+            assert key in msg, f"phone message missing {key}"
+        assert msg["id"] == queued["message_id"]
+        assert msg["platform"] == "wechat" and msg["sender"] == "小爱"
+        assert msg["content"] == "你好，在吗" and msg["status"] == "pending"
+        assert msg["thread_id"] == tid
+        pending_ids = {m["id"] for m in client.get("/api/phone", params={"status": "pending"})["messages"]}
+        assert pending_ids == {msg["id"]}
+        assert client.get("/api/phone", params={"status": "delivered"})["messages"] == []
+
+        # Gated actions refuse while the phone is on the desk.
+        for body in ({"intent": "phone_look"},
+                     {"intent": "phone_reply", "params": {"content": "现在回不了"}}):
+            denied = client.post("/api/world/act", body)
+            assert denied["ok"] is False and denied["status"] == "failed"
+            assert "not held" in denied["error"] or "take the phone" in denied["error"]
+            assert denied["action"]["status"] == "failed"
+        assert client.get("/api/phone")["pending"] == 1
+
+        # take phone: delivers the pending message, screen on; still no AI turn.
+        taken = world_act(client, "take", "phone", thread_id=tid)
+        assert taken["ok"] is True and taken["status"] == "executed"
+        assert taken["effects"]["location"] == "held"
+        assert taken["effects"]["screen"] == "on"
+        assert taken["effects"]["delivered"] == 1
+        assert taken["effects"]["message_ids"] == [msg["id"]]
+        assert "1 条新消息" in taken["observation"]
+        assert isinstance(taken["delivered"], list) and len(taken["delivered"]) == 1
+        assert taken["delivered"][0]["id"] == msg["id"]
+        assert isinstance(taken.get("delivered_event_ids"), list) and taken["delivered_event_ids"]
+        inbox = client.get("/api/phone", params={"thread_id": tid})
+        assert inbox["held"] is True and inbox["location"] == "held"
+        assert inbox["pending"] == 0 and inbox["unread"] == 0 and inbox["unanswered"] == 1
+        delivered_msg = next(m for m in inbox["messages"] if m["id"] == msg["id"])
+        assert delivered_msg["status"] == "delivered" and delivered_msg["delivered_at"]
+        # delivered_event_id is documented as optional on the inbox row; the
+        # take-phone response's `delivered` list always carries it.
+        assert taken["delivered"][0]["delivered_event_id"] in taken["delivered_event_ids"]
+        if "delivered_event_id" in delivered_msg:
+            assert delivered_msg["delivered_event_id"] in taken["delivered_event_ids"]
+        events = get_events(client, thread_id=tid)
+        topics = [e["topic"] for e in events]
+        assert "phone_message_delivered" in topics
+        delivered_evt = next(e for e in events if e["topic"] == "phone_message_delivered")
+        assert delivered_evt["id"] in taken["delivered_event_ids"]
+        um = [e for e in events if e["topic"] == "user_message"]
+        assert len(um) == 1
+        assert um[0]["payload"]["text"] == "[wechat 小爱] 你好，在吗"
+        assert um[0]["payload"].get("source") == "phone"
+        assert um[0]["payload"].get("external") is True
+        assert um[0]["payload"].get("phone_message_id") == msg["id"]
+        assert "assistant_message" not in topics and "chat_completed" not in topics
+
+        # Held ingress: the message is delivered and an AI turn runs on the
+        # formatted user text `[platform sender] content`.
+        held = client.post("/api/ingress/wechat", {
+            "text": "第二条消息", "user_id": "alice", "sender": "小爱", "channel": "room-1",
+        })
+        assert held["ok"] is True and held["thread_id"] == tid
+        assert held["queued"] is False and held["triggered"] is True and held["gated"] == "phone"
+        assert held["speech"] and held["reply"] == held["speech"]
+        assert "internal_notes" not in held and "prompt" not in held
+        assert held["message_id"].startswith("pmsg_")
+        events = get_events(client, thread_id=tid)
+        topics = [e["topic"] for e in events]
+        assert "phone_message_delivered" in topics
+        assert "assistant_message" in topics and "chat_completed" in topics
+        um = [e for e in events if e["topic"] == "user_message"]
+        # GET /api/events is newest first: held ingress turn, then the message
+        # delivered by take phone.
+        assert [e["payload"]["text"] for e in um] == [
+            "[wechat 小爱] 第二条消息", "[wechat 小爱] 你好，在吗",
+        ]
+        assert all(e["payload"].get("source") == "phone" and e["payload"].get("external") is True
+                   for e in um)
+        ing_events = [e for e in events if e["topic"] == "ingress_received"]
+        assert any(e["payload"].get("triggered") is True for e in ing_events)
+        # Ingress turn user_message text includes the phone message id.
+        um2 = next(e for e in um if e["payload"]["text"].endswith("第二条消息"))
+        assert um2["payload"].get("phone_message_id") == held["message_id"]
+
+        # phone_look while held: no new pending messages, state reported.
+        look = world_act(client, "phone_look", thread_id=tid)
+        assert look["ok"] is True and look["status"] == "executed"
+        assert look["effects"]["screen"] == "on"
+        assert look["effects"]["delivered"] == 0
+        assert isinstance(look["observation"], str) and look["observation"]
+
+        # phone_reply while held: enqueues an Outbox reply for the message.
+        reply = world_act(client, "phone_reply", params={"content": "收到，马上处理"}, thread_id=tid)
+        assert reply["ok"] is True and reply["status"] == "executed"
+        eff = reply["effects"]
+        assert eff["reply_queued"] is True
+        assert eff["content"] == "收到，马上处理"
+        assert eff["outbox_id"].startswith("out_")
+        assert eff["channel"] == "wechat" and eff["to"] == "alice" and eff["platform"] == "wechat"
+        assert eff["message_id"] == held["message_id"]
+        assert "收到，马上处理" in reply["observation"]
+        phone_state = reply["phone"]["state"]
+        assert phone_state["last_reply"] == "收到，马上处理" and phone_state["screen"] == "chat"
+        inbox = client.get("/api/phone", params={"thread_id": tid})
+        assert inbox["unanswered"] == 1, "the latest message should be marked replied"
+        replied = next(m for m in inbox["messages"] if m["id"] == eff["message_id"])
+        assert replied["status"] == "replied" and replied["reply_outbox_id"] == eff["outbox_id"]
+        assert replied["replied_at"]
+        pending_outbox = client.get("/api/outbox", params={"status": "pending"})["items"]
+        out_item = next(o for o in pending_outbox if o["id"] == eff["outbox_id"])
+        assert out_item["content"] == "收到，马上处理"
+        assert out_item["target"]["channel"] == "wechat" and out_item["target"]["to"] == "alice"
+        # Ledger recorded the phone_reply world action as executed.
+        actions = client.get("/api/actions", params={"thread_id": tid, "limit": 100})["actions"]
+        assert any(a["kind"] == "world" and a["intent"] == "phone_reply"
+                   and a["status"] == "executed" for a in actions)
+
+        # put phone back on the desk: screen off, external messages queue again.
+        put = world_act(client, "put", "phone", {"container": "desk"}, thread_id=tid)
+        assert put["ok"] is True and put["status"] == "executed"
+        assert put["effects"]["location"] == "desk"
+        assert put["effects"]["screen"] == "home"
+        assert "书桌" in put["observation"] or "熄" in put["observation"]
+        inbox = client.get("/api/phone")
+        assert inbox["held"] is False and inbox["location"] == "desk"
+        assert inbox["state"]["screen"] == "home"
+        assert inbox["state"]["last_reply"] == "收到，马上处理"
+        requeued = client.post("/api/ingress/wechat", {
+            "text": "放回桌上后的消息", "user_id": "alice", "sender": "小爱", "channel": "room-1",
+        })
+        assert requeued["queued"] is True and requeued["triggered"] is False
+        assert requeued["gated"] == "phone"
+        assert requeued["message_id"].startswith("pmsg_")
+        inbox = client.get("/api/phone")
+        assert inbox["held"] is False and inbox["pending"] == 1 and inbox["unread"] == 1
+
+    def test_phone_prompt_masking_channels_gating_and_direct_platforms(self, server: GalaxyServer):
+        client = server.client
+        # Channels expose their gating mode; generic/web/cli are direct,
+        # external platforms are phone-gated.
+        channels = client.get("/api/channels")
+        gating = {c["name"]: c.get("gating") for c in channels["channels"]}
+        assert all(g in ("direct", "phone") for g in gating.values()), gating
+        for name in ("web", "cli", "generic"):
+            assert gating.get(name) == "direct", gating
+        for name in ("wechat", "qq", "telegram", "discord", "slack", "phone", "group"):
+            assert gating.get(name) == "phone", gating
+
+        # Queue one external message while the phone is on the desk.
+        q = client.post("/api/ingress/qq", {
+            "text": "QQ 上的私密内容 XYZ", "user_id": "u1", "sender": "小明", "channel": "r1",
+        })
+        assert q["ok"] is True and q["queued"] is True and q["gated"] == "phone"
+        pmsg = q["message_id"]
+
+        # Prompt's phone section is masked while not held: no content leak.
+        ctx = client.post("/api/context", {"text": "现在几点了"})
+        names = [s["name"] for s in ctx["sections"]]
+        assert "phone" in names and SECTION_BASE_NAMES <= set(names)
+        phone_sec = section_map(ctx)["phone"]
+        phone_text = phone_sec["text"]
+        assert phone_sec["chars"] == len(phone_text) and phone_sec["hash"]
+        assert "QQ 上的私密内容 XYZ" not in phone_text
+        assert "QQ 上的私密内容 XYZ" not in ctx["system"], (
+            "pending inbox content must not leak into the prompt while the phone is on the desk"
+        )
+        assert any(tok in phone_text for tok in ("desk", "未拿", "手上")), phone_text[:300]
+        # World section masks phone screen/unread while not held.
+        world_text = section_text(ctx, "world")
+        assert "unread=1" not in world_text and "screen=on" not in world_text
+
+        # After taking the phone, the phone section exposes delivered messages.
+        assert world_act(client, "take", "phone")["ok"] is True
+        ctx2 = client.post("/api/context", {"text": "现在几点了"})
+        phone_text2 = section_text(ctx2, "phone")
+        assert "QQ 上的私密内容 XYZ" in phone_text2, "held phone should expose delivered messages"
+        assert "手机上" in phone_text2 or "held" in phone_text2
+        assert "QQ 上的私密内容 XYZ" in ctx2["system"]
+
+        # Direct platform (generic) is not gated and triggers the AI immediately.
+        direct = client.post("/api/ingress/generic", {
+            "text": "直接对话", "user_id": "u2", "channel": "c2",
+        })
+        assert direct["ok"] is True
+        assert direct.get("gated") == "direct"
+        assert direct.get("queued") is False and direct.get("triggered") is True
+        assert direct["speech"] and direct["reply"] == direct["speech"]
+        assert "internal_notes" not in direct and "prompt" not in direct
+
+        # /api/phone filters and /api/world.phone summary agree.
+        delivered = client.get("/api/phone", params={"status": "delivered", "limit": 10})
+        assert delivered["ok"] is True
+        assert all(m["status"] == "delivered" for m in delivered["messages"])
+        assert any(m["id"] == pmsg for m in delivered["messages"])
+        assert client.get("/api/phone", params={"status": "pending"})["messages"] == []
+        world = client.get("/api/world")
+        assert world["phone"]["held"] is True
+        assert world["phone"]["location"] == "held"
+        assert world["phone"]["unanswered"] >= 1
+
+    def test_phone_notification_kind_and_direct_aliases(self, server: GalaxyServer):
+        client = server.client
+        # External `kind:"notification"` is queued in the inbox and prefixed
+        # differently when delivered; generic and /api/channels/generic stay direct.
+        note = client.post("/api/ingress/bilibili", {
+            "text": "你关注的 UP 主更新了", "user_id": "u3", "sender": "B站",
+            "channel": "c3", "kind": "notification",
+        })
+        assert note["ok"] is True and note["queued"] is True and note["gated"] == "phone"
+        inbox = client.get("/api/phone", params={"thread_id": note["thread_id"]})
+        m = inbox["messages"][0]
+        assert m["kind"] == "notification" and m["platform"] == "bilibili"
+        assert m["status"] == "pending"
+        # Direct alias /api/channels/generic behaves like /api/ingress/generic.
+        alias = client.post("/api/channels/generic", {
+            "text": "别名直接对话", "user_id": "u4", "channel": "c4",
+        })
+        assert alias["ok"] is True
+        assert alias["platform"] == "generic"
+        assert alias.get("gated") == "direct"
+        assert alias["queued"] is False and alias["triggered"] is True
+        assert alias["speech"] and alias["reply"] == alias["speech"]
+        assert note["message_id"] != alias.get("message_id")
+        # Take the phone -> the notification is delivered with a 通知 prefix.
+        assert world_act(client, "take", "phone")["ok"] is True
+        events = get_events(client, thread_id=note["thread_id"])
+        um = [e for e in events if e["topic"] == "user_message"]
+        assert len(um) == 1
+        assert um[0]["payload"]["text"] == "[bilibili B站 通知] 你关注的 UP 主更新了"
+        assert um[0]["payload"].get("source") == "phone"
+        assert um[0]["payload"].get("external") is True
