@@ -1,0 +1,103 @@
+# Galaxy Person Hub · 内部架构与处理细节（C++20）
+
+> 对应 2026-12-21 的“深度完善代码内部架构和处理细节”轮次（提交见仓库 `git log`）。
+> 目标：说明代码如何组织、并发/事务/提示词/解析/错误处理的真实边界，以及已知技术债。与 `API.md`（外部契约）、`CONCEPT_MAP_INTEGRATION.md`（概念融合）、`GALAXY_PLUGIN_CAPABILITY_AUDIT.md`（能力审计）配套。
+
+## 1. 模块与依赖方向
+
+```
+api.cpp (HTTP/SSE/静态 UI/鉴权/CORS/安全头)
+   └─ hub.hpp  PersonHub（唯一协调者）
+        ├─ hub.cpp         生命周期/状态/人格/世界动作/反馈/Outbox/提示词查询/本地任务入口
+        ├─ hub_chat.cpp    chat/context/ingress/channels/v1/dsh/local worker 编排
+        ├─ hub_concept.cpp self-core/timeline/world-model/pulse/ext-world/extensions
+        ├─ phone.cpp       手机收件箱、外部消息门控、phone_* 动作
+        ├─ l4_gate.cpp     L3→L4 记忆入口、线索热度、高低功耗回路、绑定/衰减
+        ├─ prompt.cpp      提示词 13 段编译、预算/裁剪元数据、输出契约解析、世界模型预测
+        ├─ providers.cpp   MockProvider / OpenAICompatProvider(WinHTTP) / ProviderRouter / LocalWorker
+        ├─ world.cpp       WorldStore(动作校验/执行/观察) + Outbox + ActionLedger
+        ├─ events.cpp      线程/事件/线索/角色检测/事件分类
+        ├─ memory.cpp      记忆写入/搜索/更正/遗忘/巩固/敏感拒绝
+        ├─ persona.cpp     9 组人格/可塑性/提案/回滚/长期角色/关系
+        ├─ db.cpp          SQLite WAL、schema、参数化查询、可重入事务
+        ├─ config.cpp      CLI > env > config.json > 默认；home 回退
+        ├─ util.cpp        SHA-256、UTF-8、JSON、字符串/时间/ID
+        └─ selftest.cpp    13 组内置回归（--selftest）
+```
+
+依赖方向严格单向：`api → hub → 各 store/compiler → db/util`；`world/phone` 不直接写事件/Outbox（由 PersonHub 编排），`prompt/providers` 不读写 Hub 状态。**唯一写者**：所有业务状态修改经 `PersonHub`（持有 `mu_`）落 SQLite；外部适配器（Web/DSH/平台/3D）只走 HTTP API。
+
+## 2. 并发模型（本轮重点）
+
+- **Hub 互斥**：`PersonHub::mu_` 是 `std::recursive_mutex`。公开入口（`chat`/`ingress`/`v1_chat`/`dsh_prepare`/`local_worker_run`/`consolidate` 等）在深度 1 加锁，再调用 `*_locked` 实现；`*_locked` 假定已持锁。
+- **慢 I/O 释放锁（本轮新增 `HubUnlockGuard`）**：模型/本地 Worker 调用可能耗时数秒；在以下位置释放 `mu_`、返回时 RAII 重新加锁（异常安全）：
+  - `chat_impl`：`worker_.l4_brief`、`router_.chat`（上游/本地主生成）、`worker_.validate_output`、`worker_.extract_memory`；
+  - `store_memory_items_locked`：本地敏感分类 `worker_.classify_sensitive`；
+  - `dsh_prepare`：`extract_memory`、`l4_brief`；
+  - `local_worker_run`：L4/抽取/校验/摘要/敏感；
+  - `consolidate_impl`：`worker_.consolidate`。
+  这些调用点均保证 `mu_` 恰好持有 1 层（公开入口加锁一次，内部不重复加锁），因此 guard 的 `unlock()` 真正释放 Hub。释放期间其他 HTTP 请求（`/api/state`、`/health`、`/api/events`、`/api/world`、其他线程的 chat）可以并行；`Database` 自带互斥 + SQLite `FULLMUTEX` + WAL 保证数据访问安全。
+- **效果（`tests/test_architecture.py` 实测）**：上游 1.0s 慢调用期间，`/api/state`、`/health`、`/api/events`、`/api/world` 均 <0.5s 返回；两个不同线程的 1.0s 慢 chat 总耗时 <1.75s（旧实现因全局锁串行 ≥2s）。修复前慢模型会阻塞全部 API/UI 轮询。
+- **Provider 并发**：`OpenAICompatProvider::json_mode_` 改为 `std::atomic<bool>`（`response_format` 自动降级可能并发读写）；`MockProvider` 自有 mutex；`LocalWorker` 仅共享 provider 与 DB（`record_job` 走 DB 锁），无其它可变状态。
+- **边界/技术债**：同一线程的两个并发 chat 未做 per-thread turn 队列，事件可能交错（用户 A、用户 B、回复 A、回复 B）；不同线程并发是安全且已验证的。若需严格同线程顺序，可在入口按 thread_id 增加 turn 队列（注意与 Hub 锁的获取顺序，避免死锁）。当前定位为单用户本地服务，接受此边界并在此记录。
+
+## 3. 存储与事务
+
+- SQLite WAL、`synchronous=NORMAL`、`busy_timeout=5000`、`FULLMUTEX`；连接在 `Database` 构造时建表（`CREATE TABLE IF NOT EXISTS`），`Database` 不可拷贝。
+- **可重入事务（本轮新增）**：`Database::transaction(f)` 支持嵌套：最外层 `BEGIN IMMEDIATE`/`COMMIT`/`ROLLBACK`；内层使用唯一命名 `SAVEPOINT galaxy_sp_<depth>` / `RELEASE` / `ROLLBACK TO + RELEASE`。内层抛异常只回滚内层，外层可捕获后继续；外层失败回滚包含已提交的内层 savepoint。`COMMIT`/`RELEASE` 失败会抛错并回滚；`in_transaction()` 暴露深度状态。`--selftest` 新增 “storage: nested transactions use savepoints” 组覆盖内层回滚、嵌套提交、外层回滚。
+- **事件源**：`events` 表为事实源（seq=rowid 单调）；`threads` 维护摘要/updated_at；`thread_links`、`persona_*`、`memory`、`world_*`、`actions`、`outbox`、`feedback`、`local_jobs`、`prompt_versions`、`l4_gate`/`l4_bindings`/`l4_cue_heat`、`phone_messages` 为投影/账本。`idempotency_key` 唯一索引用于 ingress/chat/DSH/outbox/actions 重放。
+- **JSON 列**：`*_json` 存结构化数据；读取时 `jload` 容错为默认值；写入 `jdump` 转义；SQL 全部参数化（无字符串拼接用户输入）。
+- **技术债**：尚无正式版本化迁移框架（当前依赖 `IF NOT EXISTS` 新增表；若未来修改既有列需加 `PRAGMA user_version` + 迁移）；无外键约束（由代码保证一致性）；JSON 列不可 SQL 内检索（检索在 C++ 内存打分）。
+
+## 4. 提示词编译与解析细节
+
+- **13 段**：persona、role（有角色/角色扮演时）、relationship、self_core、thread_cues、world、phone、actions、memory、l4、constraints、output_contract、extra_system（调用方 system）。每段 `{name,title,text,chars,hash}`；`chars` 为 Unicode 码点；`hash` 为段文本短哈希。
+- **预算/裁剪**：默认 9000 字符（`GALAXY_PLUGIN_PROMPT_MAX_CHARS` 可调）；超预算按 `trim_order` 逐步缩短段文本（每次约 3/4，保留 `min_keep`），再丢最旧历史、缩短当前用户消息、最后硬截断；`truncated` 标志 + `warnings: prompt_truncated`。**本轮新增 `truncated_sections`**（数组：被缩短的段名，以及 `history`/`current_user` 伪段名），写入 `prompt_versions.metrics`、`prompt_compiled` 事件、`/api/context`、chat 的 `prompt` 与 `/api/prompts/{id}`，便于定位“哪段被截了”。
+- **解析**：`extract_json_object` 支持裸 JSON、```json 围栏、前后说明文字；未知顶层键丢弃；`speech/reply/text/message/content` 兼容；actions 最多 8、memory 8、outbox 5、state_updates 6；动作经 `normalize_action` 归一化；`citations` 校验合法 ID，未知进 `unknown_citations` + warning。
+- **回退**：纯文本 → `plain_text_fallback`（speech=原文）；畸形 JSON → `invalid_json_fallback`（speech=去围栏原文，便于审计）；**空 JSON 容器 `{}`/`[]` 本轮特判**：不把字面 `{}` 当回复，speech=""，warnings `invalid_json_fallback`+`empty_json_fallback`+`empty_speech`；空 speech+actions 为空 → `empty_speech`。真实模型偶发 `{}` 时 Provider 先重试（见 §5），仍空才落到此。
+- **世界模型预测**：`predict_world_branches` 确定性枚举（cook/take×3/put×6/read/rest/phone_look/phone_reply/look/clean，上限 20）；本轮修复旧 12 条上限会把 phone/look/clean 截掉的问题，并给 put 分支加 `params:{container}` 区分锅/桌面两种落点；`phone_look`/`phone_reply` 前置条件按手机是否 held；预测永不改世界。
+
+## 5. Provider / LocalWorker 细节
+
+- 路由：`auto` → 配置的 `main_provider` → upstream（有 key）→ local（启用）→ mock；显式 `provider` 覆盖；失败按 local → mock 回退并写 `provider.fallback/fallback_from` + warning。
+- 推理模型适配：不把 `reasoning_content` 当回复；空 content 按 `max_tokens` 2048→4096 重试；空 JSON 容器 `{}`/`[]` 也按空内容重试；`response_format:{"type":"json_object"}` 在 400/422 提及 response_format/json_object 时自动禁用重试；默认 `timeout=90s`、`max_tokens=2048`。
+- 本地 Worker：L4/抽取/校验/敏感/巩固/动作摘要/本地主生成；失败降级启发式并记录 `local_jobs` 与 `local_worker_fallback:<kind>`；不直接改业务状态（只返回结果，由 Hub 落库）。`validate_output` 当前为建议性检查（issues→warnings），不阻断动作。
+- 已知边界：真实本地模型端点未在本机实测（协议用 mock 验证）；POSIX 上游 HTTPS 未内置（WinHTTP 已验证）。
+
+## 6. 设备门控与 L4/默契贴片（模块边界）
+
+- `phone.cpp`：`phone_messages` 收件箱、`is_phone_gated_platform`（直接渠道白名单 vs 外部平台）、`execute_action_locked` 统一 world 动作（take phone 送达 / phone_look、phone_reply 需 held / put phone 回桌 / look 揭示未注意观察）、`phone_prompt_locked` 未拿手机时屏蔽内容/未读；`ingress` 负责“排队 vs held 触发”，`chat_impl` 在提示词前交付 pending（若已 held）；`auto_outbox` 与 `phone_reply` 去重。`GET /api/phone`、`/api/world.phone` 只读投影。
+- `l4_gate.cpp`：状态机 + 线索热度 + 绑定；`tacit`（画面/感受/联想）在 `providers.cpp::build_tacit` 生成，`prompt.cpp` 渲染 `L4 潜意识贴片` 段；记忆候选改写为“贴片不是动机”；DSH/UI 消费 `core.jue.tacit` / `local_worker.l4.tacit`。边界：`tacit` 为文本启发式，不是图像/情绪模型。
+
+## 7. HTTP / 安全 / 错误处理
+
+- 鉴权：设置 `api_key` 后 `/api/*` 与 `/v1/*` 需 `Authorization: Bearer` 或 `X-Galaxy-Key`；`/`、`/index.html`、`/favicon.ico`、`/health` 开放；鉴权在路由包装器内、body 读取之后执行（避免 keep-alive 未读 body 导致 Windows RST）。
+- CORS：`*` + 预检 204（为浏览器适配器；测试显式要求开放；本地服务定位，建议设 API key）；无速率限制/TLS。
+- **安全头（本轮新增）**：`X-Content-Type-Options: nosniff`、`X-Frame-Options: DENY`、`Referrer-Policy: no-referrer`、`Permissions-Policy: camera=(), microphone=(), geolocation=()`；`Cache-Control: no-store` 于 JSON/HTML。
+- **请求体限制**：4 MiB（httplib `set_payload_max_length`）；**本轮新增 413 JSON 错误契约**（`{ok:false,code:"payload_too_large",...}`；`/v1/*` 用 OpenAI 错误形状），不再裸 413。
+- 错误形状：`/api/*` → `{ok:false,error,code,status}`；`/v1/*` → `{error:{message,type,param,code}}`；404/405 统一；`ApiError` 映射 400/401/404/409/502 等。
+- 静态 UI：优先 `cwd/galaxy_plugin/web/index.html`（源码树实时），其次 exe 旁 `web/`；找不到用内置 fallback HTML；无路径遍历输入（固定候选）。
+- 敏感信息：记忆写入拒绝密码/密钥/验证码等；错误不回显 API key；配置公开值脱敏；密钥只 env/config；日志不记录 body/密钥。
+
+## 8. 测试策略
+
+| 层 | 位置 | 覆盖 |
+|---|---|---|
+| C++ 内置（13 组） | `src/selftest.cpp` | cues/parser/prompt/persona/memory/world/mock/scripted/DSH/local/L4 gate/**storage nested tx**/budget |
+| 插件 HTTP（79） | `tests/test_galaxy_plugin.py` | 健康/配置/状态/UI 契约/事件/线程/线索/人格/记忆/世界/Outbox/反馈/上下文/提示词/代理/ingress/手机门控/上游/本地 Worker/DSH 桥/并发 |
+| L4 专项（5） | `tests/test_l4_gate.py` | 渐开/高低功耗/线索热度/绑定/切题/预览只读/接口/cook/默契贴片 |
+| 手机门控（6） | `tests/test_phone_gate.py` | 排队不触发/未拿手机不泄露/take 送达/put 重排/held ingress/phone_reply 路由/auto_outbox 去重/direct/noticed+look |
+| 能力细节（6） | `tests/test_capability_details.py` | 反馈列表/隔离开关/死信/预留开关/角色门控/look |
+| 架构专项（5） | `tests/test_architecture.py` | 慢模型不阻塞读接口/并发 chat 重叠/空 JSON/裁剪元数据/预测分支/安全头+413 |
+| DSH mock（22） | `tests/test_dsh_plugin.mjs` | 20 工具/预步/写回/代理/手机/默契贴片/autoStart/面板 |
+| 真实模型/网页 | 验收报告 §6 | 10 轮 + 5 轮网页 + 手机门控 5 轮 + 默契 T1–T3 |
+
+## 9. 已知技术债与下一步候选（如实）
+
+1. `hub_chat.cpp` 仍偏大（chat/context/ingress/v1/DSH/local 编排约 1.8k 行）：后续可拆 `hub_ingress.cpp`、`hub_dsh.cpp`、`hub_local.cpp`，共享 helper 提到 `hub_internal.hpp`；本轮优先保证行为与并发/事务正确，未做纯搬移。
+2. 同一线程并发 chat 无 turn 队列（见 §2）；可按 thread_id 增加有序队列。
+3. 数据库无版本化迁移框架；未来改列需加 `user_version` 迁移。
+4. 记忆检索非向量语义；真实模型多来源重复 gist 未做跨来源语义去重；自动巩固/KB 仍是预留（见能力审计）。
+5. `validate_output` 仅建议性；敏感/巩固启发式较朴素（可被本地模型接管）。
+6. 世界是紧凑演示房间；无位置/距离；无内置 3D/真实平台网络传输；POSIX HTTPS 未内置；CORS 开放、无速率限制/TLS。
+7. DSH 面板实景视觉未截图（401）；真实本地模型端点未测。

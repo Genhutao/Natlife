@@ -27,6 +27,7 @@
 | 12 | DSH 插件（工具/预步/写回/代理/面板/autoStart） | **A-** | `dsh-galaxy-person/`：20 工具（`galaxy_phone_inbox`）、pre-step/systemPrompt（含手机门控/默契贴片块）、observe 写回、`/api/galaxy` 代理、React 面板（手机卡/默契贴片）、autoStart、幂等；**22 mock 测试**；已安装 applied；日志 autoStart；实时 pre-step/observe 落库；队友实跑手机 15/15、tacit 9/9、client 35–39/39 | **DSH 面板实景视觉未截图**（Web 401 鉴权，未绕过）；DSH 内主模型由宿主决定，插件后端可另配上游；面板/工具需随二进制同步（已复制最新 02:50 版）；真实外部平台适配器投递未测（仅 Outbox 入队/回执契约） |
 | 13 | Web 面板（12 面板/详细事件状态/手机卡/L4 卡/默契贴片） | **A-** | `web/index.html` 单文件 497KB；12 导航；总览/自我核心/对话/人格/事件/线索/世界/动作/记忆/Outbox/Worker/设置；事件抽屉、回执、L4 卡、默契贴片、手机卡；Playwright 真实后端/真实模型/移动端/无 console error；手机专项 38/38、tacit 23/24（1 条非 bug 空态断言） | 轮询 2.5s（非 SSE 推送）；长会话聊天回执可能把回复顶到视口上方；无虚拟滚动；主题固定暗色；无 i18n 切换（仅中文面板 + DSH locale）；selfcore 的 tacit 来自最新 self-core，可能与所选线程 gate 快照略不同步（回执用 turn-local tacit，最准） |
 | 14 | 安全 / 运维细节 | **B+** | API key（Bearer/X-Galaxy-Key）保护 `/api` 与 `/v1`，错误不回显 key；body 4MB；SQL 参数化；静态文件固定查找；敏感记忆拒绝；提示词注入规则；XSS 转义；密钥只 env/config；pytest 鉴权/脱敏/敏感/XSS | CORS `*` 为浏览器适配器开放（本地服务；设 key 才安全；无速率限制）；无 TLS（loopback/反代）；SQLite 明文；无审计日志轮转；本地默认免鉴权 |
+| 16 | 内部架构：并发/事务/解析/HTTP 健壮性（本轮专项） | **A-** | `HubUnlockGuard` 慢 I/O 释放 Hub 锁（实测慢模型期间读接口 <0.5s、双慢 chat 并行 <1.75s）；`Database::transaction` 嵌套 SAVEPOINT；Provider `json_mode` 原子；空 JSON 容器特判；`truncated_sections` 元数据；预测分支上限 20+put params；安全头+413 JSON；`docs/INTERNAL_ARCHITECTURE.md`；`tests/test_architecture.py` 5 项 + selftest 13 组 | `hub_chat.cpp` 仍偏大（chat/ingress/v1/DSH/local 约 1.8k 行，待拆）；同线程并发 chat 无 turn 队列（事件可能交错）；无版本化迁移框架；无速率限制/TLS；详见架构文档 §9 技术债 |
 | 15 | 预留未接线项（KB、auto_consolidate） | **C** | `kb_enabled/kb_url/kb_timeout` 与 `auto_consolidate` 在配置/API/UI 中存在；本轮将 `auto_consolidate` 默认改为 `false` 并在 API/README 标注"预留"，KB 标注"预留外部知识库（kbmem 8765），当前不注入提示词"；`strict_roleplay_isolation` 已接线并测试 | **不应算已完成能力**：KB 检索未实现；自动巩固未实现（手动 `/api/memory/consolidate` 可用）；若需要可后续接 kbmem/自动巩固策略 |
 
 ## 2. 本轮（审计后）新增/修复的具体细节
@@ -41,7 +42,8 @@
 5. **角色检测**：身份提问（你现在是什么身份/你叫什么名字/你是老师吗）不误入角色扮演；扮演/口吻/你是一位…正常进入；退出语自动清角色并写 `role_cleared(reason=role_exit)`；selftest + pytest + 真实模型（身份提问 `roleplay:false`、扮演 `true`、退出 `false, role:null`）。
 6. **`look` 动作**：不再空转；标记未注意观察并给出观察文本；预测分支/约束/提示词同步。
 7. **预留项诚实化**：`auto_consolidate` 默认 false + 文档标注预留；KB 文档标注预留；不再让 UI/配置暗示"已自动生效"。
-8. **L4 默契交互（用户补充的可选优化，已评估并落地）**：
+8. **内部架构与处理细节（本轮目标"深度完善代码内部架构和处理细节"）**：慢模型/本地 Worker 调用释放 Hub 锁（`HubUnlockGuard`）+ 并发测试；SQLite 嵌套事务 SAVEPOINT + selftest；Provider `json_mode` 原子；空 JSON 容器不冒充 speech；提示词裁剪 `truncated_sections`；预测分支覆盖 phone/look/clean + put params；安全头/413 JSON；`docs/INTERNAL_ARCHITECTURE.md`。已知债：`hub_chat.cpp` 待拆分、同线程并发 chat 无 turn 队列、无迁移框架（见架构文档 §9）。
+9. **L4 默契交互（用户补充的可选优化，已评估并落地）**：
    - 评估：原实现 L4 候选多为“明确动机句”（如“记忆入口渐开…浮现出…”/“接着刚才的话题…”），确有“潜意识下发动机→表层过滤”的机械感；但门控/绑定/线索机制仍有效，不需要推翻，只需在“L4→L3 的表达层”加一层非指令贴片。
    - 落地：`build_tacit` 生成 `{mode, associations, imagery, feelings, note}`；来源=记忆《标题》/匹配线索/gist + mood/门控感受；无记忆时用非泛化活跃线索；记忆候选改写为“潜意识贴片…不是动机”；提示词新增 `L4 潜意识贴片（默契交互；不是动机指令，也不是引用清单）` 段 + 用法（自然接住/秒懂，如“我想到了终末地”；不解释“因为L4提示”，不逐条复述；对不上忽略）；约束 9；`core.jue.tacit`、`local_worker.l4.tacit`、`context.l4.tacit`；DSH/UI 同步展示（见队友报告）。
    - 真实模型实验（`deepseek-v4.1-flash-eco`）：T1 用户只说“今天一直在玩一个游戏，有点停不下来”（未提游戏名）→ 模型自然问“是《终末地》吗？”并引用记忆；T2 自由发散 → 自然从游戏飘到雨夜城/鱼/书；T3 问“你怎么突然想到终末地的？”→“不是凭空冒出来的——是你自己递的线头。你说‘一直在玩一个游戏，有点停不下来’，我脑子里就顺着这个拐到《终末地》去了”（无“L4提示”泄露、无逐条复述）。T3 首跑遇到上游返回空 JSON `{}`，已加“空 JSON 容器重试”，复跑正常。
@@ -74,6 +76,6 @@ python -m pytest tests/test_galaxy_plugin.py tests/test_l4_gate.py tests/test_ph
 node --test tests/test_dsh_plugin.mjs
 ```
 - `--selftest`：ALL PASSED（12 组，含 L4 门控/默契贴片/手机排队→take→held ingress）。
-- 插件测试：79 passed；L4：5 passed；手机门控：6 passed；能力细节：6 passed（合计 96；全仓 **343 passed, 2 skipped, 1191 subtests passed**，见 `GALAXY_PLUGIN_ACCEPTANCE.md` §2）。
+- 插件测试：79 passed；L4：5 passed；手机门控：6 passed；能力细节：6 passed；架构：5 passed（合计 101；全仓 **349 passed, 2 skipped, 1191 subtests passed**，见 `GALAXY_PLUGIN_ACCEPTANCE.md` §2）。
 - DSH：22 passed（20 工具，含 `galaxy_phone_inbox`；tacit 小改后以队友最终报告/测试为准）。
 - 真实模型/真实网页：见 `GALAXY_PLUGIN_ACCEPTANCE.md` §6（10 轮 + 5 轮网页 + 手机门控 5 轮 + 默契交互 T1–T3）。

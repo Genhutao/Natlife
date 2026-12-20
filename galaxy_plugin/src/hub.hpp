@@ -60,6 +60,25 @@ struct OpenAIResult {
 // conversation channels (web/dsh/openai/cli/generic) keep immediate ingress.
 bool is_phone_gated_platform(const std::string& platform);
 
+// RAII helper: release PersonHub's recursive mutex around slow external I/O
+// (upstream/local LLM calls) and reacquire it on scope exit. The caller must hold
+// the hub mutex exactly once when constructing this guard. Public entry points
+// (chat/ingress/v1_chat/dsh_prepare/local_worker_run/consolidate) lock once before
+// delegating to *_locked implementations, so the guard's unlock releases the hub
+// for other HTTP requests (UI polling, state/events, other chats) while a model
+// call is in flight. Do not use it inside a helper that may itself be called with
+// the mutex already nested (depth > 1).
+class HubUnlockGuard {
+public:
+    explicit HubUnlockGuard(std::recursive_mutex& m) : m_(m) { m_.unlock(); }
+    ~HubUnlockGuard() { m_.lock(); }
+    HubUnlockGuard(const HubUnlockGuard&) = delete;
+    HubUnlockGuard& operator=(const HubUnlockGuard&) = delete;
+
+private:
+    std::recursive_mutex& m_;
+};
+
 class PersonHub {
 public:
     explicit PersonHub(Config cfg);

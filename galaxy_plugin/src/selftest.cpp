@@ -569,6 +569,40 @@ int run_selftest() {
             check(jbool(look_after, "ok", false), "look after put-to-desk");
         });
 
+        step("storage: nested transactions use savepoints (inner rollback, nested commit, outer rollback)", [&]() {
+            Database ndb((tmp / "nested_tx.db").string());
+            ndb.exec("CREATE TABLE tx_probe(id INTEGER PRIMARY KEY AUTOINCREMENT, val TEXT)");
+            ndb.transaction([&]() {
+                ndb.exec("INSERT INTO tx_probe(val) VALUES('outer')");
+                try {
+                    ndb.transaction([&]() {
+                        ndb.exec("INSERT INTO tx_probe(val) VALUES('inner_fail')");
+                        throw std::runtime_error("inner boom");
+                    });
+                } catch (const std::runtime_error&) {
+                    // inner failure is contained by its savepoint
+                }
+                ndb.exec("INSERT INTO tx_probe(val) VALUES('after_inner')");
+            });
+            check(ndb.scalar_int("SELECT COUNT(*) AS n FROM tx_probe") == 2, "inner rollback keeps outer rows");
+            ndb.transaction([&]() {
+                ndb.exec("INSERT INTO tx_probe(val) VALUES('outer2')");
+                ndb.transaction([&]() { ndb.exec("INSERT INTO tx_probe(val) VALUES('inner_ok')"); });
+            });
+            check(ndb.scalar_int("SELECT COUNT(*) AS n FROM tx_probe") == 4, "nested commit persists");
+            try {
+                ndb.transaction([&]() {
+                    ndb.exec("INSERT INTO tx_probe(val) VALUES('outer_fail')");
+                    ndb.transaction([&]() { ndb.exec("INSERT INTO tx_probe(val) VALUES('inner_then_outer_fail')"); });
+                    throw std::runtime_error("outer boom");
+                });
+            } catch (const std::runtime_error&) {
+                // outer failure rolls back both outer rows and the inner savepoint
+            }
+            check(ndb.scalar_int("SELECT COUNT(*) AS n FROM tx_probe") == 4, "outer rollback reverts nested savepoint");
+            check(!ndb.in_transaction(), "transaction depth reset after rollback");
+        });
+
         step("budget enforcement via hub context", [&]() {
             Config cfg3 = cfg;
             cfg3.prompt_max_chars = 900;

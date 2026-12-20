@@ -56,6 +56,7 @@ struct CompiledPrompt {
     int chars = 0;
     int estimated_tokens = 0;
     bool truncated = false;
+    json truncated_sections = json::array();  // section names whose text was shortened
     json metrics = json::object();
 };
 

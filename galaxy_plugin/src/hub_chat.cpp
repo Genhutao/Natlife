@@ -136,11 +136,13 @@ json PersonHub::store_prompt_locked(const CompiledPrompt& c, const std::string& 
     in.thread_id = thread_id;
     in.payload = {{"prompt_id", pid}, {"hash", c.hash}, {"chars", c.chars},
                   {"estimated_tokens", c.estimated_tokens}, {"provider", provider},
-                  {"truncated", c.truncated}, {"sections", sections_summary(c.sections)}};
+                  {"truncated", c.truncated}, {"truncated_sections", c.truncated_sections},
+                  {"sections", sections_summary(c.sections)}};
     json ev = events_.append(in);
     event_ids.push_back(ev["id"]);
     return json{{"id", pid}, {"hash", c.hash}, {"chars", c.chars},
                 {"estimated_tokens", c.estimated_tokens}, {"truncated", c.truncated},
+                {"truncated_sections", c.truncated_sections},
                 {"sections", sections_summary(c.sections)}, {"event_id", ev["id"]},
                 {"provider", provider}};
 }
@@ -192,7 +194,11 @@ void PersonHub::store_memory_items_locked(const std::string& thread_id, bool rol
         }
         bool mem_roleplay = roleplay || jbool(raw, "roleplay", false);
         if (check_sensitive_local && worker_.available()) {
-            json sens = worker_.classify_sensitive(gist + " " + detail, thread_id);
+            json sens;
+            {
+                HubUnlockGuard ug(mu_);
+                sens = worker_.classify_sensitive(gist + " " + detail, thread_id);
+            }
             if (jbool(sens, "fallback", false)) warnings.push_back("local_worker_fallback:sensitive");
             json sens_ev = emit_local_job_locked("sensitive", sens, thread_id, event_ids);
             sensitive_jobs.push_back({{"job_id", sens.value("job_id", json(nullptr))},
@@ -347,6 +353,8 @@ json PersonHub::context_impl_locked(const json& body, bool ensure_thread) {
                 {"hash", cp.hash},
                 {"chars", cp.chars},
                 {"estimated_tokens", cp.estimated_tokens},
+                {"truncated", cp.truncated},
+                {"truncated_sections", cp.truncated_sections},
                 {"memory_search", search},
                 {"l4_gate", gate_state},
                 {"l4", l4},
@@ -489,7 +497,13 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
     json links = json::array();
     for (const auto& l : threads_.links(tid)) links.push_back(l);
 
-    json l4 = worker_.l4_brief(p.text, cues, search["items"], ss, world, proj, tid, gate_state);
+    json l4;
+    {
+        // Local Worker may call a local LLM endpoint; do not hold the hub mutex
+        // while waiting on network I/O.
+        HubUnlockGuard ug(mu_);
+        l4 = worker_.l4_brief(p.text, cues, search["items"], ss, world, proj, tid, gate_state);
+    }
     if (jbool(l4, "fallback", false)) warnings.push_back("local_worker_fallback:l4");
     json l4_ev = emit_local_job_locked("l4", l4, tid, event_ids);
 
@@ -528,6 +542,10 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
     json meta = json::object();
     ProviderResult pres;
     try {
+        // Release the hub mutex while the (possibly slow) model call is in flight so
+        // /api/state, /api/events, health checks and other chats are not blocked.
+        // The guard reacquires the mutex on scope exit (including exceptions).
+        HubUnlockGuard ug(mu_);
         pres = router_.chat(messages, p.provider, p.max_tokens, p.temperature, meta, warnings);
     } catch (const std::exception& e) {
         throw ApiError(502, "provider_error", std::string("provider failed: ") + e.what());
@@ -539,7 +557,11 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
                         {"memory_writes", parsed.memory_writes}, {"outbox", parsed.outbox},
                         {"state_updates", parsed.state_updates}, {"citations", parsed.citations},
                         {"internal_notes", parsed.internal_notes}};
-    json validation = worker_.validate_output(parsed_json, world, proj, tid);
+    json validation;
+    {
+        HubUnlockGuard ug(mu_);
+        validation = worker_.validate_output(parsed_json, world, proj, tid);
+    }
     if (jbool(validation, "fallback", false)) warnings.push_back("local_worker_fallback:validate");
     json validation_ev = emit_local_job_locked("validate", validation, tid, event_ids);
     if (validation.contains("issues") && validation["issues"].is_array()) {
@@ -606,7 +628,11 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
     json memory_skipped = json::array();
     json memory_ids = json::array();
     json sensitive_jobs = json::array();
-    json local_mem = worker_.extract_memory(p.text, roleplay, tid);
+    json local_mem;
+    {
+        HubUnlockGuard ug(mu_);
+        local_mem = worker_.extract_memory(p.text, roleplay, tid);
+    }
     if (jbool(local_mem, "fallback", false)) warnings.push_back("local_worker_fallback:extract_memory");
     json mem_ev = emit_local_job_locked("extract_memory", local_mem, tid, event_ids);
     store_memory_items_locked(tid, roleplay, local_mem.value("items", json::array()), "local_worker", false,
@@ -1439,7 +1465,10 @@ json PersonHub::dsh_prepare_impl_locked(const json& body) {
                       {"fallback", false}, {"job_id", nullptr}, {"ms", 0.0}};
     json mem_ev = nullptr;
     if (!reused) {
-        local_mem = worker_.extract_memory(text, roleplay, thread_id);
+        {
+            HubUnlockGuard ug(mu_);
+            local_mem = worker_.extract_memory(text, roleplay, thread_id);
+        }
         if (jbool(local_mem, "fallback", false)) warnings.push_back("local_worker_fallback:extract_memory");
         mem_ev = emit_local_job_locked("extract_memory", local_mem, thread_id, event_ids);
         store_memory_items_locked(thread_id, roleplay, local_mem.value("items", json::array()), "local_worker",
@@ -1464,7 +1493,11 @@ json PersonHub::dsh_prepare_impl_locked(const json& body) {
     json roles = persona_.persistent_roles(true);
     json links = json::array();
     for (const auto& l : threads_.links(thread_id)) links.push_back(l);
-    json l4 = worker_.l4_brief(text, cues, search["items"], ss, world, proj, thread_id, gate_state);
+    json l4;
+    {
+        HubUnlockGuard ug(mu_);
+        l4 = worker_.l4_brief(text, cues, search["items"], ss, world, proj, thread_id, gate_state);
+    }
     if (jbool(l4, "fallback", false)) warnings.push_back("local_worker_fallback:l4");
     json l4_ev = emit_local_job_locked("l4", l4, thread_id, event_ids);
 
@@ -1669,7 +1702,11 @@ json PersonHub::local_worker_run_locked(const json& body) {
         json world = world_.look("room", true);
         json ss = ledger_.self_state(thread_id, cfg_.action_limit);
         json proj = persona_.projection(nullptr);
-        json l4 = worker_.l4_brief(query, cues, search["items"], ss, world, proj, thread_id, gate_state);
+        json l4;
+        {
+            HubUnlockGuard ug(mu_);
+            l4 = worker_.l4_brief(query, cues, search["items"], ss, world, proj, thread_id, gate_state);
+        }
         json ev = emit_local_job_locked("l4", l4, thread_id, event_ids);
         json job = local_job_by_id(jstr(l4, "job_id", ""));
         return finish(l4, job, ev, "l4");
@@ -1678,7 +1715,11 @@ json PersonHub::local_worker_run_locked(const json& body) {
         std::string text = bstr(body, "text", "");
         if (text.empty()) throw ApiError(400, "bad_request", "text is required");
         bool roleplay = jbool(body, "roleplay", false);
-        json r = worker_.extract_memory(text, roleplay, thread_id);
+        json r;
+        {
+            HubUnlockGuard ug(mu_);
+            r = worker_.extract_memory(text, roleplay, thread_id);
+        }
         json ev = emit_local_job_locked("extract_memory", r, thread_id, event_ids);
         json result = {{"items", r["items"]}, {"worker", r["worker"]}, {"model", r["model"]},
                        {"job_id", r["job_id"]}, {"ms", r["ms"]}, {"fallback", r.value("fallback", false)},
@@ -1691,7 +1732,11 @@ json PersonHub::local_worker_run_locked(const json& body) {
         }
         json world = world_.look("room", true);
         json proj = persona_.projection(nullptr);
-        json r = worker_.validate_output(body["parsed"], world, proj, thread_id);
+        json r;
+        {
+            HubUnlockGuard ug(mu_);
+            r = worker_.validate_output(body["parsed"], world, proj, thread_id);
+        }
         json ev = emit_local_job_locked("validate", r, thread_id, event_ids);
         json result = {{"ok", r["ok"]}, {"issues", r["issues"]}, {"worker", r["worker"]},
                        {"model", r["model"]}, {"checked", r["checked"]}, {"job_id", r["job_id"]},
@@ -1715,7 +1760,11 @@ json PersonHub::local_worker_run_locked(const json& body) {
     }
     if (kind == "summarize_actions") {
         json ss = ledger_.self_state(thread_id, cfg_.action_limit);
-        json r = worker_.summarize_actions(ss, thread_id);
+        json r;
+        {
+            HubUnlockGuard ug(mu_);
+            r = worker_.summarize_actions(ss, thread_id);
+        }
         json ev = emit_local_job_locked("summarize_actions", r, thread_id, event_ids);
         json result = {{"summary", r["summary"]}, {"worker", r["worker"]}, {"model", r["model"]},
                        {"job_id", r["job_id"]}, {"ms", r["ms"]}, {"fallback", r.value("fallback", false)}};
@@ -1724,7 +1773,11 @@ json PersonHub::local_worker_run_locked(const json& body) {
     if (kind == "sensitive") {
         std::string text = bstr(body, "text", "");
         if (text.empty()) throw ApiError(400, "bad_request", "text is required");
-        json r = worker_.classify_sensitive(text, thread_id);
+        json r;
+        {
+            HubUnlockGuard ug(mu_);
+            r = worker_.classify_sensitive(text, thread_id);
+        }
         json ev = emit_local_job_locked("sensitive", r, thread_id, event_ids);
         json result = {{"sensitive", r["sensitive"]}, {"reason", r["reason"]}, {"worker", r["worker"]},
                        {"model", r["model"]}, {"job_id", r["job_id"]}, {"ms", r["ms"]},

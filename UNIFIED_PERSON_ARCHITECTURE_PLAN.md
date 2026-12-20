@@ -18,6 +18,8 @@
 >
 > **L4 记忆入口补充（用户纠正，已实现）**：L4 不是固定 top-k 记忆注入，也不是每句都引用记忆。L3 恢复层=表层线索恢复；随着话题持续性、强度与线索热度上升，高/低功耗**过思考回路**切换，L4 绑定层逐渐打开；多数话只走低功耗表层，潜意识记忆只是背景影响，不是每句必引用；切换话题入口回落、绑定衰减。实现见 `galaxy_plugin/src/l4_gate.*`、`tests/test_l4_gate.py` 与概念图文档 §2.5；`/api/l4-gate`、提示词 `memory`/`l4`/`self_core`/`thread_cues`、Web 自我核心/对话回执与 DSH 工具同步展示。
 >
+> **内部架构完善（"深度完善代码内部架构和处理细节"）**：慢模型/本地 Worker I/O 释放 Hub 互斥（`HubUnlockGuard`，读接口与其他线程 chat 不再被阻塞）；SQLite 可重入事务 SAVEPOINT；Provider `json_mode` 原子化；空 JSON 容器不冒充 speech；提示词 `truncated_sections` 元数据；世界模型预测覆盖 phone/look/clean + put params；安全响应头与 413 JSON 契约。详见 [`galaxy_plugin/docs/INTERNAL_ARCHITECTURE.md`](galaxy_plugin/docs/INTERNAL_ARCHITECTURE.md) 与 `tests/test_architecture.py`；已知债（`hub_chat.cpp` 待拆、同线程并发 chat 无 turn 队列、无版本化迁移框架）记录于架构文档 §9。
+>
 > **设备门控与默契交互补充（用户纠正，已实现）**：① 真实外部消息（QQ/Bilibili/微信/Telegram/Discord/Slack/短信/群聊等）先落在手机收件箱，**AI 拿到手机（`take phone`/`phone_look`）后**才可见/触发；未拿手机时 `queued:true`、不触发 AI、提示词不泄露内容/未读；`phone_reply` 路由到平台/发送者并写 Outbox；`put phone` 回桌重新排队；`look` 让 `noticed:false` 的外部观察入上下文（`src/phone.cpp`、`tests/test_phone_gate.py`、`/api/phone`）。② L4 **默契交互**：潜意识不只下发“明确动机”，而是贴 `tacit` 画面/感受/联想（非指令、非引用清单），由表层自然接住/秒懂（如“我想到了终末地”）；`core.jue.tacit`、`local_worker.l4.tacit`、提示词 `L4 潜意识贴片` 段与 DSH/UI 展示（真实模型 T1/T3 已验证）。③ 审计发现的反馈列表详情、Outbox 死信、`strict_roleplay_isolation` 接线、`auto_consolidate`/KB 预留标注见 `GALAXY_PLUGIN_CAPABILITY_AUDIT.md`。
 
 ---

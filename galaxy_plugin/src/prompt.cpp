@@ -699,6 +699,17 @@ ParsedOutput parse_model_output(const std::string& raw) {
     if (!obj || !known) {
         out.fallback = true;
         bool looks_json = starts_with(text, "{") || starts_with(text, "[") || starts_with(text, "```");
+        std::string stripped = looks_json ? trim(strip_markdown_fences(text)) : "";
+        // An empty JSON container ("{}"/"[]") carries no speech and no contract
+        // fields; never surface the literal "{}" to the user as if it were text.
+        if (looks_json && (stripped == "{}" || stripped == "[]")) {
+            out.fallback_kind = "invalid_json";
+            out.speech = "";
+            out.warnings.push_back("invalid_json_fallback");
+            out.warnings.push_back("empty_json_fallback");
+            out.warnings.push_back("empty_speech");
+            return out;
+        }
         out.fallback_kind = looks_json ? "invalid_json" : "plain_text";
         out.speech = utf8_truncate(looks_json ? strip_markdown_fences(text) : text, 8000);
         out.warnings.push_back(looks_json ? "invalid_json_fallback" : "plain_text_fallback");
@@ -872,11 +883,12 @@ json predict_world_branches(const json& world) {
         return json(nullptr);
     };
     auto add = [&](const std::string& intent, const std::string& target, bool pre, const std::string& reason,
-                   const json& effects) {
-        if (branches.size() >= 12) return;
+                   const json& effects, const json& params = json::object()) {
+        if (branches.size() >= 20) return;
         json b = {{"intent", intent}, {"target", target}, {"preconditions_met", pre},
                   {"predicted_effects", effects}, {"source", "world_model"}, {"epistemic", "predicted"}};
         if (!reason.empty()) b["reason"] = reason;
+        if (params.is_object() && !params.empty()) b["params"] = params;
         branches.push_back(b);
     };
     json fish = obj("fridge_fish_01");
@@ -923,9 +935,10 @@ json predict_world_branches(const json& world) {
         if (jstr(o, "location", "") != "held") continue;
         bool pre = potc.is_object();
         json effects = pre ? json{{"location", "pot"}, {"container", "pot"}} : json::object();
-        add("put", id, pre, pre ? "" : "container pot missing", effects);
+        add("put", id, pre, pre ? "" : "container pot missing", effects, json{{"container", "pot"}});
         add("put", id, obj("desk").is_object(), obj("desk").is_object() ? "" : "desk missing",
-            obj("desk").is_object() ? json{{"location", "desk"}, {"from_put", true}} : json::object());
+            obj("desk").is_object() ? json{{"location", "desk"}, {"from_put", true}} : json::object(),
+            json{{"container", "desk"}});
     }
     {
         json book = obj("book");
@@ -1001,6 +1014,11 @@ CompiledPrompt compile_prompt(const PromptInput& in) {
     auto total_chars = [&]() { return static_cast<int>(utf8_len(build_system())) + messages_chars(); };
 
     bool truncated = false;
+    json truncated_sections = json::array();
+    auto note_trimmed = [&](const std::string& name) {
+        for (const auto& x : truncated_sections) if (x == name) return;
+        truncated_sections.push_back(name);
+    };
     const std::vector<std::pair<std::string, int>> trim_order = {
         {"extra_system", 80}, {"memory", 120}, {"l4", 100}, {"world", 120}, {"actions", 120},
         {"thread_cues", 100}, {"self_core", 120}, {"relationship", 80}, {"role", 80}, {"constraints", 100},
@@ -1016,6 +1034,7 @@ CompiledPrompt compile_prompt(const PromptInput& in) {
                     int new_len = std::max(min_keep, len * 3 / 4);
                     s.text = utf8_truncate(s.text, static_cast<size_t>(new_len));
                     truncated = true;
+                    note_trimmed(s.name);
                     changed = true;
                     break;
                 }
@@ -1027,6 +1046,7 @@ CompiledPrompt compile_prompt(const PromptInput& in) {
             if (out.messages.size() > 1) {
                 out.messages.erase(out.messages.begin());
                 truncated = true;
+                note_trimmed("history");
                 changed = true;
             }
         }
@@ -1039,6 +1059,7 @@ CompiledPrompt compile_prompt(const PromptInput& in) {
                 if (len > 60) {
                     last["content"] = utf8_truncate(content, static_cast<size_t>(std::max(60, len * 3 / 4)));
                     truncated = true;
+                    note_trimmed("current_user");
                     changed = true;
                 }
             }
@@ -1050,10 +1071,13 @@ CompiledPrompt compile_prompt(const PromptInput& in) {
             if (room < 0) {
                 // truncate messages from oldest until fit
                 while (!out.messages.empty() && messages_chars() > max_chars) {
-                    if (out.messages.size() > 1) out.messages.erase(out.messages.begin());
-                    else {
+                    if (out.messages.size() > 1) {
+                        out.messages.erase(out.messages.begin());
+                        note_trimmed("history");
+                    } else {
                         auto& last = out.messages.back();
                         last["content"] = utf8_truncate(jstr(last, "content", ""), static_cast<size_t>(std::max(1, max_chars)));
+                        note_trimmed("current_user");
                         break;
                     }
                 }
@@ -1070,6 +1094,7 @@ CompiledPrompt compile_prompt(const PromptInput& in) {
                         int cut = std::min(over, std::max(0, len - 20));
                         if (cut > 0) {
                             s.text = utf8_truncate(s.text, static_cast<size_t>(len - cut));
+                            note_trimmed(s.name);
                             over -= cut;
                         }
                         if (over <= 0) break;
@@ -1117,6 +1142,7 @@ CompiledPrompt compile_prompt(const PromptInput& in) {
                                 {"chars", chars}, {"hash", hash_short(s.text, 16)}});
     }
     out.truncated = truncated;
+    out.truncated_sections = truncated_sections;
     out.chars = static_cast<int>(utf8_len(out.system)) + messages_chars();
     out.estimated_tokens = std::max(1, out.chars / 2);
     out.hash = sha256_hex(out.system + "\n---MESSAGES---\n" + jdump(out.messages));
@@ -1125,7 +1151,8 @@ CompiledPrompt compile_prompt(const PromptInput& in) {
                    {"memory_items", in.memory_search.value("items", json::array()).size()},
                    {"action_items", in.self_state.value("did", json::array()).size()},
                    {"l4_candidates", in.l4.value("candidates", json::array()).size()},
-                   {"sections", static_cast<int>(out.sections.size())}, {"truncated", truncated}};
+                   {"sections", static_cast<int>(out.sections.size())}, {"truncated", truncated},
+                   {"truncated_sections", truncated_sections}};
     return out;
 }
 

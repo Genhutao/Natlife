@@ -4,6 +4,7 @@
 #include "db.hpp"
 #include "util.hpp"
 
+#include <atomic>
 #include <deque>
 #include <map>
 #include <memory>
@@ -67,7 +68,9 @@ private:
     double timeout_;
     double temperature_;
     int max_tokens_;
-    bool json_mode_ = false;  // request response_format=json_object; auto-disabled on 400/422
+    // request response_format=json_object; auto-disabled on 400/422. Atomic because
+    // chat() may run outside the hub mutex (concurrent requests share this provider).
+    std::atomic<bool> json_mode_{false};
 };
 
 struct ProviderPlan {

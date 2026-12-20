@@ -977,7 +977,11 @@ json PersonHub::consolidate_impl_locked(const json& body) {
     bool store = jbool(body, "store", false);
     json items = json::array();
     for (const auto& m : memory_.list(thread_id, false, limit)) items.push_back(m);
-    json result = worker_.consolidate(items, query, thread_id);
+    json result;
+    {
+        HubUnlockGuard ug(mu_);
+        result = worker_.consolidate(items, query, thread_id);
+    }
     std::vector<std::string> warnings;
     std::vector<std::string> event_ids;
     if (jbool(result, "fallback", false)) warnings.push_back("local_worker_fallback:consolidate");
@@ -1085,7 +1089,9 @@ json PersonHub::prompt_get(const std::string& id) {
     json prompt = {{"id", (*row)["id"]}, {"version", (*row)["version"]}, {"provider", (*row)["provider"]},
                    {"hash", (*row)["hash"]}, {"created_at", (*row)["created_at"]}, {"metrics", metrics},
                    {"sections", sections}, {"system", system}, {"messages", messages},
-                   {"chars", metrics.value("total_chars", 0)}};
+                   {"chars", metrics.value("total_chars", 0)},
+                   {"truncated", metrics.value("truncated", false)},
+                   {"truncated_sections", metrics.value("truncated_sections", json::array())}};
     return json{{"ok", true}, {"prompt", prompt}};
 }
 

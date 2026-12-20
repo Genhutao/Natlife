@@ -22,17 +22,18 @@
 
 | 验证 | 命令 | 结果 |
 |---|---|---|
-| C++ 内置自测（12 组） | `galaxy_plugin/build/galaxy_person.exe --selftest` | **ALL PASSED**（cues/parser/prompt/persona/memory/world/mock/scripted/DSH/local worker/**L4 gate**/budget） |
+| C++ 内置自测（13 组） | `galaxy_plugin/build/galaxy_person.exe --selftest` | **ALL PASSED**（cues/parser/prompt/persona/memory/world/mock/scripted/DSH/local worker/**L4 gate**/**storage nested tx**/budget） |
 | 插件 HTTP/API 回归 | `python -m pytest tests/test_galaxy_plugin.py -q` | **79 passed, 0 failed**（43.66s；含 UI 契约、L4 gate 接口 smoke、手机门控 3 项、上游/本地 mock、并发等） |
 | L4 门控专项 | `python -m pytest tests/test_l4_gate.py -q` | **5 passed**（渐开/低高功耗/话题切换/绑定/线索热度/预览只读/接口重置/cook-after-put/**默契交互 tacit**） |
 | 手机门控专项 | `python -m pytest tests/test_phone_gate.py -q` | **6 passed**（排队不触发/未拿手机提示词不泄露/take 送达/put 重新排队/held ingress/phone_reply 路由/auto_outbox 去重/direct generic/noticed+look） |
 | 能力细节专项 | `python -m pytest tests/test_capability_details.py -q` | **6 passed**（反馈列表 join/隔离开关/Outbox 死信/预留开关/角色门控/look 观察） |
-| 全仓回归 | `python -m pytest tests -q --disable-warnings` | **343 passed, 2 skipped, 1191 subtests passed**（100.12s；含旧路径、插件、其他并行工作未提交测试；无失败） |
+| 架构专项 | `python -m pytest tests/test_architecture.py -q` | **5 passed**（慢模型不阻塞读接口/并发 chat 重叠/空 JSON 容器/裁剪元数据/预测分支/安全头+413） |
+| 全仓回归 | `python -m pytest tests -q --disable-warnings` | **349 passed, 2 skipped, 1191 subtests passed**（101.51s；含旧路径、插件、其他并行工作未提交测试；无失败） |
 | DSH 插件 mock | `node --test tests/test_dsh_plugin.mjs` | **22 passed, 0 failed**（02:29 版；本轮 tacit 小改后以队友最终报告为准，见 §5）；`node --check` 通过 |
 | Web 面板（Playwright headless Chromium） | 见 §3 | 12 导航项、L4 卡/对话回执/事件抽屉/世界动作/聊天/9 组人格/手机卡/响应式 1280×800/390 移动端均通过；0 页面错误、0 console error |
 | DSH 实装/实跑 | 见 §4 | 已安装 applied；autoStart 成功；pre-step/observe 实跑；20 工具；面板视觉因 Web 鉴权未能截图（见 §7） |
 
-> 说明：`tests/` 中另有并行工作（其他 agent）的未提交测试/代码；全仓 343 passed 为当前工作区实际结果。本次只提交本任务文件（见 §8）。
+> 说明：`tests/` 中另有并行工作（其他 agent）的未提交测试/代码；全仓 349 passed 为当前工作区实际结果。本次只提交本任务文件（见 §8）。
 
 ## 3. Web 面板验证
 
@@ -82,6 +83,17 @@
   - T3 “你怎么突然想到终末地的？”→“不是凭空冒出来的——是你自己递的线头。你说‘一直在玩一个游戏，有点停不下来’，我脑子里就顺着这个拐到《终末地》去了…”（**没有**“因为 L4 提示/潜意识让我说”，也没有逐条审查/复述；引用记忆 1 条）。
   - T3 首跑上游返回空 JSON `{}`（`invalid_json_fallback`）；Provider 增加“空 JSON 容器重试”后复跑正常。
 - **验证**：`--selftest`（tacit 字段/默契交互/潜意识贴片/联想非空）；`tests/test_l4_gate.py::test_tacit_interaction_attaches_imagery_feelings_associations`（终末地标题提取、无“应该/必须/去聊”等指令词、提示词用法、低/高功耗 mode、chat/self-core 暴露）；真实模型 T1–T3。边界：`tacit` 是文本启发式贴片（非图像/情绪生成模型）；真实模型是否“自然接住”受模型影响。
+
+## 4.7 内部架构与处理细节（"深度完善代码内部架构和处理细节"）
+
+详见 [`galaxy_plugin/docs/INTERNAL_ARCHITECTURE.md`](galaxy_plugin/docs/INTERNAL_ARCHITECTURE.md)。本轮（2026-12-21 03:xx）改动：
+
+1. **慢 I/O 不再阻塞整个 Hub**：新增 `HubUnlockGuard`；`chat_impl` 的 `l4_brief`/`router_.chat`/`validate_output`/`extract_memory`、`store_memory_items_locked` 的本地敏感分类、`dsh_prepare` 的本地抽取/L4、`local_worker_run` 五类任务、`consolidate_impl` 的本地巩固均在等待网络时释放 `mu_`，RAII 异常安全重锁。实测：上游 1.0s 慢调用期间 `/api/state`、`/health`、`/api/events`、`/api/world` 均 <0.5s；两个不同线程 1.0s 慢 chat 总耗时 <1.75s（旧实现 ≥2s 串行）。`OpenAICompatProvider::json_mode_` 改 `std::atomic<bool>` 防并发降级竞态。
+2. **可重入事务**：`Database::transaction` 支持嵌套（最外层 BEGIN IMMEDIATE/COMMIT/ROLLBACK；内层 SAVEPOINT/RELEASE/ROLLBACK TO），COMMIT/RELEASE 失败抛错并回滚；`in_transaction()`；`--selftest` 新增 “storage: nested transactions use savepoints”（内层回滚/嵌套提交/外层回滚）。
+3. **解析/裁剪细节**：空 JSON 容器 `{}`/`[]` 不再被当成 speech（`empty_json_fallback`+`empty_speech`，speech=""）；`truncated_sections` 记录被缩短的段名（含 `history`/`current_user`），写入 prompt_versions.metrics、prompt_compiled 事件、`/api/context`、chat prompt、`/api/prompts/{id}`。
+4. **世界模型预测**：上限 12→20（旧上限会截掉 phone_look/phone_reply/look/clean）；put 分支带 `params:{container:"pot"|"desk"}` 区分锅/桌面；phone 前置条件按 held。
+5. **HTTP 健壮性**：安全响应头 `X-Frame-Options: DENY`、`Referrer-Policy: no-referrer`、`Permissions-Policy`；超 4 MiB 请求返回 JSON 413（`payload_too_large`；`/v1/*` OpenAI 形状）。
+6. **文档**：新增 `docs/INTERNAL_ARCHITECTURE.md`（模块依赖、并发模型、事务、提示词/解析、Provider、设备门控/L4、HTTP/安全、测试矩阵、技术债）。
 
 ## 5. DSH 插件实装/实跑
 
@@ -170,7 +182,7 @@
 
 ## 8. 变更/提交范围
 
-本任务新增/修改：`galaxy_plugin/**`（含 `src/phone.cpp`）、`dsh-galaxy-person/**`、`tests/galaxy_test_servers.py`、`tests/test_galaxy_plugin.py`、`tests/test_l4_gate.py`、`tests/test_phone_gate.py`、`tests/test_capability_details.py`、`tests/test_dsh_plugin.mjs`、`GALAXY_PLUGIN_ACCEPTANCE.md`、`GALAXY_PLUGIN_CAPABILITY_AUDIT.md`、`.gitignore`、`UNIFIED_PERSON_ARCHITECTURE_PLAN.md`（v1.4 说明）。未提交/未改动其他并行工作文件（`natlife/` 等未提交改动保持原样）。
+本任务新增/修改：`galaxy_plugin/**`（含 `src/phone.cpp`、`docs/INTERNAL_ARCHITECTURE.md`）、`dsh-galaxy-person/**`、`tests/galaxy_test_servers.py`、`tests/test_galaxy_plugin.py`、`tests/test_l4_gate.py`、`tests/test_phone_gate.py`、`tests/test_capability_details.py`、`tests/test_architecture.py`、`tests/test_dsh_plugin.mjs`、`GALAXY_PLUGIN_ACCEPTANCE.md`、`GALAXY_PLUGIN_CAPABILITY_AUDIT.md`、`.gitignore`、`UNIFIED_PERSON_ARCHITECTURE_PLAN.md`（v1.4 说明）。未提交/未改动其他并行工作文件（`natlife/` 等未提交改动保持原样）。
 
 复现命令：
 ```bash

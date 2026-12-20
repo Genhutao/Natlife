@@ -8,6 +8,7 @@
 - 设计来源：`../UNIFIED_PERSON_ARCHITECTURE_PLAN.md`（v1.3/v1.4）
 - API 契约：`API.md`
 - 概念图轻量融合：`docs/CONCEPT_MAP_INTEGRATION.md`
+- 内部架构与并发/事务/解析细节：`docs/INTERNAL_ARCHITECTURE.md`
 - DSH 插件：`../dsh-galaxy-person/`
 - 验收报告：`../GALAXY_PLUGIN_ACCEPTANCE.md`
 
@@ -16,6 +17,7 @@
 - **不是本地模型部署**：主语言生成调用已有 OpenAI 兼容上游（DeepSeek/OpenAI/任意兼容端点）；无 key 时用确定性 mock，方便离线演示与回归。
 - **本地 LLM 承担部分工作**：`LocalWorker` 可选接本地 OpenAI 兼容端点（默认 `http://127.0.0.1:18081/v1`，模型 `galaxy-v0.1`），负责 L4 候选、记忆抽取、输出校验、敏感分类、巩固、动作摘要与可选主生成；不可用时降级为启发式并留 `local_worker_fallback:<kind>` 与 job 记录。
 - **单中枢**：`PersonHub` 是唯一协调者/写者/事实源；EventLog 是事实源；persona/world/memory/actions/outbox/prompt 都是它的投影与执行环，不是平行脚本。
+- **并发/事务/健壮性（内部架构）**：慢模型/本地 Worker 调用期间用 `HubUnlockGuard` 释放 Hub 互斥，`/api/state`、`/health`、`/api/events` 与其他线程 chat 不被阻塞（两个慢 chat 可并行）；SQLite 可重入事务用 SAVEPOINT 支持内层回滚/嵌套提交；Provider `json_mode` 原子化；空 JSON 容器不冒充 speech；4 MiB 限制返回 JSON 413；安全响应头；提示词裁剪记录 `truncated_sections`；世界模型预测覆盖 phone/look/clean 且 put 带 `params`。详见 `docs/INTERNAL_ARCHITECTURE.md`。
 - **L4 不是固定 top-k，也不是每句都引用记忆**：正常说话多数只走**低功耗表层**（low-power surface talk），潜意识冒出来的记忆只是**背景影响**；L3 恢复层由当前线索/表层关联恢复少量记忆，随着话题**持续性**、**强度**与**线索热度**上升，高功耗过思考回路才逐渐打开 L4 绑定层（`L4 绑定` 带 strength/hits/via_cues，切换话题回落并衰减）。`GET/POST/DELETE /api/l4-gate` 可查看/预览/重置；提示词明确“记忆是背景影响，不是每句必引用”，`citations` 只在确实依赖记忆时填写。详见 `docs/CONCEPT_MAP_INTEGRATION.md` §2.5。
 - **L4 默契交互（tacit interaction）**：潜意识不只下发“明确动机”让表层过滤，而是贴上一小组**画面 / 感受 / 联想**（`tacit`，非指令、非引用清单）；表层文字流自己决定接不接——若与当前话头自然对上，就像念头自己冒出来一样带出（如“我想到了终末地”），不解释“因为 L4 提示”、不逐条审查/复述，对不上就忽略。低功耗时只是淡淡背景，高功耗时更清晰；真实模型实测 T1 自然问“是《终末地》吗？”、T3 自然解释“是你自己递的线头…脑子里就顺着这个拐到《终末地》去了”。
 - **设备/感知门控（外部消息）**：QQ/Bilibili/微信/Telegram/Discord/Slack/短信/群聊等外部平台消息**不会直接注入 AI**，而是先落在手机的 `phone_messages` 收件箱（`queued:true`，不触发 AI、无 `user_message`）；AI 只有拿到手机（`take phone` 会送达未读；`phone_look` 查看）后才能看到内容/触发回复；`phone_look`/`phone_reply` 需要手机在手；回复走 `phone_reply` → Outbox（平台/发送者路由），`put phone` 放回书桌后外部消息重新排队；没拿手机时提示词不泄露内容/未读，AI 被问应说还没拿手机。直接对话渠道（web/dsh/openai/cli/generic）仍即时。外部观察可用 `noticed:false` 延迟到 `look` 才进入上下文。
@@ -41,7 +43,7 @@
 | 中枢 | `src/hub.cpp`, `src/hub_chat.cpp` | 所有业务：chat/ingress/v1/DSH/人格/世界/动作/记忆/Outbox/反馈/本地 Worker/上下文 |
 | 概念投影 | `src/hub_concept.cpp` | `/api/self-core`、`/api/timeline`、`/api/world/model`、`/api/pulse`、`/api/extensions`、`/api/ext/world` |
 | HTTP/API | `src/api.cpp` | 路由、认证、CORS、静态 UI、OpenAI 兼容（含 SSE）、错误形状 |
-| 自测 | `src/selftest.cpp` | `--selftest` 内置 11 组 C++ 回归 |
+| 自测 | `src/selftest.cpp` | `--selftest` 内置 13 组 C++ 回归（含 L4 门控/默契贴片/嵌套事务） |
 | Web UI | `web/index.html` | 单文件暗色面板：左侧栏 + 详细事件/状态；无 CDN/外部依赖 |
 
 ## 3. 构建
@@ -165,11 +167,11 @@ export GALAXY_MAIN_PROVIDER=auto   # auto|upstream|local|mock；local 可让本�
 ## 7. 测试与回归
 
 ```bash
-# 1) C++ 自测（隔离工作区临时 home；12 组，含 L4 门控与 cook-after-put）
+# 1) C++ 自测（隔离工作区临时 home；13 组，含 L4 门控/默契贴片/嵌套事务/cook-after-put）
 ./galaxy_plugin/build/galaxy_person.exe --selftest
 
-# 2) HTTP/API 回归（插件 76 + L4 门控 4 + 手机门控 6 + 能力细节 6；自动启动 exe + mock 上游/本地服务）
-python -m pytest tests/test_galaxy_plugin.py tests/test_l4_gate.py tests/test_phone_gate.py tests/test_capability_details.py -q
+# 2) HTTP/API 回归（插件 79 + L4 5 + 手机门控 6 + 能力细节 6 + 架构 5；自动启动 exe + mock 上游/本地服务）
+python -m pytest tests/test_galaxy_plugin.py tests/test_l4_gate.py tests/test_phone_gate.py tests/test_capability_details.py tests/test_architecture.py -q
 
 # 3) DSH 插件 mock 测试
 node --test tests/test_dsh_plugin.mjs

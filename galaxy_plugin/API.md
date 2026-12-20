@@ -13,6 +13,14 @@ require `Authorization: Bearer <key>` or `X-Galaxy-Key: <key>`. `/health` and `/
 Default is empty = local-only unauthenticated. CORS is open (`*`) so local browser clients and
 adapters can call the API directly.
 
+Transport/handling details: request bodies are limited to **4 MiB**; oversized requests return
+HTTP 413 with the JSON error contract (`{ok:false,code:"payload_too_large",...}`; `/v1/*` uses the
+OpenAI error shape). Responses carry `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`,
+`Referrer-Policy: no-referrer`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`;
+JSON/HTML responses use `Cache-Control: no-store`. The hub mutex is released around slow model /
+local-worker calls, so `/api/state`, `/health`, `/api/events` and other chats stay responsive while
+a model call is in flight (see `docs/INTERNAL_ARCHITECTURE.md` §2).
+
 ## 1. Shared object shapes
 
 ### Event
@@ -218,10 +226,15 @@ default (`auto|upstream|local|mock`).
  "system":"...","messages":[{"role":"user","content":"..."}],
  "sections":[{"name":"persona","title":"人格与身份","text":"...","chars":123,"hash":"..."}],
  "hash":"...","chars":1234,"estimated_tokens":300,
+ "truncated":false,"truncated_sections":[],
  "memory_search":{...},"l4":{...},"self_state":{...},"warnings":[]}
 ```
+  `truncated` is true when the prompt exceeded `prompt_max_chars`; `truncated_sections` lists the
+  shortened section names (plus `"history"`/`"current_user"` when messages were shortened/dropped).
+  The same metadata is stored in `prompt_versions.metrics`, the `prompt_compiled` event, chat's
+  `prompt` object, and `/api/prompts/{id}`.
 - `GET /api/prompts?limit=20` → `{ok:true,items:[{id,version,provider,hash,chars,created_at,metrics,sections:[{name,title,chars,hash}]}],count}`
-- `GET /api/prompts/{id}` → `{ok:true,prompt:{id,version,provider,hash,created_at,metrics,sections:[{name,title,text,chars,hash}],system}}`; 404.
+- `GET /api/prompts/{id}` → `{ok:true,prompt:{id,version,provider,hash,created_at,metrics,sections:[{name,title,text,chars,hash}],system,truncated,truncated_sections}}`; 404.
 
 ### Chat (main hub turn)
 `POST /api/chat` body:
@@ -398,7 +411,8 @@ hook is provided for 3D/embodiment/external-world adapters.
   `epistemic` ∈ `executed|observed|user_said|inferred|roleplay|expressed|pending|failed|record`.
   `before_seq` returns events with `seq < before_seq`.
 - `GET /api/world/model` → 世界模型 (observed vs predicted; never mutates):
-  `{ok,generated_at,observed:{scene,objects,containers,observations,ticks (each with epistemic:"observed")},predicted_branches:[{intent,target,preconditions_met,predicted_effects,source:"world_model",epistemic:"predicted",reason?}],roleplay_recent:[...],epistemic_rule,extension:{hook:"POST /api/ext/world",kinds,description,docs}}`.
+  `{ok,generated_at,observed:{scene,objects,containers,observations,ticks (each with epistemic:"observed")},predicted_branches:[{intent,target,preconditions_met,predicted_effects,source:"world_model",epistemic:"predicted",reason?,params?}],roleplay_recent:[...],epistemic_rule,extension:{hook:"POST /api/ext/world",kinds,description,docs}}`.
+  `predicted_branches` enumerates up to 20 deterministic candidates (cook, take×3, put×6 with `params.container` distinguishing pot vs desk surface, read, rest, phone_look, phone_reply, look, clean); `phone_look`/`phone_reply` preconditions require the phone `held`; predictions never mutate the world.
   `GET /api/world` is unchanged (observed facts only).
 - `GET /api/pulse` → 脉/异步通信: `{ok,now,modules:[{name,label,last_at,count}],outbox:{pending,sent,failed,dead},pending_outbox,pending_by_channel:[{channel,pending}],local_jobs,local_worker_mode,async_note}`.
   Modules: sense, self_core, time_river, world, memory, brain, intuition, self, pulse, feedback.

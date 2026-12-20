@@ -32,6 +32,9 @@ void apply_common_headers(httplib::Response& res) {
     res.set_header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Galaxy-Key, X-Galaxy-Thread");
     res.set_header("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
     res.set_header("X-Content-Type-Options", "nosniff");
+    res.set_header("X-Frame-Options", "DENY");
+    res.set_header("Referrer-Policy", "no-referrer");
+    res.set_header("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
 }
 
 void send_json(httplib::Response& res, int status, const json& body) {
@@ -211,6 +214,13 @@ int run_server(Config cfg) {
             } else if (starts_with(req.path, "/api")) {
                 send_json(res, res.status, error_body(res.status, res.status == 404 ? "not_found" : "method_not_allowed",
                                                       res.status == 404 ? "endpoint not found" : "method not allowed"));
+            }
+        } else if (res.status == 413) {
+            // Body exceeded the 4 MiB payload limit; keep the JSON error contract.
+            if (starts_with(req.path, "/v1/")) {
+                send_openai_error(res, 413, "request body too large (limit 4 MiB)", "payload_too_large");
+            } else {
+                send_json(res, 413, error_body(413, "payload_too_large", "request body too large (limit 4 MiB)"));
             }
         }
     });
