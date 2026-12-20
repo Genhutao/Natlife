@@ -90,7 +90,7 @@ class ConceptNatlife(NatlifeModel):
                 if fragments:
                     out[index].copy_(0.35 * source[index] + source[fragments].mean(0))
 
-    def encode(self, ids, lengths):
+    def encode(self, ids, lengths, *, return_hidden=False):
         b, n, t = ids.shape
         if lengths.shape != (b, n) or (lengths < 1).any() or (lengths > t).any():
             raise ValueError("one valid length per turn required")
@@ -103,7 +103,8 @@ class ConceptNatlife(NatlifeModel):
         key, value = (pool.softmax(-1) @ content).unbind(-2)
         end = x.gather(2, (lengths - 1)[..., None, None].expand(-1, -1, 1, x.size(-1))).squeeze(2)
         evidence, salience = self.write(end).unbind(-1)
-        return Concepts(key, value, evidence, salience), end, out["aux_loss"]
+        encoded = Concepts(key, value, evidence, salience), end, out["aux_loss"]
+        return (*encoded, x) if return_hidden else encoded
 
     def remember(self, ids, lengths, state=None, limit=256):
         if limit < 1 or ids.size(1) > limit:

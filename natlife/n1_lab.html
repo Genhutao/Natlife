@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>N1 · 记忆实验室</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192f2b;--green:#126451;--mint:#e2f1e9;--line:#dce3de;--muted:#586c66;--paper:#fffefa}
+body{margin:0;background:#f5f5ef;color:var(--ink);font:15px/1.65 "Microsoft YaHei UI",sans-serif}
+h1,h2,p{margin:0}
+h1{font-size:21px;letter-spacing:.04em}h2{font-size:16px}
+header,main{width:min(1080px,94%);margin:auto}
+header,.row,form,.tools,.brand{display:flex;align-items:center;gap:12px}
+header,.row{justify-content:space-between}
+header{padding:24px 0}
+.brand b{background:var(--ink);color:#d7f1cf;border-radius:12px;padding:7px 9px;font:bold 20px/1.35 monospace}
+small,#status,.hint,details{font-size:13px;color:var(--muted)}
+#status::before{content:"";display:inline-block;width:7px;height:7px;background:#b57c30;border-radius:50%;margin-right:7px}
+#status.online::before{background:#168761}
+main{display:grid;grid-template-columns:minmax(0,1fr) 298px;gap:20px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 5px 16px #17372d05;overflow:hidden}
+section>div,.panel.pad{padding:18px 22px}
+section{display:flex;flex-direction:column;height:clamp(610px,calc(100dvh - 125px),900px)}
+aside{display:grid;gap:16px}
+button,input{font:inherit;color:inherit;min-width:0;border-radius:10px;padding:9px 14px;border:1px solid var(--line);background:transparent}
+button,summary{cursor:pointer;font-weight:600}
+button{font-size:14px;white-space:nowrap}
+button:hover:enabled{background:var(--mint);border-color:#99baaa;color:var(--ink)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #cb932e;outline-offset:2px}
+.primary{background:var(--green);border-color:transparent;color:white}
+#log{overflow:auto;flex:1;border-block:1px solid var(--line);background:#fafbf7;overflow-wrap:anywhere;padding:20px}
+#intro{margin:0 auto;max-width:405px;text-align:center;min-height:100%;display:grid;place-content:center;gap:10px}
+#intro svg{margin:auto;color:var(--green)}
+#intro h2{font-size:22px}
+#intro p{color:var(--muted);font-size:14px}
+article{width:fit-content;max-width:94%;padding:12px 16px;margin-bottom:14px;border:1px solid var(--line);background:white;border-radius:3px 15px 15px}
+article:last-child{margin-bottom:0}
+article.record{margin-left:auto;border-color:transparent;background:var(--mint);border-radius:15px 3px 15px 15px}
+article.advance{margin-inline:auto;color:var(--muted);font:13px/1.5 monospace;border:0;background:none;padding:0}
+article strong{display:block;color:var(--green);font-size:18px;margin:6px 0;white-space:pre-wrap}
+article small{display:block;white-space:pre-wrap}
+.tools{gap:4px;flex-wrap:wrap}
+.tools button{border-color:transparent;padding:7px 10px;color:var(--muted)}
+.tools [aria-pressed=true]{background:var(--mint);color:var(--green)}
+#idle{margin-left:auto;border-color:var(--line)}
+form{margin:12px 0 8px;gap:8px}
+#text{flex:1;width:0;background:white}
+#error{color:#a33816;font-size:14px}
+.clock{color:#f8fff7;background:var(--ink);border:0;position:relative}
+.clock small{color:#bfd9cc}
+.clock time{display:block;font:600 29px/1.6 monospace;letter-spacing:.015em}
+.clock form{margin:12px 0}
+.clock button{background:#cfebbc;color:var(--ink);border:0;flex:1}
+#days{width:76px;border-color:#779389;color-scheme:dark;padding:7px 10px}
+.guide p{margin:10px 0;font-size:14px}
+.guide b{color:var(--green)}
+details{border-top:1px solid var(--line);padding-top:12px}
+summary{color:var(--ink)}
+aside>.hint{padding:0 10px 16px}
+@media(max-width:840px){
+main{grid-template-columns:minmax(0,1fr)}
+header{padding:14px 0}
+aside{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));align-items:start}
+section{height:clamp(530px,80dvh,760px)}
+section>div,#log{padding:14px}
+}
+@media(max-width:500px){
+h1{font-size:18px}
+button,.tools button{font-size:13px;padding:8px}
+.tools{display:grid;grid-template-columns:repeat(4,1fr)}
+.tools button{padding:8px 0}
+#idle{margin:0}
+input{font-size:16px;padding:8px}
+#status{font-size:12px}
+}
+</style>
+<header>
+  <div class="brand"><b>N1</b><h1>记忆实验室</h1></div>
+  <span id="status" role="status">正在连接</span>
+</header>
+<main>
+<section class="panel" aria-label="实验工作区">
+  <div class="row">
+    <div><h2>本轮实验</h2><small id="counter"></small></div>
+    <button id="reset">新建会话</button>
+  </div>
+  <div id="log" role="log" aria-label="实验记录" tabindex="0"></div>
+  <div>
+    <div class="tools" role="group" aria-label="实验操作">
+      <button data-mode="record" aria-pressed="true">写入记忆</button>
+      <button data-mode="concept" aria-pressed="false">概念提问</button>
+      <button data-mode="recall" aria-pressed="false">日历回忆</button>
+      <button id="idle" title="不输入问题，观察模型自主表达">空闲动作</button>
+    </div>
+    <form id="send" autocomplete="off">
+      <input id="text" aria-label="输入短句" aria-describedby="help" spellcheck="false" required>
+      <button class="primary" id="submit">写入</button>
+    </form>
+    <p role="alert" id="error"></p>
+    <p id="help" class="hint"></p>
+  </div>
+</section>
+<aside>
+  <div class="panel pad clock">
+    <small>模拟日期</small>
+    <time id="day">—</time>
+    <form id="advance" autocomplete="off">
+      <input type="number" id="days" min="1" max="365" value="1" required aria-label="推进天数">天
+      <button>向前推进 →</button>
+    </form>
+    <small>仅影响日历。日期从本机今天开始，推进后无法回退。</small>
+  </div>
+  <div class="panel pad guide">
+    <h2>下一轮怎么问？</h2>
+    <p><b>概念提问</b>　分两次写入「照片放在箱子。」「箱子在书房。」再切换到概念提问，问「照片在哪个房间？」</p>
+    <p><b>日历回忆</b>　写入「今天午饭吃了米粉。」推进 1 天，切换到日历回忆，问「昨天午饭吃了什么？」</p>
+    <p><b>空闲动作</b>　写入后直接点击，观察没有问题时模型会说什么。</p>
+    <details>
+      <summary>容量和读数说明</summary>
+      <p>概念记忆保留最近 256 轮写入。来源轮号是模型选出的线索。专家占比表示两类模型的组合权重。</p>
+      <p>日历覆盖含当天在内最多 32 天，每天 8 类，各保留最新一条。类别包括早餐、午餐、晚餐、出行、去哪里、活动、心情和读书。记忆会随时间减弱。</p>
+      <p>回忆分数衡量匹配程度。来源和分数都可能出错。实验记录只供核对，模型不会重读页面。</p>
+    </details>
+  </div>
+  <p class="hint">本地基模实验，适合简短事实，可能误答或重复。各标签页独立，刷新会重置，闲置 30 分钟后会话失效。数据仅在内存中使用，请勿输入个人信息。</p>
+</aside>
+</main>
+<template id="welcome">
+  <div id="intro">
+    <svg aria-hidden="true" width="108" height="76" viewBox="0 0 108 76" fill="none" stroke="currentColor" stroke-width="1.6">
+      <circle cx="38" cy="38" r="30" fill="#e2f1e9"/><circle cx="70" cy="38" r="30" stroke-dasharray="4 4"/>
+      <path d="M23 43 37 29 54 44 76 28 87 39"/>
+      <g fill="#fffefa"><circle cx="23" cy="43" r="4"/><circle cx="37" cy="29" r="4"/><circle cx="54" cy="44" r="5" fill="#e9b963"/><circle cx="76" cy="28" r="4"/><circle cx="87" cy="39" r="4"/></g>
+    </svg>
+    <h2>先写下一件小事</h2>
+    <p>每次写入一句陈述，同时交给概念记忆和日历。<br>下一轮切换到提问或回忆，看看它记住了什么。</p>
+  </div>
+</template>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const modes = {
+  record:['写入','例如，今天午饭吃了米粉。','每次写一句。写入后可继续补充，或切换模式提问。'],
+  concept:['提问','例如，照片在哪个房间？','用于物品位置、归属等关系。问题和回答不会写入记忆。'],
+  recall:['回忆','例如，昨天午饭吃了什么？','用相对日期和类别提问。日历最多覆盖含今天在内的 32 天。']
+};
+let mode = 'record', session = '', version = 0, busy = false, turn = 0;
+function choose(name) {
+  mode = name;
+  const [verb,example,help] = modes[name];
+  $('submit').textContent = verb;
+  $('text').placeholder = example;
+  $('help').textContent = help;
+  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed',b.dataset.mode===name));
+}
+function lock(value) {
+  busy = value;
+  document.querySelectorAll('button,input').forEach(b => {
+    b.disabled = busy || (!session && b.id!=='reset') || (!turn && (b.id==='idle' || ['concept','recall'].includes(b.dataset.mode)));
+  });
+}
+function display(action,text,r,days) {
+  const log = $('log');
+  if(action==='start') {
+    log.replaceChildren($('welcome').content.cloneNode(true));
+    $('text').value = '';
+    $('days').value = 1;
+    choose('record');
+    return;
+  }
+  $('intro')?.remove();
+  const item = document.createElement('article');
+  item.className = action;
+  function line(tag,content) {
+    const node = document.createElement(tag);
+    node.textContent = content;
+    item.append(node);
+  }
+  if(action==='record') {
+    line('small','写入 #'+r.turn+'　'+r.day);
+    line('p',text);
+  } else if(action==='advance') {
+    line('p','推进 '+days+' 天 · '+r.day);
+  } else if(action==='recall') {
+    line('p','日历回忆 · '+text);
+    line('strong',r.token ?? '未检出可用记录');
+    const origin = r.source ? '来源 #'+r.source+' · '+(r.age ? r.age+' 天前' : '当天')+' · ' : '';
+    line('small',origin+'匹配分数 '+r.score.toFixed(4));
+  } else {
+    line('p',action==='idle' ? '空闲动作' : '概念提问 · '+text);
+    line('strong',r.text || '无输出');
+    const pct = Math.round(r.experts.context*100);
+    line('small','候选来源 '+(r.sources.map(n=>'#'+n).join('、')||'—')+'　上下文专家 '+pct+'% · 修正专家 '+(100-pct)+'%'+(r.ended?'':' · 输出截断'));
+  }
+  log.append(item);
+  log.scrollTop = log.scrollHeight;
+}
+async function run(action,extra={}) {
+  if(busy) return;
+  lock(true);
+  $('error').textContent = '';
+  try {
+    const res = await fetch('/api/action',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action,session,version,...extra})
+    });
+    const r = await res.json();
+    if(!res.ok) {
+      if(res.status===410 || res.status===409 || action==='start') session = '';
+      $('error').textContent = r.detail || '请求失败，请稍后重试。';
+      return;
+    }
+    ({session,version,turn} = r);
+    $('day').textContent = r.day;
+    $('counter').textContent = r.day+'　·　已写入 '+turn+' 轮';
+    display(action,extra.text,r,extra.days);
+    if(extra.text) $('text').value = '';
+  } catch {
+    $('error').textContent = '未收到完整结果，请检查本地服务并新建会话。';
+    session = '';
+  } finally {
+    $('status').textContent = session ? '本机已连接' : '未连接';
+    $('status').classList.toggle('online',!!session);
+    lock(false);
+    if(extra.text && session) $('text').focus({preventScroll:true});
+  }
+}
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+  choose(b.dataset.mode);
+  $('text').focus();
+});
+$('send').onsubmit = e => { e.preventDefault(); run(mode,{text:$('text').value.trim()}); };
+$('advance').onsubmit = e => { e.preventDefault(); run('advance',{days:$('days').valueAsNumber}); };
+$('idle').onclick = () => run('idle');
+$('reset').onclick = () => {
+  if(!version && !$('text').value || confirm('清空本页记录和记忆，重新开始？')) run('start');
+};
+window.addEventListener('pagehide',() => {
+  if(session) navigator.sendBeacon('/api/action',new Blob([JSON.stringify({action:'close',session})],{type:'application/json'}));
+  $('log').replaceChildren();
+  $('text').value = '';
+});
+window.addEventListener('pageshow',e => { if(e.persisted) location.reload(); });
+choose(mode);
+run('start');
+</script>
+</html>

@@ -1,5 +1,7 @@
 # Galaxy v0.1 交接记录
 
+> [N1 日期记忆与线索回忆](N1_TIME_MEMORY.md) · [本机 N1 实验页](http://127.0.0.1:18085/) · 含模拟 32 日流、来源核对和 DirectML 复测。实验页与 18082 聊天页分开。
+
 > [N1 基模训练、计划与复现](N1_BASE_TRAINING.md) · [高难代码判题](CODE_JUDGE.md) · N1 实验权重和网页 Galaxy 仍分别验证。
 
 > [认知运行架构评估与实测](COGNITIVE_RUNTIME.md) · 空闲回顾支持记录回查，偏好按对象和时间更新。

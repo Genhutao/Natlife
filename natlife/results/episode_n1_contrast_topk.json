@@ -1,0 +1,326 @@
+{
+  "encoder": "f00516077b5bdd3a235e8d4c5ed62d5c6c37300fdbccef3dda155bbb424dd174",
+  "retention": "59f7ddbbd7cdafc65764d96e9ab81758342d1a9b7a487c74a69bef0325fd8c04",
+  "seed": 893,
+  "groups": {
+    "yesterday": {
+      "n": 96,
+      "exact": 95,
+      "abstained": 0,
+      "wrong_source": 0
+    },
+    "ordinary24": {
+      "n": 96,
+      "exact": 96,
+      "abstained": 96,
+      "wrong_source": 0
+    },
+    "cued24": {
+      "n": 96,
+      "exact": 95,
+      "abstained": 0,
+      "wrong_source": 0
+    },
+    "cued24_without_cue": {
+      "n": 96,
+      "exact": 0,
+      "abstained": 96,
+      "wrong_source": 0
+    },
+    "cued24_wrong_person": {
+      "n": 96,
+      "exact": 96,
+      "abstained": 96,
+      "wrong_source": 0
+    },
+    "ordinary24_without_decay": {
+      "n": 96,
+      "exact": 95,
+      "abstained": 0,
+      "wrong_source": 0
+    },
+    "plan_after_correction": {
+      "n": 96,
+      "exact": 95,
+      "abstained": 0,
+      "wrong_source": 0
+    },
+    "vivid24": {
+      "n": 96,
+      "exact": 95,
+      "abstained": 0,
+      "wrong_source": 0
+    },
+    "vivid24_without_salience": {
+      "n": 96,
+      "exact": 0,
+      "abstained": 96,
+      "wrong_source": 0
+    },
+    "stream1024": {
+      "n": 96,
+      "exact": 96,
+      "abstained": 0,
+      "wrong_source": 0
+    }
+  },
+  "failures": [
+    {
+      "group": "cued24_without_cue",
+      "question": "能想起我二十四天前早上跟小张一起吃了什么吗？",
+      "expected": {
+        "token": "桃子",
+        "source": 2
+      },
+      "observed": {
+        "token": null,
+        "source": null,
+        "age": null,
+        "score": 0.0
+      }
+    },
+    {
+      "group": "vivid24_without_salience",
+      "question": "能想起我24天前早晨吃了什么吗？",
+      "expected": {
+        "token": "桃子",
+        "source": 2
+      },
+      "observed": {
+        "token": null,
+        "source": null,
+        "age": null,
+        "score": 0.0
+      }
+    },
+    {
+      "group": "cued24_without_cue",
+      "question": "能想起我24天前午餐和小王一起吃了什么吗？",
+      "expected": {
+        "token": "大米",
+        "source": 2
+      },
+      "observed": {
+        "token": null,
+        "source": null,
+        "age": null,
+        "score": 0.0
+      }
+    },
+    {
+      "group": "vivid24_without_salience",
+      "question": "能想起我24天前午餐吃了什么吗？",
+      "expected": {
+        "token": "大米",
+        "source": 2
+      },
+      "observed": {
+        "token": null,
+        "source": null,
+        "age": null,
+        "score": 0.0
+      }
+    },
+    {
+      "group": "yesterday",
+      "question": "能想起我昨日晚餐吃了什么吗？",
+      "expected": {
+        "token": "橘子",
+        "source": 2
+      },
+      "observed": {
+        "token": "晚橘子",
+        "source": 2,
+        "age": 1,
+        "score": 0.9997
+      }
+    },
+    {
+      "group": "cued24",
+      "question": "能想起我24天前晚餐跟小明一起吃了什么吗？",
+      "expected": {
+        "token": "橘子",
+        "source": 2
+      },
+      "observed": {
+        "token": "晚橘子",
+        "source": 2,
+        "age": 24,
+        "score": 1.0
+      }
+    },
+    {
+      "group": "ordinary24_without_decay",
+      "question": "能想起我24天前晚餐吃了什么吗？",
+      "expected": {
+        "token": "橘子",
+        "source": 2
+      },
+      "observed": {
+        "token": "晚橘子",
+        "source": 2,
+        "age": 24,
+        "score": 0.9999
+      }
+    },
+    {
+      "group": "plan_after_correction",
+      "question": "能想起我昨日晚餐吃了什么吗？",
+      "expected": {
+        "token": "橘子",
+        "source": 2
+      },
+      "observed": {
+        "token": "晚橘子",
+        "source": 2,
+        "age": 1,
+        "score": 0.9997
+      }
+    },
+    {
+      "group": "vivid24",
+      "question": "能想起我24天前早餐吃了什么吗？",
+      "expected": {
+        "token": "奶茶",
+        "source": 2
+      },
+      "observed": {
+        "token": "早奶茶",
+        "source": 2,
+        "age": 24,
+        "score": 0.9998
+      }
+    }
+  ],
+  "examples": [
+    {
+      "turns": [
+        "很平常的一天。我在早餐和小王一起吃了橘子。",
+        "很平常的一天。我在早晨和小张一起吃了桃子。",
+        "顺便说一下，我在晌午和小王一起吃了糖果。"
+      ],
+      "questions": [
+        "能想起我1天前早上吃了什么吗？",
+        "能想起我24天前早晨吃了什么吗？",
+        "能想起我二十四天前早上跟小张一起吃了什么吗？"
+      ],
+      "predictions": [
+        {
+          "token": "桃子",
+          "source": 2,
+          "age": 1,
+          "score": 0.9997
+        },
+        {
+          "token": null,
+          "source": null,
+          "age": null,
+          "score": 0.0
+        },
+        {
+          "token": "桃子",
+          "source": 2,
+          "age": 24,
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "turns": [
+        "今天，我在午饭和小明一起吃了豆腐。",
+        "顺便说一下，我在午餐和小王一起吃了大米。",
+        "没什么特别的。我在傍晚跟小明一起吃了橘子。"
+      ],
+      "questions": [
+        "能想起我昨天中午吃了什么吗？",
+        "能想起我24天前午餐吃了什么吗？",
+        "能想起我24天前午餐和小王一起吃了什么吗？"
+      ],
+      "predictions": [
+        {
+          "token": "大米",
+          "source": 2,
+          "age": 1,
+          "score": 0.9997
+        },
+        {
+          "token": null,
+          "source": null,
+          "age": null,
+          "score": 0.0
+        },
+        {
+          "token": "大米",
+          "source": 2,
+          "age": 24,
+          "score": 0.9999
+        }
+      ]
+    },
+    {
+      "turns": [
+        "没什么特别的。我在晚饭跟小红一起吃了奶茶。",
+        "顺便说一下，我在晚饭和小强一起吃了豆腐。",
+        "我在早晨陪小红一起吃了烤鸭。"
+      ],
+      "questions": [
+        "能想起我昨日晚上吃了什么吗？",
+        "能想起我二十四天前晚上吃了什么吗？",
+        "能想起我24天前晚餐跟小强一起吃了什么吗？"
+      ],
+      "predictions": [
+        {
+          "token": "豆腐",
+          "source": 2,
+          "age": 1,
+          "score": 0.9997
+        },
+        {
+          "token": null,
+          "source": null,
+          "age": null,
+          "score": 0.0
+        },
+        {
+          "token": "豆腐",
+          "source": 2,
+          "age": 24,
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "turns": [
+        "我在早上和小张一起吃了烤鸭。",
+        "很平常的一天。我在早晨和小红一起吃了梨。",
+        "今天，我在午餐和小张一起吃了大米。"
+      ],
+      "questions": [
+        "能想起我昨日早餐吃了什么吗？",
+        "能想起我24天前早餐吃了什么吗？",
+        "能想起我二十四天前早晨跟小红一起吃了什么吗？"
+      ],
+      "predictions": [
+        {
+          "token": "梨",
+          "source": 2,
+          "age": 1,
+          "score": 0.9997
+        },
+        {
+          "token": null,
+          "source": null,
+          "age": null,
+          "score": 0.0
+        },
+        {
+          "token": "梨",
+          "source": 2,
+          "age": 24,
+          "score": 1.0
+        }
+      ]
+    }
+  ],
+  "state_bytes": 1615872
+}
