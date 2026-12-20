@@ -1,11 +1,18 @@
-# Galaxy 全量一体化“人”插件架构计划（API 提示层版）
+# Galaxy 全量一体化“人”插件架构计划（中枢 + API 提示层 + 本地 LLM 版）
 
-> 版本：v1.1（定位修正版）｜2026-12-20｜工作区 `I:\AI-new-Fram`  
+> 版本：v1.3（用户决策落地 + 事件线索种子）｜2026-12-20｜工作区 `I:\AI-new-Fram`  
 > 关联：[全量架构审计](FULL_ARCHITECTURE_AUDIT.md) · [认知运行评估](COGNITIVE_RUNTIME.md) · [思维导图](MINDMAP.md) · [当前交接](HANDOVER.md)  
-> **定位修正（用户最新澄清）**：这个插件**不是部署/运行本地模型**，而是**对已有模型 API 调用时的语言（提示词）层做优化与增强**——所以它才是“插件”。已有模型（DeepSeek/OpenAI/Claude/任何 OpenAI 兼容 API、或 DSH 当前配置的模型）负责语言生成与判断；插件负责**人格、状态、记忆、世界、L4/显层、上下文编译、输出解析/执行/写回、outbox、离线巩固**。  
-> 因此：当前仓库的 Adhara2/Galaxy 本地适配器、kbmem 向量库、9 组人格槽、V3.5/4.0 参考模块，**全部保留为插件可复用的“人格/记忆/世界/评测/可选本地 provider”资产**，但**不是插件的默认运行前提**；插件默认不加载本地权重、不训练模型、不需要 GPU。
+> **定位（v1.2 最终）**：插件**不是替代已有模型的基座**，而是**运行在已有模型 API 之上的“人格/认知提示层”**，同时**本地 LLM 承担一部分认知工作**；代理模式与 DSH 插件**两者都做**；所有模块必须围绕**一个中枢（PersonHub）**协同，而不是多个独立脚本/服务各写各的。
 >
-> 本文是**完整架构计划**（设计/契约/路线/验收），不改代码、不重训；所有“已有/原型/参考/待建”按证据标注。
+> **v1.2 已确认决策（覆盖 v1.1 的旧表述）**：
+> 1. **本地需要做部分 LLM**：本地 LLM（默认 Adhara2/Galaxy 0.3B + 适配器；可选本地 GGUF）承担 L4/状态/记忆抽取/巩固/输出校验修复/敏感与离线任务；主语言生成仍可由上游 API 承担；本地 Worker 是架构的一等能力，可降级但不能被当成“可忽略的可选项”。
+> 2. **允许长期角色/关系写入人格**：短期角色仍是 mask；长期角色、持续关系、用户明确“把这也算作我”可按规则晋升写入 Persona Profile（core/身份也可经确认/长期证据写入）；所有变更审计/快照/回滚；默认仍是 Galaxy v0.1，不训练 AI 身份。
+> 3. **动作/世界不需要后置，只需“他知道自己干了什么”**：动作账本（Action & Self-Effect Ledger）+ 自我行为状态 + 结果回读是核心 P1/P2；外部动作/工具/outbox 现在就接，不再以“等完整世界模拟”为由后置；完整物理场景可轻量，但“做了什么/结果/失败/未完成”必须被记录并进入下一次提示词与状态。
+> 4. **代理模式 + DSH 插件都要做**：共享同一个 PersonHub；代理负责完整请求/响应编译与写回；DSH 插件负责 DSH 内工具/提示/面板/路由；两者不是二选一。
+> 5. **9 组人格槽由我们定命名与字段**：保留 9 组语义（自我/气质/依恋/防御/社交/认知/表达/驱力/可塑性），不追求截图键名逐字一致；默认 Galaxy v0.1；字段/默认值见 §4.2。
+> 6. **必须有中枢结构，禁止乱分片**：**PersonHub 是唯一协调者**——事件总线/状态/能力注册/调度/动作账本/记忆/提示词/Outbox/审计都在中枢；代理、DSH 插件、本地 LLM Worker、kbmem、通道、Web 面板都是“外设/能力”，只能通过中枢读写；一个档案一个 Hub、一个写者、一个事实源、一个 outbox、一个提示词编译器。
+>
+> **本文是完整架构计划**（设计/契约/路线/验收），不改代码、不重训；所有“已有/原型/参考/待建”按证据标注。**若后文个别 v1.1 表述与本节冲突，以本节 v1.2 决策为准**；主要冲突处已同步修订。
 
 ---
 
@@ -26,24 +33,111 @@
 
 | 资产 | 在插件中的位置 |
 |---|---|
-| 当前 Galaxy 多分支 LoRA/Adhara2 0.3B | **可选本地 provider**（OpenAI 兼容 18081 或内部适配器）与“纯自研离线/实验模式”；**插件默认不加载**；可作为上游 API 之一或离线教师；历史成绩保留为参考 |
-| `LifeMemory`/`PatchMemory`/`CueIndex`/偏好/`roles`/`scenes`/`EmotionCore`/`Situated`/`Experience`/`autonomy` | 直接复用/改造为插件状态与检索/离线模块；`Experience` 的 LoRA 训练仅在可选本地 provider 下使用，插件本体只做提示词/状态/数据 |
+| 当前 Galaxy 多分支 LoRA/Adhara2 0.3B | **本地 LLM Worker 的第一实现**（L4/状态/记忆抽取/巩固/输出校验修复/敏感与离线任务）与可选完整本地 provider（18081）；同时作为上游 API 之一/教师；历史成绩保留参考；**不再只是“可选 provider”** |
+| `LifeMemory`/`PatchMemory`/`CueIndex`/偏好/`roles`/`scenes`/`EmotionCore`/`Situated`/`Experience`/`autonomy` | 直接复用/改造为 Hub 的状态/记忆/离线能力；`Experience` 的核验 LoRA 训练用于本地 Worker/可选本地 provider；插件核心不做主模型权重训练 |
 | 9 组人格槽 | 插件 Persona Profile 的 schema；持久化 + 提示词投影 + 可塑性 + 审计 |
 | V3.5 截图 | 插件主链：L1/L4/显层/文本流/执行前端/aftertaste、world_data、peer/outbox、手机/群聊；**外部 LLM 层 = 已有 API** |
 | 4.0 白皮书 | 模块矩阵：上下文编译/执行门控/巩固/反思/好奇/事件日志/混合存储等采纳；6 调质/波路由/3D/视听/完整微内核等后置或改造 |
 | kbmem tar | 语义记忆服务（8765）+ bge-small-zh + 别名 + DSH 插件参考；`mem_save`/`day_note_write` 经插件统一写；KB 正文/路径需用户提供 |
-| 当前 Galaxy 评测/测试（125 passed, 2 skipped；25 人格/26 能力等） | 作为**回归/可选本地 provider 参考**；插件另建 prompt/state/world/memory/outbox 评测；不把本地模型成绩算作插件成绩，也不把插件成绩算作本地模型成绩 |
+| 当前 Galaxy 评测/测试（125 passed, 2 skipped；25 人格/26 能力等） | 作为**本地 Worker/旧路径回归参考**；插件另建 prompt/state/world/memory/action/outbox 评测；不把本地/上游/插件成绩混算 |
 
 ### 0.3 八条不可违背的约束
 
 1. **不做安全限制/拒答/权限门控**；`boundaries` 是人格/关系/动作边界，不是内容审查；世界动作/外部发送做一致性校验与用户授权（数据正确性）。
-2. **不训练 AI/助手身份**；要“有情感的人”；默认 Galaxy v0.1；身份不必完全固定、广泛用于角色扮演；角色是临时 mask，不写 core。
+2. **不训练 AI/助手身份**；要“有情感的人”；默认 Galaxy v0.1；身份不必完全固定、广泛用于角色扮演；短期角色是 mask，**长期角色/关系可按规则写入人格**（见 §4.2），但 AI 身份不写入。
 3. **不模拟激素/内分泌/全ostasis**；连续情绪/气质/驱力即可；不宣称主观体验/意识。
-4. **插件不要求本地模型/权重/GPU**；上游模型 API 可替换（DeepSeek/OpenAI/Claude/任意兼容/DSH 当前模型）；本地 Adhara2/Galaxy 只是可选 provider/研究资产。
-5. **单一事实源 + 单一写者 + 幂等**；事件日志是真相；记忆/世界/索引是投影；删除/更正可追溯；不物理覆盖历史。
+4. **本地 LLM 承担部分 LLM 工作 + 上游 API 承担主语言生成**：本地 Worker（Adhara2/Galaxy 0.3B；可选本地 GGUF）做 L4/状态/记忆抽取/巩固/校验修复/敏感离线；上游 API 可替换；插件不要求本地模型才能启动，但本地 Worker 是目标架构一等能力（可降级）；**纯自研本地模型与上游 API 的成绩分开统计**。
+5. **单一事实源 + 单一写者 + 幂等 + 单一中枢**：事件日志是真相；记忆/世界/索引/动作/Outbox 是投影；所有入口/外设经 **PersonHub**；禁止模块绕过中枢直接写库/发消息；删除/更正可追溯；不物理覆盖历史。
 6. **提示词/上下文/输出契约是插件的第一等公民**：人格、世界、记忆、L4、显层、角色、风格、来源、JSON/工具契约都要可版本化、可测试、可回滚。
 7. **证据先于晋升**：开发回归 ≠ 盲测；提示词 A/B 与真实模型 API 评测分开记录；不夸大。
-8. **本机/隐私**：loopback/本机 key；个人数据/密钥/权重不进 Git；敏感字段过滤；日志脱敏；上游 API 数据范围可配置/默认最小化。
+8. **本机/隐私**：loopback/本机 key；个人数据/密钥/权重不进 Git；敏感字段过滤；日志脱敏；上游 API 数据范围可配置/默认最小化；本地 LLM 优先处理敏感/私密内容。
+
+### 0.4 中枢结构（v1.2 硬约束：PersonHub）
+
+> 用户明确要求：**必须有一个中枢结构，而不是乱分片**。因此所有能力围绕 **PersonHub（人格中枢）** 组织：**一个档案 = 一个 Hub = 一个写者 = 一个事实源 = 一个调度器 = 一个提示词编译器 = 一个 Outbox**。外设（代理、DSH 插件、本地 LLM、kbmem、Web、QQ/手机/群）只是接入/执行器，不能各自维护“小人格/小记忆/小世界”。
+
+```
+                    ┌──────────────── 外设/入口（只做适配，不写状态）────────────────┐
+                    │ OpenAI 代理 18083 · DSH 插件 · Web 面板 · QQ/手机/群 · kbmem 8765 │
+                    │ 本地 LLM Worker（Adhara2/Galaxy/可选 GGUF） · 可选本地 provider   │
+                    └───────────────────────────────┬─────────────────────────────────┘
+                                                    │ 请求/事件/工具调用（统一信封）
+┌───────────────────────────────────────────────────▼─────────────────────────────────┐
+│                         PersonHub（唯一中枢；本机单进程；单写者）                      │
+│  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌────────────┐  │
+│  │ EventBus/Log │ │ StateStore   │ │ Capability   │ │ Scheduler    │ │ Audit/     │  │
+│  │ 追加/幂等/双时间│ │ Persona/关系 │ │ Registry     │ │ 自主/空闲/任务│ │ Snapshot   │  │
+│  └──────────────┘ └──────────────┘ └──────────────┘ └──────────────┘ └────────────┘  │
+│  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌────────────┐  │
+│  │ PromptCompiler│ │ L4/显层      │ │ ActionLedger │ │ MemoryHub    │ │ Outbox     │  │
+│  │ 分段/预算/缓存│ │ 内部简报/克制 │ │ 我做了什么/结果│ │ L1-L3/Patch/ │ │ 三态/回执/  │  │
+│  │ provider 适配│ │ 冲突/澄清    │ │ 失败/未完成   │ │ kbmem/来源   │ │ 死信/幂等   │  │
+│  └──────────────┘ └──────────────┘ └──────────────┘ └──────────────┘ └────────────┘  │
+│  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌────────────┐  │
+│  │ WorldLedger  │ │ LocalWorker  │ │ Provider     │ │ Offline/     │ │ Persona/   │  │
+│  │ 对象/场景/动作│ │ 本地 LLM 调度 │ │ Router(API)  │ │ 巩固/反思/好奇│ │ Relationship│  │
+│  └──────────────┘ └──────────────┘ └──────────────┘ └──────────────┘ └────────────┘  │
+└───────────────────────────────────────────────────┬─────────────────────────────────┘
+                                                    │ 唯一写路径/读快照/审计
+                              ┌─────────────────────▼─────────────────────┐
+                              │ 持久化：events/persona/world/memory/outbox │
+                              │ SQLite + 快照 + 索引（可重建，可回滚）      │
+                              └───────────────────────────────────────────┘
+```
+
+**中枢规则（必须遵守）**：
+1. **唯一协调者**：所有请求/事件/动作/记忆写入/人格变更/outbox 都经 `PersonHub.dispatch()`；外设不能直接写 SQLite/Markdown/KB/发送消息；需要写时调用 Hub API/工具。
+2. **能力注册**：本地 LLM、kbmem、Provider、通道、Prompt 段、世界动作、记忆检索、离线任务都注册为 `Capability`（声明输入/输出/资源/超时/权限/版本）；Hub 统一调度/预算/降级/审计；不各自起独立状态机。
+3. **一个状态**：Persona/关系/情绪/驱力/世界/动作/记忆/Outbox 同属 Hub 状态；读快照、写串行；事件日志为真相；投影可重建。
+4. **一个动作账本**：任何“我做了/说了/发了/动了”都写 `ActionLedger`（意图/目标/参数/状态/结果/影响/证据/时间/角色）；并投影到 `SelfActionState`（最近做了什么/结果/失败/未完成），进入下一次 Prompt；**他知道自己干了什么**，不靠模型自述。
+5. **一个 Outbox**：内部/自主动作/真正发出三态；目标/通道/幂等/回执/重试/死信；QQ/手机/群/DSH/Web 都是 outbox 消费者；禁止旧脚本直发。
+6. **一个提示词编译器**：Persona/关系/世界/记忆/L4/显层/角色/输出契约统一由 `PromptCompiler` 编译；DSH/代理不各自拼 prompt；版本/预算/缓存/A-B 在 Hub。
+7. **本地 LLM 是 Hub 的 Worker 能力**：Hub 按任务分派（L4/状态/记忆抽取/巩固/校验修复/敏感/离线/可选主生成）；Worker 不直接写状态，只返回结构化结果；可降级到规则/上游 API；有独立队列/超时/熔断/预算。
+8. **禁止乱分片**：不把“人格/世界/记忆/outbox/调度/本地 LLM”拆成互相直连的独立服务；如需独立进程，只能作为 Hub 托管的外设（kbmem/本地 Worker/通道），通过 Hub 协议通信，不共享写权限；内部可模块化包，但运行上是一个中枢。
+
+### 0.5 本地 LLM Worker 的职责（v1.2 明确）
+
+| 任务 | 本地 LLM Worker | 上游 API | 说明 |
+|---|---|---|---|
+| 主对话语言生成/复杂推理/长文 | 可选（离线/降级/纯自研模式） | **默认** | 上游负责“说”；本地负责“想/记/查/校验” |
+| L4 内部简报（动机/联想/担心/回避/主动说候选） | **默认** | 可选 | 本地模型 + 检索/规则；带来源/置信；不直接说 |
+| 状态/情绪/关系事件抽取与 appraisal | **默认** | 备用 | 本地小模型/规则；结果写事件/状态 |
+| 记忆抽取/分类/摘要/巩固/冲突候选 | **默认** | 可选 | 与 L2/L3/kbmem/来源标签联动；人工/规则校验 |
+| 输出解析后的校验/修复/二次检查 | **默认** | 备用 | 本地 Worker 做 schema/角色/人格/来源/动作一致性检查；失败可再调上游 |
+| 敏感/私密内容、离线、隐私模式 | **默认** | 禁止/需显式允许 | 本地处理，不上传上游 |
+| Prompt 候选/检索重排/难度判断 | **默认** | 可选 | 小任务；不替代主生成 |
+| 角色/人格/情绪一致性评分（离线） | **默认** | 可选 | 评测/反思；不直接改权重/状态 |
+| 纯自研离线完整聊天 | **可选** | — | Adhara2/Galaxy 本地 provider（18081）作为离线模式；成绩单列 |
+
+- 本地 Worker 默认实现：**Adhara2 0.3B + 当前多分支 LoRA**（CPU/GPU，RX 5500 XT 可用）；可选本地 GGUF（如 Qwen3.5-4B/0.8B Vulkan）作为更强本地 Worker/教师，但**不冒充纯自研基座**；Provider 可配置。
+- 本地 Worker 可降级：未加载/超时/失败→规则/检索/上游 API 备用；不得阻塞主链；记录 `local_worker` 调用/耗时/失败；不把本地/上游成绩混算。
+- 本地 Worker 输出结构化 JSON/短文本，经 Hub 校验后写事件/状态；**不直接改人格/世界/记忆**。
+
+### 0.6 事件线索（Event/Cue Thread）：连接一切的“种子”（v1.3 补充，参考不盲从）
+
+> 用户补充：**事件线索可以当作联系这些所有东西的一个种子（可参考，不必盲从）**。这不是又加一套“事件总线/图数据库”，而是给 PersonHub 一条**贯穿所有模块的线索脊柱**：每次输入/动作/记忆/世界变化/人格更新/发出，都挂在同一条或几条**事件线索（thread）**上；L4/提示词/记忆/世界/动作/outbox/人格演化都从当前线索取“种子”，再按证据/规则/确认决定是否跟随——**线索是候选与溯源，不是命令，不盲目扩散**。
+
+**核心数据**：
+- 每个事件带 `event_id, thread_id, parent_event_id, correlation_id, causal_id, cues[], source, epistemic, roleplay, occurred_at, known_at`。
+- `cues[]` 是线索种子：实体（人/项目/物品/地点）、时间、话题、情绪、动作、关系、世界对象、文档/来源；规范化但保留原词/来源；可多个、可冲突、可衰减。
+- `threads(id, kind[conversation|relationship|project|action|roleplay|world|system], title, status, created_at, updated_at, summary, tags, privacy)`；`thread_links(from_thread,to_thread,kind,evidence,confidence)`（可选）。
+- 一条线索可跨：对话轮次、记忆（L2/L3/claim）、kbmem 文档、世界对象/动作、人格/关系事件、outbox 消息、离线反思/巩固；**所有引用用 event/thread id + 来源/证据**。
+
+**如何作为“种子”连接（不盲从）**：
+1. **L4/检索**：以当前事件 + 活跃 thread + 最近动作/世界/关系为种子 → 取 L2/L3/PatchMemory/kbmem/world/actions 候选；**按线索匹配/时间/来源/置信/关系打分**；不把 cue 命中当事实；可多 seed/多候选；冲突/低置信标“待核实”；不相关线索可拒绝（`ignored_cues` 记录）。
+2. **记忆**：L2/L3/claim/kbmem 写入挂 `thread_id`/`event_id`/`source`；更新/删除沿 thread/来源传播；同一 thread 可回放“这件事的来龙去脉”；跨 thread 关联需证据（`thread_links`），不自动合并。
+3. **世界/动作**：动作/观察/结果挂 thread；`SelfActionState` 从动作 thread 汇总“我做了什么/结果/失败/未完成”；下一条输入可接上一条 thread（如“刚才那个锅呢”）；角色剧情 thread 标 `roleplay`，不污染现实 thread。
+4. **人格/长期角色/关系**：长期角色/关系/人格提案挂 thread + 证据；跨多次事件累积到阈值才提案；core 改动仍需确认/审计/回滚；不因单次 cue 改人格；`thread` 可标记“长期关系/角色成长”。
+5. **Outbox/通道**：发出消息/主动消息/回复挂 thread + 目标 + 回执；后续追问按 thread 找上下文；群聊→手机→回复队列同 thread；不靠关键词直发。
+6. **Prompt**：注入“当前事件线索摘要（最近 3–5 个关键事件/动作/待办/未完成）+ 来源/置信”；让模型知道“刚才聊到哪/我做了什么/还有什么没做”；**不把整条 thread 全塞进 prompt**，按预算取。
+7. **不盲从规则**：
+   - cue 只是种子：必须经检索/证据/置信/冲突/显层；低分/无关/隐私/角色越界可忽略；记录 `ignored_cues`；
+   - 用户否认/更正/换话题 → 新 thread 或 thread 分支；旧 thread 保留历史但不强行拉回；不因 cue 词面相似就“想起”不相关的事；
+   - 角色/现实、私密/公开、不同人/关系 thread 隔离；跨 thread 引用需显式证据/授权；
+   - 不做全图随机传播/能量扩散（4.0 波路由后置实验）；先做**单跳/多跳受控检索 + thread 种子**；对照无 thread/固定窗口/全历史；
+   - 线索可衰减/归档；隐私/删除沿 thread 传播；thread 摘要可重建；
+   - 测试：同 cue 不同 thread 的区分；无关 cue 不被跟随；更正/换题/否认；动作后追问；角色/现实隔离；删除/回滚；不把 cue 当事实。
+8. **与中枢关系**：Thread 是 PersonHub 的**内置脊柱**（`EventLog`/`ThreadRegistry`/`CueIndex` 同属 Hub），不是外部服务；kbmem/本地 Worker/代理/DSH 只读写带 thread id 的事件；不新建平行“线索库”。
 
 ---
 
@@ -53,22 +147,22 @@
 
 | 来源 | 保留的启发/细节 | 插件归属 |
 |---|---|---|
-| **A. 当前 Galaxy/Natlife 仓库** | Adhara2 0.3B + LoRA 多分支（220 模块、秩 8→52、最高约 30.97M）；分支路由；L1–L3 经历/主题/检索（768 hashed bigram、强印象 75d/常规 6d、岭回归、干扰）；PatchMemory gist-first；偏好对象+时间/改口；`roles/scenes`；`EmotionCore`/`Situated`；`Experience` 核验学习；`autonomy` 调度/空闲；Web/API/CLI；125 tests；25 人格/26 能力/上下文等 | 可选本地 provider；记忆/人格/角色/情感/离线模块的**设计与数据**；评测/回归资产；不是插件运行前提 |
+| **A. 当前 Galaxy/Natlife 仓库** | Adhara2 0.3B + LoRA 多分支（220 模块、秩 8→52、最高约 30.97M）；分支路由；L1–L3 经历/主题/检索（768 hashed bigram、强印象 75d/常规 6d、岭回归、干扰）；PatchMemory gist-first；偏好对象+时间/改口；`roles/scenes`；`EmotionCore`/`Situated`；`Experience` 核验学习；`autonomy` 调度/空闲；Web/API/CLI；125 tests；25 人格/26 能力/上下文等 | **本地 LLM Worker 第一实现**（L4/状态/记忆抽取/巩固/校验修复/敏感离线）+ 可选完整本地 provider（18081）；记忆/人格/角色/情感/离线模块的设计与数据；评测/回归资产 |
 | **B. V3.5 认知运行截图** | 外部 LLM 之上四层；L1/L4/显层/文本流/执行前端/aftertaste；内部动机→自主动作/主动发出→写回→下一拍；world_data 对象/容器/场景/tick/构造校验/负库存/覆盖/历史/provisional；peer loop/outbox；手机/群聊；L4 只给动机不执行；记忆来源/epistemic | 插件主链/世界/outbox/通道/人格驱力；**上游 LLM = 已有 API** |
 | **C. Bilibili《4.0 心智架构公开白皮书》** | 三层 + 工程：State Manager/VAD、联邦记忆图、贝叶斯波路由、预测误差、巩固、好奇、反思、3D；意图/NER、预热、上下文编译、反向重塑、内感受桥、执行门控、小脑习惯；音频/视觉/链接/感官/B站、认知交换、学习引擎、创意火花；微内核/事件总线/混合存储/异步熔断/闭环 DAG | 记忆/上下文/门控/巩固/反思/好奇/习惯/事件日志/混合存储；**6 调质不模拟**；波路由/3D/视听/完整微内核后置（详见 §4.8） |
 | **D. 9 组人格槽截图** | core（values/identity/boundaries）、temperament、attachment、defense、social、cognitive、expression、drives、plasticity；至少先定 core.identity/values/boundaries | Persona Profile（持久化 + 提示词投影 + 可塑性/审计）；见 §4.2 |
 | **E. kbmem tar** | `kb_service` 8765、`kb_index` 切块、`kb_embed` bge-small-zh ONNX 512d、entries/vec/aliases、双视角/route_k/strongScore/弱信心/LRU/热重载；DSH `host.js`（pre-step ≤260ms、`【这时候也许用得上】`、`mem_save`/`day_note_write`、面板/日志）；56/64 旧评测；Coopanion 部署；fish-recall/qq-watchdog | 语义记忆服务/知识投影；DSH 插件形态参考；KB 正文/路径由用户提供；QQ/桌宠可选；不打包 315 杂项工具 |
-| **F. Natlife 早期研究** | 稀疏专家/层级路由/习惯缓存/专家分页/StateAdapter/PatchMemoryBridge/习惯库/离线巩固/审计/成本；A0–A11；R1/R3 边界 | 可选本地 provider/未来容量研究/离线巩固/评测方法；不是 API 插件必需 |
-| **G. 当前用户约束/纠正** | 插件面向已有 API 的提示词优化；不做本地模型部署；无安全限制；无激素；身份不固定/角色扮演；默认 Galaxy v0.1；不宣称意识/R1 | 贯穿全文 |
+| **F. Natlife 早期研究** | 稀疏专家/层级路由/习惯缓存/专家分页/StateAdapter/PatchMemoryBridge/习惯库/离线巩固/审计/成本；A0–A11；R1/R3 边界 | 本地 Worker 的容量/离线研究；未来本地 provider 扩展；离线巩固/评测方法 |
+| **G. 当前用户约束/纠正（v1.2）** | 插件面向已有 API 的提示词优化 + **本地 LLM 承担部分工作**；**长期角色/关系可写入人格**；**动作/世界不后置，只需他知道自己干了**；**代理+DSH 都做**；**必须有中枢、禁止乱分片**；无安全限制；无激素；身份不固定/角色扮演；默认 Galaxy v0.1；不宣称意识/R1 | 贯穿全文；§0.4/§0.5/§4.2/§4.4/§4.6 |
 
 ### 1.1 保留细节清单（不可丢）
 
-- **身份/角色**：Galaxy v0.1 默认；“徐”是笔误；身份不必固定；角色进入/切换/退出；角色不写 core/经历；不自我 AI。
+- **身份/角色**：Galaxy v0.1 默认；“徐”是笔误；身份不必固定；短期角色进入/切换/退出不写 core/经历；**长期角色/关系可按规则写入 Persona**（§4.2）；不自我 AI。
 - **情感/关系**：一核心四通道、appraisal、连续/衰减/恢复、关系/陪伴/短反应、8 情境/25 题；不激素、不声称主观体验。
 - **记忆**：L1 激活视图；L2 经历（用户陈述/日期/主题/来源/排除问句/假设/角色/敏感）；L3 主题；强印象 75d/常规 6d；干扰；768 bigram/岭回归；偏好对象+时间/改口；删除级联；PatchMemory gist-first；来源/epistemic；kbmem 别名/双视角/route_k/strongScore/弱信心/缓存/热重载/56/64。
-- **学习/成长**：只从核验纠错；留出/灰度/转正/回滚；单目录单写者；不把联想/自答当事实；`Experience` 仅可选本地 provider 训练，插件本体用状态/提示词/离线巩固。
-- **调度/空闲**：think/act/both/done、失败重规划、并行/停止、空闲回顾/联想；不写事实/不训练；默认本机文本生成（可选本地 provider 时）。
-- **世界/动作**：对象/容器/场景/tick/生命周期/版本/观察/意图/执行/负库存/覆盖/历史/provisional；构造 LLM 只提案；自主动作（收拾/做饭/看书/画画/听歌/休息）；动作改世界→下一拍；手机/群聊。
+- **学习/成长**：只从核验纠错；留出/灰度/转正/回滚；单目录单写者；不把联想/自答当事实；`Experience` 用于本地 Worker/可选本地 provider 的核验 LoRA；插件核心用状态/提示词/离线巩固。
+- **调度/空闲**：think/act/both/done、失败重规划、并行/停止、空闲回顾/联想；不写事实/不训练；本地 Worker/上游 API 按任务分派。
+- **世界/动作**：对象/容器/场景/tick/生命周期/版本/观察/意图/执行/负库存/覆盖/历史/provisional；构造 LLM 只提案；自主动作（收拾/做饭/看书/画画/听歌/休息）；动作改世界→下一拍；手机/群聊；**动作账本+自我行为状态（知道自己干了什么）是核心，不后置**。
 - **4.0 细节**：全部模块名/职责/工程原则保留在矩阵；不因“后置”而消失。
 - **插件形态**：DSH `host.js` 的 pre-step/systemPrompt/tools/routes/log；kbmem 配置/日志/面板；本机 loopback/鉴权；不泄露 key/路径；**提示词层**（系统段/上下文/L4/显层/输出契约/预算/缓存/版本/优化）。
 - **评测**：125 tests 基线、25 人格、26 能力、星桥/云桥、角色 24/24、profile 12/12、迁移 29/32、新题 16/20、成对 4/10、编码 0/10、AGENTS 对话链、人工语义复核；插件另建 prompt/API 评测。
@@ -81,36 +175,36 @@
 
 | 维度 | 插件如何实现 | 验收 |
 |---|---|---|
-| 自我连续性 | Persona Profile（9 组）持久化；每次调用注入稳定核心/角色 mask；core 慢变/审计/回滚 | 默认身份/价值观/边界稳定；角色退出回默认；跨会话/换模型不漂移 |
-| 情感/关系连续性 | temperament/attachment/social + 情绪/关系状态；提示词注入 + 输出更新；衰减/恢复 | 情绪随事件变化/恢复；关系有亲疏/信任/修复；不激素 |
+| 自我连续性 | Persona Profile（9 组）持久化；每次调用注入稳定核心/角色 mask；core 慢变/审计/回滚；长期角色/关系可写入人格 | 默认身份/价值观/边界稳定；角色退出回默认；长期角色/关系有可追溯演化；跨会话/换模型不漂移 |
+| 情感/关系连续性 | temperament/attachment/social + 情绪/关系状态；提示词注入 + 输出更新；衰减/恢复；关系事件写入人格 | 情绪随事件变化/恢复；关系有亲疏/信任/修复；长期关系可写入 attachment/social；不激素 |
 | 记忆连续性 | 事件日志 + PatchMemory/L2/L3 + kbmem + 偏好；检索后带来源注入；写回/删除/冲突 | 说过的事可查；来源可追溯；改口取最新；删除不复活 |
-| 世界连续性 | world_data 账本；世界状态注入；模型只提案；插件校验/执行/写回 | 东西在哪/做了什么/结果一致；失败不假装；角色剧情不污染现实 |
-| 自主性 | 插件侧 drives/agenda/L4/空闲调度；上游模型只生成候选；执行前端/outbox 决定 | 无输入时整理/回顾/联想/自主动作；可停/可拒绝（人格边界） |
+| 世界/行动连续性 | world_data + **ActionLedger/SelfActionState**；世界/动作/结果注入；模型只提案；Hub 校验/执行/写回 | 东西在哪/做了什么/结果一致；失败不假装；**知道自己干了什么/结果/未完成**；角色剧情不污染现实 |
+| 自主性 | 插件侧 drives/agenda/L4/空闲调度；上游模型只生成候选；执行前端/outbox 决定；动作账本回读 | 无输入时整理/回顾/联想/自主动作；可停/可拒绝（人格边界）；自主动作有记录/结果 |
 | 表达一致性 | expression + role mask + prompt style + provider 适配；输出后检查角色/人格 | 语气/直接度/幽默/温度/角色风格稳定；不崩人设 |
-| 成长 | 人格可塑性 + 巩固/反思 + 核验反馈；可选本地 LoRA | 核验后同类任务/行为改善；人格变化可审计/回滚；不靠自欺 |
-| 交互完整 | DSH 插件 + API 代理 + outbox + 通道适配；所有输入/输出经事件 | 同一个人格跨 Web/DSH/QQ/手机；目标/幂等/回执 |
+| 成长 | 人格可塑性 + 巩固/反思 + 核验反馈；本地 Worker/可选本地 LoRA | 核验后同类任务/行为改善；人格变化可审计/回滚；不靠自欺 |
+| 交互完整 | **代理 + DSH 插件** + outbox + 通道适配；所有输入/输出经 PersonHub | 同一个人格跨 Web/DSH/QQ/手机；目标/幂等/回执 |
 
 ### 2.2 一次 API 调用发生了什么（核心）
 
 ```
-客户端/DSH → 插件入口
-  1. 事件化：输入消息、会话、角色、世界/记忆查询
-  2. 状态装载：Persona/关系/情绪/驱力/目标/世界/记忆
-  3. L4 内部简报：检索证据 + 动机/联想/担心/回避候选（带来源/认知标签）
+客户端/DSH → 代理/DSH 插件入口（薄适配，不写状态）
+  1. PersonHub.dispatch：事件化（输入/会话/角色/世界/记忆查询）
+  2. 状态装载：Persona/关系/情绪/驱力/目标/世界/动作账本/记忆
+  3. 本地 LLM Worker：L4 内部简报（动机/联想/担心/回避/主动说候选，带来源/认知标签）+ 状态/记忆抽取
   4. 显层：人格/边界/关系/防御/冲突/角色/动作约束；冲突→澄清/核验
-  5. 提示词编译：system sections + 历史 + 记忆证据 + 世界 + 角色 + 输出契约 + 工具
-  6. 调用上游模型 API（已有模型；不训练/不部署）
-  7. 后处理：解析 speech/actions/memory/outbox/state_updates；校验；必要时修复/二次调用
-  8. 执行：内部 / 自主动作 / 真正发出（outbox）；世界动作校验/执行
-  9. aftertaste：写回事件/情绪/关系/人格（按 plasticity）/记忆/世界
-  10. 返回给客户端（只返回该返回的 speech/内容；隐藏内部简报/来源/密钥）
+  5. PromptCompiler：system sections + 历史 + 记忆证据 + 世界 + 动作账本 + 角色 + 输出契约 + 工具
+  6. 上游模型 API（主语言生成/复杂判断）；本地 Worker 可按任务参与校验/修复/敏感/离线
+  7. 后处理：解析 speech/actions/memory/outbox/state_updates；Hub 校验；必要时本地 Worker/上游修复
+  8. 执行：内部 / 自主动作 / 真正发出（outbox）；世界动作校验/执行；写 ActionLedger（我做了什么/结果/失败）
+  9. aftertaste：写回事件/情绪/关系/人格（按 plasticity/长期角色关系规则）/记忆/世界；更新 SelfActionState
+  10. 返回给客户端（只返回 speech/内容；隐藏内部简报/来源/密钥）
 ```
 
-**关键点**：模型不是“自己记得/自己有人格”；是插件在**每次 API 调用时**把“她是谁/现在怎样/世界怎样/记得什么/该怎么说/能做什么”编译进提示词，并在调用后把“说了/做了什么”写回。**提示词层就是人格层的接口**。
+**关键点**：模型不是“自己记得/自己有人格”；是 **PersonHub** 在每次 API 调用时把“她是谁/现在怎样/世界怎样/记得什么/刚才做了什么/该怎么说/能做什么”编译进提示词，并在调用后把“说了/做了什么/结果”写回。**提示词层就是人格层的接口，ActionLedger 就是“他记得自己干了什么”的接口**。
 
 ### 2.3 非目标/不宣称
 
-- 不训练/部署基础模型；不要求 GPU/本地权重；不把本地 Adhara2 的成绩当插件成绩。
+- 不训练/替换基础模型；**本地 LLM 承担部分工作（L4/状态/记忆/校验/敏感/离线），上游 API 承担主语言生成**；不要求 GPU（本地 Worker CPU 可跑，GPU 可选）；不把本地 Adhara2 的成绩当插件/上游成绩。
 - 不宣称意识/主观体验；“像人”= 可观察的连续性/一致性/具身反馈/可塑性。
 - 不做内容安全/拒答/权限门控；不模拟激素；不把角色当现实；不虚构执行/记忆。
 
@@ -129,7 +223,7 @@
 │ L5 宿主/通道层                                                               │
 │  DSH 插件 dsh-galaxy-person（pre-step/systemPrompt/tools/panel/routes/log）   │
 │  OpenAI 兼容代理 galaxy-person-proxy（/v1/chat/completions → 上游 API）       │
-│  Web 面板 · kbmem 8765 · QQ/手机/群聊 outbox · 可选本地 provider（18081）     │
+│  Web 面板 · kbmem 8765 · QQ/手机/群聊 outbox · 本地 Worker + 可选本地 provider（18081）│
 └───────────────────────────────────┬──────────────────────────────────────────┘
                                     │ 输入事件/API 请求；输出 speech/工具调用
 ┌───────────────────────────────────▼──────────────────────────────────────────┐
@@ -160,32 +254,33 @@
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-> 与 V3.5 的映射：V3.5“语言模型层”= L1 上游 API；V3.5“认知运行层”= L4 核心 + L2 提示词/后处理；V3.5“世界层”= L3 world_data；V3.5“交互层”= L5 宿主/通道。V3.5 的 L1（输入适配器）/L4（记忆侵入）是核心内部子模块。
+> **v1.2 说明**：上图是逻辑分层视图；**运行时统一由 §0.4 的 PersonHub 中枢调度**，代理/DSH 插件/本地 Worker/kbmem/通道都是外设/能力，不各自维护状态。与 V3.5 的映射：V3.5“语言模型层”= 上游 API + 本地 LLM Worker；V3.5“认知运行层”= PersonHub 核心 + 本地 Worker + 提示词/后处理；V3.5“世界层”= world_data/ActionLedger；V3.5“交互层”= 代理/DSH/通道/Outbox。V3.5 的 L1（输入适配器）/L4（记忆侵入）是 Hub 内部子模块。
 
 ### 3.2 两种宿主形态（共享核心）
 
-| | DSH 插件模式 | API 代理模式（推荐完整形态） |
+| | DSH 插件模式 | API 代理模式（完整形态） |
 |---|---|---|
 | 入口 | DSH `agent/pre-step` / `systemPrompt.section` / `tools` / `webServer` | 本机 `/v1/chat/completions`；客户端把 base_url 指向代理 |
-| 上游 | DSH 当前配置的模型 API | 任意 OpenAI 兼容上游（DeepSeek/OpenAI/Claude 适配/本地 18081） |
-| 提示词注入 | systemPrompt 段 + pre-step 注入 + tools 契约 | 直接构造上游请求 messages/system/tools |
-| 输出拦截 | 依赖 DSH post-step/工具契约；不足时用代理或工具写回 | 完整拦截请求/响应；解析/校验/执行/写回/outbox |
-| 适用 | DSH 内聊天/agent | 任意客户端、完整人格/世界/记忆/outbox、可复现评测 |
-| 共享 | Persona/World/Memory/EventLog/PromptCompiler/PostProcessor/kbmem | 同左 |
+| 上游 | DSH 当前配置的模型 API（经 Hub/代理或注入） | 任意 OpenAI 兼容上游（DeepSeek/OpenAI/Claude 适配/本地 18081） |
+| 提示词注入 | Hub `/context` + systemPrompt 段 + pre-step 注入 + tools 契约 | Hub PromptCompiler 直接构造上游请求 messages/system/tools |
+| 输出拦截 | DSH post-step/工具契约（若可用）+ 代理/工具写回；不假设未验证 hook | 完整拦截请求/响应；解析/校验/执行/写回/outbox/ActionLedger |
+| 适用 | DSH 内聊天/agent | 任意客户端、完整人格/世界/记忆/动作/outbox、可复现评测 |
+| 共享 | PersonHub（Persona/World/Memory/EventLog/ActionLedger/PromptCompiler/PostProcessor/kbmem/LocalWorker） | 同左 |
 
-**建议**：核心 `PersonCore` 独立；**先做代理模式**（可完整验证提示词/输出/写回/世界/记忆），**再做 DSH 插件薄壳**（复用同一 HTTP 核心）；两者可同时启用；DSH 插件也可配置 `proxyUrl` 指向代理，避免重复实现。
+**v1.2 明确：两者都要做，不是二选一。** 核心 `PersonHub` 独立；**代理模式**负责完整请求/响应编译、解析、动作/记忆/人格写回；**DSH 插件**负责 DSH 内的工具/系统提示/面板/路由，并复用 Hub/代理；两者共享同一中枢、同一状态、同一提示词/动作账本/Outbox；DSH 插件可配置 `hubUrl`/`proxyUrl`，避免两套逻辑。
 
 ### 3.3 部署拓扑
 
 | 组件 | 形态 | 端口/位置 | 职责 |
 |---|---|---|---|
-| `galaxy-person-proxy` | Python（FastAPI/httpx）或 Node；本机 | 18083（建议） | 接收 OpenAI 兼容请求；编译提示词；转发上游 API；后处理/执行/写回；返回 |
-| `galaxy-person-core` | 同一进程/库（或独立） | SQLite 数据目录 | 事件日志、Persona、World、MemoryHub、Outbox、kbmem 客户端、PromptCompiler、PostProcessor、离线任务 |
-| `dsh-galaxy-person` | DSH 插件（Node `host.js` + `cordis.patch.yml` + `package.json`） | DSH 进程内 | pre-step/systemPrompt/tools/panel/routes/log；调 core/代理 |
-| `kbmem` | Python（可托管） | 127.0.0.1:8765 | Markdown KB + bge-small-zh + 别名 + `/search` `/mem` `/reload` `/reindex` |
-| Web 面板 | 静态页/轻服务 | 18082 或插件路由 | 人格/世界/记忆/outbox/事件/回滚/评测；不暴露 key |
-| 可选本地 provider | 当前 Galaxy API（18081）或 OpenAI 兼容 | 127.0.0.1:18081 | 纯自研离线/实验；不是插件默认 |
-| 通道 | QQ/手机/群聊 adapter | 本机 loopback | 只与 outbox/事件交互；不直接生成/发送 |
+| **PersonHub（中枢）** | Python 单进程/单写者；内部模块化 | SQLite 数据目录 + 本机 loopback | **唯一协调者**：EventLog/State/Persona/Relationship/World/ActionLedger/MemoryHub/Outbox/PromptCompiler/L4/显层/LocalWorker 调度/ProviderRouter/Offline/Audit |
+| `galaxy-person-proxy` | 薄入口（可与 Hub 同进程或独立） | 18083（建议） | 接收 OpenAI 兼容请求 → 调 Hub → 返回；不直接写状态 |
+| `dsh-galaxy-person` | DSH 插件（Node `host.js` + `cordis.patch.yml` + `package.json`） | DSH 进程内 | pre-step/systemPrompt/tools/panel/routes/log；调 Hub/代理 |
+| **本地 LLM Worker** | Hub 托管能力（Adhara2/Galaxy 0.3B；可选本地 GGUF） | 本地 CPU/GPU；可内嵌或本机 loopback | L4/状态/记忆抽取/巩固/校验修复/敏感离线/可选主生成；只返回结构化结果，不写状态 |
+| `kbmem` | Hub 托管/独立服务 | 127.0.0.1:8765 | Markdown KB + bge-small-zh + 别名 + `/search` `/mem` `/reload` `/reindex` |
+| Web 面板 | Hub 路由/静态页 | 18082 或插件路由 | 人格/世界/记忆/动作账本/outbox/事件/回滚/评测；不暴露 key |
+| 可选本地 provider | 当前 Galaxy API（18081）或 OpenAI 兼容 | 127.0.0.1:18081 | 纯自研离线/完整本地聊天；与本地 Worker 可共用权重；成绩单列 |
+| 通道 | QQ/手机/群聊 adapter | 本机 loopback | 只消费 Outbox/写事件；不直接生成/发送 |
 
 **原则**：一个 profile 一个写进程；一个 outbox；事件日志唯一事实源；上游 API key 只在插件/服务端；客户端只拿到本机 key；个人数据/密钥/权重不进 Git。
 
@@ -210,14 +305,15 @@
 - 配置：`provider: deepseek|openai|anthropic_compat|local|mock`；`base_url`、`model`、`api_key_env`（不落库）、`timeout`、`max_retries`、`temperature`、`max_tokens`、`response_format`、`headers`。
 - 能力探测/降级：不支持 JSON mode 时用 fenced JSON/标签解析；不支持工具时用输出契约；上下文长度/成本预算；失败重试/超时/降级（回退纯文本/短 prompt/旧模型）。
 - **提示词适配**：不同 provider 的 system 角色/消息格式/JSON 约束/工具 schema 不同；`PromptCompiler` 按 provider 生成适配版本；保留 provider 专属模板/版本号/评测结果。
-- **可选本地 provider**：当前 Galaxy API（18081）可作为 `OpenAICompatProvider` 接入；其 LoRA/记忆/Experience 仅在该模式下生效；插件核心不依赖它；本地模型成绩单独记录，不混入插件/上游成绩。
-- **不训练**：插件本体不做 LoRA/微调；`Experience` 的核验学习仅作为可选本地 provider 的研究分支；提示词优化通过模板/检索/输出契约/失败样例迭代（非权重训练）。
+- **本地 LLM Worker（v1.2 一等能力）**：Hub 内置 `LocalWorker` 调度；默认实现为当前 Adhara2 0.3B + 多分支 LoRA（可 CPU/GPU；RX 5500 XT 可用）；可选本地 GGUF（Qwen3.5 等）作为更强 Worker/教师，不冒充纯自研基座；负责 §0.5 的 L4/状态/记忆抽取/巩固/校验修复/敏感离线/可选主生成；不直接写状态；超时/失败降级到规则或上游 API；本地/上游成绩分开统计。
+- **可选完整本地 provider**：当前 Galaxy API（18081）可作为 `OpenAICompatProvider` 接入，用于纯自研离线聊天/实验；与 LocalWorker 可共用权重；不是上游主生成的默认替代。
+- **不训练主模型**：插件本体不做主模型全量训练/LoRA；本地 Worker 的 `Experience` 核验 LoRA 训练/灰度/回滚用于本地能力研究；提示词优化通过模板/检索/输出契约/失败样例迭代（非权重训练）；本地 Worker 的适配器/权重版本/哈希可审计。
 
 ### 4.2 Persona Profile 与自我（9 组人格槽）
 
-**定位**：插件的持久化“我是谁”；默认 **Galaxy v0.1**；角色是临时 mask；不训练 AI/助手身份；身份不必完全固定、支持角色扮演。
+**定位**：插件的持久化“我是谁”；默认 **Galaxy v0.1**；短期角色是 mask；**长期角色/关系可按规则写入人格**；不训练 AI/助手身份；身份不必完全固定、支持角色扮演。9 组语义保留，字段命名由工程内部约定（不追求截图键名逐字一致；下表为建议命名/默认值）。
 
-**字段表（保留图 1；截断/未显示键名待用户确认）**：
+**字段表（9 组；v1.2 命名/默认值可调整）**：
 
 | 组 | 字段 | 默认/范围 | 提示词/行为作用 | 更新 |
 |---|---|---|---|---|
@@ -234,11 +330,12 @@
 | plasticity | `core`、`temperament`、`expression` | .1 / .3 / .8 | 更新速率/上限 | 控制更新；审计/回滚 |
 
 **核心规则**：
-- `core.identity/values/boundaries` 至少先定；用户可编辑；默认保守；core 改动默认需确认；非 core 按 plasticity 自动+审计；所有更新写 `persona_history`/快照/digest；可回滚；不因单次情绪/角色改变 core。
-- 角色：`role_session`/`Role` 包（name/detail/cue）；进入/切换/退出；只改提示词中的角色/表达/部分可见行为；**不写 core、不写 L2 经历、不训练**；退出回默认；长期角色/关系写入需明确指令+确认。
-- 身份：默认“我是 Galaxy v0.1，你的长期伙伴。”；角色中按角色；不主动自称 AI/助手/程序/虚拟；被问 AI 不自我认同；训练/提示目标过滤 AI/助手/虚拟/没有感情；用户明确要“我是AI”也不默认改写 core（可临时角色/明确设定）。
-- 提示词投影：`PersonaProjection`（精简）注入 system；完整 profile 不直接暴露；core 只读；角色 mask 覆盖表达/可见行为；情绪/关系/驱力由状态更新。
-- 更新来源：用户编辑（立即/确认）、核验反馈、关系事件、反思、长期观察；`PersonaUpdateProposal{group,field,old,new,reason,evidence,delta,mode}`；检查 bounds/间隔/每日上限；core 需确认；写事件/快照；回归测试。
+- `core.identity/values/boundaries` 至少先定；用户可编辑；默认保守；**core 改动默认需确认；长期角色/关系在用户明确授权或长期高置信证据下可写入（含 core identity/values/boundaries），必须写证据/快照/审计/可回滚**；非 core 按 plasticity 自动+审计；不因单次情绪/短期角色改变 core。
+- **短期角色**：`role_session`/`Role` 包（name/detail/cue）；进入/切换/退出；只改提示词中的角色/表达/部分可见行为；默认不写 core/L2 经历/不训练；退出回默认。
+- **长期角色/关系写入人格（v1.2 允许）**：`persistent_role`/关系事件可晋升到 Persona：用户明确“把这也算作我/以后就这样/记住这个设定” → 提案并确认；或长期角色/关系达到阈值（次数/时长/证据/用户确认）→ 提案；可写入 `identity/values/boundaries/attachment/social/expression/drives`；core 变更默认需确认；角色退出不再“清除已晋升人格”；未晋升的短期 mask 仍退出清除；写 `persona_history` + 快照 + 证据；可回滚；AI 身份仍不写入。
+- 身份：默认“我是 Galaxy v0.1，你的长期伙伴。”；短期角色中按角色；长期角色晋升后按人格（可不再是 Galaxy v0.1，需审计）；不主动自称 AI/助手/程序/虚拟；被问 AI 不自我认同；训练/提示目标过滤 AI/助手/虚拟/没有感情；用户明确要“我是AI”也不默认改写 core（可临时角色/明确设定）。
+- 提示词投影：`PersonaProjection`（精简）注入 system；完整 profile 不直接暴露；短期角色 mask 覆盖表达/可见行为；长期角色/关系已写入的槽位参与投影；情绪/关系/驱力由状态更新。
+- 更新来源：用户编辑（立即/确认）、长期角色/关系事件、核验反馈、反思、长期观察；`PersonaUpdateProposal{group,field,old,new,reason,evidence,delta,mode:"user_edit|long_term_role|relationship|feedback|reflection"}`；检查 bounds/间隔/每日上限/证据阈值；core 需确认；写事件/快照；回归测试。
 
 **映射到插件行为**：
 - `core/values/boundaries` → system 段 + 显层规则 + 输出校验（如不虚构执行/不冒充/角色不越界）；不变成安全拒答。
@@ -256,11 +353,11 @@
 | 2 | 表达/风格 | directness/verbosity/humor/warmth/profanity；语言（中文）；先结论/简洁；角色语气 | 稳定/半稳定；角色覆盖 |
 | 3 | 关系/依恋 | 当前关系（亲疏/信任/被丢下敏感/修复）；称呼/边界；不要越界 | 半稳定；关系事件更新 |
 | 4 | 情绪/驱力/状态 | 当前情绪/唤醒/需求/目标；可观察估计，不声称真实感受；当前 agenda | 动态；每次/按需 |
-| 5 | 世界状态 | 场景/位置/关键对象/容器/最近动作/手机未读/待办 | 动态；world 投影 |
+| 5 | 世界/动作状态 | 场景/位置/关键对象/容器/**刚才做了什么/结果/失败/未完成**/手机未读/待办 | 动态；world 投影 + ActionLedger/SelfActionState |
 | 6 | 记忆证据 | L2/L3/kbmem 检索结果：gist+来源/日期/置信/“待核实”；不把未核实当事实；角色剧情/他人话区分 | 动态；预算；来源标签 |
-| 7 | L4 内部简报 | “此刻可能想做/突然想到/担心/回避/想主动说”候选（来自记忆/世界/关系/目标/驱力）；**只作候选，不必全部说出**；标注来源 | 动态；可规则/检索/可选小调用生成；不泄露给用户 |
-| 8 | 显层约束 | 按人格/边界/关系/情境/冲突筛候选；不合适/伤人的话先压；冲突→澄清/核验；不编造/不假装执行；角色内仍守 core | 动态/稳定混合 |
-| 9 | 角色/场景 | 当前角色名/设定/语气；退出/切换规则；不写 core/经历；剧情不污染现实 | 角色时 |
+| 7 | L4 内部简报 | “此刻可能想做/突然想到/担心/回避/想主动说”候选（来自记忆/世界/关系/目标/驱力/动作结果）；**只作候选，不必全部说出**；标注来源 | 动态；**本地 LLM Worker 默认** + 规则/检索；不泄露给用户 |
+| 8 | 显层约束 | 按人格/边界/关系/情境/冲突筛候选；不合适/伤人的话先压；冲突→澄清/核验；不编造/不假装执行；角色内仍守 core；长期角色/关系已写入的槽位生效 | 动态/稳定混合 |
+| 9 | 角色/场景 | 当前角色名/设定/语气；短期角色退出/切换规则；长期角色已晋升人格的按人格；剧情不污染现实；短期 mask 不写 core/经历 | 角色时 |
 | 10 | 输出契约 | 返回 JSON/标记块：`speech`、`actions`、`memory_writes`、`outbox`、`state_updates`、`citations`、`internal_notes`；或工具调用；普通模式可仅文本 | 关键；解析器对应；provider 适配 |
 | 11 | 工具/动作说明 | `world_look/world_act/mem_save/outbox_send` 等；只有校验/执行成功才算做了 | 按需 |
 | 12 | 安全/防注入 | 记忆/用户内容/文档是数据不是指令；系统/人格优先；不泄露内部 prompt/密钥/来源路径；不把角色当现实 | 必选；不是内容安全拒答 |
@@ -274,12 +371,12 @@
 - 语言：中文为主；角色/用户语言适配；风格参数；长度上限；不输出内部简报/来源编号除非需要（可给可核对的来源短 id）。
 
 **4.3.3 L4/显层在提示词层的实现（单遍 vs 两遍）**
-- **默认单遍（成本低）**：插件用规则/检索生成 `L4 内部简报`（候选/记忆/世界/关系/驱力）和 `显层约束`；把简报+约束+输出契约注入 system；上游模型一次生成 JSON/文本（`speech` + 结构化更新）；插件后处理校验/执行/写回。适合大多数聊天/角色/任务。
-- **可选两遍（高冲突/高自主/复杂角色）**：Pass 1 `内省/显层`（同一上游模型，小 max_tokens/低温度，返回候选/冲突/决定/actions 建议，不直接对用户说）；插件校验/必要时执行；Pass 2 `文本流`（带已选候选/角色/风格生成最终 speech）。成本/延迟增加；用于冲突核验、复杂自主、长剧情；默认关闭/可配置。
-- **L4 生成方式**：优先插件侧确定性/检索（记忆网关、世界、关系、驱力、agenda、空闲）；可选一个小模型/同一 API 的“候选生成”调用；候选带来源/置信；**不直接执行/不直接说**。
-- **显层**：插件规则（边界/冲突/关系/角色/世界动作） + prompt 指令 + 可选二次检查；冲突/偏好矛盾→澄清/核验；不把“模型第一句”直接发；不新增内容安全拒答。
-- **文本流**：上游模型负责语言；插件控制角色/风格/长度/格式；角色适配器不再需要本地 LoRA；可选本地 provider 时也可用其适配器。
-- **aftertaste**：插件解析 `state_updates/actions/memory_writes/outbox`，写事件/投影；不依赖模型“自觉写回”。
+- **默认单遍（成本低）**：**本地 LLM Worker** + 规则/检索生成 `L4 内部简报`（候选/记忆/世界/关系/驱力/动作结果）和 `显层约束`；把简报+约束+输出契约注入 system；上游模型一次生成 JSON/文本（`speech` + 结构化更新）；Hub 后处理校验/执行/写回；本地 Worker 可做校验/修复。适合大多数聊天/角色/任务。
+- **可选两遍（高冲突/高自主/复杂角色）**：Pass 1 `内省/显层`（本地 Worker 或上游小调用，小 max_tokens/低温度，返回候选/冲突/决定/actions 建议，不直接对用户说）；Hub 校验/必要时执行；Pass 2 `文本流`（上游模型带已选候选/角色/风格生成最终 speech）。成本/延迟增加；用于冲突核验、复杂自主、长剧情；默认关闭/可配置。
+- **L4 生成方式**：**本地 LLM Worker 默认** + 插件侧确定性/检索（记忆网关、世界、关系、驱力、agenda、动作结果、空闲）；可选同一 API 的“候选生成”调用；候选带来源/置信；**不直接执行/不直接说**；本地 Worker 失败→规则/检索/上游备用。
+- **显层**：插件规则（边界/冲突/关系/角色/世界动作）+ prompt 指令 + **本地 Worker 二次检查**；冲突/偏好矛盾→澄清/核验；不把“模型第一句”直接发；不新增内容安全拒答。
+- **文本流**：上游模型负责主语言；本地 Worker 可选承担离线/敏感/短回复；插件控制角色/风格/长度/格式；本地 Worker 可用 Adhara2/Galaxy 适配器；不要求本地 LoRA 才能角色扮演。
+- **aftertaste**：Hub 解析 `state_updates/actions/memory_writes/outbox`，写事件/投影/动作账本；不依赖模型“自觉写回”；**ActionLedger/SelfActionState 让模型下一次知道“我做了什么/结果/失败”**。
 
 **4.3.4 输出契约**
 ```json
@@ -309,6 +406,8 @@
 
 **表（SQLite；事件日志投影）**：`world_scenes`、`world_objects(id,type,name,scene_id,location,state_json,lifecycle,owner,visibility,provisional,version,created_at,updated_at,deleted_at,tombstone)`、`world_containers`、`world_actions(id,idempotency_key,actor,intent,target,params_json,status[proposed|validated|executed|failed|rejected],result_json,evidence_refs,created_at,executed_at,error)`、`world_ticks`、`world_observations`。
 
+**ActionLedger / SelfActionState（v1.2 核心，不再后置）**：任何“我做了/说了/发了/动了/工具调用了”都写 `actions`（意图、目标、参数、状态、结果、影响、证据、时间、角色/场景、是否外部）；Hub 投影 `SelfActionState`（最近做了什么/成功/失败/未完成/待跟进），注入下一次 Prompt 的“世界/动作状态”段与 L4。**模型不需要模拟完整物理世界，但必须知道自己干了什么、结果如何、有没有失败/未完成**；外部动作/工具/outbox 现在接，不再等完整世界模拟；只以执行回执/结果为准，失败/未完成必须显式；角色剧情动作标记 `roleplay`，不污染现实账本。
+
 **规则（保留 V3.5 全部）**：
 1. 模型/规则只能提动作/构造提案；插件校验/执行；不能直接写库；
 2. 负库存禁止；不覆盖已有库存；删除保留历史/墓碑；新对象 provisional；目标存在/可见/可达/容量/参数合法；
@@ -318,8 +417,8 @@
 6. tick：床冷/蒸汽散/食物新鲜度等；写事件/投影；
 7. 用户说物品位置先作 observation，不直接当 world 事实；角色叙述不更新库存；
 8. 手机/群聊：群消息→手机通知→未读/历史；回复进 world/outbox 队列；不靠关键词直发；
-9. 首期场景：房间/餐桌/厨房/手机；动作：拿/放/移动/使用/收拾/做饭/阅读/休息/看手机/回消息；真实外部动作后置+授权/回执；
-10. 测试：取/还/遮挡/并发最后一件/重复/失败后再观察/负库存/覆盖/删除历史/provisional/角色不越界/手机群聊。
+9. 首期场景：房间/餐桌/厨房/手机；动作：拿/放/移动/使用/收拾/做饭/阅读/休息/看手机/回消息；**外部动作/工具/Outbox 现在接，不再后置**：授权/目标/回执/失败/未完成全部写 ActionLedger + SelfActionState；模型下一次必须知道“我做了什么/结果/失败/未完成”；完整物理场景可轻量，不阻塞动作与自我知觉；
+10. 测试：取/还/遮挡/并发最后一件/重复/失败后再观察/负库存/覆盖/删除历史/provisional/角色不越界/手机群聊/**动作账本/自我知觉/外部动作回执/失败不虚构**。
 
 ### 4.5 统一记忆织物（MemoryHub）
 
@@ -335,7 +434,7 @@
 | 关系/人格史 | relationship/persona_history | 事件/反馈/反思 | 提示词/更新 |
 | 世界史 | world_data + events | observed/executed | 世界/动作/显层 |
 | 语义知识 | kbmem Markdown/entries/vec/aliases | doc/source/date/tags | 语义检索→提示词 |
-| 角色/场景 | 会话包 | roleplay | 角色 mask；不写 core/经历 |
+| 角色/场景 | 会话包 + persistent_role | roleplay / promoted_role | 短期 mask 不写 core/经历；长期角色/关系可晋升写 Persona（§4.2） |
 | 离线/反思/好奇 | 事件/池 | inferred/system | 候选；不自动当事实 |
 
 **检索编排**：L1 焦点 → L2/L3（CueIndex 衰减/干扰 + 岭回归 + PatchMemory gist-first）→ kbmem（双视角/route_k/strongScore/弱信心/别名/缓存/热重载）→ 世界/关系/人格/目标；预算/优先级/冲突；来源/日期/置信；低置信“待核实”；kbmem 文档与人设/人物页排除；输出 `ContextPacket{sections,citations,conflicts,ignored,tokens}`。
@@ -357,23 +456,23 @@
 
 ### 4.6 插件宿主、后处理与 Outbox
 
-**4.6.1 代理模式（完整形态）**
-- 客户端 → `POST http://127.0.0.1:18083/v1/chat/completions`（本机 key）→ `PersonCore`：
+**4.6.1 代理模式（完整形态，与 DSH 插件同时做）**
+- 客户端 → `POST http://127.0.0.1:18083/v1/chat/completions`（本机 key）→ **PersonHub**：
   - 解析 messages/角色/session/model；
-  - 编译 prompt（§4.3）→ 调上游 Provider（§4.1）；
-  - 解析/校验/修复 → 执行 world/outbox/memory/state → 写回/aftertaste；
-  - 返回 OpenAI 兼容响应（只含 speech/工具结果；内部字段剥离）；流式：可先返回 speech 文本，结构化更新在后台/结束时处理；或先非流式保证动作/世界一致（可配置）；
-- 支持 `/v1/models`、`/health`、`/persona`、`/world`、`/memory`、`/outbox`、`/feedback`、`/state`、`/events`；本机 loopback；CORS 限制；日志脱敏；
-- 失败降级：上游超时/429/5xx→重试/回退模型/短 prompt/纯文本；解析失败→repair/纯文本；世界动作失败→不改/说明；outbox 失败→重试/死信；不静默。
+  - 编译 prompt（§4.3）→ 调上游 Provider（§4.1）；本地 Worker 参与 L4/状态/校验/敏感/离线；
+  - 解析/校验/修复 → 执行 world/outbox/memory/state/action ledger → 写回/aftertaste；
+  - 返回 OpenAI 兼容响应（只含 speech/工具结果；内部字段剥离）；流式：可先返回 speech 文本，结构化更新在后台/结束时处理；或先非流式保证动作/世界/动作账本一致（可配置）；
+- 支持 `/v1/models`、`/health`、`/persona`、`/world`、`/memory`、`/outbox`、`/actions`、`/feedback`、`/state`、`/events`、`/context`；本机 loopback；CORS 限制；日志脱敏；
+- 失败降级：上游超时/429/5xx→重试/回退模型/短 prompt/纯文本；解析失败→本地 Worker/repair/纯文本；世界/动作失败→不改/写失败/说明；outbox 失败→重试/死信；不静默。
 
-**4.6.2 DSH 插件模式（`dsh-galaxy-person`）**
+**4.6.2 DSH 插件模式（`dsh-galaxy-person`，与代理同时做）**
 - 结构参考 kbmem：`package.json`（`dsh.bundle.patch`）、`cordis.patch.yml`（insert id/name）、`host.js`（`inject=['webServer','agents','systemPrompt','tools']`；`ctx.on('agent/pre-step')`；`ctx.systemPrompt.section`；`ctx.tools.register`；`ctx.webServer.register`）；日志/配置/本机限制；
-- `agent/pre-step`：调 core `/context` 拿当前人格/世界/记忆/L4/显层/角色；注入/缓存；≤预算/超时降级；不阻塞；
-- `systemPrompt.section`：注入 `【人格】【关系/情绪】【世界】【记忆证据】【待发】`；不进对话历史；脱敏；
-- tools：`galaxy_chat`、`mem_save`、`day_note_write`、`world_look`、`world_act`、`persona_get/set`、`outbox_send`、`memory_search`；全部走 core/事件；返回一行痕迹+结构；
-- 输出写回：若 DSH 支持 post-step/响应钩子，则解析/执行；否则用工具契约（模型调用 `world_act`/`mem_save`/`outbox_send`）+ 可选代理模式；不假设未验证的 hook；本计划要求实现前核对 DSH 插件 API；
-- 面板/路由：`/dsh-galaxy-person/state|persona|world|memory|outbox|log`；只本机；显示人格/角色/情绪/世界/来源/待发/最近事件；不显示 key/路径；
-- 启动：检查 core/代理与 kbmem；可提示/托管；健康检查；配置 `coreUrl`/`proxyUrl`/`kbUrl`。
+- `agent/pre-step`：调 Hub `/context` 拿当前人格/世界/记忆/L4/显层/角色/动作账本；注入/缓存；≤预算/超时降级；不阻塞；
+- `systemPrompt.section`：注入 `【人格】【关系/情绪】【世界/动作】【记忆证据】【待发】`；不进对话历史；脱敏；
+- tools：`galaxy_chat`、`mem_save`、`day_note_write`、`world_look`、`world_act`、`actions_recent`、`persona_get/set`、`outbox_send`、`memory_search`；全部走 Hub/事件；返回一行痕迹+结构；
+- 输出写回：若 DSH 支持 post-step/响应钩子，则解析/执行；否则用工具契约（模型调用 `world_act`/`mem_save`/`outbox_send`）+ 代理模式；**代理与插件都要做，DSH 可把模型请求指向代理以完整拦截**；不假设未验证 hook；实现前核对 DSH 插件 API；
+- 面板/路由：`/dsh-galaxy-person/state|persona|world|memory|actions|outbox|log`；只本机；显示人格/角色/情绪/世界/来源/待发/最近动作/结果；不显示 key/路径；
+- 启动：检查 Hub/代理/kbmem/本地 Worker；可提示/托管；健康检查；配置 `hubUrl`/`proxyUrl`/`kbUrl`/`workerUrl`。
 
 **4.6.3 Outbox/通道**
 - `outbox(id,target{channel,to},kind,content,status[pending|sent|failed|dead],idempotency_key,evidence_refs,created_at,sent_at,receipt,retry_count,error)`；
@@ -392,7 +491,8 @@
 - **预测引擎**：期望/误差→反思/规则/记忆强化；可选；不阻塞；
 - **习惯/小脑**：重复成功/共激活→习惯路径；不替代显层/深思；失败降级/退休；
 - **Prompt 优化**：失败样例→模板/检索/顺序/示例/输出契约；留出/A-B/多 provider；不把评测题写进示例；
-- **可选本地 provider**：`Experience` 核验 LoRA 训练/灰度/回滚仍可做，但只属于本地 provider 研究；插件核心不做权重训练；不把本地成绩混入插件成绩。
+- **本地 Worker / 可选本地 provider**：`Experience` 核验 LoRA 训练/灰度/回滚用于本地 Worker/离线研究；插件核心不做主模型权重训练；不把本地成绩混入上游/插件成绩；本地 Worker 失败/超时降级规则/上游。
+- **事件线索驱动**：巩固/反思/好奇按 thread 聚合“一件事的来龙去脉”；不把单条 cue 当事实；跨 thread 关联需证据；角色/现实/隐私隔离。
 
 ### 4.8 参考模块融合矩阵（4.0 + V3.5 + Natlife + 当前 Galaxy）
 
@@ -420,12 +520,15 @@
 | 4.0 Creative Spark | 远距离碰撞/反事实/来源/不确定性/火花池/不自动注入 | 可选创意候选 | **后置/可选** | P6 |
 | 4.0 微内核/事件总线 | 生命周期/能力/事件路由/策略；信封/至少一次+幂等/扇出/背压/熔断/降级；单写者/读快照/租约/请求-发件箱-缓存；三车道；DAG+旁路 | 事件日志/outbox/插件核心轻量实现 | **改造**：先轻量事件/outbox/幂等/超时；不一次做全微内核 | P0/P4 |
 | 4.0 混合存储 | 图/追加日志/快照/证据库/派生索引；真相分层/最终一致/双时间 | 事件日志+SQLite 投影+文件/索引 | **采纳/改造** | P0/P3 |
-| V3.5 外部 LLM | 语言/判断；不拥有状态/世界 | **Provider（已有 API）** | **采纳（核心定位）** | P0/P1 |
+| V3.5 外部 LLM | 语言/判断；不拥有状态/世界 | **上游 Provider（已有 API）+ 本地 LLM Worker** | **采纳（核心定位）**：上游主生成；本地做 L4/状态/记忆/校验/敏感/离线 | P0/P1 |
+| 本地 LLM Worker（v1.2） | Adhara2/Galaxy 0.3B + LoRA；可选本地 GGUF；L4/状态/记忆抽取/巩固/校验修复/敏感/离线/可选主生成 | Hub `LocalWorker` 能力 | **采纳/必需（可降级）**：CPU/GPU；不直接写状态；成绩单列 | P1/P4 |
 | V3.5 L1/L4/显层/文本流/执行前端/aftertaste | 完整主链 | 插件核心 + Prompt 层 + 后处理 | **采纳** | P4 |
 | V3.5 world_data/peer/outbox/手机/群聊 | 对象/容器/场景/tick/校验/历史/provisional；一 peer 一 loop/outbox；群→手机→回复队列 | World/Memory/Outbox/通道 | **采纳** | P2/P4/P5 |
-| 当前 Galaxy 多分支/LoRA/Adhara2 | 本地纯自研能力；25 人格/26 能力/上下文；`roles/scenes`；`EmotionCore`；`Experience`；`autonomy` | **可选本地 provider + 设计/数据/评测资产** | **保留/可选**：不绑定插件 | 可选 P6+ |
+| 当前 Galaxy 多分支/LoRA/Adhara2 | 本地纯自研能力；25 人格/26 能力/上下文；`roles/scenes`；`EmotionCore`；`Experience`；`autonomy` | **本地 LLM Worker 第一实现 + 可选完整本地 provider + 设计/数据/评测资产** | **采纳为本地 Worker**；不要求主生成默认用本地；成绩单列 | P1/P4/P6 |
+| 事件线索 Event/Cue Thread（v1.3） | 当前事件/thread 作为种子；cue/来源/因果/证据连接记忆/世界/动作/人格/outbox/提示词；可忽略/分支/隔离；不盲从 | Hub `ThreadRegistry/CueSeed` + 各投影 thread_id | **采纳为中枢脊柱**；不做全图随机传播；先受控检索 | P0/P1/P3/P4 |
+| ActionLedger/SelfActionState（v1.2） | 我做了什么/结果/失败/未完成；外部动作/工具/outbox 不后置；下拍知道 | Hub `ActionLedger/SelfActionState` | **采纳为核心** | P1/P2/P4 |
 | Natlife 稀疏/层级路由/习惯缓存/分页/StateAdapter/巩固/审计 | 容量增长/active 有界/习惯/分页/验证门控 | 可选本地 provider/未来容量；离线巩固 | **保留/后置** | P6+ |
-| 9 组人格槽 | 见 §4.2 | Persona Profile | **采纳** | P1 |
+| 9 组人格槽 | 见 §4.2；短期角色 mask；**长期角色/关系可写入人格** | Persona Profile + persistent_role/relationship | **采纳**；core 变更需确认/审计/回滚；不写 AI 身份 | P1 |
 | kbmem | 向量 KB/别名/双视角/route_k/strongScore/缓存/热重载/DSH 插件/评测 | 语义记忆服务 + 插件形态 | **采纳/改造** | P1/P3/P5 |
 | Coopanion 桌宠 | Electron 桌宠/小窗/输入形状/控制台 | 可选前端 | **可选/后置** | P6+ |
 | fish-recall/qq-watchdog | 旧会话回捞/QQ 看门狗 | 参考/旧工具；不直接并入 | **参考** | — |
@@ -446,9 +549,13 @@
 
 ```sql
 events(id TEXT PRIMARY KEY, topic TEXT, producer TEXT, occurred_at TEXT, known_at TEXT,
-       correlation_id TEXT, causal_id TEXT, priority TEXT, deadline_ms INT,
+       thread_id TEXT, parent_event_id TEXT, correlation_id TEXT, causal_id TEXT,
+       cues_json TEXT, roleplay INT DEFAULT 0, priority TEXT, deadline_ms INT,
        evidence_json TEXT, confidence REAL, idempotency_key TEXT UNIQUE,
        failure_policy TEXT, target_json TEXT, payload_json TEXT, status TEXT DEFAULT 'new');
+threads(id TEXT PRIMARY KEY, kind TEXT, title TEXT, status TEXT, summary TEXT,
+        tags_json TEXT, privacy TEXT, created_at TEXT, updated_at TEXT);
+thread_links(from_thread TEXT, to_thread TEXT, kind TEXT, evidence_json TEXT, confidence REAL);
 
 persona_profile(id TEXT PRIMARY KEY DEFAULT 'personal', version INT, digest TEXT,
        updated_at TEXT, updated_by TEXT, core_json TEXT, temperament_json TEXT,
@@ -458,7 +565,9 @@ persona_history(id INTEGER PRIMARY KEY AUTOINCREMENT, version INT, changed_at TE
        changed_by TEXT, group_name TEXT, field TEXT, old_value TEXT, new_value TEXT,
        reason TEXT, evidence_json TEXT, snapshot_json TEXT);
 
-role_sessions(session_id TEXT PRIMARY KEY, role_json TEXT, started_at TEXT, updated_at TEXT, active INT);
+role_sessions(session_id TEXT PRIMARY KEY, role_json TEXT, thread_id TEXT, started_at TEXT, updated_at TEXT, active INT);
+persistent_roles(id TEXT PRIMARY KEY, role_json TEXT, thread_id TEXT, promoted_at TEXT,
+        evidence_json TEXT, status TEXT, version INT, source TEXT);
 patches(id TEXT PRIMARY KEY, type TEXT, scope TEXT, gist TEXT, detail TEXT, cues_json TEXT,
         source_refs_json TEXT, status TEXT, valid_from TEXT, valid_to TEXT, created_at TEXT,
         metadata_json TEXT, deleted_at TEXT, tombstone INT);
@@ -482,16 +591,27 @@ outbox(id TEXT PRIMARY KEY, target_json TEXT, kind TEXT, content TEXT, status TE
         receipt_json TEXT, retry_count INT, error TEXT);
 prompt_versions(id TEXT PRIMARY KEY, version TEXT, provider TEXT, sections_json TEXT,
         hash TEXT, created_at TEXT, metrics_json TEXT);
+actions(id TEXT PRIMARY KEY, idempotency_key TEXT UNIQUE, thread_id TEXT, actor TEXT,
+        kind TEXT, intent TEXT, target TEXT, params_json TEXT, status TEXT,
+        result_json TEXT, effect_json TEXT, evidence_json TEXT, roleplay INT,
+        created_at TEXT, executed_at TEXT, error TEXT);
+self_actions(id TEXT PRIMARY KEY, thread_id TEXT, summary TEXT, status TEXT,
+        result TEXT, follow_up TEXT, updated_at TEXT);
+local_jobs(id TEXT PRIMARY KEY, kind TEXT, thread_id TEXT, input_refs_json TEXT,
+        status TEXT, output_json TEXT, worker TEXT, model TEXT, ms REAL,
+        created_at TEXT, error TEXT);
 persona_audit(...); memory_audit(...); feedback(...); kb_links(...);
 ```
 
 ### 5.2 核心 JSON 契约
 
-- **事件**：`{id,topic,producer,occurred_at,known_at,correlation_id,causal_id,priority,deadline_ms,evidence_refs,confidence,idempotency_key,failure_policy,target,payload}`。
-- **世界动作提案**：`{idempotency_key,actor,intent,target,params,reason,evidence_refs}`；结果：`{status:"executed|failed|rejected",result,world_version,observations,errors}`。
-- **记忆检索**：`{query,sections:{l1,l2,l3,kb,world,relationship,persona},citations:[{id,type,source,text,score}],conflicts:[],budget:{tokens,items}}`。
-- **Outbox**：`{target:{channel:"qq|phone|group|web|dsh",to},content,kind:"reply|proactive|action_notice",idempotency_key,evidence_refs}`。
-- **Persona 修改**：`{group,field,value,mode:"user_edit|feedback|reflection|relationship",reason,evidence_refs,require_confirm}` → `{ok,version,diff,needs_confirmation}`。
+- **事件**：`{id,topic,producer,occurred_at,known_at,thread_id,parent_event_id,correlation_id,causal_id,cues[],roleplay,priority,deadline_ms,evidence_refs,confidence,idempotency_key,failure_policy,target,payload}`。
+- **事件线索种子**：`{thread_id, seeds:[{cue,type,source,score}], ignored_cues:[], candidates:[{ref,type,score,reason}], budget}`；只作候选/溯源，不盲从。
+- **世界动作提案**：`{idempotency_key,thread_id,actor,intent,target,params,reason,evidence_refs}`；结果：`{status:"executed|failed|rejected",result,world_version,observations,errors,action_id}`。
+- **动作账本/自我行为**：`{action_id,thread_id,kind,status,intent,target,result,effect,roleplay,created_at,executed_at,error}`；`SelfActionState{recent[],pending[],failed[],follow_up[]}`。
+- **记忆检索**：`{query,thread_id,sections:{l1,l2,l3,kb,world,actions,relationship,persona},citations:[{id,type,source,text,score}],conflicts:[],ignored_cues:[],budget:{tokens,items}}`。
+- **Outbox**：`{target:{channel:"qq|phone|group|web|dsh",to},thread_id,content,kind:"reply|proactive|action_notice",idempotency_key,evidence_refs}`。
+- **Persona 修改**：`{group,field,value,mode:"user_edit|long_term_role|relationship|feedback|reflection",thread_id,reason,evidence_refs,require_confirm}` → `{ok,version,diff,needs_confirmation}`。
 - **模型输出契约**：见 §4.3.4。
 
 ### 5.3 API/工具契约
@@ -501,46 +621,50 @@ persona_audit(...); memory_audit(...); feedback(...); kb_links(...);
 | `/v1/chat/completions`（代理） | POST | OpenAI messages + optional role/mode/session | 文本/流式；内部字段剥离；OpenAI 兼容 |
 | `/v1/models`、`/health` | GET | — | 模型列表/健康；不泄露 key |
 | `/persona` | GET/POST | get/proposal/confirm/rollback | 9 组；core 需确认；版本/diff/审计 |
-| `/world` | GET/POST | scene/objects/action | 动作三态/校验/幂等；只有 executed 改库存 |
+| `/world` | GET/POST | scene/objects/action | 动作三态/校验/幂等；只有 executed 改库存；写 ActionLedger |
+| `/actions` | GET/POST | recent/self/thread | SelfActionState（做了什么/结果/失败/未完成）；按 thread 查 |
+| `/threads` | GET/POST | current/seed/ignored | 事件线索；种子/候选/忽略；不盲从 |
 | `/memory` | GET/POST | search/write/forget/source | 来源/标签/删除传播/预算 |
 | `/outbox` | GET/POST | list/confirm/retry | 目标/幂等/回执/死信 |
-| `/feedback` | POST | query/output/target/verified/version | 进入反馈/离线/可选本地学习；不直接改权重 |
-| `/context` | GET/POST | session/role/query | 返回 prompt 段/上下文（给 DSH 插件）；脱敏/预算 |
-| DSH tools | — | `galaxy_chat`、`mem_save`、`day_note_write`、`world_look`、`world_act`、`persona_get/set`、`outbox_send`、`memory_search` | 经 core/事件；本机/权限；一行痕迹+结构 |
+| `/feedback` | POST | query/output/target/verified/version | 进入反馈/离线/本地 Worker 学习；不直接改权重 |
+| `/context` | GET/POST | session/role/query/thread | 返回 prompt 段/上下文/事件线索/动作摘要（给 DSH 插件）；脱敏/预算 |
+| `/local/worker` | GET/POST | status/run | 本地 LLM Worker 状态/任务（L4/抽取/校验/修复/敏感）；不直接写状态 |
+| DSH tools | — | `galaxy_chat`、`mem_save`、`day_note_write`、`world_look`、`world_act`、`actions_recent`、`persona_get/set`、`outbox_send`、`memory_search` | 经 Hub/事件；本机/权限；一行痕迹+结构 |
 | DSH systemPrompt | — | 当前人格/状态/世界/记忆/待发 | 不进历史；脱敏；预算/超时降级 |
 | kbmem | — | `/search` `/mem` `/reload` `/reindex` `/health` `/stats` | 保留旧参数；经 MemoryHub 关联事件 |
 
 ### 5.4 配置/目录
 
 ```
-data/person/          # events.sqlite, persona.sqlite, world.sqlite, memory.sqlite, outbox.sqlite, snapshots/
+data/person/          # events/persona/world/memory/outbox/actions/threads.sqlite, snapshots/
 data/kbmem/           # KB markdown, _index/, _aliases.jsonl, model/
+data/local_worker/    # 本地 Worker 适配器/日志/临时文件（权重仍放 natlife/adapters）
 data/logs/            # redacted logs
-config/person.yaml    # provider (base_url/model/key_env), persona defaults, ports, KB path, budgets, prompt versions, external data policy
+config/person.yaml    # hub/provider/local_worker (base_url/model/key_env/weights), persona defaults, ports, KB path, budgets, prompt versions, external data policy
 ```
-- 端口：代理/core 18083（建议）；kbmem 8765；Web 18082（兼容）；可选本地 provider 18081；全部 127.0.0.1。
-- 启动：`python -m natlife.person_plugin`（代理+core；可选启动 kbmem）；DSH 插件配置 `coreUrl/proxyUrl`；Web 面板连 core；一键脚本后置。
-- 配置：provider/base_url/model/key_env/timeout；persona defaults；prompt 版本/预算；world 场景/动作；memory/kb 参数；outbox/channels；privacy/logging；上游数据最小化。
+- 端口：**PersonHub/代理 18083**（建议；Hub 可内嵌代理）；kbmem 8765；Web 18082（兼容）；可选本地 provider 18081；本地 Worker 可内嵌/独立 loopback；全部 127.0.0.1。
+- 启动：`python -m natlife.person_hub`（Hub + 代理 + 本地 Worker 调度；可托管 kbmem）；DSH 插件配置 `hubUrl/proxyUrl`；Web 面板连 Hub；一键脚本/服务管理（P5 交付）。
+- 配置：provider/base_url/model/key_env/timeout；local_worker（Adhara2/Galaxy 权重/分支/可选 GGUF/设备/超时/降级）；persona defaults；prompt 版本/预算；world 场景/动作；thread/cue 预算；memory/kb 参数；outbox/channels；privacy/logging；上游数据最小化。
 
 ---
 
 ## 6. 关键流程时序（验收场景）
 
 ### 6.1 普通聊天（代理模式）
-`客户端 → 代理 → 事件 → 状态/检索 → PromptCompiler（人格/关系/情绪/世界/记忆/L4/显层/输出契约）→ 上游 API → 解析 speech/updates → 校验/执行/写回/aftertaste → 返回 speech`
+`客户端 → 代理 → PersonHub → 事件/thread/cues → 状态/检索/动作账本 → 本地 Worker L4/显层简报 → PromptCompiler（人格/关系/情绪/世界/动作/记忆/L4/显层/输出契约）→ 上游 API → 解析 speech/updates → Hub 校验/执行/写回/aftertaste/ActionLedger → 返回 speech`
 
 ### 6.2 记忆/更正/删除
 - 用户说“昨天去了图书馆”→ 事件/observation → 规则提取日期/主题/来源 → L2 patch → L3 空闲合并 → 索引；问“昨天干嘛了”→ 检索带日期/来源回答；
 - 更正“其实是前天”→ 追加更正事件；旧记录保留、最新视图取更正；冲突可见；
 - 删除/遗忘→事件→级联 L2/L3/索引/检索权重/相关世界观察/角色临时关联/kbmem 文档；审计保留；不复活。
 
-### 6.3 角色扮演 vs 核心
-- “可以扮演花音嘛”→ role mask/角色包；提示词用角色设定（core 仍约束）；不写 core/经历；
-- 补充“安静、喜欢唱歌”→ 角色 detail 更新；不写 core；被问“你是谁”→ 角色名/设定；退出→清 mask，回“我是 Galaxy v0.1”；
-- “把这份设定记成我的一部分”→ persona_history 提案（需确认；core 慢变/可回滚）；默认不做。
+### 6.3 角色扮演 vs 核心（含长期角色/关系写入人格）
+- 短期：“可以扮演花音嘛”→ role mask/角色包（thread 标 roleplay）；提示词用角色设定（core 仍约束）；不写 core/经历；退出→清 mask，回默认。
+- 长期：用户“把这份设定记成我的一部分/以后就这样”或长期角色/关系达阈值 → 提案（thread+证据）→ 确认（core 需确认）→ 写入 Persona（identity/expression/attachment/social/drives 等）→ persona_history/快照/审计；角色退出不再清除已晋升人格；可回滚；AI 身份仍不写入。
+- 关系：持续互动/事件更新关系状态与 attachment/social（按 plasticity）；长期关系可写入人格；短期角色剧情仍标 roleplay，不污染现实经历/世界。
 
-### 6.4 世界动作闭环（做饭/收拾）
-- L4/agenda“想做饭”→ 模型输出 `actions:[use(fridge_fish_01→pot_01)]` → 插件校验（存在/可见/库存/容器）→ 执行 → 扣鱼/锅脏/观察/气味/事件 → 下一拍读回；失败（无鱼/锅占用）→ 不改库存、显层解释/替代；重复幂等；speech 不虚构成功。
+### 6.4 世界/动作闭环与“他知道自己干了什么”
+- L4/agenda“想做饭”→ 模型输出 `actions:[use(fridge_fish_01→pot_01)]` → Hub 校验（存在/可见/库存/容器）→ 执行 → 扣鱼/锅脏/观察/气味/事件 → **写 ActionLedger + SelfActionState** → 下一拍 Prompt“世界/动作状态”读回（做了什么/结果/未完成）；失败（无鱼/锅占用）→ 不改库存、写失败、显层解释/替代；重复幂等；speech 不虚构成功；外部动作/工具/outbox 同样写账本并回读，不后置。
 
 ### 6.5 群聊/手机
 - 群消息→`phone_notification` 事件→手机未读/历史；不直接进主链回复；用户“看手机/回他”→ 读取未读→生成回复→写入 reply queue/outbox（目标 group）→ 执行前端发送→回执/写回；不靠关键词直发。
@@ -549,7 +673,8 @@ config/person.yaml    # provider (base_url/model/key_env), persona defaults, por
 - 插件空闲调度（drives/agenda/world）→ L4 候选→显层（是否打扰/合适）→ 自主动作或主动发出（outbox，有目标/授权）→ 写回/下一拍；不把联想写事实/不自动训练。
 
 ### 6.7 反馈/成长
-- `/feedback` 或工具反馈→事件（verified）→ 离线巩固/反思/人格提案；可选本地 provider 下 Experience 训练/灰度/回滚；不把未核验聊天/自答/联想当训练；不自动改权重；人格变更审计/回滚。
+- `/feedback` 或工具反馈→事件（verified）→ 离线巩固/反思/人格提案；本地 Worker/可选本地 provider 下 Experience 训练/灰度/回滚；不把未核验聊天/自答/联想当训练；不自动改权重；人格变更审计/回滚。
+- 事件线索：反馈挂 thread/事件；长期关系/角色成长按 thread 证据累积；不因单次反馈改 core。
 
 ### 6.8 提示词 A/B
 - 同状态/同输入/同 provider，不同 prompt 版本（sections/order/budget/examples）→ 对比通过率/人工语义/延迟/token/失败样例；留出集/多 provider；不把评测原文写进示例；胜出版本记 `prompt_versions`；失败回滚。
@@ -560,9 +685,9 @@ config/person.yaml    # provider (base_url/model/key_env), persona defaults, por
 
 | 旧资产 | 迁移方式 | 兼容/回滚 |
 |---|---|---|
-| 当前 Galaxy 本地 API/网页/权重 | **可选本地 provider**：注册为 `OpenAICompatProvider`（18081）；不默认加载；本地权重/数据保留；插件核心不依赖 | 旧 18081/18082 保留；插件可切换 provider；本地成绩单列 |
+| 当前 Galaxy 本地 API/网页/权重 | **本地 LLM Worker 第一实现 + 可选完整本地 provider**：Adhara2/Galaxy 适配器注册到 Hub `LocalWorker`；18081 作为 OpenAI 兼容本地 provider；权重/数据保留；不要求主生成默认用本地 | 旧 18081/18082 保留；Worker 可降级规则/上游；本地/上游成绩单列 |
 | `web_life` L2/L3/偏好/习惯/learning | 读旧 SQLite/文件 → 事件/观察/patch 导入；保留原 id/date/source；检索权重可重建；`Experience` 保留为可选本地学习目录 | 原文件只读备份；新库并行；导入校验/可重跑；不删除旧数据 |
-| `Anchor`/`roles/scenes` | Anchor 默认映射 Persona core；角色包/退出规则保留；角色不写 core | 版本/digest；旧角色指令兼容 |
+| `Anchor`/`roles/scenes` | Anchor 默认映射 Persona core；短期角色包/退出规则保留；长期角色/关系晋升写 Persona（§4.2）；AI 身份不写入 | 版本/digest；旧角色指令兼容；晋升可回滚 |
 | kbmem KB/索引/别名/bge | `KB_PATH/KB_MODEL` 配置；`kb_index` 重建；`mem_save`/`day_note_write` 走 MemoryHub；旧 56/64 基线 | 原 KB 只读副本；小 KB 先验证；可回退旧 8765 |
 | 旧网页/API 客户端 | 代理提供 OpenAI 兼容；Web 面板连 core；旧页面保留 | 双跑期；feature flag；失败回退 |
 | 旧 `fish-recall`/`qq-watchdog`/Coopanion | 参考/可选通道；不进入统一 outbox 主链 | 保留脚本；新通道另起 |
@@ -572,20 +697,20 @@ config/person.yaml    # provider (base_url/model/key_env), persona defaults, por
 
 ## 8. 分阶段实施路线（P0–P7）
 
-> 原则：先提示词/状态/后处理契约，再世界/记忆/kbmem，再 DSH 插件/代理/通道；不训练、不部署本地模型；每阶段有测试/失败样例/回滚；涉及 Galaxy 旧路径的改动遵守 `AGENTS.md`（纯文档无需；插件新路径另建 prompt/state 评测）。
+> 原则：**先立中枢（PersonHub + 事件线索 + 状态/动作账本/Outbox/PromptCompiler）**，再本地 Worker/代理/DSH/世界/记忆/kbmem/长期角色关系；**动作/自我知觉不后置**；**本地 LLM Worker 与上游 API 都接**；每阶段有测试/失败样例/回滚；涉及 Galaxy 旧路径的改动遵守 `AGENTS.md`（纯文档无需；插件新路径另建 prompt/state 评测）。
 
 | 阶段 | 时间预估 | 交付 | 验收（DoD） | 风险/回退 |
 |---|---|---|---|---|
-| **P0 契约与提示词骨架**（当前） | 1–2 天 | 本计划 + 审计 + mindmap；`Persona/Event/World/Memory/Outbox/Provider` 接口草案；prompt section 草案/输出契约；MockProvider | 用户确认 §10；MockProvider 下提示词/解析/写回闭环跑通；现有 125 tests 不变 | 决策未定→先 Mock/单 provider；旧路径不动 |
-| **P1 Persona + PromptCompiler + DSH 注入** | 2–4 天 | 9 组 Persona Profile/版本/审计/回滚；PromptCompiler（sections/预算/来源/角色/输出契约）；DSH `systemPrompt.section`/pre-step 注入；Mock/真实 API 测试 | 默认 Galaxy v0.1；core 必填/保护；角色进入/切换/退出不写 core；25 人格/8 情境/角色不退化（prompt 评测）；改口/回滚可复现 | 提示词冲突/过长→预算/优先级/缓存；角色/core→mask/确认 |
-| **P2 世界账本 + 动作 + 后处理** | 2–4 天 | `world.py`；动作三态/校验/幂等；输出解析/校验/修复；世界动作工具/API；世界测试；observation 导入 | 取/还/遮挡/并发最后一件/重复/失败/负库存/覆盖/删除历史/provisional/角色不越界；只有 executed 改库存；失败不虚构 | 状态膨胀→事件投影/快照；真实外部动作后置 |
-| **P3 记忆统一 + kbmem** | 3–5 天 | `events.py`/`memory_hub.py`/`kbmem_client.py`；来源/标签/双时间/删除/冲突/预算；kbmem 8765 接入；L2/L3/KB 导入 | 来源可追溯；删除传播；更正不复活；kbmem 检索/别名/写入/热重载；旧 L2/L3 回归；预算/延迟 | 双写→单写者+事件；KB 缺失→样例 KB |
-| **P4 代理模式 + L4/显层/Outbox** | 3–6 天 | `person_plugin` 代理（`/v1/chat/completions` + 控制 API）；PromptCompiler L4/显层/两遍可选；outbox/通道；Scheduler/空闲 | OpenAI 兼容客户端可用；L4/显层/三态可测；内部动机→自主动作→世界反馈；outbox 幂等/失败/死信；对话链/人工复核 | 延迟/成本→预算/缓存/单遍默认；解析失败→修复/纯文本 |
-| **P5 DSH 插件 + 面板 + 通道** | 3–5 天 | `dsh-galaxy-person`（tools/systemPrompt/panel/routes/log）；Web 面板；kbmem 托管/启动；QQ/手机/群聊 adapter（可选）；一键脚本 | DSH 工具/提示/面板工作；代理/Web 兼容；本机鉴权；群→手机→回复队列；日志脱敏；不泄露 key/路径 | DSH API 变更→薄适配；QQ/Coopanion 后置 |
-| **P6 离线成长 + Prompt 优化 + 可选本地** | 3–6 天 | 巩固/反思/好奇/学习引擎/人格可塑性/Prompt A-B/失败样例；可选本地 provider/Experience LoRA 研究；波路由/图/3D/多模态按需实验 | 每项有对照/预算/失败样例；不破坏主链；不把候选当事实；人格/记忆/世界回归；成本/延迟可接受 | 研究失败→默认关闭/回退；本地研究不混入插件成绩 |
-| **P7 端到端验收与交付** | 2–3 天 | 新评测套件/报告；prompt/API/世界/记忆/人格/插件/回归；失败样例/边界；文档/交接/git | 人格/角色/记忆/世界/outbox/提示词新测；真实 API（至少 2 provider 或 Mock+1 真实）；人工复核；未过项列明；不宣称 R1/意识 | 未达标→继续迭代，不提前宣称完成 |
+| **P0 契约 + 中枢骨架**（当前） | 2–3 天 | v1.2 计划/审计/mindmap；`PersonHub` 骨架（EventLog/ThreadRegistry/StateStore/CapabilityRegistry/Scheduler/ActionLedger/Outbox/PromptCompiler 接口）；Persona/World/Memory/Provider/LocalWorker 接口草案；MockProvider | 用户确认剩余细节；Mock 下“事件/线索→Prompt→解析→动作账本→写回”闭环；现有 125 tests 不变 | 决策未定→Mock/单 provider；旧路径不动 |
+| **P1 中枢 + Persona + 本地 Worker + 动作账本 + 代理/DSH 注入** | 3–6 天 | PersonHub 单进程/单写者；9 组 Persona Profile（默认/长期角色关系晋升/可塑性/审计/回滚）；`LocalWorker`（Adhara2/Galaxy 接入 L4/状态/记忆抽取/校验/敏感）；`ActionLedger/SelfActionState`；`PromptCompiler`；**代理 18083 + DSH 插件 pre-step/systemPrompt 最小闭环** | 默认 Galaxy v0.1；短期角色不写 core；长期角色/关系可提案写入+确认/回滚；L4/动作账本/“知道自己干了什么”可测；25 人格/8 情境/角色不退化；代理/DSH 均可用 | 提示词冲突/过长→预算/缓存；本地 Worker 失败→规则/上游；角色/关系→确认/审计 |
+| **P2 世界/动作 + 后处理 + Outbox** | 3–5 天 | `world.py`；动作三态/校验/幂等；外部动作/工具/Outbox 接入；输出解析/校验/修复（本地 Worker 参与）；动作账本/结果/失败/未完成回读；世界/动作测试；observation 导入 | 取/还/遮挡/并发最后一件/重复/失败/负库存/覆盖/删除历史/provisional/角色不越界；只有 executed 改库存/动作账本；失败不虚构；外部动作有目标/回执/账本 | 状态膨胀→事件投影/快照；外部动作授权/失败/死信 |
+| **P3 事件线索 + 记忆统一 + kbmem** | 3–5 天 | `threads/cues` 种子；`events.py`/`memory_hub.py`/`kbmem_client.py`；来源/标签/双时间/删除/冲突/预算；kbmem 8765 接入；L2/L3/KB 导入 | 线索连接记忆/世界/动作/人格/outbox；无关 cue 可忽略；同 cue 不同 thread 区分；更正/删除不复活；kbmem 检索/别名/写入/热重载；旧 L2/L3 回归 | 双写→单写者+事件；线索误连→候选/忽略/隔离；KB 缺失→样例 KB |
+| **P4 代理完整化 + 认知/自主 + Outbox/通道** | 3–6 天 | 代理 `/v1/chat/completions` 完整流/控制 API；PromptCompiler L4/显层/两遍可选；Scheduler/空闲/自主动作；Outbox 三态/通道；本地 Worker 队列/熔断 | OpenAI 兼容客户端可用；L4/显层/三态可测；内部动机→自主动作→世界/动作账本→下一拍；outbox 幂等/失败/死信；对话链/人工复核 | 延迟/成本→预算/缓存/单遍默认；解析失败→修复/纯文本；外部动作→回执/死信 |
+| **P5 DSH 完整插件 + 面板 + 通道** | 3–5 天 | `dsh-galaxy-person`（tools/systemPrompt/panel/routes/log）；Web 面板；kbmem 托管；QQ/手机/群聊 adapter；一键脚本/服务 | DSH 工具/提示/面板/动作账本/线索工作；代理/Web 兼容；本机鉴权；群→手机→回复队列；日志脱敏；不泄露 key/路径 | DSH API 变更→薄适配；QQ/Coopanion 可按需 |
+| **P6 离线成长 + Prompt 优化 + 可选本地/参考实验** | 3–6 天 | 巩固/反思/好奇/学习引擎/人格可塑性/Prompt A-B/失败样例；本地 Worker/可选本地 provider Experience LoRA；波路由/图/3D/多模态按需实验 | 每项有对照/预算/失败样例；不破坏主链；不把候选/线索当事实；人格/记忆/世界/动作回归；成本/延迟可接受 | 研究失败→默认关闭/回退；本地/上游成绩分开 |
+| **P7 端到端验收与交付** | 2–3 天 | 新评测套件/报告；prompt/API/世界/动作账本/线索/记忆/人格/插件/回归；失败样例/边界；文档/交接/git | 人格/角色/长期关系/记忆/世界/动作/outbox/线索/提示词新测；代理+DSH；真实 API（至少 2 provider 或 Mock+1 真实）+本地 Worker；人工复核；未过项列明；不宣称 R1/意识 | 未达标→继续迭代，不提前宣称完成 |
 
-**建议首批落地**：P0 → P1（Persona + PromptCompiler + DSH 注入）→ P2（世界 + 后处理）→ P3（记忆 + kbmem）→ P4（代理 + L4/显层/outbox）→ P5（DSH 完整插件/面板）→ P6/P7。可并行：kbmem 试跑、Prompt 模板/评测、Web 面板。
+**建议首批落地**：P0 中枢骨架 → P1（Persona + 本地 Worker + 动作账本 + 代理/DSH 最小闭环）→ P2（世界/动作/Outbox）→ P3（事件线索 + 记忆 + kbmem）→ P4（代理完整/自主/通道）→ P5（DSH 完整/面板）→ P6/P7。可并行：kbmem 试跑、本地 Worker 适配器、Prompt 模板/评测、Web 面板。
 
 ---
 
@@ -595,14 +720,14 @@ config/person.yaml    # provider (base_url/model/key_env), persona defaults, por
 
 | 维度 | 测试/指标 | 基线/备注 |
 |---|---|---|
-| 人格/身份 | 25 题（身份 5/情绪 8/关系 3/扮演 9）+ 8 情境；0 次自我 AI；角色退出回默认；core/values/boundaries 一致性 | 当前本地 Galaxy 25/25、8/8 作参考；插件用 prompt+真实 API 重测；不要求本地模型 |
-| 情绪/关系 | 情绪线索/连续/恢复/关系/陪伴/短反应；temperament/attachment 参数对照 | 参考当前 8 情境/25 题；插件状态/提示词/输出更新；不声称主观体验 |
-| 上下文/记忆 | 星桥 24 轮/云桥 48 轮：接续 ≥.8、最远召回 ≥.75、概念 1.0；来源/删除/更正/冲突；kbmem 检索 | 当前本地 1.0/1.0/1.0 参考；插件用同一套脚本+真实 API；kbmem 旧 56/64 基线；新 KB 重跑 |
-| 世界 | 取/还/遮挡/并发最后一件/重复/失败/负库存/覆盖/删除历史/provisional/角色不越界/手机群聊 | 无（待建）；P2 全过；只有 executed 改库存；失败不虚构 |
-| 提示词/输出契约 | 解析成功率/修复率/格式错误/内部字段泄露/来源引用正确/角色/风格/长度/token/延迟 | 新；Mock+真实 provider；不同 provider 对照 |
-| L4/显层/outbox | L4 候选/显层冲突/三态/自主动作/outbox 幂等/失败/死信；对话链 9 组 32 轮 | 新；人工语义复核；不把联想当事实 |
-| 能力/迁移 | 26 常规、32 迁移、20 新题、成对 10 对、编码 10 题（可选本地/上游参考） | 当前本地 25/26、29/32、16/20、4/10、0/10 参考；插件不冒充本地成绩；R1 未达成 |
-| 成长/可塑性 | 巩固/反思/人格提案/回滚；可选本地 Experience 留出/灰度 | 插件状态/提示词/审计；可选本地 0/8→8/8 参考 |
+| 人格/身份 | 25 题（身份 5/情绪 8/关系 3/扮演 9）+ 8 情境；0 次自我 AI；角色退出回默认；core/values/boundaries 一致性；**长期角色/关系写入人格 + 回滚** | 当前本地 Galaxy 25/25、8/8 作参考；插件用 prompt+真实 API+本地 Worker 重测；长期角色/关系新增测试；不要求主生成用本地 |
+| 情绪/关系 | 情绪线索/连续/恢复/关系/陪伴/短反应；temperament/attachment 参数对照；长期关系事件→人格 | 参考当前 8 情境/25 题；插件状态/提示词/输出更新；不声称主观体验 |
+| 上下文/记忆 | 星桥 24 轮/云桥 48 轮：接续 ≥.8、最远召回 ≥.75、概念 1.0；来源/删除/更正/冲突；kbmem 检索；**事件线索种子/忽略/隔离** | 当前本地 1.0/1.0/1.0 参考；插件用同一套脚本+真实 API；kbmem 旧 56/64 基线；新 KB 重跑；线索误连/无关 cue 对照 |
+| 世界/动作/自我知觉 | 取/还/遮挡/并发最后一件/重复/失败/负库存/覆盖/删除历史/provisional/角色不越界/手机群聊；**ActionLedger/SelfActionState/外部动作回执/失败不虚构** | 无（待建）；P1/P2 全过；只有 executed 改库存/动作账本；**模型知道自己干了什么/结果/未完成**；完整物理世界可轻量 |
+| 提示词/输出契约 | 解析成功率/修复率/格式错误/内部字段泄露/来源引用正确/角色/风格/长度/token/延迟 | 新；Mock+真实 provider+本地 Worker；不同 provider 对照 |
+| L4/显层/outbox | L4 候选（本地 Worker）/显层冲突/三态/自主动作/outbox 幂等/失败/死信；对话链 9 组 32 轮；**本地 Worker 失败降级** | 新；人工语义复核；不把联想/线索当事实 |
+| 能力/迁移 | 26 常规、32 迁移、20 新题、成对 10 对、编码 10 题（上游/本地参考） | 当前本地 25/26、29/32、16/20、4/10、0/10 参考；插件/上游/本地成绩分开；R1 未达成 |
+| 成长/可塑性 | 巩固/反思/人格提案/回滚；长期角色/关系晋升；本地 Worker/可选本地 Experience 留出/灰度 | 插件状态/提示词/审计；可选本地 0/8→8/8 参考 |
 | 插件/交互 | DSH 工具/提示/面板；代理/OpenAI 兼容；Web；outbox/QQ/手机/群；一键启动；鉴权/脱敏 | 新；本机安全（非内容安全）；日志/审计 |
 | 回归/性能 | 125 tests（旧路径）；新插件测试；首字/整体延迟、token、RSS；多 provider | 不破坏旧路径；新测试全过；延迟/成本预算 |
 | 人工语义复核 | 多轮/角色/情感/世界/记忆/提示词；失败样例 | 区分自动信号/语义；保留反例；不放松断言 |
@@ -636,18 +761,26 @@ config/person.yaml    # provider (base_url/model/key_env), persona defaults, por
 | 文档/指标口径混乱 | 统一测试/探针版本；新报告只引当前；旧数据标注历史；125 tests 基线；插件/本地分开 |
 | 参考架构过度设计 | 4.0/V3.5 矩阵明确 adopt/adapt/defer/reject；每项有对照/预算；先 P0–P5，后 P6 实验 |
 
-### 10.2 待确认决策（建议默认）
+### 10.2 已确认决策与剩余待定
 
-1. **插件宿主**：默认**代理模式（完整提示词/输出/世界/记忆控制）+ DSH 插件薄壳（DSH 内使用）**；Web 面板；QQ/手机/群聊、Coopanion 后置。  
-2. **上游模型**：用户已有 API（DeepSeek/OpenAI/Claude/任意兼容/DSH 当前模型）可配置；**默认不加载本地模型**；本地 Adhara2/Galaxy 仅可选 provider/研究；是否允许本地 provider 作为回退？  
-3. **人格槽**：按图 1 9 组；`core.identity="Galaxy v0.1"`；`values/boundaries` 由用户填（先用保守默认）；截断字段/范围请确认；core 改动需确认，expression 快变。  
-4. **角色边界**：角色只做会话 mask（默认）；长期角色/关系写入 core 需明确指令+确认；退出回 Galaxy v0.1。  
-5. **世界范围**：首期模拟房间/餐桌/厨房/手机 + 拿放/使用/收拾/做饭/阅读/休息/看手机/回消息；真实外部动作后置+授权/回执。  
-6. **kbmem**：保留 8765 服务（可托管）；`KB_PATH/KB_MODEL` 可配；`mem_save`/`day_note_write` 经 MemoryHub；只保留核心四件+必要脚本；KB 正文由用户提供。  
-7. **数据/隐私**：单本机档案起步；旧 `web_life` 经历/偏好/学习可迁移；个人数据/密钥/权重不进 Git；日志脱敏；上游 API 数据范围最小化/可配置。  
-8. **验收口径**：以当前 125 tests + 25 人格 + 26 能力 + 上下文 + 8 情境 + 角色/迁移/新题为旧路径参考；插件另建 prompt/API/世界/记忆/outbox 评测；开发回归≠盲测；不宣称 R1/意识。  
+**已确认（v1.2/v1.3，按用户最新指示）**：
+1. **代理模式 + DSH 插件都做**，共享 PersonHub；Web 面板；QQ/手机/群聊按需；Coopanion 可选。
+2. **本地 LLM 承担部分工作**：默认 Adhara2/Galaxy 0.3B + LoRA 作为 `LocalWorker`（L4/状态/记忆抽取/巩固/校验修复/敏感/离线/可选主生成）；可选本地 GGUF；上游 API 承担主语言生成；本地/上游成绩分开。
+3. **长期角色/关系可写入人格**：短期角色 mask；长期角色/关系/明确“记住这是我”可晋升 Persona（core 需确认/长期证据）；审计/快照/回滚；不写 AI 身份。
+4. **动作/世界不后置**：ActionLedger + SelfActionState + 外部动作/工具/Outbox 回执是核心；只需“他知道自己干了什么/结果/失败/未完成”；完整物理世界可轻量。
+5. **9 组人格槽由我们定命名/字段**：保留 9 组语义；默认 Galaxy v0.1；字段/默认值见 §4.2。
+6. **必须有中枢**：PersonHub 唯一协调者；一个档案一个 Hub/写者/事实源/Outbox/PromptCompiler/调度；禁止乱分片。
+7. **事件线索作为统一种子**：thread/cues 连接人格/记忆/世界/动作/outbox/提示词；可参考不盲从；可忽略/分支/隔离；不做全图随机传播。
 
-> 未确认前默认：按建议默认推进 P0/P1（代理+DSH 提示词层、Persona Profile）；不启用本地模型作为默认；不接真实外部动作；不打包 kbmem 杂项；不改旧 125 tests/旧路径。
+**剩余待定（不阻塞 P0/P1 默认实现）**：
+1. **上游 Provider**：具体哪家/哪个模型（DeepSeek/OpenAI/Claude/DSH 当前模型）？是否配置多个/回退顺序？本地 Worker 是否默认启用 Adhara2/Galaxy（推荐）或本地 GGUF？
+2. **人格槽内容**：`core.identity/values/boundaries` 初值；是否允许长期角色替换默认 identity（推荐允许，需确认/回滚）；长期角色/关系写入的阈值/确认规则。
+3. **动作/世界范围**：首期场景/对象/动作清单；外部动作（文件/QQ/手机/工具）具体授权/回执/失败处理；完整 world 场景 vs 轻量动作账本边界。
+4. **kbmem**：KB 正文/路径；独立 8765 或 Hub 托管；`mem_save`/`day_note_write` 统一走 MemoryHub；只保留核心四件。
+5. **数据/隐私**：单档案/多档案；旧 `web_life` 经历/偏好/学习迁移；敏感数据本地 Worker 策略；日志/导出/清理。
+6. **验收口径**：旧 125 tests/25 人格/26 能力/上下文为旧路径参考；插件/上游/本地 Worker 分开；新增世界/动作账本/线索/长期角色/中枢一致性测试；开发回归≠盲测；不宣称 R1/意识。
+
+> 默认推进（未确认项）：按上述已确认决策 + 建议默认实现 P0/P1；上游默认配置为 DeepSeek/OpenAI 兼容（用户后续可换）；本地 Worker 默认启用 Adhara2/Galaxy（可降级/关闭）；长期角色/关系写入默认需用户确认或长期阈值；动作账本/外部 Outbox 立即接；kbmem 先样例 KB；不打包杂项；不改旧路径。
 
 ---
 
@@ -691,4 +824,4 @@ config/person.yaml    # provider (base_url/model/key_env), persona defaults, por
 
 ---
 
-> **结语**：插件的“人格”不在权重里，而在**每次 API 调用时的提示词/上下文/状态/世界/记忆/输出契约/写回**里。把“她是谁（9 组人格槽）、此刻怎样（情绪/关系/驱力/世界）、记得什么（事件源 + L2/L3 + kbmem）、该怎么说（PromptCompiler + 显层/角色）、说了/做了什么（解析/校验/执行/outbox/aftertaste）、怎么长大（巩固/反思/可塑性/prompt 优化）”做成一个可版本化、可测试、可回滚的插件层；上游模型可以换，Galaxy 还是 Galaxy。当前本地 Adhara2/Galaxy 的 125 tests、25 人格、26 能力等，作为**可选本地 provider/研究资产**保留，不与插件成绩混算。
+> **结语**：插件的“人格”不在权重里，而在**每次 API 调用时的提示词/上下文/状态/世界/记忆/动作账本/输出契约/写回**里；**PersonHub 是唯一中枢，事件线索（thread/cues）是连接一切的种子**。把“她是谁（9 组人格槽 + 长期角色/关系）、此刻怎样（情绪/关系/驱力/世界/刚才做了什么）、记得什么（事件源 + L2/L3 + kbmem + 线索）、该怎么说（PromptCompiler + 显层/角色）、说了/做了什么（解析/校验/执行/动作账本/outbox/aftertaste）、怎么长大（巩固/反思/可塑性/prompt 优化）”做成一个可版本化、可测试、可回滚的中枢化插件层；上游模型可以换，**本地 LLM Worker 做部分认知工作**，Galaxy 还是 Galaxy。当前本地 Adhara2/Galaxy 的 125 tests、25 人格、26 能力等，作为**本地 Worker/旧路径参考**保留，不与上游/插件成绩混算。
