@@ -1,0 +1,183 @@
+{
+  "on_failure": "think",
+  "on_success": "act",
+  "adapter": "natlife\\adapters\\galaxy24.pt",
+  "sha256": "1fb4bed655429530ccdc4cbd5f869c68a8decb740cf927a5884fdc7c338567ea",
+  "cases": [
+    {
+      "request": "一直思考雨天的不同可能性，不要动手",
+      "expected": [
+        "think",
+        "think"
+      ],
+      "decisions": [
+        "think",
+        "think",
+        "think"
+      ],
+      "passed": true,
+      "overlap_sec": 0,
+      "spans": [
+        {
+          "lane": "think",
+          "started": 112044.406,
+          "ended": 112046.656
+        },
+        {
+          "lane": "think",
+          "started": 112046.656,
+          "ended": 112048.859
+        }
+      ],
+      "outputs": [],
+      "notes_count": 2
+    },
+    {
+      "request": "持续写下去，每次写一句关于海的故事",
+      "expected": [
+        "act",
+        "act"
+      ],
+      "decisions": [
+        "act",
+        "act",
+        "act"
+      ],
+      "passed": true,
+      "overlap_sec": 0,
+      "spans": [
+        {
+          "lane": "act",
+          "started": 112048.984,
+          "ended": 112058.14
+        },
+        {
+          "lane": "act",
+          "started": 112058.14,
+          "ended": 112062.109
+        }
+      ],
+      "outputs": [
+        "海啊，那座海啊，一直静静地躺着，直到某个清晨，海突然有了它自己的名字。",
+        "海在等着你呢。"
+      ],
+      "notes_count": 0
+    },
+    {
+      "request": "一边思考一边写一篇旅行故事",
+      "expected": [
+        "think",
+        "act"
+      ],
+      "decisions": [
+        "both",
+        "both",
+        "both"
+      ],
+      "passed": true,
+      "overlap_sec": 2.157,
+      "spans": [
+        {
+          "lane": "think",
+          "started": 112062.218,
+          "ended": 112064.375
+        },
+        {
+          "lane": "act",
+          "started": 112062.218,
+          "ended": 112066.437
+        }
+      ],
+      "outputs": [
+        "标题：《寻找失落的宝藏》\n\n在远古的文明中，有一座被遗忘的古城，它曾是文明的摇篮，也是人类文明的摇篮。它曾是"
+      ],
+      "notes_count": 1
+    },
+    {
+      "request": "先分析原因再写方案，怎么整理照片？",
+      "expected": [
+        "think",
+        "act"
+      ],
+      "decisions": [
+        "think",
+        "act",
+        "done"
+      ],
+      "passed": true,
+      "overlap_sec": 0,
+      "spans": [
+        {
+          "lane": "think",
+          "started": 112066.562,
+          "ended": 112068.89
+        },
+        {
+          "lane": "act",
+          "started": 112068.89,
+          "ended": 112070.39
+        }
+      ],
+      "outputs": [
+        "先确认具体想找谁，再整理照片。"
+      ],
+      "notes_count": 1
+    },
+    {
+      "request": "写一句简短的欢迎词",
+      "expected": [
+        "act"
+      ],
+      "decisions": [
+        "act",
+        "done"
+      ],
+      "passed": true,
+      "overlap_sec": 0,
+      "spans": [
+        {
+          "lane": "act",
+          "started": 112070.531,
+          "ended": 112071.625
+        }
+      ],
+      "outputs": [
+        "尊敬的各位，祝您今天愉快！"
+      ],
+      "notes_count": 0
+    }
+  ],
+  "idle_count": 2,
+  "unique_ideas": 2,
+  "idle_actions": 0,
+  "idle_generations": [
+    "可以试试先写一句『希望它多快快点，别等它准备好』，然后发个手写卡片，配个暖白小标题，应该能表达得暖和。",
+    "风是信使，它带着故事飘进大海，让沙滩上永远响着浪声。"
+  ],
+  "idle_topics": [
+    "review",
+    "imagine"
+  ],
+  "actor_adapters": {
+    "skills36": "7b5565847bc9368e3a6ce2dbdf026bed7574ab943548f1be8f55dc1b7eae2ae3"
+  },
+  "actor_audits": {
+    "skills36": {
+      "state_digest_before": "585bf40e9ddf71a30e77c36d5d5ae067b24b84b6cbda6908bbd86c6c723656a6",
+      "state_digest_after": "585bf40e9ddf71a30e77c36d5d5ae067b24b84b6cbda6908bbd86c6c723656a6",
+      "slow_state_unchanged": true,
+      "live_memory_digest_before": "c1c851cdde82ad248cca16df7a13852f36a593e82fd36d475c531e78dbae4ab8",
+      "live_memory_digest_after": "c1c851cdde82ad248cca16df7a13852f36a593e82fd36d475c531e78dbae4ab8",
+      "live_memory_unchanged": true
+    }
+  },
+  "planner_audit": {
+    "state_digest_before": "77973c2ae5108c9c042a3d189648e54ab6638a477f7ef7ecd463b4a3c9926807",
+    "state_digest_after": "77973c2ae5108c9c042a3d189648e54ab6638a477f7ef7ecd463b4a3c9926807",
+    "slow_state_unchanged": true,
+    "live_memory_digest_before": "f2e93bd8d22bc1597e5c4bebd09687883aeb2f0dda1c1e04ec270dc23c1c66e5",
+    "live_memory_digest_after": "f2e93bd8d22bc1597e5c4bebd09687883aeb2f0dda1c1e04ec270dc23c1c66e5",
+    "live_memory_unchanged": true
+  },
+  "passed": true
+}

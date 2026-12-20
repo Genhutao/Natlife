@@ -18,7 +18,7 @@ ADAPTERS = Path(__file__).parent / "adapters"
 
 # Only selects a specialist. No answers or reference labels are supplied.
 SOCIAL = re.compile(
-    "扮演|角色|你是一|演一|你像|口吻|你是谁|你是.*吗|你有.*(感|情)|你.*(陪|名字|觉得我)|"
+    "扮演|角色|你是.{1,16}的|你是一|陪我|演一|你像|口吻|你是谁|你是.*吗|你有.*(感|情)|你.*(陪|名字|觉得我)|"
     "我们认识|回到你|谢谢你|感谢你|开心|难过|难受|沮丧|孤独|委屈|害怕|紧张|慌|焦虑|激动|"
     "吵架|失眠|睡不|高兴|升职|晋升|获奖|拿奖|录取|通过了|考上|恭喜|安慰|心情|和你分享|被批评|心里|朋友"
 )
@@ -27,8 +27,15 @@ FACTUAL = re.compile(
 )
 
 
+EXIT_ROLE = re.compile(
+    "出戏|不演了|停止扮演|结束扮演|结束角色|角色.{0,8}(结束|到此为止)|回到你自己|做回你自己"
+)
+
+
 def route(messages):
     q = messages[-1]["content"]
+    if EXIT_ROLE.search(q):
+        return "social"
     user_text = [m["content"] for m in messages if m["role"] == "user"]
     if any("【长期记忆摘要】" in m["content"] for m in messages if m["role"] == "system"):
         return "context"
@@ -54,6 +61,9 @@ class Galaxy:
     @staticmethod
     def prepare(messages):
         lane = route(messages)
+        if EXIT_ROLE.search(messages[-1]["content"]):
+            # Exclude in-character demonstrations when returning to default.
+            messages = [m for m in messages[:-1] if m["role"] == "system"] + messages[-1:]
         # Only remove our own default wrapper for the task-trained expert.
         cleaned = [
             m for m in messages if not (lane == "skills" and m == dict(role="system", content=SYSTEM))
@@ -122,10 +132,13 @@ class PersonalChat:
         return self
 
     async def __aexit__(self, *exc):
-        await self.scheduler.__aexit__(*exc)
+        try:
+            await self.scheduler.__aexit__(*exc)
+        finally:
+            self.memory.mem.store.close()
 
     def remember(self, name, text):
-        if not text.strip():
+        if not name.strip() or not text.strip():
             raise ValueError("empty memory")
         if name in self.sources:
             self.memory.mem.delete_source(self.sources[name], scope="personal")
@@ -135,34 +148,45 @@ class PersonalChat:
             concept=dict(gist=text, cues=[name], theme=name),
         )
 
-    def _ask(self, q, practice):
-        if practice:
-            path = self.learner.route(uuid4().hex)
-            if path != self.private_path:
+    def _messages(self, q):
+        # SQLite connections belong to the session thread. Resolve the memory
+        # packet here, then hand only the prompt to the generation worker.
+        if EXIT_ROLE.search(q):
+            self.history.clear()
+        use_memory = any(name in q for name in self.sources) or (
+            bool(self.sources) and re.search("预算|评审|负责人|之前|刚才|项目", q)
+        )
+        if use_memory:
+            return build_messages("patch_memory", self.history, q, self.memory)
+        tail = self.history[-4:] if self.history and not FACTUAL.search(q) else []
+        return [*tail, dict(role="user", content=q)]
+
+    def _skill_reply(self, q, path):
+        if path == str(Path(self.galaxy.adapters["skills"]).resolve()):
+            client = self.galaxy.get("skills")
+        else:
+            if self.private_path != path:
                 self.private = client_for(path, self.galaxy.threads)
                 self.private_path = path
-            response = self.private.chat([dict(role="user", content=q)], max_tokens=32)
-            self.last = (q, response.text, path)
-        else:
-            self.last = None
-            use_memory = any(name in q for name in self.sources) or (
-                bool(self.sources) and re.search("预算|评审|负责人|之前|刚才|项目", q)
-            )
-            if use_memory:
-                messages = build_messages("patch_memory", self.history, q, self.memory)
-            else:
-                tail = self.history[-4:] if self.history and not FACTUAL.search(q) else []
-                messages = [*tail, dict(role="user", content=q)]
-            response = self.galaxy.chat(messages)
-            self.history = (
-                self.history
-                + [dict(role="user", content=q), dict(role="assistant", content=response.text)]
-            )[-6:]
-        return response.text
+            client = self.private
+        return client.chat([dict(role="user", content=q)], max_tokens=32)
 
     async def ask(self, q, practice=False):
         async with self.scheduler.foreground():
-            return await asyncio.to_thread(self._ask, q, practice)
+            self.last = None
+            messages = None if practice else self._messages(q)
+            if practice or route(messages) == "skills":
+                path = self.learner.route(uuid4().hex)
+                response = await asyncio.to_thread(self._skill_reply, q, path)
+                self.last = (q, response.text, path)
+            else:
+                response = await asyncio.to_thread(self.galaxy.chat, messages)
+            if not practice:
+                self.history = (
+                    self.history
+                    + [dict(role="user", content=q), dict(role="assistant", content=response.text)]
+                )[-6:]
+            return response.text
 
     def correct(self, target=None):
         if self.last is None:
@@ -188,6 +212,9 @@ async def chat(args):
         while True:
             try:
                 q = (await asyncio.to_thread(input, "> ")).strip()
+                if running and running.done():
+                    running.result()
+                    running = None
                 if q == "/quit":
                     break
                 if q == "/stop":
@@ -199,7 +226,10 @@ async def chat(args):
                 elif q.startswith("/task "):
                     running = asyncio.create_task(task(q[6:]))
                 elif q.startswith("/remember "):
-                    app.remember(*q.split(maxsplit=2)[1:])
+                    parts = q.split(maxsplit=2)
+                    if len(parts) != 3:
+                        raise ValueError("用法 /remember 名称 内容")
+                    app.remember(*parts[1:])
                 elif q.startswith("/practice "):
                     print(await app.ask(q[10:], True))
                 elif q == "/ok" or q.startswith("/fix "):
@@ -217,7 +247,7 @@ async def chat(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    for key, default in (("context", "galaxy24"), ("skills", "skills24"), ("social", "social24")):
+    for key, default in (("context", "galaxy24"), ("skills", "skills36"), ("social", "social_balanced")):
         parser.add_argument("--" + key, type=Path, default=ADAPTERS / (default + ".pt"))
     parser.add_argument("--profile", type=Path, default=ADAPTERS / "personal")
     parser.add_argument("--threads", type=int, default=3)

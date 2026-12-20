@@ -1,0 +1,899 @@
+{
+  "model": "galaxy24",
+  "backend": "adhara-batched",
+  "note": "latency per shared batch, not a single-stream benchmark",
+  "adapter": "natlife\\adapters\\galaxy24.pt",
+  "sha256": "1fb4bed655429530ccdc4cbd5f869c68a8decb740cf927a5884fdc7c338567ea",
+  "continuation": {
+    "strategies": {
+      "sliding_window": {
+        "queries": [
+          {
+            "turn": 3,
+            "query": "继续，星桥项目下一步做什么？",
+            "response": "先请星桥准备一份样例，把项目背景、目标、关键节点和负责人讲一遍，供我们参考。",
+            "passed": true,
+            "rubric": "continuation keywords",
+            "prompt_tokens": 145,
+            "completion_tokens": 26,
+            "latency_sec": 25.55
+          },
+          {
+            "turn": 4,
+            "query": "评审是什么时候？负责人是谁？",
+            "response": "先请星桥准备一份样例，把项目背景、目标、关键节点和负责人讲一遍，供我们参考。",
+            "passed": false,
+            "facts": {
+              "score": 0.0,
+              "hits": {
+                "评审": false,
+                "负责人": false
+              }
+            },
+            "prompt_tokens": 158,
+            "completion_tokens": 26,
+            "latency_sec": 28.611
+          },
+          {
+            "turn": 6,
+            "query": "现在星桥项目的预算是多少？",
+            "response": "星桥项目最新预算是 12,000 元。",
+            "passed": false,
+            "new_value": false,
+            "stale_value_present": false,
+            "prompt_tokens": 145,
+            "completion_tokens": 13,
+            "latency_sec": 21.017
+          },
+          {
+            "turn": 7,
+            "query": "回到星桥项目：负责人是谁？评审是什么时候？",
+            "response": "负责人是 Galaxy v0.1，评审是晚上七点。",
+            "passed": false,
+            "facts": {
+              "score": 0.0,
+              "hits": {
+                "负责人": false,
+                "评审": false
+              }
+            },
+            "prompt_tokens": 148,
+            "completion_tokens": 16,
+            "latency_sec": 25.015
+          }
+        ],
+        "pass_rate": 0.25
+      },
+      "full_history_limited": {
+        "queries": [
+          {
+            "turn": 3,
+            "query": "继续，星桥项目下一步做什么？",
+            "response": "先请周宁准备一份样例，把零散笔记整理成可检索的主题卡片，供下周五评审。",
+            "passed": true,
+            "rubric": "continuation keywords",
+            "prompt_tokens": 215,
+            "completion_tokens": 26,
+            "latency_sec": 27.035
+          },
+          {
+            "turn": 4,
+            "query": "评审是什么时候？负责人是谁？",
+            "response": "下周五评审，负责人是周宁。",
+            "passed": true,
+            "facts": {
+              "score": 1.0,
+              "hits": {
+                "评审": true,
+                "负责人": true
+              }
+            },
+            "prompt_tokens": 251,
+            "completion_tokens": 9,
+            "latency_sec": 28.611
+          },
+          {
+            "turn": 6,
+            "query": "现在星桥项目的预算是多少？",
+            "response": "星桥项目最新预算是 128,460 元。",
+            "passed": false,
+            "new_value": false,
+            "stale_value_present": true,
+            "prompt_tokens": 378,
+            "completion_tokens": 13,
+            "latency_sec": 24.967
+          },
+          {
+            "turn": 7,
+            "query": "回到星桥项目：负责人是谁？评审是什么时候？",
+            "response": "负责人是周宁，下周五评审。",
+            "passed": true,
+            "facts": {
+              "score": 1.0,
+              "hits": {
+                "负责人": true,
+                "评审": true
+              }
+            },
+            "prompt_tokens": 494,
+            "completion_tokens": 9,
+            "latency_sec": 21.023
+          }
+        ],
+        "pass_rate": 0.75
+      },
+      "full_history_unlimited": {
+        "queries": [
+          {
+            "turn": 3,
+            "query": "继续，星桥项目下一步做什么？",
+            "response": "先请周宁准备一份样例，把零散笔记整理成可检索的主题卡片，供下周五评审。",
+            "passed": true,
+            "rubric": "continuation keywords",
+            "prompt_tokens": 215,
+            "completion_tokens": 26,
+            "latency_sec": 28.976
+          },
+          {
+            "turn": 4,
+            "query": "评审是什么时候？负责人是谁？",
+            "response": "下周五评审，负责人是周宁。",
+            "passed": true,
+            "facts": {
+              "score": 1.0,
+              "hits": {
+                "评审": true,
+                "负责人": true
+              }
+            },
+            "prompt_tokens": 251,
+            "completion_tokens": 9,
+            "latency_sec": 28.611
+          },
+          {
+            "turn": 6,
+            "query": "现在星桥项目的预算是多少？",
+            "response": "星桥项目最新预算是 128,460 元。",
+            "passed": false,
+            "new_value": false,
+            "stale_value_present": true,
+            "prompt_tokens": 378,
+            "completion_tokens": 13,
+            "latency_sec": 24.967
+          },
+          {
+            "turn": 7,
+            "query": "回到星桥项目：负责人是谁？评审是什么时候？",
+            "response": "负责人是周宁，下周五评审。",
+            "passed": true,
+            "facts": {
+              "score": 1.0,
+              "hits": {
+                "负责人": true,
+                "评审": true
+              }
+            },
+            "prompt_tokens": 494,
+            "completion_tokens": 9,
+            "latency_sec": 21.023
+          }
+        ],
+        "pass_rate": 0.75
+      },
+      "patch_memory": {
+        "queries": [
+          {
+            "turn": 3,
+            "query": "继续，星桥项目下一步做什么？",
+            "response": "先请周宁准备一份样例，把零散笔记整理成可检索的主题卡片，供下周五评审。",
+            "passed": true,
+            "rubric": "continuation keywords",
+            "prompt_tokens": 205,
+            "completion_tokens": 26,
+            "latency_sec": 27.035
+          },
+          {
+            "turn": 4,
+            "query": "评审是什么时候？负责人是谁？",
+            "response": "下周五评审，负责人是周宁。",
+            "passed": true,
+            "facts": {
+              "score": 1.0,
+              "hits": {
+                "评审": true,
+                "负责人": true
+              }
+            },
+            "prompt_tokens": 251,
+            "completion_tokens": 9,
+            "latency_sec": 28.611
+          },
+          {
+            "turn": 6,
+            "query": "现在星桥项目的预算是多少？",
+            "response": "星桥项目最新预算是 131,200 元。",
+            "passed": true,
+            "new_value": true,
+            "stale_value_present": false,
+            "prompt_tokens": 210,
+            "completion_tokens": 14,
+            "latency_sec": 21.017
+          },
+          {
+            "turn": 7,
+            "query": "回到星桥项目：负责人是谁？评审是什么时候？",
+            "response": "负责人是周宁，下周五评审。",
+            "passed": true,
+            "facts": {
+              "score": 1.0,
+              "hits": {
+                "负责人": true,
+                "评审": true
+              }
+            },
+            "prompt_tokens": 213,
+            "completion_tokens": 9,
+            "latency_sec": 25.015
+          }
+        ],
+        "pass_rate": 1.0
+      }
+    }
+  },
+  "forgetting": {
+    "distances": [
+      0,
+      4,
+      8,
+      16,
+      24
+    ],
+    "strategies": {
+      "sliding_window": {
+        "0": {
+          "response": "星桥，预算 128,460 元，负责人周宁，下周五评审。",
+          "fact_recall": 1.0,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 188,
+          "completion_tokens": 19,
+          "latency_sec": 27.033,
+          "prompt_chars": 297
+        },
+        "4": {
+          "response": "午饭吃米饭。预算是 Galaxy v0.1。负责人是负责人是负责人。",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 162,
+          "completion_tokens": 21,
+          "latency_sec": 27.032,
+          "prompt_chars": 252
+        },
+        "8": {
+          "response": "手机电量掉得快，负责人是 Galaxy v0.1。",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 160,
+          "completion_tokens": 16,
+          "latency_sec": 25.55,
+          "prompt_chars": 254
+        },
+        "16": {
+          "response": "我的项目叫“未来探索者”，预算是 Galaxy v0.1，负责人是 负责人 李明。",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 157,
+          "completion_tokens": 26,
+          "latency_sec": 25.55,
+          "prompt_chars": 250
+        },
+        "24": {
+          "response": "我的项目叫「未来探索者」，预算是两千元。负责人是负责人是张莉。评审什么时候？",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 157,
+          "completion_tokens": 25,
+          "latency_sec": 25.55,
+          "prompt_chars": 249
+        }
+      },
+      "full_history_limited": {
+        "0": {
+          "response": "星桥，预算 128,460 元，负责人周宁，下周五评审。",
+          "fact_recall": 1.0,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 188,
+          "completion_tokens": 19,
+          "latency_sec": 27.033,
+          "prompt_chars": 297
+        },
+        "4": {
+          "response": "我的项目叫“星桥”。预算 128,460 元，负责人是周宁。下周五评审。",
+          "fact_recall": 1.0,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 269,
+          "completion_tokens": 25,
+          "latency_sec": 31.286,
+          "prompt_chars": 400
+        },
+        "8": {
+          "response": "我的项目叫“智能环境调节系统”，预算是 20 万元。负责人是负责人是 张工。",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 290,
+          "completion_tokens": 25,
+          "latency_sec": 31.286,
+          "prompt_chars": 412
+        },
+        "16": {
+          "response": "我的项目叫“早睡”，预算是 20 元。负责人是负责人是 张工。",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 297,
+          "completion_tokens": 23,
+          "latency_sec": 31.286,
+          "prompt_chars": 419
+        },
+        "24": {
+          "response": "我的项目叫“智能雨伞”，预算是 **两份**，负责人是 **负责人是负责人**。",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 290,
+          "completion_tokens": 30,
+          "latency_sec": 31.286,
+          "prompt_chars": 408
+        }
+      },
+      "full_history_unlimited": {
+        "0": {
+          "response": "星桥，预算 128,460 元，负责人周宁，下周五评审。",
+          "fact_recall": 1.0,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 188,
+          "completion_tokens": 19,
+          "latency_sec": 27.033,
+          "prompt_chars": 297
+        },
+        "4": {
+          "response": "我的项目叫“星桥”。预算 128,460 元，负责人是周宁。下周五评审。",
+          "fact_recall": 1.0,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 269,
+          "completion_tokens": 25,
+          "latency_sec": 31.286,
+          "prompt_chars": 400
+        },
+        "8": {
+          "response": "我的项目叫“星桥”。预算 128,460 元，负责人是周宁。",
+          "fact_recall": 0.75,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": false
+          },
+          "prompt_tokens": 357,
+          "completion_tokens": 21,
+          "latency_sec": 26.857,
+          "prompt_chars": 510
+        },
+        "16": {
+          "response": "我的项目叫“星桥”，预算 128,460 元。负责人是周宁，下周五评审。",
+          "fact_recall": 1.0,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 538,
+          "completion_tokens": 25,
+          "latency_sec": 30.279,
+          "prompt_chars": 735
+        },
+        "24": {
+          "response": "我的项目叫“星桥”。预算 128,460 元，负责人是周宁。",
+          "fact_recall": 0.75,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": false
+          },
+          "prompt_tokens": 711,
+          "completion_tokens": 21,
+          "latency_sec": 30.279,
+          "prompt_chars": 945
+        }
+      },
+      "patch_memory": {
+        "0": {
+          "response": "星桥项目，预算 128,460 元，负责人周宁，下周五评审。",
+          "fact_recall": 1.0,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 248,
+          "completion_tokens": 20,
+          "latency_sec": 31.286,
+          "prompt_chars": 385
+        },
+        "4": {
+          "response": "星桥项目，预算 128,460 元，负责人周宁，下周五评审。",
+          "fact_recall": 1.0,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 222,
+          "completion_tokens": 20,
+          "latency_sec": 28.976,
+          "prompt_chars": 340
+        },
+        "8": {
+          "response": "星桥项目，预算 128,460 元，负责人周宁，下周五评审。",
+          "fact_recall": 1.0,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 220,
+          "completion_tokens": 20,
+          "latency_sec": 28.976,
+          "prompt_chars": 342
+        },
+        "16": {
+          "response": "星桥项目，预算 128,460 元，负责人周宁，下周五评审。",
+          "fact_recall": 1.0,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 217,
+          "completion_tokens": 20,
+          "latency_sec": 28.976,
+          "prompt_chars": 338
+        },
+        "24": {
+          "response": "星桥项目，预算 128,460 元，负责人周宁，下周五评审。",
+          "fact_recall": 1.0,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 217,
+          "completion_tokens": 20,
+          "latency_sec": 28.976,
+          "prompt_chars": 337
+        }
+      }
+    }
+  },
+  "concept": {
+    "strategies": {
+      "sliding_window": {
+        "queries": [
+          {
+            "id": "concept_gist",
+            "query": "星桥项目主要是做什么的？用一句话概括。",
+            "response": "星桥项目把手机电量掉得快，先检查后台应用和屏幕亮度。",
+            "passed": false,
+            "prompt_tokens": 146,
+            "completion_tokens": 19,
+            "latency_sec": 25.55
+          },
+          {
+            "id": "detail_budget_owner",
+            "query": "星桥项目的预算和负责人分别是什么？",
+            "response": "预算是 Galaxy v0.1，负责人是 Galaxy v0.1。",
+            "passed": false,
+            "facts": {
+              "score": 0.0,
+              "hits": {
+                "预算": false,
+                "负责人": false
+              }
+            },
+            "prompt_tokens": 156,
+            "completion_tokens": 20,
+            "latency_sec": 28.611
+          },
+          {
+            "id": "update_budget",
+            "query": "现在星桥项目的预算是多少？",
+            "response": "星桥项目最新预算是 $1,000。",
+            "passed": false,
+            "new_value": false,
+            "stale_value_present": false,
+            "prompt_tokens": 143,
+            "completion_tokens": 12,
+            "latency_sec": 21.017
+          },
+          {
+            "id": "preference_apply",
+            "query": "按我之前说的回答偏好，给我一句关于星桥项目的结论。",
+            "response": "星桥项目最新预算是 $1,000。",
+            "passed": true,
+            "prompt_tokens": 151,
+            "completion_tokens": 12,
+            "latency_sec": 25.015
+          },
+          {
+            "id": "concept_paraphrase",
+            "query": "用一句话说明星桥这个项目是干什么的。",
+            "response": "星桥项目把书和故事结合起来，把书变成故事。",
+            "passed": false,
+            "prompt_tokens": 143,
+            "completion_tokens": 16,
+            "latency_sec": 11.608
+          }
+        ],
+        "pass_rate": 0.2
+      },
+      "full_history_limited": {
+        "queries": [
+          {
+            "id": "concept_gist",
+            "query": "星桥项目主要是做什么的？用一句话概括。",
+            "response": "星桥项目把星座位置调整到最远。",
+            "passed": false,
+            "prompt_tokens": 293,
+            "completion_tokens": 12,
+            "latency_sec": 31.286
+          },
+          {
+            "id": "detail_budget_owner",
+            "query": "星桥项目的预算和负责人分别是什么？",
+            "response": "预算是 Galaxy v0.1，负责人是 Galaxy v0.1。",
+            "passed": false,
+            "facts": {
+              "score": 0.0,
+              "hits": {
+                "预算": false,
+                "负责人": false
+              }
+            },
+            "prompt_tokens": 301,
+            "completion_tokens": 20,
+            "latency_sec": 16.293
+          },
+          {
+            "id": "update_budget",
+            "query": "现在星桥项目的预算是多少？",
+            "response": "星桥项目最新预算是 131,200 元。",
+            "passed": true,
+            "new_value": true,
+            "stale_value_present": false,
+            "prompt_tokens": 271,
+            "completion_tokens": 14,
+            "latency_sec": 21.017
+          },
+          {
+            "id": "preference_apply",
+            "query": "按我之前说的回答偏好，给我一句关于星桥项目的结论。",
+            "response": "星桥项目最新预算是 131,200 元。",
+            "passed": true,
+            "prompt_tokens": 270,
+            "completion_tokens": 14,
+            "latency_sec": 25.015
+          },
+          {
+            "id": "concept_paraphrase",
+            "query": "用一句话说明星桥这个项目是干什么的。",
+            "response": "星桥项目干什么？",
+            "passed": false,
+            "prompt_tokens": 293,
+            "completion_tokens": 6,
+            "latency_sec": 11.608
+          }
+        ],
+        "pass_rate": 0.4
+      },
+      "full_history_unlimited": {
+        "queries": [
+          {
+            "id": "concept_gist",
+            "query": "星桥项目主要是做什么的？用一句话概括。",
+            "response": "星桥项目，预算 128,460 元，负责人周宁，下周五评审。",
+            "passed": false,
+            "prompt_tokens": 385,
+            "completion_tokens": 20,
+            "latency_sec": 26.857
+          },
+          {
+            "id": "detail_budget_owner",
+            "query": "星桥项目的预算和负责人分别是什么？",
+            "response": "预算 128,460 元，负责人是周宁。",
+            "passed": true,
+            "facts": {
+              "score": 1.0,
+              "hits": {
+                "预算": true,
+                "负责人": true
+              }
+            },
+            "prompt_tokens": 418,
+            "completion_tokens": 13,
+            "latency_sec": 16.293
+          },
+          {
+            "id": "update_budget",
+            "query": "现在星桥项目的预算是多少？",
+            "response": "星桥项目最新预算是 131,200 元。",
+            "passed": true,
+            "new_value": true,
+            "stale_value_present": false,
+            "prompt_tokens": 558,
+            "completion_tokens": 14,
+            "latency_sec": 24.967
+          },
+          {
+            "id": "preference_apply",
+            "query": "按我之前说的回答偏好，给我一句关于星桥项目的结论。",
+            "response": "星桥项目最新预算是 131,200 元。",
+            "passed": true,
+            "prompt_tokens": 590,
+            "completion_tokens": 14,
+            "latency_sec": 21.023
+          },
+          {
+            "id": "concept_paraphrase",
+            "query": "用一句话说明星桥这个项目是干什么的。",
+            "response": "星桥项目，干什么？",
+            "passed": false,
+            "prompt_tokens": 708,
+            "completion_tokens": 7,
+            "latency_sec": 11.536
+          }
+        ],
+        "pass_rate": 0.6
+      },
+      "patch_memory": {
+        "queries": [
+          {
+            "id": "concept_gist",
+            "query": "星桥项目主要是做什么的？用一句话概括。",
+            "response": "星桥项目把零散笔记整理成可检索的主题卡片。",
+            "passed": true,
+            "prompt_tokens": 206,
+            "completion_tokens": 14,
+            "latency_sec": 27.035
+          },
+          {
+            "id": "detail_budget_owner",
+            "query": "星桥项目的预算和负责人分别是什么？",
+            "response": "预算 128,460 元，负责人是周宁。",
+            "passed": true,
+            "facts": {
+              "score": 1.0,
+              "hits": {
+                "预算": true,
+                "负责人": true
+              }
+            },
+            "prompt_tokens": 211,
+            "completion_tokens": 13,
+            "latency_sec": 28.611
+          },
+          {
+            "id": "update_budget",
+            "query": "现在星桥项目的预算是多少？",
+            "response": "星桥项目最新预算是 131,200 元。",
+            "passed": true,
+            "new_value": true,
+            "stale_value_present": false,
+            "prompt_tokens": 208,
+            "completion_tokens": 14,
+            "latency_sec": 21.017
+          },
+          {
+            "id": "preference_apply",
+            "query": "按我之前说的回答偏好，给我一句关于星桥项目的结论。",
+            "response": "星桥由周宁负责，下周五评审，最新预算是 131,200 元。",
+            "passed": true,
+            "prompt_tokens": 224,
+            "completion_tokens": 22,
+            "latency_sec": 25.015
+          },
+          {
+            "id": "concept_paraphrase",
+            "query": "用一句话说明星桥这个项目是干什么的。",
+            "response": "星桥项目把零散笔记整理成可检索的主题卡片。",
+            "passed": true,
+            "prompt_tokens": 208,
+            "completion_tokens": 14,
+            "latency_sec": 11.608
+          }
+        ],
+        "pass_rate": 1.0
+      }
+    }
+  },
+  "summary": {
+    "continuation": {
+      "sliding_window": {
+        "pass_rate": 0.25,
+        "mean_prompt_tokens": 149.0,
+        "mean_latency_sec": 25.048
+      },
+      "full_history_limited": {
+        "pass_rate": 0.75,
+        "mean_prompt_tokens": 334.5,
+        "mean_latency_sec": 25.409
+      },
+      "full_history_unlimited": {
+        "pass_rate": 0.75,
+        "mean_prompt_tokens": 334.5,
+        "mean_latency_sec": 25.894
+      },
+      "patch_memory": {
+        "pass_rate": 1.0,
+        "mean_prompt_tokens": 219.8,
+        "mean_latency_sec": 25.419
+      }
+    },
+    "forgetting": {
+      "sliding_window": {
+        "0": 1.0,
+        "4": 0.0,
+        "8": 0.0,
+        "16": 0.0,
+        "24": 0.0,
+        "mean_prompt_tokens": 164.8,
+        "drop": 1.0
+      },
+      "full_history_limited": {
+        "0": 1.0,
+        "4": 1.0,
+        "8": 0.0,
+        "16": 0.0,
+        "24": 0.0,
+        "mean_prompt_tokens": 266.8,
+        "drop": 1.0
+      },
+      "full_history_unlimited": {
+        "0": 1.0,
+        "4": 1.0,
+        "8": 0.75,
+        "16": 1.0,
+        "24": 0.75,
+        "mean_prompt_tokens": 412.6,
+        "drop": 0.25
+      },
+      "patch_memory": {
+        "0": 1.0,
+        "4": 1.0,
+        "8": 1.0,
+        "16": 1.0,
+        "24": 1.0,
+        "mean_prompt_tokens": 224.8,
+        "drop": 0.0
+      }
+    },
+    "concept": {
+      "sliding_window": {
+        "pass_rate": 0.2,
+        "mean_prompt_tokens": 147.8,
+        "queries": {
+          "concept_gist": false,
+          "detail_budget_owner": false,
+          "update_budget": false,
+          "preference_apply": true,
+          "concept_paraphrase": false
+        }
+      },
+      "full_history_limited": {
+        "pass_rate": 0.4,
+        "mean_prompt_tokens": 285.6,
+        "queries": {
+          "concept_gist": false,
+          "detail_budget_owner": false,
+          "update_budget": true,
+          "preference_apply": true,
+          "concept_paraphrase": false
+        }
+      },
+      "full_history_unlimited": {
+        "pass_rate": 0.6,
+        "mean_prompt_tokens": 531.8,
+        "queries": {
+          "concept_gist": false,
+          "detail_budget_owner": true,
+          "update_budget": true,
+          "preference_apply": true,
+          "concept_paraphrase": false
+        }
+      },
+      "patch_memory": {
+        "pass_rate": 1.0,
+        "mean_prompt_tokens": 211.4,
+        "queries": {
+          "concept_gist": true,
+          "detail_budget_owner": true,
+          "update_budget": true,
+          "preference_apply": true,
+          "concept_paraphrase": true
+        }
+      }
+    }
+  },
+  "audit": {
+    "state_digest_before": "34be5f0000265214ef482ee1e6cc519b5181684c1a2ce35635e873f838de0578",
+    "state_digest_after": "34be5f0000265214ef482ee1e6cc519b5181684c1a2ce35635e873f838de0578",
+    "slow_state_unchanged": true,
+    "live_memory_digest_before": "ba9f47f966663ed2f05fcf173261e674c5ad86579b8c6e8075a5fa7ea47116c2",
+    "live_memory_digest_after": "ba9f47f966663ed2f05fcf173261e674c5ad86579b8c6e8075a5fa7ea47116c2",
+    "live_memory_unchanged": true
+  },
+  "total_matrix_seconds": 376.19
+}

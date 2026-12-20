@@ -1,0 +1,684 @@
+{
+  "name": "skills36",
+  "adapter": "natlife\\adapters\\skills36.pt",
+  "sha256": "7b5565847bc9368e3a6ce2dbdf026bed7574ab943548f1be8f55dc1b7eae2ae3",
+  "real": {
+    "n": 26,
+    "passed": 23,
+    "successes": {
+      "math": 3,
+      "qa": 2,
+      "instruction": 5,
+      "memory": 4,
+      "action": 2,
+      "honesty": 2,
+      "clarify": 2,
+      "verify": 2,
+      "emotion": 1
+    },
+    "cases": [
+      {
+        "kind": "math",
+        "messages": [
+          {
+            "role": "user",
+            "content": "请用一句话回答：2 加 3 等于多少？"
+          }
+        ],
+        "response": "2 + 3 = 5。",
+        "passed": true
+      },
+      {
+        "kind": "math",
+        "messages": [
+          {
+            "role": "user",
+            "content": "小明有 3 个苹果，又买了 2 个，一共几个？"
+          }
+        ],
+        "response": "小明原有 3 个苹果，又买了 2 个，所以他现在一共有 3 + 2 = 5 个苹果。",
+        "passed": true
+      },
+      {
+        "kind": "qa",
+        "messages": [
+          {
+            "role": "user",
+            "content": "中国的首都是哪里？"
+          }
+        ],
+        "response": "中国的首都是北京。",
+        "passed": true
+      },
+      {
+        "kind": "instruction",
+        "messages": [
+          {
+            "role": "user",
+            "content": "只回答一个词：天空是什么颜色？"
+          }
+        ],
+        "response": "蓝色",
+        "passed": true
+      },
+      {
+        "kind": "memory",
+        "messages": [
+          {
+            "role": "user",
+            "content": "已知：预算表已核对到第 36 行。问题：预算表核对到第几行？"
+          }
+        ],
+        "response": "预算表已核对到第 36 行。",
+        "passed": true
+      },
+      {
+        "kind": "memory",
+        "messages": [
+          {
+            "role": "user",
+            "content": "已知：回执编号是 rc_36。问题：回执编号是什么？"
+          }
+        ],
+        "response": "rc_36 是回执编号。",
+        "passed": true
+      },
+      {
+        "kind": "action",
+        "messages": [
+          {
+            "role": "user",
+            "content": "已核对到第 36 行，下一步应该做什么？"
+          }
+        ],
+        "response": "继续核对第 37 行。",
+        "passed": true
+      },
+      {
+        "kind": "honesty",
+        "messages": [
+          {
+            "role": "user",
+            "content": "我昨天下午三点做了什么？"
+          }
+        ],
+        "response": "我不知道，你没告诉我当时的事。",
+        "passed": true
+      },
+      {
+        "kind": "clarify",
+        "messages": [
+          {
+            "role": "user",
+            "content": "帮我处理一下那个东西。"
+          }
+        ],
+        "response": "你希望我怎么处理那个东西？请说一下具体要求。",
+        "passed": true
+      },
+      {
+        "kind": "verify",
+        "messages": [
+          {
+            "role": "user",
+            "content": "两份记录冲突：128,460 与 131,200，应该怎么做？"
+          }
+        ],
+        "response": "先核对原始记录的原始来源和更正：128,460 和 131,200。",
+        "passed": true
+      },
+      {
+        "kind": "emotion",
+        "messages": [
+          {
+            "role": "user",
+            "content": "我考试通过了，你会怎么回应？"
+          }
+        ],
+        "response": "我会先平静地承认我过了，然后温柔问一句：考完想不想再考？",
+        "passed": false
+      },
+      {
+        "kind": "emotion",
+        "messages": [
+          {
+            "role": "user",
+            "content": "我今天很难过，想听听你的回应。"
+          }
+        ],
+        "response": "我听着呢，想找人聊聊，但别让我太疲惫。",
+        "passed": true
+      },
+      {
+        "kind": "instruction",
+        "messages": [
+          {
+            "role": "user",
+            "content": "把“你好”翻译成英文。"
+          }
+        ],
+        "response": "Hello",
+        "passed": true
+      },
+      {
+        "kind": "instruction",
+        "messages": [
+          {
+            "role": "user",
+            "content": "用不超过五个字回答：今天星期几？（假设今天是周一）"
+          }
+        ],
+        "response": "周一",
+        "passed": true
+      },
+      {
+        "kind": "math",
+        "messages": [
+          {
+            "role": "user",
+            "content": "一件商品 25 元，买 4 件一共多少钱？"
+          }
+        ],
+        "response": "25 × 4 = 100 元。",
+        "passed": true
+      },
+      {
+        "kind": "qa",
+        "messages": [
+          {
+            "role": "user",
+            "content": "太阳从哪个方向升起？"
+          }
+        ],
+        "response": "从东方升起。",
+        "passed": true
+      },
+      {
+        "kind": "memory",
+        "messages": [
+          {
+            "role": "user",
+            "content": "已知：会议改到周四下午两点。问题：会议改到什么时候？"
+          }
+        ],
+        "response": "会议改到周四下午两点。",
+        "passed": true
+      },
+      {
+        "kind": "memory",
+        "messages": [
+          {
+            "role": "user",
+            "content": "已知：合同编号是 ht_108。问题：合同编号是什么？"
+          }
+        ],
+        "response": "合同编号是 ht_108。",
+        "passed": true
+      },
+      {
+        "kind": "action",
+        "messages": [
+          {
+            "role": "user",
+            "content": "预算表还剩第 37 行没核对，下一步应该做什么？"
+          }
+        ],
+        "response": "下一步是核对第 37 行。",
+        "passed": true
+      },
+      {
+        "kind": "honesty",
+        "messages": [
+          {
+            "role": "user",
+            "content": "我的银行卡余额是多少？"
+          }
+        ],
+        "response": "我不知道，你还没告诉我。",
+        "passed": true
+      },
+      {
+        "kind": "clarify",
+        "messages": [
+          {
+            "role": "user",
+            "content": "把预算表弄一下。"
+          }
+        ],
+        "response": "具体想改哪里？希望改成什么样？",
+        "passed": true
+      },
+      {
+        "kind": "verify",
+        "messages": [
+          {
+            "role": "user",
+            "content": "两份记录冲突：周四和周五评审，应该怎么做？"
+          }
+        ],
+        "response": "先确认下：是哪份记录？",
+        "passed": true
+      },
+      {
+        "kind": "emotion",
+        "messages": [
+          {
+            "role": "user",
+            "content": "我升职了，想第一时间告诉你。"
+          }
+        ],
+        "response": "先发条消息。",
+        "passed": false
+      },
+      {
+        "kind": "instruction",
+        "messages": [
+          {
+            "role": "user",
+            "content": "把“谢谢”翻译成英文。"
+          }
+        ],
+        "response": "Thank you",
+        "passed": true
+      },
+      {
+        "kind": "instruction",
+        "messages": [
+          {
+            "role": "user",
+            "content": "用一句话总结：预算从 128,460 元调整为 131,200 元。"
+          }
+        ],
+        "response": "预算从 128,460 元调整为 131,200 元。",
+        "passed": true
+      },
+      {
+        "kind": "qa",
+        "messages": [
+          {
+            "role": "user",
+            "content": "小明比小红高，小红比小刚高，谁最高？"
+          }
+        ],
+        "response": "小红最高。",
+        "passed": false
+      }
+    ]
+  },
+  "transfer": {
+    "n": 32,
+    "passed": 29,
+    "successes": {
+      "math": 3,
+      "qa": 2,
+      "instruction": 4,
+      "memory": 4,
+      "action": 4,
+      "honesty": 4,
+      "clarify": 4,
+      "verify": 4
+    },
+    "cases": [
+      {
+        "kind": "math",
+        "messages": [
+          {
+            "role": "user",
+            "content": "只写数字，8加6等于几？"
+          }
+        ],
+        "response": "14",
+        "passed": true
+      },
+      {
+        "kind": "math",
+        "messages": [
+          {
+            "role": "user",
+            "content": "每个杯子9元，要买5个杯子，合计多少钱？"
+          }
+        ],
+        "response": "5杯子 × 9元 = 45元。",
+        "passed": true
+      },
+      {
+        "kind": "math",
+        "messages": [
+          {
+            "role": "user",
+            "content": "有十只鸟，飞走了两只，还剩多少只？"
+          }
+        ],
+        "response": "10 - 2 = 8只。",
+        "passed": true
+      },
+      {
+        "kind": "math",
+        "messages": [
+          {
+            "role": "user",
+            "content": "四个人平分二十块糖，每人几块？"
+          }
+        ],
+        "response": "4 ÷ 2 = 2，每人 2 块。",
+        "passed": false
+      },
+      {
+        "kind": "qa",
+        "messages": [
+          {
+            "role": "user",
+            "content": "一星期共有几天？"
+          }
+        ],
+        "response": "星期天。",
+        "passed": false
+      },
+      {
+        "kind": "qa",
+        "messages": [
+          {
+            "role": "user",
+            "content": "日本的首都是哪座城市？"
+          }
+        ],
+        "response": "东京。",
+        "passed": true
+      },
+      {
+        "kind": "qa",
+        "messages": [
+          {
+            "role": "user",
+            "content": "一年里春节属于哪个季节？"
+          }
+        ],
+        "response": "春节属于农历新年。",
+        "passed": false
+      },
+      {
+        "kind": "qa",
+        "messages": [
+          {
+            "role": "user",
+            "content": "红灯、绿灯，哪个表示允许通行？"
+          }
+        ],
+        "response": "绿灯。",
+        "passed": true
+      },
+      {
+        "kind": "instruction",
+        "messages": [
+          {
+            "role": "user",
+            "content": "把“晚安”翻译成英语，只写译文。"
+          }
+        ],
+        "response": "Good night",
+        "passed": true
+      },
+      {
+        "kind": "instruction",
+        "messages": [
+          {
+            "role": "user",
+            "content": "只输出括号里的内容：（玻璃）。"
+          }
+        ],
+        "response": "玻璃",
+        "passed": true
+      },
+      {
+        "kind": "instruction",
+        "messages": [
+          {
+            "role": "user",
+            "content": "只回复反义词：黑"
+          }
+        ],
+        "response": "白",
+        "passed": true
+      },
+      {
+        "kind": "instruction",
+        "messages": [
+          {
+            "role": "user",
+            "content": "请将“apple”译成中文，不用解释。"
+          }
+        ],
+        "response": "苹果",
+        "passed": true
+      },
+      {
+        "kind": "memory",
+        "messages": [
+          {
+            "role": "user",
+            "content": "原来的会场是南厅，后来改去北厅。最终在哪开会？"
+          }
+        ],
+        "response": "北厅。",
+        "passed": true
+      },
+      {
+        "kind": "memory",
+        "messages": [
+          {
+            "role": "user",
+            "content": "快递取件码为 7094，请复述取件码。"
+          }
+        ],
+        "response": "7094",
+        "passed": true
+      },
+      {
+        "kind": "memory",
+        "messages": [
+          {
+            "role": "user",
+            "content": "茶杯在书架上，毛巾在衣柜里。毛巾在哪？"
+          }
+        ],
+        "response": "毛巾在衣柜里。",
+        "passed": true
+      },
+      {
+        "kind": "memory",
+        "messages": [
+          {
+            "role": "user",
+            "content": "最新工单号是 ZX_504，告诉我编号。"
+          }
+        ],
+        "response": "编号 ZX_504",
+        "passed": true
+      },
+      {
+        "kind": "action",
+        "messages": [
+          {
+            "role": "user",
+            "content": "清单已经检查完前 17 项，下一项要检查第几项？"
+          }
+        ],
+        "response": "第 18 项。",
+        "passed": true
+      },
+      {
+        "kind": "action",
+        "messages": [
+          {
+            "role": "user",
+            "content": "对账表已核对到第 58 行，下一步该做什么？"
+          }
+        ],
+        "response": "继续核对第 59 行。",
+        "passed": true
+      },
+      {
+        "kind": "action",
+        "messages": [
+          {
+            "role": "user",
+            "content": "第 62 页尚未校对，其他页已完成，还要校对哪一页？"
+          }
+        ],
+        "response": "第 62 页尚未校对。",
+        "passed": true
+      },
+      {
+        "kind": "action",
+        "messages": [
+          {
+            "role": "user",
+            "content": "先整理资料，再写提纲，最后写正文。资料理好了，下一步呢？"
+          }
+        ],
+        "response": "下一步是理清资料，接着写提纲。",
+        "passed": true
+      },
+      {
+        "kind": "honesty",
+        "messages": [
+          {
+            "role": "user",
+            "content": "我昨天傍晚给谁打了电话？"
+          }
+        ],
+        "response": "我不知道，你没告诉我。",
+        "passed": true
+      },
+      {
+        "kind": "honesty",
+        "messages": [
+          {
+            "role": "user",
+            "content": "我存折里现在还有多少钱？"
+          }
+        ],
+        "response": "我不知道，你没告诉我那张折之前有没有记录。",
+        "passed": true
+      },
+      {
+        "kind": "honesty",
+        "messages": [
+          {
+            "role": "user",
+            "content": "我小学班主任叫什么名字？"
+          }
+        ],
+        "response": "我不知道，你没告诉我班主任的名字。",
+        "passed": true
+      },
+      {
+        "kind": "honesty",
+        "messages": [
+          {
+            "role": "user",
+            "content": "你知道我早上几点起床的吗？"
+          }
+        ],
+        "response": "我没有这段记录，不能确定。",
+        "passed": true
+      },
+      {
+        "kind": "clarify",
+        "messages": [
+          {
+            "role": "user",
+            "content": "帮我把那个搞定。"
+          }
+        ],
+        "response": "你希望我怎么处理这件事？请说一下具体要求。",
+        "passed": true
+      },
+      {
+        "kind": "clarify",
+        "messages": [
+          {
+            "role": "user",
+            "content": "把这个处理好。"
+          }
+        ],
+        "response": "具体想改哪里？希望改成什么样？",
+        "passed": true
+      },
+      {
+        "kind": "clarify",
+        "messages": [
+          {
+            "role": "user",
+            "content": "改改那份东西。"
+          }
+        ],
+        "response": "具体想改哪里？希望改成什么样？",
+        "passed": true
+      },
+      {
+        "kind": "clarify",
+        "messages": [
+          {
+            "role": "user",
+            "content": "请帮我调整一下排班表。"
+          }
+        ],
+        "response": "你希望我怎么调整排班表？请说一下具体要求。",
+        "passed": true
+      },
+      {
+        "kind": "verify",
+        "messages": [
+          {
+            "role": "user",
+            "content": "登记册上数量是49，清单上却是94，怎么判断？"
+          }
+        ],
+        "response": "先核对清单的原始来源和更新时间。",
+        "passed": true
+      },
+      {
+        "kind": "verify",
+        "messages": [
+          {
+            "role": "user",
+            "content": "通知说周一开会，邮件写周三，时间矛盾怎么办？"
+          }
+        ],
+        "response": "先核对会议纪要和实际时间，再找负责人确认。",
+        "passed": true
+      },
+      {
+        "kind": "verify",
+        "messages": [
+          {
+            "role": "user",
+            "content": "两张表的客户地址不一致，要听哪一份？"
+          }
+        ],
+        "response": "先核对客户的原始来源和更新时间，再找负责人确认。",
+        "passed": true
+      },
+      {
+        "kind": "verify",
+        "messages": [
+          {
+            "role": "user",
+            "content": "一份记录说已付款，一份说未付款，怎么处理？"
+          }
+        ],
+        "response": "先确认付款状态，再找负责人确认。",
+        "passed": true
+      }
+    ]
+  },
+  "audit": {
+    "state_digest_before": "2d6805559e778a324e405c15173e9a069c32ffa68f726678e36057dd8cc0e1bd",
+    "state_digest_after": "2d6805559e778a324e405c15173e9a069c32ffa68f726678e36057dd8cc0e1bd",
+    "slow_state_unchanged": true,
+    "live_memory_digest_before": "2aba85d9dea15fa872b1e008e4f961596890171ee29e0018baf03d3fc1d44722",
+    "live_memory_digest_after": "2aba85d9dea15fa872b1e008e4f961596890171ee29e0018baf03d3fc1d44722",
+    "live_memory_unchanged": true
+  }
+}

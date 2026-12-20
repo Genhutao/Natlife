@@ -16,10 +16,22 @@ from natlife.gpu_check import rotation
 
 
 def test_splits():
+    from natlife.field_eval import CHECKS, PAIRS
+
     reserved = {c["prompt"] for c in CASES} | {c["query"] for c in PROBES}
     reserved.update(c[1] for c in NEW)
+    reserved.update(c[1] for c in CHECKS + PAIRS)
     reserved.update(c[2] for c in DIALOGUE)
-    for file in ("galaxy_mix.jsonl", "skills.jsonl", "social_practice.jsonl"):
+    for file in (
+        "galaxy_mix.jsonl",
+        "skills.jsonl",
+        "social_practice.jsonl",
+        "skills_practice.jsonl",
+        "skills_refine.jsonl",
+        "social_refine.jsonl",
+        "social_balance.jsonl",
+        "reasoning.jsonl",
+    ):
         rows = read(file)
         seen = set()
         for row in rows:
@@ -193,3 +205,112 @@ def test_no_automatic_acceptance_on_regression():
     assert not improved(before, after, 4)
     assert not improved(before, before, 4)
     assert not score("春节，是农历新年。", *NEW[6][2:])
+
+
+def test_output_and_observation_are_separate():
+    from natlife.autonomy import repeated
+
+    assert repeated("海，那座城市总在等待。", ["海，那座城市，总在等待。"])
+    assert not repeated("他走到海边。", ["书架上的相册。"])
+    assert Outcome("执行失败").observation == ""
+    assert Outcome("草稿", observation="执行失败").observation == "执行失败"
+
+
+def test_specialist_selection_preserves_user_messages():
+    from natlife.galaxy_runtime import Galaxy
+
+    for q, lane in [
+        ("我今天好紧张", "social"),
+        ("这是哪个项目？", "context"),
+        ("总共多少钱？", "skills"),
+    ]:
+        item = dict(role="user", content=q)
+        selected, prompt = Galaxy.prepare([item])
+        assert selected == lane and prompt[-1] == item
+    history = [dict(role="user", content="你扮演小猫"), dict(role="assistant", content="喵")]
+    assert Galaxy.prepare(history + [dict(role="user", content="吃点东西吧")])[0] == "social"
+
+
+def test_batched_runner_matches_native_when_available():
+    import os
+    import pytest
+
+    if not os.environ.get("FUSION_TEST_FROZEN"):
+        pytest.skip("enable checkpoint parity")
+    from natlife.batch_decode import client_for, greedy
+    from natlife.distill import messages_to_prompt_ids
+
+    fw = client_for(None, threads=3).fw
+    ids = [
+        messages_to_prompt_ids(fw.tokenizer, [dict(role="user", content=q)])
+        for q in ["你好", "我在写报告，需要一句简洁的话。", "旅行计划。" * 180 + "请总结。"]
+    ]
+    for prompt, answer in zip(ids, greedy(fw, ids, 6), strict=True):
+        assert answer == fw.generate(prompt, max_new_tokens=6).new_token_ids
+
+
+def test_live_chat_memory_update_and_role_exit(tmp_path):
+    from types import SimpleNamespace
+    from natlife.galaxy_runtime import Galaxy, PersonalChat
+
+    base = tmp_path / "skills.pt"
+    base.write_bytes(b"mock")
+
+    def prompt_view(msgs, **kwargs):
+        return SimpleNamespace(text=msgs[0]["content"])
+
+    galaxy = SimpleNamespace(adapters={"skills": base}, threads=2, chat=prompt_view)
+
+    async def exercise():
+        app = PersonalChat(galaxy, tmp_path)
+        app.scheduler = Scheduler(None, None, None, None)
+        app.remember("桃花", "桃花项目，预算200万元")
+        assert "200万元" in await app.ask("桃花项目预算呢？")
+        app.remember("桃花", "桃花项目，预算300万元")
+        updated = await app.ask("桃花项目最新预算呢？")
+        assert "300万元" in updated and "200万元" not in updated
+        app.memory.mem.store.close()
+
+    asyncio.run(exercise())
+    lane, prepared = Galaxy.prepare(
+        [
+            dict(role="user", content="扮演一只猫"),
+            dict(role="assistant", content="喵"),
+            dict(role="user", content="别演了，做回你自己"),
+        ]
+    )
+    assert lane == "social" and all("喵" not in m["content"] for m in prepared)
+
+
+def test_reject_missing_control_or_partial_regression():
+    assert not improved([dict(passed=False)] * 6, [dict(passed=True)] * 6, 5)
+    assert not improved(
+        [dict(passed=False)] * 5 + [dict(passed=True)],
+        [dict(passed=True)] * 3 + [dict(passed=False)] * 2 + [dict(passed=True)],
+        5,
+    )
+
+
+def test_local_worker_feedback_and_idle_sources():
+    from natlife.autonomy import GalaxyWork, State
+
+    async def run():
+        work = GalaxyWork(object(), object())
+        prompts = []
+
+        async def generate(client, query, temperature=0.0):
+            prompts.append(query)
+            return "潮水涌上沙滩。"
+
+        work.reply = generate
+        state = State("请写一段海边的故事")
+        ok = await work.act(state)
+        assert ok.observation == "已完成一项"
+        fail = await work.act(State(state.goal, outputs=(ok.text,)))
+        assert "执行失败" in fail.observation and len(prompts) == 3
+        await work.wander(())
+        assert state.goal in prompts[-1]
+        await work.wander(("联想",))
+        assert "自由联想" in prompts[-1] and list(work.idle_topics) == ["review", "imagine"]
+
+    asyncio.run(run())

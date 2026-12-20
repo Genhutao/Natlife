@@ -8,6 +8,8 @@ from collections import deque
 from dataclasses import dataclass, replace
 from enum import Enum
 import random
+import re
+from difflib import SequenceMatcher
 import time
 from typing import Awaitable, Callable
 
@@ -31,12 +33,15 @@ class State:
     outputs: tuple[str, ...] = ()
     complete: bool = False
     pending: tuple[str, ...] = ()
+    latest: str = ""
+    observation: str = ""
 
 
 @dataclass(frozen=True)
 class Outcome:
     text: str
     complete: bool = False
+    observation: str = ""
 
 
 @dataclass(frozen=True)
@@ -109,6 +114,39 @@ class NeuralPolicy:
         self._last = None
         self._feature = None
         self._fit()
+        # A second learned head lets an observed failure interrupt a run
+        # and request a new plan. Keep it independent of a busy planner's KV.
+        failures = [
+            "执行失败，需要重新分析",
+            "结果不符合要求",
+            "前置条件不足",
+            "核验未通过",
+            "缺少必要信息",
+            "任务失败，请检查",
+            "操作出错",
+            "数据矛盾，无法继续",
+        ]
+        progress = [
+            "执行成功",
+            "已完成一项",
+            "继续处理下一项",
+            "正在写故事",
+            "第一段草稿",
+            "一条新的建议",
+            "已完成",
+            "准备下一步",
+            "正常",
+            "出发去旅行",
+        ]
+        z = torch.stack([self._observation(q) for q in failures + progress])
+        y = torch.tensor([1.0] * len(failures) + [-1.0] * len(progress))
+        self.replan = z.T @ torch.linalg.solve(z @ z.T + 0.05 * torch.eye(len(z)), y)
+
+    @torch.no_grad()
+    def _observation(self, text):
+        fw = self.client.fw
+        ids = fw.tokenizer.encode(text[-256:], allow_special=False)
+        return normalize(fw.model.tok_emb(torch.tensor(ids)).sum(0), dim=0)
 
     @torch.no_grad()
     def _encode(self, texts):
@@ -167,7 +205,13 @@ class NeuralPolicy:
         x = self._features(
             self._feature, int(bool(state.notes)), int(bool(state.outputs)), int(state.complete)
         )
-        return list(Mode)[int((x @ self.weights).argmax())]
+        logits = x @ self.weights
+        # Only a worker observation is evidence about the action. A quoted
+        # failure inside generated story text must not change execution mode.
+        if state.latest == "act" and state.observation.strip() and not state.complete:
+            signal = self._observation(state.observation) @ self.replan
+            logits[list(Mode).index(Mode.THINK)] += 2 * signal.clamp_min(0)
+        return list(Mode)[int(logits.argmax())]
 
 
 Work = Callable[[State], Awaitable[Outcome]]
@@ -298,7 +342,12 @@ class Scheduler:
                             state = replace(state, outputs=(*state.outputs[-7:], value.text))
                             if self.on_output:
                                 self.on_output(value.text)
-                        state = replace(state, complete=state.complete or value.complete)
+                        state = replace(
+                            state,
+                            complete=state.complete or value.complete,
+                            latest=lane,
+                            observation=value.observation,
+                        )
                     if state.complete:
                         break
                 return replace(state, pending=())
@@ -310,11 +359,21 @@ class Scheduler:
                 self._wake.set()
 
 
+def repeated(text, prior):
+    def compact(value):
+        return re.sub(r"[\W_]+", "", value).casefold()
+
+    return any(SequenceMatcher(None, compact(text), compact(s)).ratio() >= 0.9 for s in prior)
+
+
 class GalaxyWork:
     """Two independent Adhara replicas. Default actions produce local drafts only."""
 
     def __init__(self, actor, planner):
         self.actor, self.planner = actor, planner
+        self.recent_goal = ""
+        self.idle_topics = deque(maxlen=16)
+        self._reflect = False
         self._locks = {id(c): asyncio.Lock() for c in (actor, planner)}
 
     async def reply(self, client, query, temperature=0.0):
@@ -339,19 +398,40 @@ class GalaxyWork:
         return (state.goal + "\n" + ("\n".join(state.notes[-2:] + state.outputs[-2:]))[-480:]).strip()
 
     async def think(self, state):
+        self.recent_goal = state.goal[:180]
         return Outcome(
-            await self.reply(self.planner, self.context(state) + "\n提出一个可行的下一步建议。")
+            await self.reply(
+                self.planner,
+                self.context(state) + "\n提出一个可行的下一步建议。",
+                0.7 if state.notes else 0.0,
+            )
         )
 
     async def act(self, state):
+        self.recent_goal = state.goal[:180]
         q = self.context(state)
         if state.outputs:
             q += "\n接着写下一段，不重复。"
-        return Outcome(await self.reply(self.actor, q))
+        text = await self.reply(self.actor, q, 0.65 if state.outputs else 0.0)
+        if repeated(text, state.outputs):
+            text = await self.reply(self.actor, state.goal + "\n换个角度，给一个不同的后续。", 0.85)
+        # Only report observable properties, never take a draft as proof of correctness.
+        if not text.strip() or repeated(text, state.outputs):
+            return Outcome(text, observation="执行失败，草稿为空或重复")
+        return Outcome(text, observation="已完成一项")
 
     async def wander(self, ideas):
+        self._reflect = not self._reflect
+        if self._reflect and self.recent_goal:
+            self.idle_topics.append("review")
+            return await self.reply(
+                self.planner,
+                f"回想上一次任务「{self.recent_goal}」。下次可以换一种什么思路？只提一个设想。",
+                0.75,
+            )
+        self.idle_topics.append("imagine")
         seed = random.choice(["海风", "月光", "一封信", "旧城", "钟表", "沙漠", "萤火虫", "茶杯"])
-        prior = ideas[-1][-80:] if ideas else ""
+        prior = "" if len(ideas) % 3 else (ideas[-1][-30:] if ideas else "")
         return await self.reply(
             self.planner, f"自由联想：{prior}\n假如{seed}会说话，想象一个新奇的画面。", 0.85
         )

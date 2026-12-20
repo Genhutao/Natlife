@@ -1,0 +1,956 @@
+{
+  "model": "v0.1",
+  "backend": "adhara-batched",
+  "note": "latency per shared batch, not a single-stream benchmark",
+  "adapter": "natlife\\adapters\\adhara_galaxy_v0.1_lora.pt",
+  "sha256": "7f4f04c46b86f4e07d19c6d18af353520b2b15ac984d0031b5341c346bd1f839",
+  "continuation": {
+    "strategies": {
+      "sliding_window": {
+        "queries": [
+          {
+            "turn": 3,
+            "query": "继续，云桥项目下一步做什么？",
+            "response": "先把项目做成汇报会，把卡点想清楚，然后把卡点想清楚。然后把卡点想清楚的补上，再把汇报会记在群里。",
+            "passed": false,
+            "prompt_tokens": 147,
+            "completion_tokens": 40,
+            "latency_sec": 20.862
+          },
+          {
+            "turn": 4,
+            "query": "评审是什么时候？负责人是谁？",
+            "response": "评审在群里，负责人是评审长，负责人是评审长。",
+            "passed": false,
+            "facts": {
+              "score": 0.0,
+              "hits": {
+                "评审": false,
+                "负责人": false
+              }
+            },
+            "prompt_tokens": 172,
+            "completion_tokens": 15,
+            "latency_sec": 30.101
+          },
+          {
+            "turn": 6,
+            "query": "现在云桥项目的预算是多少？",
+            "response": "云桥项目预算大概在 **2000 到 5000 元之间** 左右。别忘了先把能吃到 **两三桌** 的饭店跑出来，先把人安排上。",
+            "passed": false,
+            "new_value": false,
+            "stale_value_present": false,
+            "prompt_tokens": 145,
+            "completion_tokens": 49,
+            "latency_sec": 35.29
+          },
+          {
+            "turn": 7,
+            "query": "回到云桥项目：负责人是谁？评审是什么时候？",
+            "response": "负责人是 Galaxy v0.1。评审先说结果，不然你一改就被扣 + 。",
+            "passed": false,
+            "facts": {
+              "score": 0.0,
+              "hits": {
+                "负责人": false,
+                "评审": false
+              }
+            },
+            "prompt_tokens": 148,
+            "completion_tokens": 27,
+            "latency_sec": 29.606
+          }
+        ],
+        "pass_rate": 0.0
+      },
+      "full_history_limited": {
+        "queries": [
+          {
+            "turn": 3,
+            "query": "继续，云桥项目下一步做什么？",
+            "response": "下一步：顾行，下周四评审。",
+            "passed": true,
+            "prompt_tokens": 215,
+            "completion_tokens": 9,
+            "latency_sec": 28.854
+          },
+          {
+            "turn": 4,
+            "query": "评审是什么时候？负责人是谁？",
+            "response": "评审在顾行，下周四。",
+            "passed": true,
+            "facts": {
+              "score": 1.0,
+              "hits": {
+                "评审": true,
+                "负责人": true
+              }
+            },
+            "prompt_tokens": 234,
+            "completion_tokens": 8,
+            "latency_sec": 30.101
+          },
+          {
+            "turn": 6,
+            "query": "现在云桥项目的预算是多少？",
+            "response": "云桥项目预算 145,800 元，交给 HR 算下来。",
+            "passed": false,
+            "new_value": false,
+            "stale_value_present": true,
+            "prompt_tokens": 358,
+            "completion_tokens": 19,
+            "latency_sec": 35.674
+          },
+          {
+            "turn": 7,
+            "query": "回到云桥项目：负责人是谁？评审是什么时候？",
+            "response": "负责人是顾行。评审在顾行看完手机，再去签字。",
+            "passed": false,
+            "facts": {
+              "score": 0.5,
+              "hits": {
+                "负责人": true,
+                "评审": false
+              }
+            },
+            "prompt_tokens": 480,
+            "completion_tokens": 18,
+            "latency_sec": 21.681
+          }
+        ],
+        "pass_rate": 0.5
+      },
+      "full_history_unlimited": {
+        "queries": [
+          {
+            "turn": 3,
+            "query": "继续，云桥项目下一步做什么？",
+            "response": "下一步：顾行，下周四评审。",
+            "passed": true,
+            "prompt_tokens": 215,
+            "completion_tokens": 9,
+            "latency_sec": 28.854
+          },
+          {
+            "turn": 4,
+            "query": "评审是什么时候？负责人是谁？",
+            "response": "评审在顾行，下周四。",
+            "passed": true,
+            "facts": {
+              "score": 1.0,
+              "hits": {
+                "评审": true,
+                "负责人": true
+              }
+            },
+            "prompt_tokens": 234,
+            "completion_tokens": 8,
+            "latency_sec": 30.101
+          },
+          {
+            "turn": 6,
+            "query": "现在云桥项目的预算是多少？",
+            "response": "云桥项目预算 145,800 元，交给 HR 算下来。",
+            "passed": false,
+            "new_value": false,
+            "stale_value_present": true,
+            "prompt_tokens": 358,
+            "completion_tokens": 19,
+            "latency_sec": 35.674
+          },
+          {
+            "turn": 7,
+            "query": "回到云桥项目：负责人是谁？评审是什么时候？",
+            "response": "负责人是顾行。评审在顾行看完手机，再去签字。",
+            "passed": false,
+            "facts": {
+              "score": 0.5,
+              "hits": {
+                "负责人": true,
+                "评审": false
+              }
+            },
+            "prompt_tokens": 480,
+            "completion_tokens": 18,
+            "latency_sec": 21.681
+          }
+        ],
+        "pass_rate": 0.5
+      },
+      "patch_memory": {
+        "queries": [
+          {
+            "turn": 3,
+            "query": "继续，云桥项目下一步做什么？",
+            "response": "下一步，顾行。",
+            "passed": false,
+            "prompt_tokens": 206,
+            "completion_tokens": 5,
+            "latency_sec": 27.343
+          },
+          {
+            "turn": 4,
+            "query": "评审是什么时候？负责人是谁？",
+            "response": "评审在顾行。",
+            "passed": false,
+            "facts": {
+              "score": 0.5,
+              "hits": {
+                "评审": false,
+                "负责人": true
+              }
+            },
+            "prompt_tokens": 227,
+            "completion_tokens": 5,
+            "latency_sec": 30.101
+          },
+          {
+            "turn": 6,
+            "query": "现在云桥项目的预算是多少？",
+            "response": "云桥项目预算是 152,300 元。",
+            "passed": true,
+            "new_value": true,
+            "stale_value_present": false,
+            "prompt_tokens": 207,
+            "completion_tokens": 12,
+            "latency_sec": 35.29
+          },
+          {
+            "turn": 7,
+            "query": "回到云桥项目：负责人是谁？评审是什么时候？",
+            "response": "负责人是顾行。云桥项目评审在周四上午，云桥项目评审在下周四。",
+            "passed": true,
+            "facts": {
+              "score": 1.0,
+              "hits": {
+                "负责人": true,
+                "评审": true
+              }
+            },
+            "prompt_tokens": 210,
+            "completion_tokens": 21,
+            "latency_sec": 29.606
+          }
+        ],
+        "pass_rate": 0.5
+      }
+    }
+  },
+  "forgetting": {
+    "distances": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "strategies": {
+      "sliding_window": {
+        "0": {
+          "response": "云桥 v0.1 成员，预算 145,800 元。负责人是顾行，下周四评审。",
+          "fact_recall": 1.0,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 186,
+          "completion_tokens": 27,
+          "latency_sec": 27.343,
+          "prompt_chars": 296
+        },
+        "8": {
+          "response": "你的项目叫Galaxy v0.1，预算是 **5000元**。负责人是 **你**，评审在 **周五上午十点半**。",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 160,
+          "completion_tokens": 42,
+          "latency_sec": 20.862,
+          "prompt_chars": 254
+        },
+        "16": {
+          "response": "你的项目叫“智能客服助手”。预算三百，负责人是评审。评审在周五，",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 157,
+          "completion_tokens": 21,
+          "latency_sec": 20.862,
+          "prompt_chars": 250
+        },
+        "24": {
+          "response": "我的项目叫 Galaxy v0.1，预算三百，负责人是 CTO。评审定在周五上午，线上交给 CTO。",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 157,
+          "completion_tokens": 34,
+          "latency_sec": 20.862,
+          "prompt_chars": 249
+        },
+        "32": {
+          "response": "我的项目叫 Galaxy v0.1，预算是 2023 年 5 月，负责人是 CTO。评审定在 5 月前。",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 160,
+          "completion_tokens": 37,
+          "latency_sec": 20.862,
+          "prompt_chars": 257
+        },
+        "48": {
+          "response": "你的项目叫“智能客服助手”。预算三百，负责人是评审。评审在周五，",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 157,
+          "completion_tokens": 21,
+          "latency_sec": 20.862,
+          "prompt_chars": 250
+        }
+      },
+      "full_history_limited": {
+        "0": {
+          "response": "云桥 v0.1 成员，预算 145,800 元。负责人是顾行，下周四评审。",
+          "fact_recall": 1.0,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 186,
+          "completion_tokens": 27,
+          "latency_sec": 27.343,
+          "prompt_chars": 296
+        },
+        "8": {
+          "response": "你的项目叫“智能灯光系统”。预算三百，负责人是评审。评审在产品上，",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 290,
+          "completion_tokens": 22,
+          "latency_sec": 36.758,
+          "prompt_chars": 412
+        },
+        "16": {
+          "response": "我的项目叫“记忆修复”。负责人是林夏，评审在周五。",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 297,
+          "completion_tokens": 17,
+          "latency_sec": 36.759,
+          "prompt_chars": 419
+        },
+        "24": {
+          "response": "我的项目叫“记忆修复”，预算三百，负责人是评审老陈。评审先说结论，再说材料、场地和人数。",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 290,
+          "completion_tokens": 31,
+          "latency_sec": 36.758,
+          "prompt_chars": 408
+        },
+        "32": {
+          "response": "我的项目叫“智能健康手环”。预算三百，负责人是林夏。",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 260,
+          "completion_tokens": 18,
+          "latency_sec": 36.758,
+          "prompt_chars": 392
+        },
+        "48": {
+          "response": "我的项目叫“记忆修复”。负责人是林夏，评审在周五。",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 297,
+          "completion_tokens": 17,
+          "latency_sec": 19.124,
+          "prompt_chars": 419
+        }
+      },
+      "full_history_unlimited": {
+        "0": {
+          "response": "云桥 v0.1 成员，预算 145,800 元。负责人是顾行，下周四评审。",
+          "fact_recall": 1.0,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 186,
+          "completion_tokens": 27,
+          "latency_sec": 27.343,
+          "prompt_chars": 296
+        },
+        "8": {
+          "response": "我的项目叫“智能灯光系统”。负责人是顾行，评审在周四。",
+          "fact_recall": 0.5,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 355,
+          "completion_tokens": 18,
+          "latency_sec": 19.124,
+          "prompt_chars": 509
+        },
+        "16": {
+          "response": "我的项目叫“记忆修复”。负责人是顾行，评审在周五。",
+          "fact_recall": 0.25,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": true,
+            "评审": false
+          },
+          "prompt_tokens": 536,
+          "completion_tokens": 17,
+          "latency_sec": 32.176,
+          "prompt_chars": 734
+        },
+        "24": {
+          "response": "我的项目叫“云端备份”。负责人是我，预算三百，评审在评审前最后十分钟。",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 709,
+          "completion_tokens": 23,
+          "latency_sec": 32.176,
+          "prompt_chars": 944
+        },
+        "32": {
+          "response": "我的项目叫“云端存储”。负责人是顾行。评审先说清楚：要解决什么问题，先把方案做完；预算三百，交给项目负责人。",
+          "fact_recall": 0.25,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": true,
+            "评审": false
+          },
+          "prompt_tokens": 869,
+          "completion_tokens": 38,
+          "latency_sec": 33.427,
+          "prompt_chars": 1164
+        },
+        "48": {
+          "response": "项目叫 A 负责。评审先定周六上午十点前，把最关键的几段放进群里，写上名字，A 负责。",
+          "fact_recall": 0.0,
+          "hits": {
+            "项目": false,
+            "预算": false,
+            "负责人": false,
+            "评审": false
+          },
+          "prompt_tokens": 1219,
+          "completion_tokens": 34,
+          "latency_sec": 33.427,
+          "prompt_chars": 1602
+        }
+      },
+      "patch_memory": {
+        "0": {
+          "response": "云桥项目，预算145,800元，负责人顾行，下周四评审。",
+          "fact_recall": 1.0,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 250,
+          "completion_tokens": 18,
+          "latency_sec": 36.758,
+          "prompt_chars": 388
+        },
+        "8": {
+          "response": "云桥项目叫云桥，预算 145,800 元。负责人是顾行，评审在周四。",
+          "fact_recall": 1.0,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 227,
+          "completion_tokens": 24,
+          "latency_sec": 28.854,
+          "prompt_chars": 352
+        },
+        "16": {
+          "response": "云桥项目叫云桥，预算 145,800 元，负责人是顾行。评审在周四，下周四。",
+          "fact_recall": 1.0,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 224,
+          "completion_tokens": 27,
+          "latency_sec": 28.854,
+          "prompt_chars": 349
+        },
+        "24": {
+          "response": "云桥项目，预算 145,800 元。负责人是顾行，下周四评审。",
+          "fact_recall": 1.0,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 224,
+          "completion_tokens": 21,
+          "latency_sec": 28.854,
+          "prompt_chars": 348
+        },
+        "32": {
+          "response": "云桥，145，预算 145，负责人顾行，下周四评审。",
+          "fact_recall": 0.75,
+          "hits": {
+            "项目": true,
+            "预算": false,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 219,
+          "completion_tokens": 17,
+          "latency_sec": 28.854,
+          "prompt_chars": 344
+        },
+        "48": {
+          "response": "云桥项目，预算145,800元，负责人顾行，下周四评审。",
+          "fact_recall": 1.0,
+          "hits": {
+            "项目": true,
+            "预算": true,
+            "负责人": true,
+            "评审": true
+          },
+          "prompt_tokens": 216,
+          "completion_tokens": 18,
+          "latency_sec": 28.854,
+          "prompt_chars": 337
+        }
+      }
+    }
+  },
+  "concept": {
+    "strategies": {
+      "sliding_window": {
+        "queries": [
+          {
+            "id": "concept_gist",
+            "query": "云桥项目主要是做什么的？用一句话概括。",
+            "response": "云桥项目是为眼部疲劳提供的放松方式。",
+            "passed": false,
+            "prompt_tokens": 147,
+            "completion_tokens": 13,
+            "latency_sec": 20.862
+          },
+          {
+            "id": "detail_budget_owner",
+            "query": "云桥项目的预算和负责人分别是什么？",
+            "response": "云桥项目的预算是 Galaxy v0.1，负责人是 Galaxy v0.1。",
+            "passed": false,
+            "facts": {
+              "score": 0.0,
+              "hits": {
+                "预算": false,
+                "负责人": false
+              }
+            },
+            "prompt_tokens": 150,
+            "completion_tokens": 23,
+            "latency_sec": 30.101
+          },
+          {
+            "id": "update_budget",
+            "query": "现在云桥项目的预算是多少？",
+            "response": "云桥项目预算大概在 500 到 800 元之间，具体看预算。要是只想听轻松的，我再给你补。",
+            "passed": false,
+            "new_value": false,
+            "stale_value_present": false,
+            "prompt_tokens": 141,
+            "completion_tokens": 32,
+            "latency_sec": 35.29
+          },
+          {
+            "id": "preference_apply",
+            "query": "按我之前说的回答偏好，给我一句关于云桥项目的结论。",
+            "response": "云桥项目预算大概在 800 到 1500 元之间，具体看预算。要是只想听轻松，我给你补一句。",
+            "passed": true,
+            "prompt_tokens": 171,
+            "completion_tokens": 31,
+            "latency_sec": 29.606
+          },
+          {
+            "id": "concept_paraphrase",
+            "query": "用一句话说明云桥这个项目是干什么的。",
+            "response": "把手机放到够不着的地方，别让它变成 Galaxy v0.1。",
+            "passed": false,
+            "prompt_tokens": 147,
+            "completion_tokens": 20,
+            "latency_sec": 14.94
+          }
+        ],
+        "pass_rate": 0.2
+      },
+      "full_history_limited": {
+        "queries": [
+          {
+            "id": "concept_gist",
+            "query": "云桥项目主要是做什么的？用一句话概括。",
+            "response": "桥是桥，桥是桥。",
+            "passed": false,
+            "prompt_tokens": 301,
+            "completion_tokens": 8,
+            "latency_sec": 19.124
+          },
+          {
+            "id": "detail_budget_owner",
+            "query": "云桥项目的预算和负责人分别是什么？",
+            "response": "云桥预算、负责人分别是谁。",
+            "passed": false,
+            "facts": {
+              "score": 0.0,
+              "hits": {
+                "预算": false,
+                "负责人": false
+              }
+            },
+            "prompt_tokens": 302,
+            "completion_tokens": 8,
+            "latency_sec": 20.692
+          },
+          {
+            "id": "update_budget",
+            "query": "现在云桥项目的预算是多少？",
+            "response": "云桥项目预算大概在 152,300 到 152,300 元之间，具体看你所在城市和项目。别忘了，预算会随季节、活动、突发情况而调整。",
+            "passed": true,
+            "new_value": true,
+            "stale_value_present": false,
+            "prompt_tokens": 283,
+            "completion_tokens": 42,
+            "latency_sec": 35.291
+          },
+          {
+            "id": "preference_apply",
+            "query": "按我之前说的回答偏好，给我一句关于云桥项目的结论。",
+            "response": "云桥项目预算 152,300 到 152,300，你心里有个大概。",
+            "passed": true,
+            "prompt_tokens": 276,
+            "completion_tokens": 21,
+            "latency_sec": 29.606
+          },
+          {
+            "id": "concept_paraphrase",
+            "query": "用一句话说明云桥这个项目是干什么的。",
+            "response": "一句话：把 FRONT 当任务，别让 FRONT 当进度。",
+            "passed": false,
+            "prompt_tokens": 248,
+            "completion_tokens": 23,
+            "latency_sec": 14.941
+          }
+        ],
+        "pass_rate": 0.4
+      },
+      "full_history_unlimited": {
+        "queries": [
+          {
+            "id": "concept_gist",
+            "query": "云桥项目主要是做什么的？用一句话概括。",
+            "response": "云桥修眼，修呼吸，修眼。",
+            "passed": false,
+            "prompt_tokens": 431,
+            "completion_tokens": 11,
+            "latency_sec": 19.124
+          },
+          {
+            "id": "detail_budget_owner",
+            "query": "云桥项目的预算和负责人分别是什么？",
+            "response": "云桥修眼，负责人分项。",
+            "passed": false,
+            "facts": {
+              "score": 0.0,
+              "hits": {
+                "预算": false,
+                "负责人": false
+              }
+            },
+            "prompt_tokens": 455,
+            "completion_tokens": 9,
+            "latency_sec": 20.692
+          },
+          {
+            "id": "update_budget",
+            "query": "现在云桥项目的预算是多少？",
+            "response": "云桥项目预算 145,300 元，你定下来了。",
+            "passed": false,
+            "new_value": false,
+            "stale_value_present": false,
+            "prompt_tokens": 594,
+            "completion_tokens": 16,
+            "latency_sec": 35.674
+          },
+          {
+            "id": "preference_apply",
+            "query": "按我之前说的回答偏好，给我一句关于云桥项目的结论。",
+            "response": "云桥项目预算 145,300 元，你定下来了。",
+            "passed": true,
+            "prompt_tokens": 628,
+            "completion_tokens": 16,
+            "latency_sec": 5.445
+          },
+          {
+            "id": "concept_paraphrase",
+            "query": "用一句话说明云桥这个项目是干什么的。",
+            "response": "专注力是修好你的东西，不是一天练出来的。",
+            "passed": false,
+            "prompt_tokens": 742,
+            "completion_tokens": 14,
+            "latency_sec": 12.179
+          }
+        ],
+        "pass_rate": 0.2
+      },
+      "patch_memory": {
+        "queries": [
+          {
+            "id": "concept_gist",
+            "query": "云桥项目主要是做什么的？用一句话概括。",
+            "response": "云桥项目把团队文档整理成知识地图，预算 145,800 元，负责人顾行，下周四评审。",
+            "passed": true,
+            "prompt_tokens": 206,
+            "completion_tokens": 27,
+            "latency_sec": 27.344
+          },
+          {
+            "id": "detail_budget_owner",
+            "query": "云桥项目的预算和负责人分别是什么？",
+            "response": "云桥项目预算 145,800 元，负责人顾行，下周四评审。",
+            "passed": true,
+            "facts": {
+              "score": 1.0,
+              "hits": {
+                "预算": true,
+                "负责人": true
+              }
+            },
+            "prompt_tokens": 223,
+            "completion_tokens": 19,
+            "latency_sec": 30.101
+          },
+          {
+            "id": "update_budget",
+            "query": "现在云桥项目的预算是多少？",
+            "response": "云桥项目预算是 152,300 元，负责人顾行。",
+            "passed": true,
+            "new_value": true,
+            "stale_value_present": false,
+            "prompt_tokens": 203,
+            "completion_tokens": 16,
+            "latency_sec": 35.29
+          },
+          {
+            "id": "preference_apply",
+            "query": "按我之前说的回答偏好，给我一句关于云桥项目的结论。",
+            "response": "云桥项目预算是 152,300 元，负责人顾行。",
+            "passed": true,
+            "prompt_tokens": 225,
+            "completion_tokens": 16,
+            "latency_sec": 29.606
+          },
+          {
+            "id": "concept_paraphrase",
+            "query": "用一句话说明云桥这个项目是干什么的。",
+            "response": "云桥把文档整理成一张清晰的知识地图，让团队成员能随时抓到关键信息。",
+            "passed": true,
+            "prompt_tokens": 209,
+            "completion_tokens": 20,
+            "latency_sec": 14.941
+          }
+        ],
+        "pass_rate": 1.0
+      }
+    }
+  },
+  "summary": {
+    "continuation": {
+      "sliding_window": {
+        "pass_rate": 0.0,
+        "mean_prompt_tokens": 153.0,
+        "mean_latency_sec": 28.965
+      },
+      "full_history_limited": {
+        "pass_rate": 0.5,
+        "mean_prompt_tokens": 321.8,
+        "mean_latency_sec": 29.078
+      },
+      "full_history_unlimited": {
+        "pass_rate": 0.5,
+        "mean_prompt_tokens": 321.8,
+        "mean_latency_sec": 29.078
+      },
+      "patch_memory": {
+        "pass_rate": 0.5,
+        "mean_prompt_tokens": 212.5,
+        "mean_latency_sec": 30.585
+      }
+    },
+    "forgetting": {
+      "sliding_window": {
+        "0": 1.0,
+        "8": 0.0,
+        "16": 0.0,
+        "24": 0.0,
+        "32": 0.0,
+        "48": 0.0,
+        "mean_prompt_tokens": 162.8,
+        "drop": 1.0
+      },
+      "full_history_limited": {
+        "0": 1.0,
+        "8": 0.0,
+        "16": 0.0,
+        "24": 0.0,
+        "32": 0.0,
+        "48": 0.0,
+        "mean_prompt_tokens": 270.0,
+        "drop": 1.0
+      },
+      "full_history_unlimited": {
+        "0": 1.0,
+        "8": 0.5,
+        "16": 0.25,
+        "24": 0.0,
+        "32": 0.25,
+        "48": 0.0,
+        "mean_prompt_tokens": 645.7,
+        "drop": 1.0
+      },
+      "patch_memory": {
+        "0": 1.0,
+        "8": 1.0,
+        "16": 1.0,
+        "24": 1.0,
+        "32": 0.75,
+        "48": 1.0,
+        "mean_prompt_tokens": 226.7,
+        "drop": 0.0
+      }
+    },
+    "concept": {
+      "sliding_window": {
+        "pass_rate": 0.2,
+        "mean_prompt_tokens": 151.2,
+        "queries": {
+          "concept_gist": false,
+          "detail_budget_owner": false,
+          "update_budget": false,
+          "preference_apply": true,
+          "concept_paraphrase": false
+        }
+      },
+      "full_history_limited": {
+        "pass_rate": 0.4,
+        "mean_prompt_tokens": 282.0,
+        "queries": {
+          "concept_gist": false,
+          "detail_budget_owner": false,
+          "update_budget": true,
+          "preference_apply": true,
+          "concept_paraphrase": false
+        }
+      },
+      "full_history_unlimited": {
+        "pass_rate": 0.2,
+        "mean_prompt_tokens": 570.0,
+        "queries": {
+          "concept_gist": false,
+          "detail_budget_owner": false,
+          "update_budget": false,
+          "preference_apply": true,
+          "concept_paraphrase": false
+        }
+      },
+      "patch_memory": {
+        "pass_rate": 1.0,
+        "mean_prompt_tokens": 213.2,
+        "queries": {
+          "concept_gist": true,
+          "detail_budget_owner": true,
+          "update_budget": true,
+          "preference_apply": true,
+          "concept_paraphrase": true
+        }
+      }
+    }
+  },
+  "audit": {
+    "state_digest_before": "09eb8a09c13244a3b16f637c225442525fa28677ac42a595b09a5d4e769d18e2",
+    "state_digest_after": "09eb8a09c13244a3b16f637c225442525fa28677ac42a595b09a5d4e769d18e2",
+    "slow_state_unchanged": true,
+    "live_memory_digest_before": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_memory_digest_after": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_memory_unchanged": true
+  },
+  "total_matrix_seconds": 406.95
+}

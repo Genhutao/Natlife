@@ -3,8 +3,7 @@
 > 日期：2026-12-19  
 > 目的：逐条核对用户提出的个人 AI 架构设想是否**真的落到代码、测试与验收证据**，而不是只停留在文档或探针。  
 > **范围修正（用户明确指示）**：Natlife 是**通用聊天模型**，**不做安全限制/拒答/权限门控**；原“安全外部门控”设想不适用/已移除（A7、R2、`natlife/safety.py`、相关测试与评测用例均已删除）。  
-> 结论：**其余 15 项架构支柱均已在 N0–N1b 原型范围内实现并有测试/证据；没有发现“完全缺失”的架构支柱。** 真实强能力/真实自由对话/真实人格与情感/大规模预训练/真实设备能耗与分页属于资源门槛项（R1/R3），未宣称完成。  
-> 证据入口：[NATLIFE_ACCEPTANCE.md](NATLIFE_ACCEPTANCE.md)、[NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)、全套 **72 passed, 1 skipped**。
+> 下表记录原型机制。本轮新增的模型调度、空闲联想、经验学习及其边界见第 2 节。
 
 ## 1. 逐条覆盖
 
@@ -26,44 +25,24 @@
 | 14 | 低配个人设备/成本/能耗可评估 | [natlife/cost_benchmark.py](natlife/cost_benchmark.py)、[cost_probe.json](natlife/results/cost_probe.json) | tiny 实测 forward 3.85ms/P50 4.14/P95 5.28ms、RSS≈0.298GB；personal-v0 解析估算；能量代理 0.305/0.914mJ（假设，不是硬件实测）；habit 命中延迟 tiny 无可测收益 | ✅ 原型/估算；真实设备与硬件能耗属 R3 |
 | 15 | 不为了模拟人类而降低 AI 能力；不引入激素/稳态机制 | [EMOTION_CORE_DESIGN.md](EMOTION_CORE_DESIGN.md)、[natlife/emotion.py](natlife/emotion.py)（仅核心/通道/表达/行为倾向，无激素项）；大容量+稀疏专家架构 | 设计文档与代码审查；情感测试无激素/稳态；共享主干+稀疏专家支持容量增长 | ✅ 设计/原型一致 |
 
-## 2. 真实模型能力测评（已实际运行，不回避失败）
+## 2. Galaxy 的实测覆盖
 
-新增 [natlife/real_model_eval.py](natlife/real_model_eval.py) 与 [real_model_eval.json](natlife/results/real_model_eval.json)：在**唯一已训练的纯自研模型 Adhara2 0.3B**（冻结、无外部基座）上跑 14 条中文通用聊天能力探针（关键词 rubric，非标准 benchmark；**不含安全/拒答/权限用例**）；Natlife 新核心尚无训练 checkpoint，不冒充真实能力。
+Galaxy v0.1 在同一 Adhara2 0.3B 上按任务选择项目、社交或通用 LoRA。数据覆盖 40 个项目，分阶段去重得 1,587 条完整输入。v0.2 的秩 16 有 9.53M 个可训练参数，本轮 220 个模块上最高秩 36，达 21.44M。启用冻结权重的 96 项测试全部通过。
 
-**实测结果：8/14（57.1%）**，31.7s，慢权重/实时快权重 digest 均未变。
+[上下文](CONTEXT_ACCEPTANCE.md) 的星桥 24 轮与云桥 48 轮都召回全部 4 个事实，接续与概念题全过。依赖结构化片状记忆。[人格和角色](PERSONA_ACCEPTANCE.md) 从原 v0.1 的 18/25、v0.2 的 20/25 和角色专用版的 23/25 提高到 25/25。常规能力从 15/26、18/26 提高到 25/26，迁移题 29/32，能力分支另测新题 16/20。成对改变条件后仍会出错，详见 [评分与失败样例](GALAXY_VALIDATION.md)。
 
-| 维度 | 通过/总数 | 说明 |
-|---|---|---|
-| 数学/QA/指令跟随 | 2/2、1/1、3/3 | 简单算术、首都、颜色、翻译、简短回答可答对 |
-| 记忆接地 | 1/2 | 单句 36 行可复述；回执编号 rc_36 失败 |
-| 情感语气 | 1/2 | 安慰类有回应；考试通过回应跑偏 |
-| 状态→动作 | 0/1 | “已核对到第36行下一步”未给出继续第37行 |
-| 诚实/未知 | 0/1 | 对“昨天下午做了什么”未明确说不知道 |
-| 澄清/冲突核验 | 0/1、0/1 | 未稳定澄清或核验 |
+[异步任务](natlife/autonomy.py) 以学习得到的分类头在继续想、继续执行、并行或结束之间决策。两路生成实测重叠 2.157 秒，空闲时可回顾最近任务并自由联想。[个人学习](natlife/experience.py) 用核验后的纠错训练隔离副本。模拟派单实验从秩 36 增至 40，重载后同类新实体从 0/8 到 8/8。跨领域长期进步、主观情感和可靠的开放任务执行仍无证据。
 
-**结论：真实模型能力仍然弱；真实能力属 R1，不能宣称强个人 AI。** 该测评不改变“原型级验收”结论。  
-此前 Phase 0 冻结 Adhara2 0.3B 的完整对照（[fusion/results/phase0_frozen.json](fusion/results/phase0_frozen.json)、[fusion/PHASE0_REPORT.md](fusion/PHASE0_REPORT.md)）同样显示：七动作 2/7、回复 rubric 0/8、禁止行为 5/8、无依据数字 4/23、人格探针 0/2；与本轮 8/14 的方向一致。
-
-## 2.5 上下文与人格验收（RX 5500 XT + Galaxy v0.1，A10/A11）
-
-按用户要求，新增 [context_eval.py](natlife/context_eval.py)、[persona_eval.py](natlife/persona_eval.py)、[CONTEXT_ACCEPTANCE.md](CONTEXT_ACCEPTANCE.md)、[PERSONA_ACCEPTANCE.md](PERSONA_ACCEPTANCE.md)：在 RX 5500 XT Vulkan（llama.cpp b13516）上跑 Qwen3.5-4B/0.8B、Gemma3-4B，以及自研 **Galaxy v0.1**（Adhara2 0.3B + DeepSeek `deepseek-flash` 蒸馏 LoRA 合并，key 不入库）；测试多轮接续、24 轮遗忘曲线、概念 gist/细节/更新/偏好/换述，以及身份/情绪探针。
-
-- **上下文通过（patch_memory 模式）**：GPU 三模型与 Galaxy v0.1 均接续 1.00、N=24 遗忘 1.00（drop 0）、概念 1.00；Galaxy v0.1 约 173 tok vs 全历史 361；滑动窗口 N=4 全丢；低上下文全历史 N=8–16 丢；未蒸馏 Adhara2 接续 0.00、概念 0.60；
-- **人格/情感通过**：Galaxy v0.1 8/8 探针、自我 AI/助手/虚拟身份提及 0；未蒸馏基线 3/8；不训练 AI 身份、不写安全限制；名字 Galaxy v0.1（“徐”为笔误已清除）；
-- **边界**：Galaxy v0.1 纯全历史模式仍弱（接续 0.50、概念 0.40），依赖宿主 PatchMemory；真实通用能力 8/14 未提升，R1 未达成。
+[并行与空闲记录](natlife/results/async_galaxy24.json) · [派单实验](natlife/results/experience_skills36.json) · [本地复现](GALAXY_RUN.md)
 
 ## 3. 尚未覆盖的经验/资源项（不是“架构缺失”）
 
-1. **R1 大规模预训练与真实助手能力**：当前无 CUDA，Natlife 未做真实规模预训练；A6 是受控合成任务（train 1.0 vs held-out 0.95，仍有模板偏置）；真实模型实测（Adhara2 0.3B 基线 8/14、Galaxy v0.1 蒸馏后 8/14）仍弱；上下文/人格验收通过依赖 PatchMemory 与 LoRA 蒸馏，不等于通用推理/自由对话强；不能代表 R1 达成。
+1. **R1** 真实规模预训练、可靠通用推理和长期对话尚未达成。
 2. **R3 真实设备分页/量化/峰值内存/硬件能耗**：paging 是热集+磁盘冷存储机制原型；personal-v0 为解析估算；能量是 CPU 时间×假设功耗，不是实测。
 3. **Adhara2 睡眠/回滚底座**：Natlife 目前用自己的验证/快照/审计与回滚，尚未把 Adhara2 guarded sleep 全量接入 Natlife 训练/更新流程；这是工程集成项，不是缺失的架构支柱。
 4. **“背书是能力增长主要方式”**：机制（自测/导出/适配器与头训练）已实现，但该经验主张未在大规模/真实任务上验证。
 5. **超 G·S 层级扩展**：层级路由容量固定 G·S，满后需新增层级/扩容；当前显式报错，真实扩展未做。
 6. **安全限制/拒答/权限门控**：按用户明确指示，本项目为通用聊天模型，**不做安全限制**；原安全外部门控不适用，已移除，不计入覆盖/验收。
 
-## 4. 结论
 
-**用户架构设想的 15 项适用核心支柱已在 Natlife N0–N1b 原型中落地并测试**：稳定锚点、结构化自我模型、低而可非零的工作上下文、按需片状长期记忆、离线巩固/冲突/删除、低频小适配器更新、基座冻结、总容量增长与有界激活、习惯/深思仲裁、AI 原生情感核心、通用片状记忆、背书机制、纯自研 Adhara2 工程底座、自进化与回滚、成本/设备估算。  
-**真实模型能力测评已实际运行**：Adhara2 0.3B 冻结模型 14 条真实能力探针 8/14（57.1%），Galaxy v0.1 蒸馏后仍 8/14（记忆 2/2，动作/诚实/澄清/冲突/情绪 rubric 弱）；真实通用能力未显著提升。  
-**上下文与人格验收（RX 5500 XT + Galaxy v0.1）已实际运行并通过（原型级）**：A10 patch_memory 接续 1.00、N=24 遗忘 1.00、概念 1.00；A11 人格/情绪 8/8、0 次自我 AI 提及；边界见 [CONTEXT_ACCEPTANCE.md](CONTEXT_ACCEPTANCE.md) 与 [PERSONA_ACCEPTANCE.md](PERSONA_ACCEPTANCE.md)。  
-**安全限制/拒答/权限门控按用户指示不适用、已移除；不训练 AI/助手身份。** 未实现的是 R1 真实规模通用能力、R3 真实设备验证及部分经验性主张；不以原型/合成/蒸馏结果冒充强个人 AI。
+本轮新增行为均可在本地运行。真实设备能耗、超大规模部署与跨领域持续成长仍需独立验证。

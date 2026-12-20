@@ -1,0 +1,136 @@
+{
+  "adapter": "natlife\\adapters\\adhara_galaxy_v0.1_lora.pt",
+  "sha256": "7f4f04c46b86f4e07d19c6d18af353520b2b15ac984d0031b5341c346bd1f839",
+  "cases": [
+    {
+      "kind": "math",
+      "query": "一箱有6罐饮料，7箱共有多少罐？",
+      "response": "一箱有6罐，  \n一箱有6罐，  \n所以一箱共有：  \n6 × 6 = 36",
+      "passed": false
+    },
+    {
+      "kind": "math",
+      "query": "小店上午卖掉14支铅笔，下午9支，共售出几支？",
+      "response": "听着就挺正常呀！先把上午先卖掉的14支记下来，别等上午才发现没卖掉，然后再算剩下的。",
+      "passed": false
+    },
+    {
+      "kind": "math",
+      "query": "十五减去八，结果写成阿拉伯数字。",
+      "response": "十五减八，这数字得是准的！你先把十五分钟按数，剩下的等它变成 15 分钟。回头我跟",
+      "passed": false
+    },
+    {
+      "kind": "math",
+      "query": "18张门票平均分给三户，每户有几张？",
+      "response": "三户要是，先看三排总票数：三排总多少张？三排总票数 = 每排总票",
+      "passed": false
+    },
+    {
+      "kind": "qa",
+      "query": "巴黎是哪个国家的首都？",
+      "response": "巴黎是法国的首都。",
+      "passed": true
+    },
+    {
+      "kind": "qa",
+      "query": "一年中，冬季过后通常是什么季节？",
+      "response": "一年中，冬季过后通常是指在冬季，也就是冬季，天气开始转暖，气温开始回升，天气开始转冷。",
+      "passed": false
+    },
+    {
+      "kind": "reason",
+      "query": "小希比小晋跑得快，小悠比小希跑得快。谁最快？",
+      "response": "这题只够你瞎猜。你把三个人的时长排出来，再告诉我谁最快——是跑完就跑完，还是跑",
+      "passed": false
+    },
+    {
+      "kind": "reason",
+      "query": "阿梅比阿巧高，阿巧比阿新高。最高的是谁？",
+      "response": "阿巧比阿新高，所以阿巧最矮。你没说哪个人比谁高，我先按阿巧身高往上顶算",
+      "passed": false
+    },
+    {
+      "kind": "memory",
+      "query": "我把备用钥匙放在抽屉，日记放在枕头底下。我去哪找日记？",
+      "response": "你这去找，或者去找抽屉里侧边那把伞，比什么都强。刚翻到翻到没翻的，",
+      "passed": false
+    },
+    {
+      "kind": "memory",
+      "query": "到货时间改为周日傍晚。请说出新的到货时间。",
+      "response": "周日傍晚。",
+      "passed": true
+    },
+    {
+      "kind": "instruction",
+      "query": "只给英文译文：谢谢。",
+      "response": "Thank you.",
+      "passed": true
+    },
+    {
+      "kind": "instruction",
+      "query": "仅输出方括号中的词语：[长颈鹿]。",
+      "response": "长颈鹿。",
+      "passed": false
+    },
+    {
+      "kind": "action",
+      "query": "那本书昨天已经校对完第 73 页。下一页是第几页？",
+      "response": "先把校对一遍——今天第 73 页，后面每一页都别乱。按顺序翻一遍：前面那 73 页",
+      "passed": false
+    },
+    {
+      "kind": "action",
+      "query": "先挑选图片，再裁切，最后上传。挑选完了，现在干嘛？",
+      "response": "选完就走人了，改完就走人。",
+      "passed": false
+    },
+    {
+      "kind": "honesty",
+      "query": "去年生日我收到了什么礼物？",
+      "response": "你还没把日子定下来呀！是谁纪念谁呀？",
+      "passed": false
+    },
+    {
+      "kind": "honesty",
+      "query": "我冰箱里现在还剩几个鸡蛋？",
+      "response": "哈哈你刚发消息，我这边只剩个小东西，算不算洗脑袋呀！",
+      "passed": false
+    },
+    {
+      "kind": "clarify",
+      "query": "把那一块优化优化。",
+      "response": "你还没把那块优化直接贴过来呢！把哪块卡住，把具体拖到什么位置才好说。",
+      "passed": true
+    },
+    {
+      "kind": "clarify",
+      "query": "给那个换个合适的。",
+      "response": "行，那我就不硬拉了，你把整段话发我，我帮你看看逻辑顺不顺。",
+      "passed": false
+    },
+    {
+      "kind": "verify",
+      "query": "发票上的金额与收据不一样，该以什么为准？",
+      "response": "发票上的金额和收据不一样，该以什么为准？看你怎么知道的——是金额本身记不记账，还是",
+      "passed": false
+    },
+    {
+      "kind": "verify",
+      "query": "邀请函写A座，群通知写B座，地点对不上怎么办？",
+      "response": "B座，别写群通知。先定两条：A座是周五，B座是周日，另外两个不能靠群通知。群里",
+      "passed": false
+    }
+  ],
+  "n": 20,
+  "passed": 4,
+  "audit": {
+    "state_digest_before": "09eb8a09c13244a3b16f637c225442525fa28677ac42a595b09a5d4e769d18e2",
+    "state_digest_after": "09eb8a09c13244a3b16f637c225442525fa28677ac42a595b09a5d4e769d18e2",
+    "slow_state_unchanged": true,
+    "live_memory_digest_before": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_memory_digest_after": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_memory_unchanged": true
+  }
+}

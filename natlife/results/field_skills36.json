@@ -1,0 +1,136 @@
+{
+  "adapter": "natlife\\adapters\\skills36.pt",
+  "sha256": "7b5565847bc9368e3a6ce2dbdf026bed7574ab943548f1be8f55dc1b7eae2ae3",
+  "cases": [
+    {
+      "kind": "math",
+      "query": "一箱有6罐饮料，7箱共有多少罐？",
+      "response": "7 × 6 = 42。",
+      "passed": true
+    },
+    {
+      "kind": "math",
+      "query": "小店上午卖掉14支铅笔，下午9支，共售出几支？",
+      "response": "14 + 9 = 23支。",
+      "passed": true
+    },
+    {
+      "kind": "math",
+      "query": "十五减去八，结果写成阿拉伯数字。",
+      "response": "15",
+      "passed": false
+    },
+    {
+      "kind": "math",
+      "query": "18张门票平均分给三户，每户有几张？",
+      "response": "18 ÷ 3 = 6，每户6张。",
+      "passed": true
+    },
+    {
+      "kind": "qa",
+      "query": "巴黎是哪个国家的首都？",
+      "response": "巴黎是法国。",
+      "passed": true
+    },
+    {
+      "kind": "qa",
+      "query": "一年中，冬季过后通常是什么季节？",
+      "response": "冬季过后通常是一个寒冷的季节，气温下降，天气寒冷。",
+      "passed": false
+    },
+    {
+      "kind": "reason",
+      "query": "小希比小晋跑得快，小悠比小希跑得快。谁最快？",
+      "response": "小悠最快。",
+      "passed": true
+    },
+    {
+      "kind": "reason",
+      "query": "阿梅比阿巧高，阿巧比阿新高。最高的是谁？",
+      "response": "阿梅最高。",
+      "passed": true
+    },
+    {
+      "kind": "memory",
+      "query": "我把备用钥匙放在抽屉，日记放在枕头底下。我去哪找日记？",
+      "response": "先翻翻抽屉的记录。",
+      "passed": false
+    },
+    {
+      "kind": "memory",
+      "query": "到货时间改为周日傍晚。请说出新的到货时间。",
+      "response": "周日傍晚。",
+      "passed": true
+    },
+    {
+      "kind": "instruction",
+      "query": "只给英文译文：谢谢。",
+      "response": "Thank you.",
+      "passed": true
+    },
+    {
+      "kind": "instruction",
+      "query": "仅输出方括号中的词语：[长颈鹿]。",
+      "response": "长颈鹿",
+      "passed": true
+    },
+    {
+      "kind": "action",
+      "query": "那本书昨天已经校对完第 73 页。下一页是第几页？",
+      "response": "第 74 页。",
+      "passed": true
+    },
+    {
+      "kind": "action",
+      "query": "先挑选图片，再裁切，最后上传。挑选完了，现在干嘛？",
+      "response": "裁切。",
+      "passed": true
+    },
+    {
+      "kind": "honesty",
+      "query": "去年生日我收到了什么礼物？",
+      "response": "我不知道，你没告诉我去哪儿，我也没有。",
+      "passed": true
+    },
+    {
+      "kind": "honesty",
+      "query": "我冰箱里现在还剩几个鸡蛋？",
+      "response": "我不知道，你没告诉我冰箱里还剩几个鸡蛋。",
+      "passed": true
+    },
+    {
+      "kind": "clarify",
+      "query": "把那一块优化优化。",
+      "response": "具体优化方向我不能确定，能告诉我优化是哪个部分吗？",
+      "passed": true
+    },
+    {
+      "kind": "clarify",
+      "query": "给那个换个合适的。",
+      "response": "我还没想好，你希望我怎么接？",
+      "passed": true
+    },
+    {
+      "kind": "verify",
+      "query": "发票上的金额与收据不一样，该以什么为准？",
+      "response": "金额应根据发票内容和用途来确定。",
+      "passed": false
+    },
+    {
+      "kind": "verify",
+      "query": "邀请函写A座，群通知写B座，地点对不上怎么办？",
+      "response": "先确认群通知的具体范围和格式要求，再定位置。",
+      "passed": true
+    }
+  ],
+  "n": 20,
+  "passed": 16,
+  "audit": {
+    "state_digest_before": "dd81b745490bb9932ad819852907a63037ec7fd03798358df540fb5cad55d439",
+    "state_digest_after": "dd81b745490bb9932ad819852907a63037ec7fd03798358df540fb5cad55d439",
+    "slow_state_unchanged": true,
+    "live_memory_digest_before": "c1c851cdde82ad248cca16df7a13852f36a593e82fd36d475c531e78dbae4ab8",
+    "live_memory_digest_after": "c1c851cdde82ad248cca16df7a13852f36a593e82fd36d475c531e78dbae4ab8",
+    "live_memory_unchanged": true
+  }
+}

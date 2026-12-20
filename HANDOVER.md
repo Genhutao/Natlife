@@ -1,0 +1,28 @@
+# Galaxy v0.1 交接记录
+
+2026-12-20 ｜ 工作区 `I:\AI-new-Fram` · [GitHub main](https://github.com/Genhutao/Natlife) · [训练与复现](GALAXY_RUN.md) · [结果与限制](GALAXY_VALIDATION.md)
+
+## 当前可运行版本
+
+```powershell
+Set-Location -LiteralPath 'I:\AI-new-Fram'
+python -m natlife.verify_release final36
+python -m natlife.galaxy_runtime
+```
+
+默认组合为 galaxy24、social_balanced 和 skills36。项目名与模型默认身份仍为 Galaxy v0.1，文件名中的数字表示秩。旧 v0.1、v0.2 和 roleplay 仅作为对照。早期 19 份中间权重已归档到本机 `natlife/adapters/archive_20261220`，原始 02:50 交接记录备份在 `.tools/HANDOVER_0250.md`。当前组合的各代父权重和用于复核的实验副本需保留。原始基座、适配器、个人反馈与密钥不进 Git。
+
+从现有自研 Adhara2 0.3B 冻结权重重训，未找到更大可直接加载的自研基座。本轮数据含 40 个项目、改写、多轮、角色、情绪、常识、计算、澄清、诚实与冲突核验。混合集 657 行，各阶段完整输入去重后 1,587 条。主能力分支覆盖 220 个模块，可训练参数从 v0.2 的 9.53M 增至 21.44M。
+
+## 验收与使用边界
+
+- 96 项测试通过，含冻结权重。20 个本机发布检查全过。当前证据见 [发布组合](natlife/results/release_final36.json)、[上下文](CONTEXT_ACCEPTANCE.md)、[人格](PERSONA_ACCEPTANCE.md)。
+- 片状记忆在星桥 24 轮、云桥 48 轮均全召回。脚本预先写入结构化事实。普通聊天用 `/remember 名称 内容` 写入，同名替换。当前会话关闭后不会持久保留这些项目。
+- 人格 25/25，情境 8/8，真实模型常规题 25/26，迁移 29/32，新题 16/20。独立成对题经人工复核为 4/10 对。优先继续研究方向颠倒、给定信息利用、简单算术和核验质量。保留失败样例，避免把原题放进训练。R1 大规模预训练和通用可靠性、R3 真实设备专家分页与能耗尚未达成。
+- `/task` 自主选择连续思考、执行、并行或结束，`/stop` 中止。默认执行限本地生成。空闲时回顾任务并产生联想，`/ideas` 查看。记录见 [异步测试](natlife/results/async_galaxy24.json)。
+- 短任务或 `/practice` 后用 `/fix` 和 `/ok` 核验。空闲训练在个人目录独立进行，设有留出、通用对照和试用回滚。已验证模拟规则的同类迁移，[秩 36 升至 40](natlife/results/experience_skills36.json)，重载后新作品派单从 0/8 至 8/8。无证据表明未获反馈时能自动辨别任意错误。一个档案目录只允许一个写进程。
+- 默认推理和训练用 CPU。RX 5500 XT 的 DirectML 原生三分支数值对照，以及 Vulkan 外部 4B 教师的两套上下文和人格对照均已运行。不要把外部教师成绩算入 Galaxy。
+
+## 工程注意事项
+
+Adhara2 子模块与 `external/adhara2_hf_artifacts/hf_soul_full` 本地基座需分别准备。多轮编码末尾只去掉 EOS，不重复添加 AI_ID。计算 loss 时移位一位并遮蔽 prompt。旧低秩合并要考虑极窄层的 SVD 实际秩。升级系统提示需同步重测各基线。数据和模型的文件散列由验证器校对。训练和 GPU 验证请按 [手册](GALAXY_RUN.md) 指定的依赖环境执行。

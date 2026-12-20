@@ -1,5 +1,16 @@
 # Natlife 架构：个人原生、纯自研的新核心
 
+## Galaxy v0.1 实际运行路径
+
+Galaxy v0.1 在同一 Adhara2 0.3B 上按任务选择项目、社交或通用 LoRA。数据覆盖 40 个项目，分阶段去重得 1,587 条完整输入。v0.2 的秩 16 有 9.53M 个可训练参数，本轮 220 个模块上最高秩 36，达 21.44M。启用冻结权重的 96 项测试全部通过。
+
+[上下文](CONTEXT_ACCEPTANCE.md) 的星桥 24 轮与云桥 48 轮都召回全部 4 个事实，接续与概念题全过。依赖结构化片状记忆。[人格和角色](PERSONA_ACCEPTANCE.md) 从原 v0.1 的 18/25、v0.2 的 20/25 和角色专用版的 23/25 提高到 25/25。常规能力从 15/26、18/26 提高到 25/26，迁移题 29/32，能力分支另测新题 16/20。成对改变条件后仍会出错，详见 [评分与失败样例](GALAXY_VALIDATION.md)。
+
+[异步任务](natlife/autonomy.py) 以学习得到的分类头在继续想、继续执行、并行或结束之间决策。两路生成实测重叠 2.157 秒，空闲时可回顾最近任务并自由联想。[个人学习](natlife/experience.py) 用核验后的纠错训练隔离副本。模拟派单实验从秩 36 增至 40，重载后同类新实体从 0/8 到 8/8。跨领域长期进步、主观情感和可靠的开放任务执行仍无证据。
+
+[入口](natlife/galaxy_runtime.py) 使用规则选分支。另有一个基于 Adhara 隐状态和嵌入拟合的策略头选择任务执行方式。空闲联想保留最近 16 条，独立于项目记忆及训练标签。显式纠错进入单用户档案。更新在隔离副本进行，经过留出和对照检查、分流试用才提升为个人默认。详见 [本地手册](GALAXY_RUN.md)。
+
+以下为 Natlife 核心架构设计与原型路线。Galaxy 聊天使用现有 Adhara2 权重。未对 Natlife 新核心完成大规模预训练。
 > 日期：2026-12-19  
 > **决策**：采用方案 B——以 [Adhara2 工程体系](external/Adhara2/ARCHITECTURE.md) 为底座，**从零设计新的模型核心架构**，命名为 **Natlife**。  
 > **边界**：Natlife 不是 Adhara2 的补丁，也不是在 Adhara2 权重上微调；Adhara2 提供可复用的工程设施（ByteBPE、训练/服务/测试、睡眠回滚、证据账本、多租户等），Natlife 重新定义模型的计算结构、路由、状态/情感/记忆接口与训练目标。模型侧坚持纯自研，不使用 Qwen 等外部基座。  
@@ -191,9 +202,9 @@
 - **Round 5（已完成首轮）**：A6 受控合成小规模训练/评测：状态→动作 held-out **0.95 vs 基线 0.25**；模板 response-plan rubric 0.95；情感四通道/行为倾向 held-out；记忆接地 5 主题；习惯获得/失效 5 模式；成本；4 项测试 + behavior_probe 通过（见 §7）。
 - **Round 6（完成，后按用户指示移除安全部分）**：A8 成本探针（[cost_benchmark.py](natlife/cost_benchmark.py)、[cost_probe.json](natlife/results/cost_probe.json)）；A2 专家热集分页原型（[natlife/paging.py](natlife/paging.py)）；A4/A2/A8/A9 收尾；最终验收报告见 [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)。  
   **原型范围 A0–A6、A8、A9 Done（原型级）；A7 安全外部门控按用户指示移除；R1/R3 为资源门槛项，未宣称完成。**
-- **Vision closure（已完成）**：[natlife/personal_state.py](natlife/personal_state.py) 将只读 Anchor、结构化自我模型（目标栈/能力边界/偏好/置信度）、情感与片状记忆组成状态向量，并提供有界且保留用户请求的上下文；3 项测试；[NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md) 对 15 项适用架构设想逐条核对（全部有代码/测试/证据，无完全缺失支柱；安全限制不适用/已移除）；全套 72 passed, 1 skipped；最终报告 [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)。
-- **真实模型能力测评（已运行）**：[natlife/real_model_eval.py](natlife/real_model_eval.py) 在 Adhara2 0.3B 冻结模型上 **14 条**真实探针 **8/14（57.1%）**（动作/诚实/澄清/冲突 0；**无安全/拒答/权限用例**）；慢/快权重 digest 未变；Natlife 新核心无训练 checkpoint。结果见 [real_model_eval.json](natlife/results/real_model_eval.json)；真实能力弱，R1 未达成，不能宣称强个人 AI。
-- **上下文/人格验收与蒸馏（RX 5500 XT + Galaxy v0.1，A10/A11）**：[natlife/context_eval.py](natlife/context_eval.py)、[persona_eval.py](natlife/persona_eval.py)、[distill.py](natlife/distill.py)、[CONTEXT_ACCEPTANCE.md](CONTEXT_ACCEPTANCE.md)、[PERSONA_ACCEPTANCE.md](PERSONA_ACCEPTANCE.md)、[gpu_bench.json](natlife/results/gpu_bench.json)：Vulkan GPU（RX 5500 XT，llama.cpp b13516）上 Qwen3.5-4B/0.8B、Gemma3-4B + 自研 **Galaxy v0.1**（Adhara2 0.3B + DeepSeek `deepseek-flash` 蒸馏 LoRA 合并；教师 key 不入库；2.61M 可训练参数；SVD rank-8 合并可复现）。4 种上下文策略 × 接续/24 轮遗忘/概念上下文：GPU 三模型与 Galaxy v0.1 在 patch_memory 下接续 1.00、N=24 遗忘 1.00、概念 1.00（Galaxy 约 173 tok vs 全历史 361）；滑动窗口 N=4 全丢；低上下文全历史 N=8–16 丢；**Galaxy v0.1 纯全历史模式仍弱（0.50/0.40），依赖宿主 PatchMemory**。人格/情绪：Galaxy v0.1 8/8 探针、0 次自我 AI/助手/虚拟身份提及（未蒸馏 3/8）；训练过滤 AI/助手/虚拟/没有感情身份，不写安全限制；名字 Galaxy v0.1（“徐”为笔误已清除）。真实通用能力仍 8/14（R1 未达成）。
+- **Vision closure（已完成）**：[natlife/personal_state.py](natlife/personal_state.py) 将只读 Anchor、结构化自我模型（目标栈/能力边界/偏好/置信度）、情感与片状记忆组成状态向量，并提供有界且保留用户请求的上下文；3 项测试；[NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md) 对 15 项适用架构设想逐条核对（全部有代码/测试/证据，无完全缺失支柱；安全限制不适用/已移除）；全套 96 passed；最终报告 [NATLIFE_FINAL_ACCEPTANCE_REPORT.md](NATLIFE_FINAL_ACCEPTANCE_REPORT.md)。
+- **真实模型能力测评** 已更新为 26 题，旧 v0.1 为 15/26，v0.2 为 18/26，默认组合为 25/26。独立成对题仍有明显错误。见 [新报告](GALAXY_VALIDATION.md)。
+- **上下文与人格** 已按 24 轮和 48 轮两套项目、25 道人格题和 8 个情境复核。见 [上下文](CONTEXT_ACCEPTANCE.md) 与 [人格](PERSONA_ACCEPTANCE.md)。
 - **N2**：小规模 Natlife 模型预训练/继续训练（先小参数，验证语言与路由）；准备数据/算力。
 - **N3**：状态/情感/片状记忆接口接入；行为/情感/习惯训练；Phase 0 与新增评测；个人设备峰值/能耗测量。
 - **N4**：习惯路由、离线巩固与成长闭环；专家分页/量化/设备部署；再决定规模与是否全面替换 Adhara2 基座。

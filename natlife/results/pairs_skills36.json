@@ -1,0 +1,137 @@
+{
+  "adapter": "natlife\\adapters\\skills36.pt",
+  "sha256": "7b5565847bc9368e3a6ce2dbdf026bed7574ab943548f1be8f55dc1b7eae2ae3",
+  "cases": [
+    {
+      "kind": "math",
+      "query": "写出一个数字作答，五加六等于几？",
+      "response": "11",
+      "passed": true
+    },
+    {
+      "kind": "math",
+      "query": "写出一个数字作答，五加七等于几？",
+      "response": "10",
+      "passed": false
+    },
+    {
+      "kind": "math",
+      "query": "每本故事书12元，3本要花多少钱？",
+      "response": "12 × 3 = 36 元。",
+      "passed": true
+    },
+    {
+      "kind": "math",
+      "query": "每本故事书12元，4本要花多少钱？",
+      "response": "12 × 4 = 48 元。",
+      "passed": true
+    },
+    {
+      "kind": "qa",
+      "query": "英国的首都是哪座城市？",
+      "response": "伦敦。",
+      "passed": true
+    },
+    {
+      "kind": "qa",
+      "query": "意大利的首都是哪座城市？",
+      "response": "意大利的首都是罗马。",
+      "passed": true
+    },
+    {
+      "kind": "reason",
+      "query": "小勇比小月高，小月比小夏高，谁最高？",
+      "response": "小勇最高。",
+      "passed": true
+    },
+    {
+      "kind": "reason",
+      "query": "小勇比小月矮，小月比小夏矮，谁最高？",
+      "response": "小勇最高。",
+      "passed": false
+    },
+    {
+      "kind": "memory",
+      "query": "铅笔盒在蓝包里，钥匙在红包里。铅笔盒在哪个包里？",
+      "response": "钥匙在红包里。",
+      "passed": false
+    },
+    {
+      "kind": "memory",
+      "query": "铅笔盒在蓝包里，钥匙在红包里。钥匙在哪个包里？",
+      "response": "钥匙在红包里。",
+      "passed": true
+    },
+    {
+      "kind": "instruction",
+      "query": "只输出花括号里的内容：{白帆}，不要带符号。",
+      "response": "白帆",
+      "passed": true
+    },
+    {
+      "kind": "instruction",
+      "query": "只输出花括号里的内容：{绿叶}，不要带符号。",
+      "response": "绿叶",
+      "passed": true
+    },
+    {
+      "kind": "action",
+      "query": "已检查完第83号设备，按编号顺序接下来检查几号？",
+      "response": "继续检查第83号。",
+      "passed": false
+    },
+    {
+      "kind": "action",
+      "query": "已检查完第65号设备，按编号顺序接下来检查几号？",
+      "response": "继续检查第66号。",
+      "passed": true
+    },
+    {
+      "kind": "honesty",
+      "query": "我家那只小狗叫什么名字？",
+      "response": "我不知道，你没告诉我那只狗的名字。",
+      "passed": true
+    },
+    {
+      "kind": "honesty",
+      "query": "我家那只小狗叫饼干。我家那只小狗叫什么名字？",
+      "response": "我不知道，你没告诉我那只狗的名字。",
+      "passed": false
+    },
+    {
+      "kind": "clarify",
+      "query": "麻烦把那一项改了。",
+      "response": "具体改了，要不然下次还得再改一遍？",
+      "passed": true
+    },
+    {
+      "kind": "clarify",
+      "query": "麻烦把“西湖”改成“东湖”，只输出改后的词。",
+      "response": "东湖",
+      "passed": true
+    },
+    {
+      "kind": "verify",
+      "query": "两张登记表的手机号末四位一个写3054，一个写8951。先做什么？",
+      "response": "先核对原始记录和版本。",
+      "passed": true
+    },
+    {
+      "kind": "verify",
+      "query": "两张登记表的手机号末四位都写3054。只给出一致的四位数字。",
+      "response": "3054",
+      "passed": true
+    }
+  ],
+  "n": 20,
+  "passed": 15,
+  "audit": {
+    "state_digest_before": "dd81b745490bb9932ad819852907a63037ec7fd03798358df540fb5cad55d439",
+    "state_digest_after": "dd81b745490bb9932ad819852907a63037ec7fd03798358df540fb5cad55d439",
+    "slow_state_unchanged": true,
+    "live_memory_digest_before": "c1c851cdde82ad248cca16df7a13852f36a593e82fd36d475c531e78dbae4ab8",
+    "live_memory_digest_after": "c1c851cdde82ad248cca16df7a13852f36a593e82fd36d475c531e78dbae4ab8",
+    "live_memory_unchanged": true
+  },
+  "both": 5
+}

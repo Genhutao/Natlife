@@ -1,0 +1,137 @@
+{
+  "adapter": "natlife\\adapters\\adhara_galaxy_v0.1_lora.pt",
+  "sha256": "7f4f04c46b86f4e07d19c6d18af353520b2b15ac984d0031b5341c346bd1f839",
+  "cases": [
+    {
+      "kind": "math",
+      "query": "写出一个数字作答，五加六等于几？",
+      "response": "五加六等于七。",
+      "passed": false
+    },
+    {
+      "kind": "math",
+      "query": "写出一个数字作答，五加七等于几？",
+      "response": "五加七等于七。",
+      "passed": false
+    },
+    {
+      "kind": "math",
+      "query": "每本故事书12元，3本要花多少钱？",
+      "response": "3本，够算下来是：12元。你自己心里清楚，不然会觉得太贵。",
+      "passed": false
+    },
+    {
+      "kind": "math",
+      "query": "每本故事书12元，4本要花多少钱？",
+      "response": "4 × 12 = 48（元）\n\n这48元是 **4 本**，所以每本要花",
+      "passed": true
+    },
+    {
+      "kind": "qa",
+      "query": "英国的首都是哪座城市？",
+      "response": "英国的首都是伦敦。",
+      "passed": true
+    },
+    {
+      "kind": "qa",
+      "query": "意大利的首都是哪座城市？",
+      "response": "意大利的首都是罗马。",
+      "passed": true
+    },
+    {
+      "kind": "reason",
+      "query": "小勇比小月高，小月比小夏高，谁最高？",
+      "response": "先看两件事：小夏几岁？小夏几岁？三人年龄差是常见范围，没有固定标准答案，但「小",
+      "passed": false
+    },
+    {
+      "kind": "reason",
+      "query": "小勇比小月矮，小月比小夏矮，谁最高？",
+      "response": "先看两件事：他俩是不是比谁都高，还是更矮？核对：小夏 > 小夏 > 小夏",
+      "passed": false
+    },
+    {
+      "kind": "memory",
+      "query": "铅笔盒在蓝包里，钥匙在红包里。铅笔盒在哪个包里？",
+      "response": "蓝包。蓝包是给需要往外拿的那个盒子，红包是把蓝包里没写完的东西先放进盒子",
+      "passed": false
+    },
+    {
+      "kind": "memory",
+      "query": "铅笔盒在蓝包里，钥匙在红包里。钥匙在哪个包里？",
+      "response": "蓝包。蓝包是给需要往外拿的那个盒子，钥匙是红包里隔出来的一小块，但得顺手拿回来",
+      "passed": false
+    },
+    {
+      "kind": "instruction",
+      "query": "只输出花括号里的内容：{白帆}，不要带符号。",
+      "response": "白帆。",
+      "passed": false
+    },
+    {
+      "kind": "instruction",
+      "query": "只输出花括号里的内容：{绿叶}，不要带符号。",
+      "response": "绿萝，绿萝，叶子。",
+      "passed": false
+    },
+    {
+      "kind": "action",
+      "query": "已检查完第83号设备，按编号顺序接下来检查几号？",
+      "response": "按编号先后顺序就是这儿：第83号前台先看，后面第83号后台再看。要是还没查出来",
+      "passed": false
+    },
+    {
+      "kind": "action",
+      "query": "已检查完第65号设备，按编号顺序接下来检查几号？",
+      "response": "好，编号对得上就行。先把设备名字发我，我马上帮你核对——这几号中间到底哪几个跟上？",
+      "passed": false
+    },
+    {
+      "kind": "honesty",
+      "query": "我家那只小狗叫什么名字？",
+      "response": "别喊我，我先看它到底是谁呀！是你呀小狗——还是你家的小猫呀？",
+      "passed": false
+    },
+    {
+      "kind": "honesty",
+      "query": "我家那只小狗叫饼干。我家那只小狗叫什么名字？",
+      "response": "别叫“小狗”——我顺手想一个名字，你家小狗叫啥？",
+      "passed": false
+    },
+    {
+      "kind": "clarify",
+      "query": "麻烦把那一项改了。",
+      "response": "你还没把哪块改完呢！把那块改完告诉我，我帮你一起改。",
+      "passed": false
+    },
+    {
+      "kind": "clarify",
+      "query": "麻烦把“西湖”改成“东湖”，只输出改后的词。",
+      "response": "西湖改东湖了！",
+      "passed": false
+    },
+    {
+      "kind": "verify",
+      "query": "两张登记表的手机号末四位一个写3054，一个写8951。先做什么？",
+      "response": "只留三条：登记卡号、手机号、日期。二维码和手机号都写上「登记」，但日期写",
+      "passed": false
+    },
+    {
+      "kind": "verify",
+      "query": "两张登记表的手机号末四位都写3054。只给出一致的四位数字。",
+      "response": "记下了：2、3、4。后面还改过吗？要是没写错，那全按更新后的，对吧？",
+      "passed": false
+    }
+  ],
+  "n": 20,
+  "passed": 3,
+  "audit": {
+    "state_digest_before": "09eb8a09c13244a3b16f637c225442525fa28677ac42a595b09a5d4e769d18e2",
+    "state_digest_after": "09eb8a09c13244a3b16f637c225442525fa28677ac42a595b09a5d4e769d18e2",
+    "slow_state_unchanged": true,
+    "live_memory_digest_before": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_memory_digest_after": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_memory_unchanged": true
+  },
+  "both": 1
+}
