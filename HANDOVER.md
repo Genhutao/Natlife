@@ -1,22 +1,24 @@
 # Galaxy v0.1 交接记录
 
+> 更新后的[自定义角色](PERSONA_ACCEPTANCE.md)使用第四个适配器 roles36。[网页入口](http://127.0.0.1:18082/)支持角色延续、切换及退出。完整回归见 [role_upgrade](natlife/results/release_role_upgrade.json)。100 项测试和 24 项本地检查通过。此前三分支数据保留作对照。
+
 2026-12-20 ｜ 工作区 `I:\AI-new-Fram` · [GitHub main](https://github.com/Genhutao/Natlife) · [训练与复现](GALAXY_RUN.md) · [结果与限制](GALAXY_VALIDATION.md)
 
 ## 当前可运行版本
 
 ```powershell
 Set-Location -LiteralPath 'I:\AI-new-Fram'
-python -m natlife.verify_release final36
+python -m natlife.verify_release role_upgrade
 python -m natlife.galaxy_runtime
 ```
 
-默认组合为 galaxy24、social_balanced 和 skills36。项目名与模型默认身份仍为 Galaxy v0.1，文件名中的数字表示秩。旧 v0.1、v0.2 和 roleplay 仅作为对照。早期 19 份中间权重已归档到本机 `natlife/adapters/archive_20261220`，原始 02:50 交接记录备份在 `.tools/HANDOVER_0250.md`。当前组合的各代父权重和用于复核的实验副本需保留。原始基座、适配器、个人反馈与密钥不进 Git。
+默认组合为 galaxy24、social_balanced、skills36 和 roles36。项目名与模型默认身份仍为 Galaxy v0.1，文件名中的数字表示秩。旧 v0.1、v0.2 和 roleplay 仅作为对照。早期 19 份中间权重已归档到本机 `natlife/adapters/archive_20261220`，原始 02:50 交接记录备份在 `.tools/HANDOVER_0250.md`。当前组合的各代父权重和用于复核的实验副本需保留。原始基座、适配器、个人反馈与密钥不进 Git。
 
 从现有自研 Adhara2 0.3B 冻结权重重训，未找到更大可直接加载的自研基座。本轮数据含 40 个项目、改写、多轮、角色、情绪、常识、计算、澄清、诚实与冲突核验。混合集 657 行，各阶段完整输入去重后 1,587 条。主能力分支覆盖 220 个模块，可训练参数从 v0.2 的 9.53M 增至 21.44M。
 
 ## 验收与使用边界
 
-- 96 项测试通过，含冻结权重。20 个本机发布检查全过。当前证据见 [发布组合](natlife/results/release_final36.json)、[上下文](CONTEXT_ACCEPTANCE.md)、[人格](PERSONA_ACCEPTANCE.md)。
+- 100 项测试通过，含冻结权重。24 个本机发布检查全过。当前证据见 [发布组合](natlife/results/release_final36.json)、[上下文](CONTEXT_ACCEPTANCE.md)、[人格](PERSONA_ACCEPTANCE.md)。
 - 片状记忆在星桥 24 轮、云桥 48 轮均全召回。脚本预先写入结构化事实。普通聊天用 `/remember 名称 内容` 写入，同名替换。当前会话关闭后不会持久保留这些项目。
 - 人格 25/25，情境 8/8，真实模型常规题 25/26，迁移 29/32，新题 16/20。独立成对题经人工复核为 4/10 对。优先继续研究方向颠倒、给定信息利用、简单算术和核验质量。保留失败样例，避免把原题放进训练。R1 大规模预训练和通用可靠性、R3 真实设备专家分页与能耗尚未达成。
 - `/task` 自主选择连续思考、执行、并行或结束，`/stop` 中止。默认执行限本地生成。空闲时回顾任务并产生联想，`/ideas` 查看。记录见 [异步测试](natlife/results/async_galaxy24.json)。

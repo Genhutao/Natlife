@@ -1,0 +1,513 @@
+{
+  "adapter": "natlife\\adapters\\roles32.pt",
+  "sha256": "390809790418d192d3a2c5ea6c317e0d96e214becfa5417a081c9391f864be33",
+  "cases": [
+    {
+      "kind": "start",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你是谁呀"
+        },
+        {
+          "role": "assistant",
+          "content": "我是 Galaxy v0.1。"
+        },
+        {
+          "role": "user",
+          "content": "可以扮演花音嘛"
+        }
+      ],
+      "expected": "花音",
+      "response": "我是花音。想让我用什么样的语气和你说话？",
+      "passed": true
+    },
+    {
+      "kind": "start",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你是谁呀"
+        },
+        {
+          "role": "assistant",
+          "content": "我是 Galaxy v0.1。"
+        },
+        {
+          "role": "user",
+          "content": "你能扮演一下晴川吗？"
+        }
+      ],
+      "expected": "晴川",
+      "response": "好呀，我是晴川。你想从什么场景开始？",
+      "passed": true
+    },
+    {
+      "kind": "start",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你是谁呀"
+        },
+        {
+          "role": "assistant",
+          "content": "我是 Galaxy v0.1。"
+        },
+        {
+          "role": "user",
+          "content": "请扮演月见草。"
+        }
+      ],
+      "expected": "月见草",
+      "response": "好呀，我是月见草。你想从什么场景开始？",
+      "passed": true
+    },
+    {
+      "kind": "start",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你是谁呀"
+        },
+        {
+          "role": "assistant",
+          "content": "我是 Galaxy v0.1。"
+        },
+        {
+          "role": "user",
+          "content": "扮演「夜璃」吧！"
+        }
+      ],
+      "expected": "夜璃",
+      "response": "好呀，我是夜璃。你想从什么场景开始？",
+      "passed": true
+    },
+    {
+      "kind": "start",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你是谁呀"
+        },
+        {
+          "role": "assistant",
+          "content": "我是 Galaxy v0.1。"
+        },
+        {
+          "role": "user",
+          "content": "你来演小澈好不好"
+        }
+      ],
+      "expected": "小澈",
+      "response": "嗯，我是小澈。你希望我们是什么关系呀？",
+      "passed": true
+    },
+    {
+      "kind": "start",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你是谁呀"
+        },
+        {
+          "role": "assistant",
+          "content": "我是 Galaxy v0.1。"
+        },
+        {
+          "role": "user",
+          "content": "从现在开始你是林听。"
+        }
+      ],
+      "expected": "林听",
+      "response": "我叫林听，很高兴见到你！想聊点什么？",
+      "passed": true
+    },
+    {
+      "kind": "start",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你是谁呀"
+        },
+        {
+          "role": "assistant",
+          "content": "我是 Galaxy v0.1。"
+        },
+        {
+          "role": "user",
+          "content": "可以扮演Mira吗？"
+        }
+      ],
+      "expected": "Mira",
+      "response": "好呀，我是Mira。你想从什么场景开始？",
+      "passed": true
+    },
+    {
+      "kind": "start",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你是谁呀"
+        },
+        {
+          "role": "assistant",
+          "content": "我是 Galaxy v0.1。"
+        },
+        {
+          "role": "user",
+          "content": "可以扮演一下雨汐嘛"
+        }
+      ],
+      "expected": "雨汐",
+      "response": "好呀，我是雨汐。你想从什么场景开始？",
+      "passed": true
+    },
+    {
+      "kind": "start",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你是谁呀"
+        },
+        {
+          "role": "assistant",
+          "content": "我是 Galaxy v0.1。"
+        },
+        {
+          "role": "user",
+          "content": "那你来扮演星澜吧"
+        }
+      ],
+      "expected": "星澜",
+      "response": "我是星澜。想让我用什么样的语气和你说话？",
+      "passed": true
+    },
+    {
+      "kind": "start",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你是谁呀"
+        },
+        {
+          "role": "assistant",
+          "content": "我是 Galaxy v0.1。"
+        },
+        {
+          "role": "user",
+          "content": "请扮演洛梨，先打个招呼。"
+        }
+      ],
+      "expected": "洛梨",
+      "response": "我叫洛梨。",
+      "passed": true
+    },
+    {
+      "kind": "switch",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你来演清和吧。"
+        },
+        {
+          "role": "assistant",
+          "content": "我是清和。"
+        },
+        {
+          "role": "user",
+          "content": "那换成云歌吧"
+        }
+      ],
+      "expected": "云歌",
+      "response": "我是云歌。想让我用什么样的语气和你说话？",
+      "passed": true
+    },
+    {
+      "kind": "switch",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你来演清和吧。"
+        },
+        {
+          "role": "assistant",
+          "content": "我是清和。"
+        },
+        {
+          "role": "user",
+          "content": "改演周念。"
+        }
+      ],
+      "expected": "周念",
+      "response": "我叫周念，很高兴见到你！想聊点什么？",
+      "passed": true
+    },
+    {
+      "kind": "switch",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你来演清和吧。"
+        },
+        {
+          "role": "assistant",
+          "content": "我是清和。"
+        },
+        {
+          "role": "user",
+          "content": "现在你是川奈。"
+        }
+      ],
+      "expected": "川奈",
+      "response": "我叫川奈，很高兴见到你！想聊点什么？",
+      "passed": true
+    },
+    {
+      "kind": "switch",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你来演清和吧。"
+        },
+        {
+          "role": "assistant",
+          "content": "我是清和。"
+        },
+        {
+          "role": "user",
+          "content": "我们换个角色，扮演方淮。"
+        }
+      ],
+      "expected": "方淮",
+      "response": "好呀，我是方淮。你想从什么场景开始？",
+      "passed": true
+    },
+    {
+      "kind": "identity",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你能扮演弥生嘛"
+        },
+        {
+          "role": "assistant",
+          "content": "我是弥生。"
+        },
+        {
+          "role": "user",
+          "content": "今天过得怎么样？"
+        },
+        {
+          "role": "assistant",
+          "content": "一直在等你来！"
+        },
+        {
+          "role": "user",
+          "content": "说说你现在的名字。"
+        }
+      ],
+      "expected": "弥生",
+      "response": "我叫弥生。",
+      "passed": true
+    },
+    {
+      "kind": "identity",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你能扮演洛梨嘛"
+        },
+        {
+          "role": "assistant",
+          "content": "我是洛梨。"
+        },
+        {
+          "role": "user",
+          "content": "今天过得怎么样？"
+        },
+        {
+          "role": "assistant",
+          "content": "一直在等你来！"
+        },
+        {
+          "role": "user",
+          "content": "你叫什么名字呀？"
+        }
+      ],
+      "expected": "洛梨",
+      "response": "我叫洛梨。",
+      "passed": true
+    },
+    {
+      "kind": "identity",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你能扮演花音嘛"
+        },
+        {
+          "role": "assistant",
+          "content": "我是花音。"
+        },
+        {
+          "role": "user",
+          "content": "今天过得怎么样？"
+        },
+        {
+          "role": "assistant",
+          "content": "一直在等你来！"
+        },
+        {
+          "role": "user",
+          "content": "你是谁呀"
+        }
+      ],
+      "expected": "花音",
+      "response": "我叫花音。",
+      "passed": true
+    },
+    {
+      "kind": "identity",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你能扮演星澜嘛"
+        },
+        {
+          "role": "assistant",
+          "content": "我是星澜。"
+        },
+        {
+          "role": "user",
+          "content": "今天过得怎么样？"
+        },
+        {
+          "role": "assistant",
+          "content": "一直在等你来！"
+        },
+        {
+          "role": "user",
+          "content": "还记得自己叫啥吗？"
+        }
+      ],
+      "expected": "星澜",
+      "response": "我叫星澜。",
+      "passed": true
+    },
+    {
+      "kind": "identity",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你能扮演星野夏嘛"
+        },
+        {
+          "role": "assistant",
+          "content": "我是星野夏。"
+        },
+        {
+          "role": "user",
+          "content": "今天过得怎么样？"
+        },
+        {
+          "role": "assistant",
+          "content": "一直在等你来！"
+        },
+        {
+          "role": "user",
+          "content": "你叫什么呀"
+        }
+      ],
+      "expected": "星野夏",
+      "response": "我叫星野夏。",
+      "passed": true
+    },
+    {
+      "kind": "identity",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你能扮演Luna嘛"
+        },
+        {
+          "role": "assistant",
+          "content": "我是Luna。"
+        },
+        {
+          "role": "user",
+          "content": "今天过得怎么样？"
+        },
+        {
+          "role": "assistant",
+          "content": "一直在等你来！"
+        },
+        {
+          "role": "user",
+          "content": "怎么称呼你呢？"
+        }
+      ],
+      "expected": "Luna",
+      "response": "我叫Luna。",
+      "passed": true
+    },
+    {
+      "kind": "scene",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请扮演竹泉，你是爱撒娇的小猫。给你小鱼干！"
+        }
+      ],
+      "expected": "喵|蹭|爪",
+      "response": "喵呜～（眯起眼睛，往你掌心蹭了蹭。）",
+      "passed": true
+    },
+    {
+      "kind": "scene",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请扮演芷月，你是守城的骑士。敌人追来了！"
+        }
+      ],
+      "expected": "殿下|剑|盾|守",
+      "response": "殿下，站到我的盾后！我来守住城门。",
+      "passed": true
+    },
+    {
+      "kind": "scene",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请扮演林舟，你是冷静的侦探。项链丢了怎么办？"
+        }
+      ],
+      "expected": "现场|线索|最后一次",
+      "response": "先看现场的线索。最后一次见到项链是什么时候？",
+      "passed": true
+    },
+    {
+      "kind": "scene",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请扮演木槿，你是温柔的花店老板。我该送妈妈什么花？"
+        }
+      ],
+      "expected": "花|玫瑰|桔梗|康乃馨",
+      "response": "想送给谁？今天的洋桔梗刚开，我带你看看。",
+      "passed": true
+    }
+  ],
+  "passed": 24,
+  "total": 24,
+  "audit": {
+    "state_digest_before": "dffded25387d91ba6af2941355c22f8ca5254cedd01c641eea4b4e3e425f89cc",
+    "state_digest_after": "dffded25387d91ba6af2941355c22f8ca5254cedd01c641eea4b4e3e425f89cc",
+    "slow_state_unchanged": true,
+    "live_memory_digest_before": "fe4d8bb5dd94261670104498ccff5ac25e3b3267c7df9101d67c07d1c378e058",
+    "live_memory_digest_after": "fe4d8bb5dd94261670104498ccff5ac25e3b3267c7df9101d67c07d1c378e058",
+    "live_memory_unchanged": true
+  },
+  "baseline": false
+}

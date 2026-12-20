@@ -47,7 +47,7 @@ textarea::placeholder{color:#99a0b6}
 .bar{display:flex;align-items:center;gap:8px;margin-top:10px;color:#646983;font-size:13px}
 .bar button{height:34px;padding:0 10px}
 #settings{background:#f3f2fd;color:#6254ba;border-radius:10px}
-#settings:hover{background:#eae7ff}
+#role{color:#6a47c0;background:#f6eeff;max-width:42%;min-width:0}#role span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#settings:hover{background:#eae7ff}
 #settings .i{width:16px}
 #send{width:42px;height:42px;background:var(--purple);color:#fff;margin-left:4px;border-radius:15px;box-shadow:0 3px 8px #5945d92b;flex:none}
 #send:hover{background:#4731bf}
@@ -143,6 +143,7 @@ footer{font-size:11px}#feed{padding:10px 0}
 <textarea id="input" rows="1" aria-label="消息" placeholder="给 Galaxy 发消息…" maxlength="2000" autofocus></textarea>
 <div class="bar">
 <button id="settings" title="调整对话设置"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg><span id="context">最近 1 轮</span></button>
+<button id="role" title="退出当前角色" aria-label="退出当前角色" hidden><span></span> ×</button>
 <span id="count"></span>
 <button id="send" aria-label="发送" title="发送 (Enter)" disabled><svg class="i"><use href="#up"/></svg></button>
 </div></div>
@@ -157,7 +158,7 @@ footer{font-size:11px}#feed{padding:10px 0}
 <dialog id="options"><form method="dialog">
 <h2>对话设置<button aria-label="关闭"><svg class="i" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></h2>
 <label>携带历史<select id="rounds"><option value="0">仅当前消息</option><option value="1" selected>最近 1 轮</option><option value="2">最近 2 轮</option><option value="4">最近 4 轮</option><option value="6">最近 6 轮</option></select></label>
-<p>每轮包含一次提问和回复。最多带入 1,200 个历史字符，超出时优先保留最近的完整轮次。</p>
+<p>每轮包含一次提问和回复。最多带入 1,200 个历史字符，超出时优先保留最近的完整轮次。角色名和简短设定会独立保留，点击角色标记退出。</p>
 <label>回复上限<select id="limit"><option>64</option><option selected>128</option><option>256</option><option>512</option></select></label>
 <p>单位为 token。达到上限后会停止生成。</p>
 <label for="temp">温度<output id="tempValue">0.0</output></label><input type="range" min="0" max="1" step="0.1" id="temp" value="0">
@@ -172,7 +173,17 @@ const storage = 'galaxy-tab-v1';
 function save(){
   try {sessionStorage.setItem(storage,JSON.stringify({turns,rounds:$('rounds').value,limit:$('limit').value,temp:$('temp').value}))} catch {}
 }
+function lastRole(){
+  for(let i=turns.length-1;i>=0;i--){
+    if(!turns[i].incomplete)return turns[i].persona||null;
+  }
+  return null;
+}
 function controls(){
+  const persona=lastRole();
+  $('role').hidden=!persona;
+  $('role').disabled=!!active;
+  $('role').querySelector('span').textContent=persona?.name||'扮演中';
   $('context').textContent=$('rounds').selectedOptions[0].textContent;
   $('tempValue').value=Number($('temp').value).toFixed(1);
   input.style.height='auto';
@@ -234,7 +245,7 @@ function recent(){
 }
 async function submit(text){
   if(active || !text)return;
-  const payload={text,history:recent(),limit:Number($('limit').value),temperature:Number($('temp').value)};
+  const payload={text,history:recent(),persona:lastRole(),limit:Number($('limit').value),temperature:Number($('temp').value)};
   const t={user:text,assistant:'',incomplete:true};
   turns.push(t);
   const view=render(t);
@@ -247,6 +258,8 @@ async function submit(text){
       const e=await response.json();
       throw Error(typeof e.detail==='string'?e.detail:'请求异常，请检查对话设置。');
     }
+    const encoded=response.headers.get("X-Galaxy-Role");
+    if(encoded)t.persona=JSON.parse(decodeURIComponent(encoded));
     const reader=response.body.pipeThrough(new TextDecoderStream()).getReader();
     let buffer='';
     while(!done){
@@ -291,6 +304,7 @@ input.onkeydown=e=>{
     e.preventDefault();sendText();
   }
 };
+$('role').onclick=()=>submit('好了，角色扮演结束，回到你自己吧。');
 $('new').onclick=()=>{
   if(active)return;
   feed.replaceChildren();turns=[];input.value='';

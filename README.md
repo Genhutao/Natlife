@@ -1,5 +1,7 @@
 # Natlife
 
+> 更新后的[自定义角色](PERSONA_ACCEPTANCE.md)使用第四个适配器 roles36。[网页入口](http://127.0.0.1:18082/)支持角色延续、切换及退出。完整回归见 [role_upgrade](natlife/results/release_role_upgrade.json)。100 项测试和 24 项本地检查通过。此前三分支数据保留作对照。
+
 **Natlife** 是一个个人原生、纯自研的 AI 架构：以 [Adhara2](https://github.com/umr-xiaomai/Adhara2) 的工程体系为底座，**从零设计新的模型核心**。模型侧不使用 Qwen 等外部基座；目标是在个人设备上实现：
 
 - 总容量（专家/适配器/路径/记忆）可随学习增长，单 token 激活峰值有界；
@@ -14,7 +16,7 @@
 
 在已准备好权重的仓库根目录执行 `python -m natlife.galaxy_runtime`。用 `/task` 开始自主调度，`/stop` 停止，`/ideas` 查看联想，`/remember` 写入或更正项目。短任务和 `/practice` 可以用 `/fix` 或 `/ok` 提供反馈。用户档案和权重保存在本机。
 
-Galaxy v0.1 在同一 Adhara2 0.3B 上按任务选择项目、社交或通用 LoRA。数据覆盖 40 个项目，分阶段去重得 1,587 条完整输入。v0.2 的秩 16 有 9.53M 个可训练参数，本轮 220 个模块上最高秩 36，达 21.44M。启用冻结权重的 96 项测试全部通过。
+Galaxy v0.1 在同一 Adhara2 0.3B 上按任务选择项目、社交或通用 LoRA。数据覆盖 40 个项目，分阶段去重得 1,587 条完整输入。v0.2 的秩 16 有 9.53M 个可训练参数，本轮 220 个模块上最高秩 36，达 21.44M。启用冻结权重的 100 项测试全部通过。
 
 [上下文](CONTEXT_ACCEPTANCE.md) 的星桥 24 轮与云桥 48 轮都召回全部 4 个事实，接续与概念题全过。依赖结构化片状记忆。[人格和角色](PERSONA_ACCEPTANCE.md) 从原 v0.1 的 18/25、v0.2 的 20/25 和角色专用版的 23/25 提高到 25/25。常规能力从 15/26、18/26 提高到 25/26，迁移题 29/32，能力分支另测新题 16/20。成对改变条件后仍会出错，详见 [评分与失败样例](GALAXY_VALIDATION.md)。
 
@@ -104,7 +106,7 @@ python -m natlife.consolidation_benchmark
 python -m natlife.behavior_benchmark
 python -m natlife.cost_benchmark
 # 需要本地基座、适配器及评测记录，复现步骤见 GALAXY_RUN.md
-python -m natlife.verify_release final36
+python -m natlife.verify_release role_upgrade
 python -m natlife.galaxy_runtime
 ```
 
@@ -119,7 +121,7 @@ python -m natlife.galaxy_runtime
 - **已验证**：稀疏 FFN 只计算 Top-k；惰性新专家零输出且不参与路由，出生 logits 不变；总专家增长时 active expert 参数不变；晋升/回滚可恢复输出；习惯缓存命中只读 k 行 router（单 token 下与普通路由 logits 差约 1e-7）；masked CE（`-100` 忽略 prompt）可反向；片状记忆接口 7 项测试通过；Phase 0 宿主控制器 7/7 动作、67/67 检查；情感核心/四通道/表达头、StateAdapter（零初始化出生安全，训练后状态影响输出）、PatchMemoryBridge（gist-first/冲突/删除/长度上界）接入模型，6 项适配器测试通过；层级路由在 G=4/S=4/容量 16 下 miss 每层 ≤8 行（flat 16 行），active 上界不随 promoted 增长，习惯命中只读 k 行，7 项测试通过；习惯库/仲裁/运行时闭环：重复核验成功才 active、冲突/HCE/不确定/低 P/A 切 verify/deliberate、失败降级/退休、版本回滚、过期/重置、habit 路径 route_hint 生效，4 项测试 + habit_probe 通过；离线巩固/成长闭环：记忆 consolidate/冲突/背书/删除、习惯固化/过期、adapter held-out 验证通过才接受且基座冻结、失败恢复快照、专家候选受控验证晋升/回滚、JSONL 审计/版本，4 项测试 + consolidation_probe 通过；A6 受控合成评测：状态→动作 held-out **0.95 vs 多数类 0.25**（train 1.0，仍有模板偏置），模板 response-plan rubric 0.95、执行声称违规 0，情感四通道/行为倾向 held-out 1.0，记忆接地 5 主题全 1.0，习惯 5 模式全 1.0，训练约 18.8s CPU，4 项测试 + behavior_probe 通过。
 - **A8/A2 收尾已验证**：成本探针 tiny 实测 forward mean 3.85ms/P50 4.14/P95 5.28ms、RSS≈0.298GB、能量代理 0.305/0.914mJ（15W/45W 假设），personal-v0 解析 active 52.0M / capacity 833.4M（6.24%）；专家 LRU 热集 + 磁盘冷存储分页原型，热集≤max_hot、选中专家必为热、与无分页输出一致。
 - **Vision closure 已验证**：[natlife/personal_state.py](natlife/personal_state.py) 将只读 Anchor、结构化自我模型（目标栈/能力边界/偏好/置信度）、情感状态与片状记忆合成状态向量，并提供有界、始终保留用户请求的上下文构建；Anchor 冻结且文件不被改写；3 项测试；[NATLIFE_VISION_COVERAGE.md](NATLIFE_VISION_COVERAGE.md) 逐条覆盖 15 项适用设想，未发现完全缺失的架构支柱；安全限制按用户指示不适用/已移除。
-- **Galaxy 实测**见 [最新报告](GALAXY_VALIDATION.md)。RX 5500 XT 上的原生 DirectML 对照覆盖三份适配器，另有 Vulkan 外部模型对照。默认聊天和训练用 CPU。
+- **Galaxy 实测**见 [最新报告](GALAXY_VALIDATION.md)。RX 5500 XT 上的原生 DirectML 对照覆盖四份适配器，另有 Vulkan 外部模型对照。默认聊天和训练用 CPU。
 - **未完成**的 R1 涉及真实规模预训练和可靠通用能力，R3 涉及真实专家分页、量化和能耗。百轮以上人格与跨会话记忆尚未验证。
 - **不包含**：Qwen 或其他外部基座；Adhara2 权重/训练数据；个人数据；任何“已实现强能力”的宣称。
 

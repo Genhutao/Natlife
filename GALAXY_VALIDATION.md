@@ -1,6 +1,10 @@
 # Galaxy v0.1 验证报告
 
+> 更新后的[自定义角色](PERSONA_ACCEPTANCE.md)使用第四个适配器 roles36。[网页入口](http://127.0.0.1:18082/)支持角色延续、切换及退出。完整回归见 [role_upgrade](natlife/results/release_role_upgrade.json)。100 项测试和 24 项本地检查通过。此前三分支数据保留作对照。
+
 2026-12-20 ｜ [运行与训练命令](GALAXY_RUN.md) · [默认组合逐题输出](natlife/results/release_final36.json) · [验收程序](natlife/verify_release.py)
+
+## 三分支版本 final36 的验证记录
 
 **结论**　Galaxy 在两套项目记忆、角色和短任务上均有改善。模型能从核验过的错误更新个人 LoRA，在同类任务中迁移。简单计算、比较方向、信息是否已给出仍会出错。没有证据表明它能自行判断任意答案的真伪，或跨领域持续变强。Natlife 的 R1 和 R3 仍未完成。
 

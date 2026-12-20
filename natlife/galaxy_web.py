@@ -2,6 +2,8 @@
 
 from pathlib import Path
 from typing import Literal
+from urllib.parse import quote
+from .roles import Role, current
 
 import httpx
 import uvicorn
@@ -58,7 +60,14 @@ class Turn(BaseModel):
     assistant: str = Field(max_length=1200)
 
 
+class Card(BaseModel):
+    name: str = Field(max_length=32)
+    detail: str = Field(max_length=150)
+    cue: str = Field(max_length=100)
+
+
 class Prompt(BaseModel):
+    persona: Card | None = None
     history: list[Turn] = Field(max_length=6)
     text: str = Field(min_length=1, max_length=2000)
     temperature: float = Field(ge=0, le=1)
@@ -75,6 +84,8 @@ class Prompt(BaseModel):
                 dict(role="user", content=pair.user),
                 dict(role="assistant", content=pair.assistant),
             ]
+        if self.persona:
+            history.insert(0, Role(**self.persona.model_dump()).packet())
         return history + [dict(role="user", content=self.text)]
 
 
@@ -85,6 +96,8 @@ async def chat(prompt: Prompt, request: Request):
         or request.headers.get("x-galaxy") != "chat"
     ):
         raise HTTPException(403, "仅允许本机聊天页发起请求。")
+    messages = prompt.messages()
+    active, _ = current(messages)
     c = client()
     try:
         req = c.build_request(
@@ -94,7 +107,7 @@ async def chat(prompt: Prompt, request: Request):
                 "model": "galaxy-v0.1",
                 "stream": True,
                 "stream_options": {"include_usage": True},
-                "messages": prompt.messages(),
+                "messages": messages,
                 "temperature": prompt.temperature,
                 "max_tokens": prompt.limit,
             },
@@ -115,7 +128,10 @@ async def chat(prompt: Prompt, request: Request):
     return StreamingResponse(
         response.aiter_bytes(),
         media_type="text/event-stream",
-        headers={"Cache-Control": "no-store"},
+        headers={
+            "Cache-Control": "no-store",
+            "X-Galaxy-Role": quote(Card(**vars(active)).model_dump_json(), safe="") if active else "",
+        },
         background=BackgroundTask(close),
     )
 

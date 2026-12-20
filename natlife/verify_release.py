@@ -187,6 +187,29 @@ def verify(name):
         and exp["trial"]["metrics"]["rank"] > exp["trial"]["parent_rank"]
         and digest(exp["reloaded"]) == exp["trial"]["metrics"]["sha256"]
     )
+    if "roles" in release["adapters"]:
+        role = release["adapters"]["roles"]
+        for suite in ("names", "profile"):
+            data = read(suite + "_" + Path(role["path"]).stem)
+            cases = data["cases"]
+            passed = [
+                bool(re.search(r.get("expected") or r["pattern"], r["response"], re.I))
+                and "galaxy" not in r["response"].lower()
+                and "清和" not in r["response"]
+                for r in cases
+            ]
+            checks[suite] = (
+                data["sha256"] == role["sha256"]
+                and data["audit"]["slow_state_unchanged"]
+                and data["audit"]["live_memory_unchanged"]
+                and len(cases) == 24
+                and (
+                    all(passed)
+                    if suite == "names"
+                    else sum(passed) >= 22
+                    and sum(hit and c["kind"] == "recall" for hit, c in zip(passed, cases)) == 12
+                )
+            )
     return checks
 
 

@@ -13,6 +13,7 @@ from .autonomy import GalaxyWork, NeuralPolicy, Scheduler
 from .batch_decode import chat_many, client_for
 from .context_eval import MemoryKeeper, SYSTEM, build_messages
 from .experience import Experience
+from .roles import EXIT_ROLE, PREFIX, current
 
 ADAPTERS = Path(__file__).parent / "adapters"
 
@@ -27,12 +28,14 @@ FACTUAL = re.compile(
 )
 
 
-EXIT_ROLE = re.compile(
-    "出戏|不演了|停止扮演|结束扮演|结束角色|角色.{0,8}(结束|到此为止)|回到你自己|做回你自己"
-)
-
-
 def route(messages):
+    role, _ = current(messages)
+    if role:
+        return role.specialist(messages[-1]["content"])
+    return _ordinary_route(messages)
+
+
+def _ordinary_route(messages):
     q = messages[-1]["content"]
     if EXIT_ROLE.search(q):
         return "social"
@@ -47,8 +50,9 @@ def route(messages):
 
 
 class Galaxy:
-    def __init__(self, *, context, skills, social, threads=3):
+    def __init__(self, *, context, skills, social, threads=3, roles=None):
         self.adapters = dict(context=context, skills=skills, social=social)
+        self.adapters["roles"] = roles or ADAPTERS / "roles36.pt"
         self.threads = threads
         self.clients = {}
 
@@ -60,7 +64,24 @@ class Galaxy:
 
     @staticmethod
     def prepare(messages):
-        lane = route(messages)
+        active, started = current(messages)
+        messages = [
+            m for m in messages if not (m["role"] == "system" and m["content"].startswith(PREFIX))
+        ]
+        lane = _ordinary_route(messages)
+        if active:
+            systems = [m for m in messages if m["role"] == "system" and m["content"] != SYSTEM]
+            dialog = [m for m in messages if m["role"] != "system"]
+            if started:
+                dialog = dialog[-1:]
+            if active.specialist(dialog[-1]["content"]) == "roles":
+                if any(m["role"] == "assistant" and "Galaxy" in m["content"] for m in dialog[-3:]):
+                    dialog = dialog[-1:]
+                return "roles", [*systems, dict(role="system", content=active.system()), *dialog[-3:]]
+            lane = "social"
+            if not any(m["role"] == "user" and m["content"] == active.cue for m in dialog):
+                systems.append(dict(role="system", content=SYSTEM + "\n" + active.cue))
+            messages = systems + dialog
         if EXIT_ROLE.search(messages[-1]["content"]):
             # Exclude in-character demonstrations when returning to default.
             messages = [m for m in messages[:-1] if m["role"] == "system"] + messages[-1:]
@@ -108,6 +129,7 @@ class PersonalChat:
         )
         self.memory = MemoryKeeper()
         self.history = []
+        self.role = None
         self.sources = {}
         self.last = None
         self.private = None
@@ -153,6 +175,8 @@ class PersonalChat:
         # packet here, then hand only the prompt to the generation worker.
         if EXIT_ROLE.search(q):
             self.history.clear()
+        if self.role:
+            return [self.role.packet(), *self.history[-2:], dict(role="user", content=q)]
         use_memory = any(name in q for name in self.sources) or (
             bool(self.sources) and re.search("预算|评审|负责人|之前|刚才|项目", q)
         )
@@ -182,6 +206,9 @@ class PersonalChat:
             else:
                 response = await asyncio.to_thread(self.galaxy.chat, messages)
             if not practice:
+                self.role, changed = current(messages)
+                if changed:
+                    self.history.clear()
                 self.history = (
                     self.history
                     + [dict(role="user", content=q), dict(role="assistant", content=response.text)]
