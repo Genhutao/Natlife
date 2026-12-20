@@ -13,7 +13,7 @@ from .continual import digest
 from .deliberation_train import batch
 from .dialogue_holdout import CHAINS, HOLDOUT
 from .dialogue_state import SIGNALS
-from .neural_dialogue import Conversation, NeuralDialogue
+from .neural_dialogue import Conversation, NeuralDialogue, voice_for
 from .timeline import batch_text
 from .turn_overlap import overlaps
 
@@ -115,16 +115,28 @@ def transitions(policy):
 
 
 @torch.inference_mode()
-def run(version):
+def run(version, associative=False):
     torch.set_num_threads(2)
-    system = NeuralDialogue.load(version)
-    checkpoints = (version, "n1_mind", "n1_speech", "n1_mixture", "n1_voice", "n1_contrast", "n1_cue")
+    system = NeuralDialogue.load(version, associative=associative)
+    checkpoints = (
+        version,
+        "n1_mind",
+        voice_for(version),
+        "n1_mixture",
+        "n1_voice",
+        "n1_contrast",
+        "n1_cue",
+    )
+    if associative:
+        checkpoints += ("n1_calendar_route", "n1_focused_link", "n1_link_match")
     report = dict(weights={name: digest(ROOT / "adapters" / (name + ".pt")) for name in checkpoints})
     groups = {
         "intent": [(s, k) for k, examples in HOLDOUT.items() for s in examples],
         "chain_intent": [item for seq in CHAINS for item in seq],
     }
-    seen, near, counts = overlaps(version, [s for rows in groups.values() for s, k in rows])
+    seen, near, counts = overlaps(
+        version, [s for rows in groups.values() for s, k in rows], links=associative
+    )
     report["input_streams"] = counts
     for name, inputs in groups.items():
         rows = [r for r in inputs if r[0] not in seen]
@@ -154,6 +166,35 @@ def run(version):
             normalized_correct=sum(clean),
         )
         print(name, report[name]["correct"], len(rows), flush=True)
+    if associative:
+        # Feed back actual model outputs into subsequent turns. Never skip a context turn,
+        # even if it is marked ineligible for scoring by training replay.
+        streams = {"intent": [[q] for q in groups["intent"]], "chain_intent": CHAINS}
+        for subset, sequences in streams.items():
+            counts = Counter()
+            changes = []
+            for seq in sequences:
+                session = Conversation(system)
+                clean_chain = True
+                for text, label in seq:
+                    out = session.step(text, START)
+                    if text in seen:
+                        continue
+                    matched = out["signal"] == label
+                    counts["n"] += 1
+                    counts["correct"] += int(matched)
+                    if text not in near:
+                        counts["normalized_n"] += 1
+                        counts["normalized_correct"] += int(matched)
+                    if not matched:
+                        changes.append(
+                            dict(input=text, expected=label, actual=out["signal"], response=out["text"])
+                        )
+                        clean_chain = False
+                counts["chains"] += 1
+                counts["no_detected_error"] += int(clean_chain)
+            report[subset + "_routed"] = dict(**counts, errors=changes)
+            print(subset, "routed", dict(counts), flush=True)
     report["recurrent"] = transitions(system.policy)
     print(report["recurrent"]["full"], flush=True)
     report["dialogues"] = []
@@ -189,12 +230,13 @@ def run(version):
     report["passed_turns"] = correct
     report["turns"] = total
     print(correct, total, flush=True)
-    (ROOT / "results" / ("dialogue_" + version + ".json")).write_text(
-        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf8"
-    )
+    (
+        ROOT / "results" / ("dialogue_" + version + ("_linked" if associative else "") + ".json")
+    ).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf8")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("version", nargs="?", default="n1_perception")
+    parser.add_argument("--associative", action="store_true")
     run(**vars(parser.parse_args()))

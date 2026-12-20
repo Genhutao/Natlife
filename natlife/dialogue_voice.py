@@ -13,7 +13,7 @@ VARIANTS = 4
 
 
 class DialogueVoice(nn.Module):
-    def __init__(self, alphabet, width=144):
+    def __init__(self, alphabet, width=144, events=0):
         super().__init__()
         self.register_buffer("alphabet", torch.as_tensor(alphabet, dtype=torch.long))
         self.width = width
@@ -27,8 +27,23 @@ class DialogueVoice(nn.Module):
         self.speech = nn.GRU(width + 72, width, batch_first=True)
         self.readout = nn.Sequential(nn.LayerNorm(width), nn.Linear(width, len(alphabet) + MAX_NAME))
 
-    def condition(self, style, role, mood, variant, present):
-        return self.features(torch.cat((style, role, mood, variant, present), -1))
+        self.events = events
+        if events:
+            self.attend = nn.Linear(len(STYLES), 1)
+            self.occasion = nn.Linear(events - 1, width, bias=False)
+            self.tone = nn.Linear(VARIANTS, width, bias=False)
+            self.layer = nn.LayerNorm(width)
+            nn.init.normal_(self.occasion.weight, std=0.25)
+
+    def condition(self, style, role, mood, variant, present, event=None):
+        ctx = self.features(torch.cat((style, role, mood, variant, present), -1))
+        if event is None or not self.events:
+            return ctx
+        weight = self.attend(style).sigmoid()
+        evidence = event[:, 1:].square()
+        # Confidence matters. Diffuse evidence should leave the neutral response unchanged.
+        color = self.occasion(evidence) * 6 + self.tone(variant) * evidence.sum(-1, keepdim=True)
+        return self.layer(ctx + weight * color)
 
     def forward(self, ctx, previous, state=None):
         x = torch.cat((ctx[:, None, :].expand(-1, previous.shape[1], -1), self.embedding(previous)), 2)
@@ -50,10 +65,10 @@ class DialogueVoice(nn.Module):
         return self.readout(hidden), state
 
     @torch.no_grad()
-    def generate(self, style, role, mood, variant, entity, limit=54):
+    def generate(self, style, role, mood, variant, entity, limit=54, *, event=None):
         symbols = torch.cat((self.alphabet[None].expand(len(entity), -1), entity), 1)
         prev = torch.full((len(entity), 1), BOS, dtype=torch.long, device=style.device)
-        ctx = self.condition(style, role, mood, variant, (entity != 0).float())
+        ctx = self.condition(style, role, mood, variant, (entity != 0).float(), event)
         state = None
         rows = []
         ended = torch.zeros_like(prev, dtype=torch.bool)

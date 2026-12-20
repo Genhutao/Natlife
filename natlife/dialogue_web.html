@@ -218,14 +218,14 @@ function status(ok){
  $('tick').disabled=!ok||!turn;coach(last);
 }
 function resize(){input.style.height='auto';input.style.height=Math.min(114,input.scrollHeight)+'px';txt('count',input.value.length+' / 94')}
-function push(content,kind,meta,source,number){
+function push(content,kind,meta,sources,number){
  $('welcome')?.remove();
  const item=document.createElement('article');item.className='bubble '+kind;
  if(number)item.id='u'+number;
  if(kind!=='user'){const a=document.createElement('div');a.className='avatar';a.innerHTML='<svg width="22" height="22"><use href="#star"/></svg>';item.append(a)}
  const body=document.createElement('div'),p=document.createElement('p'),foot=document.createElement('small');
  p.textContent=content;foot.textContent=meta;
- if(source&&$('u'+source)){
+ for(const source of Array.isArray(sources)?sources:[sources]){if(!source||!$('u'+source))continue;
   const b=document.createElement('button');b.className='ref';b.textContent='来源 #'+source;
   b.onclick=()=>{const row=$('u'+source);row.scrollIntoView({block:'nearest'});row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),1500)};
   foot.append(' · ',b)
@@ -267,12 +267,12 @@ function receive(r){
  if(r.tick&&last&&options)r.signal=last.signal;
  turn=r.turn;last=r;status(true);showState(r);
  if(r.input)push(r.input,'user','#'+r.turn,null,r.turn);
- if(r.text)push(r.text,r.tick?'idle':'reply',(r.corrected?'已纠正 · ':'')+(r.tick?'空闲回顾 · '+moves[r.move]:roles[r.role])+(r.ended?'':' · 已截断'),r.source);
+ if(r.text)push(r.text,r.tick?'idle':'reply',(r.corrected?'已纠正 · ':'')+(r.tick?'空闲回顾 · '+moves[r.move]:roles[r.role])+(r.recorded?' · 已记入日历':'')+(r.ended?'':' · 已截断'),r.sources||r.source);
 }
 function showState(r){
- const action=moves[r.move],affect=feelings[r.mood],role=roles[r.role],ref=r.source?'第 '+r.source+' 轮':'无明确来源';
+ const action=moves[r.move],affect=feelings[r.mood],role=roles[r.role],ref=r.sources?.length>1?r.sources.map(n=>'#'+n).join(' → '):r.source?'第 '+r.source+' 轮':'无明确来源';
  const percent=Math.round(100*r.review)+'%';
- txt('headline',(r.tick?'空闲 · ':'')+action);txt('basis',[reads[r.track],ref,role,affect].join('　·　'));
+ txt('headline',r.linked?'根据线索回忆':(r.tick?'空闲 · ':'')+action);txt('basis',[reads[r.track],ref,role,affect].join('　·　'));
  txt('role',role);txt('feeling',affect);txt('source',ref);txt('share',percent);$('level').style.width=percent;
 
 }

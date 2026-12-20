@@ -117,7 +117,7 @@ class TimelineN1(NatlifeModel):
         self.tok_emb.requires_grad_(False)
         self.state_adapter.requires_grad_(False)
 
-    def forward(self, ids, lengths):
+    def encode_context(self, ids, lengths):
         b, t = ids.shape
         positions = torch.arange(t, device=ids.device)[None]
         rev = (lengths[:, None] - 1 - positions).clamp_min(0)
@@ -126,6 +126,11 @@ class TimelineN1(NatlifeModel):
         info = super().forward(all_ids, project_logits=False)
         first, last = info["hidden"].chunk(2)
         x = torch.cat([first, last.gather(1, rev[:, :, None].expand_as(last))], -1)
+        return x, mask, info["aux_loss"]
+
+    def forward(self, ids, lengths):
+        x, mask, aux = self.encode_context(ids, lengths)
+        t = ids.size(1)
         att = self.pooling(x).masked_fill(mask[:, :, None], -100).transpose(1, 2).softmax(-1)
         field, day, role = (att @ x).unbind(1)
         spans = self.tag(x).masked_fill((ids < 8)[:, :, None], -100)
@@ -142,4 +147,4 @@ class TimelineN1(NatlifeModel):
             spans,
             copy(spans[:, :, 0], WIDTH),
             copy(spans[:, :, 1], PEER),
-        ), info["aux_loss"]
+        ), aux

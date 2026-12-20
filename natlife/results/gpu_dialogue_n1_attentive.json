@@ -1,0 +1,665 @@
+{
+  "checkpoints": {
+    "n1_attentive": "8f123e45aaff79bebddcd370c54b28dd4819bd08a27c8b1ed8bf4fbaeef6bb12",
+    "n1_mind": "f756ce8f74eb8fb24b7e077f2da2b91020463ec7fb0f7bc9f986d359e80c1f8a",
+    "n1_empathy": "06dcd5f625a03bb33d2d774ce9fc293a1e7d5eb8b6c46e982c866a8310462722"
+  },
+  "torch": "2.4.1+cpu",
+  "device": "Radeon RX 5500 XT",
+  "passed": true,
+  "correct": 26,
+  "n": 26,
+  "maximum_error": 4.76837158203125e-06,
+  "cases": [
+    {
+      "cpu": {
+        "signal": "understand",
+        "style": "understand",
+        "role": "none",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "我能理解一部分，也可能漏掉了你最在意的地方。",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "understand",
+        "style": "understand",
+        "role": "none",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "我能理解一部分，也可能漏掉了你最在意的地方。",
+        "ended": true
+      },
+      "error": 2.384185791015625e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "binary",
+        "style": "yes",
+        "role": "none",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "能",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "binary",
+        "style": "yes",
+        "role": "none",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "能",
+        "ended": true
+      },
+      "error": 2.384185791015625e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "named",
+        "style": "named",
+        "role": "named",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "我是星璃。你想跟我说什么？",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "named",
+        "style": "named",
+        "role": "named",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "我是星璃。你想跟我说什么？",
+        "ended": true
+      },
+      "error": 1.9073486328125e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "identity",
+        "style": "identity",
+        "role": "named",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "我叫星璃。",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "identity",
+        "style": "identity",
+        "role": "named",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "我叫星璃。",
+        "ended": true
+      },
+      "error": 3.814697265625e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "role_keep",
+        "style": "role_keep",
+        "role": "named",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "我还在呀，我是星璃。",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "role_keep",
+        "style": "role_keep",
+        "role": "named",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "我还在呀，我是星璃。",
+        "ended": true
+      },
+      "error": 3.337860107421875e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "role_exit",
+        "style": "role_exit",
+        "role": "none",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "好，我们接着聊。",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "role_exit",
+        "style": "role_exit",
+        "role": "none",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "好，我们接着聊。",
+        "ended": true
+      },
+      "error": 2.86102294921875e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "cat",
+        "style": "cat",
+        "role": "cat",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "喵呜。小猫悄悄蹭了蹭你的手。",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "cat",
+        "style": "cat",
+        "role": "cat",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "喵呜。小猫悄悄蹭了蹭你的手。",
+        "ended": true
+      },
+      "error": 3.814697265625e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "affection",
+        "style": "affection",
+        "role": "cat",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "喜欢呀，喵～（轻轻蹭蹭你的手）",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "affection",
+        "style": "affection",
+        "role": "cat",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "喜欢呀，喵～（轻轻蹭蹭你的手）",
+        "ended": true
+      },
+      "error": 2.86102294921875e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "surprise",
+        "style": "surprise",
+        "role": "cat",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "（竖起耳朵）喵？怎么啦？",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "surprise",
+        "style": "surprise",
+        "role": "cat",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "（竖起耳朵）喵？怎么啦？",
+        "ended": true
+      },
+      "error": 3.814697265625e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "sad",
+        "style": "sad",
+        "role": "none",
+        "mood": "sad",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "听起来你心里挺不好受的。想从哪儿说起？",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "sad",
+        "style": "sad",
+        "role": "none",
+        "mood": "sad",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "听起来你心里挺不好受的。想从哪儿说起？",
+        "ended": true
+      },
+      "error": 2.86102294921875e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "idle",
+        "style": "reflect",
+        "role": "none",
+        "mood": "sad",
+        "channel": "speak",
+        "move": "reflect",
+        "answer": "我记得你说心里难受。你不用急着振作。",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "idle",
+        "style": "reflect",
+        "role": "none",
+        "mood": "sad",
+        "channel": "speak",
+        "move": "reflect",
+        "answer": "我记得你说心里难受。你不用急着振作。",
+        "ended": true
+      },
+      "error": 2.384185791015625e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "idle",
+        "style": "quiet",
+        "role": "none",
+        "mood": "sad",
+        "channel": "quiet",
+        "move": "wait",
+        "answer": "",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "idle",
+        "style": "quiet",
+        "role": "none",
+        "mood": "sad",
+        "channel": "quiet",
+        "move": "wait",
+        "answer": "",
+        "ended": true
+      },
+      "error": 2.86102294921875e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "advice",
+        "style": "advice",
+        "role": "none",
+        "mood": "sad",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "难过的时候，先给自己留点时间。要不要说说最难受的那一刻？",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "advice",
+        "style": "advice",
+        "role": "none",
+        "mood": "sad",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "难过的时候，先给自己留点时间。要不要说说最难受的那一刻？",
+        "ended": true
+      },
+      "error": 3.814697265625e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "silence",
+        "style": "silence",
+        "role": "none",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "listen",
+        "answer": "好，先不打扰你。",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "silence",
+        "style": "silence",
+        "role": "none",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "listen",
+        "answer": "好，先不打扰你。",
+        "ended": true
+      },
+      "error": 2.86102294921875e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "idle",
+        "style": "quiet",
+        "role": "none",
+        "mood": "neutral",
+        "channel": "quiet",
+        "move": "wait",
+        "answer": "",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "idle",
+        "style": "quiet",
+        "role": "none",
+        "mood": "neutral",
+        "channel": "quiet",
+        "move": "wait",
+        "answer": "",
+        "ended": true
+      },
+      "error": 2.86102294921875e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "task_fail",
+        "style": "task_fail",
+        "role": "none",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "看来这一步没走通，咱们先看看卡在哪儿。",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "task_fail",
+        "style": "task_fail",
+        "role": "none",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "看来这一步没走通，咱们先看看卡在哪儿。",
+        "ended": true
+      },
+      "error": 2.86102294921875e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "idle",
+        "style": "check",
+        "role": "none",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "inspect",
+        "answer": "得先核对失败时的实际结果。",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "idle",
+        "style": "check",
+        "role": "none",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "inspect",
+        "answer": "得先核对失败时的实际结果。",
+        "ended": true
+      },
+      "error": 2.0265579223632812e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "idle",
+        "style": "plan",
+        "role": "none",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "plan",
+        "answer": "我想先把这件事分成可以检查的小步。",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "idle",
+        "style": "plan",
+        "role": "none",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "plan",
+        "answer": "我想先把这件事分成可以检查的小步。",
+        "ended": true
+      },
+      "error": 3.814697265625e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "idle",
+        "style": "compose",
+        "role": "none",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "compose",
+        "answer": "第一步，选一个能直接检查的目标。",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "idle",
+        "style": "compose",
+        "role": "none",
+        "mood": "neutral",
+        "channel": "speak",
+        "move": "compose",
+        "answer": "第一步，选一个能直接检查的目标。",
+        "ended": true
+      },
+      "error": 4.291534423828125e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "idle",
+        "style": "quiet",
+        "role": "none",
+        "mood": "neutral",
+        "channel": "quiet",
+        "move": "wait",
+        "answer": "",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "idle",
+        "style": "quiet",
+        "role": "none",
+        "mood": "neutral",
+        "channel": "quiet",
+        "move": "wait",
+        "answer": "",
+        "ended": true
+      },
+      "error": 3.814697265625e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "angry",
+        "style": "angry",
+        "role": "none",
+        "mood": "angry",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "听得出来你很生气。哪一点最让你火大？",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "angry",
+        "style": "angry",
+        "role": "none",
+        "mood": "angry",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "听得出来你很生气。哪一点最让你火大？",
+        "ended": true
+      },
+      "error": 4.76837158203125e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "idle",
+        "style": "reflect",
+        "role": "none",
+        "mood": "angry",
+        "channel": "speak",
+        "move": "reflect",
+        "answer": "刚才那件事让你很生气，我还在听。",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "idle",
+        "style": "reflect",
+        "role": "none",
+        "mood": "angry",
+        "channel": "speak",
+        "move": "reflect",
+        "answer": "刚才那件事让你很生气，我还在听。",
+        "ended": true
+      },
+      "error": 3.814697265625e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "happy",
+        "style": "happy",
+        "role": "none",
+        "mood": "happy",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "这五十米你从头游到了尾，第一次做到，值得给自己鼓掌！",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "happy",
+        "style": "happy",
+        "role": "none",
+        "mood": "happy",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "这五十米你从头游到了尾，第一次做到，值得给自己鼓掌！",
+        "ended": true
+      },
+      "error": 3.0994415283203125e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "idle",
+        "style": "reflect",
+        "role": "none",
+        "mood": "happy",
+        "channel": "speak",
+        "move": "reflect",
+        "answer": "中途一次都没停，五十米就这么游下来了，恭喜你呀。",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "idle",
+        "style": "reflect",
+        "role": "none",
+        "mood": "happy",
+        "channel": "speak",
+        "move": "reflect",
+        "answer": "中途一次都没停，五十米就这么游下来了，恭喜你呀。",
+        "ended": true
+      },
+      "error": 4.76837158203125e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "relieved",
+        "style": "relieved",
+        "role": "none",
+        "mood": "relieved",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "好受一点就好。咱们慢慢来。",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "relieved",
+        "style": "relieved",
+        "role": "none",
+        "mood": "relieved",
+        "channel": "speak",
+        "move": "answer",
+        "answer": "好受一点就好。咱们慢慢来。",
+        "ended": true
+      },
+      "error": 3.814697265625e-06,
+      "agree": true,
+      "meets_probe": true
+    },
+    {
+      "cpu": {
+        "signal": "listen",
+        "style": "listen",
+        "role": "none",
+        "mood": "relieved",
+        "channel": "speak",
+        "move": "listen",
+        "answer": "你慢慢讲，我先不插话。",
+        "ended": true
+      },
+      "gpu": {
+        "signal": "listen",
+        "style": "listen",
+        "role": "none",
+        "mood": "relieved",
+        "channel": "speak",
+        "move": "listen",
+        "answer": "你慢慢讲，我先不插话。",
+        "ended": true
+      },
+      "error": 2.86102294921875e-06,
+      "agree": true,
+      "meets_probe": true
+    }
+  ]
+}

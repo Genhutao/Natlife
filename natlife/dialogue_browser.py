@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent
 
 
-def run(port=18087):
+def run(port=18087, links=False):
     url = f"http://127.0.0.1:{port}/"
     rows = []
     errors = []
@@ -114,7 +114,37 @@ def run(port=18087):
         third.locator("#welcome").wait_for()
         assert say(third, "你好呀") == before
         assert other.inner_text("#parameters").endswith(" 0")
-        for p in (first, other, third):
+        pages = [first, other, third]
+        if links:
+            fourth = tab(390)
+            pages.append(fourth)
+            fourth.locator("#auto").uncheck()
+            say(fourth, "今天我跟程雨一起去了海洋馆。")
+            say(fourth, "今天中午我和程雨一起吃了冰粉。")
+            fourth.fill("#days", "24")
+            fourth.locator("#advance button").click()
+            fourth.wait_for_selector(".notice")
+            assert "冰粉" in say(fourth, "我去海洋馆那天中午吃了什么？")
+            assert fourth.inner_text("#source") == "#1 → #2"
+            refs = fourth.locator("article.reply").last.locator(".ref")
+            assert refs.count() == 2
+            for i in range(2):
+                refs.nth(i).click()
+                assert fourth.is_visible(f"#u{i + 1}.flash")
+            fourth.screenshot(path=str(ROOT / "adapters" / "n1_link_chat.png"))
+            assert "冰粉" not in say(fourth, "24天前中午我吃的是什么？")
+            assert "冰粉" in say(fourth, "那天我跟程雨一起的。")
+            assert "冰粉" not in say(fourth, "我跟程语去海洋馆的那一天，中午吃的什么？")
+            say(fourth, "我有点失落")
+            assert "难过" in fourth.inner_text("#feeling")
+            fourth.fill("#days", "1")
+            fourth.locator("#advance button").click()
+            fourth.locator(".notice").nth(1).wait_for()
+            assert "失落" in say(fourth, "昨天我感到怎么样？")
+            assert "小樱" in say(fourth, "我可以叫你小樱吗")
+            assert "小樱" in say(fourth, "你是谁呀")
+            assert fourth.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        for p in pages:
             assert not p.text_content("#alert")
             p.close()
         browser.close()
@@ -127,4 +157,5 @@ def run(port=18087):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--port", type=int, default=18087)
+    p.add_argument("--links", action="store_true")
     run(**vars(p.parse_args()))

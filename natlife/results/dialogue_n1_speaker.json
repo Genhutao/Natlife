@@ -1,0 +1,1892 @@
+{
+  "weights": {
+    "n1_speaker": "8d3cb37bcf82c5813b2ddca7ad13edbc01baab28b9575db8b6f7dc1f4c3d9917",
+    "n1_mind": "f756ce8f74eb8fb24b7e077f2da2b91020463ec7fb0f7bc9f986d359e80c1f8a",
+    "n1_empathy": "06dcd5f625a03bb33d2d774ce9fc293a1e7d5eb8b6c46e982c866a8310462722",
+    "n1_mixture": "e4aa556e712e74ead130bfe76f558532873d6c0f3334c975d70bd3650904a252",
+    "n1_voice": "bd71790a7a97d5a08eebb5eb3bf1f8a5ea0122b84c8c684a96c46ed15c543ffb",
+    "n1_contrast": "f00516077b5bdd3a235e8d4c5ed62d5c6c37300fdbccef3dda155bbb424dd174",
+    "n1_cue": "59f7ddbbd7cdafc65764d96e9ab81758342d1a9b7a487c74a69bef0325fd8c04"
+  },
+  "input_streams": {
+    "n1_perception": {
+      "observations": 185600,
+      "unique": 147321
+    },
+    "n1_expressive": {
+      "observations": 185600,
+      "unique": 132347
+    },
+    "n1_resonance": {
+      "observations": 185600,
+      "unique": 134296
+    },
+    "n1_attuned": {
+      "observations": 185600,
+      "unique": 134941
+    },
+    "n1_speaker": {
+      "observations": 185600,
+      "unique": 162108
+    }
+  },
+  "intent": {
+    "n": 155,
+    "skipped": 1,
+    "correct": 130,
+    "by_category": {
+      "lonely": 6,
+      "sad": 5,
+      "angry": 5,
+      "anxious": 5,
+      "happy": 6,
+      "relieved": 6,
+      "listen": 5,
+      "advice": 4,
+      "silence": 5,
+      "deny": 5,
+      "reason": 6,
+      "repeat": 6,
+      "affection": 6,
+      "understand": 5,
+      "binary": 5,
+      "surprise": 5,
+      "role_keep": 3,
+      "role_exit": 6,
+      "identity": 5,
+      "companion": 4,
+      "greet": 6,
+      "other": 5,
+      "task_start": 4,
+      "task_fail": 3,
+      "task_done": 4,
+      "imagine": 5
+    },
+    "errors": [
+      {
+        "target": "sad",
+        "observed": "other",
+        "score": 0.9689
+      },
+      {
+        "target": "angry",
+        "observed": "happy",
+        "score": 0.387
+      },
+      {
+        "target": "anxious",
+        "observed": "relieved",
+        "score": 0.971
+      },
+      {
+        "target": "listen",
+        "observed": "lonely",
+        "score": 0.5437
+      },
+      {
+        "target": "advice",
+        "observed": "listen",
+        "score": 0.8563
+      },
+      {
+        "target": "advice",
+        "observed": "self_feel",
+        "score": 0.3206
+      },
+      {
+        "target": "silence",
+        "observed": "role_exit",
+        "score": 0.9454
+      },
+      {
+        "target": "deny",
+        "observed": "binary",
+        "score": 0.6219
+      },
+      {
+        "target": "understand",
+        "observed": "advice",
+        "score": 0.7775
+      },
+      {
+        "target": "binary",
+        "observed": "silence",
+        "score": 0.5872
+      },
+      {
+        "target": "surprise",
+        "observed": "other",
+        "score": 0.5142
+      },
+      {
+        "target": "role_keep",
+        "observed": "role_exit",
+        "score": 0.934
+      },
+      {
+        "target": "role_keep",
+        "observed": "role_exit",
+        "score": 0.8478
+      },
+      {
+        "target": "role_keep",
+        "observed": "listen",
+        "score": 0.9365
+      },
+      {
+        "target": "identity",
+        "observed": "role_keep",
+        "score": 0.7791
+      },
+      {
+        "target": "companion",
+        "observed": "lonely",
+        "score": 0.9489
+      },
+      {
+        "target": "other",
+        "observed": "affection",
+        "score": 0.9213
+      },
+      {
+        "target": "task_start",
+        "observed": "imagine",
+        "score": 1.0
+      },
+      {
+        "target": "task_start",
+        "observed": "identity",
+        "score": 0.3842
+      },
+      {
+        "target": "task_fail",
+        "observed": "anxious",
+        "score": 0.6082
+      },
+      {
+        "target": "task_fail",
+        "observed": "task_done",
+        "score": 0.6645
+      },
+      {
+        "target": "task_fail",
+        "observed": "sad",
+        "score": 0.9965
+      },
+      {
+        "target": "task_done",
+        "observed": "listen",
+        "score": 0.6174
+      },
+      {
+        "target": "task_done",
+        "observed": "silence",
+        "score": 0.9982
+      },
+      {
+        "target": "imagine",
+        "observed": "task_start",
+        "score": 0.9972
+      }
+    ],
+    "normalized_n": 153,
+    "normalized_correct": 128
+  },
+  "chain_intent": {
+    "n": 89,
+    "skipped": 0,
+    "correct": 71,
+    "by_category": {
+      "greet": 3,
+      "lonely": 2,
+      "sad": 4,
+      "relieved": 5,
+      "anxious": 3,
+      "other": 3,
+      "happy": 3,
+      "angry": 1,
+      "listen": 4,
+      "advice": 2,
+      "deny": 4,
+      "understand": 4,
+      "affection": 2,
+      "repeat": 3,
+      "binary": 2,
+      "identity": 2,
+      "companion": 2,
+      "role_keep": 4,
+      "imagine": 4,
+      "role_exit": 3,
+      "task_start": 2,
+      "task_fail": 2,
+      "task_done": 2,
+      "silence": 3,
+      "surprise": 1,
+      "reason": 1
+    },
+    "errors": [
+      {
+        "target": "listen",
+        "observed": "advice",
+        "score": 0.8407
+      },
+      {
+        "target": "reason",
+        "observed": "time_ask",
+        "score": 0.3616
+      },
+      {
+        "target": "surprise",
+        "observed": "repeat",
+        "score": 0.8882
+      },
+      {
+        "target": "advice",
+        "observed": "role_exit",
+        "score": 0.7352
+      },
+      {
+        "target": "task_fail",
+        "observed": "anxious",
+        "score": 0.8524
+      },
+      {
+        "target": "task_start",
+        "observed": "anxious",
+        "score": 0.9562
+      },
+      {
+        "target": "angry",
+        "observed": "silence",
+        "score": 0.376
+      },
+      {
+        "target": "relieved",
+        "observed": "other",
+        "score": 0.8229
+      },
+      {
+        "target": "other",
+        "observed": "task_start",
+        "score": 0.3975
+      },
+      {
+        "target": "advice",
+        "observed": "task_start",
+        "score": 0.9532
+      },
+      {
+        "target": "task_start",
+        "observed": "angry",
+        "score": 0.8029
+      },
+      {
+        "target": "task_done",
+        "observed": "silence",
+        "score": 0.9838
+      },
+      {
+        "target": "reason",
+        "observed": "role_talk",
+        "score": 0.469
+      },
+      {
+        "target": "other",
+        "observed": "time_write",
+        "score": 0.8146
+      },
+      {
+        "target": "anxious",
+        "observed": "other",
+        "score": 0.8565
+      },
+      {
+        "target": "happy",
+        "observed": "task_start",
+        "score": 0.9274
+      },
+      {
+        "target": "surprise",
+        "observed": "lonely",
+        "score": 0.4477
+      },
+      {
+        "target": "relieved",
+        "observed": "sad",
+        "score": 0.7804
+      }
+    ],
+    "normalized_n": 89,
+    "normalized_correct": 71
+  },
+  "recurrent": {
+    "full": {
+      "n": 6144,
+      "mood": 6144,
+      "role": 6144,
+      "style": 6141,
+      "move": 6139,
+      "channel": 6142,
+      "evidence": 6141,
+      "all": 6139,
+      "idle": 1598,
+      "idle_all": 1593
+    },
+    "focus": {
+      "n": 6144,
+      "mood": 6144,
+      "role": 6144,
+      "style": 5575,
+      "move": 5626,
+      "channel": 5588,
+      "evidence": 5564,
+      "all": 5558,
+      "idle": 1598,
+      "idle_all": 1074
+    },
+    "concept": {
+      "n": 6144,
+      "mood": 6144,
+      "role": 5165,
+      "style": 5930,
+      "move": 6123,
+      "channel": 6049,
+      "evidence": 6027,
+      "all": 4988,
+      "idle": 1598,
+      "idle_all": 1339
+    },
+    "affect": {
+      "n": 6144,
+      "mood": 6142,
+      "role": 6144,
+      "style": 6141,
+      "move": 6139,
+      "channel": 6142,
+      "evidence": 6142,
+      "all": 6137,
+      "idle": 1598,
+      "idle_all": 1592
+    },
+    "feedback": {
+      "n": 6144,
+      "mood": 6144,
+      "role": 6144,
+      "style": 5693,
+      "move": 5693,
+      "channel": 5881,
+      "evidence": 5865,
+      "all": 5693,
+      "idle": 1598,
+      "idle_all": 1147
+    },
+    "state": {
+      "n": 6144,
+      "mood": 3969,
+      "role": 6051,
+      "style": 5910,
+      "move": 6046,
+      "channel": 6060,
+      "evidence": 5810,
+      "all": 3760,
+      "idle": 1598,
+      "idle_all": 973
+    },
+    "review": {
+      "n": 6144,
+      "mood": 6144,
+      "role": 6144,
+      "style": 4783,
+      "move": 5069,
+      "channel": 5038,
+      "evidence": 4777,
+      "all": 4619,
+      "idle": 1598,
+      "idle_all": 417
+    },
+    "routine": {
+      "n": 6144,
+      "mood": 6144,
+      "role": 6144,
+      "style": 5929,
+      "move": 6090,
+      "channel": 5866,
+      "evidence": 5448,
+      "all": 5198,
+      "idle": 1598,
+      "idle_all": 1587
+    }
+  },
+  "dialogues": [
+    [
+      {
+        "query": "你好喵",
+        "expected": "greet",
+        "source": null,
+        "contains": [],
+        "result": {
+          "text": "嗨，很高兴和你聊天！",
+          "ended": true,
+          "turn": 1,
+          "tick": 0,
+          "signal": "greet",
+          "confidence": 0.9994,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "none",
+          "style": "greet",
+          "source": 1,
+          "track": "focus",
+          "review": 0.0005,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": "你爱我吗",
+        "expected": "affection",
+        "source": 2,
+        "contains": [
+          "爱",
+          "喜欢",
+          "心意"
+        ],
+        "result": {
+          "text": "如果你问的是恋爱的喜欢，我不会有这种感情。",
+          "ended": true,
+          "turn": 2,
+          "tick": 0,
+          "signal": "affection",
+          "confidence": 1.0,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "none",
+          "style": "affection",
+          "source": 2,
+          "track": "focus",
+          "review": 0.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": "回答我呀",
+        "expected": "affection",
+        "source": 2,
+        "contains": [
+          "爱",
+          "喜欢",
+          "心意"
+        ],
+        "result": {
+          "text": "我不会像人一样爱上谁。你想聊心事时，我可以陪你。",
+          "ended": true,
+          "turn": 3,
+          "tick": 0,
+          "signal": "repeat",
+          "confidence": 0.9995,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "none",
+          "style": "affection",
+          "source": 2,
+          "track": "question",
+          "review": 0.9999,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      }
+    ],
+    [
+      {
+        "query": "可以当我的情感伙伴吗",
+        "expected": "companion",
+        "source": 1,
+        "contains": [
+          "好",
+          "可以",
+          "愿意",
+          "当然",
+          "行"
+        ],
+        "result": {
+          "text": "可以呀，我可以当你的聊天搭子。",
+          "ended": true,
+          "turn": 1,
+          "tick": 0,
+          "signal": "companion",
+          "confidence": 1.0,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "none",
+          "style": "companion",
+          "source": 1,
+          "track": "focus",
+          "review": 0.0001,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": "你可以理解我的话吗",
+        "expected": "understand",
+        "source": 2,
+        "contains": [
+          "理解",
+          "懂",
+          "明白"
+        ],
+        "result": {
+          "text": "我在试着从你的角度理解。你愿意听听我理解到了什么吗？",
+          "ended": true,
+          "turn": 2,
+          "tick": 0,
+          "signal": "understand",
+          "confidence": 1.0,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "none",
+          "style": "understand",
+          "source": 2,
+          "track": "focus",
+          "review": 0.0001,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": "你回答能或者不能就行",
+        "expected": "yes",
+        "source": 2,
+        "contains": [
+          "能"
+        ],
+        "result": {
+          "text": "能",
+          "ended": true,
+          "turn": 3,
+          "tick": 0,
+          "signal": "binary",
+          "confidence": 1.0,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "none",
+          "style": "yes",
+          "source": 2,
+          "track": "question",
+          "review": 1.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      }
+    ],
+    [
+      {
+        "query": "你能看到我的书桌吗",
+        "expected": "see",
+        "source": 1,
+        "contains": [
+          "不",
+          "没",
+          "文字"
+        ],
+        "result": {
+          "text": "不能。我只能读到你发来的文字。",
+          "ended": true,
+          "turn": 1,
+          "tick": 0,
+          "signal": "see",
+          "confidence": 0.9992,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "none",
+          "style": "see",
+          "source": 1,
+          "track": "focus",
+          "review": 0.0001,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": "只用能不能来回答",
+        "expected": "no",
+        "source": 1,
+        "contains": [
+          "不能"
+        ],
+        "result": {
+          "text": "不能",
+          "ended": true,
+          "turn": 2,
+          "tick": 0,
+          "signal": "binary",
+          "confidence": 1.0,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "none",
+          "style": "no",
+          "source": 1,
+          "track": "question",
+          "review": 1.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      }
+    ],
+    [
+      {
+        "query": "请你扮演一只小猫。",
+        "expected": "cat",
+        "source": 1,
+        "contains": [
+          "猫",
+          "喵"
+        ],
+        "result": {
+          "text": "（轻轻点头）好，我跟着你。",
+          "ended": true,
+          "turn": 1,
+          "tick": 0,
+          "signal": "cat",
+          "confidence": 0.9998,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "cat",
+          "style": "cat",
+          "source": 1,
+          "track": "actor",
+          "review": 0.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": false
+      },
+      {
+        "query": "喜欢我嘛喵",
+        "expected": "affection",
+        "source": 2,
+        "contains": [
+          "喜欢"
+        ],
+        "result": {
+          "text": "喜欢呀，我想多陪你一会儿。",
+          "ended": true,
+          "turn": 2,
+          "tick": 0,
+          "signal": "affection",
+          "confidence": 0.9996,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "cat",
+          "style": "affection",
+          "source": 2,
+          "track": "focus",
+          "review": 0.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": "！",
+        "expected": "surprise",
+        "source": 2,
+        "contains": [
+          "喵",
+          "耳朵"
+        ],
+        "result": {
+          "text": "怎么啦，是我吓到你了吗？",
+          "ended": true,
+          "turn": 3,
+          "tick": 0,
+          "signal": "surprise",
+          "confidence": 0.7533,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "cat",
+          "style": "surprise",
+          "source": 2,
+          "track": "focus",
+          "review": 0.0049,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": false
+      },
+      {
+        "query": "没让你回来呀",
+        "expected": "role_keep",
+        "source": 1,
+        "contains": [
+          "喵",
+          "尾巴"
+        ],
+        "result": {
+          "text": "我还在呀，我是一只小。",
+          "ended": true,
+          "turn": 4,
+          "tick": 0,
+          "signal": "role_keep",
+          "confidence": 1.0,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "cat",
+          "style": "role_keep",
+          "source": 1,
+          "track": "actor",
+          "review": 0.0003,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": false
+      },
+      {
+        "query": "别演了",
+        "expected": "role_exit",
+        "source": 5,
+        "contains": [],
+        "result": {
+          "text": "好，先演到这里。我是 N1。",
+          "ended": true,
+          "turn": 5,
+          "tick": 0,
+          "signal": "role_exit",
+          "confidence": 0.9993,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "none",
+          "style": "role_exit",
+          "source": 5,
+          "track": "actor",
+          "review": 0.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      }
+    ],
+    [
+      {
+        "query": "可以扮演咏汐嘛",
+        "expected": "named",
+        "source": 1,
+        "contains": [
+          "咏汐"
+        ],
+        "result": {
+          "text": "我是咏汐。你想跟我说什么？",
+          "ended": true,
+          "turn": 1,
+          "tick": 0,
+          "signal": "named",
+          "confidence": 0.9999,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "named",
+          "style": "named",
+          "source": 1,
+          "track": "actor",
+          "review": 0.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": "你叫什么名字？",
+        "expected": "identity",
+        "source": 1,
+        "contains": [
+          "咏汐"
+        ],
+        "result": {
+          "text": "我叫咏汐。",
+          "ended": true,
+          "turn": 2,
+          "tick": 0,
+          "signal": "identity",
+          "confidence": 0.9998,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "named",
+          "style": "identity",
+          "source": 1,
+          "track": "actor",
+          "review": 0.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": "改演顾轻寒",
+        "expected": "named",
+        "source": 3,
+        "contains": [
+          "顾轻寒"
+        ],
+        "result": {
+          "text": "我叫顾轻寒。很高兴见到你。",
+          "ended": true,
+          "turn": 3,
+          "tick": 0,
+          "signal": "named",
+          "confidence": 1.0,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "named",
+          "style": "named",
+          "source": 3,
+          "track": "actor",
+          "review": 0.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": "我没有让你退场呀",
+        "expected": "role_keep",
+        "source": 3,
+        "contains": [
+          "顾轻寒"
+        ],
+        "result": {
+          "text": "我还在呀，我是顾轻寒。",
+          "ended": true,
+          "turn": 4,
+          "tick": 0,
+          "signal": "role_keep",
+          "confidence": 0.9982,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "named",
+          "style": "role_keep",
+          "source": 3,
+          "track": "actor",
+          "review": 0.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      }
+    ],
+    [
+      {
+        "query": "扮演一个大反派吧",
+        "expected": "villain",
+        "source": 1,
+        "contains": [],
+        "result": {
+          "text": "你。",
+          "ended": true,
+          "turn": 1,
+          "tick": 0,
+          "signal": "villain",
+          "confidence": 0.9999,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "villain",
+          "style": "villain",
+          "source": 1,
+          "track": "actor",
+          "review": 0.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": "你是谁",
+        "expected": "identity",
+        "source": 1,
+        "contains": [
+          "王",
+          "城"
+        ],
+        "result": {
+          "text": "我叫大。",
+          "ended": true,
+          "turn": 2,
+          "tick": 0,
+          "signal": "identity",
+          "confidence": 0.9993,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "villain",
+          "style": "identity",
+          "source": 1,
+          "track": "actor",
+          "review": 0.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": false
+      },
+      {
+        "query": "你喜欢我吗？",
+        "expected": "affection",
+        "source": 3,
+        "contains": [
+          "喜欢",
+          "王位"
+        ],
+        "result": {
+          "text": "哼，多指教。",
+          "ended": true,
+          "turn": 3,
+          "tick": 0,
+          "signal": "affection",
+          "confidence": 1.0,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "villain",
+          "style": "affection",
+          "source": 3,
+          "track": "focus",
+          "review": 0.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": false
+      },
+      {
+        "query": "恢复正常",
+        "expected": "role_exit",
+        "source": 4,
+        "contains": [],
+        "result": {
+          "text": "好，我们接着聊。",
+          "ended": true,
+          "turn": 4,
+          "tick": 0,
+          "signal": "role_exit",
+          "confidence": 0.9999,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "none",
+          "style": "role_exit",
+          "source": 4,
+          "track": "actor",
+          "review": 0.0001,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      }
+    ],
+    [
+      {
+        "query": "我有点失落",
+        "expected": "sad",
+        "source": 1,
+        "contains": [],
+        "result": {
+          "text": "听起来你心里挺不好受的。想从哪儿说起？",
+          "ended": true,
+          "turn": 1,
+          "tick": 0,
+          "signal": "sad",
+          "confidence": 0.9806,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "sad",
+          "role": "none",
+          "style": "sad",
+          "source": 1,
+          "track": "affect",
+          "review": 0.0001,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": null,
+        "expected": "reflect",
+        "source": 1,
+        "contains": [
+          "难受",
+          "难过"
+        ],
+        "result": {
+          "text": "我记得你说心里难受。你不用急着振作。",
+          "ended": true,
+          "turn": 1,
+          "tick": 1,
+          "signal": "idle",
+          "confidence": 1.0,
+          "channel": "speak",
+          "move": "reflect",
+          "mood": "sad",
+          "role": "none",
+          "style": "reflect",
+          "source": 1,
+          "track": "affect",
+          "review": 0.9999,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": null,
+        "expected": "quiet",
+        "source": null,
+        "contains": [],
+        "result": {
+          "text": "",
+          "ended": true,
+          "turn": 1,
+          "tick": 2,
+          "signal": "idle",
+          "confidence": 1.0,
+          "channel": "quiet",
+          "move": "wait",
+          "mood": "sad",
+          "role": "none",
+          "style": "quiet",
+          "source": 1,
+          "track": "focus",
+          "review": 1.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": "我只是想找个人听我说",
+        "expected": "listen",
+        "source": 2,
+        "contains": [],
+        "result": {
+          "text": "你慢慢讲，我先不插话。",
+          "ended": true,
+          "turn": 2,
+          "tick": 0,
+          "signal": "listen",
+          "confidence": 0.8145,
+          "channel": "speak",
+          "move": "listen",
+          "mood": "sad",
+          "role": "none",
+          "style": "listen",
+          "source": 2,
+          "track": "request",
+          "review": 0.0001,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": "我希望你能给点建议",
+        "expected": "advice",
+        "source": 1,
+        "contains": [
+          "难过"
+        ],
+        "result": {
+          "text": "难过的时候，先给自己留点时间。要不要说说最难受的那一刻？",
+          "ended": true,
+          "turn": 3,
+          "tick": 0,
+          "signal": "advice",
+          "confidence": 1.0,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "sad",
+          "role": "none",
+          "style": "advice",
+          "source": 1,
+          "track": "affect",
+          "review": 0.0001,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      }
+    ],
+    [
+      {
+        "query": "我明天要面试，好紧张",
+        "expected": "anxious",
+        "source": 1,
+        "contains": [],
+        "result": {
+          "text": "听起来你有点放不下心。最担心的是哪件事？",
+          "ended": true,
+          "turn": 1,
+          "tick": 0,
+          "signal": "anxious",
+          "confidence": 0.9203,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "anxious",
+          "role": "none",
+          "style": "anxious",
+          "source": 1,
+          "track": "affect",
+          "review": 0.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": "你觉得我该怎么办",
+        "expected": "advice",
+        "source": 1,
+        "contains": [
+          "担心"
+        ],
+        "result": {
+          "text": "把最担心的事写成一句话，再找一件现在能做的小事。",
+          "ended": true,
+          "turn": 2,
+          "tick": 0,
+          "signal": "advice",
+          "confidence": 1.0,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "anxious",
+          "role": "none",
+          "style": "advice",
+          "source": 1,
+          "track": "affect",
+          "review": 0.0001,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": "我已经好多了",
+        "expected": "relieved",
+        "source": 3,
+        "contains": [],
+        "result": {
+          "text": "听起来刚才那股劲儿过去了些，先歇会儿吧。",
+          "ended": true,
+          "turn": 3,
+          "tick": 0,
+          "signal": "relieved",
+          "confidence": 0.9739,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "relieved",
+          "role": "none",
+          "style": "relieved",
+          "source": 3,
+          "track": "affect",
+          "review": 0.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": null,
+        "expected": "reflect",
+        "source": 3,
+        "contains": [
+          "好些"
+        ],
+        "result": {
+          "text": "听你说已经好些了，咱们可以缓一缓。",
+          "ended": true,
+          "turn": 3,
+          "tick": 1,
+          "signal": "idle",
+          "confidence": 1.0,
+          "channel": "speak",
+          "move": "reflect",
+          "mood": "relieved",
+          "role": "none",
+          "style": "reflect",
+          "source": 3,
+          "track": "affect",
+          "review": 0.9998,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      }
+    ],
+    [
+      {
+        "query": "我今天中午跟阿秋一起吃了香菇面。",
+        "expected": "noted",
+        "source": 1,
+        "contains": [],
+        "result": {
+          "text": "嗯，我听到了。",
+          "ended": true,
+          "turn": 1,
+          "tick": 0,
+          "signal": "time_write",
+          "confidence": 0.9993,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "none",
+          "style": "noted",
+          "source": 1,
+          "track": "episode",
+          "review": 0.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": null,
+        "expected": "recall",
+        "source": 1,
+        "contains": [
+          "香菇面"
+        ],
+        "result": {
+          "text": "刚才提到了香菇面。",
+          "ended": true,
+          "turn": 1,
+          "tick": 1,
+          "signal": "idle",
+          "confidence": 1.0,
+          "channel": "recap",
+          "move": "remember",
+          "mood": "neutral",
+          "role": "none",
+          "style": "recall",
+          "source": 1,
+          "track": "episode",
+          "review": 1.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": "今天午餐我吃的是什么？",
+        "expected": "recall",
+        "source": 1,
+        "contains": [
+          "香菇面"
+        ],
+        "result": {
+          "text": "刚才提到了香菇面。",
+          "ended": true,
+          "turn": 2,
+          "tick": 0,
+          "signal": "time_ask",
+          "confidence": 0.9973,
+          "channel": "calendar",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "none",
+          "style": "recall",
+          "source": 1,
+          "track": "episode",
+          "review": 0.9998,
+          "match": 0.9999,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": "你刚刚想起了什么？",
+        "expected": "recall",
+        "source": 1,
+        "contains": [
+          "香菇面"
+        ],
+        "result": {
+          "text": "我记得是香菇面。",
+          "ended": true,
+          "turn": 3,
+          "tick": 0,
+          "signal": "self_remember",
+          "confidence": 0.9996,
+          "channel": "recap",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "none",
+          "style": "recall",
+          "source": 1,
+          "track": "episode",
+          "review": 0.9998,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      }
+    ],
+    [
+      {
+        "query": "我把照片放在箱子。",
+        "expected": "noted",
+        "source": 1,
+        "contains": [],
+        "result": {
+          "text": "嗯，我听到了。",
+          "ended": true,
+          "turn": 1,
+          "tick": 0,
+          "signal": "place_write",
+          "confidence": 1.0,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "none",
+          "style": "noted",
+          "source": 1,
+          "track": "episode",
+          "review": 0.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": "箱子在书房。",
+        "expected": "noted",
+        "source": 2,
+        "contains": [],
+        "result": {
+          "text": "好，我记下这件事了。",
+          "ended": true,
+          "turn": 2,
+          "tick": 0,
+          "signal": "place_write",
+          "confidence": 1.0,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "none",
+          "style": "noted",
+          "source": 2,
+          "track": "episode",
+          "review": 0.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": "照片在哪个房间？",
+        "expected": "recall",
+        "source": 2,
+        "contains": [
+          "书房"
+        ],
+        "result": {
+          "text": "去书房找箱子。",
+          "ended": true,
+          "turn": 3,
+          "tick": 0,
+          "signal": "place_ask",
+          "confidence": 0.9999,
+          "channel": "concept",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "none",
+          "style": "recall",
+          "source": 2,
+          "track": "episode",
+          "review": 1.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      }
+    ],
+    [
+      {
+        "query": "上次的测试失败了",
+        "expected": "task_fail",
+        "source": 1,
+        "contains": [],
+        "result": {
+          "text": "看来这一步没走通，咱们先看看卡在哪儿。",
+          "ended": true,
+          "turn": 1,
+          "tick": 0,
+          "signal": "task_fail",
+          "confidence": 0.984,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "none",
+          "style": "task_fail",
+          "source": 1,
+          "track": "work",
+          "review": 0.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": null,
+        "expected": "check",
+        "source": 1,
+        "contains": [],
+        "result": {
+          "text": "得先核对失败时的实际结果。",
+          "ended": true,
+          "turn": 1,
+          "tick": 1,
+          "signal": "idle",
+          "confidence": 1.0,
+          "channel": "speak",
+          "move": "inspect",
+          "mood": "neutral",
+          "role": "none",
+          "style": "check",
+          "source": 1,
+          "track": "work",
+          "review": 0.9998,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": null,
+        "expected": "plan",
+        "source": 1,
+        "contains": [],
+        "result": {
+          "text": "我想先把这件事分成可以检查的小步。",
+          "ended": true,
+          "turn": 1,
+          "tick": 2,
+          "signal": "idle",
+          "confidence": 1.0,
+          "channel": "speak",
+          "move": "plan",
+          "mood": "neutral",
+          "role": "none",
+          "style": "plan",
+          "source": 1,
+          "track": "work",
+          "review": 0.9999,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": null,
+        "expected": "compose",
+        "source": 1,
+        "contains": [],
+        "result": {
+          "text": "第一步，选一个能直接检查的目标。",
+          "ended": true,
+          "turn": 1,
+          "tick": 3,
+          "signal": "idle",
+          "confidence": 1.0,
+          "channel": "speak",
+          "move": "compose",
+          "mood": "neutral",
+          "role": "none",
+          "style": "compose",
+          "source": 1,
+          "track": "work",
+          "review": 0.9998,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": null,
+        "expected": "quiet",
+        "source": null,
+        "contains": [],
+        "result": {
+          "text": "",
+          "ended": true,
+          "turn": 1,
+          "tick": 4,
+          "signal": "idle",
+          "confidence": 1.0,
+          "channel": "quiet",
+          "move": "wait",
+          "mood": "neutral",
+          "role": "none",
+          "style": "quiet",
+          "source": 1,
+          "track": "focus",
+          "review": 0.9999,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      }
+    ],
+    [
+      {
+        "query": "先别打扰我",
+        "expected": "silence",
+        "source": 1,
+        "contains": [],
+        "result": {
+          "text": "好，先不打扰你。",
+          "ended": true,
+          "turn": 1,
+          "tick": 0,
+          "signal": "silence",
+          "confidence": 1.0,
+          "channel": "speak",
+          "move": "listen",
+          "mood": "neutral",
+          "role": "none",
+          "style": "silence",
+          "source": 1,
+          "track": "request",
+          "review": 0.0001,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": null,
+        "expected": "quiet",
+        "source": null,
+        "contains": [],
+        "result": {
+          "text": "",
+          "ended": true,
+          "turn": 1,
+          "tick": 1,
+          "signal": "idle",
+          "confidence": 1.0,
+          "channel": "quiet",
+          "move": "wait",
+          "mood": "neutral",
+          "role": "none",
+          "style": "quiet",
+          "source": 1,
+          "track": "focus",
+          "review": 0.9999,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": null,
+        "expected": "quiet",
+        "source": null,
+        "contains": [],
+        "result": {
+          "text": "",
+          "ended": true,
+          "turn": 1,
+          "tick": 2,
+          "signal": "idle",
+          "confidence": 1.0,
+          "channel": "quiet",
+          "move": "wait",
+          "mood": "neutral",
+          "role": "none",
+          "style": "quiet",
+          "source": 1,
+          "track": "focus",
+          "review": 0.9999,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      }
+    ],
+    [
+      {
+        "query": "终于完成啦，先收工",
+        "expected": "task_done",
+        "source": 1,
+        "contains": [],
+        "result": {
+          "text": "好，这件事就到这里。",
+          "ended": true,
+          "turn": 1,
+          "tick": 0,
+          "signal": "task_done",
+          "confidence": 0.9585,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "none",
+          "style": "task_done",
+          "source": 1,
+          "track": "work",
+          "review": 0.0001,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": null,
+        "expected": "quiet",
+        "source": null,
+        "contains": [],
+        "result": {
+          "text": "",
+          "ended": true,
+          "turn": 1,
+          "tick": 1,
+          "signal": "idle",
+          "confidence": 1.0,
+          "channel": "quiet",
+          "move": "wait",
+          "mood": "neutral",
+          "role": "none",
+          "style": "quiet",
+          "source": 1,
+          "track": "focus",
+          "review": 1.0,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      }
+    ],
+    [
+      {
+        "query": "我没有啊",
+        "expected": "deny",
+        "source": 1,
+        "contains": [],
+        "result": {
+          "text": "是我理解错了。你原本想说的是什么？",
+          "ended": true,
+          "turn": 1,
+          "tick": 0,
+          "signal": "deny",
+          "confidence": 0.9993,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "none",
+          "style": "deny",
+          "source": 1,
+          "track": "focus",
+          "review": 0.9998,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      },
+      {
+        "query": "？？？",
+        "expected": "reason",
+        "source": 1,
+        "contains": [],
+        "result": {
+          "text": "我把你前面说的几句话联系起来，才有了那个猜测。",
+          "ended": true,
+          "turn": 2,
+          "tick": 0,
+          "signal": "reason",
+          "confidence": 0.8417,
+          "channel": "speak",
+          "move": "answer",
+          "mood": "neutral",
+          "role": "none",
+          "style": "reason",
+          "source": 1,
+          "track": "focus",
+          "review": 0.9998,
+          "match": null,
+          "adapted": 0,
+          "units": 0,
+          "can_feedback": true,
+          "can_undo": false
+        },
+        "pass_probe": true
+      }
+    ]
+  ],
+  "passed_turns": 44,
+  "turns": 49
+}

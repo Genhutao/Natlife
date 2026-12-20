@@ -61,12 +61,16 @@ def infer(c, text, day):
         tokenizer()._chunk_cache.clear()
 
 
-def create_app(port=PORT, version="n1_resonance", delay=18.0, next_delay=9.0):
+def create_app(port=PORT, version="n1_resonance", delay=18.0, next_delay=9.0, associative=False):
     authority = f"{HOST}:{port}"
 
     @asynccontextmanager
     async def lifespan(app):
-        app.state.network = NeuralDialogue.load(version)
+        app.state.network = (
+            NeuralDialogue.load(version, associative=True)
+            if associative
+            else NeuralDialogue.load(version)
+        )
         app.state.lock = asyncio.Lock()
         app.state.connections = 0
         yield
@@ -125,6 +129,7 @@ def create_app(port=PORT, version="n1_resonance", delay=18.0, next_delay=9.0):
                 dict(
                     type="ready",
                     version=version,
+                    associative=associative,
                     auto=auto,
                     day=str(day),
                     idle_seconds=delay,
@@ -239,13 +244,24 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=PORT)
+    parser.add_argument("--associative", action="store_true")
     parser.add_argument(
-        "--version", choices=["n1_perception", "n1_expressive", "n1_resonance"], default="n1_resonance"
+        "--version",
+        choices=[
+            "n1_perception",
+            "n1_expressive",
+            "n1_resonance",
+            "n1_attuned",
+            "n1_coherence",
+            "n1_speaker",
+            "n1_attentive",
+        ],
+        default="n1_resonance",
     )
     args = parser.parse_args()
     torch.set_num_threads(2)
     uvicorn.run(
-        create_app(args.port, args.version),
+        create_app(args.port, args.version, associative=args.associative),
         host=HOST,
         port=args.port,
         access_log=False,

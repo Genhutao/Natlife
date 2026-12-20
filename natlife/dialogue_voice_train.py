@@ -190,16 +190,37 @@ def corpus():
                         yield style, role, mood, variant, size, reply
 
 
-def train(steps=3000):
+def train(steps=3000, situated=False):
     rng = random.Random(636)
     torch.manual_seed(636)
     torch.set_num_threads(3)
     rows = list(corpus())
+    base = len(rows)
+    events = 0
+    labels = [0] * base
+    if situated:
+        import hashlib
+
+        from .affect_data import partition
+
+        lessons = partition()[0]
+        training_id = hashlib.sha256(
+            repr([(m, c, t[:3]) for m, c, t, r in lessons]).encode()
+        ).hexdigest()
+        events = 1 + len(lessons)
+        for index, (mood, _, _, answers) in enumerate(lessons, 1):
+            for style in (mood, "reflect"):
+                for role in ROLES:
+                    for v in range(VARIANTS):
+                        rows.append((style, role, mood, v, 0, answers[v % 2]))
+                        labels.append(index)
+        gold = torch.tensor(labels)
+        sensitive = torch.tensor([float(s in MOODS[1:] or s == "reflect") for s in STYLES])
     alphabet = [0, 0, EOS] + sorted(
         set(i for row in rows for i in symbols(row[-1]) if i != ord("@") + 8)
     )
     vocab = {v: i for i, v in enumerate(alphabet)}
-    m = DialogueVoice(alphabet)
+    m = DialogueVoice(alphabet, width=192 if situated else 144, events=events)
     examples = []
     by_style = {s: [] for s in STYLES}
     for style, role, mood, variant, size, reply in rows:
@@ -210,7 +231,8 @@ def train(steps=3000):
             else:
                 prev.append(vocab[code])
         prev.append(EOS)
-        by_style[style].append(len(examples))
+        if len(examples) < base:
+            by_style[style].append(len(examples))
         examples.append((STYLES.index(style), ROLES.index(role), MOODS.index(mood), variant, size, prev))
     features = torch.tensor([e[:-1] for e in examples])
     ids = torch.nn.utils.rnn.pad_sequence([torch.tensor(e[-1]) for e in examples], batch_first=True)
@@ -228,7 +250,9 @@ def train(steps=3000):
         log=[],
     )
     for step in range(1, steps + 1):
-        choices = [rng.choice(by_style[rng.choice(STYLES)]) for _ in range(44)]
+        choices = [rng.choice(by_style[rng.choice(STYLES)]) for _ in range(44 if not situated else 26)]
+        if situated:
+            choices.extend(rng.randrange(base, len(rows)) for _ in range(18))
         y = ids[choices, : int(targets[choices].max())]
         style, role, mood, variant, size = features[choices].unbind(-1)
 
@@ -237,15 +261,38 @@ def train(steps=3000):
             return F.one_hot(x, n) * (1 - noise) + noise * F.one_hot(torch.randint(n, (len(x),)), n)
 
         present = (torch.arange(MAX_NAME)[None, :] < size[:, None]).float()
+        event = None
+        if situated:
+            codes = gold[choices]
+            # Teach other intents to disregard old situations while preserving their exact output.
+            distract = (
+                (codes == 0)
+                & (sensitive[style] == 0)
+                & (torch.rand_like(codes, dtype=torch.float) < 0.65)
+            )
+            codes = torch.where(distract, torch.randint(1, events, codes.shape), codes)
+            confidence = torch.where(
+                codes > 0, 0.80 + 0.20 * torch.rand(len(codes)), torch.zeros(len(codes))
+            )
+            uncertain = (codes == 0) & (torch.rand(len(codes)) < 0.5)
+            confidence = torch.where(uncertain, torch.rand(len(codes)) * 0.48, confidence)
+            active = torch.where(uncertain, torch.randint(1, events, codes.shape), codes)
+            event = F.one_hot(active, events).float() * confidence[:, None]
+        context_style = feature(style, len(STYLES))
         ctx = m.condition(
-            feature(style, len(STYLES)),
+            context_style,
             feature(role, len(ROLES)),
             feature(mood, len(MOODS)),
             F.one_hot(variant, VARIANTS).float(),
             present,
+            event,
         )
         z, _ = m(ctx, y[:, :-1])
         loss = F.cross_entropy(z.transpose(1, 2), y[:, 1:], ignore_index=0)
+        if situated:
+            loss = loss + 0.25 * F.binary_cross_entropy_with_logits(
+                m.attend(context_style)[:, 0], sensitive[style]
+            )
         opt.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(m.parameters(), 1, error_if_nonfinite=True)
@@ -260,13 +307,24 @@ def train(steps=3000):
             )
             print(row, flush=True)
             report["log"].append(row)
-    path = ROOT / "adapters" / "n1_speech.pt"
+    path = ROOT / "adapters" / ("n1_empathy.pt" if situated else "n1_speech.pt")
     tmp = path.with_suffix(".pending")
-    torch.save(dict(model=m.state_dict(), alphabet=alphabet, styles=STYLES), tmp)
+    weights = dict(model=m.state_dict(), alphabet=alphabet, styles=STYLES)
+    if situated:
+        weights.update(events=events, incidents_sha256=training_id, width=m.width)
+        report.update(events=events, incidents_sha256=training_id, width=m.width)
+    torch.save(weights, tmp)
     tmp.replace(path)
     report["sha256"] = digest(path)
-    (ROOT / "results" / "train_n1_speech.json").write_text(json.dumps(report, indent=2), encoding="utf8")
+    (ROOT / "results" / ("train_" + path.stem + ".json")).write_text(
+        json.dumps(report, indent=2), encoding="utf8"
+    )
 
 
 if __name__ == "__main__":
-    train()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--situated", action="store_true")
+    args = parser.parse_args()
+    train(steps=4600 if args.situated else 3000, situated=args.situated)

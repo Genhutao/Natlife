@@ -23,7 +23,7 @@ from .dialogue_state import (
 )
 from .dialogue_voice import VARIANTS
 from .gpu_check import rotation
-from .neural_dialogue import NeuralDialogue
+from .neural_dialogue import NeuralDialogue, update_incident, voice_for
 from .timeline import batch_text
 
 PROBES = [
@@ -58,22 +58,45 @@ PROBES = [
 
 def replay(m, device):
     rows = []
-    for series in PROBES:
+    scenarios = (
+        [
+            [
+                ("我的照片被人拿去宣传却没署名，我气得头疼。", "angry", "answer"),
+                (None, "reflect", "reflect"),
+            ],
+            [
+                ("我第一次不停下来游完五十米，真的很开心！", "happy", "answer"),
+                (None, "reflect", "reflect"),
+            ],
+            [
+                ("我学车通过了路考，终于松了口气。", "relieved", "answer"),
+                ("你先听我说说就好", "listen", "listen"),
+            ],
+        ]
+        if m.encoder.events
+        else []
+    )
+    for series in PROBES + scenarios:
+        event = torch.zeros(1, m.encoder.events, device=device) if m.encoder.events else None
         mind = m.policy.start()
         actor = torch.zeros(1, MAX_NAME, dtype=torch.long, device=device)
         for i, (text, style, move) in enumerate(series):
+            observed = []
             if text is None:
                 scores = F.one_hot(torch.tensor([SIGNALS.index("idle")]), N).float().to(device)
             else:
-                scores, name = m.encoder.sense(*batch_text([text], device))
+                scores, name, *observed = m.encoder.sense(
+                    *batch_text([text], device), return_event=event is not None
+                )
             out = m.policy(scores, mind)
             mind = out.mind
+            event = update_incident(event, observed[0] if observed else None, out)
             if text and out.gate[0, TRACKS.index("actor")] > 0:
                 actor = name
             v = F.one_hot(torch.tensor([i % VARIANTS]), VARIANTS).float().to(device)
             vectors = (out.style.softmax(1), out.role.softmax(1), out.mood.softmax(1), v)
-            answer, ended = m.decoder.generate(*vectors, actor)[0]
-            conditions = m.decoder.condition(*vectors, (actor != 0).float())
+            answer, ended = m.decoder.generate(*vectors, actor, event=event)[0]
+            conditions = m.decoder.condition(*vectors, (actor != 0).float(), event)
             first, _ = m.decoder(conditions, torch.ones(1, 1, dtype=torch.long, device=device))
             logits = [
                 scores,
@@ -87,6 +110,8 @@ def replay(m, device):
                 mind.hidden,
                 first,
             ]
+            if event is not None:
+                logits.extend([event, *observed])
             if any(t.device != device for t in logits):
                 raise RuntimeError("unexpected tensor device")
             actions = dict(
@@ -131,7 +156,7 @@ def run(version):
         rows.append(dict(cpu=a, gpu=b, error=delta, agree=a == b, meets_probe=valid))
     report = dict(
         checkpoints={
-            k: digest(ROOT / "adapters" / (k + ".pt")) for k in (version, "n1_mind", "n1_speech")
+            k: digest(ROOT / "adapters" / (k + ".pt")) for k in (version, "n1_mind", voice_for(version))
         },
         torch=str(torch.__version__),
         device=dml.device_name(0).strip("\x00"),

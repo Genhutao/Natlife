@@ -34,7 +34,7 @@ if str(ADHARA2_ROOT) not in sys.path:
 
 from neural.config import NeuralBrainConfig  # type: ignore  # noqa: E402
 from neural.model import (  # type: ignore  # noqa: E402
-    CausalSelfAttention, RMSNorm, _build_rope_cache,
+    CausalSelfAttention, RMSNorm, _build_rope_cache, _get_rope_sign,
 )
 from neural.tokenizer import ByteBPETokenizer  # type: ignore  # noqa: E402
 
@@ -173,6 +173,12 @@ class NatlifeModel(nn.Module):
         if seq_len > self.config.max_seq_len:
             raise ValueError(f"seq_len {seq_len} exceeds max_seq_len {self.config.max_seq_len}")
         x = self.tok_emb(input_ids)
+        # The shared Adhara2 rotation cache outlives this call. A tensor first
+        # allocated in inference mode cannot be saved by a later training pass.
+        if torch.is_inference_mode_enabled() and x.device.type != "privateuseone":
+            with torch.inference_mode(False):
+                dtype = x.dtype if x.device.type == "npu" else torch.float32
+                _get_rope_sign(self.attn_config.head_dim, x.device, dtype)
         cos, sin = self._rope(seq_len, x.device)
         if state_vec is None:
             state_mods: list[tuple[torch.Tensor, torch.Tensor] | None] = [None] * len(self.blocks)

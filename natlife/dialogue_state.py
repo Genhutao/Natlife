@@ -48,7 +48,7 @@ CONFIG = NatlifeConfig(
 class TurnEncoder(NatlifeModel):
     """Pool contextual and lexical states jointly. No text pattern lookup or prompt."""
 
-    def __init__(self, config=CONFIG):
+    def __init__(self, config=CONFIG, events=0):
         super().__init__(config)
         self.state_adapter.requires_grad_(False)
         d = config.d_model
@@ -58,7 +58,13 @@ class TurnEncoder(NatlifeModel):
         )
         self.name = nn.Sequential(nn.Linear(d, d // 2), nn.SiLU(), nn.Linear(d // 2, 1))
 
-    def forward(self, ids, lengths, *, features=False):
+        self.events = events
+        if events:
+            self.incident = nn.Sequential(
+                nn.Linear(d * 4, d * 3), nn.SiLU(), nn.Dropout(0.12), nn.Linear(d * 3, events)
+            )
+
+    def forward(self, ids, lengths, *, features=False, return_event=False):
         net = super().forward(ids, project_logits=False)
         h = net["hidden"]
         mask = torch.arange(ids.size(1), device=ids.device)[None, :] >= lengths[:, None]
@@ -69,21 +75,24 @@ class TurnEncoder(NatlifeModel):
         ]
         x = torch.cat((pooled, bag * 8), 1)
         span = self.name(h).squeeze(-1).masked_fill(ids < 8, -100)
+        if return_event and not self.events:
+            raise ValueError("no event head")
+        incident = (self.incident(x),) if return_event else ()
         if features:
             # Context and lexical blocks have different scales. Give each unit norm before mixing.
             key = F.normalize(
                 torch.cat((F.normalize(pooled, dim=-1), F.normalize(bag, dim=-1)), 1), dim=-1
             )
-            return self.label(x), span, key
-        return self.label(x), span, net["aux_loss"]
+            return self.label(x), span, key, *incident
+        return self.label(x), span, net["aux_loss"], *incident
 
-    def sense(self, ids, lengths, *, features=False):
-        logits, span, key = self(ids, lengths, features=features)
+    def sense(self, ids, lengths, *, features=False, return_event=False):
+        logits, span, key, *extra = self(ids, lengths, features=features, return_event=return_event)
         pos = segment_indices(span, MAX_NAME)
         name = F.pad(ids, (0, 1)).gather(1, pos)
         if features:
-            return logits, name, key
-        return logits.softmax(-1), name
+            return logits, name, key, *extra
+        return logits.softmax(-1), name, *extra
 
 
 @dataclass(frozen=True)

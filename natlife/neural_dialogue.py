@@ -25,9 +25,28 @@ from .dialogue_state import (
 )
 from .dialogue_voice import VARIANTS, DialogueVoice
 from .online_correction import Adaptation
-from .timeline import DAYS, Observation, batch_text, symbols
+from .timeline import DAYS, Observation, batch_text, segment_indices, symbols
 from .trace_memory import Timeline, load_timeline
 from .utterance import load_decoder, speak
+
+
+def voice_for(version):
+    return (
+        "n1_empathy"
+        if version in {"n1_attuned", "n1_coherence", "n1_speaker", "n1_attentive"}
+        else "n1_speech"
+    )
+
+
+def update_incident(event, obs, decision):
+    """Share the scalar affect write and decay gates with a distributed incident trace."""
+    if event is None:
+        return None
+    slot = TRACKS.index("affect")
+    kept = event * decision.update[:, slot : slot + 1]
+    if obs is None:
+        return kept
+    return kept + decision.gate[:, slot : slot + 1].sigmoid() * obs.softmax(1)
 
 
 def restore(name):
@@ -42,6 +61,7 @@ class NeuralDialogue:
     mixture: object
     narrator: object
     calendar: object
+    association: object | None = None
 
     @classmethod
     def load(
@@ -51,29 +71,47 @@ class NeuralDialogue:
         narrator=None,
         calendar=None,
         policy="n1_mind",
-        voice="n1_speech",
+        voice=None,
+        associative=False,
     ):
         perception = restore(version)
         data = restore(policy)
-        speech = restore(voice)
+        speech = restore(voice or voice_for(version))
         if perception["signals"] != SIGNALS or data["signals"] != SIGNALS or speech["styles"] != STYLES:
             raise ValueError("incompatible N1 checkpoints")
         if data["outputs"] != (MOODS, ROLES, STYLES, MOVES, CHANNELS, TRACKS):
             raise ValueError("incompatible actions")
-        sensor = TurnEncoder()
+        events = perception.get("events", 0)
+        if speech.get("events", 0) != events or perception.get("incidents_sha256") != speech.get(
+            "incidents_sha256"
+        ):
+            raise ValueError("different incident supervision in encoder and decoder")
+        if version in {"n1_coherence", "n1_attentive"}:
+            from .coherence import Coherence
+
+            sensor = Coherence(events)
+        else:
+            sensor = TurnEncoder(events=events)
         sensor.load_state_dict(perception["model"])
         dynamics = Deliberation()
         dynamics.load_state_dict(data["model"])
-        words = DialogueVoice(speech["alphabet"])
+        words = DialogueVoice(speech["alphabet"], width=speech.get("width", 144), events=events)
         words.load_state_dict(speech["model"])
         base = ROOT / "adapters" / "n1_mixture.pt"
+        calendar = calendar or load_timeline()
+        association = None
+        if associative:
+            from .link_readout import load_association
+
+            association = load_association(calendar, encoder_name="n1_bond")
         return cls(
             sensor.eval(),
             dynamics.eval(),
             words.eval(),
             mixture or load(base),
             narrator or load_decoder(base.with_name("n1_voice.pt"), base),
-            calendar or load_timeline(),
+            calendar,
+            association,
         )
 
 
@@ -89,6 +127,7 @@ class Conversation:
 
     def __init__(self, model):
         self.model = model
+        self.incident = torch.zeros(1, model.encoder.events) if model.encoder.events else None
         self.state = model.policy.start()
         self.history = None
         self.turn = 0
@@ -96,6 +135,7 @@ class Conversation:
         self.person = torch.zeros((1, MAX_NAME), dtype=torch.long)
         self.concepts = Session(model.mixture)
         self.calendar = Timeline(model.calendar)
+        self.pending = None
         self.concept_sources = ()
         self.steps = ()
         self.cue = None
@@ -110,13 +150,29 @@ class Conversation:
         branch.calendar = copy(self.calendar)
         return branch
 
-    def remember_date(self, text, day):
+    def remember_date(self, text, day, *, feeling=None):
+        from .trace_memory import Calendar
+
         obs = self.model.calendar.event(text)
+        if feeling is not None:
+            # In conversation the affect is also a candidate event. The calendar must agree on
+            # its type and day. Its own decay and salience predictions still apply.
+            if obs.slot.softmax(0)[6] < 0.5 or int(obs.age.argmax()) >= DAYS or not feeling.value.any():
+                return False
+            flags = obs.flags.clone()
+            flags[0] = torch.logit(feeling.kind.softmax(0)[7], eps=1e-5)
+            obs = Observation(obs.slot, obs.age, flags, feeling.spans, feeling.value, obs.peer)
+        if obs.flags[0] <= 0 or int(obs.age.argmax()) >= DAYS or not obs.value.any():
+            return False
+        state = self.calendar.state or self.model.calendar.empty(day)
+        self.calendar.state = Calendar(state.weights, state.day, self.turn - 1)
         self.calendar.write(obs, day)
         self.cue = None
         age = int(obs.age.argmax())
         if age < DAYS and obs.flags[0] > 0:
             self.cue = (obs.slot, day - timedelta(days=age), self.turn)
+            return True
+        return False
 
     def recap(self, day):
         if self.cue is not None:
@@ -151,9 +207,34 @@ class Conversation:
 
     @torch.inference_mode()
     def step(self, text, day, *, ablate="", variant=None):
+        event = []
+        association = self.model.association
+        request = None
+        feeling = None
         if text is not None:
             ids, lengths = batch_text([text])
-            logits, name, key = self.model.encoder.sense(ids, lengths, features=True)
+            logits, name, key, *event = self.model.encoder.sense(
+                ids, lengths, features=True, return_event=self.incident is not None
+            )
+            if association is not None:
+                relation = association.parse(text)
+                request = association.query(relation, self.pending, day, self.turn + 1)
+                probabilities = relation.kind.softmax(0)
+                query = probabilities[1:4].sum() if request is not None else probabilities.new_zeros(())
+                read = query + probabilities[5]
+                write = probabilities[4]
+                named = probabilities[6]
+                kind = int(probabilities.argmax())
+                if kind == 7:
+                    feeling = relation
+                if kind == 6:
+                    pos = segment_indices(relation.spans[:, 0][None], MAX_NAME)
+                    name = F.pad(ids, (0, 1)).gather(1, pos)
+                signal_mix = logits.softmax(1) * (1 - read - write - named)
+                signal_mix[:, SIGNALS.index("named")] += named
+                signal_mix[:, SIGNALS.index("time_ask")] += read
+                signal_mix[:, SIGNALS.index("time_write")] += write
+                logits = signal_mix.clamp_min(1.0e-10).log()
             signal = self.adaptation.apply(key, logits).softmax(-1)
             prior = self.branch()
             prior.latest = prior.undo = None
@@ -165,7 +246,9 @@ class Conversation:
             signal = F.one_hot(torch.tensor([SIGNALS.index("idle")]), N).float()
             name = torch.zeros_like(self.person)
             self.ticks += 1
-        return self._decide(text, day, signal, name, ablate, variant)
+        return self._decide(
+            text, day, signal, name, ablate, variant, event[0] if event else None, request, feeling
+        )
 
     @torch.inference_mode()
     def correct(self, turn, intent):
@@ -192,8 +275,11 @@ class Conversation:
             raise ValueError("feedback snapshot is stale")
         return self.undo
 
-    def _decide(self, text, day, signal, name, ablate, variant):
+    def _decide(self, text, day, signal, name, ablate, variant, event=None, request=None, feeling=None):
         result = self.model.policy(signal, self.state, ablate=ablate)
+        self.incident = update_incident(self.incident, event, result)
+        if self.incident is not None and ablate in {"concept", "affect"}:
+            self.incident = torch.zeros_like(self.incident)
         self.history = attribution(self.history, result)
         self.steps = (*self.steps, self.turn if not self.ticks else None)[-256:]
         self.state = result.mind
@@ -208,19 +294,34 @@ class Conversation:
             self.concepts.record(text)
             self.concept_sources = (*self.concept_sources, self.turn)[-self.concepts.capacity :]
             self.cue = None
-        if text is not None and predicted == "time_write":
-            from .trace_memory import Calendar
-
-            state = self.calendar.state or self.model.calendar.empty(day)
-            self.calendar.state = Calendar(state.weights, state.day, self.turn - 1)
-            self.remember_date(text, day)
+        dated = False
+        if text is not None and (
+            predicted == "time_write" or (feeling is not None and predicted in MOODS[1:])
+        ):
+            dated = self.remember_date(text, day, feeling=feeling)
         channel = CHANNELS[int(result.channel.argmax())]
         move = MOVES[int(result.move.argmax())]
         entity = self.person
         feedback = None
         detail = None
+        references = []
+        linked = False
+        if not self.ticks:
+            self.pending = None
         if channel == "calendar":
-            row = self.calendar.recall(text, day) if text else {}
+            if request is not None:
+                row = self.model.association.recall(self.calendar, request, day)
+                linked = True
+                references = row["sources"]
+                if row["token"] is None:
+                    self.pending = request
+            elif text:
+                observed = self.model.calendar.event(text)
+                row = self.calendar.predict(observed, day)
+                if row["token"] is None and self.model.association is not None:
+                    self.pending = self.model.association.pending(observed, day, self.turn)
+            else:
+                row = {}
             entity = entity_tensor(row.get("token"))
             source = row.get("source")
             detail = row.get("score")
@@ -235,6 +336,13 @@ class Conversation:
                 if key:
                     start = self.concepts.turn - len(self.concept_sources) + 1
                     source = self.concept_sources[key - start]
+                    references = list(
+                        dict.fromkeys(
+                            self.concept_sources[i - start]
+                            for i in (meta.get("first"), meta.get("second"))
+                            if i
+                        )
+                    )
                 else:
                     source = None
                 feedback = response["text"], response["ended"]
@@ -246,7 +354,12 @@ class Conversation:
             variation = (self.turn + self.ticks - 1) % VARIANTS if variant is None else variant
             choice = F.one_hot(torch.tensor([variation]), VARIANTS).float()
             feedback = self.model.decoder.generate(
-                result.style.softmax(1), result.role.softmax(1), result.mood.softmax(1), choice, entity
+                result.style.softmax(1),
+                result.role.softmax(1),
+                result.mood.softmax(1),
+                choice,
+                entity,
+                event=self.incident,
             )[0]
         return dict(
             text=feedback[0],
@@ -261,9 +374,12 @@ class Conversation:
             role=ROLES[int(result.role.argmax())],
             style=STYLES[int(result.style.argmax())],
             source=source,
+            sources=references or ([source] if source else []),
+            linked=linked,
             track=TRACKS[track],
             review=round(float(result.route.sigmoid()), 4),
             match=detail,
+            recorded=dated,
             adapted=self.adaptation.parameters,
             units=self.adaptation.rank,
             can_feedback=self.latest is not None,

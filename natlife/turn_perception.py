@@ -293,11 +293,31 @@ def contextual(rng):
     return expanded(rng)
 
 
-def train(steps=2900, expand=False, contextualize=False, resume=False):
+def train(steps=2900, expand=False, contextualize=False, resume=False, attune=False, speaker=False):
+    if speaker:
+        attune = True
     rng = random.Random(10252)
     torch.manual_seed(10252)
     torch.set_num_threads(4)
-    m = TurnEncoder()
+    if attune:
+        from .affect_data import partition, sample
+
+        m = TurnEncoder(events=1 + len(partition()[0]))
+        parent = ROOT / "adapters" / "n1_resonance.pt"
+        missing, extra = m.load_state_dict(
+            torch.load(parent, map_location="cpu", weights_only=True)["model"], strict=False
+        )
+        if extra or not missing or not all(key.startswith("incident.") for key in missing):
+            raise ValueError("unexpected parent checkpoint")
+        if expand or contextualize:
+            raise ValueError("--attune uses the final contextual model")
+        if speaker:
+            from .speaker_data import draw as sample
+
+            parent = ROOT / "adapters" / "n1_attuned.pt"
+            m.load_state_dict(torch.load(parent, map_location="cpu", weights_only=True)["model"])
+    else:
+        m = TurnEncoder()
     if contextualize:
         expand = True
     if expand:
@@ -305,7 +325,7 @@ def train(steps=2900, expand=False, contextualize=False, resume=False):
         m.load_state_dict(torch.load(parent, map_location="cpu", weights_only=True)["model"])
     opt = torch.optim.AdamW(
         m.parameters(),
-        lr=0.00055 if contextualize else 0.00072 if expand else 0.00145,
+        lr=0.00045 if attune else 0.00055 if contextualize else 0.00072 if expand else 0.00145,
         weight_decay=0.015,
     )
     lr = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps, 0.00016)
@@ -314,6 +334,8 @@ def train(steps=2900, expand=False, contextualize=False, resume=False):
         / "adapters"
         / ("n1_resonance.pt" if contextualize else "n1_expressive.pt" if expand else "n1_perception.pt")
     )
+    if attune:
+        path = ROOT / "adapters" / ("n1_speaker.pt" if speaker else "n1_attuned.pt")
     report = dict(
         seed=10252,
         steps=steps,
@@ -322,8 +344,15 @@ def train(steps=2900, expand=False, contextualize=False, resume=False):
         unique={k: len(v) for k, v in sources().items()},
         log=[],
     )
-    if expand:
+    if expand or attune:
         report["parent_sha256"] = digest(parent)
+    if attune:
+        import hashlib
+
+        report["events"] = m.events
+        report["incidents_sha256"] = hashlib.sha256(
+            repr([(m, c, t[:3]) for m, c, t, r in partition()[0]]).encode()
+        ).hexdigest()
     generator = contextual if contextualize else expanded if expand else make
     start = time.perf_counter()
     first = 1
@@ -342,7 +371,10 @@ def train(steps=2900, expand=False, contextualize=False, resume=False):
         first = report["log"][-1]["step"] + 1
         start -= report["log"][-1]["elapsed"]
     for step in range(first, steps + 1):
-        texts, labels, names = zip(*(generator(rng) for _ in range(64)))
+        if attune:
+            texts, labels, names, events = zip(*(sample(rng) for _ in range(64)))
+        else:
+            texts, labels, names = zip(*(generator(rng) for _ in range(64)))
         ids, l = batch_text(texts)
         valid = ids >= 8
         target = torch.tensor([SIGNALS.index(i) for i in labels])
@@ -354,12 +386,14 @@ def train(steps=2900, expand=False, contextualize=False, resume=False):
         noise = valid & (torch.rand_like(mask) < 0.055)
         noise |= (mask > 0) & (torch.rand_like(mask) < 0.55)
         ids = torch.where(noise, torch.randint(264, 21256, ids.shape), ids)
-        y, span, aux = m(ids, l)
+        y, span, aux, *event_logits = m(ids, l, return_event=attune)
         loss = (
             F.cross_entropy(y, target)
             + F.binary_cross_entropy_with_logits(span[valid], mask[valid], pos_weight=torch.tensor(10.0))
             + 0.004 * aux
         )
+        if attune:
+            loss = loss + 0.45 * F.cross_entropy(event_logits[0], torch.tensor(events))
         opt.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0, error_if_nonfinite=True)
@@ -389,7 +423,10 @@ def train(steps=2900, expand=False, contextualize=False, resume=False):
                 )
                 tmp.replace(snapshot)
     tmp = path.with_suffix(".pending")
-    torch.save(dict(model=m.state_dict(), signals=SIGNALS), tmp)
+    weights = dict(model=m.state_dict(), signals=SIGNALS)
+    if attune:
+        weights.update(events=m.events, incidents_sha256=report["incidents_sha256"])
+    torch.save(weights, tmp)
     tmp.replace(path)
     report["sha256"] = digest(path)
     (ROOT / "results" / f"train_{path.stem}.json").write_text(
@@ -401,6 +438,8 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser()
+    parser.add_argument("--speaker", action="store_true")
+    parser.add_argument("--attune", action="store_true")
     parser.add_argument("--expand", action="store_true")
     parser.add_argument("--contextualize", action="store_true")
     parser.add_argument("--resume", action="store_true")
