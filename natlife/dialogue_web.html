@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Galaxy · N1 对话</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#21223d;--muted:#666c85;--purple:#5442b9;--lav:#eeebff;--line:#dedff0;--jade:#16735e;
+--shadow:0 6px 36px #4445840c}
+body{margin:0;background:radial-gradient(ellipse at 0 0,#edecff 0,transparent 46%),#f7f8fc;color:var(--ink);
+font:15px/1.68 "Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button,summary,label{cursor:pointer}
+button{border:0;border-radius:10px;padding:7px 12px;background:#f4f4fa;transition:background .18s}
+button:hover:enabled{background:#e6e4f9}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid #8d7de0;outline-offset:2px}
+svg{display:block;flex-shrink:0}
+h1,h2,p{margin:0}
+h1{font:700 24px/1.2 "Segoe UI",sans-serif;letter-spacing:-.5px}
+h1 span{font-size:15px;font-weight:500;color:var(--purple);letter-spacing:0;margin-left:9px}
+header,main{width:min(1160px,94%);margin:auto}
+header,.row,.brand,.right,.entry,.status,.metric,.bubble,.actions{display:flex;align-items:center;gap:10px}
+header,.row,.metric{justify-content:space-between}
+header{padding:20px 0}
+#mark,.avatar{background:#5947ba;color:#fff;border-radius:13px;display:grid;place-items:center;width:40px;height:40px;flex-shrink:0}
+#mark{box-shadow:0 4px 9px #5849b425}
+.status{gap:6px;font-size:12px;color:var(--jade)}
+.status::before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
+.status.off{color:#924b36}
+#reset{border:1px solid var(--line);background:#fff;font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:start}
+.card{background:#fff;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow);min-width:0}
+.chat{height:max(540px,calc(100dvh - 106px));display:flex;flex-direction:column;overflow:hidden}
+#live{padding:14px 22px;border-bottom:1px solid var(--line);background:#fbfbff}
+.pulse{height:24px;display:flex;align-items:center;gap:3px}
+.pulse i{width:3px;height:7px;border-radius:7px;background:#7662ce}
+.pulse i:nth-child(2){height:15px;animation-delay:.08s}
+.pulse i:nth-child(3){height:20px;animation-delay:.16s}
+.pulse i:nth-child(4){height:12px;animation-delay:.24s}
+.work .pulse i{animation-name:beat;animation-iteration-count:infinite;animation-duration:.9s}
+@keyframes beat{50%{transform:scaleY(.42)}}
+#headline{color:var(--purple);font-size:14px;font-weight:600}
+#basis{display:block;font-size:13px;color:var(--muted);margin:4px 0 0 31px;overflow-wrap:anywhere}
+small,.sub{font-size:12px;color:var(--muted)}
+#clock{font-family:Consolas,monospace}
+#log{flex:1;min-height:0;overflow:auto;padding:18px 26px;scroll-behavior:smooth;scrollbar-width:thin}
+#welcome{min-height:100%;display:grid;align-content:center;justify-items:center;gap:13px;text-align:center;padding:16px 0}
+#welcome h2{font-size:23px;font-weight:600;letter-spacing:.05em}
+#welcome p{font-size:14px;color:var(--muted)}
+.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:6px}
+.choices button{font-size:13px;color:var(--purple);background:#f4f2ff}
+.bubble{align-items:flex-start;gap:12px;margin:16px 0}
+.bubble.user{justify-content:flex-end}
+.bubble>div:last-child{max-width:87%;overflow-wrap:anywhere}
+.bubble p{white-space:pre-wrap;font-size:16px;padding:5px 0}
+.user p{padding:9px 15px;background:var(--lav);border-radius:16px 16px 4px 16px}
+.user small{display:block;text-align:right;margin-top:3px}
+.avatar{width:31px;height:31px;border-radius:11px}
+.avatar svg{width:23px}
+.bubble.idle .avatar{background:#eef1ff;color:var(--purple)}
+.bubble.idle p{font-size:14px;color:#474c71}
+.ref{font-size:12px;display:inline;background:none;color:var(--purple);padding:0 3px}
+.flash p{box-shadow:0 0 0 2px #8b74da}
+.notice{display:block;text-align:center;color:var(--muted);font-size:13px;margin:10px}
+#compose{padding:8px 20px 13px}
+.entry{padding:10px;border:1.5px solid #c2bae9;background:white;border-radius:18px;align-items:flex-end}
+.entry:focus-within{border-color:#7764d0;box-shadow:0 0 0 4px #eeeaff}
+textarea{resize:none;flex:1;min-width:0;outline:none!important;border:0;padding:6px 7px;line-height:25px;max-height:114px;min-height:38px}
+#send{height:39px;width:40px;border-radius:13px;background:var(--purple);color:white;display:grid;place-items:center;padding:0}
+#send:hover:enabled{background:#372992}
+#keyboard{margin-top:7px;line-height:1.45}
+#alert{color:#963c25;font-size:13px}
+aside{display:grid;gap:14px}
+aside .card{padding:18px 19px}
+h2{font-size:15px}
+.metric{padding:7px 0;line-height:1.6;font-size:14px}
+.metric>span{color:var(--muted)}
+.metric b{font-weight:500}
+details{font-size:13px;color:var(--muted)}
+details p{margin-top:7px}
+summary{color:#4c4690}
+.actions{gap:7px;margin-top:10px}
+.actions button{font-size:13px;flex:1;color:var(--purple);background:var(--lav)}
+.actions input{width:64px;padding:6px 4px 6px 10px;border-radius:9px;border:1px solid var(--line)}
+label{display:flex;align-items:center;justify-content:space-between}
+input[type=checkbox]{appearance:none;height:22px;width:38px;border-radius:24px;background:#c6c7d5;cursor:pointer;transition:background .22s;margin:0}
+input[type=checkbox]::after{content:"";display:block;width:16px;height:16px;margin:3px;border-radius:50%;background:white;transition:transform .22s}
+input[type=checkbox]:checked{background:var(--purple)}
+input[type=checkbox]:checked::after{transform:translateX(16px)}
+.guide{margin:7px 0 0;color:var(--muted);font-size:13px}
+#review{display:flex;align-items:center;height:6px;background:#ebebf6;overflow:hidden;border-radius:7px;margin:2px 0 13px}
+#level{height:100%;width:0;background:#8471d9;border-radius:7px;transition:width .3s}
+#coach select{width:100%;border:1px solid var(--line);border-radius:9px;padding:6px 8px;background:white;margin-top:6px;font-size:13px}
+#coach[hidden]{display:none}
+#coach .actions{margin-top:7px}
+#note{font-size:12px;color:var(--muted);margin:0 10px 20px}
+@media(max-width:860px){
+main{grid-template-columns:minmax(0,1fr)}
+aside{grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr))}
+.chat{height:max(480px,calc(100dvh - 105px))}
+header{padding:12px 0}
+}
+@media(max-width:570px){
+header,main{width:96%}
+header{padding:10px 6px}
+h1{font-size:19px}
+h1 span{font-size:12px;margin-left:6px}
+#mark{width:33px;height:33px}
+#reset{padding:5px 8px}
+#live{padding:12px 15px}
+#log{padding:10px 15px}
+#compose{padding:6px 10px 11px}
+#basis{margin-left:0;font-size:12px}
+#keyboard span:first-child{display:none}
+.entry{padding:7px}
+textarea{font-size:16px}
+#welcome h2{font-size:20px}
+.right{gap:8px}
+.card{border-radius:17px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><symbol id="star" viewBox="0 0 32 32">
+<path d="M14 3c1 9 3 11 12 12-9 1-11 4-12 13-1-9-4-12-12-13 8-1 11-3 12-12Z" fill="currentColor"/><path d="M25 2c.4 4 1.5 5 5 5.5-3.5.5-4.6 1.5-5 5.5-.5-4-1.5-5-5-5.5 3.5-.5 4.5-1.5 5-5.5Z" fill="currentColor"/></symbol></svg>
+<header>
+ <div class="brand"><div id="mark"><svg width="29" height="29"><use href="#star"/></svg></div><h1>Galaxy<span>N1 实验版</span></h1></div>
+ <div class="right"><span class="status off" id="status">连接中</span><button id="reset">新对话</button></div>
+</header>
+<main>
+<section class="card chat">
+ <div id="live" aria-live="polite">
+  <div class="row"><div class="brand"><span class="pulse"><i></i><i></i><i></i><i></i><i></i></span><span id="headline">等待输入</span></div><small id="clock"></small></div>
+  <span id="basis">这里显示本轮动作、情绪判断和记忆来源。</span>
+ </div>
+ <div id="log" role="log" aria-label="聊天记录"></div>
+ <form id="compose">
+  <p id="alert" role="alert"></p>
+  <div class="entry">
+   <textarea rows="1" id="text" placeholder="和 N1 说点什么…" aria-label="输入消息" maxlength="94" required></textarea>
+   <button id="send" type="submit" aria-label="发送"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+  </div>
+  <div class="row sub" id="keyboard"><span>Enter 发送　Shift + Enter 换行</span><span id="count">0 / 94</span></div>
+ </form>
+</section>
+<aside>
+ <div class="card">
+  <label><h2>空闲时自主回顾</h2><input id="auto" type="checkbox" role="switch" checked></label>
+  <p class="guide" id="hint">停顿 18 秒后，模型根据本轮状态选择是否继续。随时可以打断。</p>
+  <div class="actions"><button id="tick">现在观察一次</button></div>
+ </div>
+ <div class="card">
+  <h2>本轮状态</h2>
+  <div class="metric"><span>当前角色</span><b id="role">N1</b></div>
+  <div class="metric"><span>感知的情绪</span><b id="feeling">尚未判断</b></div>
+  <div class="metric"><span>记忆来源</span><b id="source">—</b></div>
+  <div class="metric"><span>复核分支权重</span><b id="share">—</b></div>
+  <div id="review"><i id="level"></i></div>
+  <details><summary>这些读数怎么算？</summary><p>情绪是对你话语的预测。来源指向影响本次读取的用户消息。复核分支权重表示两个神经网络分支的混合比例。以上都是模型的可观察输出，可能有误。</p></details>
+ </div>
+ <div class="card" id="coach" hidden>
+  <div class="row"><h2>纠正理解</h2><small id="parameters"></small></div>
+  <p class="guide" id="guess"></p>
+  <select id="intent" aria-label="我上句话的意思"></select>
+  <div class="actions"><button id="correct" disabled>重新理解</button><button id="undo" disabled>撤销</button></div>
+  <p class="guide">仅更新这个会话的意图判断。下一条消息或推进日期后，无法再撤销。</p>
+ </div>
+ <div class="card">
+  <h2>模拟时间</h2>
+  <p class="guide">可以试试隔天回忆。时间只向前移动，满 32 天的日历记录会移出。</p>
+  <form class="actions" id="advance"><input id="days" value="1" type="number" min="1" max="365" aria-label="模拟天数" required><span>天</span><button>向前推进</button></form>
+ </div>
+ <p id="note">本机小模型实验。只在当前连接中保留状态。刷新、断线或 30 分钟无操作会结束对话。计划与创作只生成文字，无法操作外部应用。</p>
+</aside>
+</main>
+<template id="start">
+ <div id="welcome">
+  <svg width="145" height="90" viewBox="0 0 145 90" aria-hidden="true">
+   <ellipse cx="72" cy="45" rx="55" ry="22" transform="rotate(-18 72 45)" fill="none" stroke="#ada2ec" stroke-width="1.4"/>
+   <ellipse cx="72" cy="45" rx="55" ry="22" transform="rotate(18 72 45)" fill="none" stroke="#d1ccef" stroke-width="1.4"/>
+   <circle cx="73" cy="45" r="30" fill="#efecff"/><use href="#star" x="50" y="22" width="46" height="46" color="#6550c8"/>
+   <circle cx="121" cy="23" r="4.5" fill="#eba753"/><circle cx="26" cy="66" r="3.5" fill="#675bc4"/>
+  </svg>
+  <h2>从一句话开始</h2><p>可以聊心情、扮演角色，或告诉我一件想记住的小事。</p>
+  <div class="choices"><button>今天心情有点低落</button><button>请扮演一只小猫</button><button>今天午饭我吃了米粉。</button></div>
+ </div>
+</template>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), log=$('log'), input=$('text');
+const moves={answer:'回应',wait:'等待下一条消息',reflect:'回顾心情',plan:'整理步骤',compose:'起草内容',inspect:'检查反馈',remember:'回忆经历',listen:'倾听',ask:'请求线索'};
+const feelings={neutral:'平静或未知',lonely:'孤单',sad:'难过',angry:'生气',anxious:'紧张',happy:'开心',relieved:'缓和'};
+const roles={none:'N1',cat:'小猫',knight:'骑士',named:'自定义角色',villain:'反派'};
+const reads={actor:'角色',affect:'心情',episode:'经历',work:'任务',focus:'近期话题',question:'先前问题',request:'当前请求'};
+let socket,online=false,turn=0,options=null,last=null,saved=null;
+function coach(r){
+ $('coach').hidden=!options;
+ const enabled=online&&!!r?.can_feedback;
+ $('correct').disabled=$('intent').disabled=!enabled;
+ $('undo').disabled=!online||!r?.can_undo;
+ txt('parameters','临时参数 '+(r?.adapted||0));
+ if(!enabled){txt('guess',r?.can_undo?'本轮已纠正，可撤销。':'发送消息后可标注意图。');return}
+ const predicted=options[r.signal]||'其他意图';
+ txt('guess','第 '+r.turn+' 轮判断为「'+predicted+'」');
+ $('intent').value=options[r.signal]?r.signal:'other';
+}
+const txt=(id,s)=>$(id).textContent=s;
+function clear(){
+ log.replaceChildren($('start').content.cloneNode(true));
+ document.querySelectorAll('.choices button').forEach(b=>b.onclick=()=>{input.value=b.textContent;resize();input.focus()});
+ turn=0;last=saved=null;coach(null);input.value='';resize();txt('headline','等待输入');txt('basis','这里显示本轮动作、情绪判断和记忆来源。');
+ txt('role','N1');txt('feeling','尚未判断');txt('source','—');txt('share','—');$('level').style.width='0';txt('alert','');
+}
+function status(ok){
+ online=ok;$('status').classList.toggle('off',!ok);txt('status',ok?'本机在线':'已断开');
+ for(const el of [$('send'),$('auto'),$('days'),$('advance').querySelector('button')])el.disabled=!ok;
+ $('tick').disabled=!ok||!turn;coach(last);
+}
+function resize(){input.style.height='auto';input.style.height=Math.min(114,input.scrollHeight)+'px';txt('count',input.value.length+' / 94')}
+function push(content,kind,meta,source,number){
+ $('welcome')?.remove();
+ const item=document.createElement('article');item.className='bubble '+kind;
+ if(number)item.id='u'+number;
+ if(kind!=='user'){const a=document.createElement('div');a.className='avatar';a.innerHTML='<svg width="22" height="22"><use href="#star"/></svg>';item.append(a)}
+ const body=document.createElement('div'),p=document.createElement('p'),foot=document.createElement('small');
+ p.textContent=content;foot.textContent=meta;
+ if(source&&$('u'+source)){
+  const b=document.createElement('button');b.className='ref';b.textContent='来源 #'+source;
+  b.onclick=()=>{const row=$('u'+source);row.scrollIntoView({block:'nearest'});row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),1500)};
+  foot.append(' · ',b)
+ }
+ body.append(p,foot);item.append(body);log.append(item);log.scrollTop=log.scrollHeight;
+}
+function send(action,data={}){
+ if(!online)return;txt('alert','');socket.send(JSON.stringify({action,...data}));
+}
+function receive(r){
+ $('live').classList.toggle('work',r.type==='activity');
+ if(r.day)txt('clock',r.day);
+ if(r.auto!==undefined)$('auto').checked=r.auto;
+ if(r.type==='ready'){
+   options=r.options;
+   $('intent').replaceChildren(...Object.entries(options||{}).map(([k,v])=>new Option(v,k)));
+ }
+ if(r.type==='ready'||r.type==='reset'){clear();status(true);return}
+ if(r.type==='undo'){
+   if(!saved)return;
+   while(log.lastChild&&log.lastChild!==saved.anchor)log.lastChild.remove();
+   log.append(...saved.removed);last=saved.state;saved=null;showState(last);coach(last);
+   log.scrollTop=log.scrollHeight;return
+ }
+ if(r.type==='activity'){txt('headline',r.idle?'空闲回顾中':'正在处理这条消息');return}
+ if(r.type==='error'){txt('alert',r.message);txt('headline','等待输入');return}
+ if(r.type==='auto'){txt('headline',r.auto?'已开启空闲回顾':'已暂停空闲回顾');return}
+ if(r.type==='day'){
+   const s=document.createElement('span');s.className='notice';s.textContent='已推进 '+r.days+' 天 · '+r.day;
+   log.append(s);log.scrollTop=log.scrollHeight;txt('headline','时间已推进');
+   saved=null;last={adapted:last?.adapted};coach(last);return
+ }
+ if(r.input)saved=null;
+ if(r.corrected){
+   const anchor=$('u'+r.turn),removed=[];
+   while(anchor.nextSibling)removed.push(log.removeChild(anchor.nextSibling));
+   saved={anchor,removed,state:last}
+ }
+ if(r.tick&&last&&options)r.signal=last.signal;
+ turn=r.turn;last=r;status(true);showState(r);
+ if(r.input)push(r.input,'user','#'+r.turn,null,r.turn);
+ if(r.text)push(r.text,r.tick?'idle':'reply',(r.corrected?'已纠正 · ':'')+(r.tick?'空闲回顾 · '+moves[r.move]:roles[r.role])+(r.ended?'':' · 已截断'),r.source);
+}
+function showState(r){
+ const action=moves[r.move],affect=feelings[r.mood],role=roles[r.role],ref=r.source?'第 '+r.source+' 轮':'无明确来源';
+ const percent=Math.round(100*r.review)+'%';
+ txt('headline',(r.tick?'空闲 · ':'')+action);txt('basis',[reads[r.track],ref,role,affect].join('　·　'));
+ txt('role',role);txt('feeling',affect);txt('source',ref);txt('share',percent);$('level').style.width=percent;
+
+}
+function connect(){
+ socket=new WebSocket('ws://'+location.host+'/session');
+ socket.onmessage=e=>receive(JSON.parse(e.data));
+ socket.onclose=()=>{status(false);txt('headline','本轮连接已结束');txt('basis','点击新对话重新连接。')};
+}
+input.addEventListener('input',resize);
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('compose').requestSubmit()}});
+$('compose').onsubmit=e=>{e.preventDefault();if(online&&input.value.trim()){send('say',{text:input.value.trim()});input.value='';resize();input.focus()}};
+$('advance').onsubmit=e=>{e.preventDefault();send('advance',{days:$('days').valueAsNumber})};
+$('correct').onclick=()=>send('feedback',{intent:$('intent').value,turn});
+$('undo').onclick=()=>send('undo',{turn});
+$('tick').onclick=()=>send('tick');
+$('auto').onchange=()=>send('auto',{enabled:$('auto').checked});
+$('reset').onclick=()=>{if(!online){connect()}else if(!turn||confirm('清空本轮对话和记忆？'))send('reset')};
+window.addEventListener('pagehide',()=>socket.close());
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+clear();status(false);connect();
+</script>
+</html>

@@ -87,7 +87,7 @@ class TimelineMemory(nn.Module):
         result[:, age] = revised
         return Calendar(result, day, state.count + 1)
 
-    def read(self, state, day, event, *, no_cue=False, no_decay=False):
+    def read(self, state, day, event, *, no_cue=False, no_decay=False, internal=False):
         w = self.advance(state, day, no_decay).sum(0)
         address = event.slot.softmax(-1)
         rows = F.normalize(address, dim=0) @ w
@@ -113,7 +113,7 @@ class TimelineMemory(nn.Module):
             confidence.sigmoid()
             * (offsets[:DAYS] + offsets[UNSPECIFIED])
             * address.amax()
-            * event.flags[3].sigmoid()
+            * (1.0 if internal else event.flags[3].sigmoid())
         )
         best = score.argmax()
         payload = values[best].view(WIDTH, self.d)
