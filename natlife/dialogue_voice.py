@@ -13,12 +13,12 @@ VARIANTS = 4
 
 
 class DialogueVoice(nn.Module):
-    def __init__(self, alphabet, width=144, events=0):
+    def __init__(self, alphabet, width=144, events=0, *, styles=STYLES):
         super().__init__()
         self.register_buffer("alphabet", torch.as_tensor(alphabet, dtype=torch.long))
         self.width = width
         self.features = nn.Sequential(
-            nn.Linear(len(STYLES) + len(ROLES) + len(MOODS) + VARIANTS + MAX_NAME, width),
+            nn.Linear(len(styles) + len(ROLES) + len(MOODS) + VARIANTS + MAX_NAME, width),
             nn.SiLU(),
             nn.Linear(width, width),
             nn.LayerNorm(width),
@@ -29,7 +29,7 @@ class DialogueVoice(nn.Module):
 
         self.events = events
         if events:
-            self.attend = nn.Linear(len(STYLES), 1)
+            self.attend = nn.Linear(len(styles), 1)
             self.occasion = nn.Linear(events - 1, width, bias=False)
             self.tone = nn.Linear(VARIANTS, width, bias=False)
             self.layer = nn.LayerNorm(width)

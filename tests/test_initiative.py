@@ -1,0 +1,135 @@
+"""Causality, parallel previews, role continuity and real self/other feedback."""
+
+from datetime import date
+from random import Random
+
+import pytest
+import torch
+
+from natlife.action_lessons import batch
+from natlife.action_model import Agency, load_agency
+from natlife.action_runtime import rollout
+from natlife.action_world import tasks
+from natlife.concept_train import ROOT
+from natlife.initiative_model import Initiative
+from natlife.initiative_runtime import InitiatedConversation, InitiativeSystem
+from natlife.initiative_train import sample
+from natlife.interactive_task import DeviceEpisode
+from natlife.neural_dialogue import NeuralDialogue
+
+DAY = date(2028, 2, 29)
+
+
+@pytest.fixture(scope="module", autouse=True)
+def threads():
+    previous = torch.get_num_threads()
+    torch.set_num_threads(1)
+    yield
+    torch.set_num_threads(previous)
+
+
+@pytest.fixture(scope="module")
+def system():
+    if not (ROOT / "adapters" / "n1_initiative_voice.pt").exists():
+        pytest.skip("local speech weights unavailable")
+    return InitiativeSystem.load(NeuralDialogue.load("n1_attentive", associative=True), devices=True)
+
+
+def test_causal_queries_and_recurrent_state():
+    m = Agency().eval()
+    x, y, source = batch(Random(114), 8, 16, heldout=True)
+    short = m(x[:, :5])
+    long = m(x)
+    for a, b in zip(short.answers, long.answers, strict=True):
+        torch.testing.assert_close(a, b[:, :5])
+    torch.testing.assert_close(short.evidence, long.evidence[:, :5, :, :6])
+    assert (long.evidence[:, :5, :, 6:] < -1000).all()
+    assert long.choices().shape == y.shape == source.shape
+    policy = Initiative().eval()
+    rng = Random(116)
+    x = torch.tensor([sample(rng)[0] for _ in range(5)])
+    a = policy(x)
+    b = policy(x[:, 6:], policy(x[:, :6]).hidden)
+    for k in ("say", "mode", "pace", "mix"):
+        torch.testing.assert_close(getattr(a, k)[:, 6:], getattr(b, k))
+
+
+def test_self_checked_completion_with_and_without_receipts():
+    if not (ROOT / "adapters" / "n1_agency.pt").exists():
+        pytest.skip("local action model unavailable")
+    model = load_agency()
+    for task in tasks():
+        for receipts in (False, True):
+            world = task.world()
+            steps = rollout(model, task.initial, world, receipts=receipts)
+            d = world.device(task.target)
+            assert d.cycles == 1 and d.ran and d.verified
+            result = steps[-1]["intent"]
+            assert (
+                result["owner"] == d.actor and result["status"] == "success" and result["mode"] == "wait"
+            )
+            for item in steps:
+                if item["intent"]["mode"] == "both":
+                    assert item["review"]["parallel"]
+
+
+def test_preview_is_branch_local_and_an_interrupt_cancels_the_pending_speech(system):
+    c = InitiatedConversation(system)
+    first = c.step("给我讲个故事", DAY)
+    assert first["activity"] == "both" and c.preview and not first["voluntary"]
+    old = c.branch()
+    add = c.step(None, DAY)
+    assert add["used_preview"] and add["voluntary"] and add["sources"] == [1] and add["turn"] == 1
+    assert c.step(None, DAY)["text"] == ""
+    end = c.step(None, DAY)
+    assert end["voluntary"] and end["text"] != add["text"]
+    assert c.step(None, DAY)["activity"] == "wait"
+    assert not old.step("先别打扰我", DAY)["used_preview"]
+    assert all(not old.step(None, DAY)["outgoing"] for _ in range(6))
+    assert not c.step("讲个小故事", DAY)["text"] == first["text"]
+
+
+def test_undo_reverts_the_speculative_action(system):
+    c = InitiatedConversation(system)
+    c.step("给我讲个故事", DAY)
+    edited, r = c.correct(1, "silence")
+    assert r["signal"] == "silence" and not edited.step(None, DAY)["outgoing"]
+    original = edited.rollback(1)
+    assert original.step(None, DAY)["voluntary"]
+
+
+def test_new_evidence_and_control_after_idle(system):
+    c = InitiatedConversation(system)
+    assert c.step("你也可以自己找话题", DAY)["intention"] == "offer"
+    c.step("我今天午餐吃了苔菜饼。", DAY)
+    additions = [c.step(None, DAY) for _ in range(4)]
+    messages = [r for r in additions if r["voluntary"]]
+    assert len(messages) == 2
+    assert all("苔菜饼" in r["text"] and r["sources"] == [2] for r in messages)
+
+
+def test_world_snapshot_outcomes_are_neither_shared_nor_overwritten(system):
+    c = InitiatedConversation(system)
+    c.simulation = DeviceEpisode("disputed_actor")
+    before = c.simulation.world.snapshot()
+    trial = c.branch()
+    first = trial.step(None, DAY)
+    assert c.simulation.world.snapshot() == before
+    assert first["device"]["status"] == "conflict" and first["device"]["parallel"]
+    final = trial.step(None, DAY)
+    assert final["device"]["owner"] == "other" and final["device"]["finished"]
+    assert final["voluntary"] and "收音机" in final["text"] and not final["sources"]
+    assert trial.simulation is None and c.simulation is not None
+
+
+def test_ordinary_role_speech_and_own_decision_to_resume(system):
+    c = InitiatedConversation(system)
+    c.step("请你扮演一只小猫。", DAY)
+    c.step("喜欢我嘛喵", DAY)
+    c.step("！", DAY)
+    r = c.step("没让你回来呀", DAY)
+    assert r["role"] == "cat" and r["source"] == 1
+    c.step("不要再主动找我了", DAY)
+    assert not c.step(None, DAY)["text"]
+    c.step("现在想说就说", DAY)
+    assert any(c.step(None, DAY)["voluntary"] for _ in range(3))

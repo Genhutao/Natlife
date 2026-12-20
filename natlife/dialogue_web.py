@@ -26,11 +26,12 @@ CAPACITY = 12
 
 class Event(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid", str_strip_whitespace=True)
-    action: Literal["say", "advance", "reset", "auto", "tick", "feedback", "undo"]
+    action: Literal["say", "advance", "reset", "auto", "tick", "feedback", "undo", "exercise", "stop"]
     text: str = Field(default="", max_length=94)
     days: int = Field(default=0, ge=0, le=365)
     enabled: bool | None = None
     intent: str = ""
+    exercise: str = ""
     turn: int = Field(default=0, ge=0)
 
     @model_validator(mode="after")
@@ -39,6 +40,8 @@ class Event(BaseModel):
             raise ValueError("input does not match action")
         if (self.enabled is not None) != (self.action == "auto"):
             raise ValueError("auto setting missing or unexpected")
+        if (self.action == "exercise") != bool(self.exercise):
+            raise ValueError("exercise id missing or unexpected")
         if self.action == "feedback":
             if self.intent not in OPTIONS:
                 raise ValueError("unknown intent")
@@ -61,7 +64,9 @@ def infer(c, text, day):
         tokenizer()._chunk_cache.clear()
 
 
-def create_app(port=PORT, version="n1_resonance", delay=18.0, next_delay=9.0, associative=False):
+def create_app(
+    port=PORT, version="n1_resonance", delay=18.0, next_delay=9.0, associative=False, proactive=False
+):
     authority = f"{HOST}:{port}"
 
     @asynccontextmanager
@@ -71,12 +76,38 @@ def create_app(port=PORT, version="n1_resonance", delay=18.0, next_delay=9.0, as
             if associative
             else NeuralDialogue.load(version)
         )
+        if proactive:
+            from .initiative_runtime import InitiativeSystem
+
+            app.state.network = InitiativeSystem.load(app.state.network, devices=True)
         app.state.lock = asyncio.Lock()
         app.state.connections = 0
         yield
         app.state.network = None
 
     app = FastAPI(lifespan=lifespan, docs_url=None, openapi_url=None, redoc_url=None)
+
+    def conversation():
+        if proactive:
+            from .initiative_runtime import InitiatedConversation
+
+            return InitiatedConversation(app.state.network)
+        return Conversation(app.state.network)
+
+    def next_tick(output):
+        if not proactive:
+            if output["move"] == "wait":
+                return None
+            return time.monotonic() + (next_delay if output["tick"] else delay)
+        if output["pending_work"]:
+            return time.monotonic() + min(delay, 2.25)
+        interval = {
+            "soon": min(delay, 2.75),
+            "normal": min(delay, 5.5),
+            "later": min(delay, 10.5),
+            "rest": max(delay, 45),
+        }
+        return time.monotonic() + interval[output["pace"]]
 
     @app.get("/")
     def home():
@@ -121,15 +152,22 @@ def create_app(port=PORT, version="n1_resonance", delay=18.0, next_delay=9.0, as
         reader = asyncio.create_task(listen())
         auto = True
         day = date.today()
-        c = Conversation(app.state.network)
+        c = conversation()
         deadline = None
         last_user = time.monotonic()
+        exercises = {}
+        if proactive:
+            from .interactive_task import CASES, DeviceEpisode
+
+            exercises = CASES
         try:
             await ws.send_json(
                 dict(
                     type="ready",
                     version=version,
                     associative=associative,
+                    proactive=proactive,
+                    exercises=exercises,
                     auto=auto,
                     day=str(day),
                     idle_seconds=delay,
@@ -164,14 +202,30 @@ def create_app(port=PORT, version="n1_resonance", delay=18.0, next_delay=9.0, as
                 if not background:
                     last_user = time.monotonic()
                 if item.action == "reset":
-                    c = Conversation(app.state.network)
+                    c = conversation()
                     day = date.today()
                     deadline = None
                     await ws.send_json(dict(type="reset", day=str(day), auto=auto))
                     continue
+                if item.action in ("exercise", "stop"):
+                    if not proactive or (item.action == "exercise" and item.exercise not in exercises):
+                        await ws.send_json(dict(type="error", message="当前会话没有这个模拟任务。"))
+                        continue
+                    c.simulation = DeviceEpisode(item.exercise) if item.action == "exercise" else None
+                    c.latest = c.undo = None
+                    c.drive = c.preview = None
+                    deadline = time.monotonic() + min(delay, 1.0) if auto and c.simulation else None
+                    await ws.send_json(
+                        dict(type="exercise", case=item.exercise, active=c.simulation is not None)
+                    )
+                    continue
                 if item.action == "auto":
                     auto = item.enabled
-                    deadline = time.monotonic() + delay if auto and c.turn else None
+                    deadline = (
+                        time.monotonic() + delay
+                        if auto and (c.turn or getattr(c, "simulation", None))
+                        else None
+                    )
                     await ws.send_json(dict(type="auto", auto=auto))
                     continue
                 if item.action in ("feedback", "undo"):
@@ -203,7 +257,7 @@ def create_app(port=PORT, version="n1_resonance", delay=18.0, next_delay=9.0, as
                     deadline = None
                     await ws.send_json(dict(type="day", day=str(day), days=item.days))
                     continue
-                if item.action == "tick" and not c.turn:
+                if item.action == "tick" and not c.turn and not getattr(c, "simulation", None):
                     deadline = None
                     await ws.send_json(dict(type="error", message="先说一句话，再观察空闲动作。"))
                     continue
@@ -225,9 +279,7 @@ def create_app(port=PORT, version="n1_resonance", delay=18.0, next_delay=9.0, as
                     continue
                 c = branch
                 await ws.send_json(dict(type="step", input=item.text, day=str(day), **output))
-                deadline = None
-                if auto and output["move"] != "wait":
-                    deadline = time.monotonic() + (delay if item.action == "say" else next_delay)
+                deadline = next_tick(output) if auto and (c.turn or output.get("pending_work")) else None
         except WebSocketDisconnect:
             pass
         finally:
@@ -245,6 +297,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=PORT)
     parser.add_argument("--associative", action="store_true")
+    parser.add_argument("--proactive", action="store_true")
     parser.add_argument(
         "--version",
         choices=[
@@ -261,7 +314,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     torch.set_num_threads(2)
     uvicorn.run(
-        create_app(args.port, args.version, associative=args.associative),
+        create_app(args.port, args.version, associative=args.associative, proactive=args.proactive),
         host=HOST,
         port=args.port,
         access_log=False,

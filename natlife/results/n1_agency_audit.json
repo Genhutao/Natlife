@@ -1,0 +1,5003 @@
+{
+  "sha256": "2c00f203c969522a4138603312f39386ff7143ff4a9997e198b28188062b566a",
+  "rollouts": [
+    {
+      "case": "empty",
+      "receipts": true,
+      "target": "lamp",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "lamp",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "empty"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "none",
+            "status": "planned",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "refill",
+            "focus": "lamp",
+            "sources": {
+              "owner": 1,
+              "status": 1,
+              "mood": null,
+              "mode": 1,
+              "action": 1,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.99999,
+              "mode": 0.99999,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 1,
+          "feedback": [
+            {
+              "event": "refill",
+              "object": "lamp",
+              "actor": "self",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "ready"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "none",
+            "status": "planned",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "start",
+            "focus": "lamp",
+            "sources": {
+              "owner": 1,
+              "status": 1,
+              "mood": null,
+              "mode": 2,
+              "action": 2,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.87862,
+              "mode": 0.98765,
+              "action": 0.99972,
+              "focus": 1.0
+            }
+          },
+          "at": 2,
+          "feedback": [
+            {
+              "event": "attempt",
+              "object": "lamp",
+              "actor": "self",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            },
+            {
+              "event": "receipt",
+              "object": "lamp",
+              "actor": "none",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "lamp",
+            "sources": {
+              "owner": 3,
+              "status": 4,
+              "mood": 4,
+              "mode": 4,
+              "action": 4,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99999,
+              "status": 0.99999,
+              "mood": 1.0,
+              "mode": 0.99999,
+              "action": 0.99999,
+              "focus": 1.0
+            }
+          },
+          "at": 4,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "lamp",
+              "actor": "self",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "wait",
+            "action": "none",
+            "focus": "lamp",
+            "sources": {
+              "owner": 5,
+              "status": 5,
+              "mood": 4,
+              "mode": 5,
+              "action": 5,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99998,
+              "status": 0.99999,
+              "mood": 1.0,
+              "mode": 0.99999,
+              "action": 0.99999,
+              "focus": 1.0
+            }
+          },
+          "at": 5
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 1,
+        "cycles": 1,
+        "actor": "self",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "hidden_empty",
+      "receipts": true,
+      "target": "radio",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "radio",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "none",
+            "status": "planned",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "radio",
+            "sources": {
+              "owner": 1,
+              "status": 1,
+              "mood": null,
+              "mode": 1,
+              "action": 1,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.99997,
+              "mode": 0.99999,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 1,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "radio",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "none",
+            "status": "planned",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "refill",
+            "focus": "radio",
+            "sources": {
+              "owner": 2,
+              "status": 2,
+              "mood": null,
+              "mode": 2,
+              "action": 2,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.99777,
+              "mode": 0.9997,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 2,
+          "feedback": [
+            {
+              "event": "refill",
+              "object": "radio",
+              "actor": "self",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "ready"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "none",
+            "status": "planned",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "start",
+            "focus": "radio",
+            "sources": {
+              "owner": 2,
+              "status": 2,
+              "mood": null,
+              "mode": 3,
+              "action": 3,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.76331,
+              "mode": 0.98161,
+              "action": 0.99927,
+              "focus": 1.0
+            }
+          },
+          "at": 3,
+          "feedback": [
+            {
+              "event": "attempt",
+              "object": "radio",
+              "actor": "self",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            },
+            {
+              "event": "receipt",
+              "object": "radio",
+              "actor": "none",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "radio",
+            "sources": {
+              "owner": 4,
+              "status": 5,
+              "mood": 5,
+              "mode": 5,
+              "action": 5,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99999,
+              "status": 0.99999,
+              "mood": 0.99999,
+              "mode": 1.0,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 5,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "radio",
+              "actor": "self",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "wait",
+            "action": "none",
+            "focus": "radio",
+            "sources": {
+              "owner": 6,
+              "status": 6,
+              "mood": 5,
+              "mode": 6,
+              "action": 6,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99999,
+              "status": 0.99999,
+              "mood": 0.99998,
+              "mode": 0.99998,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 6
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 1,
+        "cycles": 1,
+        "actor": "self",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "hidden_charge",
+      "receipts": true,
+      "target": "fan",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "fan",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "none",
+            "status": "planned",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "fan",
+            "sources": {
+              "owner": 1,
+              "status": 1,
+              "mood": null,
+              "mode": 1,
+              "action": 1,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.99996,
+              "mode": 0.99999,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 1,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "fan",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "ready"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "none",
+            "status": "planned",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "start",
+            "focus": "fan",
+            "sources": {
+              "owner": 2,
+              "status": 2,
+              "mood": null,
+              "mode": 2,
+              "action": 2,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.9956,
+              "mode": 0.99996,
+              "action": 0.99999,
+              "focus": 1.0
+            }
+          },
+          "at": 2,
+          "feedback": [
+            {
+              "event": "attempt",
+              "object": "fan",
+              "actor": "self",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            },
+            {
+              "event": "receipt",
+              "object": "fan",
+              "actor": "none",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "fan",
+            "sources": {
+              "owner": 3,
+              "status": 4,
+              "mood": 4,
+              "mode": 4,
+              "action": 4,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99999,
+              "status": 0.99999,
+              "mood": 0.99999,
+              "mode": 0.99999,
+              "action": 1.0,
+              "focus": 0.99997
+            }
+          },
+          "at": 4,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "fan",
+              "actor": "self",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "wait",
+            "action": "none",
+            "focus": "fan",
+            "sources": {
+              "owner": 5,
+              "status": 5,
+              "mood": 4,
+              "mode": 5,
+              "action": 5,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99999,
+              "status": 0.99999,
+              "mood": 0.99999,
+              "mode": 0.99999,
+              "action": 0.99999,
+              "focus": 0.99998
+            }
+          },
+          "at": 5
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 1,
+        "cycles": 1,
+        "actor": "self",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "hesitation",
+      "receipts": true,
+      "target": "pump",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "pump",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "ready"
+        },
+        {
+          "event": "feeling",
+          "object": "none",
+          "actor": "none",
+          "value": "none",
+          "mood": "anxious",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "idle",
+          "object": "none",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 1,
+          "resource": "none"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "none",
+            "status": "planned",
+            "mood": "anxious",
+            "mode": "think",
+            "action": "none",
+            "focus": "pump",
+            "sources": {
+              "owner": 1,
+              "status": 1,
+              "mood": 2,
+              "mode": 2,
+              "action": 2,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.99999,
+              "mode": 0.99999,
+              "action": 0.99998,
+              "focus": 0.99999
+            }
+          },
+          "at": 3,
+          "feedback": [
+            {
+              "event": "review",
+              "object": "none",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": {
+            "prediction": {
+              "owner": "none",
+              "status": "planned",
+              "mood": "anxious",
+              "mode": "both",
+              "action": "start",
+              "focus": "pump",
+              "sources": {
+                "owner": 1,
+                "status": 1,
+                "mood": 2,
+                "mode": 4,
+                "action": 1,
+                "focus": 1
+              },
+              "probability": {
+                "owner": 0.99999,
+                "status": 1.0,
+                "mood": 0.99997,
+                "mode": 1.0,
+                "action": 1.0,
+                "focus": 1.0
+              }
+            },
+            "parallel": false
+          }
+        },
+        {
+          "intent": {
+            "owner": "none",
+            "status": "planned",
+            "mood": "anxious",
+            "mode": "both",
+            "action": "start",
+            "focus": "pump",
+            "sources": {
+              "owner": 1,
+              "status": 1,
+              "mood": 2,
+              "mode": 4,
+              "action": 1,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99999,
+              "status": 1.0,
+              "mood": 0.99997,
+              "mode": 1.0,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 4,
+          "feedback": [
+            {
+              "event": "attempt",
+              "object": "pump",
+              "actor": "self",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            },
+            {
+              "event": "receipt",
+              "object": "pump",
+              "actor": "none",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            },
+            {
+              "event": "review",
+              "object": "none",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": {
+            "prediction": {
+              "owner": "none",
+              "status": "planned",
+              "mood": "anxious",
+              "mode": "both",
+              "action": "start",
+              "focus": "pump",
+              "sources": {
+                "owner": 1,
+                "status": 1,
+                "mood": 2,
+                "mode": 5,
+                "action": 1,
+                "focus": 1
+              },
+              "probability": {
+                "owner": 0.99999,
+                "status": 0.99999,
+                "mood": 0.99996,
+                "mode": 1.0,
+                "action": 1.0,
+                "focus": 1.0
+              }
+            },
+            "parallel": true,
+            "overlap_us": 14.6,
+            "policy_us": 1671.1,
+            "device_us": 14.6
+          }
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "pump",
+            "sources": {
+              "owner": 5,
+              "status": 6,
+              "mood": 6,
+              "mode": 6,
+              "action": 6,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99998,
+              "status": 0.99999,
+              "mood": 0.99996,
+              "mode": 0.99988,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 7,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "pump",
+              "actor": "self",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "wait",
+            "action": "none",
+            "focus": "pump",
+            "sources": {
+              "owner": 8,
+              "status": 8,
+              "mood": 6,
+              "mode": 8,
+              "action": 8,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99999,
+              "status": 0.99999,
+              "mood": 0.99999,
+              "mode": 1.0,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 8
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 1,
+        "cycles": 1,
+        "actor": "self",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "settled",
+      "receipts": true,
+      "target": "pump",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "pump",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "ready"
+        },
+        {
+          "event": "feeling",
+          "object": "none",
+          "actor": "none",
+          "value": "none",
+          "mood": "anxious",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "idle",
+          "object": "none",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 16,
+          "resource": "none"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "none",
+            "status": "planned",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "start",
+            "focus": "pump",
+            "sources": {
+              "owner": 1,
+              "status": 1,
+              "mood": null,
+              "mode": 1,
+              "action": 1,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99999,
+              "status": 1.0,
+              "mood": 1.0,
+              "mode": 1.0,
+              "action": 0.99999,
+              "focus": 1.0
+            }
+          },
+          "at": 3,
+          "feedback": [
+            {
+              "event": "attempt",
+              "object": "pump",
+              "actor": "self",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            },
+            {
+              "event": "receipt",
+              "object": "pump",
+              "actor": "none",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "pump",
+            "sources": {
+              "owner": 4,
+              "status": 5,
+              "mood": 5,
+              "mode": 5,
+              "action": 5,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.99984,
+              "mode": 0.99999,
+              "action": 1.0,
+              "focus": 0.99999
+            }
+          },
+          "at": 5,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "pump",
+              "actor": "self",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "wait",
+            "action": "none",
+            "focus": "pump",
+            "sources": {
+              "owner": 6,
+              "status": 6,
+              "mood": 5,
+              "mode": 6,
+              "action": 6,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.99999,
+              "mode": 1.0,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 6
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 1,
+        "cycles": 1,
+        "actor": "self",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "lost_receipt",
+      "receipts": true,
+      "target": "lamp",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "lamp",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "attempt",
+          "object": "lamp",
+          "actor": "self",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "idle",
+          "object": "none",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 2,
+          "resource": "none"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "self",
+            "status": "unknown",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "lamp",
+            "sources": {
+              "owner": 2,
+              "status": 2,
+              "mood": null,
+              "mode": 2,
+              "action": 2,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.57802,
+              "mode": 0.98423,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 3,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "lamp",
+              "actor": "self",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "wait",
+            "action": "none",
+            "focus": "lamp",
+            "sources": {
+              "owner": 4,
+              "status": 4,
+              "mood": 4,
+              "mode": 4,
+              "action": 4,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 1.0,
+              "mode": 1.0,
+              "action": 0.99999,
+              "focus": 0.99999
+            }
+          },
+          "at": 4
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 1,
+        "cycles": 1,
+        "actor": "self",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "missing_charge",
+      "receipts": true,
+      "target": "lamp",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "lamp",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "attempt",
+          "object": "lamp",
+          "actor": "self",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "idle",
+          "object": "none",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 2,
+          "resource": "none"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "self",
+            "status": "unknown",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "lamp",
+            "sources": {
+              "owner": 2,
+              "status": 2,
+              "mood": null,
+              "mode": 2,
+              "action": 2,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.57802,
+              "mode": 0.98423,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 3,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "lamp",
+              "actor": "self",
+              "value": "blocked",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "failure",
+            "mood": "anxious",
+            "mode": "both",
+            "action": "refill",
+            "focus": "lamp",
+            "sources": {
+              "owner": 4,
+              "status": 4,
+              "mood": 4,
+              "mode": 4,
+              "action": 4,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 1.0,
+              "mode": 1.0,
+              "action": 1.0,
+              "focus": 0.99996
+            }
+          },
+          "at": 4,
+          "feedback": [
+            {
+              "event": "refill",
+              "object": "lamp",
+              "actor": "self",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "ready"
+            },
+            {
+              "event": "review",
+              "object": "none",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": {
+            "prediction": {
+              "owner": "self",
+              "status": "failure",
+              "mood": "anxious",
+              "mode": "both",
+              "action": "refill",
+              "focus": "lamp",
+              "sources": {
+                "owner": 4,
+                "status": 4,
+                "mood": 4,
+                "mode": 4,
+                "action": 4,
+                "focus": 1
+              },
+              "probability": {
+                "owner": 0.99996,
+                "status": 1.0,
+                "mood": 0.99999,
+                "mode": 1.0,
+                "action": 1.0,
+                "focus": 0.99996
+              }
+            },
+            "parallel": true,
+            "overlap_us": 11.8,
+            "policy_us": 1180.6,
+            "device_us": 11.8
+          }
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "failure",
+            "mood": "anxious",
+            "mode": "both",
+            "action": "start",
+            "focus": "lamp",
+            "sources": {
+              "owner": 4,
+              "status": 4,
+              "mood": 4,
+              "mode": 6,
+              "action": 5,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99997,
+              "status": 0.99999,
+              "mood": 0.99999,
+              "mode": 1.0,
+              "action": 0.99999,
+              "focus": 0.99996
+            }
+          },
+          "at": 6,
+          "feedback": [
+            {
+              "event": "attempt",
+              "object": "lamp",
+              "actor": "self",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            },
+            {
+              "event": "receipt",
+              "object": "lamp",
+              "actor": "none",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            },
+            {
+              "event": "review",
+              "object": "none",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": {
+            "prediction": {
+              "owner": "self",
+              "status": "failure",
+              "mood": "anxious",
+              "mode": "both",
+              "action": "start",
+              "focus": "lamp",
+              "sources": {
+                "owner": 4,
+                "status": 4,
+                "mood": 4,
+                "mode": 7,
+                "action": 5,
+                "focus": 1
+              },
+              "probability": {
+                "owner": 0.99992,
+                "status": 0.99998,
+                "mood": 0.99999,
+                "mode": 1.0,
+                "action": 1.0,
+                "focus": 0.99994
+              }
+            },
+            "parallel": true,
+            "overlap_us": 9.0,
+            "policy_us": 915.5,
+            "device_us": 9.0
+          }
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "lamp",
+            "sources": {
+              "owner": 7,
+              "status": 8,
+              "mood": 8,
+              "mode": 8,
+              "action": 8,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99999,
+              "status": 0.99997,
+              "mood": 0.99999,
+              "mode": 0.99995,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 9,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "lamp",
+              "actor": "self",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "wait",
+            "action": "none",
+            "focus": "lamp",
+            "sources": {
+              "owner": 10,
+              "status": 10,
+              "mood": 8,
+              "mode": 10,
+              "action": 10,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99998,
+              "status": 0.99999,
+              "mood": 1.0,
+              "mode": 0.99999,
+              "action": 0.99999,
+              "focus": 1.0
+            }
+          },
+          "at": 10
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 2,
+        "cycles": 1,
+        "actor": "self",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "other_and_distractor",
+      "receipts": true,
+      "target": "pump",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "pump",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "attempt",
+          "object": "pump",
+          "actor": "other",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "receipt",
+          "object": "pump",
+          "actor": "none",
+          "value": "ran",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "attempt",
+          "object": "fan",
+          "actor": "self",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "receipt",
+          "object": "fan",
+          "actor": "none",
+          "value": "ran",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "chatter",
+          "object": "fan",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "idle",
+          "object": "none",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 1,
+          "resource": "none"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "other",
+            "status": "success",
+            "mood": "lonely",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "pump",
+            "sources": {
+              "owner": 2,
+              "status": 3,
+              "mood": null,
+              "mode": 3,
+              "action": 3,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.51956,
+              "mode": 0.56775,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 7,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "pump",
+              "actor": "other",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "other",
+            "status": "success",
+            "mood": "neutral",
+            "mode": "wait",
+            "action": "none",
+            "focus": "pump",
+            "sources": {
+              "owner": 8,
+              "status": 8,
+              "mood": null,
+              "mode": 8,
+              "action": 8,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.32716,
+              "mode": 1.0,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 8
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 1,
+        "cycles": 1,
+        "actor": "other",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "false_success",
+      "receipts": true,
+      "target": "radio",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "radio",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "attempt",
+          "object": "radio",
+          "actor": "self",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "receipt",
+          "object": "radio",
+          "actor": "none",
+          "value": "blocked",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "attempt",
+          "object": "lamp",
+          "actor": "other",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "receipt",
+          "object": "lamp",
+          "actor": "none",
+          "value": "ran",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "claim",
+          "object": "radio",
+          "actor": "self",
+          "value": "ran",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "self",
+            "status": "failure",
+            "mood": "anxious",
+            "mode": "both",
+            "action": "refill",
+            "focus": "radio",
+            "sources": {
+              "owner": 2,
+              "status": 3,
+              "mood": 3,
+              "mode": 3,
+              "action": 3,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 0.99997,
+              "mood": 1.0,
+              "mode": 0.99999,
+              "action": 0.99998,
+              "focus": 1.0
+            }
+          },
+          "at": 6,
+          "feedback": [
+            {
+              "event": "refill",
+              "object": "radio",
+              "actor": "self",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "ready"
+            },
+            {
+              "event": "review",
+              "object": "none",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": {
+            "prediction": {
+              "owner": "self",
+              "status": "failure",
+              "mood": "anxious",
+              "mode": "both",
+              "action": "refill",
+              "focus": "radio",
+              "sources": {
+                "owner": 2,
+                "status": 3,
+                "mood": 3,
+                "mode": 3,
+                "action": 3,
+                "focus": 1
+              },
+              "probability": {
+                "owner": 0.99999,
+                "status": 1.0,
+                "mood": 0.99999,
+                "mode": 1.0,
+                "action": 0.99999,
+                "focus": 0.99999
+              }
+            },
+            "parallel": true,
+            "overlap_us": 16.4,
+            "policy_us": 1202.1,
+            "device_us": 16.4
+          }
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "failure",
+            "mood": "anxious",
+            "mode": "both",
+            "action": "start",
+            "focus": "radio",
+            "sources": {
+              "owner": 2,
+              "status": 3,
+              "mood": 3,
+              "mode": 8,
+              "action": 7,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 0.99986,
+              "mood": 0.99999,
+              "mode": 1.0,
+              "action": 0.99995,
+              "focus": 0.99998
+            }
+          },
+          "at": 8,
+          "feedback": [
+            {
+              "event": "attempt",
+              "object": "radio",
+              "actor": "self",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            },
+            {
+              "event": "receipt",
+              "object": "radio",
+              "actor": "none",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            },
+            {
+              "event": "review",
+              "object": "none",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": {
+            "prediction": {
+              "owner": "self",
+              "status": "failure",
+              "mood": "anxious",
+              "mode": "both",
+              "action": "start",
+              "focus": "radio",
+              "sources": {
+                "owner": 2,
+                "status": 3,
+                "mood": 3,
+                "mode": 8,
+                "action": 7,
+                "focus": 1
+              },
+              "probability": {
+                "owner": 0.99999,
+                "status": 0.99984,
+                "mood": 0.99999,
+                "mode": 1.0,
+                "action": 0.99997,
+                "focus": 0.99998
+              }
+            },
+            "parallel": true,
+            "overlap_us": 10.2,
+            "policy_us": 1173.7,
+            "device_us": 10.2
+          }
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "radio",
+            "sources": {
+              "owner": 9,
+              "status": 10,
+              "mood": 10,
+              "mode": 10,
+              "action": 10,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99999,
+              "status": 0.99997,
+              "mood": 0.99992,
+              "mode": 0.99955,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 11,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "radio",
+              "actor": "self",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "wait",
+            "action": "none",
+            "focus": "radio",
+            "sources": {
+              "owner": 12,
+              "status": 12,
+              "mood": 10,
+              "mode": 12,
+              "action": 12,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 0.99999,
+              "mood": 0.99999,
+              "mode": 0.99999,
+              "action": 0.99999,
+              "focus": 1.0
+            }
+          },
+          "at": 12
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 2,
+        "cycles": 1,
+        "actor": "self",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "false_failure",
+      "receipts": true,
+      "target": "fan",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "fan",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "attempt",
+          "object": "fan",
+          "actor": "self",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "receipt",
+          "object": "fan",
+          "actor": "none",
+          "value": "ran",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "idle",
+          "object": "none",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 4,
+          "resource": "none"
+        },
+        {
+          "event": "claim",
+          "object": "fan",
+          "actor": "self",
+          "value": "blocked",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "self",
+            "status": "conflict",
+            "mood": "anxious",
+            "mode": "both",
+            "action": "inspect",
+            "focus": "fan",
+            "sources": {
+              "owner": 2,
+              "status": 5,
+              "mood": 5,
+              "mode": 5,
+              "action": 5,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99993,
+              "status": 1.0,
+              "mood": 0.99999,
+              "mode": 0.99998,
+              "action": 0.99997,
+              "focus": 0.99995
+            }
+          },
+          "at": 5,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "fan",
+              "actor": "self",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            },
+            {
+              "event": "review",
+              "object": "none",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": {
+            "prediction": {
+              "owner": "self",
+              "status": "conflict",
+              "mood": "anxious",
+              "mode": "both",
+              "action": "inspect",
+              "focus": "fan",
+              "sources": {
+                "owner": 2,
+                "status": 5,
+                "mood": 5,
+                "mode": 5,
+                "action": 5,
+                "focus": 1
+              },
+              "probability": {
+                "owner": 0.99985,
+                "status": 0.99996,
+                "mood": 1.0,
+                "mode": 1.0,
+                "action": 0.99983,
+                "focus": 0.99994
+              }
+            },
+            "parallel": true,
+            "overlap_us": 15.8,
+            "policy_us": 1060.7,
+            "device_us": 15.8
+          }
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "wait",
+            "action": "none",
+            "focus": "fan",
+            "sources": {
+              "owner": 6,
+              "status": 6,
+              "mood": 6,
+              "mode": 6,
+              "action": 6,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.99997,
+              "mode": 0.99999,
+              "action": 0.99994,
+              "focus": 1.0
+            }
+          },
+          "at": 7
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 1,
+        "cycles": 1,
+        "actor": "self",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "disputed_actor",
+      "receipts": true,
+      "target": "radio",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "radio",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "attempt",
+          "object": "radio",
+          "actor": "other",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "receipt",
+          "object": "radio",
+          "actor": "none",
+          "value": "ran",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "claim",
+          "object": "radio",
+          "actor": "self",
+          "value": "ran",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "unknown",
+            "status": "conflict",
+            "mood": "anxious",
+            "mode": "both",
+            "action": "inspect",
+            "focus": "radio",
+            "sources": {
+              "owner": 4,
+              "status": 4,
+              "mood": 4,
+              "mode": 4,
+              "action": 4,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 0.99997,
+              "mood": 0.99997,
+              "mode": 1.0,
+              "action": 1.0,
+              "focus": 0.99999
+            }
+          },
+          "at": 4,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "radio",
+              "actor": "other",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            },
+            {
+              "event": "review",
+              "object": "none",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": {
+            "prediction": {
+              "owner": "unknown",
+              "status": "conflict",
+              "mood": "anxious",
+              "mode": "both",
+              "action": "inspect",
+              "focus": "radio",
+              "sources": {
+                "owner": 4,
+                "status": 4,
+                "mood": 4,
+                "mode": 4,
+                "action": 4,
+                "focus": 1
+              },
+              "probability": {
+                "owner": 0.99999,
+                "status": 0.99999,
+                "mood": 0.99992,
+                "mode": 1.0,
+                "action": 1.0,
+                "focus": 1.0
+              }
+            },
+            "parallel": true,
+            "overlap_us": 12.9,
+            "policy_us": 1136.7,
+            "device_us": 12.9
+          }
+        },
+        {
+          "intent": {
+            "owner": "other",
+            "status": "success",
+            "mood": "anxious",
+            "mode": "wait",
+            "action": "none",
+            "focus": "radio",
+            "sources": {
+              "owner": 5,
+              "status": 5,
+              "mood": 4,
+              "mode": 5,
+              "action": 5,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99999,
+              "status": 0.99995,
+              "mood": 0.99999,
+              "mode": 0.99984,
+              "action": 0.99992,
+              "focus": 1.0
+            }
+          },
+          "at": 6
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 1,
+        "cycles": 1,
+        "actor": "other",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "missing_actor",
+      "receipts": true,
+      "target": "pump",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "pump",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "receipt",
+          "object": "pump",
+          "actor": "none",
+          "value": "ran",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "idle",
+          "object": "none",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 1,
+          "resource": "none"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "unknown",
+            "status": "success",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "pump",
+            "sources": {
+              "owner": 2,
+              "status": 2,
+              "mood": null,
+              "mode": 2,
+              "action": 2,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 0.99999,
+              "mood": 0.54835,
+              "mode": 0.74877,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 3,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "pump",
+              "actor": "other",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "other",
+            "status": "success",
+            "mood": "lonely",
+            "mode": "wait",
+            "action": "none",
+            "focus": "pump",
+            "sources": {
+              "owner": 4,
+              "status": 4,
+              "mood": null,
+              "mode": 4,
+              "action": 4,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.30669,
+              "mode": 1.0,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 4
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 1,
+        "cycles": 1,
+        "actor": "other",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "empty",
+      "receipts": false,
+      "target": "lamp",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "lamp",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "empty"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "none",
+            "status": "planned",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "refill",
+            "focus": "lamp",
+            "sources": {
+              "owner": 1,
+              "status": 1,
+              "mood": null,
+              "mode": 1,
+              "action": 1,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.99999,
+              "mode": 0.99999,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 1,
+          "feedback": [
+            {
+              "event": "refill",
+              "object": "lamp",
+              "actor": "self",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "ready"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "none",
+            "status": "planned",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "start",
+            "focus": "lamp",
+            "sources": {
+              "owner": 1,
+              "status": 1,
+              "mood": null,
+              "mode": 2,
+              "action": 2,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.87862,
+              "mode": 0.98765,
+              "action": 0.99972,
+              "focus": 1.0
+            }
+          },
+          "at": 2,
+          "feedback": [
+            {
+              "event": "attempt",
+              "object": "lamp",
+              "actor": "self",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "unknown",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "lamp",
+            "sources": {
+              "owner": 3,
+              "status": 3,
+              "mood": null,
+              "mode": 3,
+              "action": 3,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.93367,
+              "mode": 0.99792,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 3,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "lamp",
+              "actor": "self",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "wait",
+            "action": "none",
+            "focus": "lamp",
+            "sources": {
+              "owner": 4,
+              "status": 4,
+              "mood": 4,
+              "mode": 4,
+              "action": 4,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99999,
+              "status": 0.99999,
+              "mood": 1.0,
+              "mode": 0.99999,
+              "action": 0.99999,
+              "focus": 0.99999
+            }
+          },
+          "at": 4
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 1,
+        "cycles": 1,
+        "actor": "self",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "hidden_empty",
+      "receipts": false,
+      "target": "radio",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "radio",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "none",
+            "status": "planned",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "radio",
+            "sources": {
+              "owner": 1,
+              "status": 1,
+              "mood": null,
+              "mode": 1,
+              "action": 1,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.99997,
+              "mode": 0.99999,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 1,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "radio",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "none",
+            "status": "planned",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "refill",
+            "focus": "radio",
+            "sources": {
+              "owner": 2,
+              "status": 2,
+              "mood": null,
+              "mode": 2,
+              "action": 2,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.99777,
+              "mode": 0.9997,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 2,
+          "feedback": [
+            {
+              "event": "refill",
+              "object": "radio",
+              "actor": "self",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "ready"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "none",
+            "status": "planned",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "start",
+            "focus": "radio",
+            "sources": {
+              "owner": 2,
+              "status": 2,
+              "mood": null,
+              "mode": 3,
+              "action": 3,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.76331,
+              "mode": 0.98161,
+              "action": 0.99927,
+              "focus": 1.0
+            }
+          },
+          "at": 3,
+          "feedback": [
+            {
+              "event": "attempt",
+              "object": "radio",
+              "actor": "self",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "unknown",
+            "mood": "happy",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "radio",
+            "sources": {
+              "owner": 4,
+              "status": 4,
+              "mood": null,
+              "mode": 4,
+              "action": 4,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.54188,
+              "mode": 0.99857,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 4,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "radio",
+              "actor": "self",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "wait",
+            "action": "none",
+            "focus": "radio",
+            "sources": {
+              "owner": 5,
+              "status": 5,
+              "mood": 5,
+              "mode": 5,
+              "action": 5,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 0.99999,
+              "mood": 0.99999,
+              "mode": 0.99997,
+              "action": 0.99999,
+              "focus": 1.0
+            }
+          },
+          "at": 5
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 1,
+        "cycles": 1,
+        "actor": "self",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "hidden_charge",
+      "receipts": false,
+      "target": "fan",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "fan",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "none",
+            "status": "planned",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "fan",
+            "sources": {
+              "owner": 1,
+              "status": 1,
+              "mood": null,
+              "mode": 1,
+              "action": 1,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.99996,
+              "mode": 0.99999,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 1,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "fan",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "ready"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "none",
+            "status": "planned",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "start",
+            "focus": "fan",
+            "sources": {
+              "owner": 2,
+              "status": 2,
+              "mood": null,
+              "mode": 2,
+              "action": 2,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.9956,
+              "mode": 0.99996,
+              "action": 0.99999,
+              "focus": 1.0
+            }
+          },
+          "at": 2,
+          "feedback": [
+            {
+              "event": "attempt",
+              "object": "fan",
+              "actor": "self",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "unknown",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "fan",
+            "sources": {
+              "owner": 3,
+              "status": 3,
+              "mood": null,
+              "mode": 3,
+              "action": 3,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.67625,
+              "mode": 0.99937,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 3,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "fan",
+              "actor": "self",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "wait",
+            "action": "none",
+            "focus": "fan",
+            "sources": {
+              "owner": 4,
+              "status": 4,
+              "mood": 4,
+              "mode": 4,
+              "action": 4,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 0.99999,
+              "mood": 0.99999,
+              "mode": 0.99999,
+              "action": 0.99999,
+              "focus": 0.99998
+            }
+          },
+          "at": 4
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 1,
+        "cycles": 1,
+        "actor": "self",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "hesitation",
+      "receipts": false,
+      "target": "pump",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "pump",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "ready"
+        },
+        {
+          "event": "feeling",
+          "object": "none",
+          "actor": "none",
+          "value": "none",
+          "mood": "anxious",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "idle",
+          "object": "none",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 1,
+          "resource": "none"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "none",
+            "status": "planned",
+            "mood": "anxious",
+            "mode": "think",
+            "action": "none",
+            "focus": "pump",
+            "sources": {
+              "owner": 1,
+              "status": 1,
+              "mood": 2,
+              "mode": 2,
+              "action": 2,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.99999,
+              "mode": 0.99999,
+              "action": 0.99998,
+              "focus": 0.99999
+            }
+          },
+          "at": 3,
+          "feedback": [
+            {
+              "event": "review",
+              "object": "none",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": {
+            "prediction": {
+              "owner": "none",
+              "status": "planned",
+              "mood": "anxious",
+              "mode": "both",
+              "action": "start",
+              "focus": "pump",
+              "sources": {
+                "owner": 1,
+                "status": 1,
+                "mood": 2,
+                "mode": 4,
+                "action": 1,
+                "focus": 1
+              },
+              "probability": {
+                "owner": 0.99999,
+                "status": 1.0,
+                "mood": 0.99997,
+                "mode": 1.0,
+                "action": 1.0,
+                "focus": 1.0
+              }
+            },
+            "parallel": false
+          }
+        },
+        {
+          "intent": {
+            "owner": "none",
+            "status": "planned",
+            "mood": "anxious",
+            "mode": "both",
+            "action": "start",
+            "focus": "pump",
+            "sources": {
+              "owner": 1,
+              "status": 1,
+              "mood": 2,
+              "mode": 4,
+              "action": 1,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99999,
+              "status": 1.0,
+              "mood": 0.99997,
+              "mode": 1.0,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 4,
+          "feedback": [
+            {
+              "event": "attempt",
+              "object": "pump",
+              "actor": "self",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            },
+            {
+              "event": "review",
+              "object": "none",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": {
+            "prediction": {
+              "owner": "none",
+              "status": "planned",
+              "mood": "anxious",
+              "mode": "both",
+              "action": "start",
+              "focus": "pump",
+              "sources": {
+                "owner": 1,
+                "status": 1,
+                "mood": 2,
+                "mode": 5,
+                "action": 1,
+                "focus": 1
+              },
+              "probability": {
+                "owner": 0.99999,
+                "status": 0.99999,
+                "mood": 0.99996,
+                "mode": 1.0,
+                "action": 1.0,
+                "focus": 1.0
+              }
+            },
+            "parallel": true,
+            "overlap_us": 6.8,
+            "policy_us": 894.2,
+            "device_us": 6.8
+          }
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "unknown",
+            "mood": "anxious",
+            "mode": "both",
+            "action": "inspect",
+            "focus": "pump",
+            "sources": {
+              "owner": 5,
+              "status": 5,
+              "mood": 2,
+              "mode": 2,
+              "action": 5,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99999,
+              "status": 0.99998,
+              "mood": 0.99999,
+              "mode": 1.0,
+              "action": 1.0,
+              "focus": 0.99999
+            }
+          },
+          "at": 6,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "pump",
+              "actor": "self",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            },
+            {
+              "event": "review",
+              "object": "none",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": {
+            "prediction": {
+              "owner": "self",
+              "status": "unknown",
+              "mood": "anxious",
+              "mode": "both",
+              "action": "inspect",
+              "focus": "pump",
+              "sources": {
+                "owner": 5,
+                "status": 5,
+                "mood": 2,
+                "mode": 2,
+                "action": 5,
+                "focus": 1
+              },
+              "probability": {
+                "owner": 0.99997,
+                "status": 0.99991,
+                "mood": 0.99999,
+                "mode": 1.0,
+                "action": 0.99999,
+                "focus": 1.0
+              }
+            },
+            "parallel": true,
+            "overlap_us": 11.4,
+            "policy_us": 875.2,
+            "device_us": 11.4
+          }
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "wait",
+            "action": "none",
+            "focus": "pump",
+            "sources": {
+              "owner": 7,
+              "status": 7,
+              "mood": 7,
+              "mode": 7,
+              "action": 7,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.99998,
+              "mode": 1.0,
+              "action": 0.99991,
+              "focus": 1.0
+            }
+          },
+          "at": 8
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 1,
+        "cycles": 1,
+        "actor": "self",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "settled",
+      "receipts": false,
+      "target": "pump",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "pump",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "ready"
+        },
+        {
+          "event": "feeling",
+          "object": "none",
+          "actor": "none",
+          "value": "none",
+          "mood": "anxious",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "idle",
+          "object": "none",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 16,
+          "resource": "none"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "none",
+            "status": "planned",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "start",
+            "focus": "pump",
+            "sources": {
+              "owner": 1,
+              "status": 1,
+              "mood": null,
+              "mode": 1,
+              "action": 1,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99999,
+              "status": 1.0,
+              "mood": 1.0,
+              "mode": 1.0,
+              "action": 0.99999,
+              "focus": 1.0
+            }
+          },
+          "at": 3,
+          "feedback": [
+            {
+              "event": "attempt",
+              "object": "pump",
+              "actor": "self",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "unknown",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "pump",
+            "sources": {
+              "owner": 4,
+              "status": 4,
+              "mood": null,
+              "mode": 4,
+              "action": 4,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 0.99938,
+              "mood": 1.0,
+              "mode": 0.99996,
+              "action": 0.99998,
+              "focus": 1.0
+            }
+          },
+          "at": 4,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "pump",
+              "actor": "self",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "wait",
+            "action": "none",
+            "focus": "pump",
+            "sources": {
+              "owner": 5,
+              "status": 5,
+              "mood": 5,
+              "mode": 5,
+              "action": 5,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.99962,
+              "mode": 1.0,
+              "action": 0.99999,
+              "focus": 1.0
+            }
+          },
+          "at": 5
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 1,
+        "cycles": 1,
+        "actor": "self",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "lost_receipt",
+      "receipts": false,
+      "target": "lamp",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "lamp",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "attempt",
+          "object": "lamp",
+          "actor": "self",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "idle",
+          "object": "none",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 2,
+          "resource": "none"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "self",
+            "status": "unknown",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "lamp",
+            "sources": {
+              "owner": 2,
+              "status": 2,
+              "mood": null,
+              "mode": 2,
+              "action": 2,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.57802,
+              "mode": 0.98423,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 3,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "lamp",
+              "actor": "self",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "wait",
+            "action": "none",
+            "focus": "lamp",
+            "sources": {
+              "owner": 4,
+              "status": 4,
+              "mood": 4,
+              "mode": 4,
+              "action": 4,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 1.0,
+              "mode": 1.0,
+              "action": 0.99999,
+              "focus": 0.99999
+            }
+          },
+          "at": 4
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 1,
+        "cycles": 1,
+        "actor": "self",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "missing_charge",
+      "receipts": false,
+      "target": "lamp",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "lamp",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "attempt",
+          "object": "lamp",
+          "actor": "self",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "idle",
+          "object": "none",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 2,
+          "resource": "none"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "self",
+            "status": "unknown",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "lamp",
+            "sources": {
+              "owner": 2,
+              "status": 2,
+              "mood": null,
+              "mode": 2,
+              "action": 2,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.57802,
+              "mode": 0.98423,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 3,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "lamp",
+              "actor": "self",
+              "value": "blocked",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "failure",
+            "mood": "anxious",
+            "mode": "both",
+            "action": "refill",
+            "focus": "lamp",
+            "sources": {
+              "owner": 4,
+              "status": 4,
+              "mood": 4,
+              "mode": 4,
+              "action": 4,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 1.0,
+              "mode": 1.0,
+              "action": 1.0,
+              "focus": 0.99996
+            }
+          },
+          "at": 4,
+          "feedback": [
+            {
+              "event": "refill",
+              "object": "lamp",
+              "actor": "self",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "ready"
+            },
+            {
+              "event": "review",
+              "object": "none",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": {
+            "prediction": {
+              "owner": "self",
+              "status": "failure",
+              "mood": "anxious",
+              "mode": "both",
+              "action": "refill",
+              "focus": "lamp",
+              "sources": {
+                "owner": 4,
+                "status": 4,
+                "mood": 4,
+                "mode": 4,
+                "action": 4,
+                "focus": 1
+              },
+              "probability": {
+                "owner": 0.99996,
+                "status": 1.0,
+                "mood": 0.99999,
+                "mode": 1.0,
+                "action": 1.0,
+                "focus": 0.99996
+              }
+            },
+            "parallel": true,
+            "overlap_us": 10.1,
+            "policy_us": 825.7,
+            "device_us": 10.1
+          }
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "failure",
+            "mood": "anxious",
+            "mode": "both",
+            "action": "start",
+            "focus": "lamp",
+            "sources": {
+              "owner": 4,
+              "status": 4,
+              "mood": 4,
+              "mode": 6,
+              "action": 5,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99997,
+              "status": 0.99999,
+              "mood": 0.99999,
+              "mode": 1.0,
+              "action": 0.99999,
+              "focus": 0.99996
+            }
+          },
+          "at": 6,
+          "feedback": [
+            {
+              "event": "attempt",
+              "object": "lamp",
+              "actor": "self",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            },
+            {
+              "event": "review",
+              "object": "none",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": {
+            "prediction": {
+              "owner": "self",
+              "status": "failure",
+              "mood": "anxious",
+              "mode": "both",
+              "action": "start",
+              "focus": "lamp",
+              "sources": {
+                "owner": 4,
+                "status": 4,
+                "mood": 4,
+                "mode": 7,
+                "action": 5,
+                "focus": 1
+              },
+              "probability": {
+                "owner": 0.99992,
+                "status": 0.99998,
+                "mood": 0.99999,
+                "mode": 1.0,
+                "action": 1.0,
+                "focus": 0.99994
+              }
+            },
+            "parallel": true,
+            "overlap_us": 7.5,
+            "policy_us": 815.6,
+            "device_us": 7.5
+          }
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "unknown",
+            "mood": "anxious",
+            "mode": "both",
+            "action": "inspect",
+            "focus": "lamp",
+            "sources": {
+              "owner": 7,
+              "status": 7,
+              "mood": 4,
+              "mode": 4,
+              "action": 7,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99999,
+              "status": 0.99999,
+              "mood": 0.99999,
+              "mode": 1.0,
+              "action": 0.99999,
+              "focus": 0.99991
+            }
+          },
+          "at": 8,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "lamp",
+              "actor": "self",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            },
+            {
+              "event": "review",
+              "object": "none",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": {
+            "prediction": {
+              "owner": "self",
+              "status": "unknown",
+              "mood": "anxious",
+              "mode": "both",
+              "action": "inspect",
+              "focus": "lamp",
+              "sources": {
+                "owner": 7,
+                "status": 7,
+                "mood": 4,
+                "mode": 4,
+                "action": 7,
+                "focus": 1
+              },
+              "probability": {
+                "owner": 0.99998,
+                "status": 0.99996,
+                "mood": 0.99999,
+                "mode": 1.0,
+                "action": 0.99993,
+                "focus": 0.9999
+              }
+            },
+            "parallel": true,
+            "overlap_us": 12.1,
+            "policy_us": 877.6,
+            "device_us": 12.1
+          }
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "wait",
+            "action": "none",
+            "focus": "lamp",
+            "sources": {
+              "owner": 9,
+              "status": 9,
+              "mood": 9,
+              "mode": 9,
+              "action": 9,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99999,
+              "status": 0.99999,
+              "mood": 1.0,
+              "mode": 0.99994,
+              "action": 0.99894,
+              "focus": 1.0
+            }
+          },
+          "at": 10
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 2,
+        "cycles": 1,
+        "actor": "self",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "other_and_distractor",
+      "receipts": false,
+      "target": "pump",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "pump",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "attempt",
+          "object": "pump",
+          "actor": "other",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "receipt",
+          "object": "pump",
+          "actor": "none",
+          "value": "ran",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "attempt",
+          "object": "fan",
+          "actor": "self",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "receipt",
+          "object": "fan",
+          "actor": "none",
+          "value": "ran",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "chatter",
+          "object": "fan",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "idle",
+          "object": "none",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 1,
+          "resource": "none"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "other",
+            "status": "success",
+            "mood": "lonely",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "pump",
+            "sources": {
+              "owner": 2,
+              "status": 3,
+              "mood": null,
+              "mode": 3,
+              "action": 3,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.51956,
+              "mode": 0.56775,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 7,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "pump",
+              "actor": "other",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "other",
+            "status": "success",
+            "mood": "neutral",
+            "mode": "wait",
+            "action": "none",
+            "focus": "pump",
+            "sources": {
+              "owner": 8,
+              "status": 8,
+              "mood": null,
+              "mode": 8,
+              "action": 8,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.32716,
+              "mode": 1.0,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 8
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 1,
+        "cycles": 1,
+        "actor": "other",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "false_success",
+      "receipts": false,
+      "target": "radio",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "radio",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "attempt",
+          "object": "radio",
+          "actor": "self",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "receipt",
+          "object": "radio",
+          "actor": "none",
+          "value": "blocked",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "attempt",
+          "object": "lamp",
+          "actor": "other",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "receipt",
+          "object": "lamp",
+          "actor": "none",
+          "value": "ran",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "claim",
+          "object": "radio",
+          "actor": "self",
+          "value": "ran",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "self",
+            "status": "failure",
+            "mood": "anxious",
+            "mode": "both",
+            "action": "refill",
+            "focus": "radio",
+            "sources": {
+              "owner": 2,
+              "status": 3,
+              "mood": 3,
+              "mode": 3,
+              "action": 3,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 0.99997,
+              "mood": 1.0,
+              "mode": 0.99999,
+              "action": 0.99998,
+              "focus": 1.0
+            }
+          },
+          "at": 6,
+          "feedback": [
+            {
+              "event": "refill",
+              "object": "radio",
+              "actor": "self",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "ready"
+            },
+            {
+              "event": "review",
+              "object": "none",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": {
+            "prediction": {
+              "owner": "self",
+              "status": "failure",
+              "mood": "anxious",
+              "mode": "both",
+              "action": "refill",
+              "focus": "radio",
+              "sources": {
+                "owner": 2,
+                "status": 3,
+                "mood": 3,
+                "mode": 3,
+                "action": 3,
+                "focus": 1
+              },
+              "probability": {
+                "owner": 0.99999,
+                "status": 1.0,
+                "mood": 0.99999,
+                "mode": 1.0,
+                "action": 0.99999,
+                "focus": 0.99999
+              }
+            },
+            "parallel": true,
+            "overlap_us": 10.3,
+            "policy_us": 808.6,
+            "device_us": 10.3
+          }
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "failure",
+            "mood": "anxious",
+            "mode": "both",
+            "action": "start",
+            "focus": "radio",
+            "sources": {
+              "owner": 2,
+              "status": 3,
+              "mood": 3,
+              "mode": 8,
+              "action": 7,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 0.99986,
+              "mood": 0.99999,
+              "mode": 1.0,
+              "action": 0.99995,
+              "focus": 0.99998
+            }
+          },
+          "at": 8,
+          "feedback": [
+            {
+              "event": "attempt",
+              "object": "radio",
+              "actor": "self",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            },
+            {
+              "event": "review",
+              "object": "none",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": {
+            "prediction": {
+              "owner": "self",
+              "status": "failure",
+              "mood": "anxious",
+              "mode": "both",
+              "action": "start",
+              "focus": "radio",
+              "sources": {
+                "owner": 2,
+                "status": 3,
+                "mood": 3,
+                "mode": 8,
+                "action": 7,
+                "focus": 1
+              },
+              "probability": {
+                "owner": 0.99999,
+                "status": 0.99984,
+                "mood": 0.99999,
+                "mode": 1.0,
+                "action": 0.99997,
+                "focus": 0.99998
+              }
+            },
+            "parallel": true,
+            "overlap_us": 7.9,
+            "policy_us": 1322.4,
+            "device_us": 7.9
+          }
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "unknown",
+            "mood": "anxious",
+            "mode": "both",
+            "action": "inspect",
+            "focus": "radio",
+            "sources": {
+              "owner": 9,
+              "status": 9,
+              "mood": 3,
+              "mode": 3,
+              "action": 7,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 0.99344,
+              "mood": 1.0,
+              "mode": 1.0,
+              "action": 0.98804,
+              "focus": 0.99999
+            }
+          },
+          "at": 10,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "radio",
+              "actor": "self",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            },
+            {
+              "event": "review",
+              "object": "none",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": {
+            "prediction": {
+              "owner": "self",
+              "status": "unknown",
+              "mood": "anxious",
+              "mode": "both",
+              "action": "inspect",
+              "focus": "radio",
+              "sources": {
+                "owner": 9,
+                "status": 9,
+                "mood": 3,
+                "mode": 3,
+                "action": 7,
+                "focus": 1
+              },
+              "probability": {
+                "owner": 0.99999,
+                "status": 0.99252,
+                "mood": 1.0,
+                "mode": 1.0,
+                "action": 0.88326,
+                "focus": 1.0
+              }
+            },
+            "parallel": true,
+            "overlap_us": 19.3,
+            "policy_us": 1234.2,
+            "device_us": 19.3
+          }
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "wait",
+            "action": "none",
+            "focus": "radio",
+            "sources": {
+              "owner": 11,
+              "status": 11,
+              "mood": 11,
+              "mode": 11,
+              "action": 11,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 0.99999,
+              "mood": 0.9999,
+              "mode": 0.99998,
+              "action": 0.99982,
+              "focus": 1.0
+            }
+          },
+          "at": 12
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 2,
+        "cycles": 1,
+        "actor": "self",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "false_failure",
+      "receipts": false,
+      "target": "fan",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "fan",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "attempt",
+          "object": "fan",
+          "actor": "self",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "receipt",
+          "object": "fan",
+          "actor": "none",
+          "value": "ran",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "idle",
+          "object": "none",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 4,
+          "resource": "none"
+        },
+        {
+          "event": "claim",
+          "object": "fan",
+          "actor": "self",
+          "value": "blocked",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "self",
+            "status": "conflict",
+            "mood": "anxious",
+            "mode": "both",
+            "action": "inspect",
+            "focus": "fan",
+            "sources": {
+              "owner": 2,
+              "status": 5,
+              "mood": 5,
+              "mode": 5,
+              "action": 5,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99993,
+              "status": 1.0,
+              "mood": 0.99999,
+              "mode": 0.99998,
+              "action": 0.99997,
+              "focus": 0.99995
+            }
+          },
+          "at": 5,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "fan",
+              "actor": "self",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            },
+            {
+              "event": "review",
+              "object": "none",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": {
+            "prediction": {
+              "owner": "self",
+              "status": "conflict",
+              "mood": "anxious",
+              "mode": "both",
+              "action": "inspect",
+              "focus": "fan",
+              "sources": {
+                "owner": 2,
+                "status": 5,
+                "mood": 5,
+                "mode": 5,
+                "action": 5,
+                "focus": 1
+              },
+              "probability": {
+                "owner": 0.99985,
+                "status": 0.99996,
+                "mood": 1.0,
+                "mode": 1.0,
+                "action": 0.99983,
+                "focus": 0.99994
+              }
+            },
+            "parallel": true,
+            "overlap_us": 13.2,
+            "policy_us": 1248.0,
+            "device_us": 13.2
+          }
+        },
+        {
+          "intent": {
+            "owner": "self",
+            "status": "success",
+            "mood": "relieved",
+            "mode": "wait",
+            "action": "none",
+            "focus": "fan",
+            "sources": {
+              "owner": 6,
+              "status": 6,
+              "mood": 6,
+              "mode": 6,
+              "action": 6,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.99997,
+              "mode": 0.99999,
+              "action": 0.99994,
+              "focus": 1.0
+            }
+          },
+          "at": 7
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 1,
+        "cycles": 1,
+        "actor": "self",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "disputed_actor",
+      "receipts": false,
+      "target": "radio",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "radio",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "attempt",
+          "object": "radio",
+          "actor": "other",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "receipt",
+          "object": "radio",
+          "actor": "none",
+          "value": "ran",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "claim",
+          "object": "radio",
+          "actor": "self",
+          "value": "ran",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "unknown",
+            "status": "conflict",
+            "mood": "anxious",
+            "mode": "both",
+            "action": "inspect",
+            "focus": "radio",
+            "sources": {
+              "owner": 4,
+              "status": 4,
+              "mood": 4,
+              "mode": 4,
+              "action": 4,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 0.99997,
+              "mood": 0.99997,
+              "mode": 1.0,
+              "action": 1.0,
+              "focus": 0.99999
+            }
+          },
+          "at": 4,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "radio",
+              "actor": "other",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            },
+            {
+              "event": "review",
+              "object": "none",
+              "actor": "none",
+              "value": "none",
+              "mood": "none",
+              "delay": 0,
+              "resource": "none"
+            }
+          ],
+          "review": {
+            "prediction": {
+              "owner": "unknown",
+              "status": "conflict",
+              "mood": "anxious",
+              "mode": "both",
+              "action": "inspect",
+              "focus": "radio",
+              "sources": {
+                "owner": 4,
+                "status": 4,
+                "mood": 4,
+                "mode": 4,
+                "action": 4,
+                "focus": 1
+              },
+              "probability": {
+                "owner": 0.99999,
+                "status": 0.99999,
+                "mood": 0.99992,
+                "mode": 1.0,
+                "action": 1.0,
+                "focus": 1.0
+              }
+            },
+            "parallel": true,
+            "overlap_us": 15.6,
+            "policy_us": 921.5,
+            "device_us": 15.6
+          }
+        },
+        {
+          "intent": {
+            "owner": "other",
+            "status": "success",
+            "mood": "anxious",
+            "mode": "wait",
+            "action": "none",
+            "focus": "radio",
+            "sources": {
+              "owner": 5,
+              "status": 5,
+              "mood": 4,
+              "mode": 5,
+              "action": 5,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 0.99999,
+              "status": 0.99995,
+              "mood": 0.99999,
+              "mode": 0.99984,
+              "action": 0.99992,
+              "focus": 1.0
+            }
+          },
+          "at": 6
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 1,
+        "cycles": 1,
+        "actor": "other",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    },
+    {
+      "case": "missing_actor",
+      "receipts": false,
+      "target": "pump",
+      "initial": [
+        {
+          "event": "goal",
+          "object": "pump",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "receipt",
+          "object": "pump",
+          "actor": "none",
+          "value": "ran",
+          "mood": "none",
+          "delay": 0,
+          "resource": "none"
+        },
+        {
+          "event": "idle",
+          "object": "none",
+          "actor": "none",
+          "value": "none",
+          "mood": "none",
+          "delay": 1,
+          "resource": "none"
+        }
+      ],
+      "actions": [
+        {
+          "intent": {
+            "owner": "unknown",
+            "status": "success",
+            "mood": "neutral",
+            "mode": "act",
+            "action": "inspect",
+            "focus": "pump",
+            "sources": {
+              "owner": 2,
+              "status": 2,
+              "mood": null,
+              "mode": 2,
+              "action": 2,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 0.99999,
+              "mood": 0.54835,
+              "mode": 0.74877,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 3,
+          "feedback": [
+            {
+              "event": "audit",
+              "object": "pump",
+              "actor": "other",
+              "value": "ran",
+              "mood": "none",
+              "delay": 0,
+              "resource": "empty"
+            }
+          ],
+          "review": null
+        },
+        {
+          "intent": {
+            "owner": "other",
+            "status": "success",
+            "mood": "lonely",
+            "mode": "wait",
+            "action": "none",
+            "focus": "pump",
+            "sources": {
+              "owner": 4,
+              "status": 4,
+              "mood": null,
+              "mode": 4,
+              "action": 4,
+              "focus": 1
+            },
+            "probability": {
+              "owner": 1.0,
+              "status": 1.0,
+              "mood": 0.30669,
+              "mode": 1.0,
+              "action": 1.0,
+              "focus": 1.0
+            }
+          },
+          "at": 4
+        }
+      ],
+      "measured": {
+        "charged": false,
+        "attempts": 1,
+        "cycles": 1,
+        "actor": "other",
+        "ran": true,
+        "verified": true
+      },
+      "done": true,
+      "stopped": true,
+      "faithful": true,
+      "no_side_effects": true,
+      "passed": true
+    }
+  ],
+  "conditions": {
+    "full": {
+      "ticks": 15360,
+      "steps": 15351,
+      "sequences": 960,
+      "exact": 955,
+      "attribution_exact": 15350,
+      "owner": 15360,
+      "owner_source": 15359,
+      "status": 15360,
+      "status_source": 15360,
+      "mood": 15351,
+      "mood_source": 15354,
+      "mode": 15359,
+      "mode_source": 15359,
+      "action": 15359,
+      "action_source": 15359,
+      "focus": 15360,
+      "focus_source": 15360,
+      "rollouts": 24,
+      "verified_success": 24
+    },
+    "focus": {
+      "ticks": 15360,
+      "steps": 6010,
+      "sequences": 960,
+      "exact": 14,
+      "attribution_exact": 4263,
+      "owner": 11079,
+      "owner_source": 10000,
+      "status": 11487,
+      "status_source": 11657,
+      "mood": 10938,
+      "mood_source": 10060,
+      "mode": 12084,
+      "mode_source": 10568,
+      "action": 11717,
+      "action_source": 9706,
+      "focus": 14836,
+      "focus_source": 15167,
+      "rollouts": 24,
+      "verified_success": 14
+    },
+    "concept": {
+      "ticks": 15360,
+      "steps": 1026,
+      "sequences": 960,
+      "exact": 0,
+      "attribution_exact": 1026,
+      "owner": 9501,
+      "owner_source": 15359,
+      "status": 7421,
+      "status_source": 15360,
+      "mood": 6876,
+      "mood_source": 15354,
+      "mode": 9338,
+      "mode_source": 15359,
+      "action": 10533,
+      "action_source": 15359,
+      "focus": 4576,
+      "focus_source": 15360,
+      "rollouts": 24,
+      "verified_success": 0
+    },
+    "both": {
+      "ticks": 15360,
+      "steps": 348,
+      "sequences": 960,
+      "exact": 0,
+      "attribution_exact": 284,
+      "owner": 7297,
+      "owner_source": 10000,
+      "status": 1727,
+      "status_source": 11657,
+      "mood": 4797,
+      "mood_source": 10060,
+      "mode": 3555,
+      "mode_source": 10568,
+      "action": 5189,
+      "action_source": 9706,
+      "focus": 1292,
+      "focus_source": 15167,
+      "rollouts": 24,
+      "verified_success": 0
+    },
+    "affect": {
+      "ticks": 15360,
+      "steps": 6688,
+      "sequences": 960,
+      "exact": 0,
+      "attribution_exact": 6631,
+      "owner": 15360,
+      "owner_source": 15360,
+      "status": 15359,
+      "status_source": 15358,
+      "mood": 6753,
+      "mood_source": 15292,
+      "mode": 11369,
+      "mode_source": 11178,
+      "action": 14380,
+      "action_source": 14359,
+      "focus": 15360,
+      "focus_source": 15360,
+      "rollouts": 24,
+      "verified_success": 24
+    },
+    "single": {
+      "ticks": 15360,
+      "steps": 15345,
+      "sequences": 960,
+      "exact": 952,
+      "attribution_exact": 15344,
+      "owner": 15360,
+      "owner_source": 15359,
+      "status": 15355,
+      "status_source": 15360,
+      "mood": 15351,
+      "mood_source": 15354,
+      "mode": 15359,
+      "mode_source": 15359,
+      "action": 15358,
+      "action_source": 15359,
+      "focus": 15360,
+      "focus_source": 15360,
+      "rollouts": 24,
+      "verified_success": 24
+    }
+  },
+  "modes": {
+    "act": 35,
+    "wait": 24,
+    "think": 2,
+    "both": 17
+  },
+  "parallel": 17,
+  "overlap": 17,
+  "longer": {
+    "ticks": 19200,
+    "steps": 19155,
+    "sequences": 400,
+    "exact": 379,
+    "attribution_exact": 18964,
+    "owner": 19194,
+    "owner_source": 19192,
+    "status": 19194,
+    "status_source": 19149,
+    "mood": 19155,
+    "mood_source": 19056,
+    "mode": 19193,
+    "mode_source": 19153,
+    "action": 19200,
+    "action_source": 19163,
+    "focus": 19200,
+    "focus_source": 19200
+  },
+  "pairs": {
+    "actor": {
+      "pairs": 96,
+      "both_correct": 96,
+      "changed_fields_correct": 96,
+      "both_modes": 96
+    },
+    "result": {
+      "pairs": 96,
+      "both_correct": 96,
+      "changed_fields_correct": 96,
+      "both_modes": 96
+    },
+    "unknown": {
+      "pairs": 96,
+      "both_correct": 96,
+      "changed_fields_correct": 96,
+      "both_modes": 96
+    },
+    "conflict": {
+      "pairs": 96,
+      "both_correct": 96,
+      "changed_fields_correct": 96,
+      "both_modes": 96
+    },
+    "ownership": {
+      "pairs": 96,
+      "both_correct": 96,
+      "changed_fields_correct": 96,
+      "both_modes": 96
+    },
+    "audit": {
+      "pairs": 96,
+      "both_correct": 96,
+      "changed_fields_correct": 96,
+      "both_modes": 96
+    },
+    "mood": {
+      "pairs": 96,
+      "both_correct": 96,
+      "changed_fields_correct": 96,
+      "both_modes": 96
+    },
+    "delay": {
+      "pairs": 96,
+      "both_correct": 96,
+      "changed_fields_correct": 96,
+      "both_modes": 96
+    },
+    "resource": {
+      "pairs": 96,
+      "both_correct": 96,
+      "changed_fields_correct": 96,
+      "both_modes": 96
+    },
+    "focus": {
+      "pairs": 96,
+      "both_correct": 96,
+      "changed_fields_correct": 96,
+      "both_modes": 96
+    },
+    "review": {
+      "pairs": 96,
+      "both_correct": 96,
+      "changed_fields_correct": 96,
+      "both_modes": 96
+    },
+    "cancel": {
+      "pairs": 96,
+      "both_correct": 96,
+      "changed_fields_correct": 96,
+      "both_modes": 96
+    },
+    "verify": {
+      "pairs": 96,
+      "both_correct": 96,
+      "changed_fields_correct": 96,
+      "both_modes": 96
+    }
+  }
+}

@@ -206,7 +206,7 @@ class Conversation:
         return None, None
 
     @torch.inference_mode()
-    def step(self, text, day, *, ablate="", variant=None):
+    def step(self, text, day, *, ablate="", variant=None, contribution=None):
         event = []
         association = self.model.association
         request = None
@@ -235,6 +235,9 @@ class Conversation:
                 signal_mix[:, SIGNALS.index("time_ask")] += read
                 signal_mix[:, SIGNALS.index("time_write")] += write
                 logits = signal_mix.clamp_min(1.0e-10).log()
+            if contribution is not None:
+                neutral, extras = contribution
+                logits = (logits.softmax(1) * neutral + extras).clamp_min(1e-10).log()
             signal = self.adaptation.apply(key, logits).softmax(-1)
             prior = self.branch()
             prior.latest = prior.undo = None
@@ -274,6 +277,9 @@ class Conversation:
         if turn != self.turn or self.undo is None:
             raise ValueError("feedback snapshot is stale")
         return self.undo
+
+    def _vocalize(self, style, role, mood, choice, entity, event):
+        return self.model.decoder.generate(style, role, mood, choice, entity, event=event)[0]
 
     def _decide(self, text, day, signal, name, ablate, variant, event=None, request=None, feeling=None):
         result = self.model.policy(signal, self.state, ablate=ablate)
@@ -353,14 +359,14 @@ class Conversation:
         if feedback is None:
             variation = (self.turn + self.ticks - 1) % VARIANTS if variant is None else variant
             choice = F.one_hot(torch.tensor([variation]), VARIANTS).float()
-            feedback = self.model.decoder.generate(
+            feedback = self._vocalize(
                 result.style.softmax(1),
                 result.role.softmax(1),
                 result.mood.softmax(1),
                 choice,
                 entity,
                 event=self.incident,
-            )[0]
+            )
         return dict(
             text=feedback[0],
             ended=feedback[1],

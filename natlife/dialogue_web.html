@@ -92,8 +92,15 @@ input[type=checkbox]:checked::after{transform:translateX(16px)}
 .guide{margin:7px 0 0;color:var(--muted);font-size:13px}
 #review{display:flex;align-items:center;height:6px;background:#ebebf6;overflow:hidden;border-radius:7px;margin:2px 0 13px}
 #level{height:100%;width:0;background:#8471d9;border-radius:7px;transition:width .3s}
-#coach select{width:100%;border:1px solid var(--line);border-radius:9px;padding:6px 8px;background:white;margin-top:6px;font-size:13px}
-#coach[hidden]{display:none}
+#coach select,#exercise{width:100%;border:1px solid var(--line);border-radius:9px;padding:6px 8px;background:white;margin-top:6px;font-size:13px}
+#coach[hidden],#world[hidden]{display:none}
+.bubble.extra .avatar{background:#206f64}
+.bubble.extra small{color:#32695f}
+#worldstate{margin-top:9px;color:#285c54;line-height:1.6}
+#world h2{display:flex;align-items:center;gap:7px}
+#world h2:before{content:'';width:7px;height:7px;background:#399481;border-radius:9px}
+#world{background:linear-gradient(144deg,#f2fbf9,#fff 50%)}
+@media(min-width:861px){aside{max-height:calc(100dvh - 106px);overflow:auto;scrollbar-width:thin;padding-right:4px}}
 #coach .actions{margin-top:7px}
 #note{font-size:12px;color:var(--muted);margin:0 10px 20px}
 @media(max-width:860px){
@@ -146,7 +153,7 @@ textarea{font-size:16px}
 </section>
 <aside>
  <div class="card">
-  <label><h2>空闲时自主回顾</h2><input id="auto" type="checkbox" role="switch" checked></label>
+  <label><h2 id="automatic">空闲时自主回顾</h2><input id="auto" type="checkbox" role="switch" checked></label>
   <p class="guide" id="hint">停顿 18 秒后，模型根据本轮状态选择是否继续。随时可以打断。</p>
   <div class="actions"><button id="tick">现在观察一次</button></div>
  </div>
@@ -158,6 +165,13 @@ textarea{font-size:16px}
   <div class="metric"><span>复核分支权重</span><b id="share">—</b></div>
   <div id="review"><i id="level"></i></div>
   <details><summary>这些读数怎么算？</summary><p>情绪是对你话语的预测。来源指向影响本次读取的用户消息。复核分支权重表示两个神经网络分支的混合比例。以上都是模型的可观察输出，可能有误。</p></details>
+ </div>
+ <div class="card" id="world" hidden>
+  <h2>模拟设备</h2>
+  <p class="guide">观察 N1 自己选择检查、补电和操作。你可以继续聊天，结果会在对话里出现。</p>
+  <select id="exercise" aria-label="模拟任务"></select>
+  <div class="actions"><button id="run">开始模拟</button><button id="stop" disabled>结束</button></div>
+  <p class="guide" id="worldstate" role="status">尚未开始</p>
  </div>
  <div class="card" id="coach" hidden>
   <div class="row"><h2>纠正理解</h2><small id="parameters"></small></div>
@@ -193,6 +207,10 @@ const moves={answer:'回应',wait:'等待下一条消息',reflect:'回顾心情'
 const feelings={neutral:'平静或未知',lonely:'孤单',sad:'难过',angry:'生气',anxious:'紧张',happy:'开心',relieved:'缓和'};
 const roles={none:'N1',cat:'小猫',knight:'骑士',named:'自定义角色',villain:'反派'};
 const reads={actor:'角色',affect:'心情',episode:'经历',work:'任务',focus:'近期话题',question:'先前问题',request:'当前请求'};
+let initiative=false,running=false;
+const modes={wait:"等待",think:"继续想",act:"行动",both:"边想边做"};
+const deviceAction={none:"观察",start:"尝试启动",inspect:"核对记录",refill:"补电"};
+const deviceStatus={none:"等待目标",planned:"计划中",unknown:"结果未知",success:"已成功",failure:"未成功",conflict:"记录冲突"};
 let socket,online=false,turn=0,options=null,last=null,saved=null;
 function coach(r){
  $('coach').hidden=!options;
@@ -206,16 +224,26 @@ function coach(r){
  $('intent').value=options[r.signal]?r.signal:'other';
 }
 const txt=(id,s)=>$(id).textContent=s;
+function worldStatus(active,caption){
+ running=active;$('stop').disabled=!online||!active;$('run').disabled=!online||active;
+ $('exercise').disabled=active;if(caption)txt('worldstate',caption);
+ $('tick').disabled=!online||(!turn&&!active);
+}
 function clear(){
  log.replaceChildren($('start').content.cloneNode(true));
+ if(initiative){
+  const sample=document.createElement('button');sample.textContent='给我讲个小故事';
+  $('welcome').querySelector('.choices').prepend(sample);
+  $('welcome').querySelector('p').textContent='发一条消息，等一会儿。N1 有了新想法可以接着说。';
+ }
  document.querySelectorAll('.choices button').forEach(b=>b.onclick=()=>{input.value=b.textContent;resize();input.focus()});
- turn=0;last=saved=null;coach(null);input.value='';resize();txt('headline','等待输入');txt('basis','这里显示本轮动作、情绪判断和记忆来源。');
+ turn=0;last=saved=null;worldStatus(false,'尚未开始');coach(null);input.value='';resize();txt('headline','等待输入');txt('basis','这里显示本轮动作、情绪判断和记忆来源。');
  txt('role','N1');txt('feeling','尚未判断');txt('source','—');txt('share','—');$('level').style.width='0';txt('alert','');
 }
 function status(ok){
  online=ok;$('status').classList.toggle('off',!ok);txt('status',ok?'本机在线':'已断开');
  for(const el of [$('send'),$('auto'),$('days'),$('advance').querySelector('button')])el.disabled=!ok;
- $('tick').disabled=!ok||!turn;coach(last);
+ worldStatus(running);coach(last);
 }
 function resize(){input.style.height='auto';input.style.height=Math.min(114,input.scrollHeight)+'px';txt('count',input.value.length+' / 94')}
 function push(content,kind,meta,sources,number){
@@ -240,19 +268,31 @@ function receive(r){
  if(r.day)txt('clock',r.day);
  if(r.auto!==undefined)$('auto').checked=r.auto;
  if(r.type==='ready'){
+   initiative=!!r.proactive;
+   if(initiative){
+    txt('automatic','允许主动发言');txt('hint','N1 自己决定何时接着说。关闭后暂停后台活动，你仍可手动推进一步。');
+    txt('tick','手动推进一步');txt('note','本机对话。设备只在模拟环境中运行。刷新、断线或 30 分钟无操作会结束会话。');
+    $('world').hidden=false;$('exercise').replaceChildren(...Object.entries(r.exercises).map(([k,v])=>new Option(v,k)));
+   }
    options=r.options;
    $('intent').replaceChildren(...Object.entries(options||{}).map(([k,v])=>new Option(v,k)));
  }
  if(r.type==='ready'||r.type==='reset'){clear();status(true);return}
+ if(r.type==='exercise'){
+   worldStatus(r.active,r.active?'已收到模拟任务':'本次模拟已结束');
+   saved=null;coach(null);
+   if(r.active)txt('headline','收到模拟任务');
+   return
+ }
  if(r.type==='undo'){
    if(!saved)return;
    while(log.lastChild&&log.lastChild!==saved.anchor)log.lastChild.remove();
    log.append(...saved.removed);last=saved.state;saved=null;showState(last);coach(last);
    log.scrollTop=log.scrollHeight;return
  }
- if(r.type==='activity'){txt('headline',r.idle?'空闲回顾中':'正在处理这条消息');return}
+ if(r.type==='activity'){txt('headline',r.idle?(initiative?'正在整理新线索':'空闲回顾中'):'正在处理这条消息');return}
  if(r.type==='error'){txt('alert',r.message);txt('headline','等待输入');return}
- if(r.type==='auto'){txt('headline',r.auto?'已开启空闲回顾':'已暂停空闲回顾');return}
+ if(r.type==='auto'){txt('headline',initiative?(r.auto?'允许主动发言':'已暂停后台活动'):(r.auto?'已开启空闲回顾':'已暂停空闲回顾'));return}
  if(r.type==='day'){
    const s=document.createElement('span');s.className='notice';s.textContent='已推进 '+r.days+' 天 · '+r.day;
    log.append(s);log.scrollTop=log.scrollHeight;txt('headline','时间已推进');
@@ -267,12 +307,22 @@ function receive(r){
  if(r.tick&&last&&options)r.signal=last.signal;
  turn=r.turn;last=r;status(true);showState(r);
  if(r.input)push(r.input,'user','#'+r.turn,null,r.turn);
- if(r.text)push(r.text,r.tick?'idle':'reply',(r.corrected?'已纠正 · ':'')+(r.tick?'空闲回顾 · '+moves[r.move]:roles[r.role])+(r.recorded?' · 已记入日历':'')+(r.ended?'':' · 已截断'),r.sources||r.source);
+ if(r.text)push(r.text,r.voluntary?'extra':r.tick?'idle':'reply',(r.corrected?'已纠正 · ':'')+(r.voluntary?'主动发言 · '+roles[r.role]:r.tick?'空闲回顾 · '+moves[r.move]:roles[r.role])+(r.recorded?' · 已记入日历':'')+(r.ended?'':' · 已截断'),r.sources||r.source);
 }
 function showState(r){
  const action=moves[r.move],affect=feelings[r.mood],role=roles[r.role],ref=r.sources?.length>1?r.sources.map(n=>'#'+n).join(' → '):r.source?'第 '+r.source+' 轮':'无明确来源';
  const percent=Math.round(100*r.review)+'%';
  txt('headline',r.linked?'根据线索回忆':(r.tick?'空闲 · ':'')+action);txt('basis',[reads[r.track],ref,role,affect].join('　·　'));
+ if(r.activity){
+  const delivery=r.voluntary?'主动发言':r.outgoing?'已回应':'暂不发言';
+  txt('headline',modes[r.activity]+' · '+delivery);
+  if(r.device){
+   const d=r.device,who=d.owner==='other'?'其他人':d.owner==='self'?'N1':'操作人待定';
+   const info=[d.device,deviceAction[d.action],deviceStatus[d.status],who];
+   if(d.parallel)info.push('并行复核');
+   txt('basis',info.join(' · '));worldStatus(!d.finished,'第 '+d.number+' 步 · '+info.join(' · '));
+  }
+ }
  txt('role',role);txt('feeling',affect);txt('source',ref);txt('share',percent);$('level').style.width=percent;
 
 }
@@ -285,6 +335,8 @@ input.addEventListener('input',resize);
 input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('compose').requestSubmit()}});
 $('compose').onsubmit=e=>{e.preventDefault();if(online&&input.value.trim()){send('say',{text:input.value.trim()});input.value='';resize();input.focus()}};
 $('advance').onsubmit=e=>{e.preventDefault();send('advance',{days:$('days').valueAsNumber})};
+$('run').onclick=()=>send('exercise',{exercise:$('exercise').value});
+$('stop').onclick=()=>send('stop');
 $('correct').onclick=()=>send('feedback',{intent:$('intent').value,turn});
 $('undo').onclick=()=>send('undo',{turn});
 $('tick').onclick=()=>send('tick');
