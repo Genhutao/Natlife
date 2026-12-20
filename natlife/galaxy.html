@@ -206,7 +206,7 @@ footer{line-height:1.5}
 <button data-text="今天有点累，能陪我聊聊天吗？"><svg class="i" viewBox="0 0 24 24"><path d="M12 21 3 12C-2 4 8 0 12 7c4-7 14-3 9 5Z"/></svg>聊聊心情</button>
 <button data-text="请扮演一只调皮的小猫，和我打个招呼。"><svg class="i" viewBox="0 0 24 24"><path d="M3 11V4l6 3h6l6-3v10c0 9-18 9-18 0zM8 12v1m8-1v1m-5 3h2"/></svg>角色扮演</button>
 </div>
-<footer>仅在本机运行 · 个人经历自动保存，可在记忆面板中关闭 · Enter 发送</footer>
+<footer>仅在本机运行 · 个人经历自动保存，可在记忆面板中关闭 · <a href="https://github.com/Genhutao/Natlife" target="_blank" rel="noopener noreferrer">源码与许可</a></footer>
 </section>
 </main>
 <dialog id="options"><form method="dialog">
@@ -226,7 +226,7 @@ footer{line-height:1.5}
 <section>L2 经历<b id="l2">0</b></section>
 <section>L3 主题<b id="l3">0</b></section>
 </div>
-<h3>空闲活动</h3>
+<h3>当前状态</h3><p id="selfState"></p><h3>空闲活动</h3>
 <p id="idleInfo"></p>
 <div class="row"><button id="review">现在回顾</button><button id="pause">暂停空闲活动</button></div>
 <div id="ideas"></div>
@@ -235,7 +235,7 @@ footer{line-height:1.5}
 <h3>习惯路由</h3><div id="habitList"></div>
 <h3>记忆管理</h3>
 <label>自动记录并回忆个人经历<input type="checkbox" id="memory" checked></label>
-<p>按本机日期记录识别到的用户陈述。角色剧情和模型回复不入库。同一台电脑的此网页共用本地档案，以明文保存。新对话保留经历，遗忘会撤销相关主题和检索权重。单独提交的技能纠错独立保存。</p>
+<p>按本机日期记录识别到的用户陈述。久远的日常细节可能需要补充线索，原始记录仍保留。角色剧情和模型回复不入库。同一台电脑的此网页共用本地档案，以明文保存。新对话保留经历，遗忘会撤销相关主题和检索权重。单独提交的技能纠错独立保存。</p>
 <div class="row"><button id="saveNote">手动记一件事</button></div>
 <h3>近期主题</h3><div id="conceptList"></div>
 <h3>近期经历</h3><div id="episodeList"></div>
@@ -314,6 +314,8 @@ function list(id,rows,format,act,btn){
 }
 function panel(s){
   $('l1').textContent=recent().length;
+  const x=s.self_state;
+  if(x)$('selfState').textContent=x.name+' · '+x.goal+' · '+(x.branch||'就绪')+'　'+Object.entries(x.channels).map(([k,v])=>k+' '+v.toFixed(2)).join(' / ')+'。数值为模型对对话情绪的估计。话题回顾 '+x.reviews+' 次，自由联想 '+x.wild+' 次。';
   $('l2').textContent=s.l2;$('l3').textContent=s.l3;
   $('idleInfo').textContent=(s.error?'空闲任务异常，请点击现在回顾重试。':s.idle?'网页打开时，静置约 45 秒会整理记忆、回顾或自由联想。':'空闲活动已暂停。')+' 联想内容不作为事实。';
   $('pause').textContent=s.idle?'暂停空闲活动':'恢复空闲活动';
@@ -322,7 +324,7 @@ function panel(s){
   list('ideas',s.events.filter(e=>e.title.startsWith('空闲')).slice(-3).reverse(),e=>e.time+' '+e.title+'　'+e.text);
   list('habitList',s.habits,h=>h.cue+' · '+(h.status==='active'?'已激活':'积累中')+' · 成功 '+h.hits+' / 失败 '+h.misses,'retire','停用');
   list('conceptList',s.concepts,c=>c.day+'　'+c.text);
-  list('episodeList',s.episodes,e=>e.day+'　'+e.text,'forget','遗忘');
+  list('episodeList',s.episodes,e=>e.day+' · '+e.id.slice(-8)+'　'+e.text,'forget','遗忘');
 }
 async function refreshLife(){
   try{
@@ -343,7 +345,7 @@ async function refreshLife(){
 $('archive').onclick=()=>{if(statusData)panel(statusData);$('panel').showModal();refreshLife()};
 $('pause').onclick=()=>issue(statusData?.idle?'pause':'resume');
 $('review').onclick=()=>{issue('idle');$('idleInfo').textContent='正在整理记忆，稍后会在这里显示回顾。'};
-$('memory').onchange=save;
+$('memory').onchange=()=>{save();if(!$('memory').checked)issue('reset_context')};
 function openFix(turn=null,actions=null){
   fixRequest={turn,actions};
   $('fixTitle').textContent=turn?'纠正这条回答':'手动记一件事';
@@ -456,7 +458,7 @@ function recent(){
     if(!t.assistant||t.incomplete||t.exclude||(!lastRole()&&t.persona)||/^(L[123]|无记录)/.test(t.source||''))continue;
     left-=t.user.length+t.assistant.length;
     if(left<0) break;
-    result.unshift({user:t.user,assistant:t.assistant});
+    result.unshift({user:t.user,assistant:t.assistant,private:!!t.private});
   }
   return result;
 }
@@ -467,7 +469,9 @@ async function submit(text){
   const memory=$('memory').checked;
   const focus=memory&&!practice&&$('rounds').value!=='0'&&/(刚才|前面|之前|上文|上面|刚刚|这段|本次|最近|概括|总结|回顾|梳理)/.test(text)
     ?turns.filter(t=>!t.persona&&!t.exclude&&!t.incomplete&&!t.private&&!/^(L[123]|无记录)/.test(t.source||'')).slice(-12).map(t=>Array.from(t.user).slice(0,100).join('')):[];
-  const payload={text,focus,mode:practice?'act':chosen,practice,memory:$('memory').checked,history:practice?[]:recent(),persona:practice?null:lastRole(),limit:Number($('limit').value),temperature:Number($('temp').value)};
+  const prev=turns.at(-1);
+  const recall_query=memory&&!practice&&$('rounds').value!=='0'&&prev?.source==='L2 需要线索'&&!prev.exclude&&!prev.private?prev.user:'';
+  const payload={text,focus,recall_query,mode:practice?'act':chosen,practice,memory:$('memory').checked,history:practice?[]:recent(),persona:practice?null:lastRole(),limit:Number($('limit').value),temperature:Number($('temp').value)};
   const t={user:text,assistant:'',incomplete:true,private:!memory,practice};
   turns.push(t);
   const view=render(t);
@@ -542,7 +546,7 @@ input.onkeydown=e=>{
 $('role').onclick=()=>submit('好了，角色扮演结束，回到你自己吧。');
 $('new').onclick=()=>{
   if(active)return;
-  $('mode').value='auto';trace=[];expand(false);feed.replaceChildren();turns=[];input.value='';
+  issue('reset_context');$('mode').value='auto';trace=[];expand(false);feed.replaceChildren();turns=[];input.value='';
   document.body.classList.add('empty');save();controls();input.focus();
 };
 $('settings').onclick=()=>$('options').showModal();

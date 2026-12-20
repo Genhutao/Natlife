@@ -13,6 +13,19 @@ from pathlib import Path
 from .autonomy import GalaxyWork, Mode, NeuralPolicy, Outcome, Scheduler, repeated
 from .batch_decode import client_for
 from .conversation_practice import CONTEXT
+from .dialogue_focus import (
+    COMPANY,
+    CORRECTION,
+    DENY,
+    EVIDENCE,
+    LISTEN,
+    MOVEMENT,
+    PAIR,
+    REFERENCE,
+    dialogue_input,
+    relocation,
+    subject_boundary,
+)
 from .distill import messages_to_prompt_ids
 from .experience import Experience, normalize
 from .experience_eval import CONTROLS
@@ -20,7 +33,9 @@ from .galaxy_api import Chat, decode
 from .galaxy_runtime import ADAPTERS, EXIT_ROLE, FACTUAL, SOCIAL, Galaxy
 from .habits import HabitArbiter, HabitLibrary
 from .life_memory import SENSITIVE, LifeMemory, overview
+from .python_practice import SYSTEM as PYTHON_SYSTEM
 from .scenes import dramatic, scene_messages, scene_role
+from .situated import Situated
 
 LABELS = {
     "roles": "角色",
@@ -31,6 +46,7 @@ LABELS = {
     "memory": "经历回查",
     "personal": "个人技能",
     "scenes": "戏剧角色",
+    "python": "Python 草稿",
 }
 CATEGORIES = [
     ("翻译", r"翻译|译成|译文"),
@@ -60,6 +76,12 @@ def choose(messages, practice=False):
         return "scenes"
     if role or EXIT_ROLE.search(q):
         return Galaxy.prepare(messages)[0]
+    if re.search("python", q, re.I) and re.search("实现|函数|代码|编程|写|算法|求解", q):
+        return "python"
+    if COMPANY.search(q) or (
+        len(messages) > 1 and (DENY.fullmatch(q) or CORRECTION.match(q) or LISTEN.search(q))
+    ):
+        return "conversation"
     if "项目" in q:
         return "context"
     if family(q) in ("翻译", "计算", "核对", "归类") or FACTUAL.search(q):
@@ -99,6 +121,7 @@ class WebLife:
         self.local = None
         self.local_path = None
         self.stage = None
+        self.repair = {}
         self.idle_seconds = idle_seconds
         self.attended = time.monotonic()
         self.idle_enabled = True
@@ -112,6 +135,7 @@ class WebLife:
     async def start(self):
         planner = await asyncio.to_thread(client_for, ADAPTERS / "galaxy24.pt", self.threads)
         self.policy = await asyncio.to_thread(NeuralPolicy, planner)
+        self.situated = await asyncio.to_thread(Situated)
         self.work = GalaxyWork(None, planner)
         self.dialogue = await asyncio.to_thread(client_for, ADAPTERS / "conversation40.pt", self.threads)
         self.idle = Scheduler(
@@ -142,6 +166,7 @@ class WebLife:
         return dict(
             events=list(self.log)[-16:],
             active=self.active,
+            self_state=self.situated.info(),
             steps=self.last_steps,
             episodes=[
                 dict(id=e.patch_id, day=e.time_ref, text=e.gist, theme=e.metadata["theme"])
@@ -150,6 +175,7 @@ class WebLife:
             concepts=[dict(day=c.time_ref, text=c.gist) for c in concepts[-15:][::-1]],
             l2=len(episodes),
             l3=len(concepts),
+            fast_rows=len(self.memory.cues.rows),
             weights=index["weights"].numel() if index else 0,
             habits=[
                 dict(
@@ -183,13 +209,37 @@ class WebLife:
             generation = self.idle._generation
             if self.idle._foreground.locked():
                 return ""
-            text = await self.work.wander(prior)
-            if generation != self.idle._generation or not self.idle_enabled:
+            seed = self.situated.seed()
+            turn = (self.situated.generation, self.situated.turn)
+            if seed:
+                text = await self.work.reply(
+                    self.work.planner,
+                    f"基于用户刚才的原话「{seed}」，用一句话提出一个相关问题，保留主题，不要臆测。",
+                    0.45,
+                )
+            else:
+                self.work.recent_goal = ""
+                text = await self.work.wander(())
+            if (
+                generation != self.idle._generation
+                or turn != (self.situated.generation, self.situated.turn)
+                or not self.idle_enabled
+            ):
                 return ""
-            if text.strip():
-                title = "空闲联想" if self.work.idle_topics[-1] == "imagine" else "空闲回顾"
-                self.note(title, text)
+            if seed:
+                text = self.situated.review(seed, text)
+                self.note("空闲回顾", text)
+            elif text.strip():
+                self.situated.wild_count += 1
+                self.note("空闲联想", text)
             return text
+
+    def clear_context(self):
+        self.work.recent_goal = ""
+        self.situated.clear()
+        self.idle.ideas.clear()
+        self.log = deque([e for e in self.log if not e["title"].startswith("空闲")], maxlen=40)
+        self.last_steps = []
 
     async def consolidate(self, interrupted):
         if self.learning or not self.idle_enabled or time.monotonic() - self.attended > 150:
@@ -406,17 +456,65 @@ class WebLife:
             f"本轮激活 {sum(m['role'] == 'user' for m in msgs) - 1} 轮历史"
             + ("，含角色记录" if role else ""),
         )
+        if not role and not prompt.practice and not EXIT_ROLE.search(q):
+            scoped = subject_boundary(msgs)
+            if scoped != msgs:
+                step("话题切换", "已隔离上一话题，仅保留切换后的对话")
+                msgs = scoped
+                q = msgs[-1]["content"]
+                sensitive = bool(SENSITIVE.search(q))
+        if not role and not prompt.practice and not sensitive:
+            signal = self.situated.observe(q, store=scope)
+            if signal is not None:
+                step("情绪线索", self.situated.aim + " · 根据对话估计")
+        else:
+            signal = None
+            self.situated.clear()
         if scope:
             self.work.recent_goal = q[:140]
         else:
             self.work.recent_goal = ""
+        lookup = q
+        if (
+            scope
+            and prompt.recall_query
+            and not SENSITIVE.search(prompt.recall_query)
+            and re.match(r"^(?:线索|提示|我记得|好像|似乎|当时|那天|是在|在|查记录|查档|再想想)", q)
+        ):
+            lookup = prompt.recall_query.rstrip("?？。") + "，线索是" + q.rstrip("。?？") + "？"
+            step("继续回忆", "沿用上一轮的日期和主题，补入这次的线索")
         recall = (
-            (overview(q, prompt.focus or [t.user for t in prompt.history]) or self.memory.recall(q))
+            (
+                overview(q, prompt.focus or [t.user for t in prompt.history if not t.private])
+                or self.memory.recall(lookup)
+            )
             if scope
             else None
         )
+        moved = (
+            relocation(q, [m["content"] for m in msgs[:-1] if m["role"] == "user"])
+            if not role and not prompt.practice
+            else None
+        )
+        if moved and not sensitive and not SENSITIVE.search(moved[0]):
+            step("L1 位置更新", "按用户上一条明确位置记录解析指代")
+            if scope and not any(t.private for t in prompt.history):
+                added = self.memory.remember(q, users=[t.user for t in prompt.history])
+                if added:
+                    step("L2 经历", "已保存位置变更")
+            output(f"你把{moved[0]}移到了{moved[1]}。", "stop")
+            emit(dict(source="位置确认"))
+            return
+        if not role and not prompt.practice and len(msgs) >= 3 and REFERENCE.search(q) and "它" in q:
+            last = msgs[-3]["content"]
+            if MOVEMENT.fullmatch(last) and not SENSITIVE.search(last):
+                step("L1 位置更新", "引用上轮用户陈述")
+                output("你刚才说：“" + last + "”", "stop")
+                emit(dict(source="L1 位置更新"))
+                return
         if recall:
-            step(recall.kind, f"回查到 {len(recall.ids)} 条来源，直接展示记录")
+            refs = " · ".join(x[-8:] for x in recall.ids)
+            step(recall.kind, f"回查到 {len(recall.ids)} 条来源 " + refs)
             output(recall.text, "stop")
             emit(dict(source=recall.kind))
             return
@@ -429,6 +527,15 @@ class WebLife:
             msgs = msgs[-1:]
             step("新主题", "独立创作，已分离历史对话")
         lane = choose(msgs, prompt.practice)
+        if (
+            signal is not None
+            and lane == "conversation"
+            and re.fullmatch("嗯[。…]*|唉[。…]*|我也不知道[。…]*|不知道说什么[。…]*", q)
+        ):
+            # For ambiguous interjections, let residual affect choose the support branch.
+            lane = "social"
+            step("情绪接续", "结合上一轮的情绪估计，优先回应感受")
+        self.situated.path = LABELS[lane]
         category = family(q)
         signature = (category + " · " + LABELS[lane]) if category and not role and not sensitive else ""
         habit = (
@@ -447,14 +554,38 @@ class WebLife:
         version = None
         client = None
         prepared = msgs
-        if lane == "scenes":
+        if lane == "python":
+            if "python40" not in self.repair:
+                self.repair["python40"] = await asyncio.to_thread(
+                    client_for, ADAPTERS / "python40.pt", self.threads
+                )
+            client = self.repair["python40"]
+            prepared = [dict(role="system", content=PYTHON_SYSTEM), dict(role="user", content=q)]
+            step("代码草稿", "本机独立生成，尚未运行或验证")
+        elif lane == "scenes":
             prepared = scene_messages(msgs)
             if self.stage is None:
                 step("角色", "正在载入戏剧角色权重")
                 self.stage = await asyncio.to_thread(client_for, ADAPTERS / "scenes44.pt", self.threads)
             client = self.stage
         elif lane == "conversation":
-            client = self.dialogue
+            repair, msgs = dialogue_input(msgs)
+            if repair:
+                weight = (
+                    "repair52"
+                    if COMPANY.search(q)
+                    or PAIR.match(q)
+                    or (EVIDENCE.search(q) and not msgs[-2]["content"].startswith("你"))
+                    else "repair44"
+                )
+                if weight not in self.repair:
+                    self.repair[weight] = await asyncio.to_thread(
+                        client_for, ADAPTERS / (weight + ".pt"), self.threads
+                    )
+                client = self.repair[weight]
+                step("多轮接续", "使用对话修正与指代分支")
+            else:
+                client = self.dialogue
             prepared = [dict(role="system", content=CONTEXT)] + [
                 m for m in msgs if m["role"] != "system"
             ]
@@ -488,7 +619,7 @@ class WebLife:
             mode = "adaptive"
             step("模型调度", "连续自主模式，每次根据结果重新选择，点击停止可打断")
         if mode == "auto":
-            if prompt.practice or fast or role:
+            if prompt.practice or fast or role or lane == "python":
                 mode = "act"
             else:
                 from .autonomy import State
@@ -593,7 +724,12 @@ class WebLife:
             return
         answer = state.outputs[-1]
         if scope and answer:
-            added = self.memory.remember(q)
+            visible = []
+            for t in reversed(prompt.history):
+                if t.private:
+                    break
+                visible.insert(0, t.user)
+            added = self.memory.remember(q, users=visible)
             if added:
                 step("L2 经历", f"保存 {len(added)} 条用户陈述，可查看与遗忘")
         if not sensitive and not role and answer.strip() and not SENSITIVE.search(answer):

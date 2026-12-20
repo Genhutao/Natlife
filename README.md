@@ -1,5 +1,9 @@
 # Natlife
 
+本仓库原创部分采用 [GNU Affero 通用公共许可证第 3 版](LICENSE)（AGPL-3.0-only）。第三方代码、子模块和模型资产保留各自的许可证。外部 [Adhara2](https://github.com/umr-xiaomai/Adhara2) 子模块附带 Apache-2.0 许可证。
+
+[最新多轮实测、记忆与代码能力边界](DIALOGUE_CHECK.md)
+
 > [新版网页说明与复测](WEB_LIFE.md) · [打开本机聊天](http://127.0.0.1:18082/)。网页已接入分层记忆、空闲整理、个人技能、习惯、并行生成、日常对话和戏剧角色。109 项测试通过，四分支 API 的 24 项发布检查仍通过。下文保留各阶段的对照记录。
 
 > 更新后的[自定义角色](PERSONA_ACCEPTANCE.md)使用第四个适配器 roles36。[网页入口](http://127.0.0.1:18082/)支持角色延续、切换及退出。完整回归见 [role_upgrade](natlife/results/release_role_upgrade.json)。100 项测试和 24 项本地检查通过。此前三分支数据保留作对照。

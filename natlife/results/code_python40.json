@@ -1,0 +1,66 @@
+{
+  "sha256": "9c8368b1ba763e609da9f27ba1feb2865276e4ac89225fbb7aa33b7f28ca89dc",
+  "adapter": "python40.pt",
+  "limit": 512,
+  "cases": [
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定非空有正负数的整数数组 a 和正整数 k，求元素和至少为 k 的最短非空连续子数组长度。不存在返回 -1。要求 O(n)。",
+      "answer": "def solve(a, k):\n    from collections import deque\n    dp = [0] + [k + 1] * k\n    for x in a:\n        for i in range(x, k + 1):\n            dp[i] = min(dp[i], dp[i - x] + 1)\n    return dp[k] if dp[k] <= k else -1",
+      "parse": "requires_judge"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定可能有重复值的整数数组 a，统计使 i<j 且 a[i]>2*a[j] 的下标对数。要求 O(n log n)。",
+      "answer": "def solve(a):\n    dp = [0] + [1] * [2] + [2] * [3]\n    dp[0] = 0\n    dp[1] = 1\n    dp[2] = 1\n    dp[3] = 2\n    dp[4] = 2\n    dp[5] = 3\n    dp[6] = 6\n    dp[7] = 7\n    dp[8] = 8\n    dp[9] = 9\n    dp[10] = 10\n    dp[11] = 11\n    dp[12] = 12\n    dp[13] = 13\n    dp[14] = 14\n    dp[15] = 15\n    dp[16] = 16\n    dp[17] = 17\n    dp[18] = 18\n    dp[19] = 19\n    dp[20] = 20\n    dp[21] = 21\n    dp[22] = 22\n    dp[23] = 23\n    dp[24] = 24\n    dp[25] = 26\n    dp[26] = 26\n    dp[27] = 27\n    dp[28] = 28\n    dp[29] = 29\n    dp[30] = 30\n    dp[31] = 31\n    dp[32] = 32\n    dp[33] = 33\n    dp[34] = 34\n    dp[35] = 35\n    dp[36] = 36\n    dp[37] = 37\n    dp[38] = 38\n    dp[39] = 39\n    dp[40] = 40\n    dp[41] = 41\n    dp[42] =",
+      "parse": "syntax"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定非负整数数组 a 表示相邻宽度为 1 的柱高。求柱形图中能放入的最大矩形面积。要求 O(n)。",
+      "answer": "def solve(a, b):\n    dp = [0] + [1] * [2 - 1] * b\n    for x in a:\n        for x in a:\n            dp[-1] = dp[0]\n        dp[1] = dp[1] + 1\n    return dp[0] = dp[1]\n    return dp[-1] = dp[0]\n    return dp[0] = dp[1]\n    return dp[-1] = dp[0]\n    return dp[1] = dp[1]\n    dp[2] = dp[2] + 1\n    dp[3] = dp[3] + 1\n    return dp[0] = dp[1]\n    return dp[-1] = dp[0]\n    return dp[1] = dp[1]\n    dp[2] = dp[2] + 1\n    return dp[0] = dp[1]\n    return dp[-1] = dp[0]\n    return dp[1] = dp[1]\n    return dp[-1] = dp[0]\n    return dp[1] = dp[1]\n    return dp[-1] = dp[0]\n    return dp[1] = dp[1]\n    return dp[-1] = dp[0]\n    return dp[1] = dp[1]\n    return dp[-1] = dp[0]\n    return dp[1] = dp[1]\n    return dp[-1] = dp[0]\n    return dp[1] =",
+      "parse": "syntax"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定非空字符串 s 和非空字符串 t，返回 s 中包含 t 所有字符及其重复次数的最短连续子串，长度相同取最靠左的，没有则返回空串。要求线性时间。",
+      "answer": "def solve(s, t):\n    from collections import deque\n    dp = [0]\n    for i, x in enumerate(s, t):\n        while dp[i] <= dp[x]:\n            dp[x] = dp[i]\n    return dp[x] = dp[i]\n    return dp[x] = dp[i]\n    return dp[x] = dp[i]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]\n    dp[x] = dp[x]",
+      "parse": "syntax"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定字符串 s 和模式 p，问能否完全匹配。点号匹配任意字符，星号表示前一个元素重复零次或多次。模式合法，不能使用正则库。",
+      "answer": "def solve(s, p):\n    from collections import Counter\n    return Counter(s) == Counter(p)",
+      "parse": "requires_judge"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定非负数组 a 和整数 k，1<=k<=len(a)。将 a 分为恰好 k 个非空连续段，最小化各段元素和的最大值，返回这个值。要求亚二次。",
+      "answer": "def solve(a, k):\n    from collections import deque\n    dp = [0]\n    for x in a:\n        for i, x in enumerate(a):\n            dp[i] = min(dp[i], dp[-1] + 1)\n        dp[i] = min(dp[i], dp[-1] + 1)\n    return dp[k] if dp[k] <= dp[i]\n    dp[k - 1] = max(dp[k], dp[-1] + 1)\n    return dp[k] if dp[k] <= dp[i]\n    dp[k - 1] = max(dp[k], dp[-1] + 1)\n    return dp[k] if dp[k] <= dp[i]\n    dp[k - 1] = max(dp[k], dp[-1] + 1)\n    return dp[k] if dp[k] <= dp[i]\n    dp[k - 1] = max(dp[k], dp[-1] + 1)\n    return dp[k] if dp[k] <= dp[i]\n    return dp[k] if dp[k] <= dp[i]\n    return dp[k] if dp[k] <= dp[i]\n    return dp[k] if dp[k] <= dp[i]\n    return dp[k] if dp[k] <= dp[i]\n    return dp[k] if dp[k] <= dp",
+      "parse": "syntax"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定字符串 s 和列表 words，单词均非空且等长，可重复，返回 s 中拼接所有单词各一次的子串起点升序列表，顺序任意，不得枚举排列。",
+      "answer": "def solve(s, words):\n    from collections import Counter\n    return Counter(s) == Counter(words)",
+      "parse": "requires_judge"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定二维非负整数矩阵 h，四周边界漏水，格子四邻接，求暴雨后能积的水量总和。要求接近线性时间。",
+      "answer": "def solve(h, -1):\n    from collections import deque\n    b = [-1] * len(h)\n    for x in [0]:\n        i = b.get(-1) + 1\n        if i - x in [0]:\n            b.append(x, -1) == b.get(-1) + 1\n        else:\n            b.append(x, -1) == x\n    return [-1]",
+      "parse": "syntax"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定数组 a 和正整数 k，最多进行 k 笔股票交易，一次只能持有一股，不得做空，返回最大利润，要求 O(n*k) 或更快。",
+      "answer": "def solve(a, k):\n    from collections import deque\n    return deque(k, a)",
+      "parse": "requires_judge"
+    },
+    {
+      "question": "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。给定非空整数数组 a 和上下界 lo,hi，返回和位于闭区间 [lo,hi] 的非空连续子数组数。要求 O(n log n)。",
+      "answer": "def solve(a, lo):\n    from collections import nsmallest\n    l, r = 0, nsmallest(n)\n    while l < r:\n        mid = (l + r) // 2\n        if a[mid] < b[mid]:\n            l = mid + 1\n        else:\n            r = mid\n    return l",
+      "parse": "requires_judge"
+    }
+  ],
+  "pass_upper_bound": 0.5,
+  "audit": {
+    "state_digest_before": "9ad42c7cc7531aa1a78b5a2a83d7ae825bd66474080ac4347f04365fbc75914f",
+    "state_digest_after": "9ad42c7cc7531aa1a78b5a2a83d7ae825bd66474080ac4347f04365fbc75914f",
+    "slow_state_unchanged": true,
+    "live_memory_digest_before": "ac5b2f71feccca6fbe70a2f087b0b2f3f9760293f529fa4377045125b9cf7325",
+    "live_memory_digest_after": "ac5b2f71feccca6fbe70a2f087b0b2f3f9760293f529fa4377045125b9cf7325",
+    "live_memory_unchanged": true
+  }
+}

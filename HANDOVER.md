@@ -1,5 +1,7 @@
 # Galaxy v0.1 交接记录
 
+> 对话更新见 [多轮实测](DIALOGUE_CHECK.md)。网页按需加载 repair44、repair52、python40，完整训练还用到中间权重 repair48。下文旧版数据保留作对照。
+
 > [新版网页说明与复测](WEB_LIFE.md) · [打开本机聊天](http://127.0.0.1:18082/)。网页已接入分层记忆、空闲整理、个人技能、习惯、并行生成、日常对话和戏剧角色。109 项测试通过，四分支 API 的 24 项发布检查仍通过。下文保留各阶段的对照记录。
 
 本机 18081 运行原 API，18082 运行新网页。首次部署还要准备 conversation40 和 scenes44，训练命令见上方说明。个人数据在被 Git 忽略的 natlife/adapters/web_life 下。不要将隔离验收得到的派单权重复制到个人档案。仍需改善开放问答、长剧情、指代和对人物动机的跟踪。
@@ -7,6 +9,10 @@
 > 更新后的[自定义角色](PERSONA_ACCEPTANCE.md)使用第四个适配器 roles36。[网页入口](http://127.0.0.1:18082/)支持角色延续、切换及退出。完整回归见 [role_upgrade](natlife/results/release_role_upgrade.json)。100 项测试和 24 项本地检查通过。此前三分支数据保留作对照。
 
 2026-12-20 ｜ 工作区 `I:\AI-new-Fram` · [GitHub main](https://github.com/Genhutao/Natlife) · [训练与复现](GALAXY_RUN.md) · [结果与限制](GALAXY_VALIDATION.md)
+
+## 当前研究目标尚在进行
+
+多轮交付按 [AGENTS.md](AGENTS.md) 逐段实测。当前 9 组 32 轮，116 项测试。先核对 [最新测试和反例](DIALOGUE_CHECK.md)，不能沿用旧的通过状态宣称全部目标实现。下一个关键差距是独立编程 0/10 与目标 90% 的差距。继续保留未见题、程序执行反例、训练数据隔离和对话复核。自我状态、情绪回路、长时线索归类和具身多专家协同仍是研究目标。
 
 ## 当前可运行版本
 

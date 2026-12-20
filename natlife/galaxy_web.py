@@ -73,6 +73,7 @@ async def status():
 
 
 class Turn(BaseModel):
+    private: bool = False
     user: str = Field(max_length=2000)
     assistant: str = Field(max_length=1200)
 
@@ -85,6 +86,7 @@ class Card(BaseModel):
 
 class Prompt(BaseModel):
     persona: Card | None = None
+    recall_query: str = Field(default="", max_length=2000)
     memory: bool = True
     mode: Literal["auto", "act", "plan", "both", "think", "write", "parallel"] = "auto"
     practice: bool = False
@@ -124,7 +126,9 @@ async def status_life(request: Request):
 
 
 class Action(BaseModel):
-    action: Literal["pause", "resume", "idle", "forget", "save", "verify", "retire", "stop"]
+    action: Literal[
+        "pause", "resume", "idle", "forget", "save", "verify", "retire", "stop", "reset_context"
+    ]
     id: str = Field(default="", max_length=100)
     text: str | None = Field(default=None, max_length=1200)
 
@@ -133,7 +137,9 @@ class Action(BaseModel):
 async def control(item: Action, request: Request):
     life = same_origin(request)
     try:
-        if item.action == "pause":
+        if item.action == "reset_context":
+            life.clear_context()
+        elif item.action == "pause":
             life.idle_enabled = False
             life.idle._wake.set()
         elif item.action == "resume":
@@ -148,7 +154,7 @@ async def control(item: Action, request: Request):
         elif item.action == "forget":
             if not life.memory.forget(item.id):
                 raise ValueError("记录不存在")
-            life.work.recent_goal = ""
+            life.clear_context()
             life.note("遗忘", "已撤销经历和派生主题，下次空闲重建索引")
         elif item.action == "save":
             if not life.memory.remember(item.text or "", explicit=True):

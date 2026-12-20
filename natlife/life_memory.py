@@ -12,8 +12,11 @@ import torch
 
 from fusion.patch_memory import Patch, PatchMemory, PatchStore
 
+from .dialogue_focus import CORRECTION, DENY, MOVEMENT, prior_preference, relocation
+from .recall_cues import SALIENCE, CueIndex, meal, triggers
+
 DAY = re.compile(
-    r"大前天|前天|昨天|昨日|今天|今日|昨晚|今早|昨早|今晚|\d{4}[-/年]\d{1,2}[-/月]\d{1,2}日?"
+    r"(?<!\d)\d{1,4}天前|大前天|前天|昨天|昨日|今天|今日|昨晚|今早|昨早|今晚|\d{4}[-/年]\d{1,2}[-/月]\d{1,2}日?"
 )
 REL = {"大前天": 3, "前天": 2, "昨天": 1, "昨日": 1, "昨晚": 1, "昨早": 1}
 SENSITIVE = re.compile(
@@ -43,6 +46,10 @@ CATEGORY = [
 def topic(s):
     if re.search("我(?:的)?(?:名字|叫|住在|今年)|我(?:最|不|很)?喜欢|我的.{1,10}叫|我的偏好", s):
         return "个人信息"
+    if meal(s):
+        return meal(s)
+    if SALIENCE.search(s):
+        return "强印象"
     return next((k for k, p in CATEGORY if re.search(p, s)), "日常")
 
 
@@ -51,6 +58,8 @@ def day_for(s, today):
     if not m:
         return None
     ref = m[0]
+    if ref.endswith("天前"):
+        return today - timedelta(days=int(ref[:-2]))
     if ref[0].isdigit():
         try:
             return date(*map(int, re.findall(r"\d+", ref)))
@@ -123,6 +132,7 @@ class LifeMemory:
         root = Path(folder)
         root.mkdir(parents=True, exist_ok=True)
         self.mem = PatchMemory(PatchStore(root / "episodes.sqlite3"))
+        self.cues = CueIndex(features, grams)
         self.file = root / "associations.pt"
         self.index = (
             torch.load(self.file, weights_only=True, map_location="cpu") if self.file.exists() else None
@@ -140,15 +150,29 @@ class LifeMemory:
             )
         ]
 
-    def remember(self, text, today=None, explicit=False):
+    def remember(self, text, today=None, explicit=False, *, users=()):
         text = text.strip()
         today = today or date.today()
         if not text or len(text) > 1200 or SENSITIVE.search(text):
             return []
+        original = text
+        old_like = None
+        if not explicit:
+            if DENY.fullmatch(text):
+                return []
+            old_like = prior_preference(text, users)
+            text = CORRECTION.sub("", text)
+            moved = relocation(text, users)
+            if moved:
+                text = text.replace("把它", "把" + moved[0], 1)
+            elif re.search("把它(?:挪|放|移|搬|收)", text):
+                return []
+            if SENSITIVE.search(text):
+                return []
         if not explicit and (
             ASK.search(text)
             or UNCERTAIN.search(text)
-            or not REPORT.search(text)
+            or not (REPORT.search(text) or DAY.match(text))
             or re.search(
                 "我不知道|没听懂|没明白|忘记了|我想问|我从没说|我可以|我能|我会不会|我想学|我打算|我想知道|能告诉我|我想要|我需要|我没说|我错了|我不懂|我想让|我想你|我们聊|我刚才说|我昨天说",
                 text,
@@ -188,6 +212,15 @@ class LifeMemory:
             if not gist:
                 continue
             theme = topic(gist)
+            if (
+                old_like
+                and old_like != gist
+                and existing
+                and existing[-1].gist == old_like
+                and existing[-1].time_ref == day.isoformat()
+            ):
+                self.forget(existing[-1].patch_id)
+                existing.pop()
             if any(e.time_ref == day.isoformat() and e.gist == gist[:160] for e in existing):
                 continue
             # A direct correction replaces a previous version of the same fact.
@@ -207,7 +240,7 @@ class LifeMemory:
             ep = self.mem.remember_episode(
                 scope="web",
                 gist=gist[:160],
-                details=[part],
+                details=[original if original != text else part],
                 time_ref=day.isoformat(),
                 source_refs=[ref],
                 theme=theme,
@@ -228,6 +261,7 @@ class LifeMemory:
             self.mem.store.update(
                 key, gist="", content="", cues=[], entities=[], metadata={}, time_ref=""
             )
+        self.cues.reset()
         self.index = None
         self.file.unlink(missing_ok=True)
         return True
@@ -305,6 +339,23 @@ class LifeMemory:
             text,
         ):
             return None
+        if triggers(text, day):
+            records, faded = self.cues.query(text, self.rows("episode"), today or date.today(), day)
+            if faded:
+                return Recall(
+                    "这段记忆有些模糊。还记得地点、同行的人或一件特别的事吗？也可以明确让我查记录。",
+                    [],
+                    "L2 需要线索",
+                )
+            if not records:
+                return Recall("没找到符合这些线索的经历。还记得其他细节吗？", [], "无记录")
+            lines = [f"{e.time_ref} · {e.gist}" for e in records]
+            title = (
+                "同一时段有多条记录，暂时无法确定是哪一条。"
+                if len(records) > 1
+                else "你当时提到过这件事。"
+            )
+            return Recall(title + "\n" + "\n".join(lines), [e.patch_id for e in records], "L2 线索")
         dated = bool(
             day
             and re.search(
@@ -359,6 +410,10 @@ class LifeMemory:
             return bool(query & grams(e.gist))
 
         found = [e for e in episodes if match(e)]
+        if not day and not broad and re.search("哪|找|位置", text):
+            locations = [e for e in episodes if (m := MOVEMENT.fullmatch(e.gist)) and m[1] in text]
+            if locations:
+                found = [max(locations, key=lambda e: (e.time_ref, episodes.index(e)))]
         if not found:
             return Recall("我没有找到对应的经历记录。你可以给我一点线索吗？", [], "无记录")
         if not broad:
