@@ -99,6 +99,52 @@ footer{font-size:11px}#feed{padding:10px 0}
 }
 @media(max-height:650px){.world{display:none}.empty .dock{padding-bottom:15px}.empty footer{display:none}}
 @media(max-height:430px){.empty #hero,.empty #suggestions{display:none}.empty main{justify-content:flex-end}}
+header{padding-top:16px;padding-bottom:14px}
+#pulse{margin:0 auto 4px;width:min(calc(100% - 40px),var(--w));border:1px solid #dcdaf7;background:#ffffffc9;color:#5d5a80;border-radius:18px;box-shadow:0 6px 20px #5448b308;flex:none;overflow:hidden}
+#pulseTop{width:100%;padding:11px 15px;color:#5547c0;text-align:left;justify-content:flex-start;gap:10px;font-size:13px}
+#pulseTop b{white-space:nowrap;font-weight:600}
+#pulseTop .chev{transition:transform .2s}
+#pulseTop[aria-expanded=true] .chev{transform:rotate(180deg)}
+#pulseTop svg:first-child{color:#7b66ee}
+#pulseTop.busy svg:first-child{animation:pulse 1.25s ease-in-out infinite}
+#latest{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#656982}
+#trace{display:flex;flex-direction:column;gap:9px;max-height:min(24vh,208px);padding:3px 16px 14px;font-size:13px;line-height:1.6;overflow:auto;overflow-wrap:anywhere}
+#trace div{display:flex;align-items:baseline;gap:10px}
+#trace b{color:#6353cb;flex:none;font-weight:500}
+#trace span{white-space:pre-wrap}
+#trace small{font-size:11px;color:#989bb3;white-space:nowrap}
+#panel{width:min(580px,94vw);max-height:87dvh;overflow:auto}
+#panel h3{font-size:14px;margin:17px 0 6px}
+#panel label{margin:6px 0}
+#panel .item{padding:9px 0;font-size:13px;border-bottom:1px solid #ecebf9;overflow-wrap:anywhere;line-height:1.6}
+#panel .item button{float:right;padding:3px 8px}
+#panel button:not(.close),.actions button.mark{font-size:13px;color:#6656c9;border-radius:9px;padding:6px 9px;background:#f3f2ff}
+#panel .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#panel .row button:hover,button.mark:hover{background:#e5e1ff}
+#panel .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.badges section{border:1px solid #e6e3f7;border-radius:15px;padding:10px 12px;background:linear-gradient(165deg,#fcfcff,#f6f5ff);font-size:12px;color:#7065a0}
+.badges b{display:block;font-size:23px;color:#393355;margin-top:3px}
+#archive{padding:0 8px;height:36px;font-size:14px}
+#mode{max-width:135px;background:#f8f8fe;padding:7px 6px;border:1px solid #ededf7;font-size:13px;border-radius:10px}
+#role{max-width:26%}
+#box:has(#practice:checked){border-color:#9e91ed}
+input[type="checkbox"]{width:18px;height:18px;margin-left:6px}
+#fix textarea{border:1px solid var(--line);border-radius:12px;min-height:90px;padding:10px}
+.actions{flex-wrap:wrap}
+.actions button.mark{padding:3px 7px;font-size:12px}
+#hint{position:fixed;left:50%;bottom:15px;transform:translateX(-50%);z-index:99;background:#282647;color:white;border-radius:15px;padding:10px 14px;font-size:13px}
+.empty .dock{padding-bottom:clamp(28px,10vh,96px)}
+footer{line-height:1.5}
+@media(max-height:760px){.world{height:90px;margin-bottom:5px}.empty .dock{padding-bottom:26px;padding-top:20px}.empty footer{display:none}}
+@media(max-width:580px){
+#pulse{width:calc(100% - 24px)}#archive{padding:3px;font-size:13px}#archive svg{display:none}
+#pulseTop{font-size:12px;gap:6px;padding:10px}
+#trace{font-size:12px}#trace small{display:none}#mode{max-width:94px;padding:7px 3px}
+.bar{flex-wrap:wrap}.bar #count{display:none}.bar #send{margin-left:auto}
+#panel{padding:18px}
+.empty footer{bottom:9px}
+}
+@media(max-height:520px){#trace{max-height:65px}.dock{padding:6px 0}footer{display:none}header{padding:6px 14px}#box{padding:8px 10px}.bar{margin-top:0}.empty .dock{padding-bottom:12px}}
 </style>
 </head>
 <body class="empty">
@@ -115,7 +161,14 @@ footer{font-size:11px}#feed{padding:10px 0}
 </svg>
 <header><div class="brand"><svg width="34" height="34"><use href="#logo"/></svg>Galaxy</div><span class="ver">v0.1</span>
 <span class="status" id="status" role="status">连接中</span>
-<button id="new" aria-label="新对话" title="新对话"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><span>新对话</span></button></header>
+<button id="archive" title="记忆、习惯和自我学习"><svg class="i" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>记忆与学习</button><button id="new" aria-label="新对话" title="新对话"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><span>新对话</span></button></header>
+<section id="pulse">
+<button id="pulseTop" aria-expanded="false" aria-controls="trace">
+<svg class="i"><use href="#spark"/></svg><b>思考与活动</b>
+<span id="latest" aria-live="polite">连接本地记忆与调度器…</span>
+<svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+<div id="trace" hidden></div>
+</section>
 <main>
 <section id="hero">
 <svg class="world" viewBox="0 0 236 138" aria-hidden="true">
@@ -142,7 +195,8 @@ footer{font-size:11px}#feed{padding:10px 0}
 <div id="box">
 <textarea id="input" rows="1" aria-label="消息" placeholder="给 Galaxy 发消息…" maxlength="2000" autofocus></textarea>
 <div class="bar">
-<button id="settings" title="调整对话设置"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg><span id="context">最近 1 轮</span></button>
+<button id="settings" title="调整对话设置"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg><span id="context">最近 2 轮</span></button>
+<select aria-label="运行模式" id="mode"><option value="auto">模型决定</option><option value="act">直接回答</option><option value="plan">先想后做</option><option value="both">边想边做</option><option value="think">持续构思</option><option value="write">持续写作</option><option value="parallel">持续并行</option><option value="practice">技能练习</option></select>
 <button id="role" title="退出当前角色" aria-label="退出当前角色" hidden><span></span> ×</button>
 <span id="count"></span>
 <button id="send" aria-label="发送" title="发送 (Enter)" disabled><svg class="i"><use href="#up"/></svg></button>
@@ -152,30 +206,192 @@ footer{font-size:11px}#feed{padding:10px 0}
 <button data-text="今天有点累，能陪我聊聊天吗？"><svg class="i" viewBox="0 0 24 24"><path d="M12 21 3 12C-2 4 8 0 12 7c4-7 14-3 9 5Z"/></svg>聊聊心情</button>
 <button data-text="请扮演一只调皮的小猫，和我打个招呼。"><svg class="i" viewBox="0 0 24 24"><path d="M3 11V4l6 3h6l6-3v10c0 9-18 9-18 0zM8 12v1m8-1v1m-5 3h2"/></svg>角色扮演</button>
 </div>
-<footer>仅在本机对话　·　Enter 发送，Shift + Enter 换行</footer>
+<footer>仅在本机运行 · 个人经历自动保存，可在记忆面板中关闭 · Enter 发送</footer>
 </section>
 </main>
 <dialog id="options"><form method="dialog">
 <h2>对话设置<button aria-label="关闭"><svg class="i" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></h2>
-<label>携带历史<select id="rounds"><option value="0">仅当前消息</option><option value="1" selected>最近 1 轮</option><option value="2">最近 2 轮</option><option value="4">最近 4 轮</option><option value="6">最近 6 轮</option></select></label>
-<p>每轮包含一次提问和回复。最多带入 1,200 个历史字符，超出时优先保留最近的完整轮次。角色名和简短设定会独立保留，点击角色标记退出。</p>
+<label>携带历史<select id="rounds"><option value="0">仅当前消息</option><option value="1">最近 1 轮</option><option value="2" selected>最近 2 轮</option><option value="4">最近 4 轮</option><option value="6">最近 6 轮</option></select></label>
+<p>每轮包含一次提问和回复。最多带入 1,200 个历史字符，超出时优先保留最近的完整轮次。开启记忆后，概括上文时另取本页最近 12 次发言，每次最多 100 字。角色名和简短设定会独立保留，点击角色标记退出。</p>
 <label>回复上限<select id="limit"><option>64</option><option selected>128</option><option>256</option><option>512</option></select></label>
 <p>单位为 token。达到上限后会停止生成。</p>
 <label for="temp">温度<output id="tempValue">0.0</output></label><input type="range" min="0" max="1" step="0.1" id="temp" value="0">
-<p>越低越稳定，越高越有变化。当前对话只保存在此标签页中。</p>
+<p>越低越稳定，越高越有变化。顶部展示本机调度、构思草稿与核验事件。连续模式运行到手动停止，模型决定模式也支持“持续思考”等指令。普通对话的个人经历默认在本机保存，可在“记忆与学习”中关闭。</p>
 <button class="primary">完成</button>
 </form></dialog>
+<dialog id="panel">
+<h2>记忆与学习<button class="close" aria-label="关闭面板" onclick="this.closest('dialog').close()">✕</button></h2>
+<div class="badges">
+<section>L1 激活轮数<b id="l1">0</b></section>
+<section>L2 经历<b id="l2">0</b></section>
+<section>L3 主题<b id="l3">0</b></section>
+</div>
+<h3>空闲活动</h3>
+<p id="idleInfo"></p>
+<div class="row"><button id="review">现在回顾</button><button id="pause">暂停空闲活动</button></div>
+<div id="ideas"></div>
+<h3>个人技能</h3><p id="learnInfo"></p>
+<p>短任务或“技能练习”下可提交核验过的纠错。累计 16 个不同错误后，空闲时试训个人权重。留出和对照检查通过才进入小比例试用，4 条不同试用反馈正确后转正。空闲联想不会进入事实或训练集。</p>
+<h3>习惯路由</h3><div id="habitList"></div>
+<h3>记忆管理</h3>
+<label>自动记录并回忆个人经历<input type="checkbox" id="memory" checked></label>
+<p>按本机日期记录识别到的用户陈述。角色剧情和模型回复不入库。同一台电脑的此网页共用本地档案，以明文保存。新对话保留经历，遗忘会撤销相关主题和检索权重。单独提交的技能纠错独立保存。</p>
+<div class="row"><button id="saveNote">手动记一件事</button></div>
+<h3>近期主题</h3><div id="conceptList"></div>
+<h3>近期经历</h3><div id="episodeList"></div>
+</dialog>
+<dialog id="fix"><form id="fixForm">
+<h2 id="fixTitle">提交纠错</h2>
+<textarea id="target" maxlength="800" required placeholder="输入你核验过的正确回复"></textarea>
+<p id="fixDesc"></p>
+<button class="primary" type="submit">保存</button>
+<button type="button" onclick="this.closest('dialog').close()" style="width:100%;margin-top:10px;padding:6px">取消</button>
+</form></dialog>
+<span id="hint" hidden></span>
 <script>
 const $ = id => document.getElementById(id);
 const input = $('input'), send = $('send'), feed = $('feed'), historyBox = $('history');
 let turns = [], active = null, follow = true;
 const storage = 'galaxy-tab-v1';
+
+let statusData=null,trace=[],toastTimer,fixRequest=null,requestId=null;
+function el(tag,text,cls){
+  const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;
+}
+function toast(text){
+  $('hint').textContent=text;$('hint').hidden=false;clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>$('hint').hidden=true,3200);
+}
+function showTrace(entries){
+  const last=entries.at(-1);
+  if(!last)return;
+  $('latest').textContent=last.title+' · '+last.text;
+  $('pulseTop').classList.toggle('busy',!!active);
+  $('trace').replaceChildren();
+  for(const item of entries.slice(-12)){
+    const row=document.createElement('div');
+    if(item.time)row.append(el('small',item.time));
+    row.append(el('b',item.title),el('span',item.text));
+    $('trace').append(row);
+  }
+  $('trace').scrollTop=$('trace').scrollHeight;
+}
+function expand(open){
+  $('trace').hidden=!open;
+  $('pulseTop').setAttribute('aria-expanded',String(open));
+  $('trace').scrollTop=$('trace').scrollHeight;
+  bottom();
+}
+$('pulseTop').onclick=()=>expand($('trace').hidden);
+function activity(item){trace.push(item);trace=trace.slice(-12);showTrace(trace)}
+async function command(action,id='',text=null){
+  const response=await fetch('/life',{method:'POST',headers:{'Content-Type':'application/json','X-Galaxy':'chat'},body:JSON.stringify({action,id,text})});
+  const data=await response.json();
+  if(!response.ok)throw Error(typeof data.detail==='string'?data.detail:'操作未完成');
+  await refreshLife();return data;
+}
+function issue(...args){command(...args).catch(e=>toast(e.message))}
+function list(id,rows,format,act,btn){
+  const dest=$(id);
+  const key=JSON.stringify(rows);
+  if(dest.dataset.key===key)return;
+  dest.dataset.key=key;dest.replaceChildren();
+  if(!rows.length)dest.append(el('p',id==='habitList'?'同类任务收到两次肯定反馈后可激活快捷路径。':'暂无记录'));
+  for(const r of rows){
+    const row=el('div','', 'item');
+    if(act){
+      const remove=el('button',btn);
+      remove.onclick=async()=>{
+        if(!confirm('确认'+btn+'这条记录？'))return;
+        try{await command(act,r.id);if(act==='forget'){turns.forEach(t=>t.exclude=true);save();trace=[];toast('已经遗忘，旧对话仅供本页查看')}}
+        catch(e){alert(e.message)}
+      };
+      row.append(remove);
+    }
+    row.append(el('span',format(r)));
+    dest.append(row);
+  }
+}
+function panel(s){
+  $('l1').textContent=recent().length;
+  $('l2').textContent=s.l2;$('l3').textContent=s.l3;
+  $('idleInfo').textContent=(s.error?'空闲任务异常，请点击现在回顾重试。':s.idle?'网页打开时，静置约 45 秒会整理记忆、回顾或自由联想。':'空闲活动已暂停。')+' 联想内容不作为事实。';
+  $('pause').textContent=s.idle?'暂停空闲活动':'恢复空闲活动';
+  $('review').disabled=!!active||s.learning;
+  $('learnInfo').textContent='联想检索参数 '+s.weights.toLocaleString()+' · 待训练纠错 '+s.pending+' 条 · '+(s.learning?'训练中':s.trial?'试用 '+s.trial+'%':s.trained?'正在使用个人权重':'当前使用基础技能')+' · 版本 '+s.version+(s.last?' · '+({rollback:'已回滚',canary:'试用中',reject:'候选未通过',promote:'已转正'}[s.last]||s.last):'');
+  list('ideas',s.events.filter(e=>e.title.startsWith('空闲')).slice(-3).reverse(),e=>e.time+' '+e.title+'　'+e.text);
+  list('habitList',s.habits,h=>h.cue+' · '+(h.status==='active'?'已激活':'积累中')+' · 成功 '+h.hits+' / 失败 '+h.misses,'retire','停用');
+  list('conceptList',s.concepts,c=>c.day+'　'+c.text);
+  list('episodeList',s.episodes,e=>e.day+'　'+e.text,'forget','遗忘');
+}
+async function refreshLife(){
+  try{
+    const response=await fetch('/life',{headers:{'X-Galaxy':'chat'},cache:'no-store'});
+    if(!response.ok)return;
+    const s=await response.json();
+    statusData=s;
+    if(!active){
+      const lastChat=s.events.findLastIndex(e=>e.title==='对话完成');
+      const items=[...trace,...s.events.slice(trace.length?lastChat+1:0).slice(-4)];
+      const newest=s.events.at(-1);
+      if(!trace.length||newest?.title!=='对话完成')showTrace(items);
+      else showTrace(trace);
+    }
+    if($('panel').open)panel(s);
+  }catch{}
+}
+$('archive').onclick=()=>{if(statusData)panel(statusData);$('panel').showModal();refreshLife()};
+$('pause').onclick=()=>issue(statusData?.idle?'pause':'resume');
+$('review').onclick=()=>{issue('idle');$('idleInfo').textContent='正在整理记忆，稍后会在这里显示回顾。'};
+$('memory').onchange=save;
+function openFix(turn=null,actions=null){
+  fixRequest={turn,actions};
+  $('fixTitle').textContent=turn?'纠正这条回答':'手动记一件事';
+  $('target').value='';
+  $('target').placeholder=turn?'输入你核验过的正确回复':'例如，昨天我去图书馆还了两本书。';
+  $('fixDesc').textContent=turn?'这条问题和正确回复将保存在本机，供空闲时训练个人技能。请勿填写私密信息。':'保存到本机经历库。可以在记忆面板中遗忘。';
+  $('fix').showModal();
+}
+$('saveNote').onclick=()=>openFix();
+function verified(turn,actions){
+  turn.reviewed=true;save();
+  actions.querySelectorAll('.mark').forEach(n=>n.remove());
+  actions.append(el('small','已评价'));
+}
+$('fixForm').onsubmit=async e=>{
+  e.preventDefault();
+  const text=$('target').value.trim();if(!text)return;
+  const {turn,actions}=fixRequest;
+  try{
+    if(turn){await command('verify',turn.feedback,text);verified(turn,actions)}
+    else await command('save','',text);
+    $('fix').close();
+    toast('已保存');
+  }catch(e){$('fixDesc').textContent=e.message}
+};
+function feedback(t,actions){
+  if(!t.feedback||t.incomplete||t.reviewed)return;
+  const ok=el('button','✓ 正确','mark');
+  ok.onclick=async()=>{
+    try{await command('verify',t.feedback);verified(t,actions)}
+    catch(e){toast(e.message)}
+  };
+  actions.append(ok);
+  const fix=el('button',t.canTrain?'纠错学习':'不合适','mark');
+  fix.onclick=async()=>{
+    if(t.canTrain)return openFix(t,actions);
+    try{await command('verify',t.feedback,'用户标记此路径不合适');verified(t,actions)}
+    catch(e){toast(e.message)}
+  };
+  actions.append(fix);
+}
+
 function save(){
-  try {sessionStorage.setItem(storage,JSON.stringify({turns,rounds:$('rounds').value,limit:$('limit').value,temp:$('temp').value}))} catch {}
+  try {sessionStorage.setItem(storage,JSON.stringify({turns,memory:$('memory').checked,rounds:$('rounds').value,limit:$('limit').value,temp:$('temp').value}))} catch {}
 }
 function lastRole(){
   for(let i=turns.length-1;i>=0;i--){
-    if(!turns[i].incomplete)return turns[i].persona||null;
+    if(!turns[i].incomplete&&!turns[i].practice)return turns[i].persona||null;
   }
   return null;
 }
@@ -224,7 +440,8 @@ function render(t){
     copy.hidden=!t.assistant;
     actions.hidden=false;
     const usage=t.usage ? '输入 '+t.usage.prompt_tokens+' · 输出 '+t.usage.completion_tokens+' tokens' : '';
-    meta.textContent=[usage,t.note].filter(Boolean).join('　');
+    feedback(t,actions);
+    meta.textContent=[t.source,usage,t.note].filter(Boolean).join('　');
     bottom();
   }
   return {answer,finish};
@@ -236,7 +453,7 @@ function recent(){
   let result=[],left=1200,n=Number($('rounds').value);
   for(let i=turns.length-1;i>=0 && result.length<n;i--){
     const t=turns[i];
-    if(!t.assistant||t.incomplete)continue;
+    if(!t.assistant||t.incomplete||t.exclude||(!lastRole()&&t.persona)||/^(L[123]|无记录)/.test(t.source||''))continue;
     left-=t.user.length+t.assistant.length;
     if(left<0) break;
     result.unshift({user:t.user,assistant:t.assistant});
@@ -245,11 +462,19 @@ function recent(){
 }
 async function submit(text){
   if(active || !text)return;
-  const payload={text,history:recent(),persona:lastRole(),limit:Number($('limit').value),temperature:Number($('temp').value)};
-  const t={user:text,assistant:'',incomplete:true};
+  const chosen=$('mode').value;
+  const practice=chosen==='practice';
+  const memory=$('memory').checked;
+  const focus=memory&&!practice&&$('rounds').value!=='0'&&/(刚才|前面|之前|上文|上面|刚刚|这段|本次|最近|概括|总结|回顾|梳理)/.test(text)
+    ?turns.filter(t=>!t.persona&&!t.exclude&&!t.incomplete&&!t.private&&!/^(L[123]|无记录)/.test(t.source||'')).slice(-12).map(t=>Array.from(t.user).slice(0,100).join('')):[];
+  const payload={text,focus,mode:practice?'act':chosen,practice,memory:$('memory').checked,history:practice?[]:recent(),persona:practice?null:lastRole(),limit:Number($('limit').value),temperature:Number($('temp').value)};
+  const t={user:text,assistant:'',incomplete:true,private:!memory,practice};
   turns.push(t);
   const view=render(t);
-  active=new AbortController();
+  active=new AbortController();requestId=null;trace=[];
+  if(chosen!=='act'&&!practice)expand(true);
+  activity({title:'接收',text:'等待本机运行时'});
+  $('mode').disabled=true;
   follow=true;controls();retryControls();bottom();
   let done=false;
   try {
@@ -258,6 +483,7 @@ async function submit(text){
       const e=await response.json();
       throw Error(typeof e.detail==='string'?e.detail:'请求异常，请检查对话设置。');
     }
+    requestId=response.headers.get('X-Galaxy-Id');
     const encoded=response.headers.get("X-Galaxy-Role");
     if(encoded)t.persona=JSON.parse(decodeURIComponent(encoded));
     const reader=response.body.pipeThrough(new TextDecoderStream()).getReader();
@@ -273,6 +499,10 @@ async function submit(text){
         const data=line.slice(5).trim();
         if(data==='[DONE]'){done=true;break}
         const event=JSON.parse(data),choice=event.choices?.[0];
+        if(event.problem)throw Error(event.problem);
+        if(event.source)t.source=event.source;
+        if(event.feedback){t.feedback=event.feedback;t.canTrain=event.can_train}
+        if(event.activity){activity(event.activity);if(chosen==='think')view.answer.textContent='持续构思中，建议显示在上方。点击停止结束。'}
         if(event.usage)t.usage=event.usage;
         if(choice?.finish_reason==='length')t.note='已达回复上限';
         if(choice?.delta?.content){
@@ -284,11 +514,12 @@ async function submit(text){
     }
     if(!done)throw Error('连接中断，请重新生成。');
     t.incomplete=false;
+    if(practice||(!t.persona&&turns.at(-2)?.persona))t.exclude=true;
   }catch(err){
     const note=active.signal.aborted?'已停止生成':(err instanceof TypeError?'连接中断，请检查本机服务。':err.message);
     if(t.assistant)t.note=note;else t.error=note;
   }finally{
-    active=null;view.finish();save();retryControls();controls();
+    active=null;requestId=null;$('mode').disabled=false;view.finish();save();retryControls();controls();showTrace(trace);refreshLife();
   }
 }
 function sendText(){
@@ -297,7 +528,11 @@ function sendText(){
   if(!text)return;
   input.value='';submit(text);input.focus();
 }
-send.onclick=()=>active?active.abort():sendText();
+send.onclick=()=>{
+  if(!active)return sendText();
+  if(requestId)issue('stop',requestId);
+  active.abort();activity({title:'中止',text:'停止当前任务'});
+};
 input.oninput=controls;
 input.onkeydown=e=>{
   if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){
@@ -307,7 +542,7 @@ input.onkeydown=e=>{
 $('role').onclick=()=>submit('好了，角色扮演结束，回到你自己吧。');
 $('new').onclick=()=>{
   if(active)return;
-  feed.replaceChildren();turns=[];input.value='';
+  $('mode').value='auto';trace=[];expand(false);feed.replaceChildren();turns=[];input.value='';
   document.body.classList.add('empty');save();controls();input.focus();
 };
 $('settings').onclick=()=>$('options').showModal();
@@ -326,11 +561,11 @@ try{
   const state=JSON.parse(sessionStorage.getItem(storage));
   if(state){
     for(const id of ['rounds','limit','temp'])$(id).value=state[id];
-    turns=state.turns;
+    turns=state.turns; $('memory').checked=state.memory!==false;
     for(const t of turns){if(t.incomplete&&!t.assistant&&!t.error)t.error='上次生成中断';render(t).finish()}
   }
 }catch{}
-controls();retryControls();bottom();check();setInterval(check,30000);
+controls();retryControls();bottom();check();setInterval(check,30000);refreshLife();setInterval(refreshLife,4000);
 </script>
 </body>
 </html>

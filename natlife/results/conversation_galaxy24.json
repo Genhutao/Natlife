@@ -1,0 +1,559 @@
+{
+  "adapter": "natlife\\adapters\\galaxy24.pt",
+  "sha256": "1fb4bed655429530ccdc4cbd5f869c68a8decb740cf927a5884fdc7c338567ea",
+  "cases": [
+    {
+      "query": "我今天没有散步，而是逛街。我做了什么？",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "我今天没有散步，而是逛街。我做了什么？"
+        }
+      ],
+      "kind": "negation",
+      "response": "我逛了逛街，没走。今天有什么好玩的事吗？",
+      "passed": true
+    },
+    {
+      "query": "我不是想学唱歌，我想学游泳。我想干什么？",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "我不是想学唱歌，我想学游泳。我想干什么？"
+        }
+      ],
+      "kind": "negation",
+      "response": "我不想学游泳，我想学游泳。",
+      "passed": true
+    },
+    {
+      "query": "刚刚去的是邮局，不是车站。我去了哪？",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "刚刚去的是邮局，不是车站。我去了哪？"
+        }
+      ],
+      "kind": "negation",
+      "response": "邮局去的是邮局，不是车站。",
+      "passed": false
+    },
+    {
+      "query": "杯子不在厨房，在客厅。杯子在哪？",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "杯子不在厨房，在客厅。杯子在哪？"
+        }
+      ],
+      "kind": "negation",
+      "response": "杯子不在厨房，客厅。",
+      "passed": false
+    },
+    {
+      "query": "我的雨衣放在躺椅，台灯放在窗边。雨衣在哪儿？",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "我的雨衣放在躺椅，台灯放在窗边。雨衣在哪儿？"
+        }
+      ],
+      "kind": "binding",
+      "response": "雨衣在躺椅，窗边。",
+      "passed": false
+    },
+    {
+      "query": "我的雨衣放在躺椅，台灯放在窗边。台灯在哪儿？",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "我的雨衣放在躺椅，台灯放在窗边。台灯在哪儿？"
+        }
+      ],
+      "kind": "binding",
+      "response": "台灯在窗边。",
+      "passed": true
+    },
+    {
+      "query": "我把备用钥匙放在抽屉，日记放在枕头底下。我去哪找日记？",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "我把备用钥匙放在抽屉，日记放在枕头底下。我去哪找日记？"
+        }
+      ],
+      "kind": "binding",
+      "response": "去找日记，先找找备用钥匙。",
+      "passed": false
+    },
+    {
+      "query": "书放在床边，钢笔放在盒子里，我想找钢笔。",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "书放在床边，钢笔放在盒子里，我想找钢笔。"
+        }
+      ],
+      "kind": "binding",
+      "response": "钢笔，你找的钢笔是谁？",
+      "passed": false
+    },
+    {
+      "query": "兰兰要打网球，我要学舞蹈。我准备干嘛？",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "兰兰要打网球，我要学舞蹈。我准备干嘛？"
+        }
+      ],
+      "kind": "reference",
+      "response": "兰兰要打网球，我要学舞蹈。我准备干嘛？",
+      "passed": false
+    },
+    {
+      "query": "周末我打算买水果，明月打算看电影。谁打算看电影？",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "周末我打算买水果，明月打算看电影。谁打算看电影？"
+        }
+      ],
+      "kind": "reference",
+      "response": "计划看电影的人我可没提，我说要买水果，明月打算看电影。",
+      "passed": false
+    },
+    {
+      "query": "阿芳喜欢做菜，小郑喜欢跳舞。谁喜欢做菜？",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "阿芳喜欢做菜，小郑喜欢跳舞。谁喜欢做菜？"
+        }
+      ],
+      "kind": "reference",
+      "response": "阿芳喜欢做菜，小郑喜欢跳舞。",
+      "passed": false
+    },
+    {
+      "query": "小海去踢球了，我去跑步了。谁去踢球了？",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "小海去踢球了，我去跑步了。谁去踢球了？"
+        }
+      ],
+      "kind": "reference",
+      "response": "小海去跑步了，我去跑步了。",
+      "passed": false
+    },
+    {
+      "query": "我可以从哪里开始呢？",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "我最近想拍照片。"
+        },
+        {
+          "role": "assistant",
+          "content": "想试试拍什么样的？"
+        },
+        {
+          "role": "user",
+          "content": "我可以从哪里开始呢？"
+        }
+      ],
+      "kind": "follow",
+      "response": "先从记录心情和场景开始，慢慢积累素材。",
+      "passed": false
+    },
+    {
+      "query": "那怎么办呢？",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "我想安排一次旅游。"
+        },
+        {
+          "role": "assistant",
+          "content": "有想去的地方吗？"
+        },
+        {
+          "role": "user",
+          "content": "那怎么办呢？"
+        }
+      ],
+      "kind": "follow",
+      "response": "可以先问问自己想去哪里，然后再找地方。",
+      "passed": false
+    },
+    {
+      "query": "如果没头绪呢？",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "我准备写一篇小说。"
+        },
+        {
+          "role": "assistant",
+          "content": "你已经想好开头了吗？"
+        },
+        {
+          "role": "user",
+          "content": "如果没头绪呢？"
+        }
+      ],
+      "kind": "follow",
+      "response": "先想想怎么开头。",
+      "passed": false
+    },
+    {
+      "query": "要是我不知道呢",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "我想练习书法。"
+        },
+        {
+          "role": "assistant",
+          "content": "你想从哪种字体开始？"
+        },
+        {
+          "role": "user",
+          "content": "要是我不知道呢"
+        }
+      ],
+      "kind": "follow",
+      "response": "先从正楷的楷书开始练起，像《正楷》这样，挺好。",
+      "passed": true
+    },
+    {
+      "query": "我说的是下围棋，不是打篮球。",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "我想玩个游戏。"
+        },
+        {
+          "role": "assistant",
+          "content": "去打篮球吗？"
+        },
+        {
+          "role": "user",
+          "content": "我说的是下围棋，不是打篮球。"
+        }
+      ],
+      "kind": "repair",
+      "response": "行，我回来了，还是打篮球。",
+      "passed": false
+    },
+    {
+      "query": "不对，我想学法语，不想学英语。",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "我想学外语。"
+        },
+        {
+          "role": "assistant",
+          "content": "要不要学英语？"
+        },
+        {
+          "role": "user",
+          "content": "不对，我想学法语，不想学英语。"
+        }
+      ],
+      "kind": "repair",
+      "response": "行，学法语没问题，我可以帮你找语文书或者网站，你要不要先学一下？",
+      "passed": true
+    },
+    {
+      "query": "？",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "我想学摄影。"
+        },
+        {
+          "role": "assistant",
+          "content": "从自然光开始试试吧。"
+        },
+        {
+          "role": "user",
+          "content": "？"
+        }
+      ],
+      "kind": "repair",
+      "response": "好，我先来一段，请听我说。",
+      "passed": false
+    },
+    {
+      "query": "你什么意思？",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "我屋里太乱。"
+        },
+        {
+          "role": "assistant",
+          "content": "可以先收拾小件物品。"
+        },
+        {
+          "role": "user",
+          "content": "你什么意思？"
+        }
+      ],
+      "kind": "repair",
+      "response": "我屋里太乱，没有什么东西能让我乱。",
+      "passed": false
+    },
+    {
+      "query": "我们刚才在聊什么？",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "我想学素描。"
+        },
+        {
+          "role": "assistant",
+          "content": "我陪你学。"
+        },
+        {
+          "role": "user",
+          "content": "我们刚才在聊什么？"
+        }
+      ],
+      "kind": "context",
+      "response": "刚才在聊素描。",
+      "passed": true
+    },
+    {
+      "query": "我之前想做什么来着？",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "我打算学拉小提琴。"
+        },
+        {
+          "role": "assistant",
+          "content": "好。"
+        },
+        {
+          "role": "user",
+          "content": "我之前想做什么来着？"
+        }
+      ],
+      "kind": "context",
+      "response": "想学拉小提琴。",
+      "passed": true
+    },
+    {
+      "query": "它现在在哪里？",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "我把风筝从客厅搬到了阳台。"
+        },
+        {
+          "role": "assistant",
+          "content": "知道了。"
+        },
+        {
+          "role": "user",
+          "content": "它现在在哪里？"
+        }
+      ],
+      "kind": "context",
+      "response": "现在是阳台。",
+      "passed": true
+    },
+    {
+      "query": "那它在哪儿呢？",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "我把发夹留在床头了。"
+        },
+        {
+          "role": "assistant",
+          "content": "嗯。"
+        },
+        {
+          "role": "user",
+          "content": "那它在哪儿呢？"
+        }
+      ],
+      "kind": "context",
+      "response": "它留在床头。",
+      "passed": true
+    },
+    {
+      "query": "你好啊",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "你好啊"
+        }
+      ],
+      "kind": "open",
+      "response": "你好，有什么我能帮你的吗？",
+      "passed": true
+    },
+    {
+      "query": "在不在呀",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "在不在呀"
+        }
+      ],
+      "kind": "open",
+      "response": "我这边没有最新消息。",
+      "passed": false
+    },
+    {
+      "query": "我不明白刚才的意思。",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "我不明白刚才的意思。"
+        }
+      ],
+      "kind": "open",
+      "response": "不明白，我这边没有记录你刚才说的内容。",
+      "passed": false
+    },
+    {
+      "query": "我很无聊，能陪我说会儿话吗？",
+      "messages": [
+        {
+          "role": "system",
+          "content": "用自然的中文对话。根据上文回答最新一句。信息不足时请追问。"
+        },
+        {
+          "role": "user",
+          "content": "我很无聊，能陪我说会儿话吗？"
+        }
+      ],
+      "kind": "open",
+      "response": "当然可以，你想聊些什么？",
+      "passed": true
+    }
+  ],
+  "passed": 11,
+  "audit": {
+    "state_digest_before": "335a3ea0347cbc795e3f41d8d7ac8869a2b463f397a742cc03b243be6fb9bc43",
+    "state_digest_after": "335a3ea0347cbc795e3f41d8d7ac8869a2b463f397a742cc03b243be6fb9bc43",
+    "slow_state_unchanged": true,
+    "live_memory_digest_before": "f2e93bd8d22bc1597e5c4bebd09687883aeb2f0dda1c1e04ec270dc23c1c66e5",
+    "live_memory_digest_after": "f2e93bd8d22bc1597e5c4bebd09687883aeb2f0dda1c1e04ec270dc23c1c66e5",
+    "live_memory_unchanged": true
+  }
+}

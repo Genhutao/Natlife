@@ -1,5 +1,7 @@
 # Galaxy v0.1 验证报告
 
+> [新版网页说明与复测](WEB_LIFE.md) · [打开本机聊天](http://127.0.0.1:18082/)。网页已接入分层记忆、空闲整理、个人技能、习惯、并行生成、日常对话和戏剧角色。109 项测试通过，四分支 API 的 24 项发布检查仍通过。下文保留各阶段的对照记录。
+
 > 更新后的[自定义角色](PERSONA_ACCEPTANCE.md)使用第四个适配器 roles36。[网页入口](http://127.0.0.1:18082/)支持角色延续、切换及退出。完整回归见 [role_upgrade](natlife/results/release_role_upgrade.json)。100 项测试和 24 项本地检查通过。此前三分支数据保留作对照。
 
 2026-12-20 ｜ [运行与训练命令](GALAXY_RUN.md) · [默认组合逐题输出](natlife/results/release_final36.json) · [验收程序](natlife/verify_release.py)
