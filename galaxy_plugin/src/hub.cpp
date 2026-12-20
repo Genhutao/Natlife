@@ -66,11 +66,11 @@ PersonHub::PersonHub(Config cfg)
       upstream_(cfg_.upstream_configured()
                     ? std::make_unique<OpenAICompatProvider>(cfg_.upstream_base_url, cfg_.upstream_api_key,
                                                              cfg_.upstream_model, cfg_.upstream_timeout,
-                                                             cfg_.upstream_temperature, cfg_.upstream_max_tokens)
+                                                             cfg_.upstream_temperature, cfg_.upstream_max_tokens, true)
                     : nullptr),
       local_provider_(cfg_.local_enabled && !cfg_.local_base_url.empty()
                           ? std::make_unique<OpenAICompatProvider>(cfg_.local_base_url, cfg_.local_api_key,
-                                                                   cfg_.local_model, cfg_.local_timeout, 0.0, 320)
+                                                                   cfg_.local_model, cfg_.local_timeout, 0.0, 320, true)
                           : nullptr),
       router_(cfg_, mock_, upstream_.get(), local_provider_.get()),
       worker_(cfg_, db_, local_provider_.get()) {

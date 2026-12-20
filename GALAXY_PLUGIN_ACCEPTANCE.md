@@ -25,7 +25,7 @@
 | C++ 内置自测（12 组） | `galaxy_plugin/build/galaxy_person.exe --selftest` | **ALL PASSED**（cues/parser/prompt/persona/memory/world/mock/scripted/DSH/local worker/**L4 gate**/budget） |
 | 插件 HTTP/API 回归 | `python -m pytest tests/test_galaxy_plugin.py -q` | **76 passed, 0 failed**（48.37s；含 UI 契约、L4 gate 接口 smoke、上游/本地 mock、并发等） |
 | L4 门控专项 | `python -m pytest tests/test_l4_gate.py -q` | **4 passed**（渐开/低高功耗/话题切换/绑定/线索热度/预览只读/接口重置/cook-after-put） |
-| 全仓回归 | `python -m pytest tests -q --disable-warnings` | **241 passed, 2 skipped, 197 subtests passed**（90.51s；含旧路径、插件、其他并行工作未提交测试；无失败） |
+| 全仓回归 | `python -m pytest tests -q --disable-warnings` | **258 passed, 2 skipped, 197 subtests passed**（95.79s；含旧路径、插件、其他并行工作未提交测试；无失败） |
 | DSH 插件 mock | `node --test tests/test_dsh_plugin.mjs` | **21 passed, 0 failed**（~3.3s，多次复跑）；`node --check` 通过 |
 | Web 面板（Playwright headless Chromium） | 见 §3 | 12 导航项、L4 卡/对话回执/事件抽屉/世界动作/聊天/9 组人格/响应式 1280×800 均通过；0 页面错误、0 console error |
 | DSH 实装/实跑 | 见 §4 | 已安装 applied；autoStart 成功；pre-step/observe 实跑；面板视觉因 Web 鉴权未能截图（见 §6） |
@@ -64,9 +64,52 @@
 - 19 工具（含 `galaxy_l4_gate`、`galaxy_self_core`、`galaxy_timeline`、`galaxy_world_model`、`galaxy_ext_world`）；DSH 队友对最终后端实跑：L4 8/8、concept 13/13、client render 38/38；21 mock 测试覆盖工具/代理/pre-step/observe/autoStart/面板注册。
 - 备注：pre-step 采用 `autoStart:false`（避免每步阻塞）；首次打开面板/调用工具/安装激活时 autoStart。DSH 新后端已复制到 `dsh-galaxy-person/bin/galaxy_person.exe`（3,093,504 bytes，与 build 一致）。
 
-## 6. 未实测/限制（如实）
+## 6. 真实上游模型复核（`deepseek-v4.1-flash-eco` @ `https://amr-link.open-design.ai/v1`）
 
-- **真实上游/本地 LLM 的语义对话复核未做**：当前环境无 `GALAXY_UPSTREAM_API_KEY`，本地 Worker 端点（18081）未启用；因此多轮语义（否认/改口/指代/情绪/角色）只在 mock 契约与状态层验证（3 轮浏览器对话、L4 三幕、scripted 契约、pytest 76+4）。上游/本地 Worker 协议用本地 mock OpenAI 服务验证（含 Authorization、回退链、SSE、L4/记忆/校验/巩固/敏感/本地主生成）。需要真实 key/本地模型时按 README 配置即可，未把 mock 结果冒充真实模型成绩。
+用户提供了真实上游 base URL/key/model；key 仅通过进程环境变量传入（`GALAXY_UPSTREAM_API_KEY`），未写入仓库/日志/截图。真实调用（非 mock）结果如下。
+
+### 6.1 发现并修复的真实模型适配问题
+
+| 问题（首次真实调用暴露） | 修复 | 复测 |
+|---|---|---|
+| 推理模型 `reasoning_content` 吃掉 token 时 `content` 为空；旧逻辑会拿 reasoning 当回复 | 不再把 `reasoning_content` 当 content；空 content 按 `max_tokens`（默认 2048 → 4096）自动重试，仍空才报错回退；默认 `timeout=90s`、`max_tokens=2048` | 首次真实回复 5.2s 成功；`--selftest`/pytest 通过 |
+| 10 轮里 6 轮模型只回纯文本（`plain_text_fallback`），动作/记忆/引用/状态字段丢失 | 上游请求加 `response_format:{"type":"json_object"}`；网关不支持时（400/422 提及 response_format/json_object）自动去掉重试；纯文本仍保底为 `speech` | 复跑 10 轮 **0 次 plain_text_fallback**、0 warnings；动作/记忆/引用全部按契约返回 |
+| T4「把书放回书桌」模型输出 `put book container=desk`，世界报 `container not found: desk`，但回复说已放回 | `put/place` 到已知表面位置（desk/bed/room/kitchen/table/floor…）规范化为 move-to-location（`effects.location=desk, from_put=true`，observation「把书放到了书桌」）；真容器语义不变 | 复跑 T3 成功，world `book=desk`，failed=0 |
+| T2 动作已完成，回复却写“我去把书拿起来…拿起来之后我再跟你说一声”（将来时） | `actions` 提示词明确：本轮 actions 已在生成前执行，用已完成时态描述，不要写“我去/待会再告诉你”；失败如实说 | 复跑：“书我已经拿起来了，现在在我手上。刚才我做了两件事…” |
+| `/v1` 代理问“用一句话说明你现在是什么身份”被误判为角色扮演（“你是一/你现在是”命中） | `looks_roleplay` 先识别身份提问（你是什么身份/你现在是什么/你是谁/你叫什么/你是老师吗…）不进入角色扮演；强标记（扮演/角色扮演/口吻/你是一位…）优先；新增退出语（不用扮演了/退出角色/恢复正常…）自动清除角色并写 `role_cleared` | 复测：身份提问 `roleplay:false` 正常回答；扮演骑士 `roleplay:true`；角色退出 `roleplay:false, role:null`；`/v1` SSE 正常 `[DONE]` |
+| 真实对话到 T5/T7 出现 `prompt_truncated` | 默认 `prompt_max_chars` 7000 → 9000（仍可 env/config 覆盖）；预算测试仍用 900 显式验证截断 | 聚焦复跑 T1–T5 无 `prompt_truncated`、无 warnings |
+
+### 6.2 10 轮真实多轮语义复核（`thr_e82ba12253a8c86c`，全部经 `/api/chat` 真实上游）
+
+| 轮次 | 场景 | 实际结果（语义复核） | 判定 |
+|---|---|---|---|
+| T1 | 名字/偏好记忆 | “小林你好…乌龙茶、不太能吃辣”；记忆 5 条（含重复，见 §7）；attachment 小幅更新 | 通过（有重复记忆） |
+| T2 | 动作+自我状态 | take book executed；复跑回复“书我已经拿起来了…”；首跑“我去拿/待会再说”已修 | 通过 |
+| T3 | 否认+解释 | “没有，我只拿了书。手机还在书桌上，我没动它。”；无手机动作 | 通过 |
+| T4 | 改变主意 | “算了，把书放回书桌”；put→move 成功；world `book=desk`；回复“书我已经放回书桌上了” | 通过（首跑失败已修） |
+| T5 | 说话人/偏好回忆 | “你叫小林，喜欢喝乌龙茶，还说不太能吃辣”；citations 2 条均合法 | 通过 |
+| T6 | 情绪倾听 | 共情+不急着讲道理；记下星桥预算；L4 低功耗 | 通过（记忆 2 条重复） |
+| T7 | 话题持续/强度 | 高功耗 L4-open，L4 绑定 4、容量 7；引用 1 条合法；务实建议 | 通过 |
+| T8 | 话题切换 | 回低功耗、L4=0；诚实说查不到实时天气，不瞎猜；未强行引用记忆 | 通过 |
+| T9 | 角色切换 | 骑士口吻全程一致（“此桥由我守护…”）；`roleplay:true` | 通过 |
+| T10 | 退出角色 | “行，就这样正常说话…收起来了”；`roleplay:false, role:null`；无残留骑士腔 | 通过 |
+
+**聚焦复跑（5 轮，`thr_...`）**：T1 记名字/乌龙茶；T2 “书我已经拿起来了…”；T3 put book→desk 成功；T4 否认手机且知道书已放回（“手机一直留在书桌上没动过”）；T5 回忆+2 条合法引用；**5 轮全部 `warnings: []`、`fallback:false`、无 plain fallback**；world `book=desk, phone=desk`；self-state `failed: []`。
+
+**真实网页复核（Playwright 打开 `http://127.0.0.1:18095/`，真实上游，5 轮不同话题）**：聚会拒酒话术 → 朋友一直劝怎么办 → 改主意“直接说不舒服合适吗” → “记住下周三晚七点看牙医” → “我刚才说下周三要干嘛？”。回复连贯、改口/追问/回忆正确；T5 引用 2 条合法记忆；T3 引用 1 条；无 warnings；L4 回执可见，最终 `high_power, L4-open, L4 绑定 3`；截图 `docs/screenshots/15-real-web-chat.png`、`16-real-web-selfcore.png`。自动信号（warnings/fallback/citations/world）与人工语义阅读均通过。
+
+**真实代理/多平台入口**：`/v1/chat/completions` 非流式（身份提问 `roleplay:false`；扮演骑士 `roleplay:true`；usage 正常）、SSE 流式（chunk + `[DONE]`）、`/api/ingress/wechat`（真实回复“你好，从微信来的朋友，我是 Galaxy…”）均经真实上游成功。
+
+### 6.3 仍存在的真实模型小瑕疵（不阻塞）
+
+- **记忆重复**：T1 同时落库 local heuristic 3 条 + 模型 2 条（共 5 条，语义重叠）；T6 2 条；网页复核 T4/T5 出现“住：我下周三…”与“下周三…”近似重复。检索/引用正确，但记忆列表会显得冗余；后续可做跨来源语义去重（本次不改以免影响既有写入/去重测试）。
+- T4 首跑“屏幕还是待机状态”是模型对 phone `state.screen="home"` 的轻微润色，不构成事实冲突，但世界细节应以 `world` 段为准。
+- T1 单轮触发 attachment 0.515/0.506 的小幅变化（可塑性范围内）；情绪轮 T6/T7 模型未主动写 mood state_updates（未强制）。
+- `natlife.dialogue_chain` 属另一条 natlife 本地权重/训练链路（会改 `natlife/results/chain_current.json`），本次未运行；本插件用真实上游多轮 + 真实网页多轮完成同类语义复核，未把 mock 结果冒充真实模型。
+
+## 7. 未实测/限制（如实）
+
+- **本地 Worker 真实本地模型未测**：本机无已启动的本地 OpenAI 兼容端点（18081 未启用）；本地 Worker/本地主生成协议用 mock OpenAI 服务验证（含 Authorization、回退链、SSE、L4/记忆/校验/巩固/敏感/本地主生成）。真实上游已测（§6）；本地模型按 README 配置 `GALAXY_LOCAL_*` 即可。
 - **DSH 面板实时视觉未截图**：DSH Web GUI 需要 `dsh web` 打印的鉴权 URL；本会话只拿到 `http://127.0.0.1:61421`（401），未去提取/绕过凭据。已通过：安装 applied、日志 autoStart、实时 pre-step/observe、mock 测试 21/21、队友用真实后端+最小 hook 的 38/38 渲染 smoke、client 模块加载测试。用户打开 DSH 左侧栏「Galaxy 人格」即可看实际主题/图标/面板。
 - **不做重型 3D**：无内置 3D 渲染/物理/具身；只提供 `GET /api/world/model` 推演投影 + `POST /api/ext/world` 小接口（observation/state/action；action 支持内部执行或外部已执行上报）+ `GET /api/extensions`；已在 pytest/selftest 覆盖。外部 3D/具身/其他个体可据此接入扩展。
 - 世界模型是确定性分支投影，不是完整规划器/仿真器；预测永不直接改世界。
@@ -74,7 +117,7 @@
 - 本 DSH 会话沙箱禁止原生进程写工作区外（`%TEMP%`/`~/.galaxy-person` 报 Access denied）；测试/联调 home 放工作区（`.tmp/`、`tests/.tmp/`、`.galaxy-person`）；普通桌面环境默认 `~/.galaxy-person` 可用，不可写时代码自动回退 `<cwd>/.galaxy-person`。
 - 不宣称意识/主观体验/官方 R1；不训练主模型权重；不做激素/生理仿真；不新增通用安全/拒绝/许可门禁；长期角色/关系写人格需确认（core）并可审计/回滚；角色剧情动作仅模拟；敏感信息不入记忆；密钥只走 env/本机 config，不入库、不提交。
 
-## 7. 变更/提交范围
+## 8. 变更/提交范围
 
 本任务新增/修改：`galaxy_plugin/**`、`dsh-galaxy-person/**`、`tests/galaxy_test_servers.py`、`tests/test_galaxy_plugin.py`、`tests/test_l4_gate.py`、`tests/test_dsh_plugin.mjs`、`GALAXY_PLUGIN_ACCEPTANCE.md`、`.gitignore`、`UNIFIED_PERSON_ARCHITECTURE_PLAN.md`（v1.4 说明）。未提交/未改动其他并行工作文件（`natlife/` 等未提交改动保持原样）。
 

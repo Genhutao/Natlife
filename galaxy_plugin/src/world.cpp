@@ -169,6 +169,15 @@ WorldStore::Validation WorldStore::validate_action(const std::string& raw_intent
         if (cid.empty()) cid = trim(jstr(params, "container", ""));
         auto cont = get_container(cid);
         if (!cont) {
+            // "把书放回书桌/放床上" is a surface placement, not a container: treat
+            // put/place onto a known location as move-to-location.
+            for (const char* loc : {"desk", "bed", "room", "kitchen", "bedroom", "table", "floor", "sofa", "chair"}) {
+                if (cid == loc) {
+                    v.ok = true;
+                    v.clean = {{"intent", "move"}, {"target", target}, {"location", cid}, {"from_put", true}};
+                    return v;
+                }
+            }
             v.error = "container not found: " + cid;
             return v;
         }
@@ -283,6 +292,8 @@ json WorldStore::execute(const std::string& raw_intent, const std::string& raw_t
         return json{{"ok", false}, {"status", "failed"}, {"intent", intent}, {"target", target},
                     {"error", v.error}, {"effects", json::object()}};
     }
+    // put/place onto a surface was normalized to a move by validate_action.
+    if (jstr(v.clean, "intent", "") == "move" && (intent == "put" || intent == "place")) intent = "move";
     std::string now = now_iso();
     json effects = json::object();
     std::string observation;
@@ -343,7 +354,12 @@ json WorldStore::execute(const std::string& raw_intent, const std::string& raw_t
             db.exec("UPDATE world_objects SET location=?, version=version+1, updated_at=? WHERE id=?",
                     json::array({loc, now, target}));
             effects = {{"location", loc}};
-            observation = "把" + target + "移到了" + loc;
+            if (jbool(v.clean, "from_put", false)) effects["from_put"] = true;
+            auto obj = get_object(target);
+            auto locobj = get_object(loc);
+            std::string objname = obj ? obj->value("name", target) : target;
+            std::string locname = locobj ? locobj->value("name", loc) : loc;
+            observation = "把" + objname + (jbool(v.clean, "from_put", false) ? "放到了" : "移到了") + locname;
         } else if (intent == "use" || intent == "cook") {
             auto fridge = get_container("fridge");
             json inv = fridge ? fridge->value("inventory", json::array()) : json::array();

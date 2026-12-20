@@ -227,3 +227,12 @@ def test_cook_after_put_and_failed_put_do_not_mutate(server):
     assert again["ok"] is False and "cooking" in again["error"].lower()
     # failed cook recorded in ledger and self-state; world unchanged
     assert c.get("/api/actions/self-state")["failed"], "failed cook must be in self-state"
+    # "put back on the desk" is a surface placement, not a container: put -> move.
+    assert c.post("/api/world/act", json={"intent": "take", "target": "book"})["ok"] is True
+    placed = c.post("/api/world/act", json={"intent": "put", "target": "book", "params": {"container": "desk"}})
+    assert placed["ok"] is True, placed
+    assert placed["effects"]["location"] == "desk"
+    assert placed["effects"].get("from_put") is True
+    w = c.get("/api/world")
+    objs = {x["id"]: x for x in w["objects"]}
+    assert objs["book"]["location"] == "desk"

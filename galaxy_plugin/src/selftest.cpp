@@ -85,6 +85,14 @@ int run_selftest() {
             check(has_zhou, "quoted cue 老周 extracted");
             check(looks_roleplay("请扮演一个骑士"), "roleplay detection");
             check(!looks_roleplay("今天天气不错"), "non-roleplay detection");
+            check(looks_role_exit("好了，不用扮演了，恢复正常说话"), "role exit detection");
+            check(!looks_roleplay("好了，不用扮演了，恢复正常说话"), "role exit must not auto-detect roleplay");
+            check(!looks_role_exit("现在请扮演一个骑士"), "normal roleplay is not an exit");
+            check(!looks_roleplay("你现在是什么身份"), "identity question must not auto-enter roleplay");
+            check(!looks_roleplay("你叫什么名字"), "name question must not auto-enter roleplay");
+            check(!looks_roleplay("你是老师吗？"), "role-noun question must not auto-enter roleplay");
+            check(looks_roleplay("你是一位骑士"), "role assignment is roleplay");
+            check(looks_roleplay("用骑士的口吻说话"), "tone request is roleplay");
         });
 
         step("parser: contract, fenced, fallback, target normalization", [&]() {
@@ -521,6 +529,14 @@ int run_selftest() {
             // Low-power candidate is only a background influence (subconscious / care), never forced.
             auto lowc = gh.l4_gate_evaluate({{"thread_id", tid}, {"text", "嗯，随便聊聊吧"}});
             check(lowc["state"].value("l4_count", 0) == 0, "casual turn stays L4 closed");
+            // Role mask: "不用扮演了" exits the short-term role and returns to normal talk.
+            auto rt = gh.create_thread({{"title", "role exit"}});
+            std::string rtid = rt["thread"]["id"];
+            gh.set_role(rtid, {{"name", "骑士"}, {"detail", "守桥人"}});
+            auto rexit = gh.chat({{"text", "好了，不用扮演了，恢复正常说话。"}, {"thread_id", rtid}});
+            check(!jbool(rexit, "roleplay", true), "role exit turn is not roleplay");
+            check(rexit["role"].is_null(), "role exit returns null role");
+            check(!gh.thread_detail(rtid, 5)["active_role"].is_object(), "role exit clears active role");
             // Cook after putting fish into the pot (UI-reported flow) on a fresh world.
             auto cook_take = gh.world_act({{"intent", "take"}, {"target", "fridge_fish_01"}});
             check(jbool(cook_take, "ok", false), "take fish");
@@ -531,6 +547,15 @@ int run_selftest() {
             auto cook_again = gh.world_act({{"intent", "cook"}, {"target", "pot"}});
             check(!jbool(cook_again, "ok", true), "second cook fails while pot is already cooking");
             check(jstr(cook_again, "error", "").find("cooking") != std::string::npos, "already-cooking error");
+            // "put back on desk" (surface placement) is accepted as move-to-location.
+            auto take_book = gh.world_act({{"intent", "take"}, {"target", "book"}});
+            check(jbool(take_book, "ok", false), "take book");
+            auto put_desk = gh.world_act({{"intent", "put"}, {"target", "book"}, {"params", {{"container", "desk"}}}});
+            check(jbool(put_desk, "ok", false), "put book on desk succeeds as surface placement");
+            check(put_desk["effects"].value("location", "") == "desk", "book moves to desk");
+            check(jstr(put_desk, "observation", "").find("书桌") != std::string::npos, "put-to-desk observation uses desk name");
+            auto look_after = gh.world_act({{"intent", "look"}, {"target", "book"}});
+            check(jbool(look_after, "ok", false), "look after put-to-desk");
         });
 
         step("budget enforcement via hub context", [&]() {

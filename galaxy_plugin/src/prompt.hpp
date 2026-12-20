@@ -41,7 +41,7 @@ struct PromptInput {
     json thread_links = json::array();
     bool allow_cross_thread = false;
     std::string extra_system;
-    int max_chars = 7000;
+    int max_chars = 9000;
     int max_history_turns = 6;
     int max_history_chars = 1600;
     std::string provider;

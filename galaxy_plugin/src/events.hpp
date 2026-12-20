@@ -13,6 +13,8 @@ std::vector<std::string> extract_cues(const std::string& text,
                                       const std::vector<std::string>& provided = {},
                                       int limit = 16);
 bool looks_roleplay(const std::string& text);
+// Explicit "stop acting / back to normal" phrases (e.g. 不用扮演了/退出角色/做回你自己).
+bool looks_role_exit(const std::string& text);
 std::string event_category(const std::string& topic);
 
 struct ThreadRegistry {

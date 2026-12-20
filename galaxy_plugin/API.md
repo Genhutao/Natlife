@@ -109,6 +109,10 @@ if there is no fish in fridge/pot, or if the pot is already cooking (`pot is alr
 A successful cook sets `pot.state.cooking=true`, `fish.location="pot"`, and leaves pot inventory as-is
 (putting the fish in the pot adds it to `pot.inventory`). `take` of the fish clears pot contents/cooking.
 `predict_world_branches` mirrors these preconditions (no mutation).
+`put`/`place` onto a known **surface location** (`desk`, `bed`, `room`, `kitchen`, `table`, `floor`, `sofa`, `chair`)
+instead of a container is normalized to a move-to-location: e.g. `put book {container:"desk"}` (book held)
+succeeds with `effects:{location:"desk", from_put:true}` and `observation:"把书放到了书桌"`; a real container
+(`fridge`, `pot`) keeps container semantics; unknown container ids still fail with `container not found`.
 
 ### Outbox
 ```json
@@ -222,6 +226,10 @@ default (`auto|upstream|local|mock`).
 ```
 - `text` required (aliases `message`, `content`). If `thread_id` is absent, a new thread is created; if provided but missing, it is created with that id.
 - `roleplay` omitted → auto-detect from roleplay words or a non-empty role name. Explicit `false` disables. `role` omitted → reuse thread's active role; `role:null` or `{"clear":true}` clears it; string → `{name}`.
+  Auto-detection is guarded: identity questions ("你现在是什么身份/你叫什么名字/你是谁/你是老师吗？") do **not**
+  enter roleplay; role assignments ("你是一位骑士/我们来角色扮演/用骑士的口吻") do. Exit phrases
+  ("不用扮演了/退出角色/恢复正常/做回你自己") on a thread with an active role clear the role mask
+  (event `role_cleared`, reason `role_exit`) and return to normal talk even without `role:null`.
 - Output contract (model is asked to return JSON):
   `speech`, `actions`, `memory_writes`, `outbox`, `state_updates`, `citations`, `internal_notes`.
   Parser accepts direct JSON, fenced JSON, or a balanced JSON object; plain text falls back to
@@ -266,6 +274,15 @@ default (`auto|upstream|local|mock`).
   mock, with `provider.fallback:true`, `fallback_from`, and a warning. Explicit `provider:mock`
   never calls network. `provider:local` uses the local OpenAI-compatible endpoint for the main
   reply (optional local main generation) and falls back to mock with a warning if unavailable.
+- Reasoning models: `reasoning_content` is never used as `speech`/content. If upstream returns empty
+  `content` (e.g. reasoning consumed the token budget), the provider retries with a larger
+  `max_tokens` (up to 4096) and only then reports `upstream returned empty content ...`; the router
+  may fall back to local/mock with a warning. Defaults: upstream `timeout=90s`, `max_tokens=2048`
+  (override with `GALAXY_UPSTREAM_TIMEOUT` / `GALAXY_UPSTREAM_MAX_TOKENS`). For contract JSON the
+  OpenAI-compatible provider requests `response_format:{"type":"json_object"}`; gateways that reject
+  it (HTTP 400/422 mentioning response_format/json_object) are retried once without it, and plain-text
+  model output still falls back to `speech` (with `plain_text_fallback` warning) so the chat remains
+  usable. Verified against `https://amr-link.open-design.ai/v1` + `deepseek-v4.1-flash-eco`.
 - `GALAXY_MOCK_SCRIPT=/path/script.json` may hold a JSON array of strings or contract objects
   consumed in order by the mock provider (used by tests).
 

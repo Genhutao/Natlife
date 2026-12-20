@@ -14,9 +14,12 @@ struct Config {
     std::string upstream_base_url = "https://api.deepseek.com/v1";
     std::string upstream_api_key;
     std::string upstream_model = "deepseek-chat";
-    double upstream_timeout = 45.0;
+    double upstream_timeout = 90.0;
     double upstream_temperature = 0.3;
-    int upstream_max_tokens = 512;
+    // Reasoning models may spend tokens on reasoning_content before content;
+    // the provider retries empty-content responses up to 4096, but 2048 is a
+    // better default for contract JSON + reasoning.
+    int upstream_max_tokens = 2048;
 
     bool local_enabled = false;
     std::string local_base_url = "http://127.0.0.1:18081/v1";
@@ -35,7 +38,7 @@ struct Config {
     int max_history_chars = 1600;
     int memory_limit = 5;
     int action_limit = 6;
-    int prompt_max_chars = 7000;
+    int prompt_max_chars = 9000;
 
     bool auto_consolidate = true;
     bool strict_roleplay_isolation = true;

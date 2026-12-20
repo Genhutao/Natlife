@@ -54,7 +54,7 @@ private:
 class OpenAICompatProvider {
 public:
     OpenAICompatProvider(std::string base_url, std::string api_key, std::string model, double timeout = 45.0,
-                         double temperature = 0.3, int max_tokens = 512);
+                         double temperature = 0.3, int max_tokens = 512, bool json_mode = false);
     ProviderResult chat(const json& messages, int max_tokens = -1, double temperature = -1.0);
     std::string endpoint() const;
     const std::string& model() const { return model_; }
@@ -67,6 +67,7 @@ private:
     double timeout_;
     double temperature_;
     int max_tokens_;
+    bool json_mode_ = false;  // request response_format=json_object; auto-disabled on 400/422
 };
 
 struct ProviderPlan {

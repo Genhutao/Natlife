@@ -99,6 +99,8 @@ export GALAXY_UPSTREAM_MODEL=deepseek-chat
 
 无 key 时自动用确定性 mock（`MockProvider`）。`provider: "auto|upstream|local|mock"` 可按请求覆盖；失败按 local → mock 回退并写入 warnings/provider.fallback。
 
+**推理模型（如 `deepseek-v4.1-flash-eco`）**：上游可能把 token 先花在 `reasoning_content` 上，导致 `content` 为空。Provider 不会把 reasoning 当回复；遇到空 content 会按 `max_tokens`（默认 2048 → 4096）自动重试，仍为空才报错并回退。默认 `upstream_timeout=90s`、`upstream_max_tokens=2048`；慢模型可再调大 `GALAXY_UPSTREAM_TIMEOUT`/`GALAXY_UPSTREAM_MAX_TOKENS`。可用 `GALAXY_UPSTREAM_BASE_URL=https://amr-link.open-design.ai/v1`、`GALAXY_UPSTREAM_MODEL=deepseek-v4.1-flash-eco` 指向该服务。契约 JSON 会带 `response_format:{"type":"json_object"}`（网关拒绝时自动去掉重试）；已用该真实服务完成 10 轮多轮语义复核 + 5 轮真实网页复核（见 `GALAXY_PLUGIN_ACCEPTANCE.md` §6，key 仅走环境变量，不入库/不提交）。
+
 ### 本地 LLM Worker（可选，默认关闭）
 
 ```bash

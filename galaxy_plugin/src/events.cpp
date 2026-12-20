@@ -191,11 +191,41 @@ std::vector<std::string> extract_cues(const std::string& text, const std::vector
     return out;
 }
 
-bool looks_roleplay(const std::string& text) {
+bool looks_role_exit(const std::string& text) {
     static const std::vector<std::string> words = {
-        "扮演", "角色扮演", "你是一", "你现在是", "你叫", "假装", "演一下", "剧情", "反派", "骑士",
-        "小猫", "侦探", "护士", "老师", "面试官", "海盗", "厨师", "律师", "诗人", "管家", "主播", "游戏里"};
+        "不用扮演", "不要扮演", "别扮演", "停止扮演", "退出角色", "不演了", "不用演了", "别演了",
+        "结束角色", "解除角色", "恢复正常", "做回你自己", "做回自己", "不用角色扮演", "停止角色扮演"};
     for (const auto& w : words) {
+        if (text.find(w) != std::string::npos) return true;
+    }
+    return false;
+}
+
+bool looks_roleplay(const std::string& text) {
+    if (looks_role_exit(text)) return false;
+    // Strong explicit roleplay markers always count, even inside identity questions
+    // ("我们来角色扮演，你是骑士").
+    static const std::vector<std::string> strong = {
+        "扮演", "角色扮演", "假装", "演一下", "你来演", "你演", "你来当", "你当", "设定为", "设定成", "口吻"};
+    for (const auto& w : strong) {
+        if (text.find(w) != std::string::npos) return true;
+    }
+    // Identity questions must NOT auto-enter roleplay: "你现在是什么身份",
+    // "你叫什么名字", "你是谁", "你是 AI 吗" are ordinary questions.
+    static const std::vector<std::string> identity_q = {
+        "你是什么身份", "你现在是什么", "你现在是谁", "你是谁", "你是什么人", "你是什么", "你是做什么",
+        "你叫什么", "你是AI", "你是不是AI", "你是机器人", "你是不是机器人", "你是真人", "你是真人吗"};
+    for (const auto& q : identity_q) {
+        if (text.find(q) != std::string::npos) return false;
+    }
+    // "你是老师吗？" style questions are not roleplay assignments either.
+    if (text.find("你是") != std::string::npos &&
+        (text.find("吗") != std::string::npos || text.find("？") != std::string::npos || text.find("?") != std::string::npos)) {
+        return false;
+    }
+    // Role assignment forms: "你是一位骑士", "你现在是侦探", "你叫小明", "你作为诗人".
+    static const std::vector<std::string> assignment = {"你是一", "你现在是", "你叫", "你作为"};
+    for (const auto& w : assignment) {
         if (text.find(w) != std::string::npos) return true;
     }
     return false;

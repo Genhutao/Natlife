@@ -367,9 +367,9 @@ ProviderResult MockProvider::chat(const json& messages, int max_tokens, double t
 // ---------------------------------------------------------------------------
 
 OpenAICompatProvider::OpenAICompatProvider(std::string base_url, std::string api_key, std::string model,
-                                           double timeout, double temperature, int max_tokens)
+                                           double timeout, double temperature, int max_tokens, bool json_mode)
     : base_url_(std::move(base_url)), api_key_(std::move(api_key)), model_(std::move(model)),
-      timeout_(timeout), temperature_(temperature), max_tokens_(max_tokens) {
+      timeout_(timeout), temperature_(temperature), max_tokens_(max_tokens), json_mode_(json_mode) {
     while (!base_url_.empty() && base_url_.back() == '/') base_url_.pop_back();
 }
 
@@ -381,52 +381,86 @@ std::string OpenAICompatProvider::endpoint() const {
 
 ProviderResult OpenAICompatProvider::chat(const json& messages, int max_tokens, double temperature) {
     auto t0 = std::chrono::steady_clock::now();
-    json payload = {{"model", model_},
-                    {"messages", messages},
-                    {"temperature", temperature < 0 ? temperature_ : temperature},
-                    {"max_tokens", max_tokens > 0 ? max_tokens : max_tokens_},
-                    {"stream", false}};
+    // Reasoning models (e.g. deepseek-v4.1-flash-eco) may spend the whole token
+    // budget on reasoning_content and return no user-facing content. Never treat
+    // reasoning as speech; retry with a larger budget, then fail clearly so the
+    // router can fall back. Do not surface reasoning_content to the user.
+    int base_max = max_tokens > 0 ? max_tokens : max_tokens_;
+    std::vector<int> attempts;
+    attempts.push_back(base_max);
+    if (base_max < 2048) attempts.push_back(2048);
+    if (base_max < 4096) attempts.push_back(4096);
     std::map<std::string, std::string> headers = {{"Content-Type", "application/json"}, {"Accept", "application/json"}};
     if (!api_key_.empty()) headers["Authorization"] = "Bearer " + api_key_;
-    HttpResult hr = http_request("POST", endpoint(), jdump(payload), headers, timeout_);
-    if (!hr.error.empty()) throw ProviderError("upstream error: " + hr.error);
-    if (hr.status < 200 || hr.status >= 300) {
-        throw ProviderError("upstream HTTP " + std::to_string(hr.status) + ": " + utf8_truncate(hr.body, 300));
-    }
-    json data = jload(hr.body, json::object());
-    if (!data.is_object() || !data.contains("choices") || !data["choices"].is_array() || data["choices"].empty()) {
-        throw ProviderError("upstream returned invalid response: " + utf8_truncate(hr.body, 300));
-    }
-    const json& choice = data["choices"][0];
-    std::string text;
-    if (choice.is_object() && choice.contains("message") && choice["message"].is_object()) {
-        const json& msg = choice["message"];
-        if (msg.contains("content")) {
-            if (msg["content"].is_string()) text = msg["content"].get<std::string>();
-            else if (msg["content"].is_array()) {
-                for (const auto& part : msg["content"]) {
-                    if (part.is_object() && part.value("type", "") == "text" && part.contains("text") && part["text"].is_string()) {
-                        if (!text.empty()) text += "\n";
-                        text += part["text"].get<std::string>();
+
+    std::string last_err = "upstream returned empty content";
+    int used_max = base_max;
+    for (int ai = 0; ai < static_cast<int>(attempts.size()); ++ai) {
+        used_max = attempts[ai];
+        json payload = {{"model", model_},
+                        {"messages", messages},
+                        {"temperature", temperature < 0 ? temperature_ : temperature},
+                        {"max_tokens", used_max},
+                        {"stream", false}};
+        // Ask OpenAI-compatible servers for a JSON object when the caller expects
+        // the contract. Some gateways reject response_format; disable and retry.
+        if (json_mode_) payload["response_format"] = {{"type", "json_object"}};
+        HttpResult hr = http_request("POST", endpoint(), jdump(payload), headers, timeout_);
+        if (!hr.error.empty()) throw ProviderError("upstream error: " + hr.error);
+        if ((hr.status == 400 || hr.status == 422) && json_mode_ &&
+            (hr.body.find("response_format") != std::string::npos || hr.body.find("json_object") != std::string::npos)) {
+            json_mode_ = false;
+            --ai;
+            continue;
+        }
+        if (hr.status < 200 || hr.status >= 300) {
+            throw ProviderError("upstream HTTP " + std::to_string(hr.status) + ": " + utf8_truncate(hr.body, 300));
+        }
+        json data = jload(hr.body, json::object());
+        if (!data.is_object() || !data.contains("choices") || !data["choices"].is_array() || data["choices"].empty()) {
+            throw ProviderError("upstream returned invalid response: " + utf8_truncate(hr.body, 300));
+        }
+        const json& choice = data["choices"][0];
+        std::string text;
+        std::string finish_reason;
+        bool has_reasoning = false;
+        if (choice.is_object()) {
+            finish_reason = jstr(choice, "finish_reason", "");
+            if (choice.contains("message") && choice["message"].is_object()) {
+                const json& msg = choice["message"];
+                if (msg.contains("content")) {
+                    if (msg["content"].is_string()) text = msg["content"].get<std::string>();
+                    else if (msg["content"].is_array()) {
+                        for (const auto& part : msg["content"]) {
+                            if (part.is_object() && part.value("type", "") == "text" && part.contains("text") && part["text"].is_string()) {
+                                if (!text.empty()) text += "\n";
+                                text += part["text"].get<std::string>();
+                            }
+                        }
                     }
                 }
+                has_reasoning = msg.contains("reasoning_content") && msg["reasoning_content"].is_string() &&
+                                !trim(msg["reasoning_content"].get<std::string>()).empty();
             }
         }
-        if (trim(text).empty() && msg.contains("reasoning_content") && msg["reasoning_content"].is_string()) {
-            text = msg["reasoning_content"].get<std::string>();
+        text = trim(text);
+        if (!text.empty()) {
+            json usage = data.value("usage", json::object());
+            ProviderResult out;
+            out.text = text;
+            out.model = data.value("model", model_);
+            out.prompt_tokens = usage.value("prompt_tokens", 0);
+            out.completion_tokens = usage.value("completion_tokens", 0);
+            out.raw = {{"latency_ms", round4(ms_since(t0))}, {"max_tokens_used", used_max},
+                       {"reasoning_only", false}};
+            out.latency_ms = ms_since(t0);
+            return out;
         }
+        last_err = "upstream returned empty content (finish_reason=" + (finish_reason.empty() ? "?" : finish_reason) +
+                   ", reasoning_only=" + (has_reasoning ? "true" : "false") + ", max_tokens=" + std::to_string(used_max) + ")";
+        if (ai + 1 < attempts.size()) continue;
     }
-    text = trim(text);
-    if (text.empty()) throw ProviderError("upstream returned empty content");
-    json usage = data.value("usage", json::object());
-    ProviderResult out;
-    out.text = text;
-    out.model = data.value("model", model_);
-    out.prompt_tokens = usage.value("prompt_tokens", 0);
-    out.completion_tokens = usage.value("completion_tokens", 0);
-    out.raw = {{"latency_ms", round4(ms_since(t0))}};
-    out.latency_ms = ms_since(t0);
-    return out;
+    throw ProviderError(last_err + "; a reasoning model may need a larger max_tokens");
 }
 
 // ---------------------------------------------------------------------------

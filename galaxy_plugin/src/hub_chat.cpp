@@ -278,6 +278,7 @@ json PersonHub::context_impl_locked(const json& body, bool ensure_thread) {
     }
     json role = thread.is_object() ? thread.value("active_role", json(nullptr)) : json(nullptr);
     if (bhas(body, "role")) role = normalize_role_input(body["role"]);
+    if (!bhas(body, "role") && !bhas(body, "roleplay") && role.is_object() && looks_role_exit(text)) role = nullptr;
     bool roleplay = bhas(body, "roleplay")
                         ? jbool(body, "roleplay", false)
                         : (looks_roleplay(text) || (role.is_object() && !jstr(role, "name", "").empty()));
@@ -420,6 +421,18 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
             event_ids.push_back(ev["id"]);
         }
         role = nr;
+    }
+    // Explicit "stop acting / back to normal": leave the short-term role mask
+    // (without requiring the caller to send role:null) and return to surface talk.
+    if (!p.has_role && !p.has_roleplay && role.is_object() && !jstr(role, "name", "").empty() && looks_role_exit(p.text)) {
+        threads_.clear_role(tid);
+        EventInput re;
+        re.topic = "role_cleared";
+        re.producer = "hub";
+        re.thread_id = tid;
+        re.payload = {{"thread_id", tid}, {"reason", "role_exit"}};
+        event_ids.push_back(events_.append(re)["id"]);
+        role = nullptr;
     }
     bool roleplay = p.has_roleplay ? p.roleplay : (looks_roleplay(p.text) || (role.is_object() && !jstr(role, "name", "").empty()));
 
@@ -1187,6 +1200,16 @@ json PersonHub::dsh_prepare_impl_locked(const json& body) {
             event_ids.push_back(events_.append(re)["id"]);
         }
         role = nr;
+    }
+    if (!bhas(body, "role") && !bhas(body, "roleplay") && role.is_object() && !jstr(role, "name", "").empty() && looks_role_exit(text)) {
+        threads_.clear_role(thread_id);
+        EventInput re;
+        re.topic = "role_cleared";
+        re.producer = "hub";
+        re.thread_id = thread_id;
+        re.payload = {{"thread_id", thread_id}, {"reason", "role_exit"}};
+        event_ids.push_back(events_.append(re)["id"]);
+        role = nullptr;
     }
     bool roleplay = bhas(body, "roleplay")
                         ? jbool(body, "roleplay", false)
