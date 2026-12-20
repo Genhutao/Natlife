@@ -34,6 +34,9 @@ def unrolled_step(model, code, prev, state=None):
     """One batch-first step with the writer's original PyTorch i, f, g, o weights."""
     if prev.ndim != 2 or prev.size(1) != 1:
         raise ValueError("expected one previous token per row")
+    memory = code
+    if isinstance(memory, tuple):
+        code = memory[0]
     writer = model.writer
     x = torch.cat((model.lexemes(prev)[:, 0], code), dim=-1)
     if state is None:
@@ -52,7 +55,12 @@ def unrolled_step(model, code, prev, state=None):
         x = o.sigmoid() * c.tanh()
         hidden.append(x)
         cells.append(c)
-    return model.project(x[:, None]), (torch.stack(hidden), torch.stack(cells))
+    scores = (
+        model.project_context(x[:, None], *memory[1:])
+        if isinstance(memory, tuple)
+        else model.project(x[:, None])
+    )
+    return scores, (torch.stack(hidden), torch.stack(cells))
 
 
 @dataclass
@@ -68,12 +76,15 @@ def decode(step, code, limit=LIMIT, prefix=None):
     """Greedy rollout, or replay supplied CPU tokens to measure errors after divergence."""
     if not 1 <= limit <= LIMIT:
         raise ValueError("invalid token limit")
+    inputs = code
+    if isinstance(inputs, tuple):
+        code = inputs[0]
     prev = torch.full((len(code), 1), BOS, device=code.device)
     state = None
     tokens = [[] for _ in range(len(code))]
     logits, hidden, cells = [], [], []
     for t in range(limit):
-        scores, state = step(code, prev, state)
+        scores, state = step(inputs, prev, state)
         if any(x.device != code.device for x in (scores, *state)):
             raise RuntimeError("writer returned tensors on the wrong device")
         logits.append(scores[:, 0].cpu())
@@ -101,7 +112,14 @@ def compare(questions, cpu_code, cpu, gpu_code, step):
     cases = []
     for i, (question, a, b) in enumerate(zip(questions, cpu.tokens, gpu.tokens, strict=True)):
         n = len(a)
-        errors = {"max_code_error": (cpu_code[i] - gpu_code[i].cpu()).abs().max().item()}
+        if isinstance(cpu_code, tuple):
+            delta = max(
+                (a0[i].float() - b0[i].cpu().float()).abs().max().item()
+                for a0, b0 in zip(cpu_code, gpu_code, strict=True)
+            )
+        else:
+            delta = (cpu_code[i] - gpu_code[i].cpu()).abs().max().item()
+        errors = {"max_code_error": delta}
         for field, metric in (("logits", "logit"), ("hidden", "hidden"), ("cells", "cell")):
             ref, trial = getattr(cpu, field)[i, :n], getattr(aligned, field)[i, :n]
             errors[f"max_{metric}_error"] = (ref - trial).abs().max().item()
@@ -131,7 +149,12 @@ def evaluate(name):
 
     torch.set_num_threads(2)
     weights = (ROOT / "adapters" / f"{name}.pt").read_bytes()
-    model = load_program(io.BytesIO(weights))
+    if name in {"n1_composition", "n1_breadth"}:
+        from .compositional_code import load_contextual
+
+        model = load_contextual(io.BytesIO(weights))
+    else:
+        model = load_program(io.BytesIO(weights))
     cpu_code, _ = model.encode(*batch_text(PROBES))
     cpu = decode(model.write_tokens, cpu_code)
     device = dml.device(0)
@@ -142,7 +165,7 @@ def evaluate(name):
             raise RuntimeError("model parameters missing from DirectML")
         with patch.object(neural, "_apply_rope", rotation(model.attn_config.head_dim, device)):
             gpu_code, _ = model.encode(*batch_text(PROBES, device))
-        if gpu_code.device != device:
+        if any(x.device != device for x in (gpu_code if isinstance(gpu_code, tuple) else (gpu_code,))):
             raise RuntimeError("encoder output missing from DirectML")
         cases = compare(PROBES, cpu_code, cpu, gpu_code, partial(unrolled_step, model))
     report = dict(
@@ -168,5 +191,10 @@ def evaluate(name):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("name", nargs="?", choices=("n1_grounded", "n1_program"), default="n1_grounded")
+    parser.add_argument(
+        "name",
+        nargs="?",
+        choices=("n1_grounded", "n1_program", "n1_composition", "n1_breadth"),
+        default="n1_grounded",
+    )
     raise SystemExit(int(not evaluate(parser.parse_args().name)))

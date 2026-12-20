@@ -92,7 +92,7 @@ class ProgramN1(NatlifeModel):
         if not questions or limit < 1:
             raise ValueError("empty batch or limit")
         code, _ = self.encode(*batch_text(questions, self.tok_emb.weight.device))
-        next_id = torch.full((len(questions), 1), BOS, device=code.device)
+        next_id = torch.full((len(questions), 1), BOS, device=self.tok_emb.weight.device)
         state = None
         outputs = [[] for _ in questions]
         done = set()

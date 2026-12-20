@@ -19,7 +19,12 @@ def audit(name, seed=1729):
     checksum = digest(weights)
     if checksum != report["sha256"]:
         raise ValueError("weights differ from final training report")
-    model = load_program(weights)
+    if name in {"n1_composition", "n1_breadth"}:
+        from .compositional_code import load_contextual
+
+        model = load_contextual(weights)
+    else:
+        model = load_program(weights)
     # No solution, example or execution feedback is provided to the decoder.
     from . import code_challenge, code_oracles, unseen_challenge, wasm_judge
 
@@ -76,5 +81,5 @@ def audit(name, seed=1729):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("name", choices=("n1_program", "n1_grounded"))
+    parser.add_argument("name", choices=("n1_program", "n1_grounded", "n1_composition", "n1_breadth"))
     audit(**vars(parser.parse_args()))

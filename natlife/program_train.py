@@ -46,24 +46,68 @@ def split():
     return train, validation
 
 
-def train(steps=3600, bs=12, seed=38143, grounded=False, resume=False):
+def lesson_modules(breadth=False):
+    from . import sequence_curriculum, window_curriculum
+
+    modules = (sequence_curriculum, window_curriculum)
+    if breadth:
+        from . import graph_lessons, structured_lessons
+
+        modules += (graph_lessons, structured_lessons)
+    return modules
+
+
+def compositional_rows(breadth=False):
+    for mod in lesson_modules(breadth):
+        for q, p, family in mod.samples():
+            yield q, p, family
+
+
+def train(steps=3600, bs=12, seed=38143, grounded=False, resume=False, compose=False, breadth=False):
     torch.set_num_threads(4)
     torch.manual_seed(seed)
     rng = random.Random(seed)
+    compose = compose or breadth
     data, val = split()
+    families = {}
+    if compose:
+        grounded = True
+        for q, p, family in compositional_rows(breadth):
+            data.append((q, p))
+            families[p] = family
     words = vocabulary(p for q, p in data)
     lookup = {w: i for i, w in enumerate(words)}
-    model = ProgramN1(words)
+    if compose:
+        from .compositional_code import load_contextual, warm_start
+        from .program_model import load_program
+
+        parent = ROOT / "adapters" / ("n1_composition.pt" if breadth else "n1_grounded.pt")
+        model = warm_start((load_contextual if breadth else load_program)(parent), words)
+    else:
+        model = ProgramN1(words)
     sequences = [[BOS, *[lookup[w] for w in lex(p)], EOS] for q, p in data]
     sorted_ids = sorted(range(len(data)), key=lambda j: len(sequences[j]))
     name = "n1_grounded" if grounded else "n1_program"
+    if compose:
+        name = "n1_composition"
+    if breadth:
+        name = "n1_breadth"
     path = ROOT / "adapters" / (name + ".pt")
     groups = {p: i for i, p in enumerate(sorted({p for _, p in data}))}
-    objective = torch.nn.Linear(model.writer.hidden_size, len(groups)) if grounded else None
+    if compose:
+        names = sorted({families.get(p, p) for p in groups})
+        groups = {p: names.index(families.get(p, p)) for p in groups}
+    objective = (
+        torch.nn.Linear(model.writer.hidden_size, len(set(groups.values()))) if grounded else None
+    )
     params = list(model.parameters())
     if objective is not None:
         params += list(objective.parameters())
-    opt = torch.optim.AdamW(params, lr=0.0012 if grounded else 0.002, weight_decay=0.01)
+    opt = torch.optim.AdamW(
+        params,
+        lr=0.00072 if breadth else 0.00092 if compose else 0.0012 if grounded else 0.002,
+        weight_decay=0.01,
+    )
     lr = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps, 0.00018)
     report = dict(
         grounded=grounded,
@@ -80,6 +124,8 @@ def train(steps=3600, bs=12, seed=38143, grounded=False, resume=False):
         longest=max(map(len, sequences)),
         log=[],
     )
+    if compose:
+        report.update(parent_sha256=digest(parent), families=sorted(set(families.values())))
     print(report, flush=True)
     batches = []
     start = time.perf_counter()
@@ -110,9 +156,22 @@ def train(steps=3600, bs=12, seed=38143, grounded=False, resume=False):
             rng.shuffle(batches)
         indices = batches.pop()
         prompts = [data[j][0] for j in indices]
+        if compose:
+            prompts = [
+                rng.choice(
+                    (
+                        "",
+                        "",
+                        "请用 Python 3 实现函数 solve，按题目变量顺序传参，只输出完整代码。",
+                        "用Python写成solve。",
+                    )
+                )
+                + q
+                for q in prompts
+            ]
         q, l = batch_text(prompts)
         # Vary individual input characters. Targets and their boundaries stay complete.
-        q.masked_fill_((q >= 8) & (torch.rand(q.shape) < 0.075), 3)
+        q.masked_fill_((q >= 8) & (torch.rand(q.shape) < (0.018 if compose else 0.075)), 3)
         width = max(len(sequences[j]) for j in indices)
         y = torch.tensor([sequences[j] + [0] * (width - len(sequences[j])) for j in indices])
         opt.zero_grad(set_to_none=True)
@@ -175,4 +234,6 @@ if __name__ == "__main__":
     ap.add_argument("--steps", type=int, default=3600)
     ap.add_argument("--grounded", action="store_true")
     ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--compose", action="store_true")
+    ap.add_argument("--breadth", action="store_true")
     train(**vars(ap.parse_args()))

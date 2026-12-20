@@ -1,5 +1,44 @@
 # Galaxy 代码能力复核
 
+## 组合训练与独立任务
+
+N1 在两组独立高难算法题上仍为 **0/20**。这两组题已经看过结果，继续复测属于回归。另一个实验固定题型，留出条件、目标或运算的整组组合，检查在同一类程序里能否组合出没有见过的解法。不能用这个实验的通过率代替目标中的独立高难完成率。
+
+[解码器](natlife/compositional_code.py)在输出每个 Python 词元时，用四头注意力回读题目隐藏状态。训练时同时预测程序使用的词元集合和题型。训练器从早期题意监督权重继续扩展词表，不输入测试题解、执行反馈或测试用例。课程包括[窗口](natlife/window_curriculum.py)、[序列](natlife/sequence_curriculum.py)、[图和树](natlife/graph_lessons.py)以及[字符串和区间](natlife/structured_lessons.py)。训练程序与留出程序没有整份重合，但同一生成器的源代码有大量公共部分。
+
+| 指标 | 七类组合 | 十六类组合 |
+|---|---:|---:|
+| 训练表述 / 不同程序 | 1,592 / 394 | 2,744 / 682 |
+| 参数 / 可训练参数 | 3,086,794 / 3,064,394 | 3,103,182 / 3,080,782 |
+| 保留的旧练习问法逐字一致 | 97/106 | 97/106 |
+| 新组合四种表述逐字一致 | 256/288 | 558/576 |
+| 新组合预选一次提问通过全部小样例 | 64/72 | 139/144 |
+| 新组合逐个小样例 | 1,864/1,984 | 3,945/4,048 |
+| 两组独立高难题有可解析的 solve | 16/20 | 9/20 |
+| 两组独立高难题逐个小样例 | 62/1,373 | 42/1,373 |
+| 两组独立高难题整题通过 | 0/20 | 0/20 |
+| RX 5500 XT 和 CPU 逐词元一致 | 6/6 | 6/6 |
+
+同类组合的表述由固定种子提前选定，每题只提交一次，在隔离的 Pyodide 工作者中运行。另三种只核对字符串。训练和测试没有共享完整程序，十六类中 139 份通过小样例的输出也均未逐字复现训练程序。失败的 5 题包含网格扩散、字符串匹配和离线统计，2 份误用了完整旧解。尚未验证时间复杂度。独立题中可见参数表与数据结构来自不同题型的错误，说明仍缺乏陌生问题上的可靠规划和代码生成能力。
+
+[七类训练](natlife/results/train_n1_composition.json) · [组合判题](natlife/results/n1_composition_combinations.json) · [独立题](natlife/results/program_n1_composition.json) · [GPU](natlife/results/gpu_n1_composition.json)
+
+[十六类训练](natlife/results/train_n1_breadth.json) · [组合判题](natlife/results/n1_breadth_combinations.json) · [独立题](natlife/results/program_n1_breadth.json) · [GPU](natlife/results/gpu_n1_breadth.json)
+
+准备下方的 n1_grounded 父权重和本机判题环境。训练追加 `--resume` 可从同参数配置的断点恢复。训练数据摘要和词表长度不一致会停止恢复。组合判题按题写入临时文件，复跑时核对权重、种子和已生成的程序。
+
+```powershell
+python -m natlife.program_train --compose --steps 6500
+python -m natlife.program_train --breadth --steps 9800
+python -m natlife.program_eval n1_composition
+python -m natlife.program_eval n1_breadth
+python -m natlife.composition_eval n1_composition
+python -m natlife.composition_eval n1_breadth
+$env:PYTHONPATH="$PWD/.tools/torch241"
+python -m natlife.program_gpu n1_composition
+python -m natlife.program_gpu n1_breadth
+```
+
 ## 自研稀疏模型的两组新实验
 
 [训练代码](natlife/program_train.py)与[执行判题](natlife/program_eval.py)分离。新增 40 道手写练习共 240 个表述，合并旧训练文件并去重，保留 106 种完整程序。440 条训练，每种程序留一个问法单独验证。没有将原题或第二组盲题的题干、答案、样例或反馈交给解码器。原题已用于分析，第二组由另一位代理独立构建，训练完成后首次执行。复跑这些题只能当回归用。
