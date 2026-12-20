@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Galaxy · 本地对话</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%236353e6'/%3E%3Cpath d='M16 4 Q16 16 28 16 Q16 16 16 28 Q16 16 4 16 Q16 16 16 4' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:#20223a;--purple:#5945d9;--dim:#71758c;--line:#e2e3ee;--w:770px}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:radial-gradient(65% 72% at 48% 30%,#efedff92,transparent 90%),#fafbff}
+button,select,textarea,input{font:inherit;color:inherit}
+button,select,input{cursor:pointer}
+button{border:0;background:none;display:inline-flex;justify-content:center;align-items:center;gap:7px;transition:background .15s,color .15s;border-radius:12px}
+button:hover{color:var(--purple);background:#edeaff}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #8d7af8;outline-offset:3px}
+svg{flex:none;display:block}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+header{display:flex;align-items:center;padding:22px clamp(16px,3vw,55px);gap:12px;flex:none;position:relative;z-index:4}
+.brand{display:flex;gap:8px;align-items:center;font-weight:680;letter-spacing:-1px;font-size:23px}
+.ver{font-size:12px;font-weight:600;letter-spacing:.15px;color:#6554c7;background:#eae8fc;padding:3px 7px;border-radius:7px}
+.status{font-size:13px;color:#666d82;margin-left:auto;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.status:before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:#e49a44;box-shadow:0 0 0 4px #f8ecdc}
+.online:before{background:#28b782;box-shadow:0 0 0 4px #dcf6ed}
+#new{height:38px;background:#fff;border:1px solid var(--line);font-size:14px;padding:0 13px;margin-left:11px;box-shadow:0 2px 5px #28255b05}
+#new:hover{border-color:#bbb3fc}
+main{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+#history{overflow:auto;scrollbar-gutter:stable both-edges;min-height:0;flex:1;overscroll-behavior:contain}
+#feed,.dock{width:min(var(--w),calc(100% - 40px));margin:auto}
+#feed{padding:24px 0 16px}
+.dock{flex:none;padding:12px 0 max(20px,env(safe-area-inset-bottom));position:relative}
+body.empty main{justify-content:center;align-items:center;overflow:auto}
+.empty #history,body:not(.empty) #hero,body:not(.empty) #suggestions{display:none}
+.empty .dock{margin:0 auto;padding-top:30px;padding-bottom:clamp(30px,13vh,150px)}
+#hero{text-align:center;flex:none}
+.world{width:236px;height:138px;margin:0 auto 13px}
+h1{font-size:clamp(30px,3.1vw,42px);font-weight:600;letter-spacing:-1px;line-height:1.35;margin:0}
+h1 span{background:linear-gradient(108deg,#4352cf,#9551e8);background-clip:text;color:transparent;letter-spacing:-1.6px}
+#hero p{font-size:16px;color:var(--dim);margin:10px 0 0}
+#box{border:1px solid #dcdded;border-radius:24px;box-shadow:0 12px 40px #3c338411,0 3px 8px #33386606;background:#fff;padding:17px 16px 13px;transition:box-shadow .2s,border-color .2s}
+#box:focus-within{border-color:#b5abfb;box-shadow:0 9px 40px #5448b315,0 0 0 3px #8275eb0a}
+textarea{border:0;display:block;width:100%;resize:none;outline:none;line-height:1.65;font-size:16px;background:transparent;padding:0 5px;min-height:43px;max-height:min(24vh,186px)}
+.empty textarea{min-height:68px}
+textarea::placeholder{color:#99a0b6}
+.bar{display:flex;align-items:center;gap:8px;margin-top:10px;color:#646983;font-size:13px}
+.bar button{height:34px;padding:0 10px}
+#settings{background:#f3f2fd;color:#6254ba;border-radius:10px}
+#settings:hover{background:#eae7ff}
+#settings .i{width:16px}
+#send{width:42px;height:42px;background:var(--purple);color:#fff;margin-left:4px;border-radius:15px;box-shadow:0 3px 8px #5945d92b;flex:none}
+#send:hover{background:#4731bf}
+#send .i{width:23px;height:23px;stroke-width:2}
+#send:disabled{background:#9489e7;opacity:.8}
+#count{margin-left:auto;color:#81859b;font-variant-numeric:tabular-nums;font-size:12px}
+#suggestions{display:flex;justify-content:center;gap:10px;margin:22px 0 0;flex-wrap:wrap}
+#suggestions button{padding:10px 14px;background:#ffffffa8;font-size:14px;color:#555b73;border:1px solid var(--line);border-radius:22px}
+#suggestions button:hover{border-color:#b8b0f4;color:var(--purple)}
+#suggestions svg{color:#7865d6;width:17px;height:17px}
+#suggestions button:nth-child(2) svg{color:#de8560}
+#suggestions button:nth-child(3) svg{color:#349a96}
+footer{text-align:center;font-size:12px;color:#83889e;margin-top:13px}
+.empty footer{position:fixed;bottom:23px;left:0;right:0}
+article{margin:0 0 28px}
+.ask{margin:0 0 23px auto;width:fit-content;max-width:86%;padding:12px 18px;border-radius:20px 20px 5px;background:#e9e6ff;color:#312960}
+.ask,.answer{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.8}
+.reply{display:flex;align-items:flex-start;gap:13px}
+.avatar{width:30px;height:30px;flex:none}
+.right{flex:1;min-width:0}
+.actions{display:flex;align-items:center;gap:4px;color:#868ba1;font-size:12px;margin:8px 0 0 -6px}
+.actions button{height:28px;padding:0 7px;border-radius:8px}
+.actions .i{width:15px;height:15px}
+.meta{margin-left:5px}
+.wait:empty:after{content:"•••";color:#8878ed;display:inline-block;animation:pulse 1.3s ease infinite;letter-spacing:4px}
+@keyframes pulse{50%{opacity:.35}}
+.failed{color:#a74053;font-size:14px}
+dialog{border:1px solid #e1dff2;box-shadow:0 18px 80px #27234424;border-radius:24px;width:min(385px,92vw);padding:24px;color:inherit}
+dialog::backdrop{background:#23244436;backdrop-filter:blur(3px)}
+dialog h2{font-size:19px;display:flex;align-items:center;justify-content:space-between;margin:0 0 18px;letter-spacing:.3px}
+dialog label{display:flex;align-items:center;justify-content:space-between;margin:16px 0 6px;font-size:15px}
+dialog p{font-size:13px;color:var(--dim);line-height:1.7;margin:8px 0}
+dialog select{border:1px solid var(--line);background:#fafaff;padding:7px;border-radius:10px;min-width:105px;font-size:14px}
+dialog input{accent-color:var(--purple);width:100%}
+dialog .primary{margin-top:10px;background:var(--purple);color:white;padding:10px 15px;width:100%}
+[hidden]{display:none!important}
+@media(max-width:580px){
+header{gap:7px;padding:16px 14px}.brand{font-size:20px;gap:5px}.brand svg{width:29px}.ver{font-size:11px}.status{font-size:12px}
+#new{margin-left:5px;padding:0 9px;height:34px}#new span{display:none}
+.dock,#feed{width:calc(100% - 24px)}
+#box{border-radius:21px;padding:14px 12px 11px}
+.empty .dock{padding-top:22px;padding-bottom:8vh}
+.world{width:198px;height:115px}
+#suggestions{gap:7px;margin-top:18px}
+#suggestions button{font-size:13px;padding:8px 11px}
+#suggestions button:last-child{display:none}
+.bar{gap:3px}.bar button{padding:0 7px}
+footer{font-size:11px}#feed{padding:10px 0}
+}
+@media(max-height:650px){.world{display:none}.empty .dock{padding-bottom:15px}.empty footer{display:none}}
+@media(max-height:430px){.empty #hero,.empty #suggestions{display:none}.empty main{justify-content:flex-end}}
+</style>
+</head>
+<body class="empty">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="brandFill" x2="1" y2="1"><stop stop-color="#9183ff"/><stop offset="1" stop-color="#4831c8"/></linearGradient>
+<symbol id="logo" viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="url(#brandFill)"/><path fill="white" d="M16.5 5Q18 17 29 19Q18 20 16.5 31Q15 20 4.5 19Q15 17 16.5 5M26 5Q26 10 31 10Q26 11 26 16Q25 11 21 10Q25 10 26 5"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M10 3q1 8 9 9-8 1-9 9-1-8-8-9 7-1 8-9ZM19 2v6m-3-3h6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16q-1 0-1-2V6q0-3 3-3h8q2 0 2 1"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+</defs>
+</svg>
+<header><div class="brand"><svg width="34" height="34"><use href="#logo"/></svg>Galaxy</div><span class="ver">v0.1</span>
+<span class="status" id="status" role="status">连接中</span>
+<button id="new" aria-label="新对话" title="新对话"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><span>新对话</span></button></header>
+<main>
+<section id="hero">
+<svg class="world" viewBox="0 0 236 138" aria-hidden="true">
+<defs>
+<radialGradient id="planet" cx=".32" cy=".18" r=".84"><stop stop-color="#f8e1ff"/><stop offset=".38" stop-color="#c5b2ff"/><stop offset=".77" stop-color="#8974ed"/><stop offset="1" stop-color="#5843c6"/></radialGradient>
+<linearGradient id="ring" x2="1" y2=".4"><stop stop-color="#a79cf7"/><stop offset=".4" stop-color="#fff6ff"/><stop offset=".7" stop-color="#e7c3fe"/><stop offset="1" stop-color="#9079ee"/></linearGradient>
+<filter id="blur" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<ellipse cx="118" cy="121" rx="38" ry="4" fill="#8776ec" filter="url(#blur)" opacity=".3"/>
+<g transform="rotate(-21 118 68)">
+<ellipse cx="118" cy="68" rx="88" ry="17" fill="none" stroke="#aba0ee" stroke-width="5"/>
+<circle cx="118" cy="68" r="45" fill="url(#planet)"/>
+<path d="M30 68a88 17 0 0 0 176 0" fill="none" stroke="url(#ring)" stroke-width="6"/>
+<path d="M22 69a96 23 0 0 0 192 0" stroke="#b6a8ee" fill="none" stroke-width=".9"/>
+<circle cx="54" cy="85" r="4" fill="#f1b479"/>
+</g>
+<path d="M53 18Q54 29 65 30Q54 31 53 42Q52 31 41 30Q52 29 53 18M185 82Q186 91 195 92Q186 93 185 102Q184 93 175 92Q184 91 185 82" fill="#9684ed"/>
+<path d="M103 36Q104 46 114 47Q104 48 103 58Q102 48 92 47Q102 46 103 36" fill="white"/>
+<circle cx="168" cy="18" r="4" fill="#f1b67c"/><circle cx="23" cy="64" r="2" fill="#9180e8"/><circle cx="208" cy="74" r="2" fill="#a395f2"/><circle cx="79" cy="121" r="2.5" fill="#b3a4fd"/>
+</svg>
+<h1>你好，我是 <span>Galaxy</span></h1><p>今天想聊点什么？</p></section>
+<section id="history" aria-label="对话记录"><div id="feed" role="log"></div></section>
+<section class="dock">
+<div id="box">
+<textarea id="input" rows="1" aria-label="消息" placeholder="给 Galaxy 发消息…" maxlength="2000" autofocus></textarea>
+<div class="bar">
+<button id="settings" title="调整对话设置"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg><span id="context">最近 1 轮</span></button>
+<span id="count"></span>
+<button id="send" aria-label="发送" title="发送 (Enter)" disabled><svg class="i"><use href="#up"/></svg></button>
+</div></div>
+<div id="suggestions">
+<button data-text="你是谁？"><svg class="i"><use href="#spark"/></svg>认识一下</button>
+<button data-text="今天有点累，能陪我聊聊天吗？"><svg class="i" viewBox="0 0 24 24"><path d="M12 21 3 12C-2 4 8 0 12 7c4-7 14-3 9 5Z"/></svg>聊聊心情</button>
+<button data-text="请扮演一只调皮的小猫，和我打个招呼。"><svg class="i" viewBox="0 0 24 24"><path d="M3 11V4l6 3h6l6-3v10c0 9-18 9-18 0zM8 12v1m8-1v1m-5 3h2"/></svg>角色扮演</button>
+</div>
+<footer>仅在本机对话　·　Enter 发送，Shift + Enter 换行</footer>
+</section>
+</main>
+<dialog id="options"><form method="dialog">
+<h2>对话设置<button aria-label="关闭"><svg class="i" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></h2>
+<label>携带历史<select id="rounds"><option value="0">仅当前消息</option><option value="1" selected>最近 1 轮</option><option value="2">最近 2 轮</option><option value="4">最近 4 轮</option><option value="6">最近 6 轮</option></select></label>
+<p>每轮包含一次提问和回复。最多带入 1,200 个历史字符，超出时优先保留最近的完整轮次。</p>
+<label>回复上限<select id="limit"><option>64</option><option selected>128</option><option>256</option><option>512</option></select></label>
+<p>单位为 token。达到上限后会停止生成。</p>
+<label for="temp">温度<output id="tempValue">0.0</output></label><input type="range" min="0" max="1" step="0.1" id="temp" value="0">
+<p>越低越稳定，越高越有变化。当前对话只保存在此标签页中。</p>
+<button class="primary">完成</button>
+</form></dialog>
+<script>
+const $ = id => document.getElementById(id);
+const input = $('input'), send = $('send'), feed = $('feed'), historyBox = $('history');
+let turns = [], active = null, follow = true;
+const storage = 'galaxy-tab-v1';
+function save(){
+  try {sessionStorage.setItem(storage,JSON.stringify({turns,rounds:$('rounds').value,limit:$('limit').value,temp:$('temp').value}))} catch {}
+}
+function controls(){
+  $('context').textContent=$('rounds').selectedOptions[0].textContent;
+  $('tempValue').value=Number($('temp').value).toFixed(1);
+  input.style.height='auto';
+  input.style.height=input.scrollHeight+'px';
+  $('count').textContent=input.value.length ? input.value.length+' / 2000' : '';
+  send.disabled=!active && !input.value.trim();
+  send.querySelector('use').setAttribute('href',active?'#stop':'#up');
+  send.title=active?'停止生成':'发送 (Enter)';
+  send.setAttribute('aria-label',active?'停止生成':'发送');
+  $('new').disabled=!!active;
+}
+function bottom(){
+  if(follow) historyBox.scrollTop=historyBox.scrollHeight;
+}
+historyBox.addEventListener('scroll',()=>{follow=historyBox.scrollHeight-historyBox.scrollTop-historyBox.clientHeight<70});
+function render(t){
+  document.body.classList.remove('empty');
+  const node=document.createElement('article');
+  node.innerHTML='<div class="ask"></div><div class="reply"><svg class="avatar"><use href="#logo"/></svg><div class="right"><div class="answer wait"></div><div class="actions" hidden><button title="复制回答" aria-label="复制回答"><svg class="i"><use href="#copy"/></svg></button><button title="重新生成" aria-label="重新生成"><svg class="i"><use href="#refresh"/></svg></button><span class="meta"></span></div></div></div>';
+  node.querySelector('.ask').textContent=t.user;
+  const answer=node.querySelector('.answer'), actions=node.querySelector('.actions'), meta=node.querySelector('.meta');
+  const [copy,retry]=actions.querySelectorAll('button');
+  copy.onclick=async()=>{
+    const old=copy.innerHTML;
+    try{await navigator.clipboard.writeText(t.assistant);copy.textContent='已复制'}
+    catch {copy.textContent='请手动复制'}
+    setTimeout(()=>copy.innerHTML=old,1300);
+  };
+  retry.onclick=()=>{
+    if(active || turns.at(-1)!==t)return;
+    turns.pop();node.remove();submit(t.user);
+  };
+  feed.append(node);
+  function finish(){
+    answer.classList.remove('wait');
+    answer.textContent=t.assistant||t.error||'这次没有生成内容，试试重新生成。';
+    answer.classList.toggle('failed',!t.assistant);
+    copy.hidden=!t.assistant;
+    actions.hidden=false;
+    const usage=t.usage ? '输入 '+t.usage.prompt_tokens+' · 输出 '+t.usage.completion_tokens+' tokens' : '';
+    meta.textContent=[usage,t.note].filter(Boolean).join('　');
+    bottom();
+  }
+  return {answer,finish};
+}
+function retryControls(){
+  for(const btn of feed.querySelectorAll('[aria-label="重新生成"]'))btn.hidden=!!active||btn.closest('article')!==feed.lastElementChild;
+}
+function recent(){
+  let result=[],left=1200,n=Number($('rounds').value);
+  for(let i=turns.length-1;i>=0 && result.length<n;i--){
+    const t=turns[i];
+    if(!t.assistant||t.incomplete)continue;
+    left-=t.user.length+t.assistant.length;
+    if(left<0) break;
+    result.unshift({user:t.user,assistant:t.assistant});
+  }
+  return result;
+}
+async function submit(text){
+  if(active || !text)return;
+  const payload={text,history:recent(),limit:Number($('limit').value),temperature:Number($('temp').value)};
+  const t={user:text,assistant:'',incomplete:true};
+  turns.push(t);
+  const view=render(t);
+  active=new AbortController();
+  follow=true;controls();retryControls();bottom();
+  let done=false;
+  try {
+    const response=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json','X-Galaxy':'chat'},body:JSON.stringify(payload),signal:active.signal});
+    if(!response.ok){
+      const e=await response.json();
+      throw Error(typeof e.detail==='string'?e.detail:'请求异常，请检查对话设置。');
+    }
+    const reader=response.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buffer='';
+    while(!done){
+      const part=await reader.read();
+      if(part.done)break;
+      buffer+=part.value;
+      const lines=buffer.split('\n');
+      buffer=lines.pop();
+      for(const line of lines){
+        if(!line.startsWith('data:'))continue;
+        const data=line.slice(5).trim();
+        if(data==='[DONE]'){done=true;break}
+        const event=JSON.parse(data),choice=event.choices?.[0];
+        if(event.usage)t.usage=event.usage;
+        if(choice?.finish_reason==='length')t.note='已达回复上限';
+        if(choice?.delta?.content){
+          t.assistant+=choice.delta.content;
+          view.answer.textContent=t.assistant;
+          bottom();
+        }
+      }
+    }
+    if(!done)throw Error('连接中断，请重新生成。');
+    t.incomplete=false;
+  }catch(err){
+    const note=active.signal.aborted?'已停止生成':(err instanceof TypeError?'连接中断，请检查本机服务。':err.message);
+    if(t.assistant)t.note=note;else t.error=note;
+  }finally{
+    active=null;view.finish();save();retryControls();controls();
+  }
+}
+function sendText(){
+  if(active)return;
+  const text=input.value.trim();
+  if(!text)return;
+  input.value='';submit(text);input.focus();
+}
+send.onclick=()=>active?active.abort():sendText();
+input.oninput=controls;
+input.onkeydown=e=>{
+  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){
+    e.preventDefault();sendText();
+  }
+};
+$('new').onclick=()=>{
+  if(active)return;
+  feed.replaceChildren();turns=[];input.value='';
+  document.body.classList.add('empty');save();controls();input.focus();
+};
+$('settings').onclick=()=>$('options').showModal();
+$('options').onclose=()=>input.focus();
+for(const id of ['rounds','limit','temp'])$(id).oninput=()=>{controls();save()};
+for(const el of document.querySelectorAll('[data-text]'))el.onclick=()=>{
+  input.value=el.dataset.text;controls();input.focus();
+};
+async function check(){
+  let online=false;
+  try {online=(await (await fetch('/status',{cache:'no-store'})).json()).online} catch {}
+  $('status').classList.toggle('online',online);
+  $('status').textContent=online?'本机在线':'未连接';
+}
+try{
+  const state=JSON.parse(sessionStorage.getItem(storage));
+  if(state){
+    for(const id of ['rounds','limit','temp'])$(id).value=state[id];
+    turns=state.turns;
+    for(const t of turns){if(t.incomplete&&!t.assistant&&!t.error)t.error='上次生成中断';render(t).finish()}
+  }
+}catch{}
+controls();retryControls();bottom();check();setInterval(check,30000);
+</script>
+</body>
+</html>
