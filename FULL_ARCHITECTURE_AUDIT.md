@@ -1,5 +1,6 @@
 # 全量架构审计与一体化 AI 人格插件梳理
 
+> **定位修正（用户后续澄清）**：本审计中的“一体化 AI 插件”**面向已有模型 API 调用时的语言/提示词层**，不是部署/运行本地模型；本地 Adhara2/Galaxy 仅作为可选 provider、设计/数据/评测资产保留。目标架构以 [UNIFIED_PERSON_ARCHITECTURE_PLAN.md](UNIFIED_PERSON_ARCHITECTURE_PLAN.md) v1.1 为准；本审计的证据/差距仍有效。  
 > 审计时间：2026-12-20（Asia/Shanghai）  
 > 工作区：`I:\AI-new-Fram`；当前 HEAD：`d6d287f`（上一任务已由另一 agent 推进到 Galaxy 多分支/网页/记忆/学习阶段）  
 > 审计范围：当前仓库（Galaxy/Natlife）、用户上传的两张架构截图、Bilibili《4.0 心智架构公开白皮书》、`C:\Users\PC\Downloads\kbmem-20261129.tar.gz`。  
