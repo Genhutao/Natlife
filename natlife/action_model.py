@@ -80,7 +80,7 @@ class Agency(nn.Module):
             values.append(h)
         return torch.stack(values, 1)
 
-    def forward(self, ids, ablate=""):
+    def forward(self, ids, ablate="", calibration=None):
         if ablate not in ("", "focus", "concept", "both", "affect", "single"):
             raise ValueError("unknown ablation")
         b, t, _ = ids.shape
@@ -88,7 +88,10 @@ class Agency(nn.Module):
             fields = list(ids.unbind(2))
             fields[list(INPUTS).index("mood")] = torch.zeros_like(fields[0])
             ids = torch.stack(fields, -1)
-        x = self.embed(self.represent(ids))
+        features = self.represent(ids)
+        if calibration is not None:
+            features = calibration(ids, features)
+        x = self.embed(features)
         hidden = torch.zeros_like(x) if ablate in ("focus", "both") else self.run_focus(x)
         context = F.silu(self.context(torch.cat([x, hidden], -1)))
 

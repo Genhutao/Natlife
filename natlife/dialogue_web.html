@@ -97,6 +97,11 @@ input[type=checkbox]:checked::after{transform:translateX(16px)}
 .bubble.extra .avatar{background:#206f64}
 .bubble.extra small{color:#32695f}
 #worldstate{margin-top:9px;color:#285c54;line-height:1.6}
+#learning{border-top:1px solid #deebe8;padding-top:10px;margin-top:11px;font-size:13px}
+#learning label{margin-top:10px;gap:10px}
+#forget{border:0;background:transparent;color:#427269;font-size:12px;padding:3px 0}
+#learned{font-weight:600;color:#245749}
+#learnt{font-size:12px}
 #world h2{display:flex;align-items:center;gap:7px}
 #world h2:before{content:'';width:7px;height:7px;background:#399481;border-radius:9px}
 #world{background:linear-gradient(144deg,#f2fbf9,#fff 50%)}
@@ -172,6 +177,11 @@ textarea{font-size:16px}
   <select id="exercise" aria-label="模拟任务"></select>
   <div class="actions"><button id="run">开始模拟</button><button id="stop" disabled>结束</button></div>
   <p class="guide" id="worldstate" role="status">尚未开始</p>
+  <div id="learning">
+   <div class="row"><span id="learned">设备经验</span><button id="forget" disabled>清除经验</button></div>
+   <p class="guide" id="learnt" role="status">试几次失准的电量表，观察 N1 会不会改为先检查。</p>
+   <label>在此浏览器保留设备参数<input id="keepgauge" type="checkbox" role="switch"></label>
+  </div>
  </div>
  <div class="card" id="coach" hidden>
   <div class="row"><h2>纠正理解</h2><small id="parameters"></small></div>
@@ -208,6 +218,37 @@ const feelings={neutral:'平静或未知',lonely:'孤单',sad:'难过',angry:'�
 const roles={none:'N1',cat:'小猫',knight:'骑士',named:'自定义角色',villain:'反派'};
 const reads={actor:'角色',affect:'心情',episode:'经历',work:'任务',focus:'近期话题',question:'先前问题',request:'当前请求'};
 let initiative=false,running=false;
+const gaugeKey='n1.gauge.v1';
+let calibration={};
+function rememberGauge(){
+ try{
+   if($('keepgauge').checked)localStorage.setItem(gaugeKey,JSON.stringify(calibration));
+   else localStorage.removeItem(gaugeKey);
+ }catch{txt('alert','浏览器未允许本地保存，设备经验只在当前会话有效。');$('keepgauge').checked=false}
+}
+function showGauge(state,lesson){
+ calibration=state;
+ const count=Object.keys(state).length;
+ $('forget').disabled=running||!online||!count;
+ txt('learned','设备经验 · '+count+' 个参数');
+ if(!count)txt('learnt','试几次失准的电量表，观察 N1 会不会改为先检查。');
+ else if(lesson){
+  const source=lesson.observed==='receipt'?'启动回执':'实测电量';
+  txt('learnt',source+(lesson.matches?'与读数相符':'与读数不符')+'，读数可信度 '+Math.round(lesson.before*100)+'% → '+Math.round(lesson.after*100)+'% · 已更新 '+lesson.updates+' 次');
+ }else txt('learnt','已载入设备参数。学习只根据模拟回执与检查结果，不保存对话。');
+}
+function restoreGauge(){
+ showGauge({});
+ try{
+  const raw=localStorage.getItem(gaugeKey);
+  $('keepgauge').checked=raw!==null;
+  if(raw!==null){
+    const restored=JSON.parse(raw);
+    if(!restored||typeof restored!=='object'||Array.isArray(restored)||raw.length>1024)throw Error();
+    send('calibrate',{calibration:restored});
+  }
+ }catch{ $('keepgauge').checked=false;txt('alert','未读取本地设备经验。') }
+}
 const modes={wait:"等待",think:"继续想",act:"行动",both:"边想边做"};
 const deviceAction={none:"观察",start:"尝试启动",inspect:"核对记录",refill:"补电"};
 const deviceStatus={none:"等待目标",planned:"计划中",unknown:"结果未知",success:"已成功",failure:"未成功",conflict:"记录冲突"};
@@ -227,6 +268,7 @@ const txt=(id,s)=>$(id).textContent=s;
 function worldStatus(active,caption){
  running=active;$('stop').disabled=!online||!active;$('run').disabled=!online||active;
  $('exercise').disabled=active;if(caption)txt('worldstate',caption);
+ $('forget').disabled=!online||active||!Object.keys(calibration).length;
  $('tick').disabled=!online||(!turn&&!active);
 }
 function clear(){
@@ -277,7 +319,8 @@ function receive(r){
    options=r.options;
    $('intent').replaceChildren(...Object.entries(options||{}).map(([k,v])=>new Option(v,k)));
  }
- if(r.type==='ready'||r.type==='reset'){clear();status(true);return}
+ if(r.type==='ready'||r.type==='reset'){clear();status(true);if(initiative)restoreGauge();return}
+ if(r.type==='calibration'){showGauge(r.calibration);rememberGauge();saved=null;coach(null);return}
  if(r.type==='exercise'){
    worldStatus(r.active,r.active?'已收到模拟任务':'本次模拟已结束');
    saved=null;coach(null);
@@ -320,6 +363,7 @@ function showState(r){
    const d=r.device,who=d.owner==='other'?'其他人':d.owner==='self'?'N1':'操作人待定';
    const info=[d.device,deviceAction[d.action],deviceStatus[d.status],who];
    if(d.parallel)info.push('并行复核');
+   if(d.lesson&&r.calibration){showGauge(r.calibration,d.lesson);rememberGauge()}
    txt('basis',info.join(' · '));worldStatus(!d.finished,'第 '+d.number+' 步 · '+info.join(' · '));
   }
  }
@@ -337,11 +381,13 @@ $('compose').onsubmit=e=>{e.preventDefault();if(online&&input.value.trim()){send
 $('advance').onsubmit=e=>{e.preventDefault();send('advance',{days:$('days').valueAsNumber})};
 $('run').onclick=()=>send('exercise',{exercise:$('exercise').value});
 $('stop').onclick=()=>send('stop');
+$('keepgauge').onchange=rememberGauge;
+$('forget').onclick=()=>send('calibrate',{calibration:{}});
 $('correct').onclick=()=>send('feedback',{intent:$('intent').value,turn});
 $('undo').onclick=()=>send('undo',{turn});
 $('tick').onclick=()=>send('tick');
 $('auto').onchange=()=>send('auto',{enabled:$('auto').checked});
-$('reset').onclick=()=>{if(!online){connect()}else if(!turn||confirm('清空本轮对话和记忆？'))send('reset')};
+$('reset').onclick=()=>{if(!online){connect()}else if(!turn||confirm($('keepgauge').checked?'清空本轮对话和记忆？已保存的设备参数会保留。':'清空本轮对话和记忆？'))send('reset')};
 window.addEventListener('pagehide',()=>socket.close());
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 clear();status(false);connect();

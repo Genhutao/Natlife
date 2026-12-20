@@ -26,12 +26,15 @@ CAPACITY = 12
 
 class Event(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid", str_strip_whitespace=True)
-    action: Literal["say", "advance", "reset", "auto", "tick", "feedback", "undo", "exercise", "stop"]
+    action: Literal[
+        "say", "advance", "reset", "auto", "tick", "feedback", "undo", "exercise", "stop", "calibrate"
+    ]
     text: str = Field(default="", max_length=94)
     days: int = Field(default=0, ge=0, le=365)
     enabled: bool | None = None
     intent: str = ""
     exercise: str = ""
+    calibration: dict[str, list[float | int]] | None = Field(default=None, max_length=8)
     turn: int = Field(default=0, ge=0)
 
     @model_validator(mode="after")
@@ -42,6 +45,8 @@ class Event(BaseModel):
             raise ValueError("auto setting missing or unexpected")
         if (self.action == "exercise") != bool(self.exercise):
             raise ValueError("exercise id missing or unexpected")
+        if (self.action == "calibrate") != (self.calibration is not None):
+            raise ValueError("calibration missing or unexpected")
         if self.action == "feedback":
             if self.intent not in OPTIONS:
                 raise ValueError("unknown intent")
@@ -206,6 +211,20 @@ def create_app(
                     day = date.today()
                     deadline = None
                     await ws.send_json(dict(type="reset", day=str(day), auto=auto))
+                    continue
+                if item.action == "calibrate":
+                    if not proactive or c.simulation is not None:
+                        await ws.send_json(dict(type="error", message="请在模拟结束后再切换设备经验。"))
+                        continue
+                    from .gauge_memory import GaugeMemory
+
+                    try:
+                        c.gauges = GaugeMemory.restore(item.calibration)
+                    except ValueError:
+                        await ws.send_json(dict(type="error", message="设备经验格式不正确，未加载。"))
+                        continue
+                    c.undo = c.latest = None
+                    await ws.send_json(dict(type="calibration", calibration=c.gauges.snapshot()))
                     continue
                 if item.action in ("exercise", "stop"):
                     if not proactive or (item.action == "exercise" and item.exercise not in exercises):

@@ -10,6 +10,7 @@ from torch.nn import functional as F
 
 from .dialogue_state import MOODS, ROLES, SIGNALS, TRACKS
 from .dialogue_voice import VARIANTS, DialogueVoice
+from .gauge_memory import GaugeMemory
 from .initiative_model import (
     EXTRA,
     MODES,
@@ -89,6 +90,7 @@ class InitiatedConversation(Conversation):
         self.sequence = 0
         self.story_variant = -1
         self.simulation = None
+        self.gauges = GaugeMemory()
         self.pending_voice = None
         self.preview = None
 
@@ -121,6 +123,7 @@ class InitiatedConversation(Conversation):
 
     def branch(self):
         other = super().branch()
+        other.gauges = GaugeMemory.restore(self.gauges.snapshot())
         if self.simulation is not None:
             other.simulation = self.simulation.branch()
         return other
@@ -154,7 +157,11 @@ class InitiatedConversation(Conversation):
         device = None
         event = None
         if act == "idle" and self.simulation is not None:
-            event = self.simulation.tick(self.system.agency)
+            event = self.simulation.tick(self.system.agency, self.gauges)
+            # A prior language-only correction cannot rewind a published action or its lesson.
+            self.latest = self.undo = None
+            out.update(can_feedback=False, can_undo=False)
+            out["calibration"] = self.gauges.snapshot()
             work = event["report"]
             work_mode = event["mode"]
             device = event["device"]
