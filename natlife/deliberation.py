@@ -203,6 +203,14 @@ def describe(before, after, text, day, out):
     )
     summary = ""
     op = out.get("operation") or {}
+    if out.get("style") == "participants":
+        relation = "传话的起点、经手人和收话人" if op["family"] == "relay" else "谁来教、谁来学"
+        if op["known"]:
+            summary = f"我按这段对话里的说话方向，核对了{relation}。"
+        else:
+            summary = f"还缺少足够的线索来确定{relation}。"
+        if op["edit"] in ("join", "invert", "edit"):
+            checks.append("用这一轮的补充更新了短时人物关系。")
     if out.get("style") == "verbatim":
         count = op["count"]
         if op["operation"] == "span":

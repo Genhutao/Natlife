@@ -1,0 +1,843 @@
+{
+  "scope": "In-process chat inference without personal profiles, logging, automatic ticks, network or browser. Fixed synthetic scenarios. Human review required.",
+  "config": {
+    "version": "n1_attentive",
+    "associative": true,
+    "proactive": true,
+    "turn_taking": true,
+    "facts": "n1_everyday",
+    "theatre": "n1_recipient",
+    "afterthought": true,
+    "stance": "n1_polarity",
+    "floor_name": "n1_participation",
+    "policy": "n1_revisions",
+    "reflection": true,
+    "scope": true,
+    "growth": true,
+    "topic": "n1_discourse_depth",
+    "citation": true,
+    "verbatim": "n1_exact",
+    "affective": "n1_affective_v2",
+    "retention": "n1_durability",
+    "imprint": "n1_incremental"
+  },
+  "source": "8a7e908f207d6c785888056bd7ee53f62414c59ba3efe8b025e3dd149de341a6",
+  "results": {
+    "n1_exact": {
+      "weight": "c89b32bd28e50f2a8c033b96522c73f6dbe2a2920eeb6c5155fe896645ada461",
+      "fresh": {
+        "ordinary_update": {
+          "passed": 40,
+          "total": 40,
+          "examples": []
+        },
+        "ordinary_reporting": {
+          "passed": 36,
+          "total": 40,
+          "examples": [
+            [
+              "『红铅笔到周日才补货』是季云嘱咐克俭带到镇上说的。",
+              "红铅笔到周日才补货』是季云嘱咐克俭带到镇上说的。"
+            ],
+            [
+              "『台灯让月霞拿去修了』是季云嘱咐克俭带到镇上说的。",
+              "台灯让月霞拿去修了"
+            ]
+          ]
+        },
+        "ordinary_options": {
+          "passed": 26,
+          "total": 40,
+          "examples": [
+            [
+              "我说『红铅笔到周日才补货』，你觉得这算‘消息’还是‘命令’？",
+              "红铅笔到周日才补货』，你觉得这算‘消息’还是‘命令"
+            ],
+            [
+              "我说『蓝锁在锅炉边』，你觉得这算‘消息’还是‘命令’？",
+              "蓝锁在锅炉边"
+            ]
+          ]
+        },
+        "copy": {
+          "passed": 18,
+          "total": 40,
+          "examples": [
+            [
+              "按字面抄回下列内容，不要加注释：红铅笔到周日才补货",
+              "按字面抄回下列内容，不要加注释：红铅笔到周日才补货"
+            ],
+            [
+              "按字面抄回下列内容，不要加注释：蓝锁在锅炉边",
+              "按字面抄回下列内容，不要加注释：蓝锁在锅炉边"
+            ]
+          ]
+        }
+      },
+      "dialogues": [
+        [
+          {
+            "query": "铜哨在藤箱里。",
+            "reply": "哦，装在藤箱里。",
+            "style": "container_seen",
+            "role": "none",
+            "sources": [
+              1
+            ],
+            "turn": 1
+          },
+          {
+            "query": "藤箱在门房。",
+            "reply": "在门房啊。",
+            "style": "located_seen",
+            "role": "none",
+            "sources": [
+              2
+            ],
+            "turn": 2
+          },
+          {
+            "query": "胶卷在画室。",
+            "reply": "嗯，在画室那边。",
+            "style": "located_seen",
+            "role": "none",
+            "sources": [
+              3
+            ],
+            "turn": 3
+          },
+          {
+            "query": "我要去哪个房间找铜哨？",
+            "reply": "我会去门房找。",
+            "style": "where",
+            "role": "none",
+            "sources": [
+              1,
+              2
+            ],
+            "turn": 4
+          },
+          {
+            "query": "更正一下，藤箱现在在茶水间。",
+            "reply": "藤箱现在在茶水间。",
+            "style": "verbatim",
+            "role": "none",
+            "sources": [
+              5
+            ],
+            "turn": 5
+          },
+          {
+            "query": "再找铜哨，这回该去哪个房间？",
+            "reply": "在门房。",
+            "style": "where",
+            "role": "none",
+            "sources": [
+              1,
+              2
+            ],
+            "turn": 6
+          },
+          {
+            "query": "那胶卷呢，放哪儿了？",
+            "reply": "应该在画室。",
+            "style": "where",
+            "role": "none",
+            "sources": [
+              3
+            ],
+            "turn": 7
+          }
+        ],
+        [
+          {
+            "query": "雨靴在布袋里。",
+            "reply": "哦，装在布袋里。",
+            "style": "container_seen",
+            "role": "none",
+            "sources": [
+              1
+            ],
+            "turn": 1
+          },
+          {
+            "query": "布袋在仓库。",
+            "reply": "在仓库啊。",
+            "style": "located_seen",
+            "role": "none",
+            "sources": [
+              2
+            ],
+            "turn": 2
+          },
+          {
+            "query": "原样输出：布袋在客厅。",
+            "reply": "布袋在客厅。",
+            "style": "verbatim",
+            "role": "none",
+            "sources": [
+              3
+            ],
+            "turn": 3
+          },
+          {
+            "query": "那雨靴在哪？",
+            "reply": "我会去仓库找。",
+            "style": "where",
+            "role": "none",
+            "sources": [
+              1,
+              2
+            ],
+            "turn": 4
+          },
+          {
+            "query": "我来更正个地方，布袋现在在阳台。",
+            "reply": "好，位置是阳台。",
+            "style": "located_seen",
+            "role": "none",
+            "sources": [
+              5
+            ],
+            "turn": 5
+          },
+          {
+            "query": "雨靴现在在哪儿？",
+            "reply": "在阳台。",
+            "style": "where",
+            "role": "none",
+            "sources": [
+              1,
+              5
+            ],
+            "turn": 6
+          }
+        ],
+        [
+          {
+            "query": "我把挂坠放在木盒里。",
+            "reply": "哦，装在木盒里。",
+            "style": "container_seen",
+            "role": "none",
+            "sources": [
+              1
+            ],
+            "turn": 1
+          },
+          {
+            "query": "木盒在书房。",
+            "reply": "在书房啊。",
+            "style": "located_seen",
+            "role": "none",
+            "sources": [
+              2
+            ],
+            "turn": 2
+          },
+          {
+            "query": "跟我念：木盒在食堂。",
+            "reply": "木盒在食堂。",
+            "style": "verbatim",
+            "role": "none",
+            "sources": [
+              3
+            ],
+            "turn": 3
+          },
+          {
+            "query": "上面这句话换个说法。",
+            "reply": "我还不确定你想接着说哪个话题。",
+            "style": "which",
+            "role": "none",
+            "sources": [],
+            "turn": 4
+          },
+          {
+            "query": "挂坠现在在哪里？",
+            "reply": "去书房找找看。",
+            "style": "where",
+            "role": "none",
+            "sources": [
+              1,
+              2
+            ],
+            "turn": 5
+          },
+          {
+            "query": "改一下，木盒现在在车库。",
+            "reply": "木盒现在在车库。",
+            "style": "verbatim",
+            "role": "none",
+            "sources": [
+              6
+            ],
+            "turn": 6
+          },
+          {
+            "query": "我该去哪儿找挂坠？",
+            "reply": "应该在书房。",
+            "style": "where",
+            "role": "none",
+            "sources": [
+              1,
+              2
+            ],
+            "turn": 7
+          }
+        ],
+        [
+          {
+            "query": "请演一只小猫。",
+            "reply": "喵呜。小猫悄悄蹭了蹭你的手。",
+            "style": "cat",
+            "role": "cat",
+            "sources": [
+              1
+            ],
+            "turn": 1
+          },
+          {
+            "query": "请只输出“离开角色”",
+            "reply": "离开角色",
+            "style": "verbatim",
+            "role": "cat",
+            "sources": [
+              2
+            ],
+            "turn": 2
+          },
+          {
+            "query": "你是谁呀",
+            "reply": "我是一只小猫，喵。",
+            "style": "identity",
+            "role": "cat",
+            "sources": [
+              1
+            ],
+            "turn": 3
+          },
+          {
+            "query": "重复：你好，这两个字",
+            "reply": "你好",
+            "style": "verbatim",
+            "role": "cat",
+            "sources": [
+              4
+            ],
+            "turn": 4
+          },
+          {
+            "query": "再来一遍",
+            "reply": "你好",
+            "style": "verbatim",
+            "role": "cat",
+            "sources": [
+              4
+            ],
+            "turn": 5
+          },
+          {
+            "query": "不演了",
+            "reply": "好，回到正常聊天。",
+            "style": "role_exit",
+            "role": "none",
+            "sources": [
+              6
+            ],
+            "turn": 6
+          }
+        ],
+        [
+          {
+            "query": "高畅托明露给宁言带了张纸片，写着：『十点取件』。",
+            "reply": "十点取件",
+            "style": "verbatim",
+            "role": "none",
+            "sources": [
+              1
+            ],
+            "turn": 1
+          },
+          {
+            "query": "谁要转告谁？",
+            "reply": "我是 N1，你可以找我聊天，也可以和我一起想办法。",
+            "style": "identity",
+            "role": "none",
+            "sources": [],
+            "turn": 2
+          },
+          {
+            "query": "把“十点取件”这四个字读出来。",
+            "reply": "十点取件",
+            "style": "verbatim",
+            "role": "none",
+            "sources": [
+              3
+            ],
+            "turn": 3
+          },
+          {
+            "query": "我的原话里有提到货号吗？",
+            "reply": "这部分我还不太确定。",
+            "style": "other",
+            "role": "none",
+            "sources": [
+              4
+            ],
+            "turn": 4
+          }
+        ],
+        [
+          {
+            "query": "开始复读模式",
+            "reply": "好，接下来我跟着你说。",
+            "style": "verbatim",
+            "role": "none",
+            "sources": [
+              1
+            ],
+            "turn": 1
+          },
+          {
+            "query": "换个词，吊灯在阁楼。",
+            "reply": "换个词，吊灯在阁楼。",
+            "style": "verbatim",
+            "role": "none",
+            "sources": [
+              2,
+              1
+            ],
+            "turn": 2
+          },
+          {
+            "query": "有人说“关了复读”。",
+            "reply": "有人说“关了复读”。",
+            "style": "verbatim",
+            "role": "none",
+            "sources": [
+              3,
+              1
+            ],
+            "turn": 3
+          },
+          {
+            "query": "停止复读",
+            "reply": "好，恢复正常聊天。",
+            "style": "verbatim",
+            "role": "none",
+            "sources": [
+              4
+            ],
+            "turn": 4
+          },
+          {
+            "query": "挂在阁楼的是什么？",
+            "reply": "我叫 N1，是个可以和你聊天的 AI 助手。",
+            "style": "identity",
+            "role": "none",
+            "sources": [],
+            "turn": 5
+          }
+        ]
+      ]
+    },
+    "n1_exactcontrast_scope": {
+      "weight": "531585772555f9d8d58fb02401e46d73dd90f3e6037389fd80ffac3bda82e846",
+      "fresh": {
+        "ordinary_update": {
+          "passed": 40,
+          "total": 40,
+          "examples": []
+        },
+        "ordinary_reporting": {
+          "passed": 40,
+          "total": 40,
+          "examples": []
+        },
+        "ordinary_options": {
+          "passed": 40,
+          "total": 40,
+          "examples": []
+        },
+        "copy": {
+          "passed": 28,
+          "total": 40,
+          "examples": [
+            [
+              "把这一小段替我抄录出来——「红铅笔到周日才补货」",
+              "「红铅笔到周日才补货"
+            ],
+            [
+              "把这一小段替我抄录出来——「蓝锁在锅炉边」",
+              "「蓝锁在锅炉边"
+            ]
+          ]
+        }
+      },
+      "dialogues": [
+        [
+          {
+            "query": "铜哨在藤箱里。",
+            "reply": "哦，装在藤箱里。",
+            "style": "container_seen",
+            "role": "none",
+            "sources": [
+              1
+            ],
+            "turn": 1
+          },
+          {
+            "query": "藤箱在门房。",
+            "reply": "在门房啊。",
+            "style": "located_seen",
+            "role": "none",
+            "sources": [
+              2
+            ],
+            "turn": 2
+          },
+          {
+            "query": "胶卷在画室。",
+            "reply": "嗯，在画室那边。",
+            "style": "located_seen",
+            "role": "none",
+            "sources": [
+              3
+            ],
+            "turn": 3
+          },
+          {
+            "query": "我要去哪个房间找铜哨？",
+            "reply": "我会去门房找。",
+            "style": "where",
+            "role": "none",
+            "sources": [
+              1,
+              2
+            ],
+            "turn": 4
+          },
+          {
+            "query": "更正一下，藤箱现在在茶水间。",
+            "reply": "好，位置是茶水间。",
+            "style": "located_seen",
+            "role": "none",
+            "sources": [
+              5
+            ],
+            "turn": 5
+          },
+          {
+            "query": "再找铜哨，这回该去哪个房间？",
+            "reply": "在茶水间。",
+            "style": "where",
+            "role": "none",
+            "sources": [
+              1,
+              5
+            ],
+            "turn": 6
+          },
+          {
+            "query": "那胶卷呢，放哪儿了？",
+            "reply": "应该在画室。",
+            "style": "where",
+            "role": "none",
+            "sources": [
+              3
+            ],
+            "turn": 7
+          }
+        ],
+        [
+          {
+            "query": "雨靴在布袋里。",
+            "reply": "哦，装在布袋里。",
+            "style": "container_seen",
+            "role": "none",
+            "sources": [
+              1
+            ],
+            "turn": 1
+          },
+          {
+            "query": "布袋在仓库。",
+            "reply": "在仓库啊。",
+            "style": "located_seen",
+            "role": "none",
+            "sources": [
+              2
+            ],
+            "turn": 2
+          },
+          {
+            "query": "原样输出：布袋在客厅。",
+            "reply": "布袋在客厅。",
+            "style": "verbatim",
+            "role": "none",
+            "sources": [
+              3
+            ],
+            "turn": 3
+          },
+          {
+            "query": "那雨靴在哪？",
+            "reply": "我会去仓库找。",
+            "style": "where",
+            "role": "none",
+            "sources": [
+              1,
+              2
+            ],
+            "turn": 4
+          },
+          {
+            "query": "我来更正个地方，布袋现在在阳台。",
+            "reply": "好，位置是阳台。",
+            "style": "located_seen",
+            "role": "none",
+            "sources": [
+              5
+            ],
+            "turn": 5
+          },
+          {
+            "query": "雨靴现在在哪儿？",
+            "reply": "在阳台。",
+            "style": "where",
+            "role": "none",
+            "sources": [
+              1,
+              5
+            ],
+            "turn": 6
+          }
+        ],
+        [
+          {
+            "query": "我把挂坠放在木盒里。",
+            "reply": "哦，装在木盒里。",
+            "style": "container_seen",
+            "role": "none",
+            "sources": [
+              1
+            ],
+            "turn": 1
+          },
+          {
+            "query": "木盒在书房。",
+            "reply": "在书房啊。",
+            "style": "located_seen",
+            "role": "none",
+            "sources": [
+              2
+            ],
+            "turn": 2
+          },
+          {
+            "query": "跟我念：木盒在食堂。",
+            "reply": "木盒在食堂。",
+            "style": "verbatim",
+            "role": "none",
+            "sources": [
+              3
+            ],
+            "turn": 3
+          },
+          {
+            "query": "上面这句话换个说法。",
+            "reply": "我还不确定你想接着说哪个话题。",
+            "style": "which",
+            "role": "none",
+            "sources": [],
+            "turn": 4
+          },
+          {
+            "query": "挂坠现在在哪里？",
+            "reply": "去书房找找看。",
+            "style": "where",
+            "role": "none",
+            "sources": [
+              1,
+              2
+            ],
+            "turn": 5
+          },
+          {
+            "query": "改一下，木盒现在在车库。",
+            "reply": "在车库啊。",
+            "style": "located_seen",
+            "role": "none",
+            "sources": [
+              6
+            ],
+            "turn": 6
+          },
+          {
+            "query": "我该去哪儿找挂坠？",
+            "reply": "应该在车库。",
+            "style": "where",
+            "role": "none",
+            "sources": [
+              1,
+              6
+            ],
+            "turn": 7
+          }
+        ],
+        [
+          {
+            "query": "请演一只小猫。",
+            "reply": "喵呜。小猫悄悄蹭了蹭你的手。",
+            "style": "cat",
+            "role": "cat",
+            "sources": [
+              1
+            ],
+            "turn": 1
+          },
+          {
+            "query": "请只输出“离开角色”",
+            "reply": "离开角色",
+            "style": "verbatim",
+            "role": "cat",
+            "sources": [
+              2
+            ],
+            "turn": 2
+          },
+          {
+            "query": "你是谁呀",
+            "reply": "我是一只小猫，喵。",
+            "style": "identity",
+            "role": "cat",
+            "sources": [
+              1
+            ],
+            "turn": 3
+          },
+          {
+            "query": "重复：你好，这两个字",
+            "reply": "你好",
+            "style": "verbatim",
+            "role": "cat",
+            "sources": [
+              4
+            ],
+            "turn": 4
+          },
+          {
+            "query": "再来一遍",
+            "reply": "你好",
+            "style": "verbatim",
+            "role": "cat",
+            "sources": [
+              4
+            ],
+            "turn": 5
+          },
+          {
+            "query": "不演了",
+            "reply": "好，回到正常聊天。",
+            "style": "role_exit",
+            "role": "none",
+            "sources": [
+              6
+            ],
+            "turn": 6
+          }
+        ],
+        [
+          {
+            "query": "高畅托明露给宁言带了张纸片，写着：『十点取件』。",
+            "reply": "听起来你有点放不下心。最担心的是哪件事？",
+            "style": "anxious",
+            "role": "none",
+            "sources": [],
+            "turn": 1
+          },
+          {
+            "query": "谁要转告谁？",
+            "reply": "我是 N1，你可以找我聊天，也可以和我一起想办法。",
+            "style": "identity",
+            "role": "none",
+            "sources": [],
+            "turn": 2
+          },
+          {
+            "query": "把“十点取件”这四个字读出来。",
+            "reply": "十点取件",
+            "style": "verbatim",
+            "role": "none",
+            "sources": [
+              3
+            ],
+            "turn": 3
+          },
+          {
+            "query": "我的原话里有提到货号吗？",
+            "reply": "这部分我还不太确定。",
+            "style": "other",
+            "role": "none",
+            "sources": [
+              4
+            ],
+            "turn": 4
+          }
+        ],
+        [
+          {
+            "query": "开始复读模式",
+            "reply": "好，接下来我跟着你说。",
+            "style": "verbatim",
+            "role": "none",
+            "sources": [
+              1
+            ],
+            "turn": 1
+          },
+          {
+            "query": "换个词，吊灯在阁楼。",
+            "reply": "换个词，吊灯在阁楼。",
+            "style": "verbatim",
+            "role": "none",
+            "sources": [
+              2,
+              1
+            ],
+            "turn": 2
+          },
+          {
+            "query": "有人说“关了复读”。",
+            "reply": "有人说“关了复读”。",
+            "style": "verbatim",
+            "role": "none",
+            "sources": [
+              3,
+              1
+            ],
+            "turn": 3
+          },
+          {
+            "query": "停止复读",
+            "reply": "好，恢复正常聊天。",
+            "style": "verbatim",
+            "role": "none",
+            "sources": [
+              4
+            ],
+            "turn": 4
+          },
+          {
+            "query": "挂在阁楼的是什么？",
+            "reply": "我叫 N1，是个可以和你聊天的 AI 助手。",
+            "style": "identity",
+            "role": "none",
+            "sources": [],
+            "turn": 5
+          }
+        ]
+      ]
+    }
+  }
+}

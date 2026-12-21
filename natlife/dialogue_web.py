@@ -127,7 +127,13 @@ def create_app(
     imprint=None,
     reader=None,
     attention=None,
+    frames=None,
+    resumption=None,
 ):
+    if frames and not proactive:
+        raise ValueError("speaker frames require the initiative system")
+    if resumption and not turn_taking:
+        raise ValueError("resume encoder needs active turn taking")
     if attention and not growth:
         raise ValueError("ongoing attention needs a concept model")
     if imprint and not retention:
@@ -177,6 +183,24 @@ def create_app(
                 from .turntaking import load_floor
 
                 app.state.network.floor = load_floor(floor_name)
+                if resumption:
+                    alternate = load_floor(resumption)
+                    standard = app.state.network.floor
+                    if (
+                        standard.cues != alternate.cues
+                        or standard.actions != alternate.actions
+                        or any(
+                            not torch.equal(v, alternate.state_dict()[k])
+                            for k, v in standard.state_dict().items()
+                            if not k.startswith("encoder.")
+                        )
+                    ):
+                        raise ValueError("resumption GRU differs from the active floor model")
+                    app.state.network.resumption = alternate
+            if frames:
+                from .participant_frame import Frames
+
+                app.state.network.frames = Frames.load(frames)
             if theatre:
                 from .theatre_model import Theatre
 
@@ -309,6 +333,10 @@ def create_app(
         components["concept_reader"] = reader
     if attention:
         components["attention"] = attention
+    if frames:
+        components["frames"] = frames
+    if resumption:
+        components["resumption"] = resumption
     if affective:
         components["affective"] = affective
     if verbatim:
@@ -845,6 +873,8 @@ if __name__ == "__main__":
     parser.add_argument("--imprint")
     parser.add_argument("--reader")
     parser.add_argument("--attention")
+    parser.add_argument("--frames")
+    parser.add_argument("--resumption")
     parser.add_argument("--profiles", action="store_true")
     parser.add_argument(
         "--topic",
@@ -904,6 +934,8 @@ if __name__ == "__main__":
             imprint=args.imprint,
             reader=args.reader,
             attention=args.attention,
+            frames=args.frames,
+            resumption=args.resumption,
             profiles=args.profiles,
             topic=args.topic,
             policy=args.policy,

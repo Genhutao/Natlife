@@ -45,6 +45,8 @@ class InitiativeSystem:
     learning: object = None
     verbatim: object = None
     affective: object = None
+    resumption: object = None
+    frames: object = None
 
     @classmethod
     def load(cls, base, devices=False, version="n1_timing"):
@@ -117,6 +119,7 @@ class InitiatedConversation(Conversation):
         self.book = None
         self.acquired = None
         self.tape = None
+        self.frame_state = None
         self.affect_trace = None
         if getattr(system, "verbatim", None) is not None:
             from .verbatim import Tape
@@ -137,6 +140,7 @@ class InitiatedConversation(Conversation):
         if getattr(self, "acquired", None) is not None:
             self.acquired = self.acquired.clear()
         if new_day:
+            self.frame_state = None
             self.affect_trace = None
             if getattr(self, "tape", None) is not None:
                 from .verbatim import Tape
@@ -189,22 +193,60 @@ class InitiatedConversation(Conversation):
 
     @torch.inference_mode()
     def step(self, text, day, *, ablate="", variant=None):
-        if getattr(self, "tape", None) is None or text is None:
+        if text is None or (
+            getattr(self, "tape", None) is None and getattr(self.system, "frames", None) is None
+        ):
             return self._converse(text, day, ablate=ablate, variant=variant)
         from .verbatim import Tape
 
         now = day.toordinal()
-        tape = self.tape.retain(now, self.turn + 1) if ablate != "focus" else Tape()
-        copy = self.system.verbatim.decide(text, tape, self.turn + 1)
-        if copy is None:
+        tape = (
+            self.tape.retain(now, self.turn + 1)
+            if self.tape is not None and ablate != "focus"
+            else Tape()
+        )
+        copy = self.system.verbatim.decide(text, tape, self.turn + 1) if self.tape is not None else None
+        frames = getattr(self.system, "frames", None)
+        reading = None
+        trace = self.frame_state
+        if copy is None and frames is not None and not tape.mode and self.active_role == "none":
+            trace, reading = frames.step(
+                self.frame_state, text, self.turn + 1, now, without="memory" if ablate == "focus" else ""
+            )
+        if reading is not None and self._can_project(text):
+            result = self._operate(
+                day, reading.text, "participants", reading.report(), reading.sources, ablate, variant
+            )
+        elif copy is None:
             result = self._converse(text, day, ablate=ablate, variant=variant)
         else:
             refs = tuple(
                 dict.fromkeys(i for i in (copy.source, tape.enabled if copy.kind == "echo" else 0) if i)
             )
             result = self._operate(day, copy.value, "verbatim", copy.report(), refs, ablate, variant)
-        self.tape = tape.record(text, result.get("text", ""), now, self.turn, copy)
+        self.frame_state = trace
+        if self.tape is not None:
+            self.tape = tape.record(text, result.get("text", ""), now, self.turn, copy)
         return result
+
+    def _floor_model(self):
+        # Both encoders were trained against an identical recurrent state space.
+        # Spend the specialized resumption read only during an actual hold.
+        expert = getattr(self.system, "resumption", None)
+        if expert is not None and (
+            self.floor_action in ("quiet", "defer", "listen") or self.delayed is not None
+        ):
+            return expert
+        return self.system.floor
+
+    def _can_project(self, text):
+        if self.delayed is not None or self.floor_action in ("quiet", "defer", "listen"):
+            return False
+        floor = self._floor_model()
+        if floor is None:
+            return True
+        cue, action, _ = floor.sense(text, self.floor_state)
+        return cue == "ordinary" and action == "pass"
 
     def _operate(self, day, value, style, report, refs, ablate, variant):
         # A span selected as text to copy cannot also assert a new fact, change
@@ -271,7 +313,7 @@ class InitiatedConversation(Conversation):
 
             social_read = SocialRead.infer(self.system.stance, text)
         if self.system.floor is not None:
-            self.floor_cue, self.floor_action, self.floor_state = self.system.floor.sense(
+            self.floor_cue, self.floor_action, self.floor_state = self._floor_model().sense(
                 text, self.floor_state
             )
         affect = trace = None
