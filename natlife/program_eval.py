@@ -27,6 +27,8 @@ def audit(name, seed=1729, review=False):
         "n1_replay",
         "n1_pairs",
         "n1_delta",
+        "n1_phases",
+        "n1_variety",
     }:
         from .compositional_code import load_contextual
 
@@ -102,6 +104,10 @@ def audit(name, seed=1729, review=False):
             browser.close()
     out = ROOT / "results" / ("program_" + ("n1_review" if review else name) + ".json")
     out.write_text(json.dumps(evaluation, ensure_ascii=False, indent=2), encoding="utf8")
+    if not review and name in ("n1_delta", "n1_phases", "n1_variety"):
+        from .program_provenance import inspect
+
+        inspect(name)
 
 
 if __name__ == "__main__":
@@ -118,6 +124,8 @@ if __name__ == "__main__":
             "n1_replay",
             "n1_pairs",
             "n1_delta",
+            "n1_phases",
+            "n1_variety",
         ),
     )
     parser.add_argument("--review", action="store_true")

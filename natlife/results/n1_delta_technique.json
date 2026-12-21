@@ -1,0 +1,913 @@
+{
+  "name": "n1_delta",
+  "sha256": "8f0bacf607826771df691791abf2edcb0426ab19c65a89c66924ddda6791f204",
+  "rewrites": "86f76e3321e3951f4eed8ee26cabe7979ea41d5d62de0d0f6b4c35c4ef8b6570",
+  "training_source": false,
+  "attempts": 1,
+  "signals_only": true,
+  "total": 64,
+  "exact": 0,
+  "both": 0,
+  "summary": {
+    "syntax": 48,
+    "runtime": 13,
+    "wrong": 3
+  },
+  "cases": [
+    {
+      "submission": "ff5ff77302e452a88ed1b063a7d330b1da87fb5255d28127c0f58b46c71fc651",
+      "status": "syntax",
+      "total": 7,
+      "passed": 0,
+      "key": "technique_residual_flow",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "7a004993739d2cd25398384e28647003c9c93a7bd57f8ea75b12824c974c7d74"
+    },
+    {
+      "submission": "9cc218d1152dec90de7bfa9bbe0a999d46d86fa027a5fe1b978b5cd0855ee23d",
+      "status": "syntax",
+      "total": 7,
+      "passed": 0,
+      "key": "technique_residual_flow",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "214c150fdc3b13d7a68480b07eed0dce4b7e9631b05a4e63f82408ead2a00456"
+    },
+    {
+      "submission": "a3b4ecc96998faf8ffd6982ce580702b4724a0eb0c115a0bb53d70715620ccf0",
+      "status": "syntax",
+      "total": 7,
+      "passed": 0,
+      "key": "technique_two_camps",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "4f8ca975c3a25c45e820a7d9188a505657c2b0109c4bb333696b8084ab0a4a99"
+    },
+    {
+      "submission": "15e726ff19cc3c758f85792be922707ad932bdfc51781f3c8abaa53c21d1a9f0",
+      "status": "syntax",
+      "total": 7,
+      "passed": 0,
+      "key": "technique_two_camps",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "b4a4abae00880c8508627b21e6e71ce749d8eb952af38cc83815a03015fe7c17"
+    },
+    {
+      "submission": "abbf7c30b7b189f6b9d334cb99f32efdfb046317b1ffca71ef8e06ceb3b2c44f",
+      "status": "runtime",
+      "total": 7,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          0,
+          [],
+          []
+        ],
+        "expected": [],
+        "observed": {
+          "error": "TypeError"
+        }
+      },
+      "key": "technique_disappearing_nodes",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "0ec772db70bac8dd6bae74dd19e58b2299596948145149eff6505eab6a1a285e"
+    },
+    {
+      "submission": "ee36f7d7865afd322d064cb29ba835d8d18d4c5cde356a35825a74230b14fa9b",
+      "status": "syntax",
+      "total": 7,
+      "passed": 0,
+      "key": "technique_disappearing_nodes",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "b3c11fb68376d6f9e63a8dcf06c78ab68e0e74c12a3aa3a5db6771e4a08db50f"
+    },
+    {
+      "submission": "0c640322de61bdea73112140acdf573b9b4e0360bab4710fd440dd15d9f8c371",
+      "status": "syntax",
+      "total": 7,
+      "passed": 0,
+      "key": "technique_dag_reachability",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "8c29302bb41b4d3fe6298a7b7d218d02dc311172130459e857d2dae8cbab3ffb"
+    },
+    {
+      "submission": "ad155523650448a8eeefea513d59b5037ed3486540d391b7f7bb80d9a24befbe",
+      "status": "syntax",
+      "total": 7,
+      "passed": 0,
+      "key": "technique_dag_reachability",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "42c7fd52c4c50f538c0a0998d5fc5745a408a964feb0e0c3c54a52887606ec9d"
+    },
+    {
+      "submission": "f4f6114473db608de1f96c5cb40ed9c4837a598704ad18c181d10acfb98d4f5f",
+      "status": "syntax",
+      "total": 7,
+      "passed": 0,
+      "key": "technique_guard_cost",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "8ca352c056856e752882d2e7c7f06ec82bea8ddcfbb8b973ae78abe0d7d274cc"
+    },
+    {
+      "submission": "fb9a66bcf5be4172d9d218ca908742564eaef575091ca3e60874eb3d9b93ddb2",
+      "status": "runtime",
+      "total": 7,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          [
+            -1
+          ],
+          [
+            3
+          ]
+        ],
+        "expected": 3,
+        "observed": {
+          "error": "NameError"
+        }
+      },
+      "key": "technique_guard_cost",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "6492cf472766156f998dfff74c7b896313336bd7df151f14b1b8d9cf666bc574"
+    },
+    {
+      "submission": "df5a576f1a1bbfe80327b7fee3fa5348633805d892af26894bdecf8c10679143",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_constrained_tree_budget",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "140f1215945832c8dd011896e12c34ddd892fc51784794cc4559c4a8bba0c245"
+    },
+    {
+      "submission": "74699b3ffe20df92294935ff557fbb4355b9ff65d70b1d5ef23fedb39bc9753a",
+      "status": "runtime",
+      "total": 8,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          [
+            -1
+          ],
+          [
+            -9
+          ],
+          0
+        ],
+        "expected": 0,
+        "observed": {
+          "error": "TypeError"
+        }
+      },
+      "key": "technique_constrained_tree_budget",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "3a1c2e10804e4ce09cb776033fbf73e8a503923e74f0bcbb6a101b983352efd2"
+    },
+    {
+      "submission": "f618d8fb3e46443ed785cf6f9a01a2e8c26f43aeb771f657c999298efa3233da",
+      "status": "runtime",
+      "total": 8,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          []
+        ],
+        "expected": "",
+        "observed": {
+          "error": "TypeError"
+        }
+      },
+      "key": "technique_unknown_alphabet",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "95ef7008634b615a703bf49ee6f0a1388785e2bc054e2717f3b091bac2dfa5c7"
+    },
+    {
+      "submission": "4112ee58437719721040895a7067e6cd3de1545a7d95af10dc6c87d7a6f92748",
+      "status": "runtime",
+      "total": 8,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          []
+        ],
+        "expected": "",
+        "observed": {
+          "error": "TypeError"
+        }
+      },
+      "key": "technique_unknown_alphabet",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "74e5e79141a70cf4fb3678573ea0a06f3ded4df4e049bf434c6dc37bc164ce34"
+    },
+    {
+      "submission": "c90cb9d85fe557ed2b5527d06f016d4c7cb4d03e79ac04169efde4e8e3f1a087",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_periodic_connections",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "cf825e11118e575ac811709aa08ad60a76af1fe1de1400b0696e4e012beef3a8"
+    },
+    {
+      "submission": "5e36b6ad2beb9590a6729ac4ad96710eb95bd4c74e32dc2d5d7912d648ac9c3b",
+      "status": "runtime",
+      "total": 8,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          1,
+          []
+        ],
+        "expected": 0,
+        "observed": {
+          "error": "TypeError"
+        }
+      },
+      "key": "technique_periodic_connections",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "26b97cb3bc652de7fbfb4efb8435664f1b4c325bc98a5c0e9e23320a95d462c5"
+    },
+    {
+      "submission": "004f5a7ccbbdbbc17c684dddda24379013561eb5c0c0b17b8c0c185c6d414d1a",
+      "status": "wrong",
+      "total": 7,
+      "passed": 2,
+      "counterexample": {
+        "inputs": [
+          "aaaa",
+          [
+            "a",
+            "aa",
+            "aaa",
+            "aaaa",
+            "aaaaa"
+          ]
+        ],
+        "expected": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "observed": {
+          "value": [
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        }
+      },
+      "key": "technique_failure_links",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "1938ed798ae6bb9577f4dc99609a15d4712567bc310f98b256957103593d6597"
+    },
+    {
+      "submission": "10e835e5ecf3645b9612b37910047be8fc924e7881ee4902362c02ce6959710e",
+      "status": "syntax",
+      "total": 7,
+      "passed": 0,
+      "key": "technique_failure_links",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "145bf0ff5d12412488a25dcf34ba8becf4e6141a8d936ec7e2a6985635ff3c49"
+    },
+    {
+      "submission": "13df092c5ac884ce0ea27c1f246ad29361002917d0abee7676d0d25276481431",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_suffix_states",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "62fb3b6bf68f6c211519f6f571e39bb1311d5e9a8c2b41135ef4e3f20df0e3d6"
+    },
+    {
+      "submission": "4e73cae217c226c0f985cc72a962debb261d251e762c0dd7c0db6e0fb79d7fd7",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_suffix_states",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "36b7671433bc0566482fb5aed40647a6cd4fdabe4cc6aa6871424ada1b8c5182"
+    },
+    {
+      "submission": "1bb32fabfabe3b0eebce45983798c8c149aac6e7ed003b4db9909642164725d0",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_mirror_tail",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "10295f8ef0dbb4e9c78384dc996672464a3e29aeab5d5a6464335bfb49a8c97e"
+    },
+    {
+      "submission": "9e5f8b389caff2043f487f7bbc5a529637c53d3b69d2979577c7fcf5dce80a3e",
+      "status": "wrong",
+      "total": 8,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          ""
+        ],
+        "expected": "",
+        "observed": {
+          "value": -1
+        }
+      },
+      "key": "technique_mirror_tail",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "8aac2ba3f6773f690b18f57e803d151952897b1acc27dcc64851d4692f3d8e2a"
+    },
+    {
+      "submission": "c4d734b45ba9819537de7f70fb5919cbc526d20b5fba8748ce849602c605d756",
+      "status": "syntax",
+      "total": 9,
+      "passed": 0,
+      "key": "technique_two_spools",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "5834b7a37c74535f4a9f11a29439b44db950c4bbb6fa347ce46f446560473627"
+    },
+    {
+      "submission": "b717dca814ec60d59998936d5df6c906b5f1dbec7cd3d8cc2c603fcd8190b686",
+      "status": "syntax",
+      "total": 9,
+      "passed": 0,
+      "key": "technique_two_spools",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "42fda8a3c23c842e0a0fc02c4f21a077fc647837e78d8236f6a33c6cf91879e9"
+    },
+    {
+      "submission": "b63326ed05d7bbdea3e71821421521d28fffa30f9a51be8de8251bad0ba16829",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_overpainting",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "bba79795cf574cd80e0a637f17bc5d91dceb27b1bcbabdac63a236b323baf5be"
+    },
+    {
+      "submission": "d20456b2cc343e7ee2fd754669f4e019809562854d3c3ffea1d1db1c2d1da511",
+      "status": "wrong",
+      "total": 8,
+      "passed": 1,
+      "counterexample": {
+        "inputs": [
+          "zzzzzz"
+        ],
+        "expected": 1,
+        "observed": {
+          "value": 6
+        }
+      },
+      "key": "technique_overpainting",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "ddab21774c63fb0eb9b49952b4e0ac3cf03d62b5c48505ec52486ac9d9d2844c"
+    },
+    {
+      "submission": "e1bcc51d98f326d5490d4a3900e0e02126750fbb8be1c1396a552cf6af3b1fea",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_logic_trees",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "0be7fc39ff8fbe106bff5388400151c4d1fdc172047a00add3c4ac581a90adc9"
+    },
+    {
+      "submission": "fd71e985798d2f0b41be83a16a288bd83e362a0b5805683cf9c4deca39a4ea85",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_logic_trees",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "e89218246bf14585e14a261e92754f7fac8ebe45707a2b7abfa35b3610414b01"
+    },
+    {
+      "submission": "fce92ac25c0909b6bf43281e779cb5b448b3d782729b88a37b92bcbcdc15e9a6",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_bracket_completion",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "2d6212f74e45553530ef6e6a05661cb594070e39a60ea71fe5fdc167faad0c88"
+    },
+    {
+      "submission": "bef51aaedd0e436108b8cef16ffe21cf0f241348a0d715d82ce0f3c2b60313b7",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_bracket_completion",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "3a965534e5ee0aa9c11f0c8c7f96c4c7ae453f5ba8590ae13f0724b0a9a454bc"
+    },
+    {
+      "submission": "ce3828387eeb6b1e341351994874dbf56493de4e3c4e4da91ae6e0b24e04847d",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_shortest_supersequence",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "cb65d9434af31319dd0c68966397ef0994730a1848218100ea2ae21415b05807"
+    },
+    {
+      "submission": "445bcc7faf90152ec630e5b14bcfca42de1b3f5827e3608efffe72b79ea9275a",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_shortest_supersequence",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "4dc8508989faa6a9f0ba1b383412e2c840b87d3c835cbe8b0393ad3a0836f71f"
+    },
+    {
+      "submission": "8d40b8c1c584fbbcd3667f9de5e3a8e31c4f4b1e46089c82a255814644524d45",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_tiling_masks",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "0af73e777607355cd1b8edc7220e597474409e99b5482b2e1107f18e4de23bba"
+    },
+    {
+      "submission": "39d569c61783d0ec8564e08d8f431b5d04df1a0be08bfd108493bc1f4f55a452",
+      "status": "runtime",
+      "total": 8,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          [
+            "#"
+          ]
+        ],
+        "expected": 1,
+        "observed": {
+          "error": "TypeError"
+        }
+      },
+      "key": "technique_tiling_masks",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "c0781c5bdb852d238d24872c25c99ba605093d722ce8fe2b88219b26b85d5a81"
+    },
+    {
+      "submission": "c371d23e98a9b4814792fe5842f20732a2c33b273d1a1d7001bf1a8687d125f3",
+      "status": "syntax",
+      "total": 7,
+      "passed": 0,
+      "key": "technique_island_shapes",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "d903c14f253673bf5449aad4fc3fe41ada989430b302822fa4da78dc7296813c"
+    },
+    {
+      "submission": "c6694c6a6b400b4e1f2952a93c7abc6cd0d87256eddbbba63082a71a4711e634",
+      "status": "syntax",
+      "total": 7,
+      "passed": 0,
+      "key": "technique_island_shapes",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "b81970e97d7328171ed338007074c9421d0bd85c0ad3f89728df6f5d5e654201"
+    },
+    {
+      "submission": "a9af1101395ca581d242607ac106b2b5b8a29bd1f29e27331e88472681837d6c",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_rook_run",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "432355de436af2072cf8a57ed3d19430f59f0d9f6aeadd82457cfa1859223889"
+    },
+    {
+      "submission": "3c8352ab4185b4bfb69ac4bd970a4f58dec99e24171eedd76df4eda5f504817a",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_rook_run",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "6114cfddb3dbb69554ca2a88c7c3211c9638f05731f03c5f0a4f6af59bd9e21e"
+    },
+    {
+      "submission": "7aedcd31325787eede0a3268ad857b7f4283d59667db56bb74cd02a1f5d457b5",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_kings",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "2b066a6589305178cb0ad8161bc9ea90fc40f93ed381239acc7cda66afb50c43"
+    },
+    {
+      "submission": "bd69d84472702ca3c6b0acd61ce3d4c3e61ca2d05bec0482278f8a208c32854a",
+      "status": "runtime",
+      "total": 8,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          2,
+          3,
+          0
+        ],
+        "expected": 1,
+        "observed": {
+          "error": "TypeError"
+        }
+      },
+      "key": "technique_kings",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "a38dcd1a310888bd648168d7ff8d2c1ef4cedd19ccd255d0431b4f380016321d"
+    },
+    {
+      "submission": "7b721e4a65a37d35702ed262a8ccef99ce36b1ea5a9623239e89c0995aa89e54",
+      "status": "runtime",
+      "total": 8,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          [
+            [
+              4,
+              2
+            ]
+          ],
+          1
+        ],
+        "expected": 2,
+        "observed": {
+          "error": "NameError"
+        }
+      },
+      "key": "technique_color_change",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "2d718122f8c1c94139df9bd4f34a0b23224bc2d74566a808af1c63b332d05c20"
+    },
+    {
+      "submission": "de7b3ae5f6a595c15cf15a4a66a09724dab3dc1a43ab809669376f9b0bf2544c",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_color_change",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "23d952bc6f6373601041d9d26b2a7803a8428d682a3918cbfd98ef70e49ea3a3"
+    },
+    {
+      "submission": "a5ede7a08203e6e8a03a2d48a5e029c75cf88b3d985dd6be3a7b642c57665b53",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_optimal_search",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "322b8eeffd14232a77dc3db645e8469c61f8652523f8e49de7363638f8a36681"
+    },
+    {
+      "submission": "e1dcc06b1a04d94f5a3ea66b7996a7a3d2fa2aad815f538f749a5682542b3881",
+      "status": "runtime",
+      "total": 8,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          []
+        ],
+        "expected": 0,
+        "observed": {
+          "error": "TypeError"
+        }
+      },
+      "key": "technique_optimal_search",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "393d5528e0bfdf31ef5a42829fadd7823703462518e6b48fa45fc309170978f8"
+    },
+    {
+      "submission": "649e45a2b4e7612b6bca741698c89e7ae6a91786e0d4ec50350b08745f2f213f",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_two_ends",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "eb23d31acadfa36711e2f72db9138ee214be50facc6204444e15e6002418aad7"
+    },
+    {
+      "submission": "81742492f81de6fcf8cba3300dd2265d40911c265d7b42c4f11692d526e5de5f",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_two_ends",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "87387dc5270f387729e4eec6219882532b76864996515edfc7b9e6738beaa2af"
+    },
+    {
+      "submission": "74a7b7b257d8e0f16af10e4e075c40adfb34ca14f5fc22a25d3abba96f55b847",
+      "status": "runtime",
+      "total": 7,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          0,
+          []
+        ],
+        "expected": 0,
+        "observed": {
+          "error": "TypeError"
+        }
+      },
+      "key": "technique_clique_cover",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "f3fc5c621b7e7fc2c02d74e66e282554d5868beffc1aa038b164f43ac804b040"
+    },
+    {
+      "submission": "aba134056fe4ece8d77cb77f3960f56108ef76783cef69ffc0585a6626f02c77",
+      "status": "syntax",
+      "total": 7,
+      "passed": 0,
+      "key": "technique_clique_cover",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "24b9ce2897fa5d81a8411dae67631362e79a46ba900c8ad7defbc340da6f3346"
+    },
+    {
+      "submission": "c12fba4ca3c429223f0ff3abe4407dba63e958da02f375f96266000cad5042df",
+      "status": "syntax",
+      "total": 7,
+      "passed": 0,
+      "key": "technique_update_best_run",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "0924a65111053a54e28ae0e9f6005c74df8e78a40cdc5ea42cece7a5ecf84277"
+    },
+    {
+      "submission": "571e31520ac424e0100b721f99bece716c39f7ec3ac24c8c748c538820a95728",
+      "status": "runtime",
+      "total": 7,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          [
+            1
+          ],
+          []
+        ],
+        "expected": [],
+        "observed": {
+          "error": "TypeError"
+        }
+      },
+      "key": "technique_update_best_run",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "4e8d0d7e34ce768729075e69b9b78e08035d989411fd6ff30575c730e357c3f4"
+    },
+    {
+      "submission": "e59b246b08e81de19350e7f3ba3813bf31a32cf1977273d57606829b83dcd428",
+      "status": "syntax",
+      "total": 7,
+      "passed": 0,
+      "key": "technique_strict_dominance",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "eb6df4b99dd78fec6cc538f47a534642af31a6166850dd1cf927a88e5d082d3c"
+    },
+    {
+      "submission": "34cc50b4978db1143402a7ebd211a73b2cfec1ce906174233ff64b91a99c3987",
+      "status": "syntax",
+      "total": 7,
+      "passed": 0,
+      "key": "technique_strict_dominance",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "f94c21e50a61c6a2f16203e6122fa4f2d1daffb8d9439012f0869b46557321f1"
+    },
+    {
+      "submission": "9d0df4acc8e410f10fa2f54f6d031bc2189733d5d43ad2d81178f2410b09b85b",
+      "status": "runtime",
+      "total": 7,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          []
+        ],
+        "expected": 0,
+        "observed": {
+          "error": "NameError"
+        }
+      },
+      "key": "technique_hull_area",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "209e6c1ce466710b95132b44f39b8c5c0868fa05d1e61da5e4e65df03e63e616"
+    },
+    {
+      "submission": "d3b24db173f5f5168e2956f7ae6d665a26706dc9e72ddf2b06d3c676593f825b",
+      "status": "syntax",
+      "total": 7,
+      "passed": 0,
+      "key": "technique_hull_area",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "aae063a53aefa10639d80fd921af1d90669295b2f1c51d2c3e34d7453e81842c"
+    },
+    {
+      "submission": "133927a29a039db027adeaf432cb5b5a5044f9b367746142cd09b730f6d7200b",
+      "status": "syntax",
+      "total": 7,
+      "passed": 0,
+      "key": "technique_silhouette",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "222c1fa8bad3b8419027b9bcfb09a0c023465523a0b217eb895b8dc13c07590d"
+    },
+    {
+      "submission": "f180371dbcc28c77b43d068a00aab3d94c7fecdd26a1870dfdcc9c02671407ff",
+      "status": "syntax",
+      "total": 7,
+      "passed": 0,
+      "key": "technique_silhouette",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "af882f14e8ae2d6027ad3ef8eb8918e23348f4982a053253fc8ff94809d68770"
+    },
+    {
+      "submission": "80975dbdbc9736509a755bdfb7f52204f507f07192b755716c624e2dec5da1d0",
+      "status": "syntax",
+      "total": 7,
+      "passed": 0,
+      "key": "technique_course_deadlines",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "f262b0944ae340dde52fcae9d6d6561bb3afa0e125d48af9295fd277bfa453b2"
+    },
+    {
+      "submission": "513903a18a11ed52c6098d3a898c6fc129443f6a040740385679b92ec423e0a1",
+      "status": "syntax",
+      "total": 7,
+      "passed": 0,
+      "key": "technique_course_deadlines",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "d1fb4d109e0c75f45c9430064dcc1b8cd76a9abcbe400d62eb8200ba5dfcb993"
+    },
+    {
+      "submission": "a6336d59d3b303afc37145d4ad31dd300b53654f41c8b0e0c41bb9765bcdcb7e",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_circular_supply",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "342c928b178a731786f22e783794693e3d5ed4bcbab1d1beb356e4b7a33b52b8"
+    },
+    {
+      "submission": "4eb95a8a050e7237d94dedd0bcf6dbc3f93ddaf3039f00063a301808b6e54212",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_circular_supply",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "53c2a9c40cfa8722bd70eb5dd597cb0e0692b321006a9e77b26bfd0149b33820"
+    },
+    {
+      "submission": "3073762165d3a8a3b33abb9a46172ab0c329ab25c57d79390e8ed15bfdeba11c",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_visible_towers",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "1efef6f01c124f4e393a9c656a063ef34ba0ec7762e60831da9ca8b4a77fab61"
+    },
+    {
+      "submission": "19d82419f47a6b9f29e88be323365744cc45d170299ed693aabed0e9540a5fca",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_visible_towers",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "7b47d0d3411ab616855ed2ac040057e83e834a50eb893594264a760169bb176e"
+    },
+    {
+      "submission": "502c34fbf942e7703f08481834a9704d906e83dc9f9c526c2a98cc13166c1947",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_group_lamps",
+      "rewrite": 0,
+      "ended": true,
+      "exact": false,
+      "statement": "cd6a8ee9ae2a286eb98da881a907fbd9a13a1e1f1147e4994993e7a83a371189"
+    },
+    {
+      "submission": "f4e9d26e72dd0575718a7a1b05d238c82cdb21de899f2ad0e7c90bf425776360",
+      "status": "syntax",
+      "total": 8,
+      "passed": 0,
+      "key": "technique_group_lamps",
+      "rewrite": 1,
+      "ended": true,
+      "exact": false,
+      "statement": "70d36121a643b1082e79b618362c4bd75b14d4a9af171c926ea585ace939c5fe"
+    }
+  ]
+}

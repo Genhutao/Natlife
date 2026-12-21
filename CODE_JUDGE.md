@@ -1,5 +1,38 @@
 # Galaxy 代码能力复核
 
+## 程序分段、题面改写和训练重合核查
+
+2026-12-21，在同一台机器上对原题组和保留组分别生成一次。每道题在独立的离线 WebAssembly 环境判题。模型生成时只收到题面，不运行样例，不检索训练程序，不用参考解修补输出。
+
+| 实验 | 旧组合 144 题 | 新组合 48 题 | 熟悉程序的新问法 64 题 | 高难小样例 20 题 | 排除重合的高难通过数 |
+|---|---:|---:|---:|---:|---:|
+| [相邻对照](natlife/results/origin_n1_delta.json) | 143 | 37 | 0 | 0 | 0 |
+| [分段注意力](natlife/results/origin_n1_phases.json) | 140 | 41 | 3 | 1 | 0 |
+| [双向题面关系](natlife/results/origin_n1_variety.json) | 140 | 38 | 11 | 1 | 0 |
+
+分段版在训练时从不同程序共享的后缀学习步骤边界。推理时由网络分配注意力。它有 4,695,177 个可训练参数。双向版从更早的 n1_breadth 开始，排除了先前重复的整个 interval_profit 族，用两层双向注意力和同义题面对比损失训练。保留 1,485 个程序、5,857 条题面，6,131,130 个参数中有 6,108,730 个参与更新。两版在 RX 5500 XT 上都与 CPU 生成了相同的六组测试词元。见[双向版训练](natlife/results/train_n1_variety.json)、[改写](natlife/results/n1_variety_technique.json)、[组合](natlife/results/n1_variety_pairs.json)和 [GPU](natlife/results/gpu_n1_variety.json)。
+
+四组新增参考程序的离线样例全部通过。[32 个基础算法](natlife/results/technique_corpus.json)共 244 例，[108 个区间算法](natlife/results/range_corpus.json)共 1,896 例，[104 个网络算法](natlife/results/network_corpus.json)共 1,651 例，[96 个文本算法](natlife/results/language_corpus.json)共 1,536 例。样例通过只用于判断能否作为训练材料。
+
+[来源复核](natlife/program_provenance.py)在生成完成后核验题面和提交散列，检查原文相等以及仅改变局部变量名、排版、注释的情况。分段版通过的保留题第 4 题与 interval_profit 完全相同，双向版通过的第 8 题与 technique_mirror_tail 完全相同。两题均剔除。这个检查仍会漏掉语义等价的不同实现。小样例和未命中重合检查都无法单独证明独立完成，更没有达到 90% 目标。双向版的高难题中有 11 个程序未能解析。
+
+运行命令需要准备本地权重和判题依赖。评测单独在训练结束后执行。
+
+```powershell
+python -m natlife.algorithm_verify --technique
+foreach ($series in 'network','range','language') { python -m natlife.algorithm_verify --series $series }
+python -m natlife.phase_train
+python -m natlife.phase_train --variety --steps 24600 --threads 3
+foreach ($name in 'n1_phases','n1_variety') {
+    python -m natlife.program_eval $name
+    python -m natlife.pair_eval $name
+    python -m natlife.composition_eval $name
+    python -m natlife.technique_eval $name
+}
+```
+
+在准备好的 DirectML 环境中运行 `python -m natlife.program_gpu n1_variety`。后续迁移应以新隐藏算法和多规模输入复核。不得将复现训练实现的题算作独立解题。
+
 ## 相近题目的关键分歧
 
 新建 [192 个程序的组合课程](natlife/results/paired_corpus.json)，每个程序有 3 种提问、12 组输入。训练 144 个程序，留出 48 个程序，共 2,304 个参考用例在离线 WebAssembly 中核对。每题生成前就固定抽取一种问法进行一次判题，其余问法只测源码复现。训练时给每对程序相同的前缀扰动，在正确序列第一次不同的地方增加区分损失。部署时只提供一个题面。

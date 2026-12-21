@@ -42,8 +42,21 @@ def corpus(course=algorithm_lessons):
     return programs, count, stream.hexdigest()
 
 
-def verify(seed=412, contest=False):
-    if contest:
+def verify(seed=412, contest=False, technique=False, series=None):
+    filename = "algorithm_corpus.json"
+    if series:
+        from importlib import import_module
+
+        if series not in ("network", "range", "language"):
+            raise ValueError("unknown lesson stream")
+        course = import_module(f".{series}_lessons", __package__)
+        filename = series + "_corpus.json"
+    elif technique:
+        from . import technique_practice as course
+
+        filename = "technique_corpus.json"
+    elif contest:
+        filename = "contest_corpus.json"
         from . import contest_practice as course
     else:
         course = algorithm_lessons
@@ -96,7 +109,7 @@ def verify(seed=412, contest=False):
         seed=seed, stream_sha256=fingerprint, totals=totals, families=by_family, failures=failures
     )
     print(totals, flush=True)
-    (ROOT / "results" / ("contest_corpus.json" if contest else "algorithm_corpus.json")).write_text(
+    (ROOT / "results" / filename).write_text(
         json.dumps(report, indent=2, ensure_ascii=False), encoding="utf8"
     )
     return totals["programs"] > 0 and not failures
@@ -104,5 +117,8 @@ def verify(seed=412, contest=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--contest", action="store_true")
+    choices = parser.add_mutually_exclusive_group()
+    choices.add_argument("--contest", action="store_true")
+    choices.add_argument("--technique", action="store_true")
+    choices.add_argument("--series", choices=("network", "range", "language"))
     raise SystemExit(int(not verify(**vars(parser.parse_args()))))

@@ -29,10 +29,10 @@ class ContextualProgram(ProgramN1):
         return (code, self.key(h), self.value(h), valid), info["aux_loss"]
 
     def write_tokens(self, memory, prev, state=None):
-        code, key, value, valid = memory
+        code, *context = memory
         seq = torch.cat([self.lexemes(prev), code[:, None, :].expand(-1, prev.size(1), -1)], -1)
         h, state = self.writer(seq, state)
-        return self.project_context(h, key, value, valid), state
+        return self.project_context(h, *context), state
 
     def project_context(self, h, key, value, valid):
         def heads(x):
@@ -99,6 +99,14 @@ def load_contextual(path):
         from .plan_program import PlanningProgram
 
         cls = PlanningProgram
+    if data.get("architecture") == "phases-v1":
+        from .phase_program import PhaseProgram
+
+        cls = PhaseProgram
+    if data.get("architecture") == "variety-v1":
+        from .variety_program import VarietyProgram
+
+        cls = VarietyProgram
     model = cls(data["words"], NatlifeConfig(**data["config"]), data["hidden"])
     model.load_state_dict(data["model"])
     return model.eval()

@@ -55,14 +55,43 @@ def run(name="n1_composition", seed=412):
     model = load_contextual(path)
     evaluation, old = cases(
         seed,
-        name in ("n1_breadth", "n1_algorithms", "n1_planning", "n1_replay", "n1_pairs", "n1_delta"),
-        name in ("n1_algorithms", "n1_planning", "n1_replay", "n1_pairs", "n1_delta"),
-        name in ("n1_planning", "n1_replay", "n1_pairs", "n1_delta"),
+        name
+        in (
+            "n1_breadth",
+            "n1_algorithms",
+            "n1_planning",
+            "n1_replay",
+            "n1_pairs",
+            "n1_delta",
+            "n1_phases",
+            "n1_variety",
+        ),
+        name
+        in (
+            "n1_algorithms",
+            "n1_planning",
+            "n1_replay",
+            "n1_pairs",
+            "n1_delta",
+            "n1_phases",
+            "n1_variety",
+        ),
+        name in ("n1_planning", "n1_replay", "n1_pairs", "n1_delta", "n1_phases", "n1_variety"),
     )
-    if name in ("n1_pairs", "n1_delta"):
+    if name in ("n1_pairs", "n1_delta", "n1_phases", "n1_variety"):
         from .paired_verify import training as paired_course
 
         more = {item.source for item in paired_course()}
+        if name == "n1_variety":
+            from .variety_corpus import prepare
+
+            replay, _, _, expanded = prepare()
+            old = {code for _, code, _ in replay}
+            more.update(code for _, code, _ in expanded)
+        elif name == "n1_phases":
+            from .technique_practice import samples
+
+            more.update(code for _, code, _ in samples())
         if any(code in more for _, _, code, _, _ in evaluation):
             raise ValueError("paired training included a comparison program")
         old.update(more)
@@ -146,6 +175,8 @@ if __name__ == "__main__":
             "n1_replay",
             "n1_pairs",
             "n1_delta",
+            "n1_phases",
+            "n1_variety",
         ),
         default="n1_composition",
     )

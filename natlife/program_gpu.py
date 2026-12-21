@@ -157,6 +157,8 @@ def evaluate(name):
         "n1_replay",
         "n1_pairs",
         "n1_delta",
+        "n1_phases",
+        "n1_variety",
     }:
         from .compositional_code import load_contextual
 
@@ -212,6 +214,8 @@ if __name__ == "__main__":
             "n1_replay",
             "n1_pairs",
             "n1_delta",
+            "n1_phases",
+            "n1_variety",
         ),
         default="n1_grounded",
     )

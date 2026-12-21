@@ -33,7 +33,20 @@ def run(name, seed=4312):
     if ref["sha256"] != fingerprint(rows) or ref["failures"]:
         raise ValueError("invalid evaluation split")
     held = [x for x in rows if x.heldout]
-    seen = {x.source for x in rows if not x.heldout} if name in ("n1_delta", "n1_pairs") else set()
+    seen = (
+        {x.source for x in rows if not x.heldout}
+        if name in ("n1_delta", "n1_pairs", "n1_phases", "n1_variety")
+        else set()
+    )
+    if name in ("n1_phases", "n1_variety"):
+        if name == "n1_variety":
+            from .variety_corpus import prepare as preparations
+        else:
+            from .phase_train import preparations
+        replay, _, _, new = preparations()
+        seen.update(code for _, code, _ in replay + new)
+        if any(r.source in seen for r in held):
+            raise ValueError("reserved source in phases training")
     local = Random(seed)
     selected = [local.randrange(len(x.questions)) for x in held]
     prompts = [q for row in held for q in row.questions]
@@ -85,5 +98,5 @@ def run(name, seed=4312):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("name", choices=(*MODES, "n1_planning"))
+    ap.add_argument("name", choices=(*MODES, "n1_planning", "n1_phases", "n1_variety"))
     run(**vars(ap.parse_args()))
