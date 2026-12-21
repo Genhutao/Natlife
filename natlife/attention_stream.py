@@ -1,0 +1,485 @@
+"""Independent, interruptible attention over immutable, bounded N1 state.
+
+Only a public description of completed probes is delivered. The read-only lane
+cannot write an observation, train a personal row, or send dialogue. Only the
+existing initiative system can emit an unsolicited reply or act in the world.
+"""
+
+import asyncio
+import time
+from dataclasses import dataclass, replace
+
+import torch
+from fastapi.concurrency import run_in_threadpool
+
+from .deliberation import QUERIES, codeword
+from .growth_language import EDGES, QUESTIONS
+from .initiative_model import MODES, PACE, SAY, features
+
+READ_AS = dict(zip(EDGES, ("where", "where", "keeper", "kind", "purpose", "property"), strict=True))
+RUNS = {"low": (0.24, 4.8, 30.0), "normal": (0.60, 2.6, 16.0), "deep": (1.0, 1.3, 9.0)}
+NAMES = {
+    "association": "串联线索",
+    "verification": "核对来源",
+    "counterfactual": "检查经验依赖",
+    "emotion": "分辨情绪",
+    "agency": "检查行动",
+    "focus": "短时专注",
+    "forecast": "评估下一步",
+    "imprint": "检查积累",
+    "conflict": "核对变更",
+    "quiet": "静候线索",
+}
+
+
+@dataclass(frozen=True)
+class Item:
+    kind: str
+    key: tuple = ()
+    query: str = ""
+    turn: int = 0
+    salience: float = 0.5
+    confidence: float = 0.95
+    unresolved: bool = False
+    conflict: bool = False
+    parent: tuple = ()
+
+
+@dataclass(frozen=True)
+class Context:
+    day: int
+    turn: int
+    acquired: object
+    drive: object
+    affect: object
+    role: str
+    mood: str
+    present: bool
+    opened: bool
+    doing: bool
+    pending: bool
+    device: tuple
+    agenda: tuple
+    seen: tuple = ()
+    topic: str = ""
+
+
+def freeze(c, day, out, previous=None):
+    """Extract concepts, ownership slots and latent state. Never keep the utterance or output text."""
+    from .live_activity import pending_plan
+
+    ordinal = day.toordinal()
+    a = c.acquired.attention
+    memory = c.acquired.memory
+    attention = []
+    add = attention.append
+    activity = out.get("focus") or {}
+    for cue in (a.open_request, a.question, a.recent):
+        if not cue or cue.day != ordinal or c.turn - cue.turn > 3 or not cue.subject:
+            continue
+        query = READ_AS.get(cue.act, cue.act)
+        if query not in QUESTIONS:
+            continue
+        if any(x.key == cue.subject and x.query == query for x in attention):
+            continue
+        proof = activity.get("provenance") or {}
+        partial = cue == a.open_request or activity.get("evidence") in ("partial", "unknown")
+        clash = bool(proof.get("alternatives") or proof.get("revised"))
+        item = Item("association", cue.subject, query, cue.turn, 0.95, 0.99, partial, clash)
+        add(item)
+        add(replace(item, kind="verification", salience=0.83))
+        if clash:
+            add(replace(item, kind="conflict"))
+        if (
+            any(row.key == cue.subject for row in memory.bindings)
+            or activity.get("evidence") == "inferred"
+        ):
+            add(replace(item, kind="counterfactual", salience=0.76))
+        if any(row.key == cue.subject for row in memory.drafts):
+            add(replace(item, kind="imprint", salience=0.87))
+
+    affect = c.affect_trace
+    if affect and affect.day == ordinal and any(affect.citations[:2]):
+        latest = max(affect.stamped[:2])
+        if 0 <= c.turn - latest <= 2 and (out.get("affective", {}) or {}).get("active"):
+            add(
+                Item(
+                    "emotion",
+                    turn=latest,
+                    salience=0.98,
+                    conflict=any(len(x) > 1 for x in affect.citations[:2]),
+                )
+            )
+    pending = pending_plan(c)
+    dev = out.get("device") or {}
+    device = (dev.get("action"), dev.get("status")) if dev else ()
+    if device:
+        add(Item("agency", turn=c.turn, salience=0.94, unresolved=c.simulation is not None))
+    if c.turn and (pending or a.previous or getattr(c, "subject", None)):
+        add(Item("focus", turn=c.turn, salience=0.73, unresolved=pending))
+    if c.drive is not None:
+        add(Item("forecast", turn=c.turn, salience=0.60, unresolved=pending))
+    # Silent action ticks carry progress forward. A fresh input establishes
+    # a new attention scope even if the last message had many high scores.
+    same = bool(
+        previous and previous.turn == c.turn and not out.get("corrected") and previous.day == ordinal
+    )
+    if same:
+        attention.extend(
+            x for x in previous.agenda if x.kind in ("emotion", "imprint", "counterfactual") or x.parent
+        )
+    return Context(
+        ordinal,
+        c.turn,
+        c.acquired,
+        c.drive,
+        affect,
+        c.active_role,
+        out.get("mood", "neutral"),
+        c.cue is not None or c.concepts.state is not None,
+        c.open,
+        c.simulation is not None,
+        pending,
+        device,
+        tuple(dict.fromkeys(attention))[:16],
+        previous.seen if same else (),
+        activity.get("topic", "") or (previous.topic if same else ""),
+    )
+
+
+def fields(x, frame, level, busy):
+    seen = frame.seen.count(x)
+    age = min(4, frame.turn - x.turn)
+    cost = {
+        "counterfactual": 0.72,
+        "association": 0.4,
+        "verification": 0.53,
+        "imprint": 0.18,
+        "conflict": 0.64,
+        "forecast": 0.20,
+        "agency": 0.30,
+    }.get(x.kind, 0.15)
+    return [
+        0.97 - 0.12 * age,
+        x.salience,
+        float(x.unresolved),
+        float(x.conflict),
+        0.0 if seen else 1.0,
+        x.confidence,
+        cost,
+        RUNS[level][0],
+        float(busy),
+        x.salience,
+        float(age < 4),
+    ]
+
+
+def references(path):
+    extra = tuple(i for pair in (path.trend or {}).get("turns", ()) for i in pair)
+    return tuple(dict.fromkeys((*path.sources, *path.evidence.support, *extra)))
+
+
+def inspect(item, frame, system):
+    """Produce small, externally checkable observations of actual state."""
+    graph = system.learning.graph
+    memory = frame.acquired.memory
+    if item.kind == "forecast":
+        x = features("idle", frame.mood, frame.role, frame.present, "none", "wait", frame.opened)
+        y = system.controller(torch.tensor([[x]]), frame.drive)
+        action = MODES[int(y.mode.argmax())]
+        pace = PACE[int(y.pace.argmax())]
+        speech = SAY[int(y.say.argmax())]
+        result = {"think": "继续回顾", "act": "继续执行", "both": "同时回顾和行动", "wait": "暂时等待"}[
+            action
+        ]
+        line = "下一步倾向于" + result + "。"
+        if not frame.opened:
+            line = "当前对话已暂停主动发言。"
+        return (
+            line,
+            (frame.turn,),
+            (),
+            {"forecast": action, "pace": pace, "speech_candidate": speech != "quiet"},
+        )
+    if item.kind == "emotion":
+        from .affective_bridge import NAMES as AFFECT
+        from .affective_memory import FEELINGS, N
+
+        trace = frame.affect
+        items = []
+        refs = []
+        for k, label in enumerate(("你", "对方")):
+            values = trace.rows[0, k * N : (k + 1) * N]
+            mood = FEELINGS[int(values.argmax())]
+            if mood in AFFECT and trace.citations[k] and float(values.max()) >= 0.6:
+                items.append(label + "可能感到" + AFFECT[mood])
+                refs.extend(trace.citations[k])
+        return (
+            ("，".join(items) + "。" if items else "当事人的情绪还不明确。"),
+            tuple(dict.fromkeys(refs)),
+            (),
+            {},
+        )
+    if item.kind == "agency":
+        return (
+            (
+                "模拟任务仍在进行，已收到上一步的反馈。"
+                if frame.doing
+                else "模拟任务已经结束，已核对最后一次反馈。"
+            ),
+            (),
+            (),
+            {"receipt": list(frame.device)},
+        )
+    if item.kind == "focus":
+        a = frame.acquired.attention
+        if a.open_request:
+            return (
+                "还有一条关于「" + codeword(a.open_request.subject) + "」的线索没有补全。",
+                (a.open_request.turn,),
+                (),
+                {},
+            )
+        if frame.pending:
+            return "还有一项待处理的内容，是否接着说由发言模型决定。", (frame.turn,), (), {}
+        from .deliberation import SUBJECT
+
+        label = SUBJECT.get(frame.topic)
+        return (
+            (("目前的理解是，" + label + "。") if label else "本轮的短时关注点仍然有效。"),
+            (frame.turn,),
+            (),
+            {},
+        )
+    subject = codeword(item.key)
+    if item.kind == "imprint":
+        for r in memory.drafts:
+            if r.key == item.key and READ_AS[EDGES[r.relation]] == item.query:
+                count = len(r.witnesses)
+                return (
+                    f"「{subject}」的{QUERIES[item.query]}在 {count} 个日期有过记录，仍是临时权重。",
+                    tuple(w.turn for w in r.witnesses),
+                    (),
+                    {"norm": round(float(r.matrix.norm()), 5)},
+                )
+        return "这项观察已经离开临时权重区。", (), (), {}
+    path = graph.query(memory, item.key, item.query, frame.day)
+    sources = references(path)
+    ev = path.evidence
+    detail = dict(
+        routes=len(ev.routes),
+        alternatives=len(ev.alternatives),
+        revised=len(ev.revised),
+        bounded=ev.bounded,
+    )
+    if item.kind == "conflict":
+        refs = tuple(
+            dict.fromkeys((*sources, *ev.revised, *(i for route in ev.alternatives for i in route)))
+        )
+        if ev.alternatives:
+            return f"「{subject}」有不同的关联结果，不能把所有路径当成相互印证。", refs, (), detail
+        if ev.revised:
+            return f"「{subject}」有 {len(ev.revised)} 条旧记录已被后续信息修正。", refs, (), detail
+        return f"本次读取没有发现「{subject}」的冲突记录。", sources, (), detail
+    if item.kind == "counterfactual":
+        control = graph.query(memory, item.key, item.query, frame.day, without="weight")
+        changed = bool(path.value and path.value != control.value)
+        line = f"在副本中停用个人权重后，「{subject}」的{QUERIES[item.query]}" + (
+            "无法得到相同结果。" if changed else "没有变化。"
+        )
+        return line, sources, (), dict(detail, weight_dependent=changed)
+    if item.kind == "verification":
+        if not sources:
+            return (
+                f"没有找到能核实「{subject}」的{QUERIES[item.query]}的记录。",
+                (item.turn,),
+                (),
+                detail,
+            )
+        if path.guessed:
+            line = f"「{subject}」的这项推测来自同类经验，缺少直接观察。"
+        elif not path.settled:
+            line = f"关于「{subject}」的线索还不完整，不能确定最终答案。"
+        elif ev.bindings:
+            line = f"「{subject}」的结论使用了跨日权重，可以追溯到 {len(sources)} 条记录。"
+        elif len(ev.routes) > 1:
+            line = f"有 {len(ev.routes)} 条路径都指向「{path.value}」。"
+        else:
+            line = f"核到了 {len(sources)} 条来源，涉及「{subject}」的{QUERIES[item.query]}。"
+        return line, sources, (), detail
+    words = tuple(codeword(k) for k in path.words)
+    if path.settled and words:
+        trail = " → ".join((subject, *words))
+        line = ("从当前线索读到" if not item.parent else "关联到") + "「" + trail + "」。"
+    elif path.guessed:
+        line = f"根据同类经验，「{subject}」的{QUERIES[item.query]}可能是「{path.value}」。"
+    elif words:
+        line = f"从「{subject}」追到「{words[-1]}」，还缺下一条线索。"
+    else:
+        line = f"「{subject}」的{QUERIES[item.query]}还没有可确认的记录。"
+    extra = []
+    # Grow the agenda along real edges only. No newly imagined facts enter the graph.
+    if not item.parent and path.words:
+        for word in path.words[:3]:
+            if word == item.key:
+                continue
+            for k in (*memory.bindings, *memory.drafts):
+                if k.key == word:
+                    extra.append(
+                        Item(
+                            "association",
+                            word,
+                            READ_AS[EDGES[k.relation]],
+                            item.turn,
+                            0.56,
+                            0.83,
+                            parent=item.key,
+                        )
+                    )
+    return line, sources or (item.turn,), tuple(extra[:3]), detail
+
+
+@torch.inference_mode()
+def assess(model, frame, system, level, busy=False, join_only=False):
+    start = time.perf_counter()
+    # In an empty session the same policy can only choose rest. No imaginary
+    # user, inferred medical state or synthetic training event is introduced.
+    available = tuple(item for item in frame.agenda if item not in frame.seen)
+    rows = [fields(item, frame, level, busy) for item in available]
+    if not rows:
+        rows = [[0, 0, 0, 0, 0, 0, 0.9, RUNS[level][0], float(busy), 0, 0]]
+    i, utility, sync, expert = model.decide(rows)
+    if i is not None and available and (not join_only or sync > 0.65):
+        item = available[i]
+        line, refs, extras, details = inspect(item, frame, system)
+        frame = replace(
+            frame,
+            seen=(*frame.seen, item)[-24:],
+            agenda=tuple(dict.fromkeys((*frame.agenda, *extras)))[:16],
+        )
+        result = dict(
+            kind=item.kind, title=NAMES[item.kind], summary=line, sources=list(refs), details=details
+        )
+    else:
+        if join_only:
+            return frame, None
+        result = dict(kind="quiet", title=NAMES["quiet"], summary="", sources=[], details={})
+    result.update(
+        turn=frame.turn,
+        elapsed_ms=round((time.perf_counter() - start) * 1000, 3),
+        join=join_only,
+        expert=expert,
+        gain=round(utility, 4),
+        sync=round(sync, 4),
+    )
+    return frame, result
+
+
+class Stream:
+    """One small lane per connected page. The epoch guards both the input and the send boundary."""
+
+    def __init__(self, model, system, send):
+        self.model = model
+        self.system = system
+        self.send = send
+        self.level = "deep"
+        self.epoch = 0
+        self.count = 0
+        self.checks = 0
+        self.frame = None
+        self.wake = asyncio.Event()
+        self.ready = False
+        self.last_kind = None
+
+    def interrupt(self):
+        self.epoch += 1
+        self.ready = False
+        self.wake.set()
+
+    def reset(self, c, day):
+        self.interrupt()
+        self.count = self.checks = 0
+        self.frame = freeze(c, day, {})
+        self.ready = True
+        self.last_kind = None
+        self.wake.set()
+
+    def set_level(self, level):
+        self.interrupt()
+        self.level = level
+        self.ready = True
+        self.wake.set()
+
+    async def emit(self, epoch, event):
+        if epoch != self.epoch or not self.ready:
+            return
+        self.checks += 1
+        if event and event["kind"] != "quiet":
+            self.count += 1
+        if not event:
+            return
+        self.last_kind = event["kind"]
+        packet = dict(type="awareness", level=self.level, number=self.count, checks=self.checks, **event)
+        await self.send(packet, epoch)
+
+    async def accept(self, c, day, out):
+        self.interrupt()
+        epoch = self.epoch
+        frame = freeze(c, day, out, self.frame)
+        self.frame = frame
+        if self.level != "off" and not out.get("tick") and frame.agenda:
+            checked, event = await run_in_threadpool(
+                assess, self.model, frame, self.system, self.level, True, True
+            )
+            if epoch != self.epoch:
+                return None
+            if event:
+                self.frame = checked
+                self.count += 1
+                self.checks += 1
+                event.update(type="awareness", level=self.level, number=self.count, checks=self.checks)
+        else:
+            event = None
+        self.ready = True
+        self.wake.set()
+        return event
+
+    async def run(self):
+        wait = 0.6
+        while True:
+            try:
+                await asyncio.wait_for(self.wake.wait(), timeout=wait)
+            except TimeoutError:
+                pass
+            else:
+                self.wake.clear()
+                wait = 0.45 if self.level == "deep" else 0.95
+                continue
+            if not self.ready or self.level == "off" or self.frame is None:
+                wait = 60
+                continue
+            epoch = self.epoch
+            frame = self.frame
+            _, active, idle = RUNS[self.level]
+            try:
+                updated, event = await run_in_threadpool(
+                    assess, self.model, frame, self.system, self.level
+                )
+            except (RuntimeError, ValueError, KeyError, IndexError, TypeError, AttributeError):
+                # Pause the failed check. The user can still chat or reset the session.
+                updated = frame
+                event = dict(
+                    kind="error",
+                    title="回顾中断",
+                    summary="当前线索核验失败，已保留原有会话。",
+                    turn=frame.turn,
+                    sources=[],
+                    join=False,
+                    elapsed_ms=0,
+                    details={},
+                )
+            if epoch != self.epoch or not self.ready:
+                continue
+            self.frame = updated
+            await self.emit(epoch, event)
+            wait = idle if not event or event["kind"] in ("error", "quiet") else active

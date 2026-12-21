@@ -17,6 +17,19 @@ NAMES = dict(
 )
 
 
+def grounded_question(d):
+    """A question reading an existing participant slot cannot assert a new mood."""
+    if d.action != d.request or not d.sources or d.confidence < 0.90:
+        return False
+    slots = {"ask_self": (0,), "ask_other": (1,), "compare": (0, 1)}.get(d.action)
+    if not slots or any(change in ("copy", "current") for change in d.change[:2]):
+        return False
+    return all(
+        d.change[i] == "retain" and d.salience[i] >= 0.5 and (d.user, d.peer)[i] != "unknown"
+        for i in slots
+    )
+
+
 def eligible(d, out, change, act):
     if not d.active or d.action in ("pass", "silence"):
         return False
@@ -25,8 +38,11 @@ def eligible(d, out, change, act):
     if change is not None and change.response is not None and change.response.evidence != "dialogue":
         return False
     social = out.get("social") or {}
-    if social.get("request", "plain") not in ("plain", "listen", "advice", "silence"):
-        return False
+    request = social.get("request", "plain")
+    if request not in ("plain", "listen", "advice", "silence"):
+        # A caution about mixing speakers can also be a direct question.
+        # Keep corrections and the other independent speech acts intact.
+        return request in ("deny", "understand") and grounded_question(d)
     if d.action in ("ask_self", "ask_other", "compare", "clarify"):
         return d.request in ("ask_self", "ask_other", "compare", "clarify") and (
             d.confidence >= 0.90 or bool(d.sources)

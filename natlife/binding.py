@@ -79,8 +79,8 @@ class Binding:
         )
 
 
-def restore_rows(rows, clock):
-    if type(clock) != int or clock < 0 or len(rows) > CAP:
+def restore_rows(rows, clock, *, minimum=3, capacity=CAP):
+    if type(clock) != int or clock < 0 or len(rows) > capacity:
         raise ValueError("bad consolidation count")
     seen = set()
     result = []
@@ -105,7 +105,7 @@ def restore_rows(rows, clock):
             or type(row["corrected"]) != bool
             or type(stamp) != int
             or not previous < stamp <= clock
-            or not 3 <= len(src) <= DEPTH
+            or not minimum <= len(src) <= DEPTH
             or any(
                 type(t.day) != int
                 or type(t.turn) != int

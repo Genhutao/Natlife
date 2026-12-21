@@ -7,6 +7,7 @@ from .cue_archive import FILTER_SIZE, MAX_ARCHIVE, Trace
 from .experience_rows import MAX_ROWS, MAX_SUPPORT, Example, Trend
 from .growth_memory import Episodes, Experience
 from .plasticity import Consolidator, Fast
+from .incremental import WARM_CAP
 
 
 def dump_experience(state):
@@ -21,6 +22,7 @@ def dump_experience(state):
             if state.clock or state.bindings
             else {}
         ),
+        **(dict(drafts=[r.to_dict() for r in state.drafts]) if state.drafts else {}),
         trends=[
             dict(
                 group=r.group,
@@ -102,4 +104,9 @@ def load_experience(data):
         raise ValueError("invalid observation ancestry")
     clock = data.get("clock", 0)
     bindings = restore_rows(data.get("bindings", ()), clock)
-    return Experience(episodic, tuple(rows), archive, recent, dropped, parents, bindings, clock)
+    drafts = restore_rows(data.get("drafts", ()), clock, minimum=1, capacity=WARM_CAP)
+    if len({(r.key, r.relation) for r in (*bindings, *drafts)}) != len(bindings)+len(drafts):
+        raise ValueError("duplicate warm/durable concept")
+    if len({r.stamp for r in (*bindings, *drafts)}) != len(bindings)+len(drafts):
+        raise ValueError("duplicated concept clock")
+    return Experience(episodic, tuple(rows), archive, recent, dropped, parents, bindings, clock, drafts)

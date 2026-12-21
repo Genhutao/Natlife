@@ -84,7 +84,7 @@ def install(c, blob, now):
     ):
         raise ValueError("future observation")
     if memory.clock > turn or any(
-        b.witnesses[-1].turn > turn or b.witnesses[-1].day > stamp.toordinal() for b in memory.bindings
+        b.witnesses[-1].turn > turn or b.witnesses[-1].day > stamp.toordinal() for b in (*memory.bindings, *memory.drafts)
     ):
         raise ValueError("future consolidation")
     c.acquired = Acquired(memory, tastes=tastes)

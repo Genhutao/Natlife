@@ -41,6 +41,7 @@ class Event(BaseModel):
         "calibrate",
         "journal",
         "discard_log",
+        "attention",
         "profile",
         "forget_profile",
     ]
@@ -52,11 +53,14 @@ class Event(BaseModel):
     exercise: str = ""
     calibration: dict[str, list[float | int]] | None = Field(default=None, max_length=8)
     turn: int = Field(default=0, ge=0)
+    intensity: Literal["off", "low", "normal", "deep"] | None = None
 
     @model_validator(mode="after")
     def check(self):
         if bool(self.text) != (self.action == "say") or (self.action == "advance") != bool(self.days):
             raise ValueError("input does not match action")
+        if (self.intensity is not None) != (self.action == "attention"):
+            raise ValueError("attention level missing or unexpected")
         if self.handle and (self.action != "profile" or not self.enabled):
             raise ValueError("unexpected profile")
         if (self.enabled is not None) != (self.action in ("auto", "journal", "profile")):
@@ -120,7 +124,16 @@ def create_app(
     verbatim=None,
     affective=None,
     retention=None,
+    imprint=None,
+    reader=None,
+    attention=None,
 ):
+    if attention and not growth:
+        raise ValueError("ongoing attention needs a concept model")
+    if imprint and not retention:
+        raise ValueError("incremental updates require retention")
+    if reader and not growth:
+        raise ValueError("a concept reader requires growth")
     if retention and not growth:
         raise ValueError("durable concepts require growth")
     if affective and not (proactive and stance):
@@ -190,6 +203,15 @@ def create_app(
                     from .durability import Durability
 
                     app.state.network.learning.graph.retention = Durability.load(retention)
+                    if imprint:
+                        from .imprint import Imprint
+
+                        app.state.network.learning.graph.imprint = Imprint.load(imprint)
+                if reader:
+                    from .growth_language import GrowthEncoder
+
+                    # The graph retains its own immutable profile vocabulary.
+                    app.state.network.learning.reader = GrowthEncoder.load(reader)
                 if attribution:
                     from .attribution import Attributor
 
@@ -218,6 +240,10 @@ def create_app(
                 from .reader import load_reader
 
                 app.state.network.reader = load_reader(facts)
+        if attention:
+            from .attention_budget import AttentionBudget
+
+            app.state.attention = AttentionBudget.load(attention)
         app.state.lock = asyncio.Lock()
         app.state.connections = 0
         from .chat_journal import HOME, Journal
@@ -277,6 +303,12 @@ def create_app(
         )
     if retention:
         components["retention"] = retention
+    if imprint:
+        components["imprint"] = imprint
+    if reader:
+        components["concept_reader"] = reader
+    if attention:
+        components["attention"] = attention
     if affective:
         components["affective"] = affective
     if verbatim:
@@ -357,6 +389,15 @@ def create_app(
             pickle.UnpicklingError,
         )
 
+        stream = None
+        pump = None
+        sending = asyncio.Lock()
+
+        async def publish(event, epoch=None):
+            async with sending:
+                if epoch is None or (stream and stream.epoch == epoch and stream.ready):
+                    await ws.send_json(event)
+
         async def deliver(payload):
             nonlocal profile
             if profile and payload["type"] in ("step", "day", "undo") and not payload.get("tick"):
@@ -375,7 +416,18 @@ def create_app(
                 except (sqlite3.Error, OSError, ValueError):
                     log.enabled = False
                     payload["journal"] = dict(**log.status(), failed=True)
-            await ws.send_json(payload)
+            if stream:
+                if payload["type"] == "step":
+                    joined = await stream.accept(c, day, payload)
+                    if joined:
+                        payload["attention_result"] = joined
+                elif payload["type"] in ("reset", "day", "undo", "exercise", "calibration") or (
+                    payload["type"] == "profile" and not payload["profile"].get("failed")
+                ):
+                    stream.reset(c, day)
+                elif payload["type"] in ("error", "profile") and not stream.ready:
+                    stream.reset(c, day)
+            await publish(payload)
 
         async def activity(phase=None):
             info = {} if not observe else {"background": background}
@@ -397,6 +449,8 @@ def create_app(
                         item = Event.model_validate_json(packet)
                     except ValidationError:
                         item = None
+                    if stream and item and item.action not in ("auto", "journal", "discard_log"):
+                        stream.interrupt()
                     pending += 1
                     await inbox.put(item)
             except (WebSocketDisconnect, RuntimeError, KeyError):
@@ -407,6 +461,12 @@ def create_app(
         auto = True
         day = date.today()
         c = conversation()
+        if attention and ws.query_params.get("stream") == "1":
+            from .attention_stream import Stream
+
+            stream = Stream(app.state.attention, app.state.network, publish)
+            stream.reset(c, day)
+            pump = asyncio.create_task(stream.run())
         deadline = None
         last_user = time.monotonic()
         exercises = {}
@@ -419,6 +479,7 @@ def create_app(
                 dict(
                     type="ready",
                     can_save_review=True,
+                    attention=stream.level if stream else None,
                     journal_available=journal,
                     growth_enabled=growth,
                     profiles_available=profiles,
@@ -443,7 +504,8 @@ def create_app(
             )
             while True:
                 now = time.monotonic()
-                expiry = last_user + TTL
+                # A connected observer has its own ongoing, bounded work.
+                expiry = now + TTL if stream and stream.level != "off" else last_user + TTL
                 if now >= expiry:
                     await ws.close(code=1001)
                     return
@@ -468,6 +530,13 @@ def create_app(
                     continue
                 if not background:
                     last_user = time.monotonic()
+                if item.action == "attention":
+                    if stream is None:
+                        await deliver(dict(type="error", message="当前连接没有开启持续思考。"))
+                    else:
+                        stream.set_level(item.intensity)
+                        await deliver(dict(type="attention", attention=stream.level))
+                    continue
                 if item.action in ("profile", "forget_profile"):
                     if store is None:
                         await deliver(dict(type="error", message="当前服务未启用经验档案。"))
@@ -699,6 +768,10 @@ def create_app(
         except WebSocketDisconnect:
             pass
         finally:
+            if pump is not None:
+                pump.cancel()
+                with suppress(asyncio.CancelledError, WebSocketDisconnect, RuntimeError):
+                    await pump
             reader.cancel()
             with suppress(asyncio.CancelledError):
                 await reader
@@ -725,6 +798,7 @@ if __name__ == "__main__":
             "n1_attendance",
             "n1_listening",
             "n1_participation",
+            "n1_resumption",
         ),
         default="n1_dialogic",
     )
@@ -768,6 +842,9 @@ if __name__ == "__main__":
     parser.add_argument("--verbatim")
     parser.add_argument("--affective")
     parser.add_argument("--retention")
+    parser.add_argument("--imprint")
+    parser.add_argument("--reader")
+    parser.add_argument("--attention")
     parser.add_argument("--profiles", action="store_true")
     parser.add_argument(
         "--topic",
@@ -824,6 +901,9 @@ if __name__ == "__main__":
             verbatim=args.verbatim,
             affective=args.affective,
             retention=args.retention,
+            imprint=args.imprint,
+            reader=args.reader,
+            attention=args.attention,
             profiles=args.profiles,
             topic=args.topic,
             policy=args.policy,

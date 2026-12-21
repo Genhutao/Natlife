@@ -76,6 +76,9 @@ def run(port):
             story, story_events = tab(1260, 830)
             say(story, "给我讲个小故事")
             first = story.locator("article.reply .deliberation")
+            if story.locator("#mind").is_visible():
+                assert first.get_attribute("open") is None
+                first.locator(":scope > summary").click()
             assert first.get_attribute("open") is not None
             first.locator(":scope > summary").click()
             story.fill("#text", "保留这段未发送的草稿")
@@ -90,6 +93,9 @@ def run(port):
             ):
                 say(mobile, message)
             latest = mobile.locator("article.reply").last
+            if mobile.locator("#mind").is_visible():
+                assert latest.locator(".deliberation:not([open])").count() == 1
+                latest.locator(".deliberation > summary").click()
             assert latest.locator(".deliberation[open] + p").count() == 1
             selected = latest.evaluate(
                 """row => {
@@ -154,6 +160,10 @@ def run(port):
             assert first.get_attribute("open") is None
             assert story.input_value("#text") == "保留这段未发送的草稿"
             assert story.evaluate("document.activeElement.id") == "text"
+            if story.locator("#mind").is_visible():
+                assert story.locator("article.extra .deliberation:not([open])").count() == 2
+                for panel in story.locator("article.extra .deliberation > summary").all():
+                    panel.click()
             assert story.locator("article.extra .deliberation[open]").count() == 2
             story.locator("#activity > summary").click()
             events = story.inner_text("#activityList")

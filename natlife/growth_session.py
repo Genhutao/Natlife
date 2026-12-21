@@ -73,10 +73,13 @@ class Acquired:
             examples=sum(len(x.support) for x in mem.trends),
             dates=len({t.day for x in mem.trends for t in x.support}),
             parameters=sum(x.learned.weight.numel() for x in mem.trends)
-            + sum(x.matrix.numel() for x in mem.bindings),
+            + sum(x.matrix.numel() for x in (*mem.drafts, *mem.bindings)),
             **(
                 dict(
                     bindings=len(mem.bindings),
+                    drafts=len(mem.drafts),
+                    temporary_parameters=sum(x.matrix.numel() for x in mem.drafts),
+                    draft_days=sum(len(x.witnesses) for x in mem.drafts),
                     consolidated=sum(x.matrix.numel() for x in mem.bindings),
                     encounters=sum(len(x.witnesses) for x in mem.bindings),
                 )
@@ -292,7 +295,7 @@ class Learning:
         topic = t.name if t.confidence >= 0.72 else "pass"
         relative = t.referent if t.strength > 0.72 else "explicit"
         recent = a.recent if a.recent and a.recent.day == day and turn - a.recent.turn <= 3 else None
-        reading = (self.auxiliary if relative != "explicit" else self.graph.encoder).parse([text])[0]
+        reading = (self.auxiliary if relative != "explicit" else getattr(self, "reader", self.graph.encoder)).parse([text])[0]
         if reading.confidence < 0.81 or event in ("hypothetical", "retract"):
             reading = Reading("plain", "", "", reading.confidence, 0.0)
         origin = None

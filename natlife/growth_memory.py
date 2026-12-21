@@ -38,6 +38,7 @@ class Experience:
     parents: tuple = ()
     bindings: tuple = ()
     clock: int = 0
+    drafts: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -72,6 +73,7 @@ class Growth:
         self.capacity = capacity
         self.spread = None
         self.retention = None
+        self.imprint = None
 
     @classmethod
     def load(cls, cursor="n1_conflicts", encoder="n1_growth", capacity=128, branches=False):
@@ -174,7 +176,13 @@ class Growth:
                 if n in certificate
             )
             if backed:
-                result = replace(result, evidence=replace(result.evidence, bindings=backed))
+                from .spreading import mentions
+
+                # Consolidated rows can each contain several pronoun references.
+                # Recover the ancestors of all supporting days, not just the newest.
+                evidence = replace(result.evidence, bindings=backed)
+                ancestors = mentions(state.parents, (*result.sources, *evidence.support))
+                result = replace(result, evidence=replace(evidence, origins=ancestors))
         if (
             result.settled
             or q not in ("purpose", "property")
@@ -272,5 +280,11 @@ class Growth:
         if self.retention is not None and without not in ("experience", "binding"):
             from .binding import commit
 
-            result = commit(self, state, result, Trace(x, y, idx, day, reading.strength, turn))
+            trace = Trace(x, y, idx, day, reading.strength, turn)
+            if self.imprint is not None:
+                from .incremental import advance
+
+                result = advance(self, state, result, trace, reading.confidence, without)
+            else:
+                result = commit(self, state, result, trace)
         return result

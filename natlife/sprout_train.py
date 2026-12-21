@@ -64,7 +64,14 @@ def objective(net, batch):
 
 
 def train(
-    *, steps=8200, seed=581436, base="n1_growth", name="n1_sprout", data=sprout_lessons, rate=0.00043
+    *,
+    steps=8200,
+    seed=581436,
+    base="n1_growth",
+    name="n1_sprout",
+    data=sprout_lessons,
+    rate=0.00043,
+    stable_addresses=False,
 ):
     if not name.startswith("n1_sprout") or not name.replace("_", "").isalnum() or name == base:
         raise ValueError("use a distinct n1_sprout checkpoint")
@@ -72,11 +79,15 @@ def train(
     torch.set_num_threads(2)
     torch.manual_seed(seed)
     net = GrowthEncoder.load(base).train()
+    if stable_addresses:
+        # Personal rows use the parent token directions, including after a reader upgrade.
+        net.tok_emb.requires_grad_(False)
     params = [v for v in net.parameters() if v.requires_grad]
     opt = torch.optim.AdamW(params, lr=rate, weight_decay=0.008)
     sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps, eta_min=0.000022)
     report = dict(
         parent=base,
+        stable_addresses=stable_addresses,
         parent_sha256=digest(ROOT / "adapters" / (base + ".pt")),
         steps=steps,
         seed=seed,
