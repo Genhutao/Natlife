@@ -55,6 +55,13 @@ ChatParams parse_chat_params(const json& body, const std::string& default_platfo
     p.max_tokens = jint(body, "max_tokens", 0);
     p.temperature = bhas(body, "temperature") ? jnum(body, "temperature", -1.0) : -1.0;
     p.include_prompt = jbool(body, "include_prompt", false);
+    if (bhas(body, "layered")) {
+        p.has_layered = true;
+        p.layered = jbool(body, "layered", false);
+    } else if (to_lower_ascii(bstr(body, "mode", "")) == "layered" || to_lower_ascii(bstr(body, "mode", "")) == "mind") {
+        p.has_layered = true;
+        p.layered = true;
+    }
     p.metadata = body.contains("metadata") && body["metadata"].is_object() ? body["metadata"] : json::object();
     return p;
 }
@@ -312,6 +319,9 @@ json PersonHub::context_impl_locked(const json& body, bool ensure_thread) {
     json links = json::array();
     if (!thread_id.empty()) for (const auto& l : threads_.links(thread_id)) links.push_back(l);
     json l4 = worker_.l4_heuristic(text, search["items"], ss, world, gate_state, proj);
+    json env = surroundings_locked();
+    bool layered = bhas(body, "layered") ? jbool(body, "layered", false)
+                                         : (to_lower_ascii(bstr(body, "mode", "")) == "layered" || cfg_.layered_mind);
 
     PromptInput pi;
     pi.user_text = text;
@@ -325,6 +335,8 @@ json PersonHub::context_impl_locked(const json& body, bool ensure_thread) {
     pi.persona = proj;
     pi.persistent_roles = roles;
     pi.world = world;
+    pi.surroundings = env;
+    pi.layered = layered;
     pi.phone = phone_prompt_locked(thread_id);
     pi.self_state = ss;
     pi.memory_search = search;
@@ -358,6 +370,8 @@ json PersonHub::context_impl_locked(const json& body, bool ensure_thread) {
                 {"memory_search", search},
                 {"l4_gate", gate_state},
                 {"l4", l4},
+                {"environment", env},
+                {"layered", layered},
                 {"phone", pi.phone},
                 {"self_state", ss},
                 {"warnings", warnings}};
@@ -371,6 +385,7 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
     std::vector<std::string> warnings;
     std::vector<std::string> event_ids;
     std::vector<std::string> action_ids;
+    const bool layered = p.has_layered ? p.layered : cfg_.layered_mind;
     std::string tid = p.thread_id;
     if (tid.empty()) tid = new_id("thr");
 
@@ -519,6 +534,8 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
     pi.persona = proj;
     pi.persistent_roles = roles;
     pi.world = world;
+    pi.surroundings = surroundings_locked();
+    pi.layered = layered;
     pi.phone = phone_prompt_locked(tid);
     pi.self_state = ss;
     pi.memory_search = search;
@@ -557,6 +574,16 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
                         {"memory_writes", parsed.memory_writes}, {"outbox", parsed.outbox},
                         {"state_updates", parsed.state_updates}, {"citations", parsed.citations},
                         {"internal_notes", parsed.internal_notes}};
+    if (layered) {
+        // Consciousness has no tools: only thought/doing/speech/memory/citations
+        // reach the contract validator; actions/outbox/state_updates are ignored
+        // (the maintenance layer owns world/outbox execution).
+        parsed_json["actions"] = json::array();
+        parsed_json["outbox"] = json::array();
+        parsed_json["state_updates"] = json::array();
+        parsed_json["thought"] = parsed.thought;
+        parsed_json["doing"] = parsed.doing;
+    }
     json validation;
     {
         HubUnlockGuard ug(mu_);
@@ -567,59 +594,115 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
     if (validation.contains("issues") && validation["issues"].is_array()) {
         for (const auto& i : validation["issues"]) if (i.is_string()) warnings.push_back("validation:" + i.get<std::string>());
     }
+    if (layered) {
+        // Layered consciousness may legitimately omit speech; the maintenance
+        // world_update becomes the visible result, so this warning is noise.
+        warnings.erase(std::remove(warnings.begin(), warnings.end(), "validation:empty_speech"), warnings.end());
+    }
 
-    // ---- execute world actions ----
+    // ---- execute world actions / layered maintenance ----
     json action_results = json::array();
+    json executed_actions = json::array();
     int actions_failed = 0;
-    for (size_t i = 0; i < parsed.actions.size(); ++i) {
-        const json& a = parsed.actions[i];
-        std::string intent = jstr(a, "intent", "");
-        std::string target = jstr(a, "target", "");
-        json params = a.value("params", json::object());
-        if (!params.is_object()) params = json::object();
-        json result = execute_action_locked(intent, target, params, tid, "Galaxy v0.1", roleplay);
-        for (const auto& e : result.value("delivered_event_ids", json::array())) {
-            if (e.is_string()) event_ids.push_back(e.get<std::string>());
+    json maint_outbox_items = json::array();
+    json maint_outbox_ids = json::array();
+    std::string thought;
+    std::string doing;
+    std::string world_update;
+    std::string scene_description;
+    bool blocked = false;
+    bool unhandled = false;
+    json maintenance_info = json::object();
+    if (layered) {
+        // Consciousness layer output: 想 (thought) / 做 (doing). It has no tools;
+        // the maintenance layer plans + validates + executes `doing` and returns
+        // the world change description / phone screen / blocked scene description.
+        thought = parsed.thought;
+        doing = parsed.doing;
+        if (!parsed.actions.empty()) warnings.push_back("consciousness_actions_ignored");
+        if (!parsed.outbox.empty()) warnings.push_back("consciousness_outbox_ignored");
+        if (!parsed.state_updates.empty()) warnings.push_back("consciousness_state_updates_ignored");
+        if (doing.empty() && !parsed.actions.empty() && parsed.actions[0].is_object()) {
+            const json& a0 = parsed.actions[0];
+            doing = jstr(a0, "intent", "") + (jstr(a0, "target", "").empty() ? "" : " " + jstr(a0, "target", ""));
+            warnings.push_back("doing_derived_from_actions");
         }
-        bool ok = jbool(result, "ok", false);
-        std::string status = jstr(result, "status", ok ? "executed" : "failed");
-        std::string error = jstr(result, "error", "");
-        json act = ledger_.record("world", intent, target, params, status, result,
-                                  result.value("effects", json::object()), tid, "Galaxy v0.1", roleplay,
-                                  {}, "", error);
-        action_ids.push_back(act["id"]);
-        EventInput we;
-        we.topic = "world_action";
-        we.producer = "hub";
-        we.thread_id = tid;
-        we.roleplay = roleplay;
-        we.payload = {{"action_id", act["id"]}, {"index", i}, {"intent", intent}, {"target", target},
-                      {"params", params}, {"status", status}, {"ok", ok},
-                      {"simulated", jbool(result, "simulated", false)}, {"roleplay", roleplay},
-                      {"effects", result.value("effects", json::object())},
-                      {"observation", jstr(result, "observation", "")}, {"error", error}};
-        json wev = events_.append(we);
-        event_ids.push_back(wev["id"]);
-        std::string obs_text = jstr(result, "observation", "");
-        if (ok && !roleplay && !obs_text.empty()) {
-            EventInput wo;
-            wo.topic = "world_observed";
-            wo.producer = "hub";
-            wo.thread_id = tid;
-            wo.cues = extract_cues(obs_text);
-            wo.payload = {{"action_id", act["id"]}, {"intent", intent}, {"target", target},
-                          {"observation", obs_text}, {"source", "world_executed"}};
-            json wo_ev = events_.append(wo);
-            event_ids.push_back(wo_ev["id"]);
+        if (doing.empty()) {
+            doing = "看看周围";
+            warnings.push_back("doing_defaulted");
         }
-        action_results.push_back({{"index", i}, {"intent", intent}, {"target", target}, {"ok", ok},
-                                  {"status", status}, {"simulated", jbool(result, "simulated", false)},
-                                  {"roleplay", roleplay}, {"effects", result.value("effects", json::object())},
-                                  {"observation", jstr(result, "observation", "")}, {"error", error},
-                                  {"action_id", act["id"]}, {"ledger_status", status}});
-        if (!ok) {
-            ++actions_failed;
-            warnings.push_back("action_failed:" + intent);
+        parsed.actions = json::array();
+        parsed.outbox = json::array();
+        parsed.state_updates = json::array();
+        EventInput mt;
+        mt.topic = "mind_thought";
+        mt.producer = "consciousness";
+        mt.thread_id = tid;
+        mt.roleplay = roleplay;
+        mt.payload = {{"thought", utf8_truncate(thought, 1600)}, {"doing", doing},
+                      {"speech", utf8_truncate(parsed.speech, 2000)}};
+        event_ids.push_back(events_.append(mt)["id"]);
+        json mout;
+        maintenance_execute_locked(doing, thought, tid, roleplay, event_ids, warnings, action_results,
+                                   executed_actions, action_ids, maint_outbox_items, maint_outbox_ids,
+                                   actions_failed, mout);
+        maintenance_info = mout;
+        world_update = jstr(mout, "world_update", "");
+        scene_description = jstr(mout, "scene_description", "");
+        blocked = jbool(mout, "blocked", false);
+        unhandled = jbool(mout, "unhandled", false);
+    } else {
+        executed_actions = parsed.actions;
+        for (size_t i = 0; i < parsed.actions.size(); ++i) {
+            const json& a = parsed.actions[i];
+            std::string intent = jstr(a, "intent", "");
+            std::string target = jstr(a, "target", "");
+            json params = a.value("params", json::object());
+            if (!params.is_object()) params = json::object();
+            json result = execute_action_locked(intent, target, params, tid, "Galaxy v0.1", roleplay);
+            for (const auto& e : result.value("delivered_event_ids", json::array())) {
+                if (e.is_string()) event_ids.push_back(e.get<std::string>());
+            }
+            bool ok = jbool(result, "ok", false);
+            std::string status = jstr(result, "status", ok ? "executed" : "failed");
+            std::string error = jstr(result, "error", "");
+            json act = ledger_.record("world", intent, target, params, status, result,
+                                      result.value("effects", json::object()), tid, "Galaxy v0.1", roleplay,
+                                      {}, "", error);
+            action_ids.push_back(act["id"]);
+            EventInput we;
+            we.topic = "world_action";
+            we.producer = "hub";
+            we.thread_id = tid;
+            we.roleplay = roleplay;
+            we.payload = {{"action_id", act["id"]}, {"index", i}, {"intent", intent}, {"target", target},
+                          {"params", params}, {"status", status}, {"ok", ok},
+                          {"simulated", jbool(result, "simulated", false)}, {"roleplay", roleplay},
+                          {"effects", result.value("effects", json::object())},
+                          {"observation", jstr(result, "observation", "")}, {"error", error}};
+            json wev = events_.append(we);
+            event_ids.push_back(wev["id"]);
+            std::string obs_text = jstr(result, "observation", "");
+            if (ok && !roleplay && !obs_text.empty()) {
+                EventInput wo;
+                wo.topic = "world_observed";
+                wo.producer = "hub";
+                wo.thread_id = tid;
+                wo.cues = extract_cues(obs_text);
+                wo.payload = {{"action_id", act["id"]}, {"intent", intent}, {"target", target},
+                              {"observation", obs_text}, {"source", "world_executed"}};
+                json wo_ev = events_.append(wo);
+                event_ids.push_back(wo_ev["id"]);
+            }
+            action_results.push_back({{"index", i}, {"intent", intent}, {"target", target}, {"ok", ok},
+                                      {"status", status}, {"simulated", jbool(result, "simulated", false)},
+                                      {"roleplay", roleplay}, {"effects", result.value("effects", json::object())},
+                                      {"observation", jstr(result, "observation", "")}, {"error", error},
+                                      {"action_id", act["id"]}, {"ledger_status", status}});
+            if (!ok) {
+                ++actions_failed;
+                warnings.push_back("action_failed:" + intent);
+            }
         }
     }
 
@@ -686,6 +769,18 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
             outbox_items.push_back(*item);
             outbox_ids.push_back(oid);
         }
+    }
+    // Layered maintenance send_message/outbox items (already recorded + enqueued
+    // by the maintenance tool; surface them in the chat response too).
+    for (const auto& item : maint_outbox_items) {
+        if (!item.is_object()) continue;
+        std::string oid = jstr(item, "id", "");
+        if (oid.empty()) continue;
+        bool seen = false;
+        for (const auto& x : outbox_ids) if (x == oid) seen = true;
+        if (seen) continue;
+        outbox_items.push_back(item);
+        outbox_ids.push_back(oid);
     }
 
     // ---- state updates ----
@@ -815,18 +910,38 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
     }
 
     // ---- speech action ----
-    json speech_result = {{"text", parsed.speech}, {"citations", citations_valid},
+    // In layered mode the maintenance layer's world_update is the visible
+    // result when consciousness has no speech of its own (e.g. a blocked plan
+    // returns the scene description).
+    std::string final_speech = parsed.speech;
+    if (layered) {
+        // The maintenance layer's blocked scene description takes precedence over
+        // the consciousness's intended speech: the visible result must state that
+        // the action did not happen and what is missing (the original speech is
+        // preserved in consciousness_speech for audit/debugging).
+        if (blocked) final_speech = world_update.empty() ? scene_description : world_update;
+        else if (final_speech.empty()) final_speech = world_update;
+    }
+    json speech_result = {{"text", final_speech}, {"citations", citations_valid},
                           {"internal_notes", parsed.internal_notes},
-                          {"chars", static_cast<int>(utf8_len(parsed.speech))}};
+                          {"chars", static_cast<int>(utf8_len(final_speech))}};
     json speech_act = ledger_.record("speech", "reply", "", json::object(), "executed", speech_result,
-                                     {{"chars", static_cast<int>(utf8_len(parsed.speech))}},
+                                     {{"chars", static_cast<int>(utf8_len(final_speech))}},
                                      tid, "Galaxy v0.1", roleplay);
 
     // ---- assistant message ----
     json assistant_payload = {
-        {"text", parsed.speech},
+        {"text", final_speech},
         {"raw", utf8_truncate(pres.text, 8000)},
-        {"actions", parsed.actions},
+        {"layered", layered},
+        {"thought", thought},
+        {"doing", doing},
+        {"world_update", world_update},
+        {"scene_description", scene_description},
+        {"blocked", blocked},
+        {"unhandled", unhandled},
+        {"consciousness_speech", layered ? parsed.speech : ""},
+        {"actions", executed_actions},
         {"action_results", action_results},
         {"action_ids", action_ids},
         {"memory_ids", memory_ids},
@@ -853,7 +968,7 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
     ae.producer = jstr(meta, "mode", "hub");
     ae.thread_id = tid;
     ae.roleplay = roleplay;
-    ae.cues = extract_cues(parsed.speech);
+    ae.cues = extract_cues(final_speech);
     ae.payload = assistant_payload;
     json assistant_ev = events_.append(ae);
     event_ids.push_back(assistant_ev["id"]);
@@ -863,8 +978,14 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
         {"assistant_event_id", assistant_event_id},
         {"thread_id", tid},
         {"provider", meta},
-        {"speech_chars", static_cast<int>(utf8_len(parsed.speech))},
-        {"actions", parsed.actions.size()},
+        {"layered", layered},
+        {"thought", thought},
+        {"doing", doing},
+        {"world_update", world_update},
+        {"blocked", blocked},
+        {"unhandled", unhandled},
+        {"speech_chars", static_cast<int>(utf8_len(final_speech))},
+        {"actions", executed_actions.size()},
         {"actions_failed", actions_failed},
         {"memory_writes", memory_writes.size()},
         {"outbox", outbox_items.size()},
@@ -885,7 +1006,7 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
     json completion_ev = events_.append(ce);
     event_ids.push_back(completion_ev["id"]);
 
-    threads_.touch(tid, utf8_truncate(parsed.speech.empty() ? p.text : parsed.speech, 300));
+    threads_.touch(tid, utf8_truncate(final_speech.empty() ? p.text : final_speech, 300));
 
     json ss_fresh = ledger_.self_state(tid, cfg_.action_limit);
     dedupe_warnings(warnings);
@@ -919,6 +1040,8 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
 
     json event_ids_json = json::array();
     for (const auto& e : event_ids) event_ids_json.push_back(e);
+    json env_now = surroundings_locked();
+    json missing_out = maintenance_info.value("missing", json::array());
 
     return json{
         {"ok", true},
@@ -927,14 +1050,25 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
         {"event_id", assistant_event_id},
         {"completion_event_id", completion_ev["id"]},
         {"prompt_event_id", prompt_info["event_id"]},
-        {"speech", parsed.speech},
-        {"reply", parsed.speech},
+        {"layered", layered},
+        {"speech", final_speech},
+        {"reply", final_speech},
+        {"thought", thought},
+        {"doing", doing},
+        {"world_update", world_update},
+        {"scene_description", scene_description},
+        {"blocked", blocked},
+        {"unhandled", unhandled},
+        {"consciousness_speech", layered ? parsed.speech : ""},
+        {"missing", missing_out},
+        {"maintenance", maintenance_info},
+        {"environment", env_now},
         {"internal_notes", parsed.internal_notes},
         {"roleplay", roleplay},
         {"role", role},
         {"cues", cues},
         {"ignored_cues", search.value("ignored_cues", json::array())},
-        {"actions", parsed.actions},
+        {"actions", executed_actions},
         {"action_results", action_results},
         {"memory_writes", memory_writes},
         {"memory_skipped", memory_skipped},
@@ -1500,6 +1634,8 @@ json PersonHub::dsh_prepare_impl_locked(const json& body) {
     }
     if (jbool(l4, "fallback", false)) warnings.push_back("local_worker_fallback:l4");
     json l4_ev = emit_local_job_locked("l4", l4, thread_id, event_ids);
+    json env = surroundings_locked();
+    bool layered = bhas(body, "layered") ? jbool(body, "layered", false) : cfg_.layered_mind;
 
     PromptInput pi;
     pi.user_text = text;
@@ -1513,6 +1649,8 @@ json PersonHub::dsh_prepare_impl_locked(const json& body) {
     pi.persona = proj;
     pi.persistent_roles = roles;
     pi.world = world;
+    pi.surroundings = env;
+    pi.layered = layered;
     pi.phone = phone_prompt_locked(thread_id);
     pi.self_state = ss;
     pi.memory_search = search;
@@ -1571,6 +1709,8 @@ json PersonHub::dsh_prepare_impl_locked(const json& body) {
         {"estimated_tokens", cp.estimated_tokens},
         {"l4_gate", gate_state},
         {"l4", l4},
+        {"environment", env},
+        {"layered", layered},
         {"phone", phone_prompt_locked(thread_id)},
         {"memory_search", search},
         {"memory_writes", memory_writes},

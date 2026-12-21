@@ -102,6 +102,30 @@ CREATE TABLE IF NOT EXISTS world_observations (
   noticed INTEGER NOT NULL DEFAULT 1, thread_id TEXT,
   evidence_json TEXT NOT NULL DEFAULT '[]', created_at TEXT NOT NULL
 );
+-- Layered consciousness/maintenance environment (fixed anchors + dynamic props +
+-- agent position/body + phone screen; see maintenance.cpp). Kept separate from the
+-- legacy compact room tables so legacy world tests/contracts stay stable.
+CREATE TABLE IF NOT EXISTS env_agent (
+  id INTEGER PRIMARY KEY CHECK(id=1),
+  scene TEXT NOT NULL DEFAULT 'home',
+  location TEXT NOT NULL DEFAULT 'room',
+  body_json TEXT NOT NULL DEFAULT '{}',
+  updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS env_props (
+  id TEXT PRIMARY KEY,
+  scene TEXT NOT NULL,
+  location TEXT NOT NULL DEFAULT '',
+  name TEXT NOT NULL,
+  kind TEXT NOT NULL DEFAULT 'prop',
+  fixed INTEGER NOT NULL DEFAULT 0,
+  state_json TEXT NOT NULL DEFAULT '{}',
+  registered_by TEXT NOT NULL DEFAULT 'maintenance',
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_env_props_scene ON env_props(scene, location);
+
 CREATE TABLE IF NOT EXISTS actions (
   id TEXT PRIMARY KEY, idempotency_key TEXT UNIQUE, thread_id TEXT,
   actor TEXT NOT NULL DEFAULT 'Galaxy v0.1', kind TEXT NOT NULL DEFAULT 'action',

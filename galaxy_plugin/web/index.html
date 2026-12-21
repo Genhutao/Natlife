@@ -1325,6 +1325,9 @@ body.drawer-open { overflow: hidden; }
                     <label class="checkbox" title="勾选后本轮按角色扮演处理；角色扮演动作只做模拟，不改世界">
                       <input type="checkbox" id="chat-roleplay"> <span>角色扮演 roleplay</span>
                     </label>
+                    <label class="checkbox" title="分层意识/维护层：意识层只输出想（thought）/做（doing）、没有工具；维护层执行动作、注册场景道具、校验连续性并更新周围环境与手机屏幕">
+                      <input type="checkbox" id="chat-layered"> <span>分层意识/维护层 layered</span>
+                    </label>
                     <label class="inline-field"><span>会话</span>
                       <select id="chat-thread-select" data-thread-select="chat" aria-label="目标会话"></select>
                     </label>
@@ -1587,6 +1590,7 @@ body.drawer-open { overflow: hidden; }
       <!-- ================= 世界 ================= -->
       <section class="view" id="view-world" data-view-panel="world" aria-label="世界">
         <div class="stack">
+          <div id="env-root" class="env-root"></div>
           <div id="phone-root" class="phone-root">
             <div class="card"><div class="state loading"><span class="spinner" aria-hidden="true"></span><span>加载手机与外部消息…</span></div></div>
           </div>
@@ -2123,7 +2127,9 @@ body.drawer-open { overflow: hidden; }
     role_promoted: '角色晋升', action_recorded: '动作记录', feedback: '反馈',
     assistant_message: '助手消息', chat_completed: '对话完成', ingress_received: '消息接入',
     dsh_prepare: 'DSH 准备', dsh_observe: 'DSH 观察',
-    phone_message_received: '手机消息到达', phone_message_delivered: '手机消息送达'
+    phone_message_received: '手机消息到达', phone_message_delivered: '手机消息送达',
+    mind_thought: '分层意识（想/做）', maintenance_result: '维护层结果', maintenance_action: '维护动作',
+    prop_registered: '场景道具注册'
   };
 
   var TOPIC_CATEGORY = {
@@ -2136,6 +2142,8 @@ body.drawer-open { overflow: hidden; }
     memory_written: 'memory', memory_forgotten: 'memory', memory_corrected: 'memory',
     memory_consolidated: 'memory', world_action: 'world', world_observed: 'world',
     phone_message_received: 'world', phone_message_delivered: 'world',
+    mind_thought: 'conversation', maintenance_result: 'world', maintenance_action: 'world',
+    prop_registered: 'world',
     action_recorded: 'actions', outbox_enqueued: 'outbox', outbox_delivered: 'outbox',
     local_worker_job: 'local', feedback: 'feedback'
   };
@@ -2388,6 +2396,20 @@ body.drawer-open { overflow: hidden; }
         var target = p.target || (p.action && p.action.target) || '';
         var status = p.status || (p.action && p.action.status) || '';
         if (intent || target) return (intent || '动作') + (target ? ' → ' + target : '') + (status ? ' · ' + status : '') + (p.simulated ? '（模拟）' : '');
+      }
+      if (event.topic === 'mind_thought') {
+        return '想：' + fmtVal(p.thought || '', 70) + '；做：' + fmtVal(p.doing || '', 34);
+      }
+      if (event.topic === 'maintenance_result') {
+        var prefix = p.blocked ? '维护层拦截：' : (p.unhandled ? '维护层未匹配：' : '维护层：');
+        return prefix + fmtVal(p.world_update || p.scene_description || '', 92) + (Array.isArray(p.missing) && p.missing.length ? '（缺：' + p.missing.join('、') + '）' : '');
+      }
+      if (event.topic === 'maintenance_action') {
+        return '维护动作 ' + (p.tool || '—') + (p.target ? ' → ' + p.target : '') + ' · ' + (p.status || '?') + (p.observation ? '：' + fmtVal(p.observation, 60) : '');
+      }
+      if (event.topic === 'prop_registered') {
+        var names = Array.isArray(p.props) ? p.props.map(function (x) { return x && (x.name || x.id) || ''; }).filter(Boolean) : [];
+        return '注册场景道具（' + (p.scene || '—') + '）：' + fmtVal(names.join('、'), 80);
       }
       if (event.topic === 'outbox_delivered' && p.status) return 'outbox ' + p.status + (p.error ? '：' + p.error : '');
       if (event.topic === 'phone_message_received') return '外部消息 ' + (p.platform || '—') + ' · ' + (p.sender || '—') + '：' + fmtVal(p.content || '', 70) + (p.status === 'pending' ? '（待送达 · 对 AI 不可见）' : '');
@@ -3523,6 +3545,24 @@ body.drawer-open { overflow: hidden; }
     renderIfChanged(el, sig, function (node) { node.innerHTML = turnReceiptHtml(turn); });
   }
 
+  function layeredReceiptHtml(r) {
+    r = r || {};
+    if (!(r.layered || r.thought || r.doing || r.world_update || r.blocked)) return '';
+    var out = ['<div class="receipt-section"><div class="receipt-section-title">分层意识 / 维护层 <span class="muted small">想 · 做 · 世界变化</span></div>'];
+    if (r.thought) out.push(`<div class="tacit-row"><span class="tacit-tag">想</span><span class="tacit-text">${esc(r.thought)}</span></div>`);
+    if (r.doing) out.push(`<div class="tacit-row"><span class="tacit-tag">做</span><span class="tacit-text">${esc(r.doing)}</span></div>`);
+    if (r.blocked) {
+      out.push(`<div class="warn-strip">维护层拦截：${esc(r.scene_description || r.world_update || '')}${arr(r.missing).length ? '（缺少步骤：' + esc(arr(r.missing).join('、')) + '；环境未改变）' : ''}</div>`);
+    } else if (r.world_update) {
+      out.push(`<div class="tacit-row"><span class="tacit-tag">世界变化</span><span class="tacit-text">${esc(r.world_update)}</span></div>`);
+    }
+    if (r.unhandled) out.push('<div class="hint">维护层没有匹配到需要改变环境的动作；环境保持不变。</div>');
+    if (arr(r.actions).length) out.push(`<div class="hint">维护层执行：${esc(arr(r.actions).map(function (a) { return a.tool || a.intent || '?'; }).join('、'))}</div>`);
+    if (isObj(r.environment) && r.environment.summary) out.push(`<div class="hint">周围环境：${esc(r.environment.summary)}</div>`);
+    out.push('</div>');
+    return out.join('');
+  }
+
   function turnReceiptHtml(r) {
     r = r || {};
     var provider = isObj(r.provider) ? r.provider : {};
@@ -3559,6 +3599,7 @@ body.drawer-open { overflow: hidden; }
     if (r.thread_id) metaPairs.push(['thread_id', r.thread_id, true]);
     metaPairs.push(['roleplay', r.roleplay ? 'true' : 'false']);
     html += kvGrid(metaPairs);
+    html += layeredReceiptHtml(r);
     html += l4ReceiptHtml(r);
     html += l4TacitReceiptHtml(r);
 
@@ -3800,12 +3841,14 @@ body.drawer-open { overflow: hidden; }
     if (!text) { setChatError('请输入消息内容后再发送。'); if (ta) ta.focus(); return; }
     if (P.chat.sending) return;
     var roleplay = !!($('#chat-roleplay') && $('#chat-roleplay').checked);
+    var layered = !!($('#chat-layered') && $('#chat-layered').checked);
     var roleName = (($('#chat-role-name') && $('#chat-role-name').value) || '').trim();
     var roleDetail = (($('#chat-role-detail') && $('#chat-role-detail').value) || '').trim();
     var roleCue = (($('#chat-role-cue') && $('#chat-role-cue').value) || '').trim();
     var provider = ($('#chat-provider') && $('#chat-provider').value) || 'auto';
     var threadId = app.selectedThreadId;
     var body = { text: text, roleplay: !!roleplay, platform: 'web' };
+    if (layered) body.layered = true;
     if (threadId) body.thread_id = threadId;
     if (roleName || roleDetail || roleCue) {
       body.role = { name: roleName };
@@ -4582,7 +4625,7 @@ body.drawer-open { overflow: hidden; }
     ev = ev || {};
     var p = isObj(ev.payload) ? ev.payload : {};
     var readable = '';
-    [['text', '文本'], ['speech', '语音 / 回复'], ['reply', '回复'], ['observation', '观察'], ['error', '错误'], ['gist', '要点'], ['summary', '摘要'], ['reason', '原因']].forEach(function (pair) {
+    [['text', '文本'], ['speech', '语音 / 回复'], ['reply', '回复'], ['thought', '想'], ['doing', '做'], ['world_update', '世界变化'], ['scene_description', '场景描述'], ['observation', '观察'], ['error', '错误'], ['gist', '要点'], ['summary', '摘要'], ['reason', '原因']].forEach(function (pair) {
       if (typeof p[pair[0]] === 'string' && p[pair[0]]) {
         readable += `<div class="detail-sub"><div class="cue-row-label">${esc(pair[1])} · ${esc(pair[0])}</div><div class="detail-read">${esc(p[pair[0]])}</div></div>`;
       }
@@ -4892,7 +4935,7 @@ body.drawer-open { overflow: hidden; }
   /* ============================================================
    *  世界 World
    * ============================================================ */
-  P.world = { data: null, error: null, result: null, phone: null, phoneError: null };
+  P.world = { data: null, error: null, result: null, phone: null, phoneError: null, env: null, envError: null };
 
   function worldObjectName(id, map) {
     if (map && map[id]) return map[id].name || id;
@@ -5034,6 +5077,59 @@ body.drawer-open { overflow: hidden; }
       </div>
     </div>`;
   }
+  function envHtml(env) {
+    env = env || {};
+    var pos = isObj(env.position) ? env.position : {};
+    var fixed = isObj(env.fixed) ? env.fixed : {};
+    var dyn = isObj(env.dynamic) ? env.dynamic : {};
+    var body = isObj(dyn.body) ? dyn.body : {};
+    var phone = isObj(dyn.phone) ? dyn.phone : {};
+    var props = arr(env.props);
+    var nearby = arr(dyn.nearby);
+    var recent = arr(dyn.recent_changes);
+    function yn(v, a, b) { return v ? a : b; }
+    var chips = [
+      badge(pos.scene_name || pos.scene || '?', 'info'),
+      badge('位置 ' + (pos.place || pos.location || '?'), 'neutral'),
+      badge('手机 ' + (phone.held ? '在手上' : '不在手上'), phone.held ? 'success' : 'warn'),
+      badge('屏幕 ' + (phone.screen_text || '?'), 'neutral')
+    ].join('');
+    var bodyPairs = [
+      ['鞋', yn(body.shoes_on, '穿着', '没穿')], ['脸', yn(body.face_washed, '洗过', '没洗')],
+      ['牙', yn(body.teeth_brushed, '刷过', '没刷')], ['门', yn(body.door_open, '开着', '关着')],
+      ['床', yn(body.in_bed, '在床上', '不在床上')], ['饭', yn(body.ate, '吃过了', '还没吃')],
+      ['手里', body.holding || '空']
+    ];
+    var propHtml = props.map(function (p) {
+      return `<span class="chip mono" title="${esc(p.kind || '')}">${esc(p.name || p.id)}@${esc(p.location || '')}${p.fixed ? '' : ' · 动态'}</span>`;
+    }).join(' ');
+    var nearbyHtml = nearby.length ? nearby.slice(0, 16).map(function (p) {
+      return `<span class="chip">${esc(p.name || p.id)}<span class="muted small">@${esc(p.location || '?')}</span></span>`;
+    }).join(' ') : '<span class="muted small">—</span>';
+    return `<section class="card env-card">
+      <div class="card-head"><div><div class="card-title">周围环境（维护层） <span class="group-raw">surroundings</span></div>
+      <div class="card-sub">固定位置 + 动态变化 · GET /api/environment · 意识层无工具，由维护层随行动更新</div></div>
+      <div class="chip-row">${chips}</div></div>
+      <div class="hint">固定环境：${esc(fixed.layout || '—')}</div>
+      <div class="chip-row mt-6">${bodyPairs.map(function (x) { return `<span class="chip">${esc(x[0])}: ${esc(x[1])}</span>`; }).join('')}</div>
+      <div class="hint mt-6">手机屏幕：${esc(phone.screen_text || '—')}${arr(phone.screen_lines).length ? ' · ' + esc(arr(phone.screen_lines).slice(0, 4).join(' / ')) : ''}</div>
+      <div class="hint mt-6">附近可见/可交互道具：${nearbyHtml}</div>
+      <div class="hint mt-6">已注册道具（${props.length}）：${propHtml || '—'}</div>
+      ${recent.length ? `<div class="hint mt-6">最近变化：${recent.slice(0, 4).map(function (r) { return esc(r.summary || r.text || ''); }).join('；')}</div>` : ''}
+    </section>`;
+  }
+
+  function renderEnv() {
+    var el = $('#env-root');
+    if (!el) return;
+    if (!P.world.env) {
+      var msg = P.world.envError ? `/api/environment 刷新失败：${errMessage(P.world.envError)}` : '加载周围环境…';
+      renderIfChanged(el, 'env:' + msg, function (node) { node.innerHTML = `<div class="card">${P.world.envError ? `<div class="warn-strip">${esc(msg)}</div>` : `<div class="state loading"><span class="spinner" aria-hidden="true"></span><span>${esc(msg)}</span></div>`}</div>`; });
+      return;
+    }
+    renderIfChanged(el, JSON.stringify(P.world.env), function (node) { node.innerHTML = envHtml(P.world.env); });
+  }
+
   function phoneHtml(ph) {
     ph = isObj(ph) ? ph : {};
     var held = ph.held === true || ph.location === 'held';
@@ -5113,11 +5209,14 @@ body.drawer-open { overflow: hidden; }
   }
   async function refreshWorld() {
     try { await refreshThreads(); } catch (e) { /* non-fatal */ }
-    var data = null, phone = null, wErr = null, pErr = null;
+    var data = null, phone = null, env = null, wErr = null, pErr = null, eErr = null;
     await Promise.all([
       api('/api/world').then(function (d) { data = d; }, function (e) { wErr = e; }),
-      api('/api/phone?limit=100').then(function (d) { phone = d; }, function (e) { pErr = e; })
+      api('/api/phone?limit=100').then(function (d) { phone = d; }, function (e) { pErr = e; }),
+      api('/api/environment').then(function (d) { env = d; }, function (e) { eErr = e; })
     ]);
+    P.world.env = env || null;
+    P.world.envError = eErr || null;
     if (!data) {
       P.world.error = wErr;
       if (!P.world.data) {
@@ -5127,10 +5226,12 @@ body.drawer-open { overflow: hidden; }
       if (phone) { P.world.phone = phone; P.world.phoneError = null; }
       else if (wErr) { P.world.phoneError = pErr || null; }
       renderPhone();
+      renderEnv();
       throw wErr;
     }
     P.world.data = data;
     P.world.error = null;
+    renderEnv();
     if (phone) {
       P.world.phone = phone;
       P.world.phoneError = null;

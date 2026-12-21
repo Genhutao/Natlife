@@ -9,6 +9,12 @@ namespace galaxy {
 
 struct ParsedOutput {
     std::string speech;
+    // Layered mind contract: 想 (thought: inner plan/monologue) and 做 (doing:
+    // the immediate next action phrase for the maintenance layer). The
+    // consciousness layer has no tools; actions/outbox/state_updates are ignored
+    // in layered mode.
+    std::string thought;
+    std::string doing;
     json actions = json::array();
     json memory_writes = json::array();
     json outbox = json::array();
@@ -34,6 +40,10 @@ struct PromptInput {
     json persona = json::object();
     json persistent_roles = json::array();
     json world = json::object();
+    // Dedicated surroundings section: fixed anchors/layout + dynamic position,
+    // body state, phone screen, nearby props and recent changes (maintenance layer).
+    json surroundings = json::object();
+    bool layered = false;  // 意识层/维护层分层契约（想/做分开输出；意识层无工具）
     json phone = json::object();  // phone inbox projection (gated by whether phone is held)
     json self_state = json::object();
     json memory_search = json::object();

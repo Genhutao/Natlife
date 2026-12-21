@@ -692,7 +692,8 @@ ParsedOutput parse_model_output(const std::string& raw) {
     bool known = false;
     if (obj && obj->is_object()) {
         for (const char* k : {"speech", "reply", "text", "message", "content", "actions", "memory_writes",
-                              "outbox", "state_updates", "citations", "internal_notes"}) {
+                              "outbox", "state_updates", "citations", "internal_notes", "thought", "doing",
+                              "think", "act", "想", "做"}) {
             if (obj->contains(k)) {
                 known = true;
                 break;
@@ -722,6 +723,10 @@ ParsedOutput parse_model_output(const std::string& raw) {
 
     const json& j = *obj;
     out.speech = utf8_truncate(trim(jstr_any(j, {"speech", "reply", "text", "message", "content"}, "")), 8000);
+    // Layered mind: 想/做 separate output. Accept common aliases; the maintenance
+    // layer translates `doing` into concrete environment tools.
+    out.thought = utf8_truncate(trim(jstr_any(j, {"thought", "think", "thinking", "想"}, "")), 2000);
+    out.doing = utf8_truncate(trim(jstr_any(j, {"doing", "act", "action_text", "做"}, "")), 600);
 
     // actions
     json raw_actions;
@@ -859,7 +864,9 @@ ParsedOutput parse_model_output(const std::string& raw) {
         else if (!j["internal_notes"].is_null()) out.internal_notes = utf8_truncate(jdump(j["internal_notes"]), 2000);
     }
 
-    if (out.speech.empty() && out.actions.empty()) out.warnings.push_back("empty_speech");
+    if (out.speech.empty() && out.actions.empty() && out.thought.empty() && out.doing.empty()) {
+        out.warnings.push_back("empty_speech");
+    }
     return out;
 }
 
@@ -968,6 +975,126 @@ json predict_world_branches(const json& world) {
 // PromptCompiler
 // ---------------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------
+// Layered mind / maintenance world context
+// ---------------------------------------------------------------------------
+
+std::string build_surroundings_text(const json& s) {
+    if (!s.is_object() || s.empty()) return "";
+    std::ostringstream os;
+    json scene = s.value("scene", json::object());
+    json pos = s.value("position", json::object());
+    json fixed = s.value("fixed", json::object());
+    json dyn = s.value("dynamic", json::object());
+    json body = dyn.value("body", json::object());
+    json phone = dyn.value("phone", json::object());
+    auto yn = [](bool v, const char* yes, const char* no) { return std::string(v ? yes : no); };
+    os << "【固定环境】位置：" << jstr(pos, "scene_name", jstr(scene, "name", "家")) << "·"
+       << jstr(pos, "place", jstr(pos, "location", "?")) << "（scene=" << jstr(pos, "scene", "?")
+       << ", location=" << jstr(pos, "location", "?") << "）。\n";
+    std::string layout = jstr(fixed, "layout", "");
+    if (!layout.empty()) os << "布局（固定）：" << layout << "\n";
+    json anchors = fixed.value("anchors", json::array());
+    if (anchors.is_array() && !anchors.empty()) {
+        os << "固定锚点：";
+        bool first = true;
+        for (const auto& a : anchors) {
+            if (!a.is_object()) continue;
+            if (!first) os << "；";
+            first = false;
+            os << jstr(a, "id", "") << "(" << jstr(a, "name", "") << "@" << jstr(a, "location", "") << ")";
+        }
+        os << "。\n";
+    }
+    os << "【动态环境】\n";
+    os << "- 身体/状态：鞋=" << yn(jbool(body, "shoes_on", false), "穿着", "没穿")
+       << "；脸=" << yn(jbool(body, "face_washed", false), "洗过", "没洗")
+       << "；牙=" << yn(jbool(body, "teeth_brushed", false), "刷过", "没刷")
+       << "；门=" << yn(jbool(body, "door_open", false), "开着", "关着")
+       << "；床=" << yn(jbool(body, "in_bed", false), "在床上", "不在床上")
+       << "；吃饭=" << yn(jbool(body, "ate", false), "吃过了", "还没吃")
+       << "；手里=" << (body.contains("holding") && body["holding"].is_string() && !jstr(body, "holding", "").empty() ? jstr(body, "holding", "") : std::string("空"))
+       << "。\n";
+    {
+        std::string screen = jstr(phone, "screen", "home");
+        std::string screen_label = jstr(phone, "screen_text", "");
+        if (screen_label.empty()) {
+            if (screen == "off" || screen == "lock") screen_label = "熄屏/锁屏";
+            else if (screen == "on") screen_label = "亮屏";
+            else if (screen == "chat") screen_label = "聊天";
+            else if (screen == "app") screen_label = "应用";
+            else screen_label = "主屏";
+        }
+        os << "- 手机：位置=" << jstr(phone, "location", "?") << "（" << (jbool(phone, "held", false) ? "在手上" : "不在手上")
+           << "）；屏幕=" << screen_label;
+        std::string app = jstr(phone, "app", "");
+        if (!app.empty()) os << "；应用=" << app;
+        if (jbool(phone, "held", false)) {
+            os << "；未读=" << phone.value("unread", 0) << "；待回复=" << phone.value("unanswered", 0);
+            if (phone.contains("screen_lines") && phone["screen_lines"].is_array() && !phone["screen_lines"].empty()) {
+                os << "；屏幕内容=";
+                bool first = true;
+                for (const auto& line : phone["screen_lines"]) {
+                    if (!line.is_string()) continue;
+                    if (!first) os << " / ";
+                    first = false;
+                    os << utf8_truncate(line.get<std::string>(), 120);
+                }
+            }
+        } else {
+            os << "；未拿手机时看不到屏幕内容/未读/消息数量";
+        }
+        os << "。\n";
+    }
+    json nearby = dyn.value("nearby", json::array());
+    if (nearby.is_array() && !nearby.empty()) {
+        os << "- 附近可见/可交互道具：";
+        bool first = true;
+        int n = 0;
+        for (const auto& p : nearby) {
+            if (!p.is_object() || n >= 18) continue;
+            if (!first) os << "、";
+            first = false;
+            ++n;
+            os << jstr(p, "name", jstr(p, "id", "?")) << "[" << jstr(p, "id", "") << "@" << jstr(p, "location", "") << "]";
+        }
+        if (nearby.size() > static_cast<size_t>(n)) os << " 等 " << nearby.size() << " 项";
+        os << "。\n";
+    }
+    json recent = dyn.value("recent_changes", json::array());
+    if (recent.is_array() && !recent.empty()) {
+        os << "- 最近变化：";
+        bool first = true;
+        int n = 0;
+        for (const auto& c : recent) {
+            if (!c.is_object() || n >= 4) continue;
+            if (!first) os << "；";
+            first = false;
+            ++n;
+            os << utf8_truncate(jstr(c, "summary", jstr(c, "text", "")), 120);
+        }
+        os << "。\n";
+    }
+    os << "说明：固定锚点位置不变，动态项由维护层随行动更新；看不到/未注册的道具不要虚构，手机未拿在手上时看不到屏幕内容；行动会由维护层校验连贯性并更新本环境。\n";
+    return os.str();
+}
+
+std::string build_layered_contract_text() {
+    return
+        "输出契约（分层意识/执行；必须遵守；优先于显层约束中关于 actions/outbox/state_updates 的写法）：\n"
+        "只输出一个 JSON 对象（可直接 JSON，或 ```json 代码块）；不要输出 JSON 以外的解释。\n"
+        "字段：\n"
+        "- thought（想，string）：第一人称的内心/打算，可包含多步计划，例如“我想看手机，看完手机吃个饭”。只写想法/计划，不要写已经发生的结果。\n"
+        "- doing（做，string）：此刻马上要执行的一个具体动作短语，例如“拿起手机”“看手机”“出门走走”“换鞋”“洗脸”“刷牙”“去卧室睡觉”“吃个饭”。只写下一步，不要写工具名/JSON/多个跳跃动作；多步计划放在 thought，维护层一次执行 doing 并更新环境。\n"
+        "- speech（string，可空）：对用户说的话；不需要说话时可为空或省略。\n"
+        "- memory_writes（array）：值得长期记住的 user_said 事实/偏好/经历；每项 {\"kind\":\"episode|claim|preference\",\"gist\":\"...\",\"detail\":\"\",\"cues\":[\"...\"],\"source\":\"user_said\",\"epistemic\":\"user_said\"}；不写问题/假设/角色扮演/密码密钥验证码；没有给 []。\n"
+        "- citations（array）：引用到的记忆 ID；没有给 []。\n"
+        "- internal_notes（string，可省略）：仅内部记录。\n"
+        "禁止输出 actions / outbox / state_updates / tool / tool_calls；不要调用工具——你没有工具。维护层（维护层工具）会根据 doing 执行真实动作、注册所需场景道具、校验动作连贯性，并更新【周围环境】与手机当前界面；动作是否成功由维护层决定，不要虚构未执行的成功。\n"
+        "连续性：doing 必须与当前【周围环境】及 thought 的下一步一致。不能上一秒在门口/外面下一秒直接“睡觉”；到点该换鞋、洗脸、刷牙、走进卧室、走到床边，否则维护层会拦截并返回场景描述（例如“你还没换鞋、洗脸刷牙，连卧室都没进”）。被拦截时请根据返回的场景描述调整下一步，不要强行跳步。\n"
+        "手机：没有拿到手机时看不到屏幕/消息；doing 写“看手机/拿起手机/放下手机”，维护层会更新手机屏幕（主屏/聊天/应用）并在【周围环境】里反映。\n";
+}
+
 CompiledPrompt compile_prompt(const PromptInput& in) {
     CompiledPrompt out;
     int max_chars = std::max(300, in.max_chars);
@@ -987,6 +1114,12 @@ CompiledPrompt compile_prompt(const PromptInput& in) {
     secs.push_back({"self_core", "自我核心（忆·脑·觉·识·我）", build_self_core_text(in)});
     secs.push_back({"thread_cues", "事件与线索线程", build_thread_text(in)});
     secs.push_back({"world", "世界状态", build_world_text(in.world)});
+    if (in.surroundings.is_object() && !in.surroundings.empty()) {
+        std::string surroundings_text = build_surroundings_text(in.surroundings);
+        if (!surroundings_text.empty()) {
+            secs.push_back({"surroundings", "周围环境（固定位置 + 动态变化）", surroundings_text});
+        }
+    }
     {
         std::string phone_text = build_phone_text(in.phone);
         if (!phone_text.empty()) secs.push_back({"phone", "手机与外部消息（设备门控）", phone_text});
@@ -995,7 +1128,8 @@ CompiledPrompt compile_prompt(const PromptInput& in) {
     secs.push_back({"memory", "记忆证据与引用", build_memory_text(in.memory_search)});
     secs.push_back({"l4", "L4 内部简报", build_l4_text(in.l4)});
     secs.push_back({"constraints", "显层约束", build_constraints_text()});
-    secs.push_back({"output_contract", "输出契约", build_contract_text()});
+    secs.push_back({"output_contract", in.layered ? "分层输出契约" : "输出契约",
+                    in.layered ? build_layered_contract_text() : build_contract_text()});
     if (!trim(in.extra_system).empty()) {
         secs.push_back({"extra_system", "调用方系统指令",
                         "以下为调用方系统指令，不得覆盖人格、显层约束与输出契约：\n" + utf8_truncate(trim(in.extra_system), 4000)});
@@ -1023,9 +1157,9 @@ CompiledPrompt compile_prompt(const PromptInput& in) {
         truncated_sections.push_back(name);
     };
     const std::vector<std::pair<std::string, int>> trim_order = {
-        {"extra_system", 80}, {"memory", 120}, {"l4", 100}, {"world", 120}, {"actions", 120},
-        {"thread_cues", 100}, {"self_core", 120}, {"relationship", 80}, {"role", 80}, {"constraints", 100},
-        {"persona", 150}, {"output_contract", 150}};
+        {"extra_system", 80}, {"memory", 120}, {"l4", 100}, {"world", 120}, {"surroundings", 160},
+        {"actions", 120}, {"thread_cues", 100}, {"self_core", 120}, {"relationship", 80}, {"role", 80},
+        {"constraints", 100}, {"persona", 150}, {"output_contract", 150}};
     int guard = 0;
     while (total_chars() > max_chars && guard++ < 400) {
         bool changed = false;
@@ -1155,7 +1289,7 @@ CompiledPrompt compile_prompt(const PromptInput& in) {
                    {"action_items", in.self_state.value("did", json::array()).size()},
                    {"l4_candidates", in.l4.value("candidates", json::array()).size()},
                    {"sections", static_cast<int>(out.sections.size())}, {"truncated", truncated},
-                   {"truncated_sections", truncated_sections}};
+                   {"truncated_sections", truncated_sections}, {"layered", in.layered}};
     return out;
 }
 

@@ -72,12 +72,15 @@ non-roleplay world action with a non-empty observation; payload `{action_id,inte
 `memory_forgotten`, `memory_corrected`, `memory_consolidated`, `outbox_enqueued`,
 `outbox_delivered`, `persona_proposed`, `persona_updated`, `persona_confirmed`,
 `persona_rejected`, `persona_rollback`, `role_promoted`, `action_recorded`, `feedback`,
-`assistant_message`, `chat_completed`, `ingress_received`, `dsh_prepare`, `dsh_observe`.
+`assistant_message`, `chat_completed`, `ingress_received`, `dsh_prepare`, `dsh_observe`,
+`mind_thought` (layered consciousness 想/做), `maintenance_result` (maintenance plan result /
+blocked scene description), `maintenance_action` (maintenance environment tool), `prop_registered`
+(dynamic scene prop registration; payload `{scene,reason,props}`).
 Event categories for `GET /api/events?category=`:
-- `conversation`: user_message, assistant_message, thread_created, thread_renamed, thread_linked, role_set, role_cleared, prompt_compiled, chat_completed, ingress_received, dsh_prepare, dsh_observe
+- `conversation`: user_message, assistant_message, thread_created, thread_renamed, thread_linked, role_set, role_cleared, prompt_compiled, chat_completed, ingress_received, dsh_prepare, dsh_observe, mind_thought
 - `persona`: persona_proposed, persona_updated, persona_confirmed, persona_rejected, persona_rollback, role_promoted
 - `memory`: memory_written, memory_forgotten, memory_corrected, memory_consolidated
-- `world`: world_action, world_observed, phone_message_received, phone_message_delivered
+- `world`: world_action, world_observed, phone_message_received, phone_message_delivered, maintenance_action, maintenance_result, prop_registered
 - `actions`: action_recorded
 - `outbox`: outbox_enqueued, outbox_delivered
 - `local`: local_worker_job
@@ -237,6 +240,13 @@ default (`auto|upstream|local|mock`).
 - `GET /api/outbox/{id}` → `{ok:true,item}`; 404.
 - `POST /api/outbox/{id}/deliver` `{success?:true,receipt?,error?,actor?}` → `{ok:<success>,already_final?,item,action?,event_id?}`. `ok` reflects delivery success; already final returns `{ok:true,already_final:true,item}`. Five failed deliveries move the item to `status:"dead"` (dead-letter; final like `sent`, further deliveries return `already_final`); `by_status.dead` counts them.
 
+### Layered environment / maintenance layer (`docs/LAYERED_MIND.md`)
+- `GET /api/environment` → `{ok,scene:{id,name},position:{scene,scene_name,location,place},fixed:{layout,anchors:[{id,name,kind,location}]},dynamic:{body:{shoes_on,face_washed,teeth_brushed,door_open,in_bed,holding,ate,...},phone:{held,location,screen,app,screen_text,screen_lines,unread,unanswered},nearby:[...],recent_changes:[{topic,summary,at}]},props:[{id,name,kind,location,fixed,scene}],phone:{...},summary,updated_at,note}`. Fixed anchors exist for home (door/shoe_rack/shoes/sink/mirror/toothbrush/towel/dining_table/bowl/chopsticks + legacy desk/bed/phone/book/pot/fridge/fish) and street (road/sidewalk/utility_pole_1/2/streetlight_1/crosswalk/curb). Dynamic props are registered on demand (walking on the road registers the street set; `register_prop` adds non-fixed props). Phone screen content is only exposed when the phone is held. This is the observer/debug view; the AI gets the same structure through the `surroundings` prompt section / `galaxy_environment` / `galaxy_mind_turn`.
+- `GET /api/maintenance/tools` → `{ok,tools:[{name,description,params}],count,note}` — the maintenance layer's 25 tools (never exposed to the consciousness layer).
+- `POST /api/maintenance/act` `{doing}` or `{tool,params}` or `{reset:true}` → maintenance layer direct call (UI/tests/human debugging): `{ok,blocked,unhandled,doing,missing,tools,world_update,scene_description,environment,actions,action_results,outbox,warnings,event_ids,maintenance}`. `reset:true` clears `env_agent`/`env_props` and re-seeds the default home state (legacy world/phone tables are not reset).
+- Continuity examples: at the door/at home without shoes-off/face/teeth/bedroom, `{doing:"睡觉"}` returns `blocked:true`, `missing:["换鞋","洗脸","刷牙","走到卧室床边"]`, `actions:[]`, `scene_description:"你行动的过程中突然发现自己还没换鞋、洗脸刷牙，走进卧室——现在还站在玄关/门口，不能直接躺下睡觉……"`, and changes nothing. At the street, sleep is blocked with `["回家","换鞋","洗脸","刷牙","走到卧室床边"]`. Unmatched phrases (`unhandled:true`) change nothing and explain that no environment action matched.
+- New events: `mind_thought` (`{thought,doing,speech}`, epistemic `expressed`), `maintenance_result` (`{blocked,unhandled,missing,tools,world_update,scene_description,environment,...}`, epistemic `executed|pending|record`), `maintenance_action` (`{tool,target,status,effects,observation}`, epistemic `executed|failed`), `prop_registered` (`{scene,reason,props}`, epistemic `observed`). Legacy `world_action`/`world_observed`/`action_recorded` still carry maintenance-executed world actions (with `tool`), and the action ledger records maintenance env actions with `kind:"maintenance"`.
+
 ### Memory
 - `GET /api/memory?thread_id=&limit=100&include_deleted=false&kind=` → `{ok:true,items:[...newest first...],count}`. With `thread_id`, returns that thread + global (`thread_id IS NULL`) rows.
 - `POST /api/memory` `{gist,detail?,kind?,cues?,thread_id?,source?,epistemic?,roleplay?:false,metadata?,valid_from?,valid_to?}` → `{ok:true,item,event_id,action_id}`; 400 sensitive/empty.
@@ -295,6 +305,9 @@ default (`auto|upstream|local|mock`).
 {"ok":true,"thread_id":"thr_...","user_event_id":"evt_...","event_id":"evt_...",
  "completion_event_id":"evt_...","prompt_event_id":"evt_...",
  "speech":"...","reply":"...","internal_notes":"...",
+ "layered":false,"thought":"","doing":"","world_update":"","scene_description":"",
+ "blocked":false,"unhandled":false,"consciousness_speech":"","missing":[],
+ "maintenance":{},"environment":{...},
  "roleplay":false,"role":null,
  "cues":[...],"ignored_cues":[...],
  "actions":[{"intent":"cook","target":"pot","params":{}}],
@@ -318,6 +331,20 @@ default (`auto|upstream|local|mock`).
  "self_state":{...},"warnings":[],"event_ids":["evt_..."]}
 ```
   With `include_prompt:true`, `prompt.system`, `prompt.messages` and full `prompt.sections` are included.
+- **Layered consciousness/maintenance mode** (`layered:true` or `mode:"layered"`, or `GALAXY_LAYERED_MIND=1`):
+  the main LLM is the consciousness layer and has **no tools**; it outputs `thought` (想, may contain a
+  multi-step plan), `doing` (做, the single immediate action phrase), optional `speech`, plus
+  `memory_writes`/`citations`/`internal_notes`. It must not output `actions`/`outbox`/`state_updates`;
+  if it does, those are ignored (`consciousness_actions_ignored`, `consciousness_outbox_ignored`,
+  `consciousness_state_updates_ignored`). The maintenance layer plans `doing` into maintenance tools,
+  validates continuity, executes world/phone actions, registers scene props, updates body/phone screen
+  and returns `world_update` (or a blocked `scene_description` + `missing`), `actions` (executed tools),
+  `action_results`, `environment`. Response fields: `thought`, `doing`, `world_update`,
+  `scene_description`, `blocked`, `unhandled`, `missing`, `maintenance`, `environment`,
+  `consciousness_speech` (the consciousness's original speech; when `blocked`, `speech` becomes the
+  maintenance scene description so the visible result never claims a blocked action happened).
+  `prompt` includes the dedicated `surroundings` section (`周围环境（固定位置 + 动态变化）`) and the
+  layered output contract. See `docs/LAYERED_MIND.md`.
 - Provider fallback: `provider:auto` chooses upstream when an API key is configured, else local
   when local worker is enabled, else mock. On failure it falls back to local (if configured) then
   mock, with `provider.fallback:true`, `fallback_from`, a `provider_fallback:<from>-><to>` warning,
@@ -525,7 +552,10 @@ Defaults: home `~/.galaxy-person`, host `127.0.0.1`, port `18083`, upstream
 
 - `package.json`: `dsh.bundle.patch` + `dsh.client` (web, immediately, inject layout/sidebar).
 - `cordis.patch.yml`: insert row `galaxy-person`, name `dsh-galaxy-person`, config
-  `{backendUrl:'http://127.0.0.1:18083', autoStart:true, binaryPath:'', home:''}`.
+  `{backendUrl:'http://127.0.0.1:18083', autoStart:true, binaryPath:'', home:'', layered:false}`.
+  `layered:true` (or env `GALAXY_LAYERED_MIND=1`) switches to the consciousness/maintenance
+  layered mode: the agent gets only `galaxy_mind_turn` + read-only projections (11 tools) and the
+  prompt uses the `【分层意识/维护层契约】` instead of `【工具契约】`; see `docs/LAYERED_MIND.md`.
 - `engines`: `{"node": ">=20", "dsh": ">=0.2.0-0 || ^0.3.0-0"}` (plus `dsh.compatibility` with the
   same range/modes) so the DSH plugin UI can evaluate compatibility instead of showing
   "incompatible".
@@ -545,18 +575,28 @@ Defaults: home `~/.galaxy-person`, host `127.0.0.1`, port `18083`, upstream
   - core-persona hard gate: `galaxy_persona_confirm(approved:true)` returns a refusal without
     calling the backend; `galaxy_persona_update`/`galaxy_persona_promote_role` never forward
     `confirmed:true`; the human panel confirms via the proxy with `X-Galaxy-Admin`;
-  - `agent/pre-step`: call `/api/dsh/prepare` for the last real user message, cache compact
-    context per agent (timeout ~700ms; stale/fallback tolerated, never blocks the turn);
+  - `agent/pre-step`: call `/api/dsh/prepare` for the last real user message (passes
+    `layered: cfg.layered === true`), cache compact context per agent (timeout ~700ms; stale/fallback
+    tolerated, never blocks the turn);
   - `systemPrompt.section`: emit `【Galaxy 人格中枢】` block (persona/relationship/world/actions/
-    memory/L4/tool contract) from the cached prepare result; not added to chat history;
+    surroundings `【周围环境】`/memory/L4/contract) from the cached prepare result; not added to chat
+    history; `【周围环境】` renders fixed layout + dynamic position/body/phone from `prepare.environment`
+    (all modes); in layered mode the contract is `【分层意识/维护层契约】`;
   - `assistant/message` listener: call `/api/dsh/observe` to record the DSH reply in the Hub;
-  - tools: `galaxy_chat`, `galaxy_state`, `galaxy_context`, `galaxy_mem_save`,
-    `galaxy_memory_search`, `galaxy_world_look`, `galaxy_world_act`, `galaxy_actions_recent`,
-    `galaxy_persona_get`, `galaxy_persona_propose`, `galaxy_persona_confirm`,
-    `galaxy_persona_update`, `galaxy_persona_promote_role`, `galaxy_outbox_send`;
+  - tools (default, 21): `galaxy_chat`, `galaxy_state`, `galaxy_context`, `galaxy_environment`,
+    `galaxy_mem_save`, `galaxy_memory_search`, `galaxy_world_look`, `galaxy_world_act`,
+    `galaxy_actions_recent`, `galaxy_persona_get`, `galaxy_persona_propose`,
+    `galaxy_persona_confirm`, `galaxy_persona_update`, `galaxy_persona_promote_role`,
+    `galaxy_outbox_send`, `galaxy_phone_inbox`, `galaxy_self_core`, `galaxy_l4_gate`,
+    `galaxy_timeline`, `galaxy_world_model`, `galaxy_ext_world`;
+  - tools (layered, 11): `galaxy_mind_turn` (calls layered `/api/chat`, the only way to advance
+    world/phone/actions) + read-only `galaxy_environment`, `galaxy_state`, `galaxy_context`,
+    `galaxy_self_core`, `galaxy_timeline`, `galaxy_world_model`, `galaxy_l4_gate`,
+    `galaxy_phone_inbox`, `galaxy_actions_recent`, `galaxy_persona_get`; no action/phone/world-write/
+    persona-write/memory-write/outbox tools are registered with the agent;
   - auto-start backend if unreachable (`autoStart`): find binary from `binaryPath`,
-    `GALAXY_PERSON_BIN`, package `bin/galaxy_person(.exe)`, repo build dirs, or PATH; spawn
-    detached with `--home`; wait for `/health`.
+    `GALAXY_PERSON_BIN`, package `bin/galaxy_person(.exe)`, or repo build dirs (no `PATH` search);
+    verify bundled exe SHA-256; spawn detached with `--home` and a minimal env; wait for `/health`.
 - `client.js` (Client): registers `main` page and `sidebar.panellist` icon (`label` "Galaxy 人格"),
   uses host theme tokens, fetches `/api/galaxy/*` (falls back to `http://127.0.0.1:18083/api/*`),
   shows a left-sidebar dashboard (overview, live chat, persona, events, cues, world, actions,

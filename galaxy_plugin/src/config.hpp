@@ -51,6 +51,11 @@ struct Config {
     // When true (default), roleplay memories/history are isolated from normal
     // turns; when false they participate in normal search/history (explicit opt-out).
     bool strict_roleplay_isolation = true;
+    // Layered consciousness/maintenance mode: default off for backward
+    // compatibility; enable per request (`layered:true`) or globally with
+    // GALAXY_LAYERED_MIND=1. Consciousness outputs thought/doing only; the
+    // maintenance layer executes tools and maintains the environment.
+    bool layered_mind = false;
     std::string default_thread_kind = "conversation";
 
     std::string mock_script_path;

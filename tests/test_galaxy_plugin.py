@@ -907,6 +907,12 @@ class TestHealthConfigState:
         # Phone-gating visibility markers (world panel card).
         assert "手机与外部消息" in html, "phone-gating card title missing"
         assert re.search(r"id=[\"']phone-root[\"']", html), "phone-root container missing"
+        # Layered consciousness/maintenance markers: surroundings card, 想/做 receipt,
+        # blocked scene description, layered-mode toggle.
+        for marker in ("周围环境（维护层）", "env-root", "固定环境", "手机屏幕", "chat-layered",
+                       "分层意识/维护层", "世界变化", "维护层拦截", "layeredReceiptHtml", "envHtml"):
+            assert marker in html, f"layered UI marker missing: {marker}"
+        assert "/api/environment" in html, "UI does not reference /api/environment"
         assert re.search(r"本地\s*Worker", html), "sidebar label missing: 本地 Worker"
         for view_id in ("view-overview", "view-chat", "view-persona", "view-events",
                         "view-cues", "view-world", "view-actions", "view-memory",

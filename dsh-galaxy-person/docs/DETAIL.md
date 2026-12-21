@@ -6,9 +6,10 @@ Outbox 和事件日志由 Hub 统一保存，插件只做适配与展示。
 
 ## 功能
 
-- **20 个 `galaxy_*` 工具**：
-  - 对话/状态/动作/Outbox：`galaxy_chat`、`galaxy_state`、`galaxy_context`、
-    `galaxy_actions_recent`、`galaxy_outbox_send`；
+- **默认 21 个 `galaxy_*` 工具**（旧 20 工具 + 只读 `galaxy_environment`）：
+  - 对话/状态/动作/Outbox/环境：`galaxy_chat`、`galaxy_state`、`galaxy_context`、
+    `galaxy_actions_recent`、`galaxy_outbox_send`、`galaxy_environment`（GET `/api/environment`：
+    固定锚点/布局 + 动态位置/身体/手机屏幕/道具/最近变化，只读；手机未在手上时不显示屏幕内容）；
   - 记忆/世界：`galaxy_mem_save`、`galaxy_memory_search`、`galaxy_world_look`（含手机位置/
     是否在手与外部消息门控：手机在手才显示收件箱消息；未拿在手上时不显示任何消息内容或数量）、
     `galaxy_world_act`（含手机动作：`take phone`、`phone_look`、`phone_reply`、`put phone`）；
@@ -31,6 +32,15 @@ Outbox 和事件日志由 Hub 统一保存，插件只做适配与展示。
     `limit`，省略 `thread_id` 时优先映射线程，**仅当手机在手上且该线程无消息时**才回落全局收件箱。
     人类面板/观察视图 `GET /api/phone`（默认，不带 `view=ai`）仍可看到完整收件箱用于监督）。
   工具只回传简洁中文文本；后端不可用时返回 `失败：...`，不会让宿主崩溃。
+- **分层意识/维护层模式**（`layered: true` 或 `GALAXY_LAYERED_MIND=1`）：agent 只拿 **11 个工具**——
+  `galaxy_mind_turn`（POST `/api/chat` `{layered:true}`，是推进世界/手机/动作的唯一通道；把用户原话交给
+  意识层产出“想/做”，维护层执行并返回 `world_update` 或 `blocked` 场景描述）＋ 10 个只读
+  （`galaxy_environment`/`state`/`context`/`self_core`/`timeline`/`world_model`/`l4_gate`/`phone_inbox`/
+  `actions_recent`/`persona_get`）。不注册 `galaxy_chat`、`galaxy_world_act`、`galaxy_outbox_send`、
+  `galaxy_mem_save`、`galaxy_persona_confirm/update/promote_role`、`galaxy_ext_world` 等写/动作工具；
+  prompt 契约切为 `【分层意识/维护层契约】`，`galaxy_mind_turn` 输出
+  `【想】【做】【世界变化】/【维护层拦截】+缺少步骤【周围环境】【维护层执行】【回应】`。
+  默认模式行为不变（旧 `【工具契约】` + 21 工具）。详见 `../../galaxy_plugin/docs/LAYERED_MIND.md`。
 - **每一步前准备**：`agent/pre-step` 取当前轮真实用户消息（优先用本轮 claim 的消息，其次回溯
   `agent.session` 的 `user/message`，过滤插件/系统注入），以
   `thr_dsh_<sha256(sessionId)[:12]>` 线程和 `dsh:<sessionId>:<seq>` 幂等键调用
@@ -115,7 +125,8 @@ Outbox 和事件日志由 Hub 统一保存，插件只做适配与展示。
    `{"ok":true,"name":"galaxy-person",...}`。
 2. 安装 `dsh-galaxy-person/` 为 DSH bundle（由管理员在「插件」中安装/启用），重启或热加载后
    新开一个会话。`cordis.patch.yml` 插入行 `galaxy-person`，默认配置：
-   `backendUrl: http://127.0.0.1:18083`、`autoStart: true`、`binaryPath: ''`、`home: ''`。
+   `backendUrl: http://127.0.0.1:18083`、`autoStart: true`、`binaryPath: ''`、`home: ''`、
+   `layered: false`（设为 `true` 启用意识层/维护层分层模式）。
 3. 打开侧边栏「Galaxy 人格」查看状态与事件；在对话中直接说话，模型会在需要时调用
    `galaxy_*` 工具；也可用面板直接操作 Hub。
 
@@ -129,6 +140,7 @@ Outbox 和事件日志由 Hub 统一保存，插件只做适配与展示。
 | `binarySha256` | `GALAXY_PERSON_BIN_SHA256` | 显式 `binaryPath` 的固定 SHA-256；不配则仅告警。内置 `bin/galaxy_person.exe` 始终强制校验 `bin/galaxy_person.exe.sha256` |
 | `home` | `GALAXY_PERSON_HOME` | 传给 `--home` 的数据目录；空则用工作区 `<repo>/.galaxy-person`（避免沙箱子进程写 `~/.galaxy-person`） |
 | `apiKey` / `api_key` | `GALAXY_PLUGIN_API_KEY` | 后端要求鉴权时发送 `X-Galaxy-Key`（不会暴露给页面） |
+| `layered` | `GALAXY_LAYERED_MIND` | `true`/`1` 启用分层意识/维护层：agent 只有 `galaxy_mind_turn` + 只读投影（11 工具），prompt 用分层契约与 `【周围环境】`；默认 `false`（21 工具 + 旧契约） |
 | `prepareTimeoutMs` | — | pre-step 准备超时，默认 `900` |
 | `sectionOrder` | — | 系统提示段顺序，默认 `10360`（在部署人格后缀 `10200` 之后） |
 
@@ -158,9 +170,10 @@ Outbox 和事件日志由 Hub 统一保存，插件只做适配与展示。
 - **自动启动**：本包 `bin/galaxy_person.exe` 已内置重建的 Hub 二进制并带 `bin/galaxy_person.exe.sha256`；
   已在真实二进制上实测自动启动（发现 `bin` 或 `../galaxy_plugin/build`、`--home <repo>/.galaxy-person`、
   `--port`、`cwd` 为仓库根、`/health` 就绪后重试工具）及真实 API/面板渲染冒烟；安装/激活、
-  自动启动与真实 `pre-step`/`observe` 曾在本机 DSH 上由安装方验证（见验收报告）。**本轮安全加固后**
-  的版本通过了 24 项 mock 与后端 102 项测试；真实 DSH 面板视觉/主题与安装后的实景复核仍待登录态
-  验证。`autoStart` 默认仍为 `true`，但只自动运行哈希固定的内置二进制（或用户显式配置的路径）；
+  自动启动与真实 `pre-step`/`observe` 曾在本机 DSH 上由安装方验证（见验收报告）。**分层意识/维护层
+  版本**通过了 26 项 mock 与后端 112 项测试（含 9 项分层专项），并用真实 `deepseek-flash` + 真实浏览器
+  验证了想/做→手机屏幕/回复/吃饭、走在路上注册街道道具、门口/街上直接睡觉被拦截返回场景描述、
+  环境卡与分层回执；真实 DSH 面板视觉/主题与安装后的实景复核仍待登录态验证。`autoStart` 默认仍为 `true`，但只自动运行哈希固定的内置二进制（或用户显式配置的路径）；
   二进制由完整包/仓库源码构建并固定 SHA-256。二进制路径/参数以 `galaxy_plugin/API.md` 的 CLI 为准。
 - **概念图是投影，不是新主体**：`self_core`/时间河/世界模型是对同一 Hub 的轻量投影，不宣称
   意识或独立人格；`predicted` 分支是推演、不是事实；角色扮演/模拟动作不入现实。

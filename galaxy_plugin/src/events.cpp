@@ -246,6 +246,8 @@ std::string event_category(const std::string& topic) {
         {"memory_corrected", "memory"}, {"memory_consolidated", "memory"},
         {"world_action", "world"}, {"world_observed", "world"},
         {"phone_message_received", "world"}, {"phone_message_delivered", "world"},
+        {"mind_thought", "conversation"}, {"maintenance_action", "world"},
+        {"maintenance_result", "world"}, {"prop_registered", "world"},
         {"action_recorded", "actions"},
         {"outbox_enqueued", "outbox"}, {"outbox_delivered", "outbox"},
         {"local_worker_job", "local"}, {"feedback", "feedback"}};
@@ -262,6 +264,7 @@ const std::vector<std::string>& all_known_topics() {
         "persona_rejected", "persona_rollback", "role_promoted", "memory_written", "memory_forgotten",
         "memory_corrected", "memory_consolidated", "world_action", "world_observed",
         "phone_message_received", "phone_message_delivered", "action_recorded",
+        "mind_thought", "maintenance_action", "maintenance_result", "prop_registered",
         "outbox_enqueued", "outbox_delivered", "local_worker_job", "feedback"};
     return v;
 }

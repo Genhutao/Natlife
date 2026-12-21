@@ -12,8 +12,9 @@ api.cpp (HTTP/SSE/静态 UI/鉴权/CORS/安全头)
         ├─ hub_chat.cpp    chat/context/ingress/channels/v1/dsh/local worker 编排
         ├─ hub_concept.cpp self-core/timeline/world-model/pulse/ext-world/extensions
         ├─ phone.cpp       手机收件箱、外部消息门控、phone_* 动作
+        ├─ maintenance.cpp 分层环境：固定锚点/动态道具、位置/身体/手机屏幕、doing 规划、连续性校验、25 维护工具、/api/environment、/api/maintenance/*
         ├─ l4_gate.cpp     L3→L4 记忆入口、线索热度、高低功耗回路、绑定/衰减
-        ├─ prompt.cpp      提示词 13 段编译、预算/裁剪元数据、输出契约解析、世界模型预测
+        ├─ prompt.cpp      提示词 14 段编译（含 surroundings；layered 时切分层契约）、预算/裁剪元数据、输出契约解析、世界模型预测
         ├─ providers.cpp   MockProvider / OpenAICompatProvider(WinHTTP) / ProviderRouter / LocalWorker
         ├─ world.cpp       WorldStore(动作校验/执行/观察) + Outbox + ActionLedger
         ├─ events.cpp      线程/事件/线索/角色检测/事件分类
@@ -51,7 +52,7 @@ api.cpp (HTTP/SSE/静态 UI/鉴权/CORS/安全头)
 
 ## 4. 提示词编译与解析细节
 
-- **13 段**：persona、role（有角色/角色扮演时）、relationship、self_core、thread_cues、world、phone、actions、memory、l4、constraints、output_contract、extra_system（调用方 system）。每段 `{name,title,text,chars,hash}`；`chars` 为 Unicode 码点；`hash` 为段文本短哈希。
+- **14 段**：persona、role（有角色/角色扮演时）、relationship、self_core、thread_cues、world、**surroundings**（固定位置 + 动态变化；所有模式注入）、phone、actions、memory、l4、constraints、output_contract（layered 时为分层契约 `thought/doing`，禁 actions/outbox/state_updates）、extra_system（调用方 system）。每段 `{name,title,text,chars,hash}`；`chars` 为 Unicode 码点；`hash` 为段文本短哈希。`surroundings` 在裁剪顺序中保留 160 字符；layered 契约规定“没有工具”，并要求不能跳步（门口/外面不能直接睡觉）。
 - **预算/裁剪**：默认 9000 字符（`GALAXY_PLUGIN_PROMPT_MAX_CHARS` 可调）；超预算按 `trim_order` 逐步缩短段文本（每次约 3/4，保留 `min_keep`），再丢最旧历史、缩短当前用户消息、最后硬截断；`truncated` 标志 + `warnings: prompt_truncated`。**本轮新增 `truncated_sections`**（数组：被缩短的段名，以及 `history`/`current_user` 伪段名），写入 `prompt_versions.metrics`、`prompt_compiled` 事件、`/api/context`、chat 的 `prompt` 与 `/api/prompts/{id}`，便于定位“哪段被截了”。
 - **解析**：`extract_json_object` 支持裸 JSON、```json 围栏、前后说明文字；未知顶层键丢弃；`speech/reply/text/message/content` 兼容；actions 最多 8、memory 8、outbox 5、state_updates 6；动作经 `normalize_action` 归一化；`citations` 校验合法 ID，未知进 `unknown_citations` + warning。
 - **回退**：纯文本 → `plain_text_fallback`（speech=原文）；畸形 JSON → `invalid_json_fallback`（speech=去围栏原文，便于审计）；**空 JSON 容器 `{}`/`[]` 本轮特判**：不把字面 `{}` 当回复，speech=""，warnings `invalid_json_fallback`+`empty_json_fallback`+`empty_speech`；空 speech+actions 为空 → `empty_speech`。真实模型偶发 `{}` 时 Provider 先重试（见 §5），仍空才落到此。
@@ -70,6 +71,14 @@ api.cpp (HTTP/SSE/静态 UI/鉴权/CORS/安全头)
 - `phone.cpp`：`phone_messages` 收件箱、`is_phone_gated_platform`（直接渠道白名单 vs 外部平台）、`execute_action_locked` 统一 world 动作（take phone 送达 / phone_look、phone_reply 需 held / put phone 回桌 / look 揭示未注意观察）、`phone_prompt_locked` 未拿手机时屏蔽内容/未读；`ingress` 负责“排队 vs held 触发”，`chat_impl` 在提示词前交付 pending（若已 held）；`auto_outbox` 与 `phone_reply` 去重。`GET /api/phone` 默认观察视图（人类面板/监督），`?view=ai` 为 AI 门控视图（未 held 时 `messages=[]`、`pending/unanswered/total=null`、`unread=0`、`state.screen="off"`，连“是否有消息”都不泄露；held 时返回完整收件箱）；`GET /api/timeline?view=ai` 在未 held 时过滤手机门控事件并重算 `total`；`/api/world` 仍为观察视图，由 DSH `galaxy_world_look` 渲染器遮蔽手机块；`galaxy_self_core` 在未 held 时隐藏 phone 脉模块。**边界**：这是感知门控，不是访问控制——能访问观察 API 的本机进程/人类仍可读收件箱。
 - `l4_gate.cpp`：状态机 + 线索热度 + 绑定；`tacit`（画面/感受/联想）在 `providers.cpp::build_tacit` 生成，`prompt.cpp` 渲染 `L4 潜意识贴片` 段；记忆候选改写为“贴片不是动机”；DSH/UI 消费 `core.jue.tacit` / `local_worker.l4.tacit`。边界：`tacit` 为文本启发式，不是图像/情绪模型。透明性：规则不再要求“不解释因为 L4 提示”；改为不必主动讲解内部机制/逐条复述，用户问起时可如实说明是突然想到/联想到的（不编造经历），被问及是否受记忆/提示影响时可如实说明。
 
+### 6.1 分层意识 / 维护层 / 执行层（`maintenance.cpp`，详见 `LAYERED_MIND.md`）
+
+- **数据**：`env_agent`（scene/location/body：shoes_on/face_washed/teeth_brushed/door_open/in_bed/holding/ate）+ `env_props`（固定锚点 fixed=1 + 动态道具；家 10 锚点、街道 7 锚点；旧 world 对象合并进环境视图，不改旧表计数）。`surroundings_locked()` 组装位置/固定布局/锚点/动态身体/手机屏幕（仅 held 暴露内容）/附近道具/最近变化；供 prompt、`/api/environment`、`/api/state`、`/api/context`、`/api/dsh/prepare`、`/api/chat` 复用。
+- **意识层**：layered `/api/chat` 用 `build_layered_contract_text()`；解析 `thought/doing`；`actions/outbox/state_updates` 被忽略并 warning；`mind_thought` 事件；记忆写入/引用/L4/自核/人格局照旧。`doing` 为空时按 actions 推导或默认“看看周围”。
+- **维护层**：`maintenance_execute_locked(doing, thought, ...)`：关键词优先级规划 → 连续性 precheck（睡觉/吃饭/出门/床上等；不通过则 blocked 不改任何状态，生成场景描述）→ 顺序执行维护工具 → `execute_action_locked` 复用世界/手机动作 + 账本 + `world_action/world_observed` → 维护环境动作写 `maintenance_action` + 账本 kind=maintenance → 必要时 `prop_registered` → 保存 env_agent → 产出 `world_update`/`scene_description`/`actions`/`action_results`/`outbox` → `maintenance_result`。`blocked` 时可见 `speech` 用场景描述覆盖（原 `speech` 存 `consciousness_speech`）。`maintenance_act` 支持 `{doing}`、`{tool,params}`、`{reset:true}` 直调。
+- **事件/时间线**：`events.cpp` 分类与 `all_known_topics`、`hub_concept.cpp` epistemic/summary/delta 均覆盖 `mind_thought`（expressed）、`maintenance_result`（executed/pending/record）、`maintenance_action`（executed/failed）、`prop_registered`（observed）。
+- **DSH**：layered 配置下只注册 11 工具（`galaxy_mind_turn` + 10 只读）；默认 21（旧 20 + `galaxy_environment`）；pre-step 传 layered；prompt 块加 `【周围环境】` 与分层契约；client 世界页加环境卡。
+
 ## 7. HTTP / 安全 / 错误处理
 
 - 鉴权：设置 `api_key` 后 `/api/*` 与 `/v1/*` 需 `Authorization: Bearer` 或 `X-Galaxy-Key`；`/`、`/index.html`、`/favicon.ico`、`/health` 开放；鉴权在路由包装器内、body 读取之后执行（避免 keep-alive 未读 body 导致 Windows RST）。默认回环单用户免鉴权；共享机器/LAN 请设 Key。
@@ -87,13 +96,14 @@ api.cpp (HTTP/SSE/静态 UI/鉴权/CORS/安全头)
 | 层 | 位置 | 覆盖 |
 |---|---|---|
 | C++ 内置（13 组） | `src/selftest.cpp` | cues/parser/prompt/persona/memory/world/mock/scripted/DSH/local/L4 gate/**storage nested tx**/budget |
-| 插件 HTTP（79） | `tests/test_galaxy_plugin.py` | 健康/配置/状态/UI 契约/事件/线程/线索/人格/记忆/世界/Outbox/反馈/上下文/提示词/代理/ingress/手机门控/上游/本地 Worker/DSH 桥/并发 |
+| 插件 HTTP（80） | `tests/test_galaxy_plugin.py` | 健康/配置/状态/UI 契约/事件/线程/线索/人格/记忆/世界/Outbox/反馈/上下文/提示词/代理/ingress/手机门控/上游/本地 Worker/DSH 桥/并发 |
+| 分层意识/维护层（9） | `tests/test_layered_mind.py` | 固定/动态环境与工具；想/做→手机屏幕→吃饭→回复 Outbox；走在路上动态注册街道道具；街上/门口睡觉拦截与场景描述；完整睡前流程；意识层 actions/outbox/state_updates 被忽略；未匹配/注册道具；发消息/phone_reply；全局 env/reset；旧模式兼容；prompt surroundings+分层契约 |
 | L4 专项（5） | `tests/test_l4_gate.py` | 渐开/高低功耗/线索热度/绑定/切题/预览只读/接口/cook/默契贴片 |
 | 手机门控（6） | `tests/test_phone_gate.py` | 排队不触发/未拿手机不泄露/take 送达/put 重排/held ingress/phone_reply 路由/auto_outbox 去重/direct/noticed+look |
 | 能力细节（6） | `tests/test_capability_details.py` | 反馈列表/隔离开关/死信/预留开关/角色门控/look |
 | 架构专项（6） | `tests/test_architecture.py` | 慢模型不阻塞读接口/并发 chat 重叠/空 JSON/裁剪元数据/预测分支/安全头+413/CORS 显式放开+手机 AI 视图+timeline AI 视图 |
-| DSH mock（24） | `tests/test_dsh_plugin.mjs` | 20 工具/预步/写回/代理同源+admin/手机 AI 视图/默契贴片/autoStart 哈希固定/核心确认硬门禁/面板/engines.dsh |
-| 真实模型/网页 | 验收报告 §6 | 10 轮 + 5 轮网页 + 手机门控 5 轮 + 默契 T1–T3 |
+| DSH mock（26） | `tests/test_dsh_plugin.mjs` | 默认 21 工具（旧 20 + `galaxy_environment`）/layered 11 工具/`galaxy_mind_turn`/环境工具/预步 layered+周围环境块+分层契约/写回/代理同源+admin/手机 AI 视图/默契贴片/autoStart 哈希固定/核心确认硬门禁/面板/engines.dsh |
+| 真实模型/网页 | 验收报告 §4.9/§4.10 | 10 轮 + 5 轮网页 + 手机门控 5 轮 + 默契 T1–T3 + 分层真实模型（看手机/回复/吃饭/走路注册道具/门口与街上拦截/连贯入睡）+ 真实浏览器分层回执/环境卡/拦截 |
 
 ## 9. 已知技术债与下一步候选（如实）
 

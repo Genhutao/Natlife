@@ -8,14 +8,14 @@ The contract lives in [`../galaxy_plugin/API.md`](../galaxy_plugin/API.md).
 | File | Role |
 |---|---|
 | `package.json` | bundle manifest: `dsh.bundle.patch`, `dsh.client` (web, immediately, layout/sidebar/locale inject), exports `.`, `./client`, `./locale/*.json`, `./icon` |
-| `cordis.patch.yml` | inserts row `id: galaxy-person`, `name: dsh-galaxy-person`, config `{backendUrl, autoStart, binaryPath, home}` |
-| `index.js` | Host plugin: `inject = ['tools']`, `apply(ctx, config)`; backend client (`X-Galaxy-Key`), auto-start, `/api/galaxy` prefix proxy, `agent/pre-step` prepare cache, `systemPrompt.section`, `assistant/message` + `session/event` observe, **20** `galaxy_*` tools (chat/state/context/memory/world/actions/persona/outbox + concept-map `self_core`/`timeline`/`world_model` + L4 gate `l4_gate` + phone inbox `phone_inbox` + `ext_world` hook) |
+| `cordis.patch.yml` | inserts row `id: galaxy-person`, `name: dsh-galaxy-person`, config `{backendUrl, autoStart, binaryPath, home, layered:false}` |
+| `index.js` | Host plugin: `inject = ['tools']`, `apply(ctx, config)`; backend client (`X-Galaxy-Key`), auto-start, `/api/galaxy` prefix proxy, `agent/pre-step` prepare cache (passes `layered`), `systemPrompt.section` (incl. `【周围环境】`; layered contract when `layered:true`), `assistant/message` + `session/event` observe, **21** default `galaxy_*` tools (legacy 20 + read-only `galaxy_environment`); **11** in layered mode (`galaxy_mind_turn` + 10 read-only; no action/phone/world/persona/memory/outbox writes) |
 | `client.js` | Client module (`window.__ModuleLoader__.load`, React via `require('react')`): `sidebar.panellist` icon + `main` keyed page with 11 sub-tabs (总览 / 自我核心 / 对话 / 人格 / 事件 / 线索 / 世界 / 动作 / 记忆 / Outbox / 本地 Worker), host `--dsw-alias-*` tokens, polling, proxy→direct fallback; 自我核心 tab includes the L4 记忆入口 · 过思考回路 card; 世界 tab includes the 手机与外部消息 card + phone action presets |
 | `locale/en.json`, `locale/zh.json` | `meta.title`, `meta.description`, `meta.detail` (`docs/DETAIL.md`) |
 | `docs/DETAIL.md` | usage, features, limitations |
 | `icon.svg` | original 36×36 person-hub constellation mark |
 | `bin/` | `galaxy_person.exe` (rebuilt C++ Hub binary bundled for zero-config auto-start) + README |
-| `../tests/test_dsh_plugin.mjs` | Node ESM mock test (`node:test`, 24 tests) |
+| `../tests/test_dsh_plugin.mjs` | Node ESM mock test (`node:test`, 26 tests) |
 
 ## Backend
 
@@ -90,9 +90,11 @@ user chose); the binary is built from the source in the full package/repo and pi
   fire-and-forgets `POST /api/dsh/observe` with `idempotency_key: dsh-assistant:<sessionId>:<seq>`
   (deduped in memory so both listener paths cannot double-record).
 
-## Tools (20)
+## Tools (21 default / 11 layered)
 
-- **对话与状态 (4)**: `galaxy_chat`, `galaxy_state`, `galaxy_context`, `galaxy_actions_recent`
+Default mode keeps the legacy 20-tool surface plus the additive read-only `galaxy_environment`:
+
+- **对话与状态 (5)**: `galaxy_chat`, `galaxy_state`, `galaxy_context`, `galaxy_actions_recent`, `galaxy_environment` (read-only surroundings: fixed anchors + dynamic position/body/phone screen/props)
 - **记忆 (2)**: `galaxy_mem_save`, `galaxy_memory_search`
 - **世界与扩展 (4)**: `galaxy_world_look`, `galaxy_world_act`, `galaxy_world_model`,
   `galaxy_ext_world`
@@ -101,6 +103,16 @@ user chose); the binary is built from the source in the full package/repo and pi
 - **Outbox (1)**: `galaxy_outbox_send`
 - **概念图 / 时间河 / L4 门控 (3)**: `galaxy_self_core`, `galaxy_timeline`, `galaxy_l4_gate`
 - **手机与外部消息 (1)**: `galaxy_phone_inbox`
+
+**Layered mode** (`layered: true` in config, or env `GALAXY_LAYERED_MIND=1`): the agent is the
+consciousness layer and gets only **11 tools** — `galaxy_mind_turn` (POST layered `/api/chat`: thought/doing
+→ maintenance layer → world_update/blocked scene description/phone screen; the only way to advance
+world/phone/actions) plus read-only `galaxy_environment`, `galaxy_state`, `galaxy_context`,
+`galaxy_self_core`, `galaxy_timeline`, `galaxy_world_model`, `galaxy_l4_gate`, `galaxy_phone_inbox`,
+`galaxy_actions_recent`, `galaxy_persona_get`. No `galaxy_chat`/`world_act`/`outbox_send`/`mem_save`/
+persona-write tools are registered. `galaxy_mind_turn` renders `【想】【做】【世界变化】/【维护层拦截】+缺少步骤
+【周围环境】【维护层执行】【回应】`, so a blocked action (e.g. at the door → sleep) visibly returns the
+maintenance scene description instead of pretending success. See `../galaxy_plugin/docs/LAYERED_MIND.md`.
 
 The concept-map tools expose the Hub's lightweight 忆·脑·觉·识·我 projections: `galaxy_self_core`
 (自我核心) renders 我/忆/脑/觉/识 + emotion/values/time-river/world-model/pulse + feedback loop,
@@ -156,13 +168,14 @@ the backend create one. Tools return concise Chinese text, or `失败：...` on 
 node --test tests/test_dsh_plugin.mjs
 ```
 
-The 24 tests spin up a mock Hub HTTP server on an ephemeral port and exercise the Host plugin with
+The 26 tests spin up a mock Hub HTTP server on an ephemeral port and exercise the Host plugin with
 a mock Cordis context (tools, effects, inject, systemPrompt, webServer, event listeners), the
 `/api/galaxy` proxy (GET/POST/DELETE/health/query/body/502/errors, **same-origin guard rejecting
 cross-origin Origin/Referer**, `X-Galaxy-Admin` forwarding without synthesis), pre-step caching and
 prompt section (including `self_core`, the L4 memory-gate block, the L4 tacit 默契贴片 block with
-transparent-when-asked wording, the phone gating block, and role-mask isolation), assistant observe
-dedupe, auto-start failure tolerance and **binary SHA-256 pin refusal/acceptance**, all 20 tools
+transparent-when-asked wording, the phone gating block, `【周围环境】` fixed+dynamic surroundings, and
+role-mask isolation), assistant observe
+dedupe, auto-start failure tolerance and **binary SHA-256 pin refusal/acceptance**, all 21 default tools
 including the concept-map endpoints (with `galaxy_self_core` tacit render, phone pulse masking, and
 gate-only `galaxy_l4_gate`), the `galaxy_l4_gate` circuit/binding/no-record paths, the phone-gated
 `galaxy_phone_inbox` **AI view** (`view=ai`, masked while not held) / `world_look` / `world_act`
@@ -170,7 +183,11 @@ flows and extension hook, **core-persona hard gate** (agent `galaxy_persona_conf
 refused without a backend call; `confirmed:true` never forwarded by update/promote; reject still
 allowed), manifest/locale/icon/docs checks, `engines.dsh` compatibility and bundled-binary hash pin,
 `node --check` on runtime files, and loading `client.js` with a mock `__ModuleLoader__` and React
-stub to assert sidebar/main slot registration and the 11 panel tabs.
+stub to assert sidebar/main slot registration, the 11 panel tabs and the surroundings card markers.
+Layered-mode tests (2) assert the 11-tool read-only surface, no legacy contract, `【周围环境】` +
+`【分层意识/维护层契约】`, `galaxy_mind_turn` thought/doing/world_update and blocked scene-description
+rendering, and `galaxy_environment`; default-mode tests assert the legacy 21-tool surface still keeps
+`【工具契约】` plus the additive `【周围环境】` block.
 
 Additional manual checks performed while building the bundle (not part of the mock suite):
 

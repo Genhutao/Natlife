@@ -42,6 +42,10 @@ struct ChatParams {
     int max_tokens = 0;
     double temperature = -1.0;
     bool include_prompt = false;
+    // Layered consciousness/maintenance turn: explicit `layered` flag (or
+    // `mode:"layered"`); when unset, config.layered_mind decides.
+    bool has_layered = false;
+    bool layered = false;
     json metadata = json::object();
     json external_history = json::array();
     std::string extra_system;
@@ -119,6 +123,12 @@ public:
     // world / actions / outbox / phone inbox
     json world();
     json world_act(const json& body);
+    // Layered environment / maintenance layer: fixed anchors + dynamic props,
+    // agent position/body, phone screen, and maintenance tools (used by the
+    // maintenance layer, never exposed to the consciousness prompt).
+    json environment();
+    json maintenance_tools();
+    json maintenance_act(const json& body);  // direct maintenance tool call (UI/tests/human)
     // ai_view=true masks message content/unread/pending when the phone is not held
     // (the AI-facing view used by DSH tools); observer (default) is for the human UI.
     json phone_inbox(const std::string& thread_id, const std::string& status, int limit, bool ai_view = false);
@@ -207,6 +217,19 @@ private:
                                const std::string& thread_id, const std::string& actor, bool roleplay);
     json phone_prompt_locked(const std::string& thread_id);
     bool phone_held_locked();
+    // maintenance / surroundings layer (maintenance.cpp)
+    json surroundings_locked();
+    // Execute a consciousness `doing` phrase through the maintenance tool layer:
+    // plan → precheck continuity → execute tools → register props / update body,
+    // phone screen and environment → return world_update + blocked/missing info.
+    json maintenance_execute_locked(const std::string& doing, const std::string& thought,
+                                    const std::string& thread_id, bool roleplay,
+                                    std::vector<std::string>& event_ids,
+                                    std::vector<std::string>& warnings,
+                                    json& action_results, json& executed_actions,
+                                    std::vector<std::string>& action_ids,
+                                    json& outbox_items, json& outbox_ids,
+                                    int& actions_failed, json& maintenance_out);
     json history_from_thread(const std::string& thread_id, bool roleplay, const std::string& exclude_event_id = "");
     json normalize_role_input(const json& raw);
     json store_prompt_locked(const CompiledPrompt& compiled, const std::string& provider, const std::string& thread_id,

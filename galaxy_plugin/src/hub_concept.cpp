@@ -18,6 +18,18 @@ std::string event_epistemic(const json& e) {
         if (jstr(p, "status", "") == "failed") return "failed";
         return "executed";
     }
+    if (topic == "mind_thought") return "expressed";
+    if (topic == "maintenance_result") {
+        if (roleplay) return "roleplay";
+        if (jbool(p, "blocked", false)) return "pending";
+        if (jbool(p, "unhandled", false)) return "record";
+        return "executed";
+    }
+    if (topic == "prop_registered") return "observed";
+    if (topic == "maintenance_action") {
+        if (roleplay) return "roleplay";
+        return jbool(p, "ok", true) ? "executed" : "failed";
+    }
     if (topic == "action_recorded") {
         std::string st = jstr(p, "status", "executed");
         if (st == "failed" || st == "rejected") return "failed";
@@ -61,6 +73,32 @@ std::string event_summary(const json& e) {
         return s;
     }
     if (topic == "world_observed") return "感知：" + utf8_truncate(jstr(p, "text", ""), 90);
+    if (topic == "mind_thought") {
+        std::string s = "想：" + utf8_truncate(jstr(p, "thought", ""), 80) + "；做：" + utf8_truncate(jstr(p, "doing", ""), 40);
+        return s;
+    }
+    if (topic == "maintenance_result") {
+        std::string s = jbool(p, "blocked", false) ? "维护层拦截：" : (jbool(p, "unhandled", false) ? "维护层未匹配：" : "维护层：");
+        s += utf8_truncate(jstr(p, "world_update", jstr(p, "scene_description", "")), 110);
+        auto miss = p.value("missing", json::array());
+        if (miss.is_array() && !miss.empty()) {
+            std::vector<std::string> ms;
+            for (const auto& m : miss) if (m.is_string()) ms.push_back(m.get<std::string>());
+            if (!ms.empty()) s += "（缺：" + join(ms, "、") + "）";
+        }
+        return s;
+    }
+    if (topic == "maintenance_action") {
+        return "维护动作 " + jstr(p, "tool", "") + ":" + jstr(p, "target", "") + " → " + jstr(p, "status", "") +
+               (jstr(p, "observation", "").empty() ? "" : "（" + utf8_truncate(jstr(p, "observation", ""), 60) + "）");
+    }
+    if (topic == "prop_registered") {
+        std::vector<std::string> names;
+        for (const auto& x : p.value("props", json::array())) {
+            if (x.is_object()) names.push_back(jstr(x, "name", jstr(x, "id", "")));
+        }
+        return "注册场景道具（" + jstr(p, "scene", "") + "）：" + utf8_truncate(join(names, "、"), 100);
+    }
     if (topic == "phone_message_received") {
         return "手机消息待查看：" + jstr(p, "platform", "") + (jstr(p, "sender", "").empty() ? "" : " " + jstr(p, "sender", "")) +
                "：" + utf8_truncate(jstr(p, "content", ""), 70);
@@ -109,6 +147,20 @@ json event_delta(const json& e) {
         d = {{"observation_id", p.value("observation_id", json(nullptr))}, {"text", utf8_truncate(jstr(p, "text", ""), 200)},
              {"source", p.value("source", "")}, {"external", p.value("external", false)}};
         if (p.contains("noticed")) d["noticed"] = p["noticed"];
+    } else if (topic == "mind_thought") {
+        d = {{"thought", utf8_truncate(jstr(p, "thought", ""), 400)}, {"doing", utf8_truncate(jstr(p, "doing", ""), 120)},
+             {"speech", utf8_truncate(jstr(p, "speech", ""), 200)}};
+    } else if (topic == "maintenance_result") {
+        d = {{"blocked", jbool(p, "blocked", false)}, {"unhandled", jbool(p, "unhandled", false)},
+             {"missing", p.value("missing", json::array())}, {"tools", p.value("tools", json::array())},
+             {"world_update", utf8_truncate(jstr(p, "world_update", ""), 400)},
+             {"scene_description", utf8_truncate(jstr(p, "scene_description", ""), 300)},
+             {"prop_ids", p.value("prop_ids", json::array())}};
+    } else if (topic == "maintenance_action") {
+        d = {{"tool", jstr(p, "tool", "")}, {"target", jstr(p, "target", "")}, {"status", jstr(p, "status", "")},
+             {"effects", p.value("effects", json::object())}, {"observation", utf8_truncate(jstr(p, "observation", ""), 200)}};
+    } else if (topic == "prop_registered") {
+        d = {{"scene", jstr(p, "scene", "")}, {"reason", jstr(p, "reason", "")}, {"props", p.value("props", json::array())}};
     } else if (topic == "phone_message_received" || topic == "phone_message_delivered") {
         d = {{"message_id", p.value("message_id", json(nullptr))}, {"platform", p.value("platform", "")},
              {"sender", p.value("sender", "")}, {"content", utf8_truncate(jstr(p, "content", ""), 200)},

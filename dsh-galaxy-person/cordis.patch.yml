@@ -7,6 +7,9 @@
       name: 'dsh-galaxy-person'
       config:
         backendUrl: 'http://127.0.0.1:18083'
+        # true = 意识层/维护层分层模式：agent 只拿 galaxy_mind_turn + 只读投影；
+        # 动作/手机/世界工具由 Hub 维护层执行（默认 false 保持旧 20 工具面 + galaxy_environment）
+        layered: false
         autoStart: true
         binaryPath: ''
         home: ''

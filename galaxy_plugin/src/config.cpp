@@ -125,6 +125,7 @@ Config Config::load(const std::string& home_override, const std::string& host_ov
             i("prompt_max_chars", c.prompt_max_chars);
             b("auto_consolidate", c.auto_consolidate);
             b("strict_roleplay_isolation", c.strict_roleplay_isolation);
+            b("layered_mind", c.layered_mind);
             s("cors_origins", c.cors_origins);
             s("default_thread_kind", c.default_thread_kind);
             s("mock_script_path", c.mock_script_path);
@@ -155,6 +156,7 @@ Config Config::load(const std::string& home_override, const std::string& host_ov
     if (env_present("GALAXY_KB_TIMEOUT")) c.kb_timeout = parse_double(env_str("GALAXY_KB_TIMEOUT"), c.kb_timeout);
     if (env_present("GALAXY_PLUGIN_AUTO_CONSOLIDATE")) c.auto_consolidate = parse_bool(env_str("GALAXY_PLUGIN_AUTO_CONSOLIDATE"), c.auto_consolidate);
     if (env_present("GALAXY_PLUGIN_STRICT_ROLEPLAY_ISOLATION")) c.strict_roleplay_isolation = parse_bool(env_str("GALAXY_PLUGIN_STRICT_ROLEPLAY_ISOLATION"), c.strict_roleplay_isolation);
+    if (env_present("GALAXY_LAYERED_MIND")) c.layered_mind = parse_bool(env_str("GALAXY_LAYERED_MIND"), c.layered_mind);
     env_s("GALAXY_PLUGIN_API_KEY", c.api_key);
     env_s("GALAXY_PLUGIN_CORS_ORIGINS", c.cors_origins);
     env_s("GALAXY_MAIN_PROVIDER", c.main_provider);
@@ -224,6 +226,7 @@ json Config::to_public() const {
     j["prompt_max_chars"] = prompt_max_chars;
     j["auto_consolidate"] = auto_consolidate;
     j["strict_roleplay_isolation"] = strict_roleplay_isolation;
+    j["layered_mind"] = layered_mind;
     j["api_key_set"] = !api_key.empty();
     j["cors_origins"] = cors_origins;
     return j;

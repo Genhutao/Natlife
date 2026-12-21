@@ -29,6 +29,7 @@ const EXPECTED_TOOLS = [
   'galaxy_actions_recent',
   'galaxy_chat',
   'galaxy_context',
+  'galaxy_environment',
   'galaxy_ext_world',
   'galaxy_l4_gate',
   'galaxy_mem_save',
@@ -219,6 +220,8 @@ function prepareResponse(body, options = {}) {
     // /api/dsh/prepare returns the flat gate state; bindings are recovered from memory_search.items.
     l4_gate: { ...L4_GATE_STATE, thread_id: threadId, active_cues: L4_GATE_ACTIVE_CUES },
     phone: phoneField,
+    layered: body.layered === true,
+    environment: environmentFixture(),
     local_worker: { l4: { job_id: 'job_l4', worker: 'heuristic', fallback: false, memory_gate: { ...L4_GATE_STATE, thread_id: threadId, active_cues: L4_GATE_ACTIVE_CUES }, event_id: 'evt_l4' } },
     memory_search: {
       query: body.text,
@@ -235,6 +238,67 @@ function prepareResponse(body, options = {}) {
     memory_skipped: [],
     self_state: SELF_STATE,
     warnings: [],
+  }
+}
+
+function environmentFixture() {
+  return {
+    ok: true,
+    position: { scene: 'home', scene_name: '家', location: 'room', place: '房间' },
+    fixed: {
+      layout: '家：玄关（门、鞋柜、鞋）→ 洗手间（洗手台、镜子、牙刷、毛巾）→ 卧室（床）→ 房间（书桌、书、手机）→ 厨房（冰箱、锅、餐桌、碗筷）；固定锚点位置不变。',
+      anchors: [
+        { id: 'door', name: '门', kind: 'door', location: 'door' },
+        { id: 'sink', name: '洗手台', kind: 'fixture', location: 'bathroom' },
+        { id: 'toothbrush', name: '牙刷', kind: 'prop', location: 'bathroom' },
+        { id: 'desk', name: '书桌', kind: 'furniture', location: 'room' },
+      ],
+    },
+    dynamic: {
+      body: { shoes_on: false, face_washed: false, teeth_brushed: false, door_open: false, in_bed: false, holding: null, ate: false },
+      phone: { held: false, location: 'desk', screen: 'home', app: '', screen_text: '未拿在手上（看不到屏幕内容）', screen_lines: [], unread: 0, unanswered: 0 },
+      nearby: [{ id: 'door', name: '门', kind: 'door', location: 'door' }, { id: 'desk', name: '书桌', kind: 'furniture', location: 'room' }],
+      recent_changes: [],
+    },
+    props: [{ id: 'door', name: '门', kind: 'door', location: 'door', fixed: true, scene: 'home' }],
+    phone: { held: false, location: 'desk', screen: 'home', app: '', screen_text: '未拿在手上（看不到屏幕内容）', screen_lines: [], unread: 0, unanswered: 0 },
+    summary: '家·房间；手机：未拿在手上（看不到屏幕内容）；鞋=没穿，脸=没洗，牙=没刷，门=关着',
+    updated_at: '2026-12-20T10:00:00.000Z',
+  }
+}
+
+function layeredChatResponse(body) {
+  const blocked = String(body.text || '').includes('睡觉')
+  const threadId = body.thread_id || 'thr_layered_1'
+  return {
+    ok: true,
+    thread_id: threadId,
+    layered: true,
+    thought: blocked ? '天晚了，直接睡吧' : '我想先看看周围，再决定做什么',
+    doing: blocked ? '睡觉' : '看看四周',
+    speech: blocked
+      ? '你行动的过程中突然发现自己还没换鞋、洗脸刷牙，连卧室都还没进——现在还在门口，不能直接躺下睡觉。'
+      : '我先看看周围。',
+    consciousness_speech: blocked ? '晚安。' : '我先看看周围。',
+    world_update: blocked
+      ? '你行动的过程中突然发现自己还没换鞋、洗脸刷牙，连卧室都还没进——现在还在门口，不能直接躺下睡觉。'
+      : '环顾四周，房间里一切如常。',
+    scene_description: blocked ? '你行动的过程中突然发现自己还没换鞋、洗脸刷牙，连卧室都还没进——现在还在门口，不能直接躺下睡觉。' : '家·房间；鞋=没穿，脸=没洗，牙=没刷，门=关着',
+    blocked,
+    unhandled: false,
+    missing: blocked ? ['换鞋', '洗脸', '刷牙', '走到卧室床边'] : [],
+    actions: blocked ? [] : [{ intent: 'look', target: 'room', params: {}, kind: 'world', tool: 'look' }],
+    action_results: blocked
+      ? [{ index: 0, intent: 'blocked', target: '', ok: false, status: 'blocked', blocked: true, missing: ['换鞋', '洗脸', '刷牙', '走到卧室床边'], observation: '你行动的过程中突然发现自己还没换鞋、洗脸刷牙，连卧室都还没进——现在还在门口，不能直接躺下睡觉。', error: '', effects: {} }]
+      : [{ index: 0, intent: 'look', target: 'room', ok: true, status: 'executed', effects: { looked: true }, observation: '环顾四周，房间里一切如常。', error: '', tool: 'look', kind: 'world' }],
+    maintenance: { ok: !blocked, blocked, unhandled: false, world_update: '', missing: blocked ? ['换鞋', '洗脸', '刷牙', '走到卧室床边'] : [] },
+    environment: environmentFixture(),
+    memory_writes: [], memory_skipped: [], outbox: [], state_updates: [], citations: [], citation_details: [], unknown_citations: [],
+    provider: { mode: 'mock', model: 'mock-galaxy', fallback: false, fallback_from: null, latency_ms: 3, prompt_tokens: 10, completion_tokens: 8 },
+    local_worker: { l4: { worker: 'heuristic', summary: '想先看看周围', candidates: [], job_id: 'job_l4' } },
+    prompt: { id: 'prm_1', hash: 'hash_abc123', chars: 1234, estimated_tokens: 300, sections: [], truncated: false },
+    self_state: SELF_STATE,
+    warnings: blocked ? ['maintenance_blocked'] : [],
   }
 }
 
@@ -753,7 +817,12 @@ function createMockBackend() {
       return send(200, { ok: true, cleared: true, event_id: 'evt_role_cleared' })
     }
 
-    if (method === 'POST' && pathname === '/api/chat') return send(200, chatResponse(body || {}))
+    if (method === 'POST' && pathname === '/api/chat') {
+      if (body?.layered === true) return send(200, layeredChatResponse(body || {}))
+      return send(200, chatResponse(body || {}))
+    }
+
+    if (method === 'GET' && pathname === '/api/environment') return send(200, environmentFixture())
 
     if (method === 'GET' && pathname === '/api/outbox') {
       return send(200, {
@@ -1191,8 +1260,15 @@ const MINIMAL_TOOL_ARGS = {
   galaxy_phone_inbox: {},
   galaxy_timeline: { limit: 10 },
   galaxy_world_model: {},
+  galaxy_environment: {},
   galaxy_ext_world: { kind: 'observation', text: '外部观察' },
 }
+
+const LAYERED_TOOLS = [
+  'galaxy_actions_recent', 'galaxy_context', 'galaxy_environment', 'galaxy_l4_gate',
+  'galaxy_mind_turn', 'galaxy_persona_get', 'galaxy_phone_inbox', 'galaxy_self_core',
+  'galaxy_state', 'galaxy_timeline', 'galaxy_world_model',
+]
 
 function validateSchemaNode(node, location, errors) {
   if (!node || typeof node !== 'object' || Array.isArray(node)) {
@@ -2659,6 +2735,101 @@ test('galaxy_phone_inbox AI view and world_look enforce phone gating for externa
 })
 
 // ---------------------------------------------------------------------------
+// 10e. Layered consciousness / maintenance mode
+// ---------------------------------------------------------------------------
+
+test('layered mode exposes only mind-turn + read-only tools; prompt has surroundings and layered contract', async () => {
+  backend.requests.length = 0
+  const { mock, dispose } = applyPlugin({ layered: true })
+  try {
+    // Agent (consciousness) gets no action/phone/world/persona-write tools.
+    const names = [...mock.tools.keys()].sort()
+    assert.deepEqual(names, [...LAYERED_TOOLS].sort())
+    for (const forbidden of ['galaxy_chat', 'galaxy_world_act', 'galaxy_world_look', 'galaxy_outbox_send',
+      'galaxy_mem_save', 'galaxy_persona_confirm', 'galaxy_persona_update', 'galaxy_persona_promote_role',
+      'galaxy_ext_world', 'galaxy_phone_inbox_raw']) {
+      assert.ok(!names.includes(forbidden), `layered mode must not expose ${forbidden}`)
+    }
+    const sessionId = 'sess-layered-001'
+    const agent = createAgent(sessionId, [userEvent(1, '帮我看看现在该做什么')])
+    const exec = { agent }
+
+    // pre-step passes layered:true and prepares a prompt block with surroundings +
+    // layered contract (no legacy 工具契约; mind-turn is the only action channel).
+    await mock.listener('agent/pre-step')({ agent, messages: [], turn: 1, step: 1 }, async () => 'next')
+    const prepReq = backend.requests.filter((r) => r.method === 'POST' && r.path === '/api/dsh/prepare').at(-1)
+    assert.equal(prepReq.body.layered, true)
+    const section = sectionFrom(mock).text({ agent })
+    assert.ok(section.includes('【周围环境】'), 'surroundings prompt block')
+    assert.ok(section.includes('固定：') && section.includes('动态：'), 'fixed + dynamic surroundings')
+    assert.ok(section.includes('手机=') && section.includes('门='), 'body/phone state in surroundings')
+    assert.ok(section.includes('【分层意识/维护层契约】'), 'layered contract block')
+    assert.ok(section.includes('galaxy_mind_turn'), 'layered contract points at mind-turn')
+    assert.ok(!section.includes('【工具契约】'), 'legacy tool contract must not be used in layered mode')
+    assert.ok(section.length <= 2600, `layered prompt block ${section.length} <= 2600`)
+
+    // galaxy_mind_turn: one call runs consciousness 想/做 → maintenance world update.
+    let text = await mock.tools.get('galaxy_mind_turn').execute({ text: '帮我看看现在该做什么' }, exec)
+    let req = backend.requests.filter((r) => r.method === 'POST' && r.path === '/api/chat').at(-1)
+    assert.equal(req.body.layered, true)
+    assert.equal(req.body.text, '帮我看看现在该做什么')
+    assert.equal(req.body.thread_id, threadIdFor(sessionId))
+    assert.ok(text.includes('【想】') && text.includes('我想先看看周围'))
+    assert.ok(text.includes('【做】看看四周'))
+    assert.ok(text.includes('【世界变化】') && text.includes('环顾四周'))
+    assert.ok(text.includes('【周围环境】') && text.includes('家·房间'))
+    assert.ok(text.includes('【回应】我先看看周围。'))
+    assert.ok(text.includes('【维护层执行】look'))
+
+    // At the door → 睡觉: maintenance blocks; the tool surfaces the scene description
+    // and missing steps instead of pretending sleep succeeded.
+    text = await mock.tools.get('galaxy_mind_turn').execute({ text: '我要睡觉了，晚安' }, exec)
+    req = backend.requests.filter((r) => r.method === 'POST' && r.path === '/api/chat').at(-1)
+    assert.equal(req.body.layered, true)
+    assert.ok(text.includes('【维护层拦截】'))
+    assert.ok(text.includes('还没换鞋、洗脸刷牙'))
+    assert.ok(text.includes('缺少步骤：换鞋、洗脸、刷牙、走到卧室床边'))
+    assert.ok(text.includes('环境未改变') || text.includes('不能直接躺下睡觉'))
+    assert.ok(!text.includes('【世界变化】'), 'blocked turn has no successful world update')
+
+    // galaxy_environment: read-only surroundings projection.
+    text = await mock.tools.get('galaxy_environment').execute({}, exec)
+    assert.ok(text.startsWith('【周围环境】'))
+    assert.ok(text.includes('位置：家·房间'))
+    assert.ok(text.includes('固定：家：玄关'))
+    assert.ok(text.includes('固定锚点：') && text.includes('门@door'))
+    assert.ok(text.includes('动态：鞋=没穿') && text.includes('门=关着'))
+    assert.ok(text.includes('手机：不在手上') && text.includes('主屏') === false || text.includes('未拿在手上'))
+    assert.ok(text.includes('附近道具：'))
+  } finally {
+    dispose()
+  }
+})
+
+test('default mode keeps legacy 21 tools and still adds surroundings to the prompt', async () => {
+  backend.requests.length = 0
+  const { mock, dispose } = applyPlugin()
+  try {
+    assert.equal(mock.tools.size, EXPECTED_TOOLS.length)
+    assert.ok(mock.tools.has('galaxy_world_act'))
+    assert.ok(mock.tools.has('galaxy_environment'))
+    assert.ok(!mock.tools.has('galaxy_mind_turn'))
+    const sessionId = 'sess-legacy-surroundings'
+    const agent = createAgent(sessionId, [userEvent(1, '看看周围')])
+    await mock.listener('agent/pre-step')({ agent, messages: [], turn: 1, step: 1 }, async () => 'next')
+    const prepReq = backend.requests.filter((r) => r.method === 'POST' && r.path === '/api/dsh/prepare').at(-1)
+    assert.equal(prepReq.body.layered, false)
+    const section = sectionFrom(mock).text({ agent })
+    assert.ok(section.includes('【周围环境】'))
+    assert.ok(section.includes('【工具契约】'))
+    assert.ok(!section.includes('【分层意识/维护层契约】'))
+    assert.ok(section.length <= 2600, `legacy prompt block ${section.length} <= 2600`)
+  } finally {
+    dispose()
+  }
+})
+
+// ---------------------------------------------------------------------------
 // 11. Dead backend: all tools degrade gracefully, pre-step/observe never throw
 // ---------------------------------------------------------------------------
 
@@ -2825,6 +2996,9 @@ test('client.js loads through mock __ModuleLoader__, requires only react, and re
   }
   for (const marker of ['默契贴片', '潜意识贴片', '画面 ·', '感受 ·', '联想 ·', '不是动机指令', '可如实说明', '自然接住/秒懂']) {
     assert.ok(source.includes(marker), `tacit panel should include ${marker}`)
+  }
+  for (const marker of ['周围环境（维护层）', '固定位置 + 动态变化', '固定环境', '手机屏幕', 'api(\'environment\')']) {
+    assert.ok(source.includes(marker), `surroundings panel should include ${marker}`)
   }
   assert.ok(source.includes('approved'), 'confirm/reject API payloads')
   assert.ok(source.includes('approved: false') || source.includes('approved: true') || source.includes('{ proposal_id: id, approved }'))

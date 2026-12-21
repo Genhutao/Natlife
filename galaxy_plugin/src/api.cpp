@@ -549,6 +549,16 @@ int run_server(Config cfg) {
     POST("/api/world/act", [&hub](const httplib::Request& req, httplib::Response& res) {
         send_json(res, 200, hub.world_act(parse_body(req)));
     });
+    // Layered environment / maintenance layer
+    GET("/api/environment", [&hub](const httplib::Request&, httplib::Response& res) {
+        send_json(res, 200, hub.environment());
+    });
+    GET("/api/maintenance/tools", [&hub](const httplib::Request&, httplib::Response& res) {
+        send_json(res, 200, hub.maintenance_tools());
+    });
+    POST("/api/maintenance/act", [&hub](const httplib::Request& req, httplib::Response& res) {
+        send_json(res, 200, hub.maintenance_act(parse_body(req)));
+    });
     GET("/api/actions", [&hub](const httplib::Request& req, httplib::Response& res) {
         send_json(res, 200, hub.actions(qp(req, "thread_id"), qint(req, "limit", 50)));
     });

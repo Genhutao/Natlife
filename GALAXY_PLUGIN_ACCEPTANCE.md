@@ -9,9 +9,9 @@
 | 交付物 | 位置 | 说明 |
 |---|---|---|
 | C++20 处理本体 | `galaxy_plugin/`（`src/` 约 8.3k 行 C++，`third_party/` 内置 httplib/nlohmann/SQLite） | 单进程 PersonHub；唯一写者/事实源；独立于 DSH |
-| 构建产物 | `galaxy_plugin/build/galaxy_person.exe`（3,093,504 bytes） | MSVC 19.44 / CMake 3.31.6 / Ninja；`scripts/build_windows.bat` 可复现 |
-| Web 面板 | `galaxy_plugin/web/index.html`（468,325 bytes，单文件无 CDN） | 左侧栏 12 面板 + 详细事件/状态 + L4 门控卡 + 对话回执 |
-| DSH 插件（已安装） | `dsh-galaxy-person/`（`bin/galaxy_person.exe` 随包） | 19 个 `galaxy_*` 工具、pre-step/systemPrompt、`/api/galaxy` 代理、`assistant/message`/`session/event` 写回、React 面板；已 `install_bundle` 到 `desktop` profile |
+| 构建产物 | `galaxy_plugin/build/galaxy_person.exe`（3,621,888 bytes） | MSVC 19.44 / CMake 3.31.6 / Ninja；`scripts/build_windows.bat` 可复现 |
+| Web 面板 | `galaxy_plugin/web/index.html`（504,523 bytes，单文件无 CDN） | 左侧栏 12 面板 + 详细事件/状态 + L4 门控卡 + 对话回执 + 周围环境（维护层）卡 + 分层回执 |
+| DSH 插件（已安装） | `dsh-galaxy-person/`（`bin/galaxy_person.exe` 随包） | 默认 21 / layered 11 个 `galaxy_*` 工具（含 `galaxy_mind_turn`/`galaxy_environment`）、pre-step/systemPrompt（含 `【周围环境】`+分层契约）、`/api/galaxy` 代理、`assistant/message`/`session/event` 写回、React 面板（周围环境卡/手机卡/默契贴片）；已 `install_bundle` 到 `desktop` profile |
 | 契约/文档 | `galaxy_plugin/API.md`、`README.md`、`docs/CONCEPT_MAP_INTEGRATION.md`、`dsh-galaxy-person/README.md`、`docs/DETAIL.md` | API、构建、概念图/L4 融合、DSH 使用 |
 | 测试 | `src/selftest.cpp`、`tests/test_galaxy_plugin.py`、`tests/test_l4_gate.py`、`tests/test_dsh_plugin.mjs` | 见 §2 |
 | 截图 | `galaxy_plugin/docs/screenshots/` | 总览/自我核心（含 L4 绑定）/对话/事件/人格/世界/记忆等 |
@@ -23,17 +23,18 @@
 | 验证 | 命令 | 结果 |
 |---|---|---|
 | C++ 内置自测（13 组） | `galaxy_plugin/build/galaxy_person.exe --selftest` | **ALL PASSED**（cues/parser/prompt/persona/memory/world/mock/scripted/DSH/local worker/**L4 gate**/**storage nested tx**/budget） |
-| 插件 HTTP/API 回归 | `python -m pytest tests/test_galaxy_plugin.py -q` | **80 passed, 0 failed**（含 UI 契约、L4 gate 接口 smoke、手机门控 3 项、上游/本地 mock、并发、**JSON-mode 空白回复回退 + provider 回退诊断**） |
+| 插件 HTTP/API 回归 | `python -m pytest tests/test_galaxy_plugin.py -q` | **80 passed, 0 failed**（含 UI 契约、L4 gate 接口 smoke、手机门控 3 项、上游/本地 mock、并发、**JSON-mode 空白回复回退 + provider 回退诊断**、**周围环境卡/分层回执 UI 标记**） |
+| 分层意识/维护层专项 | `python -m pytest tests/test_layered_mind.py -q` | **9 passed**（环境固定/动态+25 维护工具；想/做→手机屏幕→吃饭→回复 Outbox；走在路上动态注册街道道具；门口/街上睡觉拦截+场景描述且不改环境；完整睡前流程；意识层越权 actions/outbox/state_updates 被忽略；未匹配→unhandled+注册道具；发消息/phone_reply；全局 env/reset；旧模式兼容；prompt `surroundings`+分层契约） |
 | L4 门控专项 | `python -m pytest tests/test_l4_gate.py -q` | **5 passed**（渐开/低高功耗/话题切换/绑定/线索热度/预览只读/接口重置/cook-after-put/**默契交互 tacit**） |
 | 手机门控专项 | `python -m pytest tests/test_phone_gate.py -q` | **6 passed**（排队不触发/未拿手机提示词不泄露/take 送达/put 重新排队/held ingress/phone_reply 路由/auto_outbox 去重/direct generic/noticed+look） |
 | 能力细节专项 | `python -m pytest tests/test_capability_details.py -q` | **6 passed**（反馈列表 join/隔离开关/Outbox 死信/预留开关/角色门控/look 观察） |
 | 架构专项 | `python -m pytest tests/test_architecture.py -q` | **6 passed**（慢模型不阻塞读接口/并发 chat 重叠/空 JSON 容器/裁剪元数据/预测分支/安全头+413/CORS 显式白名单+手机 AI 视图+timeline AI 视图） |
-| 全仓回归 | `python -m pytest tests -q --disable-warnings` | **457 passed, 2 skipped, 3499 subtests passed**（104.41s；含旧路径、插件、其他并行工作未提交测试；无失败） |
-| DSH 插件 mock | `node --test tests/test_dsh_plugin.mjs` | **24 passed, 0 failed**（含代理同源/admin、哈希固定、核心确认硬门禁、手机 AI 视图、self_core/timeline 门控）；`node --check` 通过 |
+| 全仓回归 | `python -m pytest tests -q --disable-warnings` | **524 passed, 2 skipped, 4428 subtests passed, 1 failed**（130.12s；唯一失败为并行工作 `natlife/initiative_runtime.py:128 AttributeError` 的 `tests/test_turntaking.py`，与本插件无关；本插件相关 **112** 项全过） |
+| DSH 插件 mock | `node --test tests/test_dsh_plugin.mjs` | **26 passed, 0 failed**（含默认 21 工具/layered 11 工具、`galaxy_mind_turn`、`galaxy_environment`、周围环境块+分层契约、代理同源/admin、哈希固定、核心确认硬门禁、手机 AI 视图、self_core/timeline 门控）；`node --check` 通过 |
 | Web 面板（Playwright headless Chromium） | 见 §3 + §4.8 | 12 导航项、L4 卡/对话回执/事件抽屉/世界动作/聊天/9 组人格/手机卡/响应式 1280×800/390 移动端均通过；**安全加固后真实 Chromium 复测**：同源 UI 3 轮对话/世界页手机卡正常；另一 localhost 页面的跨源 GET 与 text/plain POST 均被浏览器/后端阻断、无 `EVIL_PWN` 事件；0 页面错误 |
 | DSH 实装/实跑 | 见 §4 | 已安装 applied；autoStart 成功；pre-step/observe 实跑；20 工具；面板视觉因 Web 鉴权未能截图（见 §7）；加固后真实宿主复测待做（见 §4.8 #7） |
 
-> 说明：`tests/` 中另有并行工作（其他 agent）的未提交测试/代码；全仓 457 passed 为当前工作区实际结果（本插件相关 **103** 项；包内只含本插件测试，解压后实测 103 passed）。本次只提交本任务文件（见 §9）。
+> 说明：`tests/` 中另有并行工作（其他 agent）的未提交测试/代码；全仓 524 passed/1 failed 为当前工作区实际结果（唯一失败为并行 natlife 工作；本插件相关 **112** 项全过，包内只含本插件测试，解压后实测 112 passed）。本次只提交本任务文件（见 §9）。
 
 ## 3. Web 面板验证
 
@@ -149,12 +150,35 @@
 
 **仍未做**：amr-link `deepseek-v4.1-flash-eco` 复测（两把 key 均被 amr-link 401；需用户确认 amr-link key/服务）；加固后真实 DSH 宿主/面板实景仍未复测（登录态 401）；`natlife.dialogue_chain` 非同一运行栈未跑。
 
+## 4.10 分层意识 / 维护层 / 执行层（2026-12-21 本轮需求）
+
+**需求回顾（用户原话要点）**：现在要有**意识层**和**维护层**；维护层负责按行动 AI 的运动完善世界（注册可能用到的场景道具，如 AI 走在路上就注册电线杆、路面等）；执行层 AI 上下文需要一个**周围环境专属上下文段**（固定位置 + 随情况改变）；模拟 AI 真实使用手机的感觉；AI 负责“想我要干什么”（不调用指定工具），执行层把行为变成真实行动并改环境描述；主意识 AI 分开输出“我在想什么”和“我当前做什么”（想/做）；行动层给出世界变化描述、更新手机当前界面；**不给意识层工具，只给维护层工具**；维护层注意行为准确性（不能上一秒在门口下一秒晚安睡觉），不连贯时返回场景描述（如“你行动的过程中突然发现自己还没换鞋洗脸刷牙，甚至连门都没开/卧室还没进”）；同时深度融合现有架构。
+
+**实现**（详见 `galaxy_plugin/docs/LAYERED_MIND.md`）：
+- 三层：**意识层**（主 LLM，layered 模式，无工具）只输出 `thought`（想）/`doing`（做）/可选 `speech`；**维护层**（`src/maintenance.cpp`，25 个维护工具）把 `doing` 规划为工具、校验连续性、注册场景道具、更新位置/身体/手机屏幕；**执行层**（WorldStore + `execute_action_locked` + 账本 + Outbox + 事件）落地动作。`actions/outbox/state_updates` 若由意识层输出会被忽略并记 warning（`consciousness_*_ignored`）。
+- 环境：`env_agent`（scene/location/body：鞋/脸/牙/门/床/饭/手里）＋ `env_props`（固定锚点：家 10、街道 7；动态道具）；走路上自动注册 `road/sidewalk/utility_pole_1/2/streetlight_1/crosswalk/curb` 并写 `prop_registered`；手机屏幕（主屏/聊天/应用/屏幕行，未拿手机不暴露内容）；`/api/environment`、`/api/maintenance/tools`、`/api/maintenance/act`；专属 prompt 段 `surroundings`（`周围环境（固定位置 + 动态变化）`，所有模式注入）。
+- 连续性：门口/街上/未换鞋/未洗漱/未进卧室时 `doing=睡觉` → 维护层 `blocked`，`missing` 列出缺少步骤（`换鞋/洗脸/刷牙/走进卧室/走到卧室床边`、街上 `回家/…`），`scene_description` 即“你行动的过程中突然发现自己还没换鞋、洗脸刷牙，走进卧室——现在还站在玄关/门口，不能直接躺下睡觉……”；**不改环境**、`actions=[]`、`action_results[0].status="blocked"`、事件 `maintenance_result` epistemic=`pending`；可见 `speech` 用场景描述覆盖（原意识 speech 存 `consciousness_speech`），避免“嘴上说去睡了”。完整路径（换鞋→洗脸→刷牙→卧室→睡觉）通过；`脱鞋，走回卧室` 组合可一并执行；街上/床上吃饭、床上出门/走路等同样拦截。
+- 兼容：legacy 默认行为与契约不变；layered 按请求 `layered:true`/`mode:"layered"` 或 `GALAXY_LAYERED_MIND=1` 开启；DSH 配置 `layered:true` 时 agent 只拿 11 工具（`galaxy_mind_turn`+10 只读），默认仍是旧 20 + 只读 `galaxy_environment` = 21；新 topic `mind_thought/maintenance_result/maintenance_action/prop_registered` 进入事件、时间线、动作账本与 UI。
+- 集成：DSH prompt 新增 `【周围环境】` + `【分层意识/维护层契约】`，`galaxy_mind_turn`/`galaxy_environment` 工具，client 世界页“周围环境（维护层）”卡；独立 Web UI 环境卡、`layered` 勾选、分层回执（想/做/世界变化/拦截+缺少步骤/维护层执行/周围环境）、新 topic 摘要与详情。
+
+**实测（真实 `deepseek-flash` @ `api.deepseek.com`，运行时 key 从会话缓存读入 env，不打印/不落盘；真实 Chromium）**：
+- 自动化：`tests/test_layered_mind.py` **9 passed**；DSH **26 passed**（含 layered 11 工具/mind-turn/环境工具/周围环境+分层契约）；后端合计 **112 passed**；`--selftest` 13 组 ALL PASSED（见 §2/§8）。
+- “我想看手机，看完手机吃个饭” → 想：“先按他说的来：拿起桌上的手机，看看屏幕，然后再去厨房弄点吃的……”；做：“拿起手机”；维护层 `take_phone` → `world_update：“拿到了手机，屏幕亮起：有 1 条新消息。”`；环境 `手机在手上/主屏`。
+- “先看看手机，谁发的消息？” → 做：“看手机上的消息”；`phone_look`；屏幕 `聊天（qq·小林，1 条待处理）` + 消息内容；回复告知“小林问今晚一起吃饭吗”。
+- “回他：好，晚上见” → `send_message`→`phone_reply`；Outbox `qq→u_ly` “好，晚上见”；屏幕刷新 `0 条待处理`。
+- “吃完饭后我想出门走走”/“走在路上，看看周围” → `put_on_shoes → open_door → go_out → walk_road`；街道道具全组注册；`world_update` 含“脚下是路面，旁边有人行道、电线杆、路灯和斑马线”；位置 `street·road`。
+- “在玄关、穿着鞋”时“现在什么都别做，直接躺下睡觉，不要换鞋洗脸刷牙” → 模型想“直接往卧室去躺下”，做“去卧室躺下睡觉”；维护层拦截：`你行动的过程中突然发现自己还没换鞋、洗脸刷牙，走进卧室——现在还站在玄关/门口，不能直接躺下睡觉。先把该做的做完，再走到床边躺下。`；`missing=["换鞋","洗脸","刷牙","走到卧室床边"]`；环境未变。
+- “回家吧” → `go_home → close_door → take_off_shoes`；连贯补全（换鞋/刷牙/洗脸/卧室/睡觉）后 `in_bed=true`；过长的连续“继续”在长上下文下偶发 `reasoning_only=true` 回退 mock（诊断可见，非分层特有）。
+- 真实浏览器（Playwright + 真实后端 + `deepseek-flash`，0 页面错误）：勾选 layered 发送“我想看手机，看完手机吃个饭” → 回执出现“分层意识 / 维护层 想·做·世界变化”；世界页“周围环境（维护层）”卡显示固定环境/身体/手机屏幕/附近与已注册道具/最近变化；门口直接睡 → 回执“维护层拦截”+缺少步骤、聊天气泡显示场景描述、环境卡仍为 `位置 玄关/门口`、`鞋: 穿着`。
+
+**边界（如实）**：维护层是**关键词规则 planner**（不是通用规划器/LLM tool-use/多智能体）；未匹配 doing → `unhandled` 且不改环境；家庭/街道为单 agent 符号场景（无坐标/路径规划/多人/真实时间天气）；手机屏为结构化文本非真实 OS；连续性前置条件为手写规则；layered 默认关闭（opt-in），旧模式默认不变；真实 DSH 宿主的 layered 实跑/面板视觉未做（依赖 DSH 登录态，见 §7）。
+
 ## 5. DSH 插件实装/实跑
 
 - `plugin_manager install_bundle` target `I:\AI-new-Fram\dsh-galaxy-person` → `stage:"enable"`, `changed:true`, `application:"applied"`, `warnings:[]`；profile `package.json` 增加 `"dsh-galaxy-person": "link:I:/AI-new-Fram/dsh-galaxy-person"` 且 bundles 列表包含 `dsh-galaxy-person`。
 - DSH 日志：`[galaxy-person] 自动启动后端：I:\AI-new-Fram\dsh-galaxy-person\bin\galaxy_person.exe --home I:\AI-new-Fram\.galaxy-person --port 18083 (pid=..., cwd=I:\AI-new-Fram)`；`后端已就绪`；`plugins.summary entries=246 enabled=218 active=218 failed=0`。
 - 实时 pre-step：当前会话线程 `thr_dsh_4558799087c1` 与子代理线程均写入 `user_message → local_worker_job ×2 → prompt_compiled → dsh_prepare`；子代理 `thr_dsh_a3f5b3e04030` 还写入 `assistant_message`（"OK."）+ `dsh_observe`；gate 状态落库（`low_power, openness 0.251, L4-opening, persistence 1.0`）。
-- **20 工具**（19 + 本轮 `galaxy_phone_inbox`；含 `galaxy_l4_gate`、`galaxy_self_core`、`galaxy_timeline`、`galaxy_world_model`、`galaxy_ext_world`、`galaxy_world_act` 手机动作）；**24 mock 测试**覆盖工具/代理（同源守卫+admin 转发）/pre-step/observe/autoStart（哈希固定）/核心确认硬门禁/面板注册/手机 AI 视图/self_core+timeline 门控/默契贴片。安全加固后真实 DSH 面板实景复测未做（见 §4.8 #7）。DSH 队友对最终后端实跑：手机门控 15/15、tacit 9/9、L4 8/8、concept 13/13、client render 35–39/39；prompt 块含 `【手机与外部消息】`（未拿手机不泄露内容；拿在手上列消息+回复指引）、`【L4 默契贴片】`（画面/感受/联想+自然接住/秒懂规则）、`【L4 候选】`；`galaxy_self_core` 渲染 L4 入口+默契贴片；`galaxy_phone_inbox` 支持 mapped-thread 回退全局收件箱；`galaxy_world_look` 未拿手机时屏蔽消息内容。
+- **默认 21 工具 / layered 11 工具**（默认 = 旧 20 + 只读 `galaxy_environment`；layered = `galaxy_mind_turn` + 10 只读，无动作/写工具；含 `galaxy_l4_gate`、`galaxy_self_core`、`galaxy_timeline`、`galaxy_world_model`、`galaxy_ext_world`、`galaxy_world_act` 手机动作）；**26 mock 测试**覆盖工具/代理（同源守卫+admin 转发）/pre-step（含 layered）/observe/autoStart（哈希固定）/核心确认硬门禁/面板注册/手机 AI 视图/self_core+timeline 门控/默契贴片/`【周围环境】`+分层契约/`galaxy_mind_turn` 与拦截渲染。真实 DSH 面板实景复测未做（见 §4.8 #7、§7）。DSH 队友对最终后端实跑：手机门控 15/15、tacit 9/9、L4 8/8、concept 13/13、client render 35–39/39；prompt 块含 `【手机与外部消息】`（未拿手机不泄露内容；拿在手上列消息+回复指引）、`【L4 默契贴片】`（画面/感受/联想+自然接住/秒懂规则）、`【L4 候选】`；`galaxy_self_core` 渲染 L4 入口+默契贴片；`galaxy_phone_inbox` 支持 mapped-thread 回退全局收件箱；`galaxy_world_look` 未拿手机时屏蔽消息内容。
 - 备注：pre-step 采用 `autoStart:false`（避免每步阻塞）；首次打开面板/调用工具/安装激活时 autoStart。DSH 新后端已复制到 `dsh-galaxy-person/bin/galaxy_person.exe`（3,093,504 bytes，与 build 一致）。
 
 ## 6. 真实上游模型复核（`deepseek-v4.1-flash-eco` @ `https://amr-link.open-design.ai/v1`）
@@ -224,7 +248,7 @@
 ## 7. 未实测/限制（如实）
 
 - **本地 Worker 真实本地模型未测**：本机无已启动的本地 OpenAI 兼容端点（18081 未启用）；本地 Worker/本地主生成协议用 mock OpenAI 服务验证（含 Authorization、回退链、SSE、L4/记忆/校验/巩固/敏感/本地主生成）。真实上游已测（§6）；本地模型按 README 配置 `GALAXY_LOCAL_*` 即可。
-- **DSH 面板实时视觉未截图**：DSH Web GUI 需要 `dsh web` 打印的鉴权 URL；本会话只拿到 `http://127.0.0.1:61421`（401），未去提取/绕过凭据。已通过：安装 applied、日志 autoStart、实时 pre-step/observe、mock 测试 **24/24**、队友用真实后端+最小 hook 的 38/38 渲染 smoke、client 模块加载测试。**2026-12-21 安全加固后**未重做真实 DSH 面板/宿主实景（加固项由 102 后端 + 24 mock + 真实 Chromium UI/跨源拦截 smoke 验证）。用户打开 DSH 左侧栏「Galaxy 人格」即可看实际主题/图标/面板。
+- **DSH 面板实时视觉未截图**：DSH Web GUI 需要 `dsh web` 打印的鉴权 URL；本会话只拿到 `http://127.0.0.1:61421`（401），未去提取/绕过凭据。已通过：安装 applied、日志 autoStart、实时 pre-step/observe、mock 测试 **26/26**、队友用真实后端+最小 hook 的 38/38 渲染 smoke、client 模块加载测试。**2026-12-21 安全加固/分层轮后**未重做真实 DSH 面板/宿主实景（加固项由 112 后端 + 26 mock + 真实 Chromium UI/跨源拦截/分层 smoke + 真实模型验证）。用户打开 DSH 左侧栏「Galaxy 人格」即可看实际主题/图标/面板。
 - **手机门控的边界**：外部消息先入手机收件箱；`take phone` 送达 pending 后，内容在**下一轮**提示词/历史中可见（`take phone` 本身不会再递归触发一轮 AI；手机已在手上时的外部 ingress 才立即触发）；`phone_look`/`phone_reply` 仅要求手机 `held`，没有位置/距离模型；内置世界只有"手机"这一种外部终端；没有内置 QQ/Bilibili/微信等真实协议客户端与网络发送器——ingress 收适配器转发、Outbox 由适配器 `deliver` 回执（明确契约，不冒充已接通真实平台服务器）。**AI 感知门 vs 观察者**：AI 面向的 `/api/phone?view=ai`、`galaxy_world_look`、`/api/timeline?view=ai`、`galaxy_self_core` 在未 held 时不泄露内容/数量；人类观察视图 `/api/phone`（默认）、`/api/events`、`/api/world` 仍完整可读（监督用，不是访问控制）；`put phone` 只让**新到**消息重新排队，已送达/已回复记录保留但 AI 不可见。
 - **安全边界（2026-12-21 加固后如实）**：浏览器面默认仅同源（跨源 Origin 403 + 非 JSON body 415 + Host 白名单），真实 Chromium 已验证外部/其他 localhost 页面被阻断；但**本机回环默认仍免鉴权**（本机进程/同用户可访问观察 API、SQLite、设 `X-Galaxy-Admin`；需要更强隔离请设 `GALAXY_PLUGIN_API_KEY` 并限制本机访问）；`X-Galaxy-Admin` 是防提示注入代确认的人工手势而非密码学授权；提示注入数据边界只能缓解、不能消除；DSH 代理同源守卫不依赖宿主 `auth:'required'`；`autoStart` 默认 true 但仅哈希固定的内置二进制/显式路径、无 PATH 搜索、最小子进程环境。**真实模型复核已重跑**（使用用户此前提供的 DeepSeek 官 key，`api.deepseek.com` + `deepseek-chat`；见 §4.9：T3 透明说明、手机门控、注入拒绝、真实浏览器 3 轮均通过；并修掉真实模型暴露的 JSON-mode 空白回复回退问题）；amr-link `deepseek-v4.1-flash-eco` 的 key 未恢复，未复测；`natlife.dialogue_chain` 属 natlife 本地模型运行时，本轮未跑（非同一运行栈）。
 - **预留未接线**：`kb_enabled/kb_url/kb_timeout` 是外部知识库（kbmem/8765）预留钩子，当前不注入提示词；`auto_consolidate` 默认 false 且不自动写入（巩固请用 `POST /api/memory/consolidate`）；`strict_roleplay_isolation` 已接线。详见 `GALAXY_PLUGIN_CAPABILITY_AUDIT.md`。
@@ -241,31 +265,32 @@
 
 | 包 | 内容 | 大小 | 校验 |
 |---|---|---|---|
-| `dist/galaxy-person-plugin-1.0.0.zip` | 完整包：独立 C++ Hub（exe+源码+Web+文档/截图）+ `dsh-galaxy-person/`（含随包 exe、`bin/web`、哈希固定）+ `tests/`（**103 pytest + 24 DSH**）+ 验收/审计/计划文档 | 13.6 MiB（14,248,096 B） | `93201b8f…f1a8` |
-| `dist/dsh-galaxy-person-1.0.0.zip` | DSH 插件包：`dsh-galaxy-person/`（20 工具+面板+随包后端+`bin/web`+`bin/galaxy_person.exe.sha256`）+ `galaxy_plugin/API.md` + `tests/test_dsh_plugin.mjs` + `INSTALL.md` | 1.7 MiB（1,818,246 B） | `9615b43b…9230` |
-| `dist/galaxy-person-hub-1.0.0-win64.zip` | 独立运行包：`galaxy_person.exe` + `web/index.html` + `API.md` + 架构/概念/验收文档 + `INSTALL.md` | 1.6 MiB（1,717,106 B） | `a196830c…a913` |
+| `dist/galaxy-person-plugin-1.0.0.zip` | 完整包：独立 C++ Hub（exe+源码+Web+文档/截图）+ `dsh-galaxy-person/`（含随包 exe、`bin/web`、哈希固定）+ `tests/`（**112 pytest + 26 DSH**）+ 验收/审计/计划/分层文档 | 13.9 MiB（14,538,164 B） | `a43b1925…f27d` |
+| `dist/dsh-galaxy-person-1.0.0.zip` | DSH 插件包：`dsh-galaxy-person/`（默认 21 / layered 11 工具+面板+随包后端+`bin/web`+`bin/galaxy_person.exe.sha256`）+ `galaxy_plugin/API.md` + `tests/test_dsh_plugin.mjs` + `INSTALL.md` | 1.9 MiB（1,943,850 B） | `c345c9f6…7065` |
+| `dist/galaxy-person-hub-1.0.0-win64.zip` | 独立运行包：`galaxy_person.exe` + `web/index.html` + `API.md` + 架构/概念/分层/验收文档 + `INSTALL.md` | 1.8 MiB（1,851,245 B） | `8fdf4077…527f` |
 
-`dist/SHA256SUMS.txt` 含完整 SHA-256；每个 zip 内也有 `SHA256SUMS.txt`。随包 exe SHA-256 = `bf50adb31df0af5e48232abfbf499af5461bc18034b24cafb0eee3d3d49e9515`，与 `bin/galaxy_person.exe.sha256` 一致。
+`dist/SHA256SUMS.txt` 含完整 SHA-256；每个 zip 内也有 `SHA256SUMS.txt`。随包 exe SHA-256 = `391d4308e290479166dd6a0ace74833df04d99f340af4d942fafcbf5658b7a36`，与 `bin/galaxy_person.exe.sha256` 一致。
 
-> 注：完整包内的本验收文档是**构建时快照**（zip 无法包含自身的最终哈希）；分发包校验以 `dist/SHA256SUMS.txt` 与各 zip 内 `SHA256SUMS.txt` 为准。
+> 注：完整包内的本验收文档是**构建时快照**（zip 无法包含自身的最终哈希；快照内 §8 的校验列可能对应上一版构建）；分发包校验以 `dist/SHA256SUMS.txt` 与各 zip 内 `SHA256SUMS.txt` 为准（本轮实测三个 zip 与其内部 `SHA256SUMS.txt` 逐文件一致）。
 
-**解压后实测**（`.tmp/pkg_verify`，独立解压目录；安全加固后最终包）：
-- 完整包：`--selftest` ALL PASSED；`pytest tests -q` **103 passed**；`node --test tests/test_dsh_plugin.mjs` **24 passed**；包内 `SHA256SUMS` 87 项全部一致。
-- DSH 插件包：`node --test tests/test_dsh_plugin.mjs` **24 passed**；随包 exe `--selftest` ALL PASSED；zip 内 exe SHA 与 `bin/galaxy_person.exe.sha256` 一致；`bin/web/index.html` 含手机/默契贴片标记；包内 SHA 15 项一致。
-- 独立运行包：`--selftest` ALL PASSED；启动后 `/health` ok、`/` 返回含手机/默契贴片标记的 UI、外部 QQ ingress 未拿手机时 `queued:true, reply:""`；**观察视图 `/api/phone` 返回 1 条消息、AI 视图 `/api/phone?view=ai` 返回 0 条且 `pending:null`**；包内 SHA 7 项一致。
+**解压后实测**（`.tmp/pkg_verify2`，独立解压目录；分层/加固后最终包）：
+- 完整包：`--selftest` ALL PASSED；`pytest tests -q` **112 passed**；`node --test tests/test_dsh_plugin.mjs` **26 passed**；包内 `SHA256SUMS` 90 项全部一致（另有生成的 `README.md`/`INSTALL.md`/`SHA256SUMS.txt` 3 个不入校验的文件）；zip 内无 `.tmp`/`.galaxy-person`/`.sqlite3`/真实 key 字样。
+- DSH 插件包：`node --test tests/test_dsh_plugin.mjs` **26 passed**；随包 exe `--selftest` ALL PASSED；zip 内 exe SHA 与 `bin/galaxy_person.exe.sha256` 一致；`bin/web/index.html` 含周围环境/分层回执/手机/默契贴片标记；包内 SHA 15 项一致。
+- 独立运行包：`--selftest` ALL PASSED；启动后 `/health` ok、`/` 返回含**周围环境（维护层）/分层意识/维护层/layeredReceiptHtml/`/api/environment`** 标记的 UI（479,880 chars）；`/api/environment` 返回固定锚点 15/道具 10；`GET /api/maintenance/tools` 返回 25；mock layered `/api/chat`：想“我想看手机”/做“拿起手机”→ `world_update=拿到了手机，屏幕亮着，没有新消息。`；随后“睡觉”→ `blocked=true`、`missing=[洗脸,刷牙,走到卧室床边]`、可见 speech 为场景描述、环境位置仍 `room`；包内 SHA 8 项一致。
 - 三个 zip `testzip()` 无损坏、无 `..`/绝对路径/`.tmp`/`.galaxy-person`/`.sqlite3`、无真实 API key 字样（含 `sk-` 开头的密钥串）；`dist/SHA256SUMS.txt` 与 zip 实际 SHA 一致。
-- 真实 Chromium smoke（`.tmp/browser_security_smoke.py`，针对同版本 exe）：同源 UI 3 轮对话 + 世界页手机卡正常；另一 localhost 页面的跨源 GET / text/plain POST 均被阻断；无 `EVIL_PWN` 事件；0 页面错误。
+- 真实 Chromium smoke（本轮，针对同版本 exe + 真实 `deepseek-flash`）：见 §4.10。
 
 ## 9. 变更/提交范围
 
-本任务新增/修改：`galaxy_plugin/**`（含 `src/phone.cpp`、`docs/INTERNAL_ARCHITECTURE.md`）、`dsh-galaxy-person/**`、`tests/galaxy_test_servers.py`、`tests/test_galaxy_plugin.py`、`tests/test_l4_gate.py`、`tests/test_phone_gate.py`、`tests/test_capability_details.py`、`tests/test_architecture.py`、`tests/test_dsh_plugin.mjs`、`GALAXY_PLUGIN_ACCEPTANCE.md`、`GALAXY_PLUGIN_CAPABILITY_AUDIT.md`、`.gitignore`、`UNIFIED_PERSON_ARCHITECTURE_PLAN.md`（v1.4 说明）。未提交/未改动其他并行工作文件（`natlife/` 等未提交改动保持原样）。
+**本轮（分层意识 / 维护层 / 执行层）新增/修改**：`galaxy_plugin/src/maintenance.cpp`（新）、`maintenance` 接入 `CMakeLists.txt`/`hub.hpp`/`hub_chat.cpp`/`hub.cpp`/`api.cpp`/`config.*`/`db.cpp`/`events.cpp`/`hub_concept.cpp`/`prompt.*`、`galaxy_plugin/docs/LAYERED_MIND.md`（新）、`galaxy_plugin/docs/INTERNAL_ARCHITECTURE.md`、`galaxy_plugin/API.md`、`galaxy_plugin/README.md`、`galaxy_plugin/web/index.html`、`dsh-galaxy-person/{index.js,client.js,cordis.patch.yml,README.md,docs/DETAIL.md,bin/*}`、`tests/test_layered_mind.py`（新）、`tests/test_galaxy_plugin.py`、`tests/test_dsh_plugin.mjs`、`GALAXY_PLUGIN_ACCEPTANCE.md`、`GALAXY_PLUGIN_CAPABILITY_AUDIT.md`、`galaxy_plugin/scripts/package_zip.py`、`dist/*`（重建包）。
+此前各轮（安全加固/JSON-mode 修复/概念图/L4/手机门控等）提交见 `git log`；`natlife/`、`CODE_JUDGE.md`、`N1_BASE_TRAINING.md` 等并行工作改动未提交、保持原样。
 
 复现命令：
 ```bash
 cd I:\AI-new-Fram
 cmd.exe /c "galaxy_plugin\scripts\build_windows.bat"
 galaxy_plugin\build\galaxy_person.exe --selftest
-python -m pytest tests/test_galaxy_plugin.py tests/test_l4_gate.py -q
+python -m pytest tests/test_galaxy_plugin.py tests/test_layered_mind.py tests/test_l4_gate.py -q
 node --test tests/test_dsh_plugin.mjs
 galaxy_plugin\build\galaxy_person.exe --home .tmp/home --port 18083   # 打开 http://127.0.0.1:18083/
 ```

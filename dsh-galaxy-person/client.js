@@ -1789,14 +1789,19 @@ window.__ModuleLoader__.load({
       const { api, refreshTick, threadId } = props
       const poll = usePolling(async () => {
         const world = await api('world')
+        let environment = null
+        try {
+          const env = await api('environment')
+          if (isObj(env)) environment = env
+        } catch { /* older Hub without /api/environment */ }
         // /api/world now carries phone summary + messages; fall back to /api/phone for older Hubs.
         if (world && !isObj(world.phone)) {
           try {
             const phone = await api('phone', { query: { thread_id: threadId || undefined } })
-            if (isObj(phone)) return { ...world, phone }
+            if (isObj(phone)) return { ...world, phone, environment }
           } catch { /* keep the world payload */ }
         }
-        return world
+        return { ...world, environment }
       }, [refreshTick, threadId])
       const data = isObj(poll.data) ? poll.data : null
       const [intent, setIntent] = useState('look')
@@ -1813,6 +1818,12 @@ window.__ModuleLoader__.load({
       const selfState = data && isObj(data.self_state) ? data.self_state : null
       const scene = data && data.scene && isObj(data.scene) ? data.scene : null
       const phone = data && isObj(data.phone) ? data.phone : null
+      const environment = data && isObj(data.environment) ? data.environment : null
+      const envPos = environment && isObj(environment.position) ? environment.position : {}
+      const envFixed = environment && isObj(environment.fixed) ? environment.fixed : {}
+      const envDyn = environment && isObj(environment.dynamic) ? environment.dynamic : {}
+      const envBody = envDyn && isObj(envDyn.body) ? envDyn.body : {}
+      const envPhone = envDyn && isObj(envDyn.phone) ? envDyn.phone : {}
       const phoneHeld = Boolean(phone && phone.held === true)
       const phoneState = phone && isObj(phone.state) ? phone.state : {}
       const phoneMessages = asArray(phone && phone.messages)
@@ -1918,6 +1929,29 @@ window.__ModuleLoader__.load({
               selfState ? h('div', { className: 'gp-col' },
                 h('h3', null, '自我状态'),
                 h('p', { className: 'gp-muted gp-preline' }, selfState.summary || '暂无动作')) : null)),
+
+          environment ? h('section', { className: 'gp-card' },
+            h('div', { className: 'gp-row between' },
+              h('div', { className: 'gp-col', style: { gap: '2px' } },
+                h('h2', null, '周围环境（维护层）'),
+                h('span', { className: 'gp-faint' }, '固定位置 + 动态变化：位置/身体/手机屏幕/道具由维护层随行动更新；意识层无工具')),
+              h('div', { className: 'gp-row' },
+                h(Badge, { tone: 'ok' }, `${envPos.scene_name || envPos.scene || '?'}·${envPos.place || envPos.location || '?'}`),
+                h(Badge, { tone: envPhone.held ? 'ok' : 'warn' }, `手机 ${envPhone.held ? '在手上' : '不在手上'}`),
+                h(Badge, null, `屏幕 ${envPhone.screen_text || '?'}`))),
+            h('p', { className: 'gp-muted gp-preline' }, `固定环境：${envFixed.layout || '—'}`),
+            h('div', { className: 'gp-row' },
+              h(Badge, null, `鞋 ${envBody.shoes_on ? '穿着' : '没穿'}`),
+              h(Badge, null, `脸 ${envBody.face_washed ? '洗过' : '没洗'}`),
+              h(Badge, null, `牙 ${envBody.teeth_brushed ? '刷过' : '没刷'}`),
+              h(Badge, null, `门 ${envBody.door_open ? '开着' : '关着'}`),
+              h(Badge, null, `床 ${envBody.in_bed ? '在床上' : '不在床上'}`),
+              h(Badge, null, `饭 ${envBody.ate ? '吃过了' : '还没吃'}`),
+              h(Badge, null, `手里 ${envBody.holding || '空'}`)),
+            envPhone.screen_text ? h('p', { className: 'gp-muted' }, `手机屏幕：${envPhone.screen_text}${asArray(envPhone.screen_lines).length ? `（${asArray(envPhone.screen_lines).slice(0, 3).join(' / ')}）` : ''}`) : null,
+            asArray(envDyn.nearby).length ? h('p', { className: 'gp-faint gp-preline' }, `附近道具：${asArray(envDyn.nearby).slice(0, 14).map((p) => `${p.name || p.id}@${p.location || '?'}`).join('、')}`) : null,
+            asArray(envDyn.recent_changes).length ? h('p', { className: 'gp-faint gp-preline' }, `最近变化：${asArray(envDyn.recent_changes).slice(0, 3).map((r) => shortText(r.summary || r.text || '', 90)).join('；')}`) : null
+          ) : null,
 
           phone ? h('section', { className: 'gp-card' },
             h('div', { className: 'gp-row between' },

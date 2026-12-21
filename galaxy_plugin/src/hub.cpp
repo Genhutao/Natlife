@@ -189,6 +189,7 @@ json PersonHub::state() {
         {"upstream", upstream},
         {"local_worker", lw_public},
         {"world", world_json},
+        {"environment", surroundings_locked()},
         {"self_state", ss},
         {"recent_events", recent_events},
         {"recent_actions", recent_actions},
