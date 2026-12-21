@@ -1,0 +1,1106 @@
+{
+  "sha256": "b20445c69c1375de03c3f3d3c0f0d3fb1b0695a0f977c368c8810a659c4bd72f",
+  "seed": 4312,
+  "corpus": "f801a8b39bdf2383642895e85b8f5dd1bf503de59a8e0c258d14de370228979a",
+  "heldout_programs": 48,
+  "attempts": 1,
+  "exact_rewrites": 75,
+  "questions": 144,
+  "complexity_verified": false,
+  "summary": {
+    "wrong": 25,
+    "runtime": 2,
+    "small_cases_passed": 21
+  },
+  "cases": [
+    {
+      "submission": "2f1fc336b868089417edbcf74425dbed3ac4005546a58a5efd26943b65d27ee6",
+      "status": "wrong",
+      "total": 12,
+      "passed": 9,
+      "counterexample": {
+        "inputs": [
+          [
+            4,
+            3,
+            1,
+            0,
+            -2,
+            -9
+          ],
+          1
+        ],
+        "expected": -51,
+        "observed": {
+          "value": 30
+        }
+      },
+      "ended": true,
+      "verbatim": 2,
+      "selected": 2,
+      "family": "window",
+      "first": "window_max",
+      "second": "weight_left",
+      "from_course": true
+    },
+    {
+      "submission": "c4d222afaf58c239238da7b08642dfe7e7d805562670dab74376c2f95bea9283",
+      "status": "runtime",
+      "total": 12,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          [],
+          2
+        ],
+        "expected": 0,
+        "observed": {
+          "error": "NameError"
+        }
+      },
+      "ended": true,
+      "verbatim": 1,
+      "selected": 0,
+      "family": "window",
+      "first": "window_max",
+      "second": "pairs_square",
+      "from_course": false
+    },
+    {
+      "submission": "b99e6b0e9df5e4e37e78380ed240e08ac020d772e47b63700347ab2b4121cb2e",
+      "status": "small_cases_passed",
+      "total": 12,
+      "passed": 12,
+      "ended": true,
+      "verbatim": 1,
+      "selected": 0,
+      "family": "window",
+      "first": "window_max",
+      "second": "singletons_prefix",
+      "from_course": false
+    },
+    {
+      "submission": "e5e1249b6000428fb3f942d57bc295436ab4df97a8856878096f0dfbba49cfb4",
+      "status": "small_cases_passed",
+      "total": 12,
+      "passed": 12,
+      "ended": true,
+      "verbatim": 1,
+      "selected": 1,
+      "family": "window",
+      "first": "window_min",
+      "second": "weight_left",
+      "from_course": false
+    },
+    {
+      "submission": "ec68b20f17ceb213b82736e7cf5c9e358ceb30085a27e06f2ce64ed2fa88f211",
+      "status": "small_cases_passed",
+      "total": 12,
+      "passed": 12,
+      "ended": true,
+      "verbatim": 3,
+      "selected": 2,
+      "family": "window",
+      "first": "window_min",
+      "second": "pairs_square",
+      "from_course": false
+    },
+    {
+      "submission": "1e865f0e9be2c7810dcd77118f0cdb787998607831b0962ca5e4afd0e17f78a6",
+      "status": "small_cases_passed",
+      "total": 12,
+      "passed": 12,
+      "ended": true,
+      "verbatim": 3,
+      "selected": 0,
+      "family": "window",
+      "first": "window_min",
+      "second": "singletons_prefix",
+      "from_course": false
+    },
+    {
+      "submission": "daa09d92b97097aa7c9fdd6bbf100822abda9a3e5401c27eaa1dc79e5ba11a2e",
+      "status": "wrong",
+      "total": 12,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          []
+        ],
+        "expected": [],
+        "observed": {
+          "value": 0
+        }
+      },
+      "ended": true,
+      "verbatim": 2,
+      "selected": 0,
+      "family": "subsequence",
+      "first": "ending_strict",
+      "second": "adjacent_min",
+      "from_course": true
+    },
+    {
+      "submission": "daa09d92b97097aa7c9fdd6bbf100822abda9a3e5401c27eaa1dc79e5ba11a2e",
+      "status": "wrong",
+      "total": 12,
+      "passed": 8,
+      "counterexample": {
+        "inputs": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "expected": 1,
+        "observed": {
+          "value": 6
+        }
+      },
+      "ended": true,
+      "verbatim": 1,
+      "selected": 2,
+      "family": "subsequence",
+      "first": "ending_strict",
+      "second": "falling",
+      "from_course": true
+    },
+    {
+      "submission": "5f20036aff69526815a71f932e4e613ca67b1a0db08c0137fb3148105f11e7c6",
+      "status": "small_cases_passed",
+      "total": 12,
+      "passed": 12,
+      "ended": true,
+      "verbatim": 2,
+      "selected": 0,
+      "family": "subsequence",
+      "first": "ending_strict",
+      "second": "even_ranges",
+      "from_course": false
+    },
+    {
+      "submission": "2bfd6b2fd9e6cc7e3000832ef973026b9251fd2423b6c804d4ebb0e358a2e117",
+      "status": "runtime",
+      "total": 12,
+      "passed": 1,
+      "counterexample": {
+        "inputs": [
+          [
+            -3
+          ]
+        ],
+        "expected": [
+          1
+        ],
+        "observed": {
+          "error": "NameError"
+        }
+      },
+      "ended": true,
+      "verbatim": 0,
+      "selected": 2,
+      "family": "subsequence",
+      "first": "ending_weak",
+      "second": "adjacent_min",
+      "from_course": false
+    },
+    {
+      "submission": "4f348c08e7d5725e91dace65bcfc52c3637bf17ef36eb5a3149c56bc95b130a1",
+      "status": "wrong",
+      "total": 12,
+      "passed": 3,
+      "counterexample": {
+        "inputs": [
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "expected": 1,
+        "observed": {
+          "value": 4
+        }
+      },
+      "ended": true,
+      "verbatim": 0,
+      "selected": 2,
+      "family": "subsequence",
+      "first": "ending_weak",
+      "second": "falling",
+      "from_course": true
+    },
+    {
+      "submission": "8754274e1e140b74fa7469978b77a284bb2c1a8c01304bdcb595dc4c9dbcf1fa",
+      "status": "wrong",
+      "total": 12,
+      "passed": 1,
+      "counterexample": {
+        "inputs": [
+          [
+            -3
+          ]
+        ],
+        "expected": 0,
+        "observed": {
+          "value": 1
+        }
+      },
+      "ended": true,
+      "verbatim": 2,
+      "selected": 2,
+      "family": "subsequence",
+      "first": "ending_weak",
+      "second": "even_ranges",
+      "from_course": true
+    },
+    {
+      "submission": "d44051dff2d06291d791f8b7e6341db3bbedec5c525331fe3aec93446defaada",
+      "status": "wrong",
+      "total": 12,
+      "passed": 7,
+      "counterexample": {
+        "inputs": [
+          [
+            4,
+            3,
+            1,
+            0,
+            -2,
+            -9
+          ]
+        ],
+        "expected": 15,
+        "observed": {
+          "value": 20
+        }
+      },
+      "ended": true,
+      "verbatim": 0,
+      "selected": 2,
+      "family": "previous",
+      "first": "previous_greater",
+      "second": "weight_right",
+      "from_course": true
+    },
+    {
+      "submission": "6014f4e69a621c05efbaed86942574a2b8b73ff8ad44266cc4c5aed9c02b376f",
+      "status": "small_cases_passed",
+      "total": 12,
+      "passed": 12,
+      "ended": true,
+      "verbatim": 3,
+      "selected": 0,
+      "family": "previous",
+      "first": "previous_greater",
+      "second": "pairs_abs",
+      "from_course": false
+    },
+    {
+      "submission": "4ef3090466017628671846e29b933d4e8df25043285b4592cab3b282533e3f76",
+      "status": "wrong",
+      "total": 12,
+      "passed": 2,
+      "counterexample": {
+        "inputs": [
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "expected": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "observed": {
+          "value": [
+            4,
+            3,
+            2,
+            1
+          ]
+        }
+      },
+      "ended": true,
+      "verbatim": 2,
+      "selected": 2,
+      "family": "previous",
+      "first": "previous_greater",
+      "second": "singletons_suffix",
+      "from_course": true
+    },
+    {
+      "submission": "32bece178edac757c46bf997b0edae352ed8fb69307c2a8a83ecee712da6ca69",
+      "status": "small_cases_passed",
+      "total": 12,
+      "passed": 12,
+      "ended": true,
+      "verbatim": 1,
+      "selected": 0,
+      "family": "previous",
+      "first": "previous_smaller",
+      "second": "weight_right",
+      "from_course": false
+    },
+    {
+      "submission": "93db6f511991a6b64e090ccd7d0c9a3db7e5c664a179a9581bcbe47353b6d081",
+      "status": "small_cases_passed",
+      "total": 12,
+      "passed": 12,
+      "ended": true,
+      "verbatim": 3,
+      "selected": 0,
+      "family": "previous",
+      "first": "previous_smaller",
+      "second": "pairs_abs",
+      "from_course": false
+    },
+    {
+      "submission": "29558f986f61c9f523a596a58d9ed00e27345d5b1a80b1b98f88fa42ba939fc3",
+      "status": "small_cases_passed",
+      "total": 12,
+      "passed": 12,
+      "ended": true,
+      "verbatim": 1,
+      "selected": 1,
+      "family": "previous",
+      "first": "previous_smaller",
+      "second": "singletons_suffix",
+      "from_course": false
+    },
+    {
+      "submission": "cbec0c1bb3ba62b5759c4c7ae5581247f603af4feea2bb47768a85fe6558c1fc",
+      "status": "small_cases_passed",
+      "total": 12,
+      "passed": 12,
+      "ended": true,
+      "verbatim": 3,
+      "selected": 2,
+      "family": "tree",
+      "first": "subtree_sum",
+      "second": "adjacent_max",
+      "from_course": false
+    },
+    {
+      "submission": "b5ab910f13682fd6ca09f810fe51affe6a4944d01e6d55a579b5f464f178419e",
+      "status": "wrong",
+      "total": 12,
+      "passed": 10,
+      "counterexample": {
+        "inputs": [
+          [
+            4,
+            3,
+            1,
+            0,
+            -2,
+            -9
+          ],
+          [
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "expected": 2,
+        "observed": {
+          "value": 1
+        }
+      },
+      "ended": true,
+      "verbatim": 0,
+      "selected": 1,
+      "family": "tree",
+      "first": "subtree_sum",
+      "second": "rising",
+      "from_course": false
+    },
+    {
+      "submission": "2dbfd33072dfbd2edf6f6b0bc78f5a781d1d44f43a6d5d7ccf7c7461a31410f9",
+      "status": "wrong",
+      "total": 12,
+      "passed": 1,
+      "counterexample": {
+        "inputs": [
+          [
+            4,
+            -2,
+            -3
+          ],
+          [
+            -1,
+            0,
+            0
+          ]
+        ],
+        "expected": 4,
+        "observed": {
+          "value": 2
+        }
+      },
+      "ended": true,
+      "verbatim": 2,
+      "selected": 2,
+      "family": "tree",
+      "first": "subtree_sum",
+      "second": "odd_ranges",
+      "from_course": true
+    },
+    {
+      "submission": "20caf6d9391e662e433cc255b963e47eb25ec6e242e7a5dcef5a3f4b65c3f949",
+      "status": "small_cases_passed",
+      "total": 12,
+      "passed": 12,
+      "ended": true,
+      "verbatim": 3,
+      "selected": 1,
+      "family": "tree",
+      "first": "subtree_positive",
+      "second": "adjacent_max",
+      "from_course": false
+    },
+    {
+      "submission": "e986ff333af1678a260ed1f62a1a7bc8c112f11f55246894392d5c3ec5f6c5cb",
+      "status": "wrong",
+      "total": 12,
+      "passed": 2,
+      "counterexample": {
+        "inputs": [
+          [
+            4,
+            -2,
+            -3
+          ],
+          [
+            -1,
+            0,
+            0
+          ]
+        ],
+        "expected": 1,
+        "observed": {
+          "value": 2
+        }
+      },
+      "ended": true,
+      "verbatim": 1,
+      "selected": 2,
+      "family": "tree",
+      "first": "subtree_positive",
+      "second": "rising",
+      "from_course": true
+    },
+    {
+      "submission": "66f9a7c4a7834103e1a1eb494c8ab41af9d775d4c93fbd87914c6351d4b7788f",
+      "status": "small_cases_passed",
+      "total": 12,
+      "passed": 12,
+      "ended": true,
+      "verbatim": 3,
+      "selected": 0,
+      "family": "tree",
+      "first": "subtree_positive",
+      "second": "odd_ranges",
+      "from_course": false
+    },
+    {
+      "submission": "f0a54477abe6e311ed0f140a4a61a15b0edea4bddf71f65a9a6e5696ba771b28",
+      "status": "wrong",
+      "total": 12,
+      "passed": 5,
+      "counterexample": {
+        "inputs": [
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "expected": 20,
+        "observed": {
+          "value": 10
+        }
+      },
+      "ended": true,
+      "verbatim": 1,
+      "selected": 2,
+      "family": "border",
+      "first": "border_prefix",
+      "second": "weight_left",
+      "from_course": true
+    },
+    {
+      "submission": "385e44d51132242b4fe2273911cc2e50034bda590fb6d3dc2650a8ce0b8084dc",
+      "status": "wrong",
+      "total": 12,
+      "passed": 7,
+      "counterexample": {
+        "inputs": [
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "expected": 20,
+        "observed": {
+          "value": 10
+        }
+      },
+      "ended": true,
+      "verbatim": 1,
+      "selected": 0,
+      "family": "border",
+      "first": "border_prefix",
+      "second": "pairs_square",
+      "from_course": true
+    },
+    {
+      "submission": "7e9b83f2524c15c513c95c5da2bfdf7081d698a80f425110664a2c7dfbc5845a",
+      "status": "wrong",
+      "total": 12,
+      "passed": 6,
+      "counterexample": {
+        "inputs": [
+          [
+            5,
+            -1,
+            5,
+            -1,
+            5
+          ]
+        ],
+        "expected": [
+          1,
+          0,
+          1,
+          2,
+          3
+        ],
+        "observed": {
+          "value": [
+            1,
+            2,
+            3,
+            4,
+            3
+          ]
+        }
+      },
+      "ended": true,
+      "verbatim": 2,
+      "selected": 1,
+      "family": "border",
+      "first": "border_prefix",
+      "second": "singletons_prefix",
+      "from_course": false
+    },
+    {
+      "submission": "694b2b666f1a9004659635c5618b653416d6cdb30604232e0ed7471215637eed",
+      "status": "small_cases_passed",
+      "total": 12,
+      "passed": 12,
+      "ended": true,
+      "verbatim": 2,
+      "selected": 0,
+      "family": "border",
+      "first": "border_suffix",
+      "second": "weight_left",
+      "from_course": false
+    },
+    {
+      "submission": "ce6c0115d5fde037bea6acbaae2a0be2e4bd867db431010965a17e1c13f2118b",
+      "status": "wrong",
+      "total": 12,
+      "passed": 4,
+      "counterexample": {
+        "inputs": [
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "expected": 20,
+        "observed": {
+          "value": 6
+        }
+      },
+      "ended": true,
+      "verbatim": 0,
+      "selected": 0,
+      "family": "border",
+      "first": "border_suffix",
+      "second": "pairs_square",
+      "from_course": true
+    },
+    {
+      "submission": "3f1d0c93613170fdccda76872b980469d329bac9854579eda6ebee2bba1d33db",
+      "status": "small_cases_passed",
+      "total": 12,
+      "passed": 12,
+      "ended": true,
+      "verbatim": 3,
+      "selected": 0,
+      "family": "border",
+      "first": "border_suffix",
+      "second": "singletons_prefix",
+      "from_course": false
+    },
+    {
+      "submission": "2ff2b352825cd0a246cc4dbdf26ecb86ad835562a6d83d187f1b69560a9bfe2d",
+      "status": "small_cases_passed",
+      "total": 12,
+      "passed": 12,
+      "ended": true,
+      "verbatim": 3,
+      "selected": 1,
+      "family": "distance",
+      "first": "distance_from",
+      "second": "adjacent_min",
+      "from_course": false
+    },
+    {
+      "submission": "5e819e4131209128b0ff5196b8aa8e7e07a1de7a982660397d53d61b4d1857b8",
+      "status": "wrong",
+      "total": 12,
+      "passed": 5,
+      "counterexample": {
+        "inputs": [
+          3,
+          [
+            [
+              1,
+              2
+            ]
+          ],
+          0
+        ],
+        "expected": 2,
+        "observed": {
+          "value": 1
+        }
+      },
+      "ended": true,
+      "verbatim": 1,
+      "selected": 2,
+      "family": "distance",
+      "first": "distance_from",
+      "second": "falling",
+      "from_course": true
+    },
+    {
+      "submission": "e89e09a62c072f24090c494b45421fab21584c52fb1b1c909c93acb86cb5ea0d",
+      "status": "wrong",
+      "total": 12,
+      "passed": 1,
+      "counterexample": {
+        "inputs": [
+          1,
+          [],
+          0
+        ],
+        "expected": 1,
+        "observed": {
+          "value": 0
+        }
+      },
+      "ended": true,
+      "verbatim": 0,
+      "selected": 2,
+      "family": "distance",
+      "first": "distance_from",
+      "second": "even_ranges",
+      "from_course": true
+    },
+    {
+      "submission": "2ff2b352825cd0a246cc4dbdf26ecb86ad835562a6d83d187f1b69560a9bfe2d",
+      "status": "wrong",
+      "total": 12,
+      "passed": 4,
+      "counterexample": {
+        "inputs": [
+          4,
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          0
+        ],
+        "expected": [
+          0,
+          -1,
+          -1,
+          -1
+        ],
+        "observed": {
+          "value": [
+            0,
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "ended": true,
+      "verbatim": 1,
+      "selected": 0,
+      "family": "distance",
+      "first": "distance_to",
+      "second": "adjacent_min",
+      "from_course": false
+    },
+    {
+      "submission": "5e819e4131209128b0ff5196b8aa8e7e07a1de7a982660397d53d61b4d1857b8",
+      "status": "wrong",
+      "total": 12,
+      "passed": 6,
+      "counterexample": {
+        "inputs": [
+          3,
+          [
+            [
+              1,
+              2
+            ]
+          ],
+          0
+        ],
+        "expected": 2,
+        "observed": {
+          "value": 1
+        }
+      },
+      "ended": true,
+      "verbatim": 1,
+      "selected": 2,
+      "family": "distance",
+      "first": "distance_to",
+      "second": "falling",
+      "from_course": true
+    },
+    {
+      "submission": "e89e09a62c072f24090c494b45421fab21584c52fb1b1c909c93acb86cb5ea0d",
+      "status": "wrong",
+      "total": 12,
+      "passed": 1,
+      "counterexample": {
+        "inputs": [
+          1,
+          [],
+          0
+        ],
+        "expected": 1,
+        "observed": {
+          "value": 0
+        }
+      },
+      "ended": true,
+      "verbatim": 0,
+      "selected": 2,
+      "family": "distance",
+      "first": "distance_to",
+      "second": "even_ranges",
+      "from_course": true
+    },
+    {
+      "submission": "a4c6e7aeb63b13d87844456a73f851f81e52457a95f8b03b2d45cfb0760d539d",
+      "status": "wrong",
+      "total": 12,
+      "passed": 4,
+      "counterexample": {
+        "inputs": [
+          [
+            5,
+            -1,
+            5,
+            -1,
+            5
+          ]
+        ],
+        "expected": 5,
+        "observed": {
+          "value": 13
+        }
+      },
+      "ended": true,
+      "verbatim": 0,
+      "selected": 1,
+      "family": "rank",
+      "first": "rank_less",
+      "second": "weight_right",
+      "from_course": true
+    },
+    {
+      "submission": "464a3f70aea442a36f2d978fab5904ab892ac4a2ec2212d02e596636426d6b37",
+      "status": "small_cases_passed",
+      "total": 12,
+      "passed": 12,
+      "ended": true,
+      "verbatim": 1,
+      "selected": 0,
+      "family": "rank",
+      "first": "rank_less",
+      "second": "pairs_abs",
+      "from_course": false
+    },
+    {
+      "submission": "8b61edb5e1e125fcc8140a270c843198574fe592040de4298356de078c2905da",
+      "status": "small_cases_passed",
+      "total": 12,
+      "passed": 12,
+      "ended": true,
+      "verbatim": 3,
+      "selected": 0,
+      "family": "rank",
+      "first": "rank_less",
+      "second": "singletons_suffix",
+      "from_course": false
+    },
+    {
+      "submission": "131e080936c4320437d3d426a6b076115e665ad05fe42a110dc7d329a8826aa4",
+      "status": "wrong",
+      "total": 12,
+      "passed": 4,
+      "counterexample": {
+        "inputs": [
+          [
+            5,
+            -1,
+            5,
+            -1,
+            5
+          ]
+        ],
+        "expected": 8,
+        "observed": {
+          "value": 10
+        }
+      },
+      "ended": true,
+      "verbatim": 0,
+      "selected": 0,
+      "family": "rank",
+      "first": "rank_greater",
+      "second": "weight_right",
+      "from_course": true
+    },
+    {
+      "submission": "21fd80f227f3601eed622afee4e31d8b9462cdd99acfd536c20d5046fa19e86c",
+      "status": "wrong",
+      "total": 12,
+      "passed": 4,
+      "counterexample": {
+        "inputs": [
+          [
+            5,
+            -1,
+            5,
+            -1,
+            5
+          ]
+        ],
+        "expected": 10,
+        "observed": {
+          "value": 16
+        }
+      },
+      "ended": true,
+      "verbatim": 1,
+      "selected": 2,
+      "family": "rank",
+      "first": "rank_greater",
+      "second": "pairs_abs",
+      "from_course": true
+    },
+    {
+      "submission": "6697ddbac4601ee2699fc06f91e797235ad177c1334e7bbc40c816d90c9eb9a8",
+      "status": "small_cases_passed",
+      "total": 12,
+      "passed": 12,
+      "ended": true,
+      "verbatim": 3,
+      "selected": 0,
+      "family": "rank",
+      "first": "rank_greater",
+      "second": "singletons_suffix",
+      "from_course": false
+    },
+    {
+      "submission": "92d8cff0701ec8b983c7d7b46fff40756d252beb48d0b662c192fdc163cec7fa",
+      "status": "small_cases_passed",
+      "total": 12,
+      "passed": 12,
+      "ended": true,
+      "verbatim": 3,
+      "selected": 1,
+      "family": "component",
+      "first": "component_size",
+      "second": "adjacent_max",
+      "from_course": false
+    },
+    {
+      "submission": "10b42f9c12a8a9293675e0d93e73b26ec90f522158e986836ab55d153345c7f9",
+      "status": "wrong",
+      "total": 12,
+      "passed": 4,
+      "counterexample": {
+        "inputs": [
+          [
+            -4,
+            1,
+            -5,
+            0
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        "expected": 3,
+        "observed": {
+          "value": 1
+        }
+      },
+      "ended": true,
+      "verbatim": 1,
+      "selected": 2,
+      "family": "component",
+      "first": "component_size",
+      "second": "rising",
+      "from_course": true
+    },
+    {
+      "submission": "bce39a3bf93f9494e277f34ccdfc0fdddf2c6de88e5145ac97a010767e865f4a",
+      "status": "small_cases_passed",
+      "total": 12,
+      "passed": 12,
+      "ended": true,
+      "verbatim": 2,
+      "selected": 0,
+      "family": "component",
+      "first": "component_size",
+      "second": "odd_ranges",
+      "from_course": false
+    },
+    {
+      "submission": "65839bbf6aee1cfd2fc7ea40f4009e0c7180661365da9d1ea639de9a2afe30ce",
+      "status": "small_cases_passed",
+      "total": 12,
+      "passed": 12,
+      "ended": true,
+      "verbatim": 3,
+      "selected": 2,
+      "family": "component",
+      "first": "component_sum",
+      "second": "adjacent_max",
+      "from_course": false
+    },
+    {
+      "submission": "6d8a591e5a63bad270a48bb0de9d8822bb2e053c2e5354a1960d55c05bb249af",
+      "status": "wrong",
+      "total": 12,
+      "passed": 7,
+      "counterexample": {
+        "inputs": [
+          [
+            -4,
+            1,
+            -5,
+            0
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        "expected": 1,
+        "observed": {
+          "value": 2
+        }
+      },
+      "ended": true,
+      "verbatim": 1,
+      "selected": 2,
+      "family": "component",
+      "first": "component_sum",
+      "second": "rising",
+      "from_course": true
+    },
+    {
+      "submission": "80a77cd19d9a83ddc5b6e0091d7423d52b561b32db788905a26d15478fde2955",
+      "status": "wrong",
+      "total": 12,
+      "passed": 3,
+      "counterexample": {
+        "inputs": [
+          [
+            -2
+          ],
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "expected": 0,
+        "observed": {
+          "value": 1
+        }
+      },
+      "ended": true,
+      "verbatim": 2,
+      "selected": 2,
+      "family": "component",
+      "first": "component_sum",
+      "second": "odd_ranges",
+      "from_course": true
+    }
+  ]
+}

@@ -73,6 +73,22 @@ def paraphrase(question, rng):
     )
 
 
+def separation(logits, truth):
+    """Train sensitivity to the first behavior-changing token in a contrast pair."""
+    n, t = truth.shape
+    if n % 2 or logits.shape[:2] != truth.shape:
+        raise ValueError("expected a batch of pairs")
+    different = truth[::2] != truth[1::2]
+    if not different.any(dim=1).all():
+        raise ValueError("identical targets are not counterfactuals")
+    positions = different.long().argmax(1).repeat_interleave(2)
+    rows = torch.arange(n, device=truth.device)
+    scores = logits[rows, positions]
+    correct = truth[rows, positions]
+    wrong = correct.view(-1, 2).flip(-1).reshape(-1)
+    return F.softplus(1.0 + scores[rows, wrong] - scores[rows, correct]).mean()
+
+
 class PlanningProgram(ContextualProgram):
     """N1 learns argument count, names and AST structure jointly with the program tokens."""
 
@@ -98,7 +114,7 @@ class PlanningProgram(ContextualProgram):
         m, a, _ = self.planning(ids, lengths)
         return m, a
 
-    def loss(self, ids, lengths, outputs, supervision):
+    def loss(self, ids, lengths, outputs, supervision, *, paired=False, contrast=0.0):
         (z, *memory), aux, plan = self.planning(ids, lengths)
         head, labels, targets = supervision
         arity = F.cross_entropy(plan[:, :MAX_ARGS], targets[:, 0])
@@ -111,9 +127,15 @@ class PlanningProgram(ContextualProgram):
         nodes = F.binary_cross_entropy_with_logits(props[:, names:], goals[:, names:])
         prev = outputs[:, :-1]
         r = torch.rand_like(prev, dtype=torch.float)
+        if paired:
+            # Each adjacent pair shares exactly the same prefix perturbations.
+            r = r[::2].repeat_interleave(2, 0)
         # Prefix noise includes incorrect, but real, vocabulary entries.
         noisy = prev.masked_fill((prev >= 4) & (r < 0.08), UNK)
-        noisy = torch.where((prev >= 4) & (r > 0.98), torch.randint_like(prev, 4, names), noisy)
+        alternatives = torch.randint_like(prev, 4, names)
+        if paired:
+            alternatives = alternatives[::2].repeat_interleave(2, 0)
+        noisy = torch.where((prev >= 4) & (r > 0.98), alternatives, noisy)
         logits, _ = self.write_tokens((F.dropout(z, 0.05, self.training), *memory), noisy)
         truth = outputs[:, 1:]
         present = torch.zeros_like(logits[:, 0]).scatter(1, truth, 1)
@@ -122,10 +144,12 @@ class PlanningProgram(ContextualProgram):
         )
         ce = F.cross_entropy(logits.transpose(1, 2), truth, ignore_index=PAD)
         alignment = F.cross_entropy(head(z), labels)
+        diff = separation(logits, truth) if paired else 0.0
         with torch.no_grad():
             exact = ((logits.argmax(-1) == truth) | (truth == PAD)).all(1).sum()
         return (
             ce
+            + contrast * diff
             + 0.06 * arity
             + 0.25 * args
             + 0.16 * nodes

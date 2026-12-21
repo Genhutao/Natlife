@@ -55,10 +55,17 @@ def run(name="n1_composition", seed=412):
     model = load_contextual(path)
     evaluation, old = cases(
         seed,
-        name in ("n1_breadth", "n1_algorithms", "n1_planning"),
-        name in ("n1_algorithms", "n1_planning"),
-        name == "n1_planning",
+        name in ("n1_breadth", "n1_algorithms", "n1_planning", "n1_replay", "n1_pairs", "n1_delta"),
+        name in ("n1_algorithms", "n1_planning", "n1_replay", "n1_pairs", "n1_delta"),
+        name in ("n1_planning", "n1_replay", "n1_pairs", "n1_delta"),
     )
+    if name in ("n1_pairs", "n1_delta"):
+        from .paired_verify import training as paired_course
+
+        more = {item.source for item in paired_course()}
+        if any(code in more for _, _, code, _, _ in evaluation):
+            raise ValueError("paired training included a comparison program")
+        old.update(more)
     questions = [prompt(q) for _, _, _, variants, _ in evaluation for q in variants]
     generated = []
     for offset in range(0, len(questions), 16):
@@ -131,7 +138,15 @@ if __name__ == "__main__":
     parser.add_argument(
         "name",
         nargs="?",
-        choices=("n1_composition", "n1_breadth", "n1_algorithms", "n1_planning"),
+        choices=(
+            "n1_composition",
+            "n1_breadth",
+            "n1_algorithms",
+            "n1_planning",
+            "n1_replay",
+            "n1_pairs",
+            "n1_delta",
+        ),
         default="n1_composition",
     )
     run(**vars(parser.parse_args()))

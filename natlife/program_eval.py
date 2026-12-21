@@ -19,7 +19,15 @@ def audit(name, seed=1729, review=False):
     checksum = digest(weights)
     if checksum != report["sha256"]:
         raise ValueError("weights differ from final training report")
-    if name in {"n1_composition", "n1_breadth", "n1_algorithms", "n1_planning"}:
+    if name in {
+        "n1_composition",
+        "n1_breadth",
+        "n1_algorithms",
+        "n1_planning",
+        "n1_replay",
+        "n1_pairs",
+        "n1_delta",
+    }:
         from .compositional_code import load_contextual
 
         model = load_contextual(weights)
@@ -107,6 +115,9 @@ if __name__ == "__main__":
             "n1_breadth",
             "n1_algorithms",
             "n1_planning",
+            "n1_replay",
+            "n1_pairs",
+            "n1_delta",
         ),
     )
     parser.add_argument("--review", action="store_true")

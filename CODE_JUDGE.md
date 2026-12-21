@@ -1,5 +1,31 @@
 # Galaxy 代码能力复核
 
+## 相近题目的关键分歧
+
+新建 [192 个程序的组合课程](natlife/results/paired_corpus.json)，每个程序有 3 种提问、12 组输入。训练 144 个程序，留出 48 个程序，共 2,304 个参考用例在离线 WebAssembly 中核对。每题生成前就固定抽取一种问法进行一次判题，其余问法只测源码复现。训练时给每对程序相同的前缀扰动，在正确序列第一次不同的地方增加区分损失。部署时只提供一个题面。
+
+三组均从同一规划模型扩到 3,592,882 个参数，其中可训练 3,570,482 个。训练随机种子、词表、步数 5,200 和每批 10 条相同。两组新增课程的抽样过程也相同。训练数据有 4,085 条旧表述，新增组再加入 432 条。仅复习组也沿用扩展后的词表。
+
+| 训练 | 新组合整题小例 | 旧组合整题小例 | 原始与留出高难整题 | RX 5500 XT 同序列 |
+|---|---:|---:|---:|---:|
+| [仅复习](natlife/results/train_n1_replay.json) | [0/48](natlife/results/n1_replay_pairs.json) | [143/144](natlife/results/n1_replay_combinations.json) | [0/20](natlife/results/program_n1_replay.json) | [6/6](natlife/results/gpu_n1_replay.json) |
+| [增广](natlife/results/train_n1_pairs.json) | [21/48](natlife/results/n1_pairs_pairs.json) | [142/144](natlife/results/n1_pairs_combinations.json) | [0/20](natlife/results/program_n1_pairs.json) | [6/6](natlife/results/gpu_n1_pairs.json) |
+| [增广加区分损失](natlife/results/train_n1_delta.json) | [37/48](natlife/results/n1_delta_pairs.json) | [143/144](natlife/results/n1_delta_combinations.json) | [0/20](natlife/results/program_n1_delta.json) | [6/6](natlife/results/gpu_n1_delta.json) |
+
+[原规划模型](natlife/results/n1_planning_pairs.json) 新组合 0/48。改进集中在训练过的操作之间重新组合。以上是固定种子的实验，旧组合已反复用于开发。小例通过率没有经过复杂度复核，不能当作高难题独立完成率。三组都没有达到 90% 的高难题目标。
+
+```powershell
+python -m natlife.paired_verify
+foreach ($n in 'n1_replay','n1_pairs','n1_delta') {
+    python -m natlife.pair_train $n --threads 2
+    python -m natlife.pair_eval $n
+    python -m natlife.composition_eval $n
+    python -m natlife.program_eval $n
+}
+$env:PYTHONPATH="$PWD/.tools/torch241"
+foreach ($n in 'n1_replay','n1_pairs','n1_delta') { python -m natlife.program_gpu $n }
+```
+
 ## 程序规划与独立选稿
 
 参数扩到 3,588,547，其中可训练 3,566,147。新加入的 [31 个程序](natlife/results/contest_corpus.json) 有 93 种问法和 206 个小例，全部在隔离环境中核对。剔除存在题意重合风险的九个候选练习后才训练。共 1,025 个程序、4,085 个训练表述。教师程序的参数个数、名称和语法树节点用于联合训练，生成时由 N1 自己从题面预测。[同类组合](natlife/results/n1_planning_combinations.json) 实测 138/144，上一版 139/144。

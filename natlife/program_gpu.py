@@ -149,7 +149,15 @@ def evaluate(name):
 
     torch.set_num_threads(2)
     weights = (ROOT / "adapters" / f"{name}.pt").read_bytes()
-    if name in {"n1_composition", "n1_breadth", "n1_algorithms", "n1_planning"}:
+    if name in {
+        "n1_composition",
+        "n1_breadth",
+        "n1_algorithms",
+        "n1_planning",
+        "n1_replay",
+        "n1_pairs",
+        "n1_delta",
+    }:
         from .compositional_code import load_contextual
 
         model = load_contextual(io.BytesIO(weights))
@@ -201,6 +209,9 @@ if __name__ == "__main__":
             "n1_breadth",
             "n1_algorithms",
             "n1_planning",
+            "n1_replay",
+            "n1_pairs",
+            "n1_delta",
         ),
         default="n1_grounded",
     )
