@@ -396,6 +396,9 @@ ProviderResult OpenAICompatProvider::chat(const json& messages, int max_tokens, 
 
     std::string last_err = "upstream returned empty content";
     int used_max = base_max;
+    // Per-request JSON-mode flag: a whitespace-only JSON-mode response falls back
+    // to a non-JSON retry for this request without disabling JSON mode globally.
+    bool use_json = json_mode_.load();
     for (int ai = 0; ai < static_cast<int>(attempts.size()); ++ai) {
         used_max = attempts[ai];
         json payload = {{"model", model_},
@@ -405,12 +408,13 @@ ProviderResult OpenAICompatProvider::chat(const json& messages, int max_tokens, 
                         {"stream", false}};
         // Ask OpenAI-compatible servers for a JSON object when the caller expects
         // the contract. Some gateways reject response_format; disable and retry.
-        if (json_mode_) payload["response_format"] = {{"type", "json_object"}};
+        if (use_json) payload["response_format"] = {{"type", "json_object"}};
         HttpResult hr = http_request("POST", endpoint(), jdump(payload), headers, timeout_);
         if (!hr.error.empty()) throw ProviderError("upstream error: " + hr.error);
-        if ((hr.status == 400 || hr.status == 422) && json_mode_ &&
+        if ((hr.status == 400 || hr.status == 422) && use_json &&
             (hr.body.find("response_format") != std::string::npos || hr.body.find("json_object") != std::string::npos)) {
             json_mode_ = false;
+            use_json = false;
             --ai;
             continue;
         }
@@ -469,6 +473,17 @@ ProviderResult OpenAICompatProvider::chat(const json& messages, int max_tokens, 
         }
         last_err = "upstream returned empty content (finish_reason=" + (finish_reason.empty() ? "?" : finish_reason) +
                    ", reasoning_only=" + (has_reasoning ? "true" : "false") + ", max_tokens=" + std::to_string(used_max) + ")";
+        // Observed on DeepSeek official deepseek-chat: response_format=json_object
+        // can return whitespace-only content with finish_reason=stop (e.g. for
+        // "how did you think of X?" meta questions) while the same request without
+        // JSON mode returns normal text. Retry this attempt without response_format;
+        // the contract parser already accepts plain text. Keep global json_mode_
+        // enabled for other requests.
+        if (use_json && !has_reasoning) {
+            use_json = false;
+            --ai;
+            continue;
+        }
         if (ai + 1 < attempts.size()) continue;
     }
     throw ProviderError(last_err + "; a reasoning model may need a larger max_tokens");
@@ -512,6 +527,7 @@ ProviderResult ProviderRouter::chat(const json& messages, const std::string& req
     for (const auto& f : p.fallbacks) chain.push_back(f);
     std::string last_err;
     std::string fallback_from;
+    json fallback_errors = json::array();
     for (size_t i = 0; i < chain.size(); ++i) {
         const std::string& mode = chain[i];
         try {
@@ -532,11 +548,27 @@ ProviderResult ProviderRouter::chat(const json& messages, const std::string& req
                     {"fallback_from", fallback ? json(fallback_from) : json(nullptr)},
                     {"latency_ms", round4(r.latency_ms)}, {"prompt_tokens", r.prompt_tokens},
                     {"completion_tokens", r.completion_tokens}};
+            if (!fallback_errors.empty()) meta["fallback_errors"] = fallback_errors;
             return r;
         } catch (const std::exception& e) {
             last_err = e.what();
+            // Never surface configured secrets in diagnostics.
+            std::string safe_err = last_err;
+            for (const auto& secret : {cfg_.upstream_api_key, cfg_.local_api_key, cfg_.api_key}) {
+                if (secret.empty()) continue;
+                size_t pos = 0;
+                while ((pos = safe_err.find(secret, pos)) != std::string::npos) {
+                    safe_err.replace(pos, secret.size(), "sk-***");
+                    pos += 6;
+                }
+            }
+            std::string short_err = utf8_truncate(trim(safe_err), 220);
+            fallback_errors.push_back({{"from", mode}, {"error", short_err}});
             if (i + 1 < chain.size()) {
                 warnings.push_back("provider_fallback:" + mode + "->" + chain[i + 1]);
+                // Surface a concise reason (never secrets; HTTP error bodies are
+                // already truncated by the provider) so fallbacks are diagnosable.
+                warnings.push_back("provider_error:" + short_err);
             }
         }
     }

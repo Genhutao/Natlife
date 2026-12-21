@@ -60,7 +60,8 @@ api.cpp (HTTP/SSE/静态 UI/鉴权/CORS/安全头)
 ## 5. Provider / LocalWorker 细节
 
 - 路由：`auto` → 配置的 `main_provider` → upstream（有 key）→ local（启用）→ mock；显式 `provider` 覆盖；失败按 local → mock 回退并写 `provider.fallback/fallback_from` + warning。
-- 推理模型适配：不把 `reasoning_content` 当回复；空 content 按 `max_tokens` 2048→4096 重试；空 JSON 容器 `{}`/`[]` 也按空内容重试；`response_format:{"type":"json_object"}` 在 400/422 提及 response_format/json_object 时自动禁用重试；默认 `timeout=90s`、`max_tokens=2048`。
+- 推理模型适配：不把 `reasoning_content` 当回复；空 content 按 `max_tokens` 2048→4096 重试；空 JSON 容器 `{}`/`[]` 也按空内容重试；`response_format:{"type":"json_object"}` 在 400/422 提及 response_format/json_object 时自动禁用重试；**JSON 模式空白 content**（DeepSeek 官 API 实测，`finish_reason=stop` 且无 reasoning）仅本次请求去掉 `response_format` 重试一次（不全局关闭 JSON 模式；非 JSON 文本走 `plain_text_fallback`）；默认 `timeout=90s`、`max_tokens=2048`。
+- 回退诊断：Router 失败时写 `provider_fallback:<from>-><to>` + `provider_error:<截断原因>`（配置的 key 以 `sk-***` 脱敏），成功结果的 `provider.fallback_errors` 保留各失败来源/原因；便于区分 429/500/空白/JSON 问题，不再只有“回退 mock”。
 - 本地 Worker：L4/抽取/校验/敏感/巩固/动作摘要/本地主生成；失败降级启发式并记录 `local_jobs` 与 `local_worker_fallback:<kind>`；不直接改业务状态（只返回结果，由 Hub 落库）。`validate_output` 当前为建议性检查（issues→warnings），不阻断动作。
 - 已知边界：真实本地模型端点未在本机实测（协议用 mock 验证）；POSIX 上游 HTTPS 未内置（WinHTTP 已验证）。
 

@@ -5017,6 +5017,11 @@ class TestUpstreamProvider:
         assert r1["provider"]["fallback"] is True
         assert r1["provider"]["fallback_from"] == "upstream"
         assert "provider_fallback:upstream->mock" in r1["warnings"], r1["warnings"]
+        # Concise fallback diagnostics: warning + provider.fallback_errors (no secrets).
+        assert any(str(w).startswith("provider_error:upstream HTTP 500") for w in r1["warnings"]), r1["warnings"]
+        assert r1["provider"]["fallback_errors"][0]["from"] == "upstream"
+        assert "upstream HTTP 500" in r1["provider"]["fallback_errors"][0]["error"]
+        assert "test-upstream-key" not in json.dumps(r1, ensure_ascii=False)
         assert len(upstream.chat_requests()) == 1
         assert upstream.chat_requests()[0].response_status == 500
         assert any(e["topic"] == "assistant_message" for e in get_events(client, thread_id=r1["thread_id"]))
@@ -5048,6 +5053,48 @@ class TestUpstreamProvider:
         assert r3["provider"]["fallback"] is False
         assert r3["provider"]["fallback_from"] is None
         assert not any(str(w).startswith("provider_fallback") for w in r3["warnings"])
+        assert len(upstream.chat_requests()) == 3
+
+    def test_json_mode_whitespace_retries_without_response_format_and_keeps_json_mode(self, upstream, make_server):
+        """Real DeepSeek finding: response_format=json_object can return whitespace-only
+        content with finish_reason=stop for some meta questions, while the same request
+        without JSON mode returns normal text. Retry once without response_format for
+        that request, keep global JSON mode enabled for later requests, and never fall
+        back to mock for this."""
+        seen: list[bool] = []
+
+        def responder(rec: RecordedRequest) -> Any:
+            body = rec.body if isinstance(rec.body, dict) else {}
+            has_json_mode = isinstance(body.get("response_format"), dict)
+            seen.append(has_json_mode)
+            if len(seen) == 1:
+                assert has_json_mode is True
+                return "   \n\t  "  # whitespace-only content, finish_reason=stop
+            return {
+                "speech": "去掉 JSON 模式后的回复",
+                "actions": [], "memory_writes": [], "outbox": [], "state_updates": [],
+                "citations": [], "internal_notes": "",
+            }
+
+        upstream.set_responder(responder)
+        srv = make_server(env=dict(UPSTREAM_ENV, GALAXY_UPSTREAM_BASE_URL=upstream.base_url))
+        r = srv.client.post("/api/chat", {"text": "你怎么突然想到终末地的？", "provider": "auto"})
+        assert r["ok"] is True
+        assert r["speech"] == "去掉 JSON 模式后的回复"
+        assert r["provider"]["mode"] == "upstream"
+        assert r["provider"]["fallback"] is False
+        assert not any(str(w).startswith("provider_fallback") for w in r["warnings"]), r["warnings"]
+        assert seen[:2] == [True, False], seen
+        reqs = upstream.chat_requests()
+        assert len(reqs) == 2
+        assert isinstance(reqs[0].body.get("response_format"), dict)
+        assert "response_format" not in reqs[1].body, "retry must drop response_format"
+        assert reqs[0].body["messages"] == reqs[1].body["messages"], "same prompt, only JSON mode differs"
+
+        # The per-request fallback must not disable JSON mode globally.
+        r2 = srv.client.post("/api/chat", {"text": "继续", "provider": "auto"})
+        assert r2["speech"] == "去掉 JSON 模式后的回复"
+        assert seen[:3] == [True, False, True], seen
         assert len(upstream.chat_requests()) == 3
 
 

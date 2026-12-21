@@ -104,7 +104,7 @@ export GALAXY_UPSTREAM_MODEL=deepseek-chat
 
 无 key 时自动用确定性 mock（`MockProvider`）。`provider: "auto|upstream|local|mock"` 可按请求覆盖；失败按 local → mock 回退并写入 warnings/provider.fallback。
 
-**推理模型（如 `deepseek-v4.1-flash-eco`）**：上游可能把 token 先花在 `reasoning_content` 上，导致 `content` 为空。Provider 不会把 reasoning 当回复；遇到空 content 会按 `max_tokens`（默认 2048 → 4096）自动重试，仍为空才报错并回退。默认 `upstream_timeout=90s`、`upstream_max_tokens=2048`；慢模型可再调大 `GALAXY_UPSTREAM_TIMEOUT`/`GALAXY_UPSTREAM_MAX_TOKENS`。可用 `GALAXY_UPSTREAM_BASE_URL=https://amr-link.open-design.ai/v1`、`GALAXY_UPSTREAM_MODEL=deepseek-v4.1-flash-eco` 指向该服务。契约 JSON 会带 `response_format:{"type":"json_object"}`（网关拒绝时自动去掉重试）；已用该真实服务完成 10 轮多轮语义复核 + 5 轮真实网页复核（见 `GALAXY_PLUGIN_ACCEPTANCE.md` §6，key 仅走环境变量，不入库/不提交）。
+**推理模型（如 `deepseek-v4.1-flash-eco`）**：上游可能把 token 先花在 `reasoning_content` 上，导致 `content` 为空。Provider 不会把 reasoning 当回复；遇到空 content 会按 `max_tokens`（默认 2048 → 4096）自动重试，仍为空才报错并回退。**DeepSeek 官 API 的 JSON-mode 空白回复**：`response_format:{"type":"json_object"}` 对部分元问题/手机门控问题会返回全空白 content + `finish_reason=stop`；此时仅本次请求去掉 `response_format` 重试一次（全局 JSON 模式保持；纯文本回复走 `plain_text_fallback`）。回退时 warnings 含 `provider_fallback:<from>-><to>` + `provider_error:<原因>`，`provider.fallback_errors` 给出结构化原因（key 已脱敏）。默认 `upstream_timeout=90s`、`upstream_max_tokens=2048`；慢模型可再调大 `GALAXY_UPSTREAM_TIMEOUT`/`GALAXY_UPSTREAM_MAX_TOKENS`。可用 `GALAXY_UPSTREAM_BASE_URL=https://amr-link.open-design.ai/v1`、`GALAXY_UPSTREAM_MODEL=deepseek-v4.1-flash-eco`，或 `https://api.deepseek.com/v1` + `deepseek-chat`。已用真实服务完成 10 轮 + 5 轮网页复核（§6，amr-link）与安全加固后重跑（§4.9，DeepSeek 官 API + 真实浏览器；key 仅走环境变量，不入库/不提交）。
 
 ### 本地 LLM Worker（可选，默认关闭）
 

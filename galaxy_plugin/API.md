@@ -320,9 +320,11 @@ default (`auto|upstream|local|mock`).
   With `include_prompt:true`, `prompt.system`, `prompt.messages` and full `prompt.sections` are included.
 - Provider fallback: `provider:auto` chooses upstream when an API key is configured, else local
   when local worker is enabled, else mock. On failure it falls back to local (if configured) then
-  mock, with `provider.fallback:true`, `fallback_from`, and a warning. Explicit `provider:mock`
-  never calls network. `provider:local` uses the local OpenAI-compatible endpoint for the main
-  reply (optional local main generation) and falls back to mock with a warning if unavailable.
+  mock, with `provider.fallback:true`, `fallback_from`, a `provider_fallback:<from>-><to>` warning,
+  a concise `provider_error:<reason>` warning and `provider.fallback_errors:[{from,error}]` (secrets
+  redacted). Explicit `provider:mock` never calls network. `provider:local` uses the local
+  OpenAI-compatible endpoint for the main reply (optional local main generation) and falls back to
+  mock with a warning if unavailable.
 - Reasoning models: `reasoning_content` is never used as `speech`/content. If upstream returns empty
   `content` (e.g. reasoning consumed the token budget), the provider retries with a larger
   `max_tokens` (up to 4096) and only then reports `upstream returned empty content ...`; the router
@@ -331,7 +333,13 @@ default (`auto|upstream|local|mock`).
   OpenAI-compatible provider requests `response_format:{"type":"json_object"}`; gateways that reject
   it (HTTP 400/422 mentioning response_format/json_object) are retried once without it, and plain-text
   model output still falls back to `speech` (with `plain_text_fallback` warning) so the chat remains
-  usable. Verified against `https://amr-link.open-design.ai/v1` + `deepseek-v4.1-flash-eco`.
+  usable. **JSON-mode whitespace retry:** DeepSeek's official API can return whitespace-only
+  `content` with `finish_reason:"stop"` under `response_format:json_object` for some meta/phone
+  questions; when that happens (and there is no reasoning content), the provider retries the same
+  request once **without** `response_format` for that request only (global JSON mode stays enabled
+  for later requests); the non-JSON answer is parsed as plain text (`plain_text_fallback`). Verified
+  against `https://api.deepseek.com/v1` + `deepseek-chat` (model `deepseek-flash`) and earlier
+  against `https://amr-link.open-design.ai/v1` + `deepseek-v4.1-flash-eco`.
 - `GALAXY_MOCK_SCRIPT=/path/script.json` may hold a JSON array of strings or contract objects
   consumed in order by the mock provider (used by tests).
 
