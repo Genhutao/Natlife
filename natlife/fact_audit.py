@@ -74,7 +74,7 @@ def audit(name, seed=2651):
             label = ("heldout" if heldout else "in_domain") + ("_" + ablation if ablation else "")
             report["results"][label] = count
             print(label, count, flush=True)
-    if name in ("n1_cues", "n1_reading", "n1_paths", "n1_trails"):
+    if name in ("n1_cues", "n1_reading", "n1_paths", "n1_trails","n1_anchor","n1_participant","n1_relay","n1_everyday","n1_committee"):
         from . import social_exercises
 
         social_rng = Random()
@@ -147,7 +147,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--name",
-        choices=("n1_facts", "n1_facts_pilot", "n1_cues", "n1_reading", "n1_paths", "n1_trails"),
+        choices=("n1_facts", "n1_facts_pilot", "n1_cues", "n1_reading", "n1_paths", "n1_trails","n1_anchor","n1_participant","n1_relay","n1_everyday","n1_committee"),
         default="n1_facts",
     )
     ap.add_argument("--gpu", action="store_true")

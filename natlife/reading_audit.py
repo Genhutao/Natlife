@@ -151,6 +151,7 @@ def general(model, seed):
             if label == "same_patterns"
             else ("", "concept", "link", "association", "mix", "focus")
             + (("bridge",) if hasattr(model, "gate_link") else ())
+            + (("address",) if hasattr(model,"location") else ())
         )
         for ablate in ablations:
             c = Counter()
@@ -204,6 +205,6 @@ def run(name, blind=False, seed=917227):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("name", choices=("n1_cues", "n1_reading", "n1_paths", "n1_trails"))
+    p.add_argument("name", choices=("n1_cues", "n1_reading", "n1_paths", "n1_trails","n1_anchor","n1_participant","n1_relay","n1_everyday","n1_committee"))
     p.add_argument("--blind", action="store_true")
     run(**vars(p.parse_args()))

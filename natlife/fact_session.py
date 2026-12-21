@@ -38,6 +38,24 @@ class Finding:
     spans: tuple[float, ...]
     bridge: int | None = None
     weight: float = 0.0
+    form: str = "plain"
+    perspective: float = 0.0
+
+    def spoken(self):
+        if self.form=="implicit_peer":
+            # A learned implicit speaker is supported by an action span, not by a
+            # literal pronoun. Do not change or invent the corresponding source ID.
+            return ("你",) if len(self.words)==len(self.sources)==1 and self.perspective>=.83 else ()
+        if self.form not in ("peer", "self"):
+            return self.words
+        # Do not replace a name or object just because the form head believes
+        # the answer should be a speaker. Both pointers must agree.
+        from .participant_model import FORMS, SURFACES
+
+        original = "我" if self.form == "peer" else "你"
+        if self.words != (original,) or self.perspective < 0.70:
+            return ()
+        return (SURFACES[FORMS.index(self.form)],)
 
     def score(self):
         return min([self.confidence, *self.spans])
@@ -112,4 +130,11 @@ class Book:
             if notes[int(slot)].turn not in sources:
                 bridge = notes[int(slot)].turn
                 weight = float(peak)
-        return Finding(kind, tuple(words), tuple(sources), float(conf), tuple(rating), bridge, weight)
+        form = "plain"
+        confidence = 0.0
+        if hasattr(pred, "form"):
+            from .exchange_model import FORMS
+            probability, choice = pred.form[0].softmax(-1).max(0)
+            form = FORMS[int(choice)]
+            confidence = float(probability)
+        return Finding(kind, tuple(words), tuple(sources), float(conf), tuple(rating), bridge, weight, form, confidence)

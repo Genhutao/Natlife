@@ -1,5 +1,18 @@
 # Galaxy 代码能力复核
 
+## 梯度核查与勘误
+
+旧 `n1_variety` 的双向层虽然存在于存档中，`PhaseProgram.read_parts` 当时通过 `super().planning` 直接走父类，生成和训练均绕过子类定义的关系层。旧版的程序词元存在性预测头也没有参与损失。此前将 PyTorch 的 `requires_grad` 元素数描述为实际更新数，现更正如下。历史成绩归于当时生效的网络，不能据此推断双向层提升了改写能力。
+
+[复核脚本](natlife/program_connectivity.py)用固定六道训练题执行一次反向传播。“梯度连通”统计梯度张量存在的参数元素，“单批非零”数出该批实际非零的元素。稀疏词表和专家在单个批次中只使用部分参数。最后一列在同一训练批上关闭双向路径，比较 1,269 个目标位置的最高分词元。单批结果不代表完整训练期间累计更新的参数个数。
+
+| 版本 | 声明可训练 | 梯度连通 | 单批非零 | 关闭关系层后变化 |
+|---|---:|---:|---:|---:|
+| [分段版](natlife/results/connectivity_n1_phases.json) | 4,695,177 | 4,561,814 | 2,754,451 | 无关系层 |
+| [旧扩展版](natlife/results/connectivity_n1_variety.json) | 6,108,730 | 4,693,274 | 2,876,215 | 0 |
+
+新版本单独保存，旧存档沿用原先的实际前向路径。训练前同时排除上次来源复核命中的 `interval_profit` 和 `technique_mirror_tail` 两个程序族。从 `n1_breadth` 重新开始，校验每个可训练参数是否连接到损失。保留旧题组和原有判题、重合复核规则。比较版本时需要考虑剔除的程序和训练步数差异。
+
 ## 程序分段、题面改写和训练重合核查
 
 2026-12-21，在同一台机器上对原题组和保留组分别生成一次。每道题在独立的离线 WebAssembly 环境判题。模型生成时只收到题面，不运行样例，不检索训练程序，不用参考解修补输出。
@@ -8,13 +21,13 @@
 |---|---:|---:|---:|---:|---:|
 | [相邻对照](natlife/results/origin_n1_delta.json) | 143 | 37 | 0 | 0 | 0 |
 | [分段注意力](natlife/results/origin_n1_phases.json) | 140 | 41 | 3 | 1 | 0 |
-| [双向题面关系](natlife/results/origin_n1_variety.json) | 140 | 38 | 11 | 1 | 0 |
+| [旧扩展版](natlife/results/origin_n1_variety.json) | 140 | 38 | 11 | 1 | 0 |
 
-分段版在训练时从不同程序共享的后缀学习步骤边界。推理时由网络分配注意力。它有 4,695,177 个可训练参数。双向版从更早的 n1_breadth 开始，排除了先前重复的整个 interval_profit 族，用两层双向注意力和同义题面对比损失训练。保留 1,485 个程序、5,857 条题面，6,131,130 个参数中有 6,108,730 个参与更新。两版在 RX 5500 XT 上都与 CPU 生成了相同的六组测试词元。见[双向版训练](natlife/results/train_n1_variety.json)、[改写](natlife/results/n1_variety_technique.json)、[组合](natlife/results/n1_variety_pairs.json)和 [GPU](natlife/results/gpu_n1_variety.json)。
+分段版在训练时从不同程序共享的后缀学习步骤边界。推理时由网络分配注意力。旧扩展版从更早的 n1_breadth 开始，排除了先前重复的整个 interval_profit 族，训练时加入同义题面对比损失。保留 1,485 个程序和 5,857 条题面，参数总数为 6,131,130。实际梯度连通情况见上表。两版在 RX 5500 XT 上都与 CPU 生成了相同的六组测试词元。见[旧扩展版训练](natlife/results/train_n1_variety.json)、[改写](natlife/results/n1_variety_technique.json)、[组合](natlife/results/n1_variety_pairs.json)和 [GPU](natlife/results/gpu_n1_variety.json)。
 
 四组新增参考程序的离线样例全部通过。[32 个基础算法](natlife/results/technique_corpus.json)共 244 例，[108 个区间算法](natlife/results/range_corpus.json)共 1,896 例，[104 个网络算法](natlife/results/network_corpus.json)共 1,651 例，[96 个文本算法](natlife/results/language_corpus.json)共 1,536 例。样例通过只用于判断能否作为训练材料。
 
-[来源复核](natlife/program_provenance.py)在生成完成后核验题面和提交散列，检查原文相等以及仅改变局部变量名、排版、注释的情况。分段版通过的保留题第 4 题与 interval_profit 完全相同，双向版通过的第 8 题与 technique_mirror_tail 完全相同。两题均剔除。这个检查仍会漏掉语义等价的不同实现。小样例和未命中重合检查都无法单独证明独立完成，更没有达到 90% 目标。双向版的高难题中有 11 个程序未能解析。
+[来源复核](natlife/program_provenance.py)在生成完成后核验题面和提交散列，检查原文相等以及仅改变局部变量名、排版、注释的情况。分段版通过的保留题第 4 题与 interval_profit 完全相同，旧扩展版通过的第 8 题与 technique_mirror_tail 完全相同。两题均剔除。这个检查仍会漏掉语义等价的不同实现。小样例和未命中重合检查都无法单独证明独立完成，更没有达到 90% 目标。旧扩展版的高难题中有 11 个程序未能解析。
 
 运行命令需要准备本地权重和判题依赖。评测单独在训练结束后执行。
 

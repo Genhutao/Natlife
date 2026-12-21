@@ -65,6 +65,8 @@ def run(name="n1_composition", seed=412):
             "n1_delta",
             "n1_phases",
             "n1_variety",
+            "n1_linked",
+            "n1_duplex",
         ),
         name
         in (
@@ -75,17 +77,29 @@ def run(name="n1_composition", seed=412):
             "n1_delta",
             "n1_phases",
             "n1_variety",
+            "n1_linked",
+            "n1_duplex",
         ),
-        name in ("n1_planning", "n1_replay", "n1_pairs", "n1_delta", "n1_phases", "n1_variety"),
+        name
+        in (
+            "n1_planning",
+            "n1_replay",
+            "n1_pairs",
+            "n1_delta",
+            "n1_phases",
+            "n1_variety",
+            "n1_linked",
+            "n1_duplex",
+        ),
     )
-    if name in ("n1_pairs", "n1_delta", "n1_phases", "n1_variety"):
+    if name in ("n1_pairs", "n1_delta", "n1_phases", "n1_variety", "n1_linked", "n1_duplex"):
         from .paired_verify import training as paired_course
 
         more = {item.source for item in paired_course()}
-        if name == "n1_variety":
+        if name in ("n1_variety", "n1_linked", "n1_duplex"):
             from .variety_corpus import prepare
 
-            replay, _, _, expanded = prepare()
+            replay, _, _, expanded = prepare(linked=name in ("n1_linked", "n1_duplex"))
             old = {code for _, code, _ in replay}
             more.update(code for _, code, _ in expanded)
         elif name == "n1_phases":
@@ -102,7 +116,7 @@ def run(name="n1_composition", seed=412):
     report = dict(
         sha256=checksum,
         seed=seed,
-        greedy=True,
+        greedy=name != "n1_duplex",
         complexity_verified=False,
         functional_test="one preselected phrasing per withheld combination",
         n=len(evaluation),
@@ -177,6 +191,8 @@ if __name__ == "__main__":
             "n1_delta",
             "n1_phases",
             "n1_variety",
+            "n1_linked",
+            "n1_duplex",
         ),
         default="n1_composition",
     )

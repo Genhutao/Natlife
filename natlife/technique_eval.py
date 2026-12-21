@@ -45,6 +45,8 @@ def run(name):
                 result = check(browser, answer, examples(keys[key]))
                 result.update(
                     key=key,
+                    procedure_seen=name != "n1_delta"
+                    and not (name in ("n1_linked", "n1_duplex") and key == "technique_mirror_tail"),
                     rewrite=index,
                     ended=ended,
                     exact=answer.strip() == keys[key].strip(),
@@ -59,7 +61,10 @@ def run(name):
         name=name,
         sha256=stats["sha256"],
         rewrites=digest(ROOT / "technique_transfer.py"),
-        training_source=name != "n1_delta",
+        training_source=name not in ("n1_delta", "n1_linked", "n1_duplex"),
+        training_count=sum(c["procedure_seen"] for c in cases),
+        seen_passes=sum(c["procedure_seen"] and c["status"] == "small_cases_passed" for c in cases),
+        excluded=["technique_mirror_tail"] if name in ("n1_linked", "n1_duplex") else [],
         attempts=1,
         signals_only=True,
         total=len(cases),
@@ -76,5 +81,5 @@ def run(name):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("name", choices=("n1_delta", "n1_phases", "n1_variety"))
+    p.add_argument("name", choices=("n1_delta", "n1_phases", "n1_variety", "n1_linked", "n1_duplex"))
     run(**vars(p.parse_args()))

@@ -33,7 +33,7 @@ class PhaseProgram(PlanningProgram):
         self.use = nn.Linear(d, len(words))
 
     def read_parts(self, ids, lengths, ablate=""):
-        (z, k, v, valid), aux, sketch = super().planning(ids, lengths)
+        (z, k, v, valid), aux, sketch = self.planning(ids, lengths)
         att = self.sections(k).masked_fill(~valid[:, :, None], -1e4).transpose(1, 2).softmax(-1)
         local = att @ v
         vec = self.compose(torch.cat((local, z[:, None].expand_as(local)), -1))
@@ -117,6 +117,11 @@ class PhaseProgram(PlanningProgram):
         loss = loss + 0.21 * F.binary_cross_entropy_with_logits(
             sketch[:, MAX_ARGS:], lexical, pos_weight=lexical.new_full((1,), 9.0)
         )
+        if getattr(self, "learn_presence", False):
+            presence = torch.zeros_like(logits[:, 0]).scatter(1, truth, 1.0)
+            loss = loss + 0.10 * F.binary_cross_entropy_with_logits(
+                self.presence(z)[:, 4:], presence[:, 4:], pos_weight=z.new_full((1,), 6.0)
+            )
         with torch.no_grad():
             exact = int(((logits.argmax(-1) == truth) | ~valid).all(1).sum())
             spots = int(((selectors.argmax(-1) == target) | ~valid).all(1).sum())

@@ -142,13 +142,22 @@ class Deliberation(nn.Module):
         zeros = self.decay.new_zeros
         return Mind(zeros(batch, len(TRACKS), N), zeros(batch, len(MOVES)), zeros(batch, self.width))
 
-    def forward(self, signal, state, ablate=""):
+    def forward(self, signal, state, ablate="", *, affect=None):
         if ablate not in ("", "focus", "concept", "affect", "feedback", "state", "review", "routine"):
             raise ValueError("unknown ablation")
         gate = self.key(signal)
+        observation = signal[:, None, :]
+        if affect is not None:
+            # A concurrent second observation without advancing the clock or actor state.
+            slot = TRACKS.index("affect")
+            alternative = self.key(affect)
+            # Avoid zero-width slices when affect is the first track on DirectML.
+            select = (torch.arange(len(TRACKS), device=signal.device) == slot)[None, :]
+            gate = torch.where(select, alternative, gate)
+            observation = torch.where(select[:, :, None], affect[:, None, :], observation)
         write = gate.sigmoid().unsqueeze(-1)
         keep = (1 - write) * (-F.softplus(self.decay)).exp()[None, :, None]
-        traces = state.traces * keep + write * signal[:, None, :]
+        traces = state.traces * keep + write * observation
         if ablate in ("focus", "affect", "concept"):
             include = torch.ones_like(traces)
             if ablate == "concept":

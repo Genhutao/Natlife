@@ -159,6 +159,7 @@ def evaluate(name):
         "n1_delta",
         "n1_phases",
         "n1_variety",
+        "n1_linked",
     }:
         from .compositional_code import load_contextual
 
@@ -216,6 +217,7 @@ if __name__ == "__main__":
             "n1_delta",
             "n1_phases",
             "n1_variety",
+            "n1_linked",
         ),
         default="n1_grounded",
     )

@@ -2,6 +2,7 @@
 
 import argparse
 import asyncio
+import pickle
 import time
 from contextlib import asynccontextmanager, suppress
 from datetime import date, timedelta
@@ -27,11 +28,25 @@ CAPACITY = 12
 class Event(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid", str_strip_whitespace=True)
     action: Literal[
-        "say", "advance", "reset", "auto", "tick", "feedback", "undo", "exercise", "stop", "calibrate"
+        "say",
+        "advance",
+        "reset",
+        "auto",
+        "tick",
+        "feedback",
+        "undo",
+        "exercise",
+        "stop",
+        "calibrate",
+        "journal",
+        "discard_log",
+        "profile",
+        "forget_profile",
     ]
     text: str = Field(default="", max_length=94)
     days: int = Field(default=0, ge=0, le=365)
     enabled: bool | None = None
+    handle: str = Field(default="", max_length=43)
     intent: str = ""
     exercise: str = ""
     calibration: dict[str, list[float | int]] | None = Field(default=None, max_length=8)
@@ -41,7 +56,9 @@ class Event(BaseModel):
     def check(self):
         if bool(self.text) != (self.action == "say") or (self.action == "advance") != bool(self.days):
             raise ValueError("input does not match action")
-        if (self.enabled is not None) != (self.action == "auto"):
+        if self.handle and (self.action != "profile" or not self.enabled):
+            raise ValueError("unexpected profile")
+        if (self.enabled is not None) != (self.action in ("auto", "journal", "profile")):
             raise ValueError("auto setting missing or unexpected")
         if (self.action == "exercise") != bool(self.exercise):
             raise ValueError("exercise id missing or unexpected")
@@ -81,20 +98,44 @@ def create_app(
     facts=None,
     theatre=None,
     afterthought=False,
+    stance=None,
+    policy="n1_mind",
+    reflection=False,
+    chronology=False,
+    scope=False,
+    journal=False,
+    journal_folder=None,
+    growth=False,
+    profiles=False,
+    profile_folder=None,
+    topic="n1_predicate",
 ):
-    if afterthought and theatre not in ("n1_viewpoint", "n1_nuance", "n1_discourse", "n1_shared"):
+    if profiles and not growth:
+        raise ValueError("profiles require growth")
+    if growth and not proactive:
+        raise ValueError("learned focus needs the initiative system")
+    if afterthought and theatre not in (
+        "n1_viewpoint",
+        "n1_nuance",
+        "n1_discourse",
+        "n1_shared",
+        "n1_recipient",
+    ):
         raise ValueError("afterthought requires learned cast memory")
-    if (turn_taking or facts or theatre) and not proactive:
+    if (chronology or scope) and not reflection:
+        raise ValueError("chronology requires reflection")
+    if reflection and not stance:
+        raise ValueError("reflection requires a stance model")
+    if (turn_taking or facts or theatre or stance) and not proactive:
         raise ValueError("turn-taking, fact reading and theatre require proactive dialogue")
     authority = f"{HOST}:{port}"
 
     @asynccontextmanager
     async def lifespan(app):
-        app.state.network = (
-            NeuralDialogue.load(version, associative=True)
-            if associative
-            else NeuralDialogue.load(version)
-        )
+        extras = dict(associative=True) if associative else {}
+        if policy != "n1_mind":
+            extras["policy"] = policy
+        app.state.network = NeuralDialogue.load(version, **extras)
         if proactive:
             from .initiative_runtime import InitiativeSystem
 
@@ -113,16 +154,76 @@ def create_app(
                     app.state.network.continuation = Continuation.load(
                         app.state.network.theatre.memory.binding
                     )
+            if stance:
+                from .stance import Empathy
+
+                app.state.network.stance = Empathy.load(stance)
+            if reflection:
+                from .reflection import Reflection
+
+                app.state.network.reflection = Reflection.load(chronology=chronology, scope=scope)
+            if growth:
+                from .growth_session import Learning
+
+                app.state.network.learning = Learning.load(topic=topic)
             if facts:
                 from .reader import load_reader
 
                 app.state.network.reader = load_reader(facts)
         app.state.lock = asyncio.Lock()
         app.state.connections = 0
-        yield
-        app.state.network = None
+        from .chat_journal import HOME, Journal
+
+        app.state.journal = Journal(journal_folder or HOME) if journal else None
+        app.state.profiles = None
+        if profiles:
+            from .profile_store import HOME as PROFILE_HOME
+            from .profile_store import Profiles, signature
+
+            app.state.profiles = Profiles(profile_folder or PROFILE_HOME, signature(components))
+        try:
+            yield
+        finally:
+            if app.state.journal is not None:
+                app.state.journal.close()
+            if app.state.profiles is not None:
+                app.state.profiles.close()
+            app.state.network = None
 
     app = FastAPI(lifespan=lifespan, docs_url=None, openapi_url=None, redoc_url=None)
+
+    from .chat_review import attach
+
+    components = dict(
+        version=version,
+        associative=associative,
+        proactive=proactive,
+        floor=floor_name if turn_taking else None,
+        reader=facts,
+        theatre=theatre,
+        afterthought=afterthought,
+        stance=stance,
+        policy=policy,
+        reflection=reflection,
+        chronology=chronology,
+        scope=scope,
+    )
+    if growth:
+        components.update(
+            topic=topic,
+            language="n1_sprout",
+            cursor="n1_conflicts",
+            experience="n1_plastic",
+            policy_focus="n1_exchange_form"
+            if topic == "n1_meaning"
+            else "n1_factorial"
+            if topic == "n1_redirect"
+            else "n1_purpose_form"
+            if topic == "n1_framing"
+            else "n1_focus_dialogue",
+            branches="n1_spread" if topic in ("n1_redirect", "n1_meaning") else None,
+        )
+    attach(app, authority, journal_folder or ROOT / "adapters" / "chat_reviews", components)
 
     def conversation():
         if proactive:
@@ -159,7 +260,7 @@ def create_app(
                 "Cache-Control": "no-store",
                 "Referrer-Policy": "no-referrer",
                 "X-Content-Type-Options": "nosniff",
-                "Content-Security-Policy": f"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src ws://{authority}; img-src data:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+                "Content-Security-Policy": f"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' ws://{authority}; img-src data:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
             },
         )
 
@@ -173,6 +274,48 @@ def create_app(
             return
         await ws.accept()
         app.state.connections += 1
+        import sqlite3
+
+        from .chat_journal import Recording
+
+        log = Recording(app.state.journal, components)
+
+        store = app.state.profiles
+        profile = None
+        start_turn = 0
+        profile_errors = (
+            ValueError,
+            RuntimeError,
+            sqlite3.Error,
+            OSError,
+            OverflowError,
+            KeyError,
+            IndexError,
+            TypeError,
+            EOFError,
+            pickle.UnpicklingError,
+        )
+
+        async def deliver(payload):
+            nonlocal profile
+            if profile and payload["type"] in ("step", "day", "undo") and not payload.get("tick"):
+                # Only accepted user changes update persistent weights. No speculative or automatic ticks.
+                try:
+                    profile = store.save(profile, c, day)
+                    payload["profile"] = profile.status(c)
+                except profile_errors:
+                    profile = None
+                    payload["profile"] = dict(enabled=False, failed=True)
+            if payload["type"] in ("step", "day", "undo", "auto", "exercise", "calibration"):
+                try:
+                    meta = log.accept(item, payload)
+                    if meta is not None:
+                        payload["journal"] = meta
+                except (sqlite3.Error, OSError, ValueError):
+                    log.enabled = False
+                    payload["journal"] = dict(**log.status(), failed=True)
+            await ws.send_json(payload)
+
         inbox = asyncio.Queue(maxsize=12)
         pending = 0
 
@@ -203,14 +346,23 @@ def create_app(
 
             exercises = CASES
         try:
-            await ws.send_json(
+            await deliver(
                 dict(
                     type="ready",
+                    can_save_review=True,
+                    journal_available=journal,
+                    growth_enabled=growth,
+                    profiles_available=profiles,
                     version=version,
                     associative=associative,
                     proactive=proactive,
                     turn_taking=turn_taking,
                     facts=facts,
+                    stance=stance,
+                    policy=policy,
+                    reflection=reflection,
+                    chronology=chronology,
+                    scope=scope,
                     theatre=theatre,
                     afterthought=afterthought,
                     exercises=exercises,
@@ -238,7 +390,7 @@ def create_app(
                 if item is False:
                     return
                 if item is None:
-                    await ws.send_json(
+                    await deliver(
                         dict(
                             type="error",
                             message="这条输入无法处理。请分成更短的句子，每次不超过 94 个编码符号。",
@@ -247,35 +399,109 @@ def create_app(
                     continue
                 if not background:
                     last_user = time.monotonic()
-                if item.action == "reset":
-                    c = conversation()
-                    day = date.today()
+                if item.action in ("profile", "forget_profile"):
+                    if store is None:
+                        await deliver(dict(type="error", message="当前服务未启用经验档案。"))
+                        continue
+                    try:
+                        candidate = conversation()
+                        current = date.today()
+                        if item.action == "forget_profile":
+                            if not profile:
+                                raise ValueError("no active profile")
+                            store.remove(profile)
+                            selected = None
+                        elif item.enabled:
+                            selected, current = store.load(item.handle, candidate, current)
+                        else:
+                            selected = None
+                    except profile_errors:
+                        await deliver(
+                            dict(type="profile", profile=dict(enabled=bool(profile), failed=True))
+                        )
+                        continue
+                    c, day, profile = candidate, current, selected
+                    start_turn = c.turn
                     deadline = None
-                    await ws.send_json(dict(type="reset", day=str(day), auto=auto))
+                    log.rotate()
+                    info = profile.status(c) if profile else dict(enabled=False)
+                    if profile:
+                        info["handle"] = profile.handle
+                    await deliver(
+                        dict(
+                            type="profile",
+                            profile=info,
+                            erased=item.action == "forget_profile",
+                            day=str(day),
+                            journal=log.status() if journal else None,
+                        )
+                    )
+                    continue
+                if item.action in ("journal", "discard_log"):
+                    if log.journal is None:
+                        await deliver(dict(type="error", message="此服务未启用本机对话日志。"))
+                        continue
+                    if item.action == "discard_log":
+                        if log.key:
+                            try:
+                                log.journal.delete(log.key)
+                            except sqlite3.Error:
+                                await deliver(dict(type="error", message="本次日志删除失败。"))
+                                continue
+                        log.rotate()
+                        log.enabled = False
+                    else:
+                        if item.enabled and not log.enabled:
+                            log.rotate()
+                        log.enabled = item.enabled
+                    await deliver(dict(type="journal", journal=log.status()))
+                    continue
+                if item.action == "reset":
+                    log.rotate()
+                    candidate = conversation()
+                    current = date.today()
+                    if profile:
+                        try:
+                            profile, current = store.load(profile.handle, candidate, current)
+                        except profile_errors:
+                            await deliver(dict(type="error", message="档案载入失败，已保留当前会话。"))
+                            continue
+                    c, day = candidate, current
+                    start_turn = c.turn
+                    deadline = None
+                    await deliver(
+                        dict(
+                            type="reset",
+                            profile=profile.status(c) if profile else None,
+                            day=str(day),
+                            auto=auto,
+                            journal=log.status() if journal else None,
+                        )
+                    )
                     continue
                 if item.action == "calibrate":
                     if not proactive or c.simulation is not None:
-                        await ws.send_json(dict(type="error", message="请在模拟结束后再切换设备经验。"))
+                        await deliver(dict(type="error", message="请在模拟结束后再切换设备经验。"))
                         continue
                     from .gauge_memory import GaugeMemory
 
                     try:
                         c.gauges = GaugeMemory.restore(item.calibration)
                     except ValueError:
-                        await ws.send_json(dict(type="error", message="设备经验格式不正确，未加载。"))
+                        await deliver(dict(type="error", message="设备经验格式不正确，未加载。"))
                         continue
                     c.undo = c.latest = None
-                    await ws.send_json(dict(type="calibration", calibration=c.gauges.snapshot()))
+                    await deliver(dict(type="calibration", calibration=c.gauges.snapshot()))
                     continue
                 if item.action in ("exercise", "stop"):
                     if not proactive or (item.action == "exercise" and item.exercise not in exercises):
-                        await ws.send_json(dict(type="error", message="当前会话没有这个模拟任务。"))
+                        await deliver(dict(type="error", message="当前会话没有这个模拟任务。"))
                         continue
                     c.simulation = DeviceEpisode(item.exercise) if item.action == "exercise" else None
                     c.latest = c.undo = None
                     c.clear_plan()
                     deadline = time.monotonic() + min(delay, 1.0) if auto and c.simulation else None
-                    await ws.send_json(
+                    await deliver(
                         dict(type="exercise", case=item.exercise, active=c.simulation is not None)
                     )
                     continue
@@ -283,10 +509,10 @@ def create_app(
                     auto = item.enabled
                     deadline = (
                         time.monotonic() + delay
-                        if auto and (c.turn or getattr(c, "simulation", None))
+                        if auto and (c.turn > start_turn or getattr(c, "simulation", None))
                         else None
                     )
-                    await ws.send_json(dict(type="auto", auto=auto))
+                    await deliver(dict(type="auto", auto=auto))
                     continue
                 if item.action in ("feedback", "undo"):
                     try:
@@ -296,35 +522,40 @@ def create_app(
                                     c.correct, item.turn, item.intent
                                 )
                             c = candidate
-                            await ws.send_json(dict(type="step", input="", day=str(day), **output))
+                            await deliver(dict(type="step", input="", day=str(day), **output))
                         else:
                             c = c.rollback(item.turn)
-                            await ws.send_json(
+                            await deliver(
                                 dict(type="undo", turn=c.turn, adapted=c.adaptation.parameters)
                             )
                         deadline = None
                     except ValueError:
-                        await ws.send_json(
+                        await deliver(
                             dict(type="error", message="当前轮次已变化，请针对最新一条消息反馈。")
                         )
                     continue
                 if item.action == "advance":
                     if item.days > (date.max - day).days:
-                        await ws.send_json(dict(type="error", message="日期超出可用范围。"))
+                        await deliver(dict(type="error", message="日期超出可用范围。"))
                         continue
                     day += timedelta(days=item.days)
                     if proactive:
                         c.clear_plan(new_day=True)
                     c.latest = c.undo = None
                     deadline = None
-                    await ws.send_json(dict(type="day", day=str(day), days=item.days))
+                    await deliver(dict(type="day", day=str(day), days=item.days))
                     continue
-                if item.action == "tick" and not c.turn and not getattr(c, "simulation", None):
+                if item.action == "tick" and c.turn <= start_turn and not getattr(c, "simulation", None):
                     deadline = None
-                    await ws.send_json(dict(type="error", message="先说一句话，再观察空闲动作。"))
+                    await deliver(dict(type="error", message="先说一句话，再观察空闲动作。"))
                     continue
+                if date.today() > day:
+                    day = date.today()
+                    if proactive:
+                        c.clear_plan(new_day=True)
+                    c.latest = c.undo = None
                 snapshot = pending
-                await ws.send_json(dict(type="activity", idle=item.action == "tick"))
+                await deliver(dict(type="activity", idle=item.action == "tick"))
                 try:
                     async with app.state.lock:
                         if background and (snapshot != pending or not inbox.empty()):
@@ -332,7 +563,7 @@ def create_app(
                         branch, output = await run_in_threadpool(infer, c, item.text or None, day)
                 except (ValueError, OverflowError):
                     deadline = None
-                    await ws.send_json(
+                    await deliver(
                         dict(type="error", message="这句超出当前模型可处理的范围。请分成短句再试。")
                     )
                     continue
@@ -340,7 +571,7 @@ def create_app(
                 if background and (snapshot != pending or not inbox.empty()):
                     continue
                 c = branch
-                await ws.send_json(dict(type="step", input=item.text, day=str(day), **output))
+                await deliver(dict(type="step", input=item.text, day=str(day), **output))
                 deadline = next_tick(output) if auto and (c.turn or output.get("pending_work")) else None
         except WebSocketDisconnect:
             pass
@@ -363,7 +594,15 @@ if __name__ == "__main__":
     parser.add_argument("--turn-taking", action="store_true")
     parser.add_argument(
         "--floor-name",
-        choices=("n1_turns", "n1_interval", "n1_handoff", "n1_dialogic"),
+        choices=(
+            "n1_turns",
+            "n1_interval",
+            "n1_handoff",
+            "n1_dialogic",
+            "n1_attendance",
+            "n1_listening",
+            "n1_participation",
+        ),
         default="n1_dialogic",
     )
     parser.add_argument(
@@ -377,12 +616,42 @@ if __name__ == "__main__":
             "n1_nuance",
             "n1_discourse",
             "n1_shared",
+            "n1_recipient",
         ),
     )
     parser.add_argument(
-        "--facts", choices=("n1_facts", "n1_cues", "n1_reading", "n1_paths", "n1_trails")
+        "--facts",
+        choices=(
+            "n1_facts",
+            "n1_cues",
+            "n1_reading",
+            "n1_paths",
+            "n1_trails",
+            "n1_anchor",
+            "n1_participant",
+            "n1_relay",
+            "n1_everyday",
+            "n1_committee",
+        ),
     )
     parser.add_argument("--afterthought", action="store_true")
+    parser.add_argument("--reflection", action="store_true")
+    parser.add_argument("--chronology", action="store_true")
+    parser.add_argument("--scope", action="store_true")
+    parser.add_argument("--journal", action="store_true")
+    parser.add_argument("--growth", action="store_true")
+    parser.add_argument("--profiles", action="store_true")
+    parser.add_argument(
+        "--topic",
+        choices=("n1_predicate", "n1_preference", "n1_framing", "n1_redirect", "n1_meaning"),
+        default="n1_predicate",
+    )
+    parser.add_argument(
+        "--policy", choices=("n1_mind", "n1_concurrent", "n1_revisions"), default="n1_mind"
+    )
+    parser.add_argument(
+        "--stance", choices=("n1_stance", "n1_tone", "n1_felt", "n1_reappraise", "n1_polarity")
+    )
     parser.add_argument(
         "--version",
         choices=[
@@ -409,6 +678,15 @@ if __name__ == "__main__":
             facts=args.facts,
             theatre=args.theatre,
             afterthought=args.afterthought,
+            stance=args.stance,
+            reflection=args.reflection,
+            chronology=args.chronology,
+            scope=args.scope,
+            journal=args.journal,
+            growth=args.growth,
+            profiles=args.profiles,
+            topic=args.topic,
+            policy=args.policy,
         ),
         host=HOST,
         port=args.port,

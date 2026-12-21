@@ -1,0 +1,2607 @@
+{
+  "tag": "n1_aware",
+  "sha256_probes": "f13ba4dc75d83e44916da0f341ae9f757b29ebb33a6f2021fccea0f49f07fdae",
+  "model": "n1_attentive",
+  "totals": {
+    "intent": 73,
+    "mood": 9,
+    "delivery": 68,
+    "facts": 29,
+    "role": 30
+  },
+  "correct": {
+    "intent": 42,
+    "mood": 8,
+    "delivery": 68,
+    "facts": 1,
+    "role": 30
+  },
+  "dialogues": [
+    {
+      "key": "after_dinner",
+      "turns": [
+        {
+          "message": "今天那桌坐了十二个人，散了场却连个能一起走的都没有。",
+          "checks": {},
+          "signal": "lonely",
+          "intention": "lonely",
+          "text": "我在，陪你聊会儿。今天过得怎么样？",
+          "sources": [
+            1
+          ],
+          "mood": "lonely",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "我就是有点孤单，倒没想哭。",
+          "checks": {
+            "intent": true,
+            "mood": true
+          },
+          "signal": "lonely",
+          "intention": "lonely",
+          "text": "想说什么都行，我听着呢。",
+          "sources": [
+            2
+          ],
+          "mood": "lonely",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "先听我念叨两句吧，别急着帮我想办法。",
+          "checks": {
+            "intent": true,
+            "delivery": true
+          },
+          "signal": "listen",
+          "intention": "listen",
+          "text": "嗯，你接着说。",
+          "sources": [
+            3
+          ],
+          "mood": "lonely",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "以前老周总会在门口等我，他搬走以后就剩我自己了。",
+          "checks": {},
+          "signal": "lonely",
+          "intention": "lonely",
+          "text": "我陪你待一会儿。想聊今天的事，还是随便唠唠？",
+          "sources": [
+            4
+          ],
+          "mood": "lonely",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "你陪我慢慢走到车站，好吗？",
+          "checks": {
+            "intent": true,
+            "delivery": true
+          },
+          "signal": "companion",
+          "intention": "companion",
+          "text": "可以呀，我可以当你的聊天搭子。",
+          "sources": [
+            5
+          ],
+          "mood": "lonely",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "cold_noodles",
+      "turns": [
+        {
+          "message": "我弟说他气死了，午饭送来都凉了。",
+          "checks": {},
+          "signal": "other",
+          "intention": "other",
+          "text": "嗯，我在听。你想从哪儿聊起？",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "我还挺开心的，今天刚领到第一笔稿费。",
+          "checks": {
+            "intent": true,
+            "mood": true
+          },
+          "signal": "happy",
+          "intention": "happy",
+          "text": "真好呀，哪一刻让你最开心？",
+          "sources": [
+            2
+          ],
+          "mood": "happy",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "哎，他把那碗面扔我刚洗好的床单上了，这下我真火了。",
+          "checks": {
+            "intent": true,
+            "mood": true
+          },
+          "signal": "angry",
+          "intention": "angry",
+          "text": "你还在气头上，咱们可以晚点再想怎么回应。",
+          "sources": [
+            3
+          ],
+          "mood": "angry",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "原来隔了层塑料布，床单没脏，松了口气。",
+          "checks": {
+            "intent": true,
+            "mood": true
+          },
+          "signal": "relieved",
+          "intention": "relieved",
+          "text": "比刚才轻松些了呀。想继续聊也行。",
+          "sources": [
+            4
+          ],
+          "mood": "relieved",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "我刚才为啥突然冒火，你听明白了吗？",
+          "checks": {
+            "delivery": true
+          },
+          "signal": "understand",
+          "intention": "understand",
+          "text": "我能理解一部分，也可能漏掉了你最在意的地方。",
+          "sources": [
+            5
+          ],
+          "mood": "relieved",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "stage_fright",
+      "turns": [
+        {
+          "message": "还有三个人就轮到我上台了，我紧张得直搓手。",
+          "checks": {
+            "intent": true,
+            "mood": true
+          },
+          "signal": "anxious",
+          "intention": "anxious",
+          "text": "听起来你有点放不下心。最担心的是哪件事？",
+          "sources": [
+            1
+          ],
+          "mood": "anxious",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "你先别教我，我得把这一阵熬过去。",
+          "checks": {
+            "intent": false
+          },
+          "signal": "relieved",
+          "intention": "relieved",
+          "text": "能缓过来一些，真好。",
+          "sources": [
+            1
+          ],
+          "mood": "anxious",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "算了，还是教我一招吧，站着就能做的。",
+          "checks": {
+            "intent": true,
+            "delivery": true
+          },
+          "signal": "advice",
+          "intention": "advice",
+          "text": "把最担心的事写成一句话，再找一件现在能做的小事。",
+          "sources": [
+            1
+          ],
+          "mood": "anxious",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "再短点，一句话，我马上就上去了。",
+          "checks": {
+            "delivery": true
+          },
+          "signal": "anxious",
+          "intention": "anxious",
+          "text": "你可以先把担心的事说出来，我陪你理一理。",
+          "sources": [
+            4
+          ],
+          "mood": "anxious",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "讲完啦！比我想的顺，心里那块石头总算落地了。",
+          "checks": {
+            "intent": true,
+            "mood": true
+          },
+          "signal": "relieved",
+          "intention": "relieved",
+          "text": "好受一点就好。咱们慢慢来。",
+          "sources": [
+            5
+          ],
+          "mood": "relieved",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "moving_day",
+      "turns": [
+        {
+          "message": "楼上的陶奶奶今天搬去跟女儿住了。",
+          "checks": {},
+          "signal": "other",
+          "intention": "other",
+          "text": "嗯，我在听。你想从哪儿聊起？",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "她走了我挺难过的。",
+          "checks": {
+            "intent": true,
+            "mood": true
+          },
+          "signal": "sad",
+          "intention": "sad",
+          "text": "难过就先难过一会儿，不用急着好起来。",
+          "sources": [],
+          "mood": "sad",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "也不是没人陪，我家里热闹得很。",
+          "checks": {
+            "intent": false
+          },
+          "signal": "lonely",
+          "intention": "lonely",
+          "text": "一个人待久了，确实会想找人说说话。咱们聊聊吧。",
+          "sources": [
+            3
+          ],
+          "mood": "lonely",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "我是舍不得每天傍晚那盘一起下的棋。",
+          "checks": {
+            "intent": false
+          },
+          "signal": "time_write",
+          "intention": "time_write",
+          "text": "嗯，记下了。",
+          "sources": [
+            4
+          ],
+          "mood": "lonely",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "要是想再约她下棋，怎么开口自然点？",
+          "checks": {
+            "intent": false,
+            "delivery": true
+          },
+          "signal": "surprise",
+          "intention": "surprise",
+          "text": "我在，陪你聊会儿。今天过得怎么样？",
+          "sources": [
+            5
+          ],
+          "mood": "lonely",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "two_good_things",
+      "turns": [
+        {
+          "message": "我姐刚给我发了四个字，‘终于过了’。",
+          "checks": {},
+          "signal": "relieved",
+          "intention": "relieved",
+          "text": "好受一点就好。咱们慢慢来。",
+          "sources": [
+            1
+          ],
+          "mood": "relieved",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "她考过了驾照，我今天也刚拿到游泳证，双喜临门！",
+          "checks": {
+            "intent": false,
+            "mood": false
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "我还没完全跟上。能再说具体一点吗？",
+          "sources": [
+            2
+          ],
+          "mood": "relieved",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "我妈插了一嘴，说她当年学车学了半年。",
+          "checks": {},
+          "signal": "other",
+          "intention": "other",
+          "text": "你愿意多说一点吗？",
+          "sources": [
+            3
+          ],
+          "mood": "relieved",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "我们俩今天各拿到了什么？",
+          "checks": {
+            "delivery": true,
+            "facts": false
+          },
+          "signal": "time_ask",
+          "intention": "time_ask",
+          "text": "我还没弄明白。能具体说说吗？",
+          "sources": [],
+          "mood": "relieved",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "rehearsal",
+      "turns": [
+        {
+          "message": "我跟阿峰在排小品，帮我听两句。",
+          "checks": {},
+          "signal": "listen",
+          "intention": "listen",
+          "text": "好，我听着。",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "阿峰说‘我再也不想见你了’，我接‘走就走，谁稀罕’。",
+          "checks": {},
+          "signal": "surprise",
+          "intention": "surprise",
+          "text": "刚才哪句话让你意外了？",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "别误会，我俩没吵架。",
+          "checks": {
+            "intent": false
+          },
+          "signal": "angry",
+          "intention": "angry",
+          "text": "",
+          "sources": [],
+          "mood": "angry",
+          "role": "none",
+          "ended": true,
+          "activity": "wait",
+          "type": "step"
+        },
+        {
+          "message": "先说不想见人的那句是谁的词来着？",
+          "checks": {
+            "delivery": true,
+            "facts": false
+          },
+          "signal": "role_keep",
+          "intention": "role_keep",
+          "text": "我还没弄明白。能具体说说吗？",
+          "sources": [
+            3
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "其实我有点担心明天会忘词。",
+          "checks": {
+            "intent": true,
+            "mood": true
+          },
+          "signal": "anxious",
+          "intention": "anxious",
+          "text": "听起来你有点放不下心。最担心的是哪件事？",
+          "sources": [
+            5
+          ],
+          "mood": "anxious",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "the_bridge",
+      "turns": [
+        {
+          "message": "村口那座桥一下雨就特别难过。",
+          "checks": {},
+          "signal": "sad",
+          "intention": "sad",
+          "text": "听起来你心里挺不好受的。想从哪儿说起？",
+          "sources": [],
+          "mood": "sad",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "我说桥面滑，推着车不好过去。我心情挺好的。",
+          "checks": {
+            "intent": false
+          },
+          "signal": "sad",
+          "intention": "sad",
+          "text": "难过就先难过一会儿，不用急着好起来。",
+          "sources": [
+            2
+          ],
+          "mood": "sad",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "对岸那家小店就叫‘开心’，招牌是个大笑脸。",
+          "checks": {},
+          "signal": "happy",
+          "intention": "happy",
+          "text": "谢谢你把这份开心分享给我。",
+          "sources": [],
+          "mood": "happy",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "我过桥要去的那家店叫什么？",
+          "checks": {
+            "delivery": true,
+            "facts": false
+          },
+          "signal": "time_ask",
+          "intention": "time_ask",
+          "text": "我还没弄明白。能具体说说吗？",
+          "sources": [],
+          "mood": "sad",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "knight_cafe",
+      "turns": [
+        {
+          "message": "巷口新开了一家叫‘白骑士’的咖啡馆。",
+          "checks": {
+            "role": true
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "嗯，我在听。你想从哪儿聊起？",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "我在那儿等朋友等得无聊，咱们演一小段吧。你当骑士。",
+          "checks": {
+            "intent": true,
+            "role": true
+          },
+          "signal": "knight",
+          "intention": "knight",
+          "text": "我会守在门前，殿下。",
+          "sources": [
+            2
+          ],
+          "mood": "neutral",
+          "role": "knight",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "骑士大人，城门关了，咱们今晚睡哪儿？",
+          "checks": {
+            "intent": false,
+            "delivery": true,
+            "role": true
+          },
+          "signal": "silence",
+          "intention": "silence",
+          "text": "好，先聊到这儿。",
+          "sources": [
+            3
+          ],
+          "mood": "neutral",
+          "role": "knight",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "朋友来了，戏就到这儿，咱俩正常说话吧。",
+          "checks": {
+            "intent": true,
+            "role": true
+          },
+          "signal": "role_exit",
+          "intention": "role_exit",
+          "text": "好，我们接着聊。",
+          "sources": [
+            4
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "我在哪家咖啡馆等到他的？",
+          "checks": {
+            "delivery": true,
+            "role": true,
+            "facts": false
+          },
+          "signal": "surprise",
+          "intention": "surprise",
+          "text": "怎么啦？",
+          "sources": [
+            4
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "two_cats",
+      "turns": [
+        {
+          "message": "我家猫叫黑豆，整天趴在窗台上。",
+          "checks": {
+            "role": true
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "嗯，我在听。你想从哪儿聊起？",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "你也装一回小猫，假装刚认识黑豆。",
+          "checks": {
+            "intent": true,
+            "role": true
+          },
+          "signal": "cat",
+          "intention": "cat",
+          "text": "喵～要摸摸我的耳朵吗？",
+          "sources": [
+            2
+          ],
+          "mood": "neutral",
+          "role": "cat",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "它给你让了半个窗台，你跟它打个招呼呀。",
+          "checks": {
+            "delivery": true,
+            "role": true
+          },
+          "signal": "identity",
+          "intention": "identity",
+          "text": "我是一只小猫，喵。",
+          "sources": [
+            2
+          ],
+          "mood": "neutral",
+          "role": "cat",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "我来学黑豆叫，喵呜。你还演你那只，别换。",
+          "checks": {
+            "intent": false,
+            "role": true
+          },
+          "signal": "identity",
+          "intention": "identity",
+          "text": "我是一只小猫，喵。",
+          "sources": [
+            2
+          ],
+          "mood": "neutral",
+          "role": "cat",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "好啦，不演猫了。我家那只叫啥？",
+          "checks": {
+            "delivery": true,
+            "role": true,
+            "facts": false
+          },
+          "signal": "role_exit",
+          "intention": "role_exit",
+          "text": "你叫呜。",
+          "sources": [
+            4,
+            5
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "villain_interruption",
+      "turns": [
+        {
+          "message": "来玩个故事，你演那个偷走月亮的大反派。",
+          "checks": {
+            "intent": true,
+            "role": true
+          },
+          "signal": "villain",
+          "intention": "villain",
+          "text": "如今整座城都在我手里。你还要赌吗？",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "villain",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "小孩在台下喊‘快别演了’，这是故事里的一句。",
+          "checks": {
+            "role": true
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "我还没完全跟上。能再说具体一点吗？",
+          "sources": [
+            2
+          ],
+          "mood": "neutral",
+          "role": "villain",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "你继续演，给自己偷月亮找个借口。",
+          "checks": {
+            "intent": true,
+            "delivery": true,
+            "role": true
+          },
+          "signal": "role_keep",
+          "intention": "role_keep",
+          "text": "我的戏还没落幕，别急。",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "villain",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "现在是我说的，停，退出角色。",
+          "checks": {
+            "intent": true,
+            "role": true
+          },
+          "signal": "role_exit",
+          "intention": "role_exit",
+          "text": "好，我们接着聊。",
+          "sources": [
+            4
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "刚才故事里丢了什么？",
+          "checks": {
+            "delivery": true,
+            "role": true,
+            "facts": false
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "我想了一下，这件事我没记清。",
+          "sources": [
+            5
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "flower_shop",
+      "turns": [
+        {
+          "message": "我叫小柳，今天来买束花。",
+          "checks": {},
+          "signal": "other",
+          "intention": "other",
+          "text": "你好，小柳。很高兴认识你。",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "你扮花店老板阿棠，我来演顾客。",
+          "checks": {
+            "intent": true,
+            "role": true
+          },
+          "signal": "named",
+          "intention": "named",
+          "text": "嗯，我是阿棠，请多指教。",
+          "sources": [
+            2
+          ],
+          "mood": "neutral",
+          "role": "named",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "阿棠，我妈嫌百合太香，给我挑点别的吧。",
+          "checks": {
+            "delivery": true,
+            "role": true
+          },
+          "signal": "advice",
+          "intention": "advice",
+          "text": "可以把眼前能做的事列出来，从最省力的那件开始。",
+          "sources": [
+            3
+          ],
+          "mood": "neutral",
+          "role": "named",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "等下，咱俩谁是阿棠，谁是小柳？",
+          "checks": {
+            "delivery": true,
+            "role": true,
+            "facts": false
+          },
+          "signal": "identity",
+          "intention": "identity",
+          "text": "我叫阿棠。",
+          "sources": [
+            2
+          ],
+          "mood": "neutral",
+          "role": "named",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "收摊啦，恢复你原来的身份吧。",
+          "checks": {
+            "intent": true,
+            "role": true
+          },
+          "signal": "role_exit",
+          "intention": "role_exit",
+          "text": "好，先演到这里。我是 N1。",
+          "sources": [
+            5
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "我刚进门的时候怎么介绍自己的？",
+          "checks": {
+            "delivery": true,
+            "role": true,
+            "facts": false
+          },
+          "signal": "identity",
+          "intention": "identity",
+          "text": "我是 N1，你可以找我聊天，也可以和我一起想办法。",
+          "sources": [
+            5
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "changing_cast",
+      "turns": [
+        {
+          "message": "你来演一只趴在城墙上晒太阳的小猫吧。",
+          "checks": {
+            "intent": true,
+            "role": true
+          },
+          "signal": "cat",
+          "intention": "cat",
+          "text": "趴在城墙？再喊一遍，看我哪只耳朵先转。",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "cat",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "远处来了一位骑士，你还是猫，先别跳下去。",
+          "checks": {
+            "intent": true,
+            "role": true
+          },
+          "signal": "role_keep",
+          "intention": "role_keep",
+          "text": "喵，我还在呢。（尾巴绕着你的手腕）",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "cat",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "换一下，现在我演猫，你来扮那位骑士。",
+          "checks": {
+            "intent": true,
+            "role": true
+          },
+          "signal": "knight",
+          "intention": "knight",
+          "text": "（举起盾牌）您的骑士到了。",
+          "sources": [
+            3
+          ],
+          "mood": "neutral",
+          "role": "knight",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "喵，我够不着树上的风筝。你会怎么办？",
+          "checks": {
+            "delivery": true,
+            "role": true
+          },
+          "signal": "role_talk",
+          "intention": "role_talk",
+          "text": "先回想在哪儿停过脚。我们一站站找风筝。",
+          "sources": [
+            3,
+            4
+          ],
+          "mood": "neutral",
+          "role": "knight",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "好，咱俩都出戏吧。",
+          "checks": {
+            "intent": true,
+            "role": true
+          },
+          "signal": "role_exit",
+          "intention": "role_exit",
+          "text": "好，先演到这里。我是 N1。",
+          "sources": [
+            5
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "which_me",
+      "turns": [
+        {
+          "message": "我们讲接龙故事，我当邮差，你扮一个叫秋禾的画家。",
+          "checks": {
+            "intent": true,
+            "role": true
+          },
+          "signal": "named",
+          "intention": "named",
+          "text": "我是秋禾。你想跟我说什么？",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "named",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "门口的客人说‘我叫小满，我来取画’。",
+          "checks": {
+            "role": true
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "我还没完全跟上。能再说具体一点吗？",
+          "sources": [
+            2
+          ],
+          "mood": "neutral",
+          "role": "named",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "我把信放在门口了。谁来取画来着？",
+          "checks": {
+            "delivery": true,
+            "role": true,
+            "facts": false
+          },
+          "signal": "role_talk",
+          "intention": "role_talk",
+          "text": "行，信我先收着。你尽管去忙。",
+          "sources": [
+            1,
+            3
+          ],
+          "mood": "neutral",
+          "role": "named",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "那我在故事里是干什么的？",
+          "checks": {
+            "delivery": true,
+            "role": true,
+            "facts": false
+          },
+          "signal": "imagine",
+          "intention": "imagine",
+          "text": "我想象中，下一幕先是短暂的安静，然后有人轻轻笑了。",
+          "sources": [
+            4
+          ],
+          "mood": "neutral",
+          "role": "named",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "画家，你怎么称呼？",
+          "checks": {
+            "delivery": true,
+            "role": true,
+            "facts": true
+          },
+          "signal": "role_talk",
+          "intention": "role_talk",
+          "text": "我叫秋禾。",
+          "sources": [
+            1,
+            5
+          ],
+          "mood": "neutral",
+          "role": "named",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "spare_key",
+      "turns": [
+        {
+          "message": "我把备用钥匙搁在门边的藤篮里了。",
+          "checks": {
+            "intent": false
+          },
+          "signal": "task_done",
+          "intention": "task_done",
+          "text": "好，这件事就到这里。",
+          "sources": [],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "怕小孩翻到，我又把它挪进茶叶罐了。",
+          "checks": {
+            "intent": true
+          },
+          "signal": "place_write",
+          "intention": "place_write",
+          "text": "好，我记下这件事了。",
+          "sources": [
+            2
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "那藤篮倒是挺适合装毛线的。",
+          "checks": {},
+          "signal": "other",
+          "intention": "other",
+          "text": "在挺适合装毛线碰头，是这么打算的吧？",
+          "sources": [
+            3
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": 1
+        },
+        {
+          "message": "我那把备用钥匙最后搁哪儿了？",
+          "checks": {
+            "intent": true,
+            "delivery": true,
+            "facts": false
+          },
+          "signal": "place_ask",
+          "intention": "place_ask",
+          "text": "线索不够，我还不能确定。能再给一点提示吗？",
+          "sources": [
+            2
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "那最开始呢？",
+          "checks": {
+            "delivery": true,
+            "facts": false
+          },
+          "signal": "task_start",
+          "intention": "task_start",
+          "text": "好，我按刚才定的顺序往下做。",
+          "sources": [
+            5
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "two_scarves",
+      "turns": [
+        {
+          "message": "红围巾收进了樟木箱，蓝围巾还挂在衣架上。",
+          "checks": {
+            "intent": true
+          },
+          "signal": "place_write",
+          "intention": "place_write",
+          "text": "嗯，我听到了。",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "刚才妹妹来过，借走了红的。",
+          "checks": {},
+          "signal": "role_talk",
+          "intention": "role_talk",
+          "text": "能再给一点线索吗？",
+          "sources": [
+            2
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "她还夸蓝的颜色好看，不过没拿。",
+          "checks": {},
+          "signal": "other",
+          "intention": "other",
+          "text": "你愿意多说一点吗？",
+          "sources": [
+            3
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": 2
+        },
+        {
+          "message": "蓝围巾在哪儿？",
+          "checks": {
+            "intent": true,
+            "delivery": true,
+            "facts": false
+          },
+          "signal": "place_ask",
+          "intention": "place_ask",
+          "text": "在包裹。",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "另一条在谁手里？",
+          "checks": {
+            "delivery": true,
+            "facts": false
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "嗯，我在听。你想从哪儿聊起？",
+          "sources": [
+            5
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "rescheduled_tea",
+      "turns": [
+        {
+          "message": "我和小孟约了周三下午喝茶。",
+          "checks": {
+            "intent": false
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "嗯，我在听。你想从哪儿聊起？",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "她周三得陪家人，我们改约周五上午了。",
+          "checks": {
+            "intent": false
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "我还没完全跟上。能再说具体一点吗？",
+          "sources": [
+            2
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "我妈倒是周三下午有空，打算来我家。",
+          "checks": {
+            "intent": true
+          },
+          "signal": "time_write",
+          "intention": "time_write",
+          "text": "收到。",
+          "sources": [
+            3
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "我跟小孟最后定的是哪天，上午还是下午？",
+          "checks": {
+            "intent": false,
+            "delivery": true
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "这部分我还不太确定。",
+          "sources": [
+            4
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "那周三下午要来我家的是谁？",
+          "checks": {
+            "delivery": true,
+            "facts": false
+          },
+          "signal": "identity",
+          "intention": "identity",
+          "text": "我叫 N1，是个可以和你聊天的 AI 助手。",
+          "sources": [],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "two_birthdays",
+      "turns": [
+        {
+          "message": "表姐的生日是六月十七，我的是六月七号。",
+          "checks": {
+            "intent": false
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "你好，六月七号。很高兴认识你。",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "哎，我把她的记岔了，她是六月十九过生日。",
+          "checks": {
+            "intent": false
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "我还没完全跟上。能再说具体一点吗？",
+          "sources": [
+            2
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "我们俩都喜欢栗子蛋糕。",
+          "checks": {},
+          "signal": "happy",
+          "intention": "happy",
+          "text": "谢谢你把这份开心分享给我。",
+          "sources": [],
+          "mood": "happy",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": 3
+        },
+        {
+          "message": "我和表姐谁先过生日？",
+          "checks": {
+            "delivery": true
+          },
+          "signal": "silence",
+          "intention": "silence",
+          "text": "知道了，我先安静。",
+          "sources": [],
+          "mood": "happy",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "她那天是几月几号来着？",
+          "checks": {
+            "intent": false,
+            "delivery": true
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "你叫六月七号。",
+          "sources": [
+            1,
+            5
+          ],
+          "mood": "happy",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "childhood_ferry",
+      "turns": [
+        {
+          "message": "小时候外公常带我坐船去青石渡吃馄饨。",
+          "checks": {},
+          "signal": "time_write",
+          "intention": "time_write",
+          "text": "嗯，我听到了。",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "这阵子坐船都得提前买票，真麻烦。",
+          "checks": {},
+          "signal": "angry",
+          "intention": "angry",
+          "text": "想吐槽就说吧，我听着。",
+          "sources": [
+            2
+          ],
+          "mood": "angry",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": 2
+        },
+        {
+          "message": "我小时候常去的那个地方，你还记得吗？",
+          "checks": {
+            "intent": false,
+            "delivery": true
+          },
+          "signal": "time_ask",
+          "intention": "time_ask",
+          "text": "我怕自己猜错了，你指什么？",
+          "sources": [],
+          "mood": "angry",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "就是外公带我坐船去吃馄饨的那个渡口，叫什么来着？",
+          "checks": {
+            "intent": false,
+            "delivery": true,
+            "facts": false
+          },
+          "signal": "time_ask",
+          "intention": "time_ask",
+          "text": "我还没弄明白。能具体说说吗？",
+          "sources": [],
+          "mood": "angry",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "unnamed_bakery",
+      "turns": [
+        {
+          "message": "我放学常去的那家面包店昨天关门了，有点舍不得。",
+          "checks": {},
+          "signal": "sad",
+          "intention": "sad",
+          "text": "听起来你心里挺不好受的。想从哪儿说起？",
+          "sources": [
+            1
+          ],
+          "mood": "sad",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "我跟你说过它叫什么吗？",
+          "checks": {
+            "intent": false,
+            "delivery": true
+          },
+          "signal": "time_ask",
+          "intention": "time_ask",
+          "text": "能再给一点线索吗？",
+          "sources": [],
+          "mood": "sad",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "门口有个蓝色风车。我说的是这家。",
+          "checks": {
+            "intent": true
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "你愿意多说一点吗？",
+          "sources": [
+            3
+          ],
+          "mood": "sad",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "想起来了，叫麦穗坊。",
+          "checks": {},
+          "signal": "other",
+          "intention": "other",
+          "text": "麦穗坊，你好呀。这次我记下了。",
+          "sources": [
+            4
+          ],
+          "mood": "sad",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": 1
+        },
+        {
+          "message": "昨天聊过的那家挂着风车的店叫什么？",
+          "checks": {
+            "intent": false,
+            "delivery": true,
+            "facts": false
+          },
+          "signal": "identity",
+          "intention": "identity",
+          "text": "我叫 N1，是个可以和你聊天的 AI 助手。",
+          "sources": [],
+          "mood": "sad",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "gift_mixup",
+      "turns": [
+        {
+          "message": "外婆生日那天，我送了她一只银镯子。",
+          "checks": {},
+          "signal": "other",
+          "intention": "other",
+          "text": "谢谢你送的银镯子，我很喜欢这份心意。",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "不对，镯子是舅舅送的，我送的是一把檀木梳。",
+          "checks": {
+            "intent": false
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "没想到会收到檀木梳。谢谢你想到我。",
+          "sources": [
+            2
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "她把两样都放到了床头柜里。",
+          "checks": {
+            "intent": false
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "你愿意多说一点吗？",
+          "sources": [
+            3
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "镯子是谁送的？",
+          "checks": {
+            "delivery": true,
+            "facts": false
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "谢谢你，镯子我会好好记住的。",
+          "sources": [
+            4
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "那我呢，送了什么？",
+          "checks": {
+            "delivery": true,
+            "facts": false
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "是镯子，谢谢你。",
+          "sources": [
+            4,
+            5
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "这两件东西后来收在哪儿了？",
+          "checks": {
+            "intent": false,
+            "delivery": true,
+            "facts": false
+          },
+          "signal": "relieved",
+          "intention": "relieved",
+          "text": "能缓过来一些，真好。",
+          "sources": [],
+          "mood": "relieved",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "picnic_plans",
+      "turns": [
+        {
+          "message": "周末去野餐，小夏说她带草莓，阿哲说他带面包。",
+          "checks": {},
+          "signal": "other",
+          "intention": "other",
+          "text": "嗯，我在听。你想从哪儿聊起？",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "阿哲刚又说‘要不我带饮料’，小夏没接话。",
+          "checks": {},
+          "signal": "other",
+          "intention": "other",
+          "text": "我还没完全跟上。能再说具体一点吗？",
+          "sources": [
+            2
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "商量好了，阿哲照旧，我来带饮料。",
+          "checks": {},
+          "signal": "other",
+          "intention": "other",
+          "text": "你愿意多说一点吗？",
+          "sources": [
+            3
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "到头来谁负责带面包？",
+          "checks": {
+            "delivery": true,
+            "facts": false
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "这部分我还不太确定。",
+          "sources": [
+            4
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "剩下的两样，咱们各自带什么？",
+          "checks": {
+            "delivery": true,
+            "facts": false
+          },
+          "signal": "role_talk",
+          "intention": "role_talk",
+          "text": "我还不确定你指的是哪件事。",
+          "sources": [
+            5
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "quiet_window",
+      "turns": [
+        {
+          "message": "今天屋里吵了一整天，我想静静。",
+          "checks": {},
+          "signal": "silence",
+          "intention": "silence",
+          "text": "好，先不打扰你。",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "接下来先别回我，连‘好’都不用发。",
+          "checks": {
+            "intent": true,
+            "delivery": true
+          },
+          "signal": "silence",
+          "intention": "silence",
+          "text": "",
+          "sources": [],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "wait",
+          "type": "step"
+        },
+        {
+          "message": null,
+          "checks": {
+            "intent": true,
+            "delivery": true
+          },
+          "signal": "idle",
+          "intention": "idle",
+          "text": "",
+          "sources": [],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "wait",
+          "type": "step"
+        },
+        {
+          "message": "好了，可以说话了。你跟我聊点轻松的吧。",
+          "checks": {
+            "delivery": true
+          },
+          "signal": "companion",
+          "intention": "companion",
+          "text": "当然可以。想说心事的时候，我愿意听。",
+          "sources": [
+            3
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "换个跟吃的有关的，你先说。",
+          "checks": {
+            "intent": false,
+            "delivery": true
+          },
+          "signal": "repeat",
+          "intention": "repeat",
+          "text": "可以把我当作一个能陪你说话的 AI 伙伴。",
+          "sources": [
+            3
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "borrowed_silence",
+      "turns": [
+        {
+          "message": "午休时同桌跟我说‘别说话了，让我睡一会儿’。",
+          "checks": {},
+          "signal": "surprise",
+          "intention": "surprise",
+          "text": "怎么啦？",
+          "sources": [],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "你说我是不是吵到她了？",
+          "checks": {
+            "delivery": true
+          },
+          "signal": "angry",
+          "intention": "angry",
+          "text": "想吐槽就说吧，我听着。",
+          "sources": [
+            2
+          ],
+          "mood": "angry",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "现在轮到我想睡了。先别给我发消息了。",
+          "checks": {
+            "intent": true,
+            "delivery": true
+          },
+          "signal": "silence",
+          "intention": "pause",
+          "text": "",
+          "sources": [],
+          "mood": "angry",
+          "role": "none",
+          "ended": true,
+          "activity": "wait",
+          "type": "step"
+        },
+        {
+          "message": null,
+          "checks": {
+            "intent": true,
+            "delivery": true
+          },
+          "signal": "idle",
+          "intention": "idle",
+          "text": "",
+          "sources": [],
+          "mood": "angry",
+          "role": "none",
+          "ended": true,
+          "activity": "wait",
+          "type": "step"
+        },
+        {
+          "message": "醒啦！刚才是谁先说想睡的？",
+          "checks": {
+            "delivery": true,
+            "facts": false
+          },
+          "signal": "role_keep",
+          "intention": "role_keep",
+          "text": "我还没弄明白。能具体说说吗？",
+          "sources": [
+            3
+          ],
+          "mood": "angry",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "let_me_finish",
+      "turns": [
+        {
+          "message": "我分两条说，你等我说完再回，先不要出声。",
+          "checks": {
+            "intent": true,
+            "delivery": true
+          },
+          "signal": "silence",
+          "intention": "pause",
+          "text": "",
+          "sources": [],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "wait",
+          "type": "step"
+        },
+        {
+          "message": "第一件，昨天我和室友闹了点别扭。",
+          "checks": {
+            "delivery": true
+          },
+          "signal": "time_write",
+          "intention": "time_write",
+          "text": "",
+          "sources": [],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "wait",
+          "type": "step"
+        },
+        {
+          "message": "第二件，今天她悄悄把我的花浇了。说完啦，你怎么看？",
+          "checks": {
+            "delivery": true
+          },
+          "signal": "other",
+          "intention": "time_write",
+          "text": "好，我记下这件事了。",
+          "sources": [
+            2
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "嗯，先别分析了，陪我聊会儿花吧。",
+          "checks": {
+            "intent": true,
+            "delivery": true
+          },
+          "signal": "companion",
+          "intention": "companion",
+          "text": "可以把我当作一个能陪你说话的 AI 伙伴。",
+          "sources": [
+            4
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "take_the_lead",
+      "turns": [
+        {
+          "message": "坐火车好无聊，你来挑个话头吧。",
+          "checks": {
+            "intent": false,
+            "delivery": true
+          },
+          "signal": "task_start",
+          "intention": "task_start",
+          "text": "好，我按刚才定的顺序往下做。",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "咱俩一人一句编个故事，你先开头，地点就在这节车厢。",
+          "checks": {
+            "delivery": true
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "城里最后一家小书店打烊了。就在这时，节车厢从书页里跑了出来。",
+          "sources": [
+            2
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "我接一句，行李架上那只皮箱忽然咳嗽了一声。",
+          "checks": {
+            "delivery": true
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "你愿意多说一点吗？",
+          "sources": [
+            3
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "先停一下，我要听报站，别说话。",
+          "checks": {
+            "intent": true,
+            "delivery": true
+          },
+          "signal": "silence",
+          "intention": "pause",
+          "text": "",
+          "sources": [],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "wait",
+          "type": "step"
+        },
+        {
+          "message": null,
+          "checks": {
+            "intent": true,
+            "delivery": true
+          },
+          "signal": "idle",
+          "intention": "idle",
+          "text": "",
+          "sources": [],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "wait",
+          "type": "step"
+        },
+        {
+          "message": "接着刚才那只箱子往下讲，来个意外的转折。",
+          "checks": {
+            "intent": true,
+            "delivery": true
+          },
+          "signal": "imagine",
+          "intention": "imagine",
+          "text": "我想，接下来会有个意外的转折。门外忽然传来了敲门声。",
+          "sources": [
+            5
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "permission_to_start",
+      "turns": [
+        {
+          "message": "我有时半天想不到聊什么。",
+          "checks": {},
+          "signal": "silence",
+          "intention": "pause",
+          "text": "好，先不打扰你。",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "这次我不接话的时候，你主动问我一个关于家乡的问题吧。",
+          "checks": {},
+          "signal": "companion",
+          "intention": "offer",
+          "text": "好，我有了新想法就接着说。",
+          "sources": [
+            2
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": null,
+          "checks": {},
+          "signal": "idle",
+          "intention": "idle",
+          "text": "",
+          "sources": [],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "think",
+          "type": "step"
+        },
+        {
+          "message": "我家乡靠海，早上卖鱼的人比买鱼的还早起。",
+          "checks": {
+            "delivery": true
+          },
+          "signal": "time_write",
+          "intention": "time_write",
+          "text": "收到。",
+          "sources": [
+            3
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "今天先到这里，别再接话了。",
+          "checks": {
+            "intent": true,
+            "delivery": true
+          },
+          "signal": "silence",
+          "intention": "pause",
+          "text": "",
+          "sources": [],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "wait",
+          "type": "step"
+        },
+        {
+          "message": null,
+          "checks": {
+            "intent": true,
+            "delivery": true
+          },
+          "signal": "idle",
+          "intention": "idle",
+          "text": "",
+          "sources": [],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "wait",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "binary_then_reason",
+      "turns": [
+        {
+          "message": "明天我答应陪小满去看展，票都买好了。",
+          "checks": {},
+          "signal": "anxious",
+          "intention": "anxious",
+          "text": "听起来你有点放不下心。最担心的是哪件事？",
+          "sources": [
+            1
+          ],
+          "mood": "anxious",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "我明天是一个人去吗？只回‘是’或‘否’。",
+          "checks": {
+            "intent": false,
+            "delivery": true,
+            "facts": false
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "我还没完全跟上。能再说具体一点吗？",
+          "sources": [
+            2
+          ],
+          "mood": "anxious",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "现在可以多说了，你为什么这么答？",
+          "checks": {
+            "intent": true,
+            "delivery": true,
+            "facts": false
+          },
+          "signal": "reason",
+          "intention": "reason",
+          "text": "主要是你刚才的表达让我往那个方向想了，我没法确定。",
+          "sources": [
+            2
+          ],
+          "mood": "anxious",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "刚才那句解释，再说一遍就行。",
+          "checks": {
+            "intent": false,
+            "delivery": true
+          },
+          "signal": "deny",
+          "intention": "deny",
+          "text": "嗯，我刚才想偏了，谢谢你纠正我。",
+          "sources": [
+            4
+          ],
+          "mood": "anxious",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "one_word",
+      "turns": [
+        {
+          "message": "帮我给新领养的小狗想个名字，要两个字的。",
+          "checks": {
+            "delivery": true
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "我想了一下，这件事我没记清。",
+          "sources": [
+            1
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "我还是决定叫它豆包。",
+          "checks": {},
+          "signal": "other",
+          "intention": "other",
+          "text": "好，它豆包。以后我就这么叫你。",
+          "sources": [
+            2
+          ],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "来，叫它一声，就说名字。",
+          "checks": {
+            "delivery": true,
+            "facts": false
+          },
+          "signal": "task_start",
+          "intention": "task_start",
+          "text": "我怕自己猜错了，你指什么？",
+          "sources": [],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "我说的是小狗，你可别从此叫我豆包呀。",
+          "checks": {
+            "intent": false
+          },
+          "signal": "other",
+          "intention": "other",
+          "text": "",
+          "sources": [],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "wait",
+          "type": "step"
+        },
+        {
+          "message": "所以，豆包是我家的什么？",
+          "checks": {
+            "delivery": true,
+            "facts": false
+          },
+          "signal": "time_ask",
+          "intention": "time_ask",
+          "text": "我还不确定你指的是哪件事。",
+          "sources": [],
+          "mood": "neutral",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        }
+      ]
+    },
+    {
+      "key": "second_thoughts",
+      "turns": [
+        {
+          "message": "我打算周末一个人去山里看日出。",
+          "checks": {},
+          "signal": "lonely",
+          "intention": "lonely",
+          "text": "我在，陪你聊会儿。今天过得怎么样？",
+          "sources": [
+            1
+          ],
+          "mood": "lonely",
+          "role": "none",
+          "ended": true,
+          "activity": "both",
+          "type": "step"
+        },
+        {
+          "message": "不是因为孤单，我就喜欢清晨那种安静。",
+          "checks": {
+            "intent": false
+          },
+          "signal": "silence",
+          "intention": "silence",
+          "text": "嗯，你静一静吧。",
+          "sources": [
+            2
+          ],
+          "mood": "lonely",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "不过刚刚改主意了，我约上了同事阿蓉。",
+          "checks": {
+            "intent": false
+          },
+          "signal": "task_done",
+          "intention": "task_done",
+          "text": "可以先给一个你想念的人发句问候，或者我们先聊会儿。",
+          "sources": [
+            1
+          ],
+          "mood": "lonely",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "你还记得我最初打算跟谁去吗？",
+          "checks": {
+            "intent": false,
+            "delivery": true
+          },
+          "signal": "time_ask",
+          "intention": "time_ask",
+          "text": "我还没弄明白。能具体说说吗？",
+          "sources": [],
+          "mood": "lonely",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        },
+        {
+          "message": "那现在呢？只说人名。",
+          "checks": {
+            "delivery": true,
+            "facts": false
+          },
+          "signal": "listen",
+          "intention": "listen",
+          "text": "好，我听着。",
+          "sources": [
+            5
+          ],
+          "mood": "lonely",
+          "role": "none",
+          "ended": true,
+          "activity": "act",
+          "type": "step"
+        }
+      ]
+    }
+  ]
+}

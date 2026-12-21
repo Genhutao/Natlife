@@ -45,6 +45,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items
 #basis{display:block;font-size:13px;color:var(--muted);margin:4px 0 0 31px;overflow-wrap:anywhere}
 small,.sub{font-size:12px;color:var(--muted)}
 #clock{font-family:Consolas,monospace}
+#savedReview{overflow-wrap:anywhere}
 #log{flex:1;min-height:0;overflow:auto;padding:18px 26px;scroll-behavior:smooth;scrollbar-width:thin}
 #welcome{min-height:100%;display:grid;align-content:center;justify-items:center;gap:13px;text-align:center;padding:16px 0}
 #welcome h2{font-size:23px;font-weight:600;letter-spacing:.05em}
@@ -62,6 +63,12 @@ small,.sub{font-size:12px;color:var(--muted)}
 .bubble.idle .avatar{background:#eef1ff;color:var(--purple)}
 .bubble.idle p{font-size:14px;color:#474c71}
 .ref{font-size:12px;display:inline;background:none;color:var(--purple);padding:0 3px}
+.evidence{font-size:12px;color:var(--muted);margin-top:5px;line-height:2;border-left:2px solid #d5cff3;padding-left:10px}
+.evidence summary{color:var(--purple)}
+.evidence>div>span:first-child{display:inline-block;min-width:65px;font-weight:600}
+.evidence .contrast{color:#905523}
+.evidence .prior{color:#59537e}
+#source{overflow-wrap:anywhere;text-align:right;max-width:65%}
 .flash p{box-shadow:0 0 0 2px #8b74da}
 .notice{display:block;text-align:center;color:var(--muted);font-size:13px;margin:10px}
 #compose{padding:8px 20px 13px}
@@ -145,6 +152,7 @@ textarea{font-size:16px}
  <div id="live" aria-live="polite">
   <div class="row"><div class="brand"><span class="pulse"><i></i><i></i><i></i><i></i><i></i></span><span id="headline">等待输入</span></div><small id="clock"></small></div>
   <span id="basis">这里显示本轮动作、情绪判断和记忆来源。</span>
+  <small id="disposition" hidden></small>
  </div>
  <div id="log" role="log" aria-label="聊天记录"></div>
  <form id="compose">
@@ -171,6 +179,20 @@ textarea{font-size:16px}
   <div id="review"><i id="level"></i></div>
   <details><summary>这些读数怎么算？</summary><p>情绪是对你话语的预测。来源指向影响本次读取的用户消息。复核分支权重表示两个神经网络分支的混合比例。以上都是模型的可观察输出，可能有误。</p></details>
  </div>
+ <div class="card" id="growthPanel" hidden>
+  <h2>积累的经验</h2>
+  <div id="profilePanel" hidden>
+   <label>跨对话保留经验<input id="keepProfile" type="checkbox" role="switch"></label>
+   <p class="guide" id="profileStatus" role="status">仅当前对话</p>
+   <p class="guide">档案保存在本机，含可还原的概念片段、日历、情绪和纠正参数。关闭后使用临时会话。删除档案与删除日志相互独立。</p>
+   <div class="actions"><button id="eraseProfile" disabled>删除当前档案</button></div>
+  </div>
+  <div class="metric"><span>近期 · 已压缩</span><b id="recentCount">0 · 0</b></div>
+  <div class="metric"><span>同类观察</span><b id="lessonCount">0 条 · 0 天</b></div>
+  <div class="metric"><span>可变参数</span><b id="weightCount">0 个</b></div>
+  <div class="metric"><span>互动习惯</span><b id="tasteCount">0 次</b></div>
+  <details><summary>如何形成经验？</summary><p>同一对象的重复描述只算一次。不同日子里积累的同类观察会更新局部权重。推测和已经确认的经历分开显示。同类概念的数量会影响参数个数。</p></details>
+ </div>
  <div class="card" id="world" hidden>
   <h2>模拟设备</h2>
   <p class="guide">观察 N1 自己选择检查、补电和操作。你可以继续聊天，结果会在对话里出现。</p>
@@ -188,12 +210,24 @@ textarea{font-size:16px}
   <p class="guide" id="guess"></p>
   <select id="intent" aria-label="我上句话的意思"></select>
   <div class="actions"><button id="correct" disabled>重新理解</button><button id="undo" disabled>撤销</button></div>
-  <p class="guide">仅更新这个会话的意图判断。下一条消息或推进日期后，无法再撤销。</p>
+  <p class="guide">更新当前会话的意图判断。启用档案时会同步纠正参数。下一条消息或推进日期后，无法再撤销。</p>
  </div>
  <div class="card">
   <h2>模拟时间</h2>
   <p class="guide">可以试试隔天回忆。时间只向前移动，满 32 天的日历记录会移出。</p>
   <form class="actions" id="advance"><input id="days" value="1" type="number" min="1" max="365" aria-label="模拟天数" required><span>天</span><button>向前推进</button></form>
+ </div>
+ <div class="card" id="savePanel" hidden>
+  <div id="journalPanel" hidden>
+   <label><h2>本机对话日志</h2><input id="journal" type="checkbox" role="switch"></label>
+   <p class="guide" id="journalState" role="status">未开启</p>
+   <p class="guide">逐轮记录原话、回复、主动动作与判断依据，供本机复查。日志不上传，也不参与训练。</p>
+   <div class="actions"><button id="discardLog" disabled>删除本次日志</button></div>
+   <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+  </div>
+  <div class="row"><h2>聊天测试</h2><button id="saveReview" disabled>保存本次测试</button></div>
+  <p class="guide">手动另存一份当前页面快照，独立于对话日志。</p>
+  <p class="guide" id="savedReview" role="status"></p>
  </div>
  <p id="note">本机小模型实验。只在当前连接中保留状态。刷新、断线或 30 分钟无操作会结束对话。计划与创作只生成文字，无法操作外部应用。</p>
 </aside>
@@ -272,44 +306,162 @@ function worldStatus(active,caption){
  $('tick').disabled=!online||(!turn&&!active);
 }
 function clear(){
+ updateGrowth({episodes:0,archived:0,examples:0,dates:0,parameters:0,habits:0});
  log.replaceChildren($('start').content.cloneNode(true));
+ $('saveReview').disabled=true;txt('savedReview','');
  if(initiative){
   const sample=document.createElement('button');sample.textContent='给我讲个小故事';
   $('welcome').querySelector('.choices').prepend(sample);
   $('welcome').querySelector('p').textContent='发一条消息，等一会儿。N1 有了新想法可以接着说。';
  }
  document.querySelectorAll('.choices button').forEach(b=>b.onclick=()=>{input.value=b.textContent;resize();input.focus()});
- turn=0;last=saved=null;worldStatus(false,'尚未开始');coach(null);input.value='';resize();txt('headline','等待输入');txt('basis','这里显示本轮动作、情绪判断和记忆来源。');
+ $('disposition').hidden=true;turn=0;last=saved=null;worldStatus(false,'尚未开始');coach(null);input.value='';resize();txt('headline','等待输入');txt('basis','这里显示本轮动作、情绪判断和记忆来源。');
  txt('role','N1');txt('feeling','尚未判断');txt('source','—');txt('share','—');$('level').style.width='0';txt('alert','');
 }
 function status(ok){
- online=ok;$('status').classList.toggle('off',!ok);txt('status',ok?'本机在线':'已断开');
+ online=ok;if(!ok){$('keepProfile').disabled=$('eraseProfile').disabled=$('journal').disabled=$('discardLog').disabled=true}else{$('keepProfile').disabled=false} $('status').classList.toggle('off',!ok);txt('status',ok?'本机在线':'已断开');
  for(const el of [$('send'),$('auto'),$('days'),$('advance').querySelector('button')])el.disabled=!ok;
  worldStatus(running);coach(last);
 }
 function resize(){input.style.height='auto';input.style.height=Math.min(114,input.scrollHeight)+'px';txt('count',input.value.length+' / 94')}
+function reference(n,label='#'){
+ const row=$('u'+n);
+ const tag=document.createElement(row?'button':'span');
+ tag.className=row?'ref':'prior';
+ tag.textContent=(row?label:'往期 #')+n;
+ if(row)tag.onclick=()=>{row.scrollIntoView({block:'nearest'});row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),1500)};
+ return tag
+}
+function evidenceTree(body,r){
+ const data=r?.focus?.provenance;
+ if(!data)return;
+ const sections=[
+  ['支持路径',data.routes],['指代',data.origins],['同类经验',data.examples],
+  ['其他结论',data.alternatives],['其他时间',data.revised?.length?[data.revised]:[]],
+  ['相关线索',data.related?.length?[data.related]:[]]
+ ];
+ const entries=sections.filter(([,routes])=>routes?.length);
+ if(!entries.length)return;
+ const card=document.createElement('details'),summary=document.createElement('summary');
+ card.className='evidence';
+ const counts=[data.routes?.length?data.routes.length+' 条支持路径':'',data.examples?.length?data.examples.length+' 次同类观察':'',data.alternatives?.length?'有不同结论':''].filter(Boolean);
+ summary.textContent=counts.length?counts.join(' · '):'查看关联线索';
+ card.append(summary);
+ for(const [label,rows] of entries)for(const route of rows){
+  const line=document.createElement('div'),title=document.createElement('span');
+  title.textContent=label;line.append(title);
+  if(label==='其他结论')line.className='contrast';
+  route.forEach((n,i)=>{if(i)line.append(label==='相关线索'||label==='其他时间'?'、':' → ');line.append(reference(n))});
+  card.append(line)
+ }
+ if(data.bounded)card.append('路径较多，仅展示部分候选。');
+ body.append(card)
+}
+function updateGrowth(g){
+ if(!g)return;
+ txt('recentCount',g.episodes+' · '+(g.archived||0));
+ txt('lessonCount',g.examples+' 条 · '+g.dates+' 天');
+ txt('weightCount',g.parameters+' 个');
+ txt('tasteCount',g.habits+' 次')
+}
 function push(content,kind,meta,sources,number){
  $('welcome')?.remove();
  const item=document.createElement('article');item.className='bubble '+kind;
+ item.dataset.turn=String(number||turn);
+ if(last?.turn===turn){item.dataset.signal=last.signal||'';item.dataset.mood=last.mood||''}
+ $('saveReview').disabled=false;
  if(number)item.id='u'+number;
  if(kind!=='user'){const a=document.createElement('div');a.className='avatar';a.innerHTML='<svg width="22" height="22"><use href="#star"/></svg>';item.append(a)}
  const body=document.createElement('div'),p=document.createElement('p'),foot=document.createElement('small');
  p.textContent=content;foot.textContent=meta;
- for(const source of Array.isArray(sources)?sources:[sources]){if(!source||!$('u'+source))continue;
-  const b=document.createElement('button');b.className='ref';b.textContent='来源 #'+source;
-  b.onclick=()=>{const row=$('u'+source);row.scrollIntoView({block:'nearest'});row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),1500)};
-  foot.append(' · ',b)
- }
- body.append(p,foot);item.append(body);log.append(item);log.scrollTop=log.scrollHeight;
+ const ids=(Array.isArray(sources)?sources:[sources]).filter(Boolean);
+ for(const source of ids.slice(0,4))foot.append(' · ',reference(source,'来源 #'));
+ if(ids.length>4)foot.append(' · 共 '+ids.length+' 条');
+ body.append(p,foot);
+ if(kind!=='user')evidenceTree(body,last);
+ item.append(body);log.append(item);log.scrollTop=log.scrollHeight;
 }
+$('saveReview').onclick=async()=>{
+ const lines=Array.from(log.children).filter(row=>row.id!=='welcome').map(row=>{
+   if(row.tagName!=='ARTICLE')return {kind:'day',text:row.textContent,turn:0};
+   return {kind:row.classList[1],text:row.querySelector('p').textContent,detail:row.querySelector('small').textContent,
+     turn:Number(row.dataset.turn),signal:row.dataset.signal||'',mood:row.dataset.mood||''};
+ });
+ if(!lines.length)return;
+ if(lines.length>512){txt('savedReview','本次对话超过 512 条，请分段复制。');return}
+ $('saveReview').disabled=true;
+ const head=log.firstElementChild;
+ try {
+   const res=await fetch('/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lines})});
+   if(!res.ok)throw new Error();
+   const info=await res.json();
+   if(head===log.firstElementChild)txt('savedReview','已保存 '+info.lines+' 条 · natlife/adapters/chat_reviews/'+info.name);
+ } catch {if(head===log.firstElementChild)txt('savedReview','未能确认保存。请保留页面，稍后重试。')}
+ finally {if(head===log.firstElementChild)$('saveReview').disabled=false}
+};
 function send(action,data={}){
  if(!online)return;txt('alert','');socket.send(JSON.stringify({action,...data}));
 }
+const journalKey='galaxy.n1.journal';
+const profileKey='galaxy.n1.profile',profileChoice=profileKey+'.enabled';
+const transient=new URLSearchParams(location.search).has('transient');
+function chooseProfile(on){
+ let handle='';
+ try{handle=localStorage.getItem(profileKey)||''}catch{txt('profileStatus','无法访问浏览器存储，本轮临时使用。');return}
+ send('profile',{enabled:on,handle:on?handle:''});status(false);$('keepProfile').disabled=true
+}
+function profileStatus(info){
+ if(!info)return;
+ $('keepProfile').disabled=!online;$('keepProfile').checked=info.enabled;
+ $('eraseProfile').disabled=!online||!info.enabled;
+ if(info.failed){txt('profileStatus','未同步。档案可能已在另一页更新，请重新连接。');return}
+ txt('profileStatus',info.enabled?'已保存至第 '+info.turn+' 轮 · 版本 '+info.revision:'临时会话 · 不更新档案');
+ if(info.growth)updateGrowth(info.growth)
+}
+$('keepProfile').onchange=()=>{
+ if(turn&&!confirm('切换档案会结束当前对话，确定切换？')){$('keepProfile').checked=!$('keepProfile').checked;return}
+ chooseProfile($('keepProfile').checked)
+};
+$('eraseProfile').onclick=()=>{if(confirm('永久删除这个档案的经验、日历和纠正参数，并开启临时会话？'))send('forget_profile')};
+function journalStatus(j){
+ $('journal').checked=j.enabled;
+ $('journal').disabled=!online;
+ $('discardLog').disabled=!online||!j.session;
+ txt('journalState',j.failed?'写入失败，已暂停记录。':(j.enabled?'正在记录':'记录已关闭')+(j.session?' · '+j.count+' 个事件 · '+j.session:''));
+}
+$('journal').onchange=()=>{ $('journal').disabled=true;send('journal',{enabled:$('journal').checked}) };
+$('discardLog').onclick=()=>{if(confirm('删除本次自动日志并停止记录？聊天页面、单独保存的快照和模型档案会保留。'))send('discard_log')};
 function receive(r){
  $('live').classList.toggle('work',r.type==='activity');
  if(r.day)txt('clock',r.day);
  if(r.auto!==undefined)$('auto').checked=r.auto;
+ if(r.journal)journalStatus(r.journal);
+ if(r.type==='profile'){
+   status(true);
+   if(!r.profile.failed){
+    clear();
+    try{
+     if(r.erased)localStorage.removeItem(profileKey);
+     if(r.profile.handle)localStorage.setItem(profileKey,r.profile.handle);
+     localStorage.setItem(profileChoice,r.profile.enabled?'on':'off');
+    }catch{txt('alert','浏览器无法保留档案标识，刷新后可能无法找回。')}
+    if(initiative)restoreGauge()
+   }
+   if(r.journal)journalStatus(r.journal);
+   profileStatus(r.profile);
+   return
+ }
+ if(r.type==='journal'){
+   try{localStorage.setItem(journalKey,r.journal.enabled?'on':'off')}catch{}
+   return
+ }
  if(r.type==='ready'){
+   $('journalPanel').hidden=!r.journal_available;
+   $('growthPanel').hidden=!r.growth_enabled;
+   $('profilePanel').hidden=!r.profiles_available||transient;
+   if(r.growth_enabled)$('auto').closest('.card').after($('growthPanel'));
+   if(r.journal_available)$('auto').closest('.card').after($('savePanel'));
+   $('savePanel').hidden=!r.can_save_review;
    initiative=!!r.proactive;
    if(initiative){
     txt('automatic','允许主动发言');txt('hint','N1 自己决定何时接着说。关闭后暂停后台活动，你仍可手动推进一步。');
@@ -320,7 +472,18 @@ function receive(r){
    options=r.options;
    $('intent').replaceChildren(...Object.entries(options||{}).map(([k,v])=>new Option(v,k)));
  }
- if(r.type==='ready'||r.type==='reset'){clear();status(true);if(initiative)restoreGauge();return}
+ if(r.type==='ready'||r.type==='reset'){clear();status(true);if(r.journal_available){
+    let opted=true;
+    try{opted=localStorage.getItem(journalKey)!=='off'}catch{}
+    if(new URLSearchParams(location.search).has('transient'))opted=false;
+    if(opted)send('journal',{enabled:true});else journalStatus({enabled:false});
+   }
+   if(r.type==='ready'&&r.profiles_available&&!transient){
+     let on=false;try{on=localStorage.getItem(profileChoice)!=='off'}catch{}
+     if(on){chooseProfile(true);return}
+   }
+   profileStatus(r.profile);if(initiative)restoreGauge();return}
+ if(r.profile)profileStatus(r.profile);
  if(r.type==='calibration'){showGauge(r.calibration);rememberGauge();saved=null;coach(null);return}
  if(r.type==='exercise'){
    worldStatus(r.active,r.active?'已收到模拟任务':'本次模拟已结束');
@@ -354,7 +517,16 @@ function receive(r){
  if(r.text)push(r.text,r.voluntary?'extra':r.tick?'idle':'reply',(r.corrected?'已纠正 · ':'')+(r.voluntary?'主动发言 · '+roles[r.role]:r.tick?'空闲回顾 · '+moves[r.move]:roles[r.role])+(r.recorded?' · 已记入日历':'')+(r.ended?'':' · 已截断'),r.sources||r.source);
 }
 function showState(r){
- const action=moves[r.move],affect=feelings[r.mood],role=roles[r.role],ref=r.sources?.length>1?r.sources.map(n=>'#'+n).join(' → '):r.source?'第 '+r.source+' 轮':'无明确来源';
+ const state=r.reflection,d=$('disposition');
+ d.hidden=!state;
+ if(state){
+  const tones={settled:'平稳',concerned:'挂心',upbeat:'轻快',alert:'专注',rested:'舒缓'};
+  const times={recent:'最近的感受',previous:'上一次感受',earliest:'最初的感受',today:'今天的感受',yesterday:'昨天的感受',last_role:'之前的角色',agent:'当前状态'};
+  const parts=['模型状态 · '+tones[state.disposition]];
+  if(state.query)parts.push(times[state.query],state.origin?'来源 #'+state.origin+' · 记忆强度 '+Math.round(100*state.strength)+'%':(state.query==='agent'?'初始状态':'暂无线索'));
+  d.textContent=parts.join('　');
+ }
+ const action=moves[r.move],affect=feelings[r.mood],role=roles[r.role],ref=r.sources?.length>4?r.sources.length+' 条来源':r.sources?.length>1?r.sources.map(n=>'#'+n).join('、'):r.source?'第 '+r.source+' 轮':'无明确来源';
  const percent=Math.round(100*r.review)+'%';
  txt('headline',r.linked?'根据线索回忆':(r.tick?'空闲 · ':'')+action);txt('basis',[reads[r.track],ref,role,affect].join('　·　'));
  if(r.activity){
@@ -367,7 +539,12 @@ function showState(r){
    const cue={gift:'礼物',hold:'托付',lost:'寻找',destination:'目的地',rendezvous:'约定',food:'食物',story:'故事',wait:'等候'};
    txt('basis',[cue[r.continuation]||'场景',ref,role,affect].join(' · '));
   }
-  if(r.linked&&r.reader?.stored)txt('basis','线索回忆 · '+ref+' · 已读 '+r.reader.stored+' 条记录');
+  if(r.linked&&!r.focus?.evidence&&r.reader?.stored)txt('basis','线索回忆 · '+ref+' · 已读 '+r.reader.stored+' 条记录');
+  if(r.reader?.candidate&&$('u'+r.reader.candidate)){
+   const middle=document.createElement('button');middle.className='ref';middle.textContent='候选中间线索 #'+r.reader.candidate;
+   middle.onclick=()=>{const row=$('u'+r.reader.candidate);if(row){row.scrollIntoView({block:'nearest'});row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),1500)}};
+   $('basis').append(' · ',middle);
+  }
   if(r.device){
    const d=r.device,who=d.owner==='other'?'其他人':d.owner==='self'?'N1':'操作人待定';
    const info=[d.device,deviceAction[d.action],deviceStatus[d.status],who];
@@ -375,6 +552,17 @@ function showState(r){
    if(d.lesson&&r.calibration){showGauge(r.calibration,d.lesson);rememberGauge()}
    txt('basis',info.join(' · '));worldStatus(!d.finished,'第 '+d.number+' 步 · '+info.join(' · '));
   }
+ }
+ updateGrowth(r.growth);
+ if(r.focus?.evidence){
+   const f=r.focus, paths=f.provenance;
+   const verb={rewrite:'改换说法',explain:'解释前文',challenge:'回应质疑',short:'简答',continue:'继续',why:'解释原因',demonstrate:'举例'};
+   const type={written:'记录线索',introduced:'认识新对象',observed:'读取经历',partial:'找到部分线索',inferred:'根据同类推测',unknown:'暂无充分线索',dialogue:'当前话题'};
+   const info=[verb[f.form]||type[f.evidence],ref];
+   if(paths?.routes?.length)info.push(paths.routes.length+' 条支持路径');
+   if(paths?.alternatives?.length)info.push('有不同结论');
+   if(f.trend?.examples)info.push(f.trend.examples+' 次观察');
+   txt('basis',info.filter(Boolean).join(' · '));
  }
  txt('role',role);txt('feeling',affect);txt('source',ref);txt('share',percent);$('level').style.width=percent;
 
@@ -396,7 +584,7 @@ $('correct').onclick=()=>send('feedback',{intent:$('intent').value,turn});
 $('undo').onclick=()=>send('undo',{turn});
 $('tick').onclick=()=>send('tick');
 $('auto').onchange=()=>send('auto',{enabled:$('auto').checked});
-$('reset').onclick=()=>{if(!online){connect()}else if(!turn||confirm($('keepgauge').checked?'清空本轮对话和记忆？已保存的设备参数会保留。':'清空本轮对话和记忆？'))send('reset')};
+$('reset').onclick=()=>{if(!online){connect()}else if(!turn||confirm($('keepProfile').checked?'清空当前对话？已同步的经验档案会保留。':$('keepgauge').checked?'清空本轮对话和记忆？已保存的设备参数会保留。':'清空本轮对话和记忆？'))send('reset')};
 window.addEventListener('pagehide',()=>socket.close());
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 clear();status(false);connect();

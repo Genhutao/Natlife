@@ -93,7 +93,12 @@ class NeuralDialogue:
         else:
             sensor = TurnEncoder(events=events)
         sensor.load_state_dict(perception["model"])
-        dynamics = Deliberation()
+        if data.get("revision"):
+            from .revised_mood import Revisions
+
+            dynamics=Revisions()
+        else:
+            dynamics = Deliberation()
         dynamics.load_state_dict(data["model"])
         words = DialogueVoice(speech["alphabet"], width=speech.get("width", 144), events=events)
         words.load_state_dict(speech["model"])
@@ -216,6 +221,8 @@ class Conversation:
         contribution=None,
         name_override=None,
         role_confidence=None,
+        social_read=None,
+        boundary=None,
     ):
         event = []
         association = self.model.association
@@ -254,6 +261,8 @@ class Conversation:
                 scores[:, role_ids] -= unwanted
                 scores[:, SIGNALS.index("other")] += unwanted.sum(1)
                 logits = scores.clamp_min(1.0e-10).log()
+            if social_read is not None:
+                logits = social_read.observe(logits)
             if contribution is not None:
                 neutral, extras = contribution
                 logits = (logits.softmax(1) * neutral + extras).clamp_min(1e-10).log()
@@ -271,7 +280,9 @@ class Conversation:
             name = torch.zeros_like(self.person)
             self.ticks += 1
         return self._decide(
-            text, day, signal, name, ablate, variant, event[0] if event else None, request, feeling
+            text, day, signal, name, ablate, variant, event[0] if event else None, request, feeling,
+            affect=social_read.parallel_write(signal) if social_read is not None else None,
+            boundary=boundary,
         )
 
     @torch.inference_mode()
@@ -302,8 +313,9 @@ class Conversation:
     def _vocalize(self, style, role, mood, choice, entity, event):
         return self.model.decoder.generate(style, role, mood, choice, entity, event=event)[0]
 
-    def _decide(self, text, day, signal, name, ablate, variant, event=None, request=None, feeling=None):
-        result = self.model.policy(signal, self.state, ablate=ablate)
+    def _decide(self, text, day, signal, name, ablate, variant, event=None, request=None, feeling=None, *, affect=None, boundary=None):
+        temporal={} if boundary is None else dict(boundary=boundary)
+        result = self.model.policy(signal, self.state, ablate=ablate, affect=affect,**temporal)
         self.incident = update_incident(self.incident, event, result)
         if self.incident is not None and ablate in {"concept", "affect"}:
             self.incident = torch.zeros_like(self.incident)

@@ -58,18 +58,19 @@ def preparations():
     return replay, added, matched, new
 
 
-def train(steps=8500, threads=2, seed=39117, resume=False, variety=False):
+def train(steps=8500, threads=2, seed=39117, resume=False, variety=False, linked=False):
     torch.set_num_threads(threads)
     torch.manual_seed(seed)
     rng = Random(seed)
-    model_name = "n1_variety" if variety else "n1_phases"
+    variety = linked or variety
+    model_name = "n1_linked" if linked else "n1_variety" if variety else "n1_phases"
     if variety:
         from .compositional_code import warm_start
         from .variety_corpus import equivalent_groups, paired_batch
         from .variety_corpus import prepare as load_data
-        from .variety_program import VarietyProgram, alignment
+        from .variety_program import LinkedProgram, VarietyProgram, alignment
 
-        replay, added, matched, new = load_data()
+        replay, added, matched, new = load_data(linked=linked)
         groups = equivalent_groups(replay + new)
     else:
         replay, added, matched, new = preparations()
@@ -86,7 +87,8 @@ def train(steps=8500, threads=2, seed=39117, resume=False, variety=False):
         raise ValueError("unexpected parent")
     if variety:
         parent = warm_start(load_contextual(base), words)
-        net = VarietyProgram(words, parent.config, parent.writer.hidden_size)
+        cls = LinkedProgram if linked else VarietyProgram
+        net = cls(words, parent.config, parent.writer.hidden_size)
     else:
         parent = expand(load_contextual(base), words)
         net = PhaseProgram(words, parent.config, parent.writer.hidden_size)
@@ -136,6 +138,13 @@ def train(steps=8500, threads=2, seed=39117, resume=False, variety=False):
         ).hexdigest(),
         log=[],
     )
+    if linked:
+        stats["excluded"] = ["interval_profit", "technique_mirror_tail"]
+        stats["version"] = "linked-v1"
+        stats["sources"] = {
+            name: digest(ROOT / name)
+            for name in ("phase_train.py", "phase_program.py", "variety_program.py", "variety_corpus.py")
+        }
     print({k: v for k, v in stats.items() if k != "log"}, flush=True)
     dest = ROOT / f"adapters/{model_name}.pt"
     snap = dest.with_suffix(".resume")
@@ -218,6 +227,14 @@ def train(steps=8500, threads=2, seed=39117, resume=False, variety=False):
             consistency=alignment if stream == 3 else None,
         )
         loss.backward()
+        if linked and (step == 1 or step % 500 == 0):
+            disconnected = [n for n, p in net.named_parameters() if p.requires_grad and p.grad is None]
+            if disconnected:
+                raise RuntimeError("missing gradient path: " + ", ".join(disconnected))
+            active = [p for p in net.parameters() if p.grad is not None]
+            stats["gradient_elements"] = sum(p.numel() for p in active)
+            if step == 1:
+                stats["first_nonzero"] = sum(int(torch.count_nonzero(p.grad)) for p in active)
         nn.utils.clip_grad_norm_([*extra, *inherited], 1.0, error_if_nonfinite=True)
         opt.step()
         sched.step()
@@ -266,4 +283,5 @@ if __name__ == "__main__":
     p.add_argument("--threads", type=int, default=2)
     p.add_argument("--resume", action="store_true")
     p.add_argument("--variety", action="store_true")
+    p.add_argument("--linked", action="store_true")
     train(**vars(p.parse_args()))

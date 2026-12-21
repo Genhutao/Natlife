@@ -10,7 +10,7 @@ from .concept_train import ROOT
 
 
 def run(port, tag):
-    url = f"http://127.0.0.1:{port}/"
+    url = f"http://127.0.0.1:{port}/?transient"
     errors = []
     records = {}
     with sync_playwright() as pw:
@@ -117,6 +117,27 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--port", type=int, required=True)
     p.add_argument(
-        "--tag", choices=("n1_viewpoint", "n1_nuance", "n1_discourse", "n1_shared"), required=True
+        "--tag",
+        choices=(
+            "n1_viewpoint",
+            "n1_nuance",
+            "n1_discourse",
+            "n1_shared",
+            "n1_aware",
+            "n1_tone",
+            "n1_associated",
+            "n1_revisions",
+            "n1_relay",
+            "n1_cognate",
+            "n1_dialog",
+            "n1_scope_v1",
+            "n1_everyday",
+            "n1_committee",
+            "n1_redirect",
+            "n1_profile",
+            "n1_meaning",
+            "n1_clues",
+        ),
+        required=True,
     )
     run(**vars(p.parse_args()))

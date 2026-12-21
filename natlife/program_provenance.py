@@ -44,14 +44,20 @@ def structural(source):
 
 
 def known(name):
-    if name in ("n1_phases", "n1_delta", "n1_variety"):
-        if name == "n1_variety":
+    if name in ("n1_phases", "n1_delta", "n1_variety", "n1_linked", "n1_duplex"):
+        if name in ("n1_variety", "n1_linked", "n1_duplex"):
             from .variety_corpus import prepare as preparations
         else:
             from .phase_train import preparations
-        replay, added, _, extra = preparations()
-        if name in ("n1_phases", "n1_variety"):
+        replay, added, _, extra = (
+            preparations(linked=True) if name in ("n1_linked", "n1_duplex") else preparations()
+        )
+        if name in ("n1_phases", "n1_variety", "n1_linked", "n1_duplex"):
             stats = json.loads((ROOT / f"results/train_{name}.json").read_text(encoding="utf8"))
+            if name == "n1_duplex":
+                writer = json.loads((ROOT / "results/train_n1_linked.json").read_text(encoding="utf8"))
+                if (stats["parent"], stats["stream"]) != (writer["sha256"], writer["stream"]):
+                    raise ValueError("reverse reader ancestry mismatch")
             from .program_model import lex
 
             for stream in (replay, extra):
@@ -147,5 +153,5 @@ def inspect(name):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("name", choices=("n1_phases", "n1_delta", "n1_variety"))
+    p.add_argument("name", choices=("n1_phases", "n1_delta", "n1_variety", "n1_linked", "n1_duplex"))
     inspect(**vars(p.parse_args()))

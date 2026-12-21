@@ -39,6 +39,9 @@ class InitiativeSystem:
     reader: object = None
     theatre: object = None
     continuation: object = None
+    stance: object = None
+    reflection: object = None
+    learning: object = None
 
     @classmethod
     def load(cls, base, devices=False, version="n1_timing"):
@@ -107,7 +110,13 @@ class InitiatedConversation(Conversation):
         self.active_role = "none"
         self.subject = None
         self.cast_weights = self.third_party = None
+        self.impressions = None
         self.book = None
+        self.acquired = None
+        if system.learning is not None:
+            from .growth_session import Acquired
+
+            self.acquired = Acquired()
         if system.reader is not None:
             from .fact_session import Book
 
@@ -116,6 +125,8 @@ class InitiatedConversation(Conversation):
     def clear_plan(self, *, new_day=False):
         self.subject = None
         self.drive = self.preview = self.suspended = self.drive_source = self.story_source = None
+        if getattr(self, "acquired", None) is not None:
+            self.acquired = self.acquired.clear()
         if new_day:
             self.delayed = self.floor_state = None
             self.floor_action = "pass"
@@ -163,8 +174,19 @@ class InitiatedConversation(Conversation):
 
     @torch.inference_mode()
     def step(self, text, day, *, ablate="", variant=None):
+        from .impression_model import REGISTERS
+
         special = "plain"
+        memory_event, confidence = "plain", 1.0
+        if self.system.reflection is not None:
+            memory_event, confidence = self.system.reflection.inspect(text)
+        querying = memory_event in REGISTERS
         contribution = None
+        social_read = None
+        if text is not None and self.system.stance is not None:
+            from .social_read import SocialRead
+
+            social_read = SocialRead.infer(self.system.stance, text)
         if self.system.floor is not None:
             self.floor_cue, self.floor_action, self.floor_state = self.system.floor.sense(
                 text, self.floor_state
@@ -173,15 +195,32 @@ class InitiatedConversation(Conversation):
         finding = None
         if self.book is not None and text is not None:
             finding = self.book.recall(self.system.reader, text, day)
+        change = None
+        if self.acquired is not None and text is not None:
+            change = self.system.learning.attend(
+                self.acquired,
+                text,
+                self.turn + 1,
+                day.toordinal(),
+                self.active_role,
+                without=ablate,
+                event=memory_event,
+                finding=finding,
+            )
+        seeking = finding is not None and memory_event == "lookup"
         if text is not None:
             special, contribution = self.system.perceive(text)
             floor_takes_turn = self.floor_action == "listen" or (
                 self.floor_cue == "release" and (self.suspended is not None or self.delayed is not None)
             )
             signal = None
-            if self.system.theatre is not None and (
-                self.system.theatre.perspective is not None
-                or (not floor_takes_turn and self.floor_action != "quiet")
+            if (
+                not querying
+                and self.system.theatre is not None
+                and (
+                    self.system.theatre.perspective is not None
+                    or (not floor_takes_turn and self.floor_action != "quiet")
+                )
             ):
                 if self.system.theatre.perspective is not None:
                     from .ensemble_cast import interpret
@@ -217,6 +256,12 @@ class InitiatedConversation(Conversation):
                             name_override = scene.entity
                         if binding.route != "inherit":
                             reading = (scene, binding)
+            if seeking and not (
+                binding is not None and binding.source and binding.source < self.turn + 1
+            ):
+                # A question may read a pre-existing cast address. If a different
+                # expert interpreted it as a gift/name assignment, don't write it.
+                reading = name_override = binding = view = signal = None
             # Yielding the floor affects speech, but a change of role still updates
             # the session. Otherwise a quiet exit can leave an old alias active.
             if floor_takes_turn and (
@@ -226,12 +271,58 @@ class InitiatedConversation(Conversation):
                 and not view.terse
             ):
                 signal = "listen" if self.floor_action == "listen" else "other"
+            if querying:
+                signal = "other"
+            elif memory_event == "retract":
+                signal = "deny"
+            elif memory_event == "hypothetical" and signal is None:
+                signal = "other"
+            if change is not None and change.response is not None:
+                if (
+                    not floor_takes_turn
+                    and self.floor_action != "quiet"
+                    and not (
+                        querying and change.topic not in ("state", "about", "continuity", "interests")
+                    )
+                    and (
+                        signal not in (*ROLES[1:], "role_exit")
+                        or change.performance
+                        # A continuation with an explicit focus address can outrank a
+                        # speculative new alias. Keep explicit casting and exits intact.
+                        or (
+                            signal == "named"
+                            and change.form not in ("casting", "quoted", "exit")
+                            and change.confidence >= 0.85
+                            and change.response.evidence == "dialogue"
+                            and bool(change.response.sources)
+                        )
+                    )
+                ):
+                    signal = change.signal
+                    reading = name_override = binding = view = role_confidence = None
+                    if querying:
+                        memory_event = "plain"
+                        querying = False
+                elif (
+                    (self.floor_action == "quiet" or floor_takes_turn)
+                    and not querying
+                    and signal not in (*ROLES[1:], "role_exit")
+                    and change.response.evidence in ("introduced", "written")
+                ):
+                    change = change.without_speech()
+                else:
+                    change = None
             if signal is not None:
                 # Project onto the joint neural state *before* per-session supervised corrections.
                 labels = torch.zeros(1, len(SIGNALS))
                 labels[0, SIGNALS.index(signal)] = 1
                 contribution = (torch.zeros(1, 1), labels)
                 special = "plain"
+        boundary = None
+        if self.system.reflection is not None and hasattr(self.model.policy, "temporal"):
+            from .revised_mood import context
+
+            boundary = context(self.impressions, day, memory_event)
         output = super().step(
             text,
             day,
@@ -240,8 +331,25 @@ class InitiatedConversation(Conversation):
             contribution=contribution,
             name_override=name_override,
             role_confidence=role_confidence,
+            social_read=social_read,
+            boundary=boundary,
         )
+        if social_read is not None:
+            output["social"] = social_read.metrics()
         act = output["signal"]
+        if self.acquired is not None and text is not None:
+            if change is not None and (change.signal is None or change.signal == act):
+                self.acquired = change.state
+                output["focus"] = change.describe()
+                if change.response is not None:
+                    finding = None
+            else:
+                change = None
+                self.acquired = self.acquired.clear()
+            self.acquired = self.system.learning.engage(
+                self.acquired, act, day.toordinal(), self.turn, change
+            )
+            output["growth"] = self.acquired.metrics()
         if binding is not None:
             if binding.signal is None or act == binding.signal:
                 self.cast_weights = binding.updated
@@ -273,14 +381,53 @@ class InitiatedConversation(Conversation):
             ).updated
         if special != "plain" and act == ALIGNED[EXTRA.index(special) - 1]:
             act = special
+        impression = None
+        if self.system.reflection is not None:
+            from .reflection import describe
+
+            if querying and act != "other":
+                # Explicit user feedback takes priority over a prior readout.
+                memory_event = "plain"
+            self.impressions, impression = self.system.reflection.update(
+                self.impressions,
+                day,
+                self.turn,
+                act,
+                output["role"],
+                self.person,
+                social_read,
+                memory_event,
+                confidence,
+                ablate,
+            )
+            output["reflection"] = describe(self.impressions, impression)
+            output["reflection"]["event"] = memory_event
         if finding is not None:
-            self.book = self.book.add(self.system.reader, text, day, self.turn)
+            if not querying and (
+                getattr(self.system.reader, "keep_questions", False)
+                or finding.kind == "ordinary"
+                or finding.confidence < 0.55
+                or not self.book.notes
+            ):
+                self.book = self.book.add(self.system.reader, text, day, self.turn)
             output["reader"] = dict(
                 kind=finding.kind,
                 certainty=round(finding.score(), 5),
+                form=finding.form,
+                perspective=round(finding.perspective, 4),
                 stored=len(self.book.notes),
                 bytes=sum(n.size for n in self.book.notes),
             )
+            # A pointer is evidence for a retrieval request. An unrelated old
+            # span cannot stand in for a newly reported, self-attributed mood.
+            if (act in MOODS[1:] and not querying and not seeking) or memory_event in (
+                "address",
+                "statement",
+                "retract",
+                "hypothetical",
+                "past_report",
+            ):
+                finding = None
         if text is not None and self.system.continuation is not None:
             from .afterthought import Focus
 
@@ -294,19 +441,39 @@ class InitiatedConversation(Conversation):
                 self.subject = Focus(
                     view.reading.cue, self.turn, view.terse, variant=self.sequence % VARIANTS
                 )
-        return self.express(output, act, day, finding=finding, reading=reading)
+        return self.express(
+            output, act, day, finding=finding, reading=reading, impression=impression, change=change
+        )
 
     @torch.inference_mode()
     def correct(self, turn, intent):
         edited, row = super().correct(turn, intent)
         edited.subject = None
         edited.book = self.book
+        if edited.acquired is not None:
+            edited.acquired = edited.acquired.clear()
+            row["growth"] = edited.acquired.metrics()
+        if self.system.reflection is not None:
+            from .reflection import describe
+
+            edited.impressions, _ = self.system.reflection.update(
+                edited.impressions,
+                self.latest[-1],
+                turn,
+                intent,
+                row["role"],
+                edited.person,
+                None,
+                "plain",
+                1.0,
+            )
+            row["reflection"] = describe(edited.impressions, None)
         edited.floor_action = "pass"
         edited.delayed = None
         edited.suspended = None
         return edited, edited.express(row, intent, self.latest[-1])
 
-    def express(self, out, act, day, *, finding=None, reading=None):
+    def express(self, out, act, day, *, finding=None, reading=None, impression=None, change=None):
         self.active_role = out["role"]
         work = "none"
         work_mode = "wait"
@@ -352,9 +519,20 @@ class InitiatedConversation(Conversation):
                         "match",
                     )
                 }
-                self.delayed = (self.turn, act, self.pending_voice, fields, finding, reading)
+                self.delayed = (
+                    self.turn,
+                    act,
+                    self.pending_voice,
+                    fields,
+                    finding,
+                    reading,
+                    impression,
+                    change,
+                )
             elif self.floor_action == "resume" and self.delayed is not None:
-                deferred_turn, act, self.pending_voice, fields, finding, reading = self.delayed
+                deferred_turn, act, self.pending_voice, fields, finding, reading, impression, change = (
+                    self.delayed
+                )
                 out.update(fields)
                 out["resumed"] = deferred_turn
                 self.delayed = None
@@ -459,6 +637,25 @@ class InitiatedConversation(Conversation):
                 )
                 if pick.action in ("inherit", "quiet"):
                     self.subject = None
+        if act == "idle" and self.acquired is not None:
+            change = self.system.learning.idle(
+                self.acquired,
+                self.turn,
+                day.toordinal(),
+                free=event is None and addition is None and self.floor_action == "pass",
+                opened=self.open,
+            )
+            if change is not None:
+                self.acquired = change.state
+                out["focus"] = change.describe()
+                if change.response is not None:
+                    speech = "anchored"
+                    mode, pace = "act", "rest"
+                elif change.action == "consider":
+                    mode, pace, speech = "think", "soon", "quiet"
+                elif event is None and addition is None:
+                    mode, pace, speech = "wait", "rest", "quiet"
+            out["growth"] = self.acquired.metrics()
         out.update(overlap_us=0.0, used_preview=reuse)
 
         def render(speak):
@@ -488,20 +685,67 @@ class InitiatedConversation(Conversation):
                 sources=refs,
                 linked=True,
             )
+        elif change is not None and change.response is not None and speech != "quiet":
+            chosen = change.response
+            text, complete = render(lambda: self.system.learning.speak(chosen, out["role"], variant))
+            refs = list(chosen.sources)
+            concept = chosen.evidence != "dialogue"
+            if not concept and out["role"] != "none":
+                active_source = self._origin("actor")
+                if active_source and active_source not in refs:
+                    refs.append(active_source)
+            out.update(
+                text=text if complete else "",
+                ended=complete,
+                channel=("concept" if concept else "speak") if complete and text else "quiet",
+                style=chosen.style,
+                track="episode" if concept else "focus",
+                source=refs[0] if refs else None,
+                sources=refs,
+                linked=bool(refs),
+                match=round(chosen.quality, 5),
+            )
+        elif impression is not None and speech != "quiet":
+            text, complete = render(
+                lambda: self.system.reflection.decoder.realize(
+                    impression.style, impression.entity, out["role"], variant
+                )
+            )
+            origin = impression.reference
+            out.update(
+                text=text if complete else "",
+                ended=complete,
+                style="impression",
+                track="affect" if impression.query != "last_role" else "actor",
+                channel="concept" if complete and text else "quiet",
+                source=origin,
+                sources=[origin] if origin else [],
+                linked=bool(origin),
+                match=round(impression.strength, 5),
+            )
         elif (
-            reading is None
-            and finding
-            and finding.words
+            finding
+            and (
+                reading is None
+                or (
+                    isinstance(reading, tuple)
+                    and not reading[1].source
+                    and finding.form in ("peer", "self", "copy", "implicit_peer")
+                    and finding.perspective >= 0.85
+                )
+            )
+            and finding.spoken()
+            and finding.form != "missing"
             and finding.score() >= 0.70
             and speech != "quiet"
         ):
             # Pointer outputs contain only source spans, no synthesized evidence.
             refs = list(dict.fromkeys(finding.sources))
             if finding.bridge and finding.weight > 0.70:
-                out["reader"]["candidate"] = finding.bridge
+                out.setdefault("reader", {})["candidate"] = finding.bridge
                 out["reader"]["candidate_weight"] = round(finding.weight, 4)
             out.update(
-                text="、".join(finding.words),
+                text="、".join(finding.spoken()),
                 ended=True,
                 channel="concept",
                 style="recall",
@@ -582,6 +826,7 @@ class InitiatedConversation(Conversation):
                 else round(float(1 - result.say.softmax(-1)[0, 0, 0]), 4)
             ),
             pending_work=self.simulation is not None,
-            pending_focus=self.subject is not None,
+            pending_focus=self.subject is not None
+            or bool(self.acquired is not None and self.acquired.attention.candidate),
         )
         return out

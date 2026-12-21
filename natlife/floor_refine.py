@@ -734,14 +734,44 @@ def perspective(rng):
     return text + c(ENDING), which
 
 
-def train(steps=1650, scope=False, speaker=False):
+def emotional_example(rng):
+    from .stance_training import choose
+    from .tone_training import REQUEST, generate
+
+    kind = rng.choices(["ordinary", "hear", "mute", "hold", "release"], weights=[17, 24, 12, 7, 7])[0]
+    if kind == "ordinary":
+        row = rng.choice(generate(rng))
+        return row.text, {"silence": "mute", "listen": "hear"}.get(row.intent, "ordinary")
+    request = choose(rng, REQUEST["listen" if kind == "hear" else "silence"])
+    if kind == "hold":
+        request = choose(
+            rng,
+            "让我接着讲，讲完了会喊你的|我想多分几条发，等我发完再说|先别急，没讲到重点呢|请等我说完，你先不要开口|等我说可以了你再讲|我发的还没齐，先等等",
+        )
+    if kind == "release":
+        request = choose(
+            rng,
+            "现在可以说了|这些就是我想讲的，你说呢|我说得差不多了，你有什么建议|我说完了，你觉得呢|好了，你来接着讲|我讲好了，你能给点意见吗",
+        )
+    situation = choose(
+        rng,
+        "我感觉有点委屈|最近情绪不太好|我有点担心|我和朋友吵了一架|昨晚我一直睡不好|这事让我心里难受|我有些失望|我现在有点火大|我就是想哭|听到这个消息很开心|其实我心里有点慌|我真是开心不起来|今晚只有我一个人|我只是有点累|没关系|不是我生气，是我同学不高兴|我不需要讲道理|我不想想那些办法了|其实我挺害怕的|我还有件事想说",
+    )
+    return situation + choose(rng, "，|。|！| ") + request, kind
+
+
+def train(steps=1650, scope=False, speaker=False, emotional=False):
     torch.set_num_threads(2)
-    seed = 927213
+    seed = 927228 if emotional else 927213
     rng = Random(seed)
     torch.manual_seed(seed)
     base, target = ("n1_turns", "n1_interval") if scope else ("n1_exchange", "n1_turns")
     if speaker:
         base, target = "n1_handoff", "n1_dialogic"
+    if emotional:
+        base, target = "n1_dialogic", "n1_attendance"
+        speaker = True
+        steps = 2400
     m = load_floor(base)
     m.encoder.train()
     opt = torch.optim.AdamW(
@@ -752,7 +782,9 @@ def train(steps=1650, scope=False, speaker=False):
     report = dict(seed=seed, steps=steps, parent=digest(ROOT / "adapters" / (base + ".pt")), log=[])
     for i in range(1, steps + 1):
         examples_in = [
-            perspective(rng)
+            emotional_example(rng)
+            if emotional and rng.random() < 0.36
+            else perspective(rng)
             if speaker and rng.random() < 0.19
             else interval(rng)
             if (scope or speaker) and rng.random() < 0.18 + 0.16 * scope
@@ -802,4 +834,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--scope", action="store_true")
     p.add_argument("--speaker", action="store_true")
+    p.add_argument("--emotional", action="store_true")
     train(**vars(p.parse_args()))

@@ -1,0 +1,424 @@
+{
+  "source": "bb784e362a695aedd027a113a6a8fd7ace94f7cd6e0e8a6cc2293a788d234ce8",
+  "torch": "2.4.1+cpu",
+  "directml": "0.2.5.dev240914",
+  "device": "Radeon RX 5500 XT",
+  "backend": "privateuseone:0",
+  "seed": 942361,
+  "max_abs_limit": 0.01,
+  "scope": "Synthetic parity of neural forwards and recurrent state, not chat accuracy. Host builds inputs, decodes decisions and checks EOS.",
+  "models": {
+    "n1_sprout": {
+      "sha256": "a37e7bd14f5e9d1e7a7e200e46d36df859c12eb165603b24390a6204d74d45bb",
+      "parameters": 3184895,
+      "max_abs": {
+        "relation": 8.106231689453125e-06,
+        "spans": 2.491474151611328e-05,
+        "salience": 9.5367431640625e-06
+      },
+      "decisions": {
+        "relation": {
+          "total": 192,
+          "same": 192
+        },
+        "admitted": {
+          "total": 192,
+          "same": 192
+        },
+        "subject": {
+          "total": 192,
+          "same": 192
+        },
+        "value": {
+          "total": 192,
+          "same": 192
+        },
+        "salient": {
+          "total": 192,
+          "same": 192
+        }
+      },
+      "passed": true
+    },
+    "n1_sprout_wide": {
+      "sha256": "55ce380ae49d20534a978adc75fb8f6586914c03300fcae7ed9b197d59f270bb",
+      "parameters": 3184895,
+      "max_abs": {
+        "relation": 7.62939453125e-06,
+        "spans": 2.288818359375e-05,
+        "salience": 8.58306884765625e-06
+      },
+      "decisions": {
+        "relation": {
+          "total": 192,
+          "same": 192
+        },
+        "admitted": {
+          "total": 192,
+          "same": 192
+        },
+        "subject": {
+          "total": 192,
+          "same": 192
+        },
+        "value": {
+          "total": 192,
+          "same": 192
+        },
+        "salient": {
+          "total": 192,
+          "same": 192
+        }
+      },
+      "passed": true
+    },
+    "n1_predicate": {
+      "sha256": "14a634ff01c491e9d0ba3116926ff7a920105e75d34c60094a62949bcb01c220",
+      "parameters": 3230681,
+      "max_abs": {
+        "topic": 4.76837158203125e-06,
+        "referent": 5.4836273193359375e-06
+      },
+      "decisions": {
+        "topic": {
+          "total": 192,
+          "same": 192
+        },
+        "referent": {
+          "total": 192,
+          "same": 192
+        },
+        "topic_confident": {
+          "total": 192,
+          "same": 192
+        },
+        "referent_confident": {
+          "total": 192,
+          "same": 192
+        }
+      },
+      "passed": true
+    },
+    "n1_redirect": {
+      "sha256": "b7c87576e47eca1c2581d6cd823ba29fa89c91877919a0dcecf335d1c19b0f3b",
+      "parameters": 3233962,
+      "max_abs": {
+        "topic": 7.68899917602539e-06,
+        "referent": 2.3245811462402344e-06,
+        "form": 4.291534423828125e-06
+      },
+      "decisions": {
+        "topic": {
+          "total": 192,
+          "same": 192
+        },
+        "referent": {
+          "total": 192,
+          "same": 192
+        },
+        "form": {
+          "total": 192,
+          "same": 192
+        },
+        "topic_confident": {
+          "total": 192,
+          "same": 192
+        },
+        "referent_confident": {
+          "total": 192,
+          "same": 192
+        },
+        "form_confident": {
+          "total": 192,
+          "same": 192
+        }
+      },
+      "passed": true
+    },
+    "n1_listening": {
+      "sha256": "d59c3373ed02b86a92739c0e6f87208ded7419a3f9e1dcf28a818cc3e7918e3a",
+      "parameters": 3040154,
+      "max_abs": {
+        "cue": 8.344650268554688e-07,
+        "action": 4.1961669921875e-05,
+        "final": 3.0100345611572266e-06
+      },
+      "decisions": {
+        "cue": {
+          "total": 192,
+          "same": 192
+        },
+        "action": {
+          "total": 576,
+          "same": 576
+        }
+      },
+      "passed": true
+    },
+    "n1_participation": {
+      "sha256": "8e3a74115124c0a00b747e367612802117c094184f51594219c1534c1af74c39",
+      "parameters": 3040154,
+      "max_abs": {
+        "cue": 1.3113021850585938e-06,
+        "action": 5.340576171875e-05,
+        "final": 5.960464477539062e-07
+      },
+      "decisions": {
+        "cue": {
+          "total": 192,
+          "same": 192
+        },
+        "action": {
+          "total": 576,
+          "same": 576
+        }
+      },
+      "passed": true
+    },
+    "n1_focus_dialogue": {
+      "sha256": "37aea3203b8225f4b4dd35f7a5e37e6e93f53536261be3ed74ed03bff9f19a9b",
+      "parameters": 37015,
+      "max_abs": {
+        "style": 8.392333984375e-05,
+        "update": 4.57763671875e-05,
+        "signal": 5.340576171875e-05,
+        "agenda": 2.288818359375e-05
+      },
+      "decisions": {
+        "style": {
+          "total": 2048,
+          "same": 2048
+        },
+        "update": {
+          "total": 2048,
+          "same": 2048
+        },
+        "signal": {
+          "total": 2048,
+          "same": 2048
+        },
+        "agenda": {
+          "total": 2048,
+          "same": 2048
+        },
+        "kept": {
+          "total": 2048,
+          "same": 2048
+        }
+      },
+      "passed": true
+    },
+    "n1_factorial": {
+      "sha256": "27aa7ed65e693d4cdfc0756342f401d43daf2aabf939e436fd4244c9f81a2f5b",
+      "parameters": 68864,
+      "max_abs": {
+        "style": 0.0001373291015625,
+        "update": 6.103515625e-05,
+        "signal": 6.866455078125e-05,
+        "agenda": 2.288818359375e-05
+      },
+      "decisions": {
+        "style": {
+          "total": 2048,
+          "same": 2048
+        },
+        "update": {
+          "total": 2048,
+          "same": 2048
+        },
+        "signal": {
+          "total": 2048,
+          "same": 2048
+        },
+        "agenda": {
+          "total": 2048,
+          "same": 2048
+        },
+        "kept": {
+          "total": 2048,
+          "same": 2048
+        }
+      },
+      "passed": true
+    },
+    "n1_conflicts": {
+      "sha256": "bc93f06b305638438868a6967852181458d15af53ff1490a8a0a2fe4b0d08780",
+      "parameters": 6187,
+      "max_abs": {
+        "trace": 7.62939453125e-05
+      },
+      "decisions": {
+        "cursor": {
+          "total": 512,
+          "same": 512
+        },
+        "paths": {
+          "total": 64,
+          "same": 64
+        }
+      },
+      "passed": true
+    },
+    "n1_spread": {
+      "sha256": "e65685e0a3841a0ed922d79e2505d90133a17ea369e391180c14b4ac1e69fffa",
+      "parameters": 4517,
+      "max_abs": {
+        "edges": 6.103515625e-05
+      },
+      "decisions": {
+        "edge": {
+          "total": 8192,
+          "same": 8192
+        },
+        "effective": {
+          "total": 8192,
+          "same": 8192
+        }
+      },
+      "passed": true
+    },
+    "n1_plastic": {
+      "sha256": "589ae6d8cf420f4b8af36abedfe6777f237b298ec54608a40314957dc7149600",
+      "parameters": 4204,
+      "max_abs": {
+        "1_weight": 0.0,
+        "1_exposure": 0.0,
+        "1_hidden": 5.364418029785156e-07,
+        "1_prediction": 3.814697265625e-06,
+        "1_gate": 2.288818359375e-05,
+        "4_weight": 1.1920928955078125e-07,
+        "4_exposure": 0.0,
+        "4_hidden": 7.152557373046875e-07,
+        "4_prediction": 7.62939453125e-06,
+        "4_gate": 2.288818359375e-05,
+        "11_weight": 1.1920928955078125e-07,
+        "11_exposure": 0.0,
+        "11_hidden": 7.152557373046875e-07,
+        "11_prediction": 7.62939453125e-06,
+        "11_gate": 2.288818359375e-05
+      },
+      "decisions": {
+        "1_argmax": {
+          "total": 2688,
+          "same": 2688
+        },
+        "1_accepted": {
+          "total": 2688,
+          "same": 2688
+        },
+        "4_argmax": {
+          "total": 2688,
+          "same": 2688
+        },
+        "4_accepted": {
+          "total": 2688,
+          "same": 2688
+        },
+        "11_argmax": {
+          "total": 2688,
+          "same": 2688
+        },
+        "11_accepted": {
+          "total": 2688,
+          "same": 2688
+        }
+      },
+      "passed": true,
+      "control": {
+        "streams": 96,
+        "steps": 28,
+        "labels": [
+          1,
+          4,
+          11
+        ],
+        "one_day_accepted": false,
+        "repeat_accepted": false,
+        "multi_day_accepted": true,
+        "changed_from": 1,
+        "changed_to": 2
+      }
+    },
+    "n1_growth_voice": {
+      "sha256": "d1721098e52f2f30bcfbe7a23cd2b3a6a22fe2b51e6c123c5721f88445810361",
+      "parameters": 269925,
+      "max_abs": {
+        "context": 1.9073486328125e-06,
+        "tokens": 0.0,
+        "logits": 1.71661376953125e-05
+      },
+      "decisions": {
+        "utterance": {
+          "total": 380,
+          "same": 380
+        },
+        "characters": {
+          "total": 3940,
+          "same": 3940
+        }
+      },
+      "passed": true
+    },
+    "n1_preference_voice": {
+      "sha256": "ae958c9d060a169b21dae367cc11e4b31ef66094baca8d42159ccd8a6c8ae7b0",
+      "parameters": 386865,
+      "max_abs": {
+        "context": 1.6689300537109375e-06,
+        "tokens": 0.0,
+        "logits": 1.9073486328125e-05
+      },
+      "decisions": {
+        "utterance": {
+          "total": 180,
+          "same": 180
+        },
+        "characters": {
+          "total": 2981,
+          "same": 2981
+        }
+      },
+      "passed": true
+    },
+    "n1_orientation_voice": {
+      "sha256": "7354e151a7fb05ed54e6ed2bf55193642ed21a454ab42ee0f5ca75b6a6b8a347",
+      "parameters": 427348,
+      "max_abs": {
+        "context": 2.86102294921875e-06,
+        "tokens": 0.0,
+        "logits": 2.1457672119140625e-05
+      },
+      "decisions": {
+        "utterance": {
+          "total": 560,
+          "same": 560
+        },
+        "characters": {
+          "total": 10610,
+          "same": 10610
+        }
+      },
+      "passed": true
+    },
+    "n1_intention_voice": {
+      "sha256": "2c338f3dccae2959605d1d2c3ad7548617f6f7c9b46cc0a43b604101ffaea981",
+      "parameters": 440195,
+      "max_abs": {
+        "context": 1.9073486328125e-06,
+        "tokens": 0.0,
+        "logits": 1.71661376953125e-05
+      },
+      "decisions": {
+        "utterance": {
+          "total": 380,
+          "same": 380
+        },
+        "characters": {
+          "total": 7508,
+          "same": 7508
+        }
+      },
+      "passed": true
+    }
+  },
+  "passed": true
+}

@@ -141,6 +141,9 @@ if __name__ == "__main__":
             "n1_interval",
             "n1_handoff",
             "n1_dialogic",
+            "n1_attendance",
+            "n1_listening",
+            "n1_participation",
         ),
         default="n1_exchange",
     )

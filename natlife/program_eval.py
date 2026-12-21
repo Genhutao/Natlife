@@ -29,6 +29,8 @@ def audit(name, seed=1729, review=False):
         "n1_delta",
         "n1_phases",
         "n1_variety",
+        "n1_linked",
+        "n1_duplex",
     }:
         from .compositional_code import load_contextual
 
@@ -67,6 +69,8 @@ def audit(name, seed=1729, review=False):
         complexity_checked=False,
         pyodide=json.loads((wasm_judge.ASSETS / "package.json").read_text(encoding="utf8"))["version"],
     )
+    if name == "n1_duplex":
+        evaluation.update(decoding="inverse_reader", width=model.width)
     if review:
         evaluation.update(decoding="neural_review", width=12, review_sha256=metadata["sha256"])
     if evaluation["pyodide"] != "0.27.7":
@@ -104,7 +108,7 @@ def audit(name, seed=1729, review=False):
             browser.close()
     out = ROOT / "results" / ("program_" + ("n1_review" if review else name) + ".json")
     out.write_text(json.dumps(evaluation, ensure_ascii=False, indent=2), encoding="utf8")
-    if not review and name in ("n1_delta", "n1_phases", "n1_variety"):
+    if not review and name in ("n1_delta", "n1_phases", "n1_variety", "n1_linked", "n1_duplex"):
         from .program_provenance import inspect
 
         inspect(name)
@@ -126,6 +130,8 @@ if __name__ == "__main__":
             "n1_delta",
             "n1_phases",
             "n1_variety",
+            "n1_linked",
+            "n1_duplex",
         ),
     )
     parser.add_argument("--review", action="store_true")

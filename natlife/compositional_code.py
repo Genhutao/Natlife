@@ -94,6 +94,10 @@ def warm_start(base, words, model_class=ContextualProgram):
 
 def load_contextual(path):
     data = torch.load(path, weights_only=True, map_location="cpu")
+    if data.get("architecture") == "duplex-v1":
+        from .duplex_review import Duplex
+
+        return Duplex.restore(data)
     cls = ContextualProgram
     if data.get("architecture") == "planning-v1":
         from .plan_program import PlanningProgram
@@ -107,6 +111,10 @@ def load_contextual(path):
         from .variety_program import VarietyProgram
 
         cls = VarietyProgram
+    if data.get("architecture") == "linked-v1":
+        from .variety_program import LinkedProgram
+
+        cls = LinkedProgram
     model = cls(data["words"], NatlifeConfig(**data["config"]), data["hidden"])
     model.load_state_dict(data["model"])
     return model.eval()

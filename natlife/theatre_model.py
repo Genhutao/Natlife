@@ -66,12 +66,13 @@ class Theatre:
         from .neural_dialogue import restore
 
         perspective = None
-        shared = name == "n1_shared"
-        if name in ("n1_viewpoint", "n1_nuance", "n1_discourse", "n1_shared"):
+        recipient=name=="n1_recipient"
+        shared = recipient or name == "n1_shared"
+        if name in ("n1_viewpoint", "n1_nuance", "n1_discourse", "n1_shared","n1_recipient"):
             from .viewpoint import PointOfView
 
             perspective = PointOfView.load("n1_discourse" if shared else name)
-            name = "n1_props"
+            name = "n1_recipient" if recipient else "n1_props"
         s = restore(name)
         a = restore("n1_actor")
         if s["scenes"] != a["scenes"] or a["roles"] != ROLES or s["directions"] != DIRECTIONS:

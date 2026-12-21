@@ -32,7 +32,7 @@ def more_lessons():
         yield from course.samples()
 
 
-def prepare():
+def prepare(*, linked=False):
     from .phase_train import preparations
 
     replay, added, matched, extra = preparations()
@@ -49,6 +49,12 @@ def prepare():
     if len({q for q, p, f in extra}) != len(extra):
         raise ValueError("non-unique question")
     replay = [(q, p, f) for q, p, f in replay if p not in withheld]
+    if linked:
+        # The v1 provenance audit found a second repeated reference in this family.
+        excluded = {p for _, p, f in extra if f == "technique_mirror_tail"}
+        if len(excluded) != 1 or excluded & {p for _, p, _ in replay}:
+            raise ValueError("unverified transfer exclusion")
+        extra = [row for row in extra if row[1] not in excluded]
     return replay, added, matched, extra
 
 

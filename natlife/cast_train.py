@@ -115,7 +115,10 @@ def sample(rng, materials):
     return p, cue, word
 
 
-def train(steps=7200, threads=3, props=False):
+def train(steps=7200, threads=3, props=False, recipient=False):
+    if recipient:
+        props = True
+        from .stage_lessons import event
     seed = 180713
     torch.set_num_threads(threads)
     torch.manual_seed(seed)
@@ -127,6 +130,9 @@ def train(steps=7200, threads=3, props=False):
 
         extra = (*extra, *ALIAS)
     parent = ROOT / "adapters" / ("n1_cast.pt" if props else "n1_perform.pt")
+    if recipient:
+        checkpoint = "n1_recipient"
+        parent = ROOT / "adapters/n1_props.pt"
     base = torch.load(parent, map_location="cpu", weights_only=True)
     assert base["scenes"] == data.SCENES
     encoder = SceneEncoder((*data.SCENES, *extra))
@@ -139,7 +145,11 @@ def train(steps=7200, threads=3, props=False):
                 current[key][: len(v)].copy_(v)
             else:
                 raise ValueError(key)
-    opt = torch.optim.AdamW(encoder.parameters(), lr=0.00038 if props else 0.00048, weight_decay=0.012)
+    opt = torch.optim.AdamW(
+        encoder.parameters(),
+        lr=0.00026 if recipient else 0.00038 if props else 0.00048,
+        weight_decay=0.012,
+    )
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps, 0.000055)
     materials = exercises()
     report = dict(
@@ -161,11 +171,18 @@ def train(steps=7200, threads=3, props=False):
     )
     if props:
         report["sources"]["prop_curriculum.py"] = digest(ROOT / "prop_curriculum.py")
+    if recipient:
+        for course in ("stage_lessons", "exchange_lessons", "everyday_lessons", "felt_lessons"):
+            report["sources"][course + ".py"] = digest(ROOT / (course + ".py"))
     records = Counter()
     start = time.monotonic()
     for i in range(1, steps + 1):
         rows = [
-            vary(rng, materials) if props and rng.random() < 0.42 else sample(rng, materials)
+            event(rng)
+            if recipient and rng.random() < 0.42
+            else vary(rng, materials)
+            if props and rng.random() < 0.42
+            else sample(rng, materials)
             for j in range(40)
         ]
         ids, lengths = batch_text([x[0] for x in rows])
@@ -236,4 +253,5 @@ if __name__ == "__main__":
     p.add_argument("--steps", type=int, default=7200)
     p.add_argument("--threads", type=int, default=3)
     p.add_argument("--props", action="store_true")
+    p.add_argument("--recipient", action="store_true")
     train(**vars(p.parse_args()))

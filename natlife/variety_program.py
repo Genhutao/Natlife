@@ -34,6 +34,8 @@ class Relate(nn.Module):
 
 
 class VarietyProgram(PhaseProgram):
+    """Preserve the exact v1 checkpoint behavior. Its extra modules were bypassed in read_parts."""
+
     def __init__(self, words, config, hidden):
         super().__init__(words, config, hidden)
         d = hidden
@@ -48,6 +50,15 @@ class VarietyProgram(PhaseProgram):
         nn.init.zeros_(self.context[-1].weight)
         nn.init.zeros_(self.context[-1].bias)
 
+    def checkpoint(self):
+        return dict(super().checkpoint(), architecture="variety-v1")
+
+
+class LinkedProgram(VarietyProgram):
+    """Train the bidirectional path and program presence together with the lexical writer."""
+
+    learn_presence = True
+
     def planning(self, ids, lengths):
         (z, k, v, valid), aux, sketch = super().planning(ids, lengths)
         x = v
@@ -60,7 +71,7 @@ class VarietyProgram(PhaseProgram):
         return (z + correction, k + dk, v + dv, valid), aux, sketch
 
     def checkpoint(self):
-        return dict(super().checkpoint(), architecture="variety-v1")
+        return dict(super().checkpoint(), architecture="linked-v1")
 
 
 def alignment(features):

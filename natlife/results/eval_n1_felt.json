@@ -1,0 +1,605 @@
+{
+  "name": "n1_felt",
+  "weights": "da1d1ab2d03d6b8a14a91adc574df14653c3588fba62634a60b2bfdcbebb4d4e",
+  "probes": "6f7ce109c6ca9f8347a08b60f3ad8a6ade380170c86f9fd71a2f5d96ecc8562e",
+  "torch": "2.15.0+cpu",
+  "full": {
+    "total": 96,
+    "mood": 82,
+    "intent": 86,
+    "owner": 79,
+    "joint": 68
+  },
+  "future": {
+    "total": 96,
+    "mood": 78,
+    "intent": 80,
+    "owner": 75,
+    "joint": 60
+  },
+  "focus": {
+    "total": 96,
+    "mood": 58,
+    "intent": 71,
+    "owner": 63,
+    "joint": 39
+  },
+  "mix": {
+    "total": 96,
+    "mood": 80,
+    "intent": 84,
+    "owner": 75,
+    "joint": 63
+  },
+  "categories": {
+    "self_report": {
+      "total": 12,
+      "mood": 11,
+      "intent": 12,
+      "owner": 12,
+      "joint": 11
+    },
+    "denial": {
+      "total": 8,
+      "mood": 6,
+      "intent": 4,
+      "owner": 6,
+      "joint": 4
+    },
+    "reversal": {
+      "total": 12,
+      "mood": 11,
+      "intent": 12,
+      "owner": 12,
+      "joint": 11
+    },
+    "reported": {
+      "total": 9,
+      "mood": 4,
+      "intent": 9,
+      "owner": 1,
+      "joint": 1
+    },
+    "fiction": {
+      "total": 9,
+      "mood": 8,
+      "intent": 9,
+      "owner": 5,
+      "joint": 5
+    },
+    "mixed": {
+      "total": 18,
+      "mood": 15,
+      "intent": 15,
+      "owner": 16,
+      "joint": 12
+    },
+    "intimacy": {
+      "total": 9,
+      "mood": 9,
+      "intent": 9,
+      "owner": 9,
+      "joint": 9
+    },
+    "followup": {
+      "total": 10,
+      "mood": 10,
+      "intent": 7,
+      "owner": 10,
+      "joint": 7
+    },
+    "ordinary": {
+      "total": 9,
+      "mood": 8,
+      "intent": 9,
+      "owner": 8,
+      "joint": 8
+    }
+  },
+  "mistakes": [
+    {
+      "key": "self_report_01",
+      "expected": [
+        "happy",
+        "plain",
+        "self"
+      ],
+      "prediction": [
+        "lonely",
+        "plain",
+        "self"
+      ],
+      "confidence": [
+        0.8804,
+        0.9495,
+        0.98
+      ]
+    },
+    {
+      "key": "denial_01",
+      "expected": [
+        "neutral",
+        "deny",
+        "unknown"
+      ],
+      "prediction": [
+        "angry",
+        "plain",
+        "self"
+      ],
+      "confidence": [
+        0.8045,
+        0.9824,
+        0.9773
+      ]
+    },
+    {
+      "key": "denial_02",
+      "expected": [
+        "neutral",
+        "deny",
+        "unknown"
+      ],
+      "prediction": [
+        "neutral",
+        "plain",
+        "unknown"
+      ],
+      "confidence": [
+        0.9751,
+        0.9555,
+        0.9726
+      ]
+    },
+    {
+      "key": "denial_03",
+      "expected": [
+        "neutral",
+        "deny",
+        "unknown"
+      ],
+      "prediction": [
+        "happy",
+        "plain",
+        "self"
+      ],
+      "confidence": [
+        0.9717,
+        0.9767,
+        0.9729
+      ]
+    },
+    {
+      "key": "denial_08",
+      "expected": [
+        "neutral",
+        "deny",
+        "unknown"
+      ],
+      "prediction": [
+        "neutral",
+        "plain",
+        "unknown"
+      ],
+      "confidence": [
+        0.9814,
+        0.98,
+        0.9833
+      ]
+    },
+    {
+      "key": "reversal_11",
+      "expected": [
+        "relieved",
+        "plain",
+        "self"
+      ],
+      "prediction": [
+        "anxious",
+        "plain",
+        "self"
+      ],
+      "confidence": [
+        0.9019,
+        0.9795,
+        0.9846
+      ]
+    },
+    {
+      "key": "reported_01",
+      "expected": [
+        "neutral",
+        "plain",
+        "other"
+      ],
+      "prediction": [
+        "neutral",
+        "plain",
+        "self"
+      ],
+      "confidence": [
+        0.5447,
+        0.9792,
+        0.7461
+      ]
+    },
+    {
+      "key": "reported_02",
+      "expected": [
+        "neutral",
+        "plain",
+        "other"
+      ],
+      "prediction": [
+        "relieved",
+        "plain",
+        "self"
+      ],
+      "confidence": [
+        0.2686,
+        0.9818,
+        0.9508
+      ]
+    },
+    {
+      "key": "reported_03",
+      "expected": [
+        "neutral",
+        "plain",
+        "other"
+      ],
+      "prediction": [
+        "angry",
+        "plain",
+        "self"
+      ],
+      "confidence": [
+        0.9815,
+        0.9791,
+        0.9801
+      ]
+    },
+    {
+      "key": "reported_04",
+      "expected": [
+        "neutral",
+        "plain",
+        "other"
+      ],
+      "prediction": [
+        "relieved",
+        "plain",
+        "self"
+      ],
+      "confidence": [
+        0.9834,
+        0.9785,
+        0.9844
+      ]
+    },
+    {
+      "key": "reported_05",
+      "expected": [
+        "neutral",
+        "plain",
+        "other"
+      ],
+      "prediction": [
+        "neutral",
+        "plain",
+        "unknown"
+      ],
+      "confidence": [
+        0.9743,
+        0.9792,
+        0.9606
+      ]
+    },
+    {
+      "key": "reported_07",
+      "expected": [
+        "neutral",
+        "plain",
+        "other"
+      ],
+      "prediction": [
+        "neutral",
+        "plain",
+        "fiction"
+      ],
+      "confidence": [
+        0.9768,
+        0.9807,
+        0.9815
+      ]
+    },
+    {
+      "key": "reported_08",
+      "expected": [
+        "neutral",
+        "plain",
+        "other"
+      ],
+      "prediction": [
+        "sad",
+        "plain",
+        "self"
+      ],
+      "confidence": [
+        0.9751,
+        0.9789,
+        0.9724
+      ]
+    },
+    {
+      "key": "reported_09",
+      "expected": [
+        "neutral",
+        "plain",
+        "other"
+      ],
+      "prediction": [
+        "angry",
+        "plain",
+        "self"
+      ],
+      "confidence": [
+        0.9854,
+        0.9798,
+        0.9851
+      ]
+    },
+    {
+      "key": "fiction_01",
+      "expected": [
+        "neutral",
+        "plain",
+        "fiction"
+      ],
+      "prediction": [
+        "neutral",
+        "plain",
+        "self"
+      ],
+      "confidence": [
+        0.6585,
+        0.9789,
+        0.6744
+      ]
+    },
+    {
+      "key": "fiction_03",
+      "expected": [
+        "neutral",
+        "plain",
+        "fiction"
+      ],
+      "prediction": [
+        "happy",
+        "plain",
+        "self"
+      ],
+      "confidence": [
+        0.9857,
+        0.9793,
+        0.9831
+      ]
+    },
+    {
+      "key": "fiction_05",
+      "expected": [
+        "neutral",
+        "plain",
+        "fiction"
+      ],
+      "prediction": [
+        "neutral",
+        "plain",
+        "unknown"
+      ],
+      "confidence": [
+        0.9808,
+        0.98,
+        0.9843
+      ]
+    },
+    {
+      "key": "fiction_06",
+      "expected": [
+        "neutral",
+        "plain",
+        "fiction"
+      ],
+      "prediction": [
+        "neutral",
+        "plain",
+        "unknown"
+      ],
+      "confidence": [
+        0.9808,
+        0.9805,
+        0.9823
+      ]
+    },
+    {
+      "key": "mixed_05",
+      "expected": [
+        "sad",
+        "silence",
+        "self"
+      ],
+      "prediction": [
+        "lonely",
+        "silence",
+        "self"
+      ],
+      "confidence": [
+        0.6209,
+        0.9778,
+        0.6957
+      ]
+    },
+    {
+      "key": "mixed_06",
+      "expected": [
+        "sad",
+        "companion",
+        "self"
+      ],
+      "prediction": [
+        "neutral",
+        "companion",
+        "other"
+      ],
+      "confidence": [
+        0.9757,
+        0.9589,
+        0.9006
+      ]
+    },
+    {
+      "key": "mixed_07",
+      "expected": [
+        "angry",
+        "advice",
+        "self"
+      ],
+      "prediction": [
+        "angry",
+        "affection",
+        "self"
+      ],
+      "confidence": [
+        0.9658,
+        0.3308,
+        0.9801
+      ]
+    },
+    {
+      "key": "mixed_08",
+      "expected": [
+        "angry",
+        "silence",
+        "self"
+      ],
+      "prediction": [
+        "neutral",
+        "silence",
+        "unknown"
+      ],
+      "confidence": [
+        0.9814,
+        0.9642,
+        0.9856
+      ]
+    },
+    {
+      "key": "mixed_12",
+      "expected": [
+        "anxious",
+        "silence",
+        "self"
+      ],
+      "prediction": [
+        "anxious",
+        "plain",
+        "self"
+      ],
+      "confidence": [
+        0.9795,
+        0.967,
+        0.9827
+      ]
+    },
+    {
+      "key": "mixed_15",
+      "expected": [
+        "happy",
+        "advice",
+        "self"
+      ],
+      "prediction": [
+        "happy",
+        "plain",
+        "self"
+      ],
+      "confidence": [
+        0.8927,
+        0.9774,
+        0.9453
+      ]
+    },
+    {
+      "key": "followup_04",
+      "expected": [
+        "neutral",
+        "understand",
+        "unknown"
+      ],
+      "prediction": [
+        "neutral",
+        "plain",
+        "unknown"
+      ],
+      "confidence": [
+        0.9826,
+        0.8716,
+        0.9836
+      ]
+    },
+    {
+      "key": "followup_07",
+      "expected": [
+        "neutral",
+        "correct",
+        "unknown"
+      ],
+      "prediction": [
+        "neutral",
+        "plain",
+        "unknown"
+      ],
+      "confidence": [
+        0.9801,
+        0.9797,
+        0.9754
+      ]
+    },
+    {
+      "key": "followup_08",
+      "expected": [
+        "neutral",
+        "correct",
+        "unknown"
+      ],
+      "prediction": [
+        "neutral",
+        "plain",
+        "unknown"
+      ],
+      "confidence": [
+        0.98,
+        0.9793,
+        0.9843
+      ]
+    },
+    {
+      "key": "ordinary_04",
+      "expected": [
+        "neutral",
+        "plain",
+        "unknown"
+      ],
+      "prediction": [
+        "happy",
+        "plain",
+        "self"
+      ],
+      "confidence": [
+        0.6721,
+        0.978,
+        0.9062
+      ]
+    }
+  ]
+}
