@@ -314,6 +314,7 @@ function receive(r){
    if(initiative){
     txt('automatic','允许主动发言');txt('hint','N1 自己决定何时接着说。关闭后暂停后台活动，你仍可手动推进一步。');
     txt('tick','手动推进一步');txt('note','本机对话。设备只在模拟环境中运行。刷新、断线或 30 分钟无操作会结束会话。');
+    if(r.turn_taking)txt('hint','N1 可以主动接话，也可以等你说完。关闭开关会暂停后台活动。');
     $('world').hidden=false;$('exercise').replaceChildren(...Object.entries(r.exercises).map(([k,v])=>new Option(v,k)));
    }
    options=r.options;
@@ -359,6 +360,9 @@ function showState(r){
  if(r.activity){
   const delivery=r.voluntary?'主动发言':r.outgoing?'已回应':'暂不发言';
   txt('headline',modes[r.activity]+' · '+delivery);
+  if((r.floor==='quiet'||r.floor==='defer')&&!r.tick)txt('headline',r.timing_cue==='mute'?'已听到 · 保持安静':'正在听 · 等你说完');
+  if(r.resumed)txt('headline','接着第 '+r.resumed+' 轮回应');
+  if(r.linked&&r.reader?.stored)txt('basis','线索回忆 · '+ref+' · 已读 '+r.reader.stored+' 条记录');
   if(r.device){
    const d=r.device,who=d.owner==='other'?'其他人':d.owner==='self'?'N1':'操作人待定';
    const info=[d.device,deviceAction[d.action],deviceStatus[d.status],who];

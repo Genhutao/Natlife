@@ -70,8 +70,18 @@ def infer(c, text, day):
 
 
 def create_app(
-    port=PORT, version="n1_resonance", delay=18.0, next_delay=9.0, associative=False, proactive=False
+    port=PORT,
+    version="n1_resonance",
+    delay=18.0,
+    next_delay=9.0,
+    associative=False,
+    proactive=False,
+    turn_taking=False,
+    floor_name="n1_dialogic",
+    facts=None,
 ):
+    if (turn_taking or facts) and not proactive:
+        raise ValueError("turn-taking and fact reading require proactive dialogue")
     authority = f"{HOST}:{port}"
 
     @asynccontextmanager
@@ -85,6 +95,14 @@ def create_app(
             from .initiative_runtime import InitiativeSystem
 
             app.state.network = InitiativeSystem.load(app.state.network, devices=True)
+            if turn_taking:
+                from .turntaking import load_floor
+
+                app.state.network.floor = load_floor(floor_name)
+            if facts:
+                from .fact_model import load_facts
+
+                app.state.network.reader = load_facts(facts)
         app.state.lock = asyncio.Lock()
         app.state.connections = 0
         yield
@@ -172,6 +190,8 @@ def create_app(
                     version=version,
                     associative=associative,
                     proactive=proactive,
+                    turn_taking=turn_taking,
+                    facts=facts,
                     exercises=exercises,
                     auto=auto,
                     day=str(day),
@@ -232,7 +252,7 @@ def create_app(
                         continue
                     c.simulation = DeviceEpisode(item.exercise) if item.action == "exercise" else None
                     c.latest = c.undo = None
-                    c.drive = c.preview = None
+                    c.clear_plan()
                     deadline = time.monotonic() + min(delay, 1.0) if auto and c.simulation else None
                     await ws.send_json(
                         dict(type="exercise", case=item.exercise, active=c.simulation is not None)
@@ -272,6 +292,8 @@ def create_app(
                         await ws.send_json(dict(type="error", message="日期超出可用范围。"))
                         continue
                     day += timedelta(days=item.days)
+                    if proactive:
+                        c.clear_plan(new_day=True)
                     c.latest = c.undo = None
                     deadline = None
                     await ws.send_json(dict(type="day", day=str(day), days=item.days))
@@ -317,6 +339,13 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=PORT)
     parser.add_argument("--associative", action="store_true")
     parser.add_argument("--proactive", action="store_true")
+    parser.add_argument("--turn-taking", action="store_true")
+    parser.add_argument(
+        "--floor-name",
+        choices=("n1_turns", "n1_interval", "n1_handoff", "n1_dialogic"),
+        default="n1_dialogic",
+    )
+    parser.add_argument("--facts", choices=("n1_facts", "n1_cues"))
     parser.add_argument(
         "--version",
         choices=[
@@ -333,7 +362,15 @@ if __name__ == "__main__":
     args = parser.parse_args()
     torch.set_num_threads(2)
     uvicorn.run(
-        create_app(args.port, args.version, associative=args.associative, proactive=args.proactive),
+        create_app(
+            args.port,
+            args.version,
+            associative=args.associative,
+            proactive=args.proactive,
+            turn_taking=args.turn_taking,
+            floor_name=args.floor_name,
+            facts=args.facts,
+        ),
         host=HOST,
         port=args.port,
         access_log=False,

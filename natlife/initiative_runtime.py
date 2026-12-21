@@ -35,6 +35,8 @@ class InitiativeSystem:
     decoder: object
     agency: object = None
     version: str = "n1_timing"
+    floor: object = None
+    reader: object = None
 
     @classmethod
     def load(cls, base, devices=False, version="n1_timing"):
@@ -93,6 +95,25 @@ class InitiatedConversation(Conversation):
         self.gauges = GaugeMemory()
         self.pending_voice = None
         self.preview = None
+        self.floor_state = None
+        self.floor_action = "pass"
+        self.floor_cue = "ordinary"
+        self.delayed = None
+        self.suspended = None
+        self.story_source = None
+        self.drive_source = None
+        self.book = None
+        if system.reader is not None:
+            from .fact_session import Book
+
+            self.book = Book()
+
+    def clear_plan(self, *, new_day=False):
+        self.drive = self.preview = self.suspended = self.drive_source = self.story_source = None
+        if new_day:
+            self.delayed = self.floor_state = None
+            self.floor_action = "pass"
+            self.floor_cue = "ordinary"
 
     def _vocalize(self, style, role, mood, choice, entity, event):
         # Defer decoding until the send decision. Silent steps do not draft a message.
@@ -138,20 +159,47 @@ class InitiatedConversation(Conversation):
     def step(self, text, day, *, ablate="", variant=None):
         special = "plain"
         contribution = None
+        if self.system.floor is not None:
+            self.floor_cue, self.floor_action, self.floor_state = self.system.floor.sense(
+                text, self.floor_state
+            )
+        finding = None
+        if self.book is not None and text is not None:
+            finding = self.book.recall(self.system.reader, text, day)
         if text is not None:
             special, contribution = self.system.perceive(text)
+            if self.floor_action == "listen" or self.floor_cue == "release":
+                # A learned request to hear the speaker can disagree with the invitation sensor.
+                # Pass the cue through the existing intent interface, before user corrections.
+                signal = "listen" if self.floor_action == "listen" else "other"
+                labels = torch.zeros(1, len(SIGNALS))
+                labels[0, SIGNALS.index(signal)] = 1
+                contribution = (torch.zeros(1, 1), labels)
+                special = "plain"
         output = super().step(text, day, ablate=ablate, variant=variant, contribution=contribution)
         act = output["signal"]
         if special != "plain" and act == ALIGNED[EXTRA.index(special) - 1]:
             act = special
-        return self.express(output, act, day)
+        if finding is not None:
+            self.book = self.book.add(self.system.reader, text, day, self.turn)
+            output["reader"] = dict(
+                kind=finding.kind,
+                certainty=round(finding.score(), 5),
+                stored=len(self.book.notes),
+                bytes=sum(n.size for n in self.book.notes),
+            )
+        return self.express(output, act, day, finding=finding)
 
     @torch.inference_mode()
     def correct(self, turn, intent):
         edited, row = super().correct(turn, intent)
+        edited.book = self.book
+        edited.floor_action = "pass"
+        edited.delayed = None
+        edited.suspended = None
         return edited, edited.express(row, intent, self.latest[-1])
 
-    def express(self, out, act, day):
+    def express(self, out, act, day, *, finding=None):
         work = "none"
         work_mode = "wait"
         device = None
@@ -168,10 +216,54 @@ class InitiatedConversation(Conversation):
             out["device"] = event
             if event["finished"]:
                 self.simulation = None
+        deferred_turn = None
+        resume = None
+        if self.system.floor is not None and act != "idle":
+            if self.floor_action == "quiet" and self.suspended is None and self.drive is not None:
+                self.suspended = (self.drive, self.drive_source or self.turn - 1)
+            elif self.floor_cue == "release" and self.suspended is not None and self.delayed is None:
+                resume = self.suspended
+            if self.floor_action != "quiet":
+                self.suspended = None
+            if self.floor_action == "defer":
+                # Preserve a vocalization state rather than a second copy of the input.
+                fields = {
+                    k: out[k]
+                    for k in (
+                        "text",
+                        "ended",
+                        "style",
+                        "source",
+                        "sources",
+                        "channel",
+                        "track",
+                        "mood",
+                        "role",
+                        "move",
+                        "linked",
+                        "match",
+                    )
+                }
+                self.delayed = (self.turn, act, self.pending_voice, fields, finding)
+            elif self.floor_action == "resume" and self.delayed is not None:
+                deferred_turn, act, self.pending_voice, fields, finding = self.delayed
+                out.update(fields)
+                out["resumed"] = deferred_turn
+                self.delayed = None
+            elif self.floor_action != "quiet":
+                self.delayed = None
         present = self.cue is not None or self.concepts.state is not None
         x = features(act, out["mood"], out["role"], present, work, work_mode, self.open)
         reuse = self.preview is not None and act == "idle" and x == self.preview[0]
         result = self.preview[1] if reuse else self.system.controller(torch.tensor([[x]]), self.drive)
+        if resume is not None and event is None:
+            prior, origin = resume
+            continuation = features("idle", out["mood"], out["role"], present, "none", "wait", True)
+            candidate = self.system.controller(torch.tensor([[continuation]]), prior)
+            if MODES[int(candidate.mode.argmax())] != "wait":
+                result = candidate
+                deferred_turn = origin
+                out["resumed"] = origin
         self.preview = None
         pending = self.pending_voice
         self.pending_voice = None
@@ -179,16 +271,27 @@ class InitiatedConversation(Conversation):
         mode = MODES[int(result.mode.argmax())]
         pace = PACE[int(result.pace.argmax())]
         speech = SAY[int(result.say.argmax())]
+        if self.system.floor is not None:
+            out.update(floor=self.floor_action, timing_cue=self.floor_cue)
+            if self.floor_action in ("quiet", "defer"):
+                speech = "quiet"
+                if event is None:
+                    pace = "rest"
+                    mode = "wait"
         if act != "idle":
+            self.drive_source = deferred_turn or self.turn
             self.open = act not in ("silence", "listen", "pause", "bye")
         self.sequence += 1
         variant = (self.sequence - 1) % VARIANTS
         # Keep a single realization across a story; a silent thought does not consume one.
         if speech == "spark":
+            self.story_source = deferred_turn or self.turn
             self.story_variant = (self.story_variant + 1) % VARIANTS
         if speech in ("spark", "story", "twist"):
             variant = max(0, self.story_variant)
-        source = self.turn
+        source = deferred_turn or self.turn
+        if speech in ("story", "twist") and self.story_source:
+            source = self.story_source
         entity = entity_tensor(None)
         track = "focus"
         if speech in ("recall", "memory_question"):
@@ -215,7 +318,21 @@ class InitiatedConversation(Conversation):
             message, out["overlap_us"] = self._parallel(speak, expected)
             return message
 
-        if speech == "reply" and act != "idle" and pending is not None:
+        if finding and finding.words and finding.score() >= 0.70 and speech != "quiet":
+            # Pointer outputs contain only source spans, no synthesized evidence.
+            refs = list(dict.fromkeys(finding.sources))
+            out.update(
+                text="、".join(finding.words),
+                ended=True,
+                channel="concept",
+                style="recall",
+                track="episode",
+                source=refs[0],
+                sources=refs,
+                linked=True,
+                match=round(finding.score(), 5),
+            )
+        elif speech == "reply" and act != "idle" and pending is not None:
             out["text"], out["ended"] = render(lambda: Conversation._vocalize(self, *pending))
         elif speech == "quiet" or (act == "idle" and speech == "reply"):
             out.update(text="", ended=True, channel="quiet", style="quiet", source=None, sources=[])
@@ -235,6 +352,8 @@ class InitiatedConversation(Conversation):
                 source=source,
                 sources=refs,
             )
+        if deferred_turn and out.get("text") and not out.get("linked"):
+            out.update(source=deferred_turn, sources=[deferred_turn])
         if event is not None and not self.open:
             out.update(text="", channel="quiet", style="quiet", source=None, sources=[])
         out.update(
@@ -244,7 +363,9 @@ class InitiatedConversation(Conversation):
             thought_step=self.sequence,
             outgoing=bool(out["text"]),
             intention=act,
-            delivery=round(float(1 - result.say.softmax(-1)[0, 0, 0]), 4),
+            delivery=0.0
+            if self.floor_action in ("defer", "quiet")
+            else round(float(1 - result.say.softmax(-1)[0, 0, 0]), 4),
             pending_work=self.simulation is not None,
         )
         return out
