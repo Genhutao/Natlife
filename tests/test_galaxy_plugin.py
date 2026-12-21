@@ -782,25 +782,105 @@ class TestHealthConfigState:
         assert counts["prompt_versions"] == client.get("/api/prompts", params={"limit": 100})["count"]
         assert counts["local_jobs"] == client.get("/api/local/jobs", params={"limit": 100})["count"]
 
-    def test_cors_is_open_and_preflight_allows_auth_header(self, server: GalaxyServer):
+    def test_cors_defaults_to_same_origin_only_and_host_allowlist(self, server: GalaxyServer):
         client = server.client
-        response = client.get_response("/api/state")
-        headers = {k.lower(): v for k, v in response.headers.items()}
-        assert headers.get("access-control-allow-origin") == "*"
+
+        def lower_headers(resp):
+            return {k.lower(): v for k, v in resp.headers.items()}
+
+        # No Origin: no CORS header is emitted (same-origin UI needs none).
+        plain = lower_headers(client.get_response("/api/state"))
+        assert "access-control-allow-origin" not in plain
+
+        # Cross-origin request from another localhost page is rejected by default
+        # too (CORS is same-origin only; loopback is NOT a trust boundary).
+        local = client.get_response("/api/state", headers={"Origin": "http://127.0.0.1:61421"})
+        lh = lower_headers(local)
+        assert "access-control-allow-origin" not in lh
+        assert local.status == 403, local.text[:200]
+        assert local.json.get("code") == "origin_forbidden"
+
+        # External web page origin is rejected outright (no CORS grant + 403), for
+        # reads and writes; it can neither read responses nor trigger side effects.
+        evil = client.get_response("/api/state", headers={"Origin": "https://evil.example"})
+        eh = lower_headers(evil)
+        assert "access-control-allow-origin" not in eh
+        assert evil.status == 403, evil.text[:200]
+        assert evil.json.get("code") == "origin_forbidden"
+
+        # Same-origin browser requests are allowed without any CORS header (the
+        # standalone UI posts from its own origin).
+        same = client.get_response("/api/state", headers={"Origin": f"http://127.0.0.1:{server.port}"})
+        assert same.status == 200, same.text[:200]
+        assert "access-control-allow-origin" not in lower_headers(same)
+
+        # Preflight from a cross-origin loopback page: rejected (403, no ACAO).
         preflight = client.request("OPTIONS", "/api/state", headers={
             "Origin": "http://localhost:5173",
             "Access-Control-Request-Method": "POST",
-            "Access-Control-Request-Headers": "content-type,x-galaxy-key",
+            "Access-Control-Request-Headers": "content-type,x-galaxy-key,x-galaxy-admin",
         })
-        assert preflight.status in (200, 204), (
-            f"CORS preflight failed: HTTP {preflight.status} body={preflight.text[:300]}"
-        )
-        ph = {k.lower(): v for k, v in preflight.headers.items()}
-        assert ph.get("access-control-allow-origin") == "*"
-        allow_headers = ph.get("access-control-allow-headers", "").lower()
-        assert allow_headers == "*" or "x-galaxy-key" in allow_headers
-        allow_methods = ph.get("access-control-allow-methods", "").upper()
-        assert allow_methods == "*" or "POST" in allow_methods
+        assert preflight.status == 403
+        assert "access-control-allow-origin" not in lower_headers(preflight)
+
+        # Preflight from an external origin: rejected (403, no ACAO).
+        evil_pre = client.request("OPTIONS", "/api/state", headers={
+            "Origin": "https://evil.example",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type",
+        })
+        assert evil_pre.status == 403
+        assert "access-control-allow-origin" not in lower_headers(evil_pre)
+
+        # CSRF: a cross-origin "simple" POST (text/plain, no preflight) is rejected
+        # before the handler runs and must not create a thread/turn.
+        events_before = client.get("/api/state")["counts"]["events"]
+        threads_before = client.get("/api/state")["counts"]["threads"]
+        evil_post = client.request("POST", "/api/ingress/web", data='{"text":"evil injection"}', headers={
+            "Origin": "https://evil.example", "Content-Type": "text/plain",
+        })
+        assert evil_post.status == 403, evil_post.text[:200]
+        assert evil_post.json.get("code") == "origin_forbidden"
+        # Even without an Origin header, non-JSON bodies are refused (no JSON-looking
+        # text/plain/form body can trigger a turn).
+        plain_post = client.request("POST", "/api/ingress/web", data='{"text":"evil injection"}', headers={
+            "Content-Type": "text/plain",
+        })
+        assert plain_post.status == 415, plain_post.text[:200]
+        assert plain_post.json.get("code") == "unsupported_media_type"
+        form_post = client.request("POST", "/api/ingress/web", data='text=%7B%22text%22%3A%22evil%22%7D', headers={
+            "Content-Type": "application/x-www-form-urlencoded",
+        })
+        assert form_post.status == 415
+        after_state = client.get("/api/state")
+        assert after_state["counts"]["events"] == events_before
+        assert after_state["counts"]["threads"] == threads_before
+        # Same-origin JSON POST (standalone UI) is accepted; a cross-origin loopback
+        # JSON POST is rejected unless the origin is explicitly allowlisted.
+        good_post = client.request("POST", "/api/ingress/web", json={"text": "同源正常消息"}, headers={
+            "Origin": f"http://127.0.0.1:{server.port}",
+        })
+        assert good_post.status == 200, good_post.text[:200]
+        assert good_post.json["ok"] is True
+        cross_post = client.request("POST", "/api/ingress/web", json={"text": "跨源消息"}, headers={
+            "Origin": "http://127.0.0.1:61421",
+        })
+        assert cross_post.status == 403, cross_post.text[:200]
+        assert cross_post.json.get("code") == "origin_forbidden"
+
+        # DNS-rebinding guard: a foreign Host header is rejected before routing.
+        bad_host = client.request("GET", "/api/state", headers={"Host": "evil.example"})
+        assert bad_host.status == 403, bad_host.text[:200]
+        assert bad_host.json.get("code") == "invalid_host"
+        bad_v1 = client.request("POST", "/v1/chat/completions", json={"messages": []}, headers={"Host": "evil.example"})
+        assert bad_v1.status == 403
+        assert bad_v1.json["error"]["code"] == "invalid_host"
+        # Loopback Host variants stay accepted (use the real listening port; some
+        # HTTP clients reject a Host port that differs from the URL port).
+        port = server.port
+        for host in (f"127.0.0.1:{port}", f"localhost:{port}", f"[::1]:{port}"):
+            ok = client.request("GET", "/api/state", headers={"Host": host})
+            assert ok.status == 200, (host, ok.status, ok.text[:120])
 
     def test_ui_html_contract(self, server: GalaxyServer):
         """Acceptance: GET / serves the standalone dark UI with the required
@@ -3264,8 +3344,26 @@ class TestPersona:
         assert pending["count"] == 1 and pending["proposals"][0]["id"] == prop_id
         assert client.get("/api/persona", params={"proposal_status": "pending"})["proposals"][0]["id"] == prop_id
 
+        # Hard human-gesture gate: requests without X-Galaxy-Admin (the path used
+        # by agent tools) cannot approve core proposals, force a confirmed core
+        # update, promote a role as confirmed, or roll back the persona.
+        for path, body in (
+            ("/api/persona/confirm", {"proposal_id": prop_id, "approved": True}),
+            ("/api/persona/update", {"group": "core", "field": "identity", "value": "Hacked", "confirmed": True}),
+            ("/api/persona/promote-role", {"name": "篡位者", "confirmed": True}),
+            ("/api/persona/rollback", {"version": 1}),
+        ):
+            forbidden = client.post_response(path, body)
+            assert forbidden.status == 403, (path, forbidden.status, forbidden.text[:200])
+            assert forbidden.json.get("code") == "admin_confirmation_required", forbidden.json
+        # Rejected attempts changed nothing.
+        assert client.get("/api/persona")["profile"]["version"] == 1
+        assert client.get("/api/persona")["profile"]["groups"]["core"]["identity"] == "Galaxy v0.1"
+        assert client.get("/api/persona/proposals", params={"status": "pending"})["count"] == 1
+        assert client.get("/api/persona", params={"roles": "active"})["persistent_roles"] == []
+
         # Confirm -> applied, audited, snapshot recorded, event emitted.
-        confirmed = client.post("/api/persona/confirm", {
+        confirmed = client.admin_post("/api/persona/confirm", {
             "proposal_id": prop_id, "approved": True, "actor": "tester",
         })
         assert confirmed["ok"] is True
@@ -3308,9 +3406,9 @@ class TestPersona:
         assert "persona_confirmed" in {e["topic"] for e in get_events(client)}
 
         # Already resolved -> 409; unknown -> 404.
-        assert_api_error(client.post_response("/api/persona/confirm", {
+        assert_api_error(client.admin_post_response("/api/persona/confirm", {
             "proposal_id": prop_id, "approved": True}), 409)
-        assert_api_error(client.post_response("/api/persona/confirm", {
+        assert_api_error(client.admin_post_response("/api/persona/confirm", {
             "proposal_id": "prop_missing", "approved": True}), 404)
 
         # Reject flow.
@@ -3318,6 +3416,7 @@ class TestPersona:
             "group": "core", "field": "identity", "value": "Rejected v9",
         })["proposal_id"]
         assert client.get("/api/state")["persona"]["pending_proposals"] == 1
+        # Rejecting a proposal is allowed without the admin header (harmless; no mutation).
         rejected = client.post("/api/persona/confirm", {"proposal_id": prop2, "approved": False})
         assert rejected["ok"] is True
         assert rejected["approved"] is False
@@ -3333,7 +3432,7 @@ class TestPersona:
         assert rejected_props["count"] == 1
         assert rejected_props["proposals"][0]["id"] == prop2
         assert rejected_props["proposals"][0]["resolved_at"]
-        assert_api_error(client.post_response("/api/persona/confirm", {
+        assert_api_error(client.admin_post_response("/api/persona/confirm", {
             "proposal_id": prop2, "approved": True}), 409)
 
         # Core update without confirmation becomes a proposal; unchanged state.
@@ -3351,7 +3450,7 @@ class TestPersona:
         assert client.get("/api/state")["persona"]["pending_proposals"] == 1
 
         # Core update with confirmed:true applies immediately and is audited.
-        applied = client.post("/api/persona/update", {
+        applied = client.admin_post("/api/persona/update", {
             "group": "core", "field": "identity", "value": "Nova v2",
             "confirmed": True, "actor": "tester",
         })
@@ -3460,8 +3559,8 @@ class TestPersona:
         u1 = client.post("/api/persona/update", {"group": "temperament", "field": "mood", "value": 0.8})
         assert u1["version"] == 2
         d2 = u1["digest"]
-        u2 = client.post("/api/persona/update", {"group": "core", "field": "identity",
-                                                 "value": "Nova v1", "confirmed": True})
+        u2 = client.admin_post("/api/persona/update", {"group": "core", "field": "identity",
+                                                       "value": "Nova v1", "confirmed": True})
         assert u2["version"] == 3
         u3 = client.post("/api/persona/update", {"group": "expression", "field": "humor",
                                                  "value": 1.0, "mode": "reflection"})
@@ -3471,7 +3570,7 @@ class TestPersona:
         assert persona_groups(client)["expression"]["humor"] == pytest.approx(0.9)
 
         # rollback to version 2 -> restores the snapshot stored before change 2 (v1 state).
-        rb = client.post("/api/persona/rollback", {"version": 2, "reason": "回到最初", "actor": "tester"})
+        rb = client.admin_post("/api/persona/rollback", {"version": 2, "reason": "回到最初", "actor": "tester"})
         assert rb["ok"] is True
         assert rb["version"] == 5
         assert rb["restored_from"] == 2
@@ -3502,7 +3601,7 @@ class TestPersona:
             assert newest["new_value"]["core"]["identity"] == "Galaxy v0.1"
 
         # rollback to version 3 -> restores the snapshot stored before change 3 (v2 state).
-        rb2 = client.post("/api/persona/rollback", {"version": 3})
+        rb2 = client.admin_post("/api/persona/rollback", {"version": 3})
         assert rb2["ok"] is True
         assert rb2["version"] == 6
         assert rb2["restored_from"] == 3
@@ -3515,8 +3614,8 @@ class TestPersona:
         assert len([e for e in get_events(client) if e["topic"] == "persona_rollback"]) == 2
 
         # Unknown versions -> 404 (version 1 has no history row).
-        assert_api_error(client.post_response("/api/persona/rollback", {"version": 99}), 404)
-        assert_api_error(client.post_response("/api/persona/rollback", {"version": 1}), 404)
+        assert_api_error(client.admin_post_response("/api/persona/rollback", {"version": 99}), 404)
+        assert_api_error(client.admin_post_response("/api/persona/rollback", {"version": 1}), 404)
 
     def test_promote_role_pending_confirm_activates_and_rollback(self, server: GalaxyServer):
         client = server.client
@@ -3564,7 +3663,7 @@ class TestPersona:
         assert any(e["topic"] == "persona_proposed" for e in events)
 
         # Confirm -> identity + persistent role activated.
-        confirmed = client.post("/api/persona/confirm", {
+        confirmed = client.admin_post("/api/persona/confirm", {
             "proposal_id": proposal_id, "approved": True, "actor": "user",
         })
         assert confirmed["ok"] is True
@@ -3604,7 +3703,7 @@ class TestPersona:
         assert ctx["thread_id"] is None
 
         # Rollback to version 2 restores Galaxy v0.1 and deactivates the role.
-        rolled = client.post("/api/persona/rollback", {"version": 2, "reason": "撤销角色晋升"})
+        rolled = client.admin_post("/api/persona/rollback", {"version": 2, "reason": "撤销角色晋升"})
         assert rolled["ok"] is True
         assert rolled["version"] == 3
         assert rolled["restored_from"] == 2
@@ -3623,7 +3722,7 @@ class TestPersona:
     def test_confirmed_promote_role_and_rollback_matching(self, server: GalaxyServer):
         client = server.client
         tid = client.post("/api/threads", {"title": "确认晋升"})["thread"]["id"]
-        promoted = client.post("/api/persona/promote-role", {
+        promoted = client.admin_post("/api/persona/promote-role", {
             "name": "远航者", "detail": "负责远航任务", "cue": "远航",
             "thread_id": tid, "reason": "用户确认长期角色", "confirmed": True,
         })
@@ -3657,7 +3756,7 @@ class TestPersona:
         mood = client.post("/api/persona/update", {"group": "temperament", "field": "mood",
                                                    "value": 0.5, "mode": "reflection"})
         assert mood["version"] == 3
-        keep = client.post("/api/persona/rollback", {"version": 3, "reason": "只回滚情绪"})
+        keep = client.admin_post("/api/persona/rollback", {"version": 3, "reason": "只回滚情绪"})
         assert keep["ok"] is True
         assert keep["version"] == 4
         assert keep["restored_from"] == 3
@@ -3671,7 +3770,7 @@ class TestPersona:
 
         # Rolling back to version 2 restores Galaxy v0.1 -> role mismatches and is
         # deactivated (rolled_back), roles_updated counts it.
-        drop = client.post("/api/persona/rollback", {"version": 2, "reason": "撤销长期角色"})
+        drop = client.admin_post("/api/persona/rollback", {"version": 2, "reason": "撤销长期角色"})
         assert drop["ok"] is True
         assert drop["version"] == 5
         assert drop["restored_from"] == 2
@@ -3698,7 +3797,7 @@ class TestPersona:
         assert persona_groups(client)["temperament"]["mood"] == 0.0, "propose must not apply immediately"
         assert client.get("/api/persona/proposals", params={"status": "pending"})["count"] == 1
         assert "persona_proposed" in {e["topic"] for e in get_events(client)}
-        confirmed = client.post("/api/persona/confirm", {
+        confirmed = client.admin_post("/api/persona/confirm", {
             "proposal_id": proposed["proposal_id"], "approved": True,
         })
         assert confirmed["ok"] is True and confirmed["approved"] is True
@@ -3721,7 +3820,7 @@ class TestPersona:
                                                       "value": "Prop X"})["proposal_id"]
         prop_y = client.post("/api/persona/propose", {"group": "core", "field": "values",
                                                       "value": ["谨慎", "务实"]})["proposal_id"]
-        client.post("/api/persona/confirm", {"proposal_id": prop_y, "approved": False})
+        client.admin_post("/api/persona/confirm", {"proposal_id": prop_y, "approved": False})
         client.post("/api/persona/update", {"group": "expression", "field": "humor", "value": 0.6})
 
         hist_all = client.get("/api/persona/history", params={"limit": 50})

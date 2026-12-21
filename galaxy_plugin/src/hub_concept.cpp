@@ -277,30 +277,61 @@ json PersonHub::pulse() {
     return pulse_locked();
 }
 
-json PersonHub::timeline(const std::string& thread_id, int limit, const std::optional<int64_t>& before_seq) {
+json PersonHub::timeline(const std::string& thread_id, int limit, const std::optional<int64_t>& before_seq,
+                         bool ai_view) {
     std::lock_guard<std::recursive_mutex> lock(mu_);
     if (limit <= 0) limit = 50;
     if (limit > 500) limit = 500;
+    const bool mask_phone = ai_view && !phone_held_locked();
     EventFilter f;
     f.thread_id = thread_id;
-    f.limit = limit;
+    // In AI view while the phone is not held, scan a wider window so filtering out
+    // phone-gated events does not starve the page.
+    f.limit = mask_phone ? 500 : limit;
     f.before_seq = before_seq;
     auto evs = events_.list(f);
     std::reverse(evs.begin(), evs.end());
+    auto visible = [](const json& e) {
+        std::string topic = jstr(e, "topic", "");
+        json p = e.value("payload", json::object());
+        if (topic == "phone_message_received" || topic == "phone_message_delivered" ||
+            topic == "phone_message_replied") return false;
+        if (topic == "ingress_received" &&
+            (jstr(p, "gated", "") == "phone" || jbool(p, "queued", false) || jbool(p, "external", false))) return false;
+        if (topic == "user_message" && (jstr(p, "source", "") == "phone" || jbool(p, "external", false))) return false;
+        if (topic == "world_action" && jstr(p, "target", "") == "phone" &&
+            (jstr(p, "intent", "") == "phone_look" || jstr(p, "intent", "") == "phone_reply")) return false;
+        return true;
+    };
     json items = json::array();
-    for (const auto& e : evs) items.push_back(timeline_entry(e));
+    for (const auto& e : evs) {
+        if (mask_phone && !visible(e)) continue;
+        items.push_back(timeline_entry(e));
+    }
+    if (mask_phone && static_cast<int>(items.size()) > limit) {
+        items.erase(items.begin(), items.begin() + (static_cast<int>(items.size()) - limit));
+    }
     EventFilter total_f = f;
     total_f.before_seq = std::nullopt;
     total_f.limit = 1;
     int64_t total = events_.count(total_f);
+    if (mask_phone) {
+        // Do not leak how many phone-gated events were hidden.
+        total = static_cast<int64_t>(items.size());
+    }
     json span = {{"first_at", items.empty() ? json(nullptr) : items.front().value("at", json(nullptr))},
                  {"last_at", items.empty() ? json(nullptr) : items.back().value("at", json(nullptr))}};
-    return json{{"ok", true}, {"items", items}, {"count", items.size()}, {"total", total},
+    json out = {{"ok", true}, {"items", items}, {"count", items.size()}, {"total", total},
                 {"has_more", total > static_cast<int64_t>(items.size())},
                 {"thread_id", thread_id.empty() ? json(nullptr) : json(thread_id)},
                 {"before_seq", before_seq.has_value() ? json(*before_seq) : json(nullptr)},
                 {"span", span}, {"now", now_iso()},
                 {"epistemic_note", "亲历=executed/observed/user_said；预测/角色=roleplay/predicted；推断=inferred；待确认/待发=pending；失败=failed。"}};
+    if (ai_view) {
+        out["view"] = "ai";
+        if (mask_phone) out["gated"] = "phone";
+    }
+    return out;
 }
 
 json PersonHub::world_model_locked() {

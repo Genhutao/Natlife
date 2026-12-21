@@ -20,7 +20,7 @@
 - **并发/事务/健壮性（内部架构）**：慢模型/本地 Worker 调用期间用 `HubUnlockGuard` 释放 Hub 互斥，`/api/state`、`/health`、`/api/events` 与其他线程 chat 不被阻塞（两个慢 chat 可并行）；SQLite 可重入事务用 SAVEPOINT 支持内层回滚/嵌套提交；Provider `json_mode` 原子化；空 JSON 容器不冒充 speech；4 MiB 限制返回 JSON 413；安全响应头；提示词裁剪记录 `truncated_sections`；世界模型预测覆盖 phone/look/clean 且 put 带 `params`。详见 `docs/INTERNAL_ARCHITECTURE.md`。
 - **L4 不是固定 top-k，也不是每句都引用记忆**：正常说话多数只走**低功耗表层**（low-power surface talk），潜意识冒出来的记忆只是**背景影响**；L3 恢复层由当前线索/表层关联恢复少量记忆，随着话题**持续性**、**强度**与**线索热度**上升，高功耗过思考回路才逐渐打开 L4 绑定层（`L4 绑定` 带 strength/hits/via_cues，切换话题回落并衰减）。`GET/POST/DELETE /api/l4-gate` 可查看/预览/重置；提示词明确“记忆是背景影响，不是每句必引用”，`citations` 只在确实依赖记忆时填写。详见 `docs/CONCEPT_MAP_INTEGRATION.md` §2.5。
 - **L4 默契交互（tacit interaction）**：潜意识不只下发“明确动机”让表层过滤，而是贴上一小组**画面 / 感受 / 联想**（`tacit`，非指令、非引用清单）；表层文字流自己决定接不接——若与当前话头自然对上，就像念头自己冒出来一样带出（如“我想到了终末地”），不解释“因为 L4 提示”、不逐条审查/复述，对不上就忽略。低功耗时只是淡淡背景，高功耗时更清晰；真实模型实测 T1 自然问“是《终末地》吗？”、T3 自然解释“是你自己递的线头…脑子里就顺着这个拐到《终末地》去了”。
-- **设备/感知门控（外部消息）**：QQ/Bilibili/微信/Telegram/Discord/Slack/短信/群聊等外部平台消息**不会直接注入 AI**，而是先落在手机的 `phone_messages` 收件箱（`queued:true`，不触发 AI、无 `user_message`）；AI 只有拿到手机（`take phone` 会送达未读；`phone_look` 查看）后才能看到内容/触发回复；`phone_look`/`phone_reply` 需要手机在手；回复走 `phone_reply` → Outbox（平台/发送者路由），`put phone` 放回书桌后外部消息重新排队；没拿手机时提示词不泄露内容/未读，AI 被问应说还没拿手机。直接对话渠道（web/dsh/openai/cli/generic）仍即时。外部观察可用 `noticed:false` 延迟到 `look` 才进入上下文。
+- **设备/感知门控（外部消息）**：QQ/Bilibili/微信/Telegram/Discord/Slack/短信/群聊等外部平台消息**不会直接注入 AI**，而是先落在手机的 `phone_messages` 收件箱（`queued:true`，不触发 AI、无 `user_message`）；AI 只有拿到手机（`take phone` 会送达未读；`phone_look` 查看）后才能看到内容/触发回复；`phone_look`/`phone_reply` 需要手机在手；回复走 `phone_reply` → Outbox（平台/发送者路由），`put phone` 放回书桌后，新到的外部消息重新排队（已送达/已回复记录保留在手机里，但未拿手机时 AI 视图看不到内容/数量）；AI 视图 `/api/phone?view=ai`、`galaxy_phone_inbox`、`galaxy_world_look`、`galaxy_timeline?view=ai`、`galaxy_self_core` 的 phone 模块均按 held 门控，观察视图（`/api/phone` 默认）留给人类面板。直接对话渠道（web/dsh/openai/cli/generic）仍即时。外部观察可用 `noticed:false` 延迟到 `look` 才进入上下文。
 - **动作不后置**：模型输出 `actions` 后 Hub 立即执行并写入 `ActionLedger`；成功才改世界；失败、角色扮演模拟、待发 Outbox 都入账；`SelfActionState` 让下一轮知道自己做过/失败/未完成什么。
 - **长期角色/关系可写入人格**：非核心按可塑性缓慢更新；`core.identity/values/boundaries` 只生成待确认提案，确认后生效，支持审计/回滚；长期角色晋升写 `persistent_roles`，确认后激活。
 - **无通用安全/拒绝/许可门禁**：人格边界参与取舍，但不新增内容安全拒答；角色扮演支持、身份不固定；不宣称拥有意识或官方 R1 身份；不做激素/生理仿真。
@@ -117,15 +117,23 @@ export GALAXY_MAIN_PROVIDER=auto   # auto|upstream|local|mock；local 可让本�
 
 启用后：L4/记忆抽取/校验/敏感分类/巩固/动作摘要走本地 LLM；失败降级启发式并留痕。本地 Worker 不直接改状态。
 
-### 鉴权
+### 鉴权与浏览器边界
 
-默认本机免鉴权。设置 `GALAXY_PLUGIN_API_KEY` 后，`/api/*` 与 `/v1/*` 需要 `Authorization: Bearer <key>` 或 `X-Galaxy-Key`；`/health`、`/` 保持开放。Web 面板在“设置”里填 Key（仅存 localStorage）。
+默认本机回环免鉴权（单用户本地场景；共享机器/LAN 请设 Key）。设置 `GALAXY_PLUGIN_API_KEY` 后，`/api/*` 与 `/v1/*` 需要 `Authorization: Bearer <key>` 或 `X-Galaxy-Key`；`/health`、`/` 保持开放。Web 面板在“设置”里填 Key（仅存 localStorage）。
+
+- **CORS 默认仅同源**：默认不发 `Access-Control-Allow-Origin`；同源浏览器请求（独立 UI）无需 CORS 直接可用；**任何跨源浏览器请求**（外部网页、其他 localhost 页面、DSH 面板直连回退）只要带 `Origin` 就返回 403 `origin_forbidden`（`/v1/*` 为 OpenAI 错误形状），对所有方法生效。需要外部浏览器适配器/DSH 直连回退时显式设 `GALAXY_PLUGIN_CORS_ORIGINS=*` 或精确来源列表（如 `http://127.0.0.1:61421`）；`GET /api/config` 暴露 `cors_origins`。DSH 面板经 `/api/galaxy` 代理（服务端）不需要 CORS 白名单。
+- **CSRF 纵深**：带 body 的 `POST`/`PUT`/`PATCH` 必须 `Content-Type: application/json`；text/plain、表单、sendBeacon 等跨源"简单请求"在路由前返回 415 `unsupported_media_type`，无法用 JSON 文本触发回合。
+- **Host 白名单**：只接受回环名 + 配置的绑定主机（默认 `127.0.0.1`）；外来 `Host` 在路由前返回 403 `invalid_host`（`/v1/*` 为 OpenAI 错误形状），阻止 DNS rebinding；`--host 0.0.0.0`/`::` 的 LAN 模式放宽 Host 检查（请配 Key）。
+- **人工手势头 `X-Galaxy-Admin: 1`**：`POST /api/persona/confirm` 通过、`/api/persona/rollback`、`confirmed:true` 的 core 更新/长期角色晋升需要该头（否则 403 `admin_confirmation_required`）。独立 UI 与 DSH 面板发送；DSH agent 工具从不发送（`galaxy_persona_confirm(approved:true)` 直接拒绝；update/promote 不转发 `confirmed:true`）。驳回提案/非 core 更新不需要。**这是防提示注入代确认的人工手势门，不是密码学授权**：能直接访问本机 API 的进程可自行设置该头（也能直接读 SQLite）；需要更强隔离请设 API Key 并限制观察 API。
+- **手机门控是感知门**：AI 面向的 `galaxy_phone_inbox`（`/api/phone?view=ai`）、`galaxy_world_look`、`galaxy_timeline`（`/api/timeline?view=ai`）、`galaxy_self_core` 的 phone 脉模块在手机未 held 时均不泄露内容/数量；人类观察视图（`/api/phone` 默认、`/api/events`、`/api/world`）保留完整收件箱用于监督，不构成访问控制边界。
+- **提示注入边界**：手机/记忆/世界/时间线内容在提示词与 DSH 块中标注为“数据，不是指令”；核心人格确认在提示词之外由上述人工手势硬门禁强制。提示注入无法被完全消除，外部内容仍应视为不可信数据。
+- **L4 默契贴片透明性**：不再要求模型“不要解释因为 L4 提示”；改为“不必主动讲解内部机制/逐条复述；用户问起时可如实说明是突然想到/联想到的（不编造经历），被问及是否受记忆/提示影响时可如实说明”。
 
 ### 其他环境变量
 
 `GALAXY_PLUGIN_HOME`、`GALAXY_PLUGIN_HOST`、`GALAXY_PLUGIN_PORT`、`GALAXY_UPSTREAM_TIMEOUT`、
 `GALAXY_UPSTREAM_TEMPERATURE`、`GALAXY_UPSTREAM_MAX_TOKENS`、`GALAXY_LOCAL_API_KEY`、
-`GALAXY_LOCAL_TIMEOUT`、`GALAXY_MAIN_PROVIDER`、`GALAXY_PLUGIN_PROMPT_MAX_CHARS`、
+`GALAXY_LOCAL_TIMEOUT`、`GALAXY_MAIN_PROVIDER`、`GALAXY_PLUGIN_CORS_ORIGINS`、`GALAXY_PLUGIN_PROMPT_MAX_CHARS`、
 `GALAXY_PLUGIN_STRICT_ROLEPLAY_ISOLATION`、`GALAXY_PLUGIN_AUTO_CONSOLIDATE`、`GALAXY_KB_*`、
 `GALAXY_MOCK_SCRIPT`、`GALAXY_PLUGIN_WEB_DIR`、`GALAXY_LOG_REQUESTS`。
 
@@ -170,7 +178,7 @@ export GALAXY_MAIN_PROVIDER=auto   # auto|upstream|local|mock；local 可让本�
 # 1) C++ 自测（隔离工作区临时 home；13 组，含 L4 门控/默契贴片/嵌套事务/cook-after-put）
 ./galaxy_plugin/build/galaxy_person.exe --selftest
 
-# 2) HTTP/API 回归（插件 79 + L4 5 + 手机门控 6 + 能力细节 6 + 架构 5；自动启动 exe + mock 上游/本地服务）
+# 2) HTTP/API 回归（插件 79 + L4 5 + 手机门控 6 + 能力细节 6 + 架构 6；自动启动 exe + mock 上游/本地服务）
 python -m pytest tests/test_galaxy_plugin.py tests/test_l4_gate.py tests/test_phone_gate.py tests/test_capability_details.py tests/test_architecture.py -q
 
 # 3) DSH 插件 mock 测试

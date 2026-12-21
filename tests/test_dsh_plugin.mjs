@@ -181,7 +181,7 @@ function prepareResponse(body, options = {}) {
       gating_note: '手机不在手上：外部消息只在拿到手机后才可见；没拿手机时不要声称看到/回复了外部消息。',
     }
   const phoneSection = phoneHeld
-    ? '手机与外部消息（设备门控）：\n手机在手上（held）；屏幕=on；未读=0；待回复=1。\n手机上的外部消息（旧→新；delivered=待回复，replied=已回复，pending=未读）：\n- [pmsg_002] (wechat, from Bob, delivered, 2026-12-20T10:01:00.000Z) 群通知：明天开会\n- [pmsg_001] (qq, from Alice, delivered, 2026-12-20T10:00:00.000Z) 在吗？晚上一起吃饭\n回复外部消息：用 phone_reply（params: {content:"...", message_id?:"pmsg_..."}）或 outbox（channel=平台, to=发送方）；phone_reply 会进入 Outbox 由通道适配器投递，不要只用 speech 假装已发送。手机放回桌上后外部消息重新排队，需再次拿到手机才能看到。'
+    ? '手机与外部消息（设备门控）：\n手机在手上（held）；屏幕=on；未读=0；待回复=1。\n手机上的外部消息（旧→新；delivered=待回复，replied=已回复，pending=未读）：\n- [pmsg_002] (wechat, from Bob, delivered, 2026-12-20T10:01:00.000Z) 群通知：明天开会\n- [pmsg_001] (qq, from Alice, delivered, 2026-12-20T10:00:00.000Z) 在吗？晚上一起吃饭\n回复外部消息：用 phone_reply（params: {content:"...", message_id?:"pmsg_..."}）或 outbox（channel=平台, to=发送方）；phone_reply 会进入 Outbox 由通道适配器投递，不要只用 speech 假装已发送。手机放回桌上后，新到的外部消息重新排队；未拿手机时 AI 看不到任何消息内容/数量，需再次拿到手机才能查看。'
     : '手机与外部消息（设备门控）：\n手机在desk（未拿在手上）。QQ/Bilibili/微信/Telegram/Discord/Slack/短信/群聊等外部消息只会先落在手机上；没拿到手机时你看不到消息内容，也不知道有没有新消息；不要声称看到、收到或回复了外部消息。被问到就说还没拿手机；想查看就先 take phone（拿到后可 phone_look）。'
   const selfCoreText = '脑以思，忆以承，觉以应，识以知我。\n- 我：identity=Galaxy v0.1；由 PersonHub 统一协调。\n- 忆：本轮检索到 1 条记忆证据；时间河事件数=5。\n- 脑：主模型=auto；推理参考 L4 与动作状态。\n- 觉：L4 worker=heuristic；候选=reply:回应用户。\n- 识：边界=不虚构执行；自我状态=说：你好。\n- 情绪：mood=0，arousal=0.4 → 注意较均衡。\n- 价值观：谨慎、务实；core 变更需用户确认。\n- 脉：发件箱/本地 Worker 异步收发。'
   const sections = [
@@ -348,15 +348,23 @@ function createMockBackend() {
   const phoneMessages = PHONE_MESSAGES.map((message) => ({ ...message }))
   const phonePending = () => phoneMessages.filter((message) => message.status === 'pending').length
   const phoneUnanswered = () => phoneMessages.filter((message) => message.status === 'delivered').length
-  const phoneSummary = ({ threadId = '', status = '', limit = 50 } = {}) => {
+  const phoneSummary = ({ threadId = '', status = '', limit = 50, view = '' } = {}) => {
     const pending = phonePending()
     const unanswered = phoneUnanswered()
+    if (view === 'ai' && !phoneHeld) {
+      return {
+        ok: true, view: 'ai', held: false, location: 'desk',
+        state: { screen: 'off', unread: 0 }, unread: 0, pending: null, unanswered: null,
+        messages: [], total: null, note: PHONE_NOTE,
+      }
+    }
     let messages = phoneMessages.map((message) => ({ ...message }))
     if (threadId) messages = messages.filter((message) => message.thread_id === threadId)
     if (status) messages = messages.filter((message) => message.status === status)
     const max = Number(limit) > 0 ? Math.min(200, Math.trunc(Number(limit))) : 50
     return {
       ok: true,
+      view: view === 'ai' ? 'ai' : 'observer',
       held: phoneHeld,
       location: phoneHeld ? 'held' : 'desk',
       state: phoneHeld ? { screen: 'on', unread: 0 } : { screen: 'home', unread: pending },
@@ -462,6 +470,7 @@ function createMockBackend() {
         threadId: url.searchParams.get('thread_id') || '',
         status: url.searchParams.get('status') || '',
         limit: Number(url.searchParams.get('limit') || 50),
+        view: url.searchParams.get('view') || '',
       }))
     }
 
@@ -856,6 +865,7 @@ function createMockBackend() {
           modules: [
             { name: 'self_core', label: '自我核心（忆·脑·觉·识·我）', last_at: '2026-12-20T10:00:00.000Z', count: 3 },
             { name: 'pulse', label: '脉 / 异步通信', last_at: '2026-12-20T10:00:00.000Z', count: 1 },
+            { name: 'phone', label: '手机 / 外部消息', last_at: '2026-12-20T10:00:00.000Z', count: 2 },
             { name: 'world', label: '世界模型', last_at: null, count: 0 },
           ],
           outbox: { pending: 1, sent: 0, failed: 0, dead: 0 },
@@ -1172,7 +1182,7 @@ const MINIMAL_TOOL_ARGS = {
   galaxy_actions_recent: {},
   galaxy_persona_get: {},
   galaxy_persona_propose: { group: 'temperament', field: 'mood', value: 0.2 },
-  galaxy_persona_confirm: { proposal_id: 'prop_pending', approved: true },
+  galaxy_persona_confirm: { proposal_id: 'prop_pending', approved: false },
   galaxy_persona_update: { group: 'temperament', field: 'mood', value: 0.2 },
   galaxy_persona_promote_role: { name: '测试角色' },
   galaxy_outbox_send: { content: '测试待发' },
@@ -1318,6 +1328,13 @@ test('package manifest, cordis patch, locales, docs and icon are valid', async (
   assert.equal(pkg.exports['./client'], './client.js')
   assert.equal(pkg.exports['./locale/*.json'], './locale/*.json')
   assert.equal(pkg.exports['./icon'], './icon.svg')
+  // Host compatibility: DSH UI checks top-level engines.dsh; declare the same
+  // range in dsh.compatibility for hosts that read the richer block.
+  assert.equal(pkg.engines.node, '>=20')
+  assert.equal(pkg.engines.dsh, '>=0.2.0-0 || ^0.3.0-0')
+  assert.equal(pkg.dsh.compatibility.dsh, '>=0.2.0-0 || ^0.3.0-0')
+  assert.equal(pkg.dsh.compatibility.node, '>=20')
+  assert.ok(pkg.dsh.compatibility.modes.includes('desktop'))
   assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml')
   assert.equal(pkg.dsh.client.platform, 'web')
   assert.equal(pkg.dsh.client.immediately, true)
@@ -1333,6 +1350,26 @@ test('package manifest, cordis patch, locales, docs and icon are valid', async (
   for (const file of ['index.js', 'client.js', 'cordis.patch.yml', 'locale/en.json', 'locale/zh.json', 'docs/DETAIL.md', 'icon.svg', 'README.md']) {
     assert.ok(fs.existsSync(path.join(PKG_DIR, file)), `missing runtime file ${file}`)
   }
+  // Bundled binary must ship with a matching SHA-256 pin (auto-start refuses an
+  // unpinned/mismatched bundled exe).
+  const bundledExe = path.join(PKG_DIR, 'bin', 'galaxy_person.exe')
+  assert.ok(fs.existsSync(bundledExe), 'bundled galaxy_person.exe should exist')
+  const pinText = fs.readFileSync(bundledExe + '.sha256', 'utf8').trim()
+  const pinned = pinText.split(/\s+/)[0].toLowerCase()
+  assert.match(pinned, /^[0-9a-f]{64}$/)
+  const actual = createHash('sha256').update(fs.readFileSync(bundledExe)).digest('hex')
+  assert.equal(pinned, actual, 'bin/galaxy_person.exe.sha256 must match the bundled binary')
+
+  // Auto-start hardening invariants: no PATH search, pinned hash verification,
+  // minimal child environment (never clone the host's full process.env).
+  const indexSource = fs.readFileSync(INDEX_FILE, 'utf8')
+  assert.ok(!indexSource.includes('pathEnv'), 'binary discovery must not scan PATH')
+  assert.ok(!indexSource.includes('delimiter'), 'binary discovery must not split PATH')
+  assert.ok(indexSource.includes('CHILD_ENV_ALLOW') && indexSource.includes('buildChildEnv'), 'minimal child env helper')
+  assert.ok(!indexSource.includes('{ ...process.env'), 'child env must not clone the full process.env')
+  assert.ok(indexSource.includes('verifyBinary') && indexSource.includes('binarySha256'), 'binary hash pin verification')
+  assert.ok(indexSource.includes('proxyOriginAllowed'), 'same-origin proxy guard')
+  assert.ok(indexSource.includes('x-galaxy-admin'), 'admin gesture header forwarding')
 
   const patch = await fsp.readFile(path.join(PKG_DIR, 'cordis.patch.yml'), 'utf8')
   assert.match(patch, /^-\s+insert:/m)
@@ -1427,11 +1464,14 @@ test('apply registers the 20 tools, prompt section, proxy route and listeners', 
     assert.deepEqual(rendered, [{ type: 'text', text: 'hello' }])
     assert.equal(typeof tool.execute, 'function')
   }
-  // Descriptions that matter for user-approval safety.
-  assert.match(mock.tools.get('galaxy_persona_confirm').description, /用户明确同意|明确拒绝/)
-  assert.match(mock.tools.get('galaxy_persona_confirm').description, /不要代替用户确认/)
-  assert.match(mock.tools.get('galaxy_persona_update').description, /confirmed:true 仅可在用户明确同意后使用/)
-  assert.match(mock.tools.get('galaxy_persona_promote_role').description, /confirmed:true 只能在用户明确同意后使用|仅在用户明确同意后使用/)
+  // Descriptions that matter for user-approval safety: core confirmation is a
+  // human gesture; agent tools cannot approve/confirm it.
+  assert.match(mock.tools.get('galaxy_persona_confirm').description, /必须由用户在 Galaxy 面板|不能代用户确认/)
+  assert.match(mock.tools.get('galaxy_persona_confirm').description, /驳回|approved:false/)
+  assert.match(mock.tools.get('galaxy_persona_update').description, /只会创建待确认提案|不能代确认/)
+  assert.match(mock.tools.get('galaxy_persona_promote_role').description, /只创建提案|不能代确认/)
+  assert.match(mock.tools.get('galaxy_phone_inbox').description, /view=ai|AI 门控视图/)
+  assert.match(mock.tools.get('galaxy_phone_inbox').description, /不返回任何消息内容|不返回消息内容|未拿在手上/)
   assert.match(mock.tools.get('galaxy_outbox_send').description, /只入队，不保证已投递/)
   assert.match(mock.tools.get('galaxy_self_core').description, /五枢|自我核心/)
   assert.match(mock.tools.get('galaxy_timeline').description, /认识论|epistemic/)
@@ -1549,7 +1589,7 @@ test('agent/pre-step extracts the last real user message, filters plugin/system 
   assert.ok(text.includes('联想=清蒸、鱼'), 'tacit associations in prompt block')
   assert.ok(text.includes('不是动机') && text.includes('也不是引用清单'), 'tacit is not a motive or citation list')
   assert.ok(text.includes('自然接住') && text.includes('秒懂'), 'tacit natural pickup / instant understanding')
-  assert.ok(text.includes('不要解释') && text.includes('因为L4提示'), 'tacit no meta explanation')
+  assert.ok(text.includes('不必主动讲解内部 L4 机制') && text.includes('可如实说明'), 'tacit: no proactive mechanism dump, transparent when asked')
   assert.ok(text.includes('对不上就忽略'), 'tacit ignore rule')
   assert.ok(!text.includes('必须去'), 'prompt block must not contain directive 必须去')
   assert.ok(text.includes('不是必须引用的指令'), 'memory candidates are background/tacit, not commands')
@@ -1860,6 +1900,82 @@ test('webServer prefix proxy maps /api/galaxy to the backend for GET/POST/DELETE
   }
 })
 
+test('proxy enforces same-origin and only forwards the human admin header (never invents it)', async () => {
+  backend.requests.length = 0
+  const { mock, dispose } = applyPlugin({ apiKey: 'proxy-secret-key' })
+  const route = mock.routes.find((item) => item.path === '/api/galaxy')
+  const host = await hostServerFor((req, res) => route.handler(req, res))
+  try {
+    // Cross-origin Origin is rejected before reaching the backend.
+    const before = backend.requests.length
+    let response = await fetch(`${host.url}/api/galaxy/state`, { headers: { origin: 'https://evil.example' } })
+    assert.equal(response.status, 403)
+    let data = await response.json()
+    assert.equal(data.code, 'ORIGIN_FORBIDDEN')
+    assert.equal(backend.requests.length, before, 'cross-origin request must not reach the backend')
+
+    // Cross-origin Referer is rejected too.
+    response = await fetch(`${host.url}/api/galaxy/state`, { headers: { referer: 'https://evil.example/page' } })
+    assert.equal(response.status, 403)
+    assert.equal(backend.requests.length, before)
+
+    // Same-origin Origin is allowed (panel calls the proxy on its own origin).
+    response = await fetch(`${host.url}/api/galaxy/state`, { headers: { origin: host.url } })
+    assert.equal(response.status, 200)
+
+    // Human admin gesture is forwarded when the panel sends it.
+    response = await fetch(`${host.url}/api/galaxy/persona/confirm`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', origin: host.url, 'x-galaxy-admin': '1' },
+      body: JSON.stringify({ proposal_id: 'prop_x', approved: true }),
+    })
+    assert.equal(response.status, 200)
+    let forwarded = backend.requests.at(-1)
+    assert.equal(forwarded.path, '/api/persona/confirm')
+    assert.equal(forwarded.headers['x-galaxy-admin'], '1')
+
+    // Without the header the proxy does NOT synthesize it (agent/tool requests
+    // cannot borrow the human gesture; backend will reject approved:true).
+    response = await fetch(`${host.url}/api/galaxy/persona/confirm`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', origin: host.url },
+      body: JSON.stringify({ proposal_id: 'prop_x', approved: true }),
+    })
+    assert.equal(response.status, 200)
+    forwarded = backend.requests.at(-1)
+    assert.equal(forwarded.headers['x-galaxy-admin'], undefined)
+  } finally {
+    await host.close()
+    dispose()
+  }
+})
+
+test('autoStart refuses a mismatched binary SHA-256 and accepts a correctly pinned explicit binary', async () => {
+  const dead = await closedPortUrl()
+  const wrong = applyAgainst(dead.url, {
+    autoStart: true, binaryPath: process.execPath, binarySha256: '0'.repeat(64),
+  })
+  try {
+    const log = await waitFor(() => wrong.mock.logs.map((item) => item.text).find((text) => text.includes('SHA-256 校验失败')), 2500)
+    assert.ok(log, `expected a hash-mismatch log, got: ${wrong.mock.logs.map((i) => i.text).join(' | ')}`)
+    assert.ok(!wrong.mock.logs.some((item) => item.text.includes('自动启动后端')), 'mismatched binary must not be spawned')
+  } finally {
+    wrong.dispose()
+  }
+  const goodHash = createHash('sha256').update(fs.readFileSync(process.execPath)).digest('hex')
+  const right = applyAgainst(dead.url, {
+    autoStart: true, binaryPath: process.execPath, binarySha256: goodHash,
+  })
+  try {
+    const log = await waitFor(() => right.mock.logs.map((item) => item.text).find((text) => text.includes('自动启动后端')), 2500)
+    assert.ok(log, 'correctly pinned explicit binary should be spawned')
+    const done = await waitFor(() => right.mock.logs.map((item) => item.text).find((text) => text.includes('自动启动未就绪')), 3000)
+    assert.ok(done)
+  } finally {
+    right.dispose()
+  }
+})
+
 test('proxy returns 502 JSON when the backend is unreachable and keeps autoStart failure non-blocking', async () => {
   const dead = await closedPortUrl()
   const tmpDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'galaxy-person-test-'))
@@ -2131,24 +2247,28 @@ test('persona tools cover get/propose/confirm/update/promote with approval-aware
   assert.ok(text.includes('Galaxy v0.2'))
   assert.ok(text.includes('等待用户明确确认'))
 
-  // Confirm approved=true (user already agreed) -> applied.
+  // Confirm approved=true is a HARD GATE: the agent tool refuses, never calls the
+  // backend, and tells the user to confirm in the Galaxy panel (core changes are a
+  // human gesture; the backend also requires X-Galaxy-Admin, which tools never send).
+  const confirmsBefore = backend.requests.filter((item) => item.method === 'POST' && item.path === '/api/persona/confirm').length
   text = await mock.tools.get('galaxy_persona_confirm').execute({ proposal_id: 'prop_pending', approved: true }, exec)
-  request = backend.requests.filter((item) => item.method === 'POST' && item.path === '/api/persona/confirm').at(-1)
-  assert.deepEqual(request.body, { proposal_id: 'prop_pending', approved: true })
-  assert.ok(text.includes('已通过并生效'))
-  assert.ok(text.includes('版本 v3'))
-  assert.ok(text.includes('Galaxy v0.2'))
+  assert.equal(backend.requests.filter((item) => item.method === 'POST' && item.path === '/api/persona/confirm').length, confirmsBefore,
+    'agent confirm(approved:true) must not call the backend')
+  assert.ok(text.includes('已拒绝'))
+  assert.ok(text.includes('必须由用户在 Galaxy 面板'))
+  assert.ok(text.includes('未调用后端'))
+  assert.ok(!text.includes('已通过并生效'))
+  // Even a role proposal cannot be approved by the agent tool.
+  text = await mock.tools.get('galaxy_persona_confirm').execute({ proposal_id: 'prop_role', approved: true }, exec)
+  assert.equal(backend.requests.filter((item) => item.method === 'POST' && item.path === '/api/persona/confirm').length, confirmsBefore)
+  assert.ok(text.includes('已拒绝') && !text.includes('持久角色：新角色'))
 
-  // Confirm approved=false -> rejected, no persona change.
+  // Confirm approved=false -> rejected, no persona change (allowed; harmless).
   text = await mock.tools.get('galaxy_persona_confirm').execute({ proposal_id: 'prop_pending', approved: false }, exec)
   request = backend.requests.filter((item) => item.method === 'POST' && item.path === '/api/persona/confirm').at(-1)
   assert.equal(request.body.approved, false)
   assert.ok(text.includes('已驳回'))
   assert.ok(text.includes('未修改人格'))
-
-  // Confirmed role proposal surfaces persistent_role.
-  text = await mock.tools.get('galaxy_persona_confirm').execute({ proposal_id: 'prop_role', approved: true }, exec)
-  assert.ok(text.includes('持久角色：新角色'))
 
   // Update non-core -> applied immediately.
   text = await mock.tools.get('galaxy_persona_update').execute({ group: 'temperament', field: 'mood', value: 0.3, mode: 'feedback', reason: '开心' }, exec)
@@ -2166,30 +2286,33 @@ test('persona tools cover get/propose/confirm/update/promote with approval-aware
   request = backend.requests.filter((item) => item.method === 'POST' && item.path === '/api/persona/update').at(-1)
   assert.equal(request.body.confirmed, undefined)
   assert.ok(text.includes('需用户确认'))
-  assert.ok(text.includes('galaxy_persona_confirm'))
+  assert.ok(text.includes('面板') && text.includes('不能代确认'))
 
-  // Update core with confirmed:true -> applied.
+  // Update core with confirmed:true: the tool strips/ignores confirmed and cannot
+  // force a core write; backend returns a pending proposal only.
   text = await mock.tools.get('galaxy_persona_update').execute({ group: 'core', field: 'identity', value: 'Galaxy v0.3', confirmed: true }, exec)
   request = backend.requests.filter((item) => item.method === 'POST' && item.path === '/api/persona/update').at(-1)
-  assert.equal(request.body.confirmed, true)
-  assert.ok(text.includes('已更新人格 core.identity'))
+  assert.equal(request.body.confirmed, undefined, 'agent update must never forward confirmed:true')
+  assert.ok(text.includes('需用户确认'))
+  assert.ok(text.includes('面板'))
+  assert.ok(!text.includes('已更新人格 core.identity'))
 
-  // Promote role without confirmed -> pending proposal only.
+  // Promote role -> pending proposal only; text points the user to the panel.
   text = await mock.tools.get('galaxy_persona_promote_role').execute({ name: '长期写作搭档', detail: '陪我改稿', cue: '写作时', reason: '长期需要' }, exec)
   request = backend.requests.filter((item) => item.method === 'POST' && item.path === '/api/persona/promote-role').at(-1)
   assert.equal(request.body.name, '长期写作搭档')
   assert.equal(request.body.confirmed, undefined)
   assert.ok(text.includes('已创建长期角色提案'))
   assert.ok(text.includes('尚未生效'))
+  assert.ok(text.includes('面板') && text.includes('不能代确认'))
   assert.ok(text.includes('prop_role_pending'))
 
-  // Promote role confirmed -> active + core persona update.
+  // Promote role with confirmed:true: the tool strips/ignores confirmed; still pending.
   text = await mock.tools.get('galaxy_persona_promote_role').execute({ name: '长期写作搭档', detail: '陪我改稿', confirmed: true }, exec)
   request = backend.requests.filter((item) => item.method === 'POST' && item.path === '/api/persona/promote-role').at(-1)
-  assert.equal(request.body.confirmed, true)
-  assert.ok(text.includes('长期角色已激活'))
-  assert.ok(text.includes('role_active'))
-  assert.ok(text.includes('人格版本 v4'))
+  assert.equal(request.body.confirmed, undefined, 'agent promote must never forward confirmed:true')
+  assert.ok(text.includes('已创建长期角色提案') && text.includes('尚未生效'))
+  assert.ok(!text.includes('长期角色已激活'))
 })
 
 // ---------------------------------------------------------------------------
@@ -2228,7 +2351,7 @@ test('concept-map tools render self_core, timeline, world_model and the ext_worl
   assert.ok(text.includes('感受：平静、熟悉；专注、有点想确认'))
   assert.ok(text.includes('联想：清蒸、鱼'))
   assert.ok(text.includes('说明：潜意识贴片：只贴画面/感受/联想，不是动机指令'))
-  assert.ok(text.includes('自然接住/秒懂') && text.includes('因为L4提示') && text.includes('对不上就忽略'))
+  assert.ok(text.includes('自然接住/秒懂') && text.includes('可如实说明') && text.includes('对不上就忽略'))
   assert.ok(text.includes('活跃记忆 3 / 总 4'))
   assert.ok(text.includes('用户喜欢鱼'))
   assert.ok(text.includes('mem_001'))
@@ -2241,7 +2364,7 @@ test('concept-map tools render self_core, timeline, world_model and the ext_worl
   // galaxy_timeline ----------------------------------------------------------
   text = await mock.tools.get('galaxy_timeline').execute({ limit: 5, before_seq: 100 }, exec)
   let request = backend.requests.filter((r) => r.method === 'GET' && r.path === '/api/timeline').at(-1)
-  assert.equal(request.search, `?limit=5&thread_id=${encodeURIComponent(threadId)}&before_seq=100`)
+  assert.equal(request.search, `?limit=5&view=ai&thread_id=${encodeURIComponent(threadId)}&before_seq=100`)
   assert.ok(text.includes('【时间河】'))
   assert.ok(text.includes(threadId))
   assert.ok(text.includes('[user_said]'))
@@ -2254,7 +2377,7 @@ test('concept-map tools render self_core, timeline, world_model and the ext_worl
   // Explicit thread_id wins; limit is clamped to 100.
   await mock.tools.get('galaxy_timeline').execute({ thread_id: 'thr_explicit', limit: 500 }, exec)
   request = backend.requests.filter((r) => r.method === 'GET' && r.path === '/api/timeline').at(-1)
-  assert.equal(request.search, '?limit=100&thread_id=thr_explicit')
+  assert.equal(request.search, '?limit=100&view=ai&thread_id=thr_explicit')
 
   // galaxy_world_model -------------------------------------------------------
   text = await mock.tools.get('galaxy_world_model').execute({}, exec)
@@ -2383,7 +2506,7 @@ test('galaxy_l4_gate returns mapped-thread gate state, bindings, cue heat and a 
 // 10d. Phone-gated external messages: galaxy_phone_inbox / world_look / world_act
 // ---------------------------------------------------------------------------
 
-test('galaxy_phone_inbox, world_look and world_act enforce phone gating for external messages', async () => {
+test('galaxy_phone_inbox AI view and world_look enforce phone gating for external messages', async () => {
   backend.requests.length = 0
   const { mock } = applyPlugin()
   try {
@@ -2395,53 +2518,49 @@ test('galaxy_phone_inbox, world_look and world_act enforce phone gating for exte
     const worldLook = mock.tools.get('galaxy_world_look')
     const worldAct = mock.tools.get('galaxy_world_act')
 
-    // 1) Not held: world_look masks message content and explains the phone gate.
+    // 1) Not held: world_look masks content AND count; explains the gate.
     let text = await worldLook.execute({}, exec)
     assert.ok(text.includes('手机：位置 desk（未拿在手上）'))
-    assert.ok(text.includes('排队待处理 1 条'))
-    assert.ok(text.includes('未拿手机时看不到消息内容'))
-    assert.ok(text.includes('手机门控：'))
-    assert.ok(text.includes('take phone') && text.includes('phone_reply'))
-    assert.ok(!text.includes('在吗？晚上一起吃饭'), 'message content must be masked while the phone is not held')
+    assert.ok(text.includes('未拿手机时 AI 看不到消息内容/数量'))
+    assert.ok(!text.includes('排队待处理'), 'must not leak pending count while not held')
+    assert.ok(!text.includes('在吗？晚上一起吃饭'))
     assert.ok(!text.includes('群通知：明天开会'))
+    assert.ok(text.includes('手机门控：') && text.includes('take phone'))
 
-    // 2) Explicit platform thread: inbox observer view shows queued messages + gating note.
+    // 2) Not held: galaxy_phone_inbox uses the AI view (?view=ai); no content/counts.
     text = await inbox.execute({ thread_id: 'thr_qq_abc', limit: 10 }, exec)
     let request = backend.requests.filter((r) => r.method === 'GET' && r.path === '/api/phone').at(-1)
-    assert.equal(request.search, '?limit=10&thread_id=thr_qq_abc')
+    assert.equal(request.search, '?limit=10&view=ai&thread_id=thr_qq_abc')
     assert.ok(text.startsWith('【手机与外部消息】'))
     assert.ok(text.includes('手机：位置 desk（未拿在手上）'))
-    assert.ok(text.includes('屏幕 home'))
-    assert.ok(text.includes('未读 1') && text.includes('待回复 1') && text.includes('待处理 1'))
-    assert.ok(text.includes('状态：手机不在手上'))
-    assert.ok(text.includes('[pmsg_001] qq·Alice（message；pending）'))
-    assert.ok(text.includes('在吗？晚上一起吃饭'))
-    assert.ok(text.includes('线程 thr_qq_abc'))
-    assert.ok(text.includes('收件箱观察视图'))
-    assert.ok(text.includes('门控说明：') && text.includes('phone_look/phone_reply 需要手机在手'))
-    assert.ok(text.includes('操作：take phone'))
+    assert.ok(text.includes('AI 视图不返回任何外部消息内容/数量'))
+    assert.ok(!text.includes('在吗？晚上一起吃饭') && !text.includes('群通知：明天开会'))
+    assert.ok(!text.includes('pmsg_001') && !text.includes('Alice'))
+    assert.ok(!text.includes('未读 1') && !text.includes('待处理 1') && !text.includes('待回复 1'))
+    assert.ok(!text.includes('收件箱观察视图'), 'AI view must not claim an observer view')
+    assert.ok(text.includes('take phone') && text.includes('phone_look'))
+    assert.ok(!text.includes('收件箱为空'), 'masked view must not claim the inbox is empty')
 
-    // 3) Status filter + explicit empty thread (no global fallback for explicit thread_id).
-    text = await inbox.execute({ thread_id: 'thr_qq_abc', status: 'pending', limit: 5 }, exec)
-    request = backend.requests.filter((r) => r.method === 'GET' && r.path === '/api/phone').at(-1)
-    assert.equal(request.search, '?limit=5&status=pending&thread_id=thr_qq_abc')
-    assert.ok(text.includes('[pmsg_001]'))
+    // 2b) Not held: self_core hides the phone pulse module (no activity/count leak).
+    let scText = await mock.tools.get('galaxy_self_core').execute({}, exec)
+    assert.ok(!scText.includes('手机 / 外部消息(2)'), 'phone pulse count must be hidden while phone is not held')
+    assert.ok(!scText.includes('phone(2)'), 'phone pulse count must be hidden while phone is not held')
+    assert.ok(scText.includes('【脉】'))
+
+    // 3) Not held + explicit empty thread: still masked, no global fallback.
+    const beforeEmpty = backend.requests.filter((r) => r.method === 'GET' && r.path === '/api/phone').length
     text = await inbox.execute({ thread_id: 'thr_none', limit: 5 }, exec)
-    assert.ok(text.includes('收件箱为空'))
-    assert.ok(text.includes('状态：手机不在手上'))
+    assert.equal(backend.requests.filter((r) => r.method === 'GET' && r.path === '/api/phone').length, beforeEmpty + 1)
+    assert.ok(text.includes('未拿在手上') && !text.includes('收件箱为空'))
 
-    // 4) Mapped DSH thread has no phone messages -> fall back to the global inbox (2 requests).
+    // 4) Not held + mapped DSH thread: masked; no fallback request to global inbox.
     await mock.listener('agent/pre-step')({ agent, messages: [], turn: 1, step: 1 }, async () => 'next')
-    const before = backend.requests.filter((r) => r.method === 'GET' && r.path === '/api/phone').length
+    const beforeMapped = backend.requests.filter((r) => r.method === 'GET' && r.path === '/api/phone').length
     text = await inbox.execute({ limit: 20 }, exec)
-    const phoneReqs = backend.requests.filter((r) => r.method === 'GET' && r.path === '/api/phone').slice(before)
-    assert.equal(phoneReqs.length, 2, 'mapped empty thread retries without thread_id')
-    assert.equal(phoneReqs[0].search, `?limit=20&thread_id=${encodeURIComponent(mapped)}`)
-    assert.equal(phoneReqs[1].search, '?limit=20')
-    assert.ok(text.includes(`当前会话线程 ${mapped} 没有手机消息，已展示全局手机收件箱`))
-    assert.ok(text.includes('[pmsg_001]') && text.includes('[pmsg_002]') && text.includes('[pmsg_003]'))
-    assert.ok(text.includes('[pmsg_002] wechat·Bob（notification；delivered；delivered='))
-    assert.ok(text.includes('[pmsg_003] bilibili·Carol（message；replied；reply_outbox=out_reply_1；replied='))
+    const maskedReqs = backend.requests.filter((r) => r.method === 'GET' && r.path === '/api/phone').slice(beforeMapped)
+    assert.equal(maskedReqs.length, 1, 'not held: no global fallback')
+    assert.equal(maskedReqs[0].search, `?limit=20&view=ai&thread_id=${encodeURIComponent(mapped)}`)
+    assert.ok(!text.includes('pmsg_001') && !text.includes('在吗？晚上一起吃饭'))
 
     // 5) phone_look / phone_reply fail while the phone is not held.
     text = await worldAct.execute({ intent: 'phone_look', target: 'phone' }, exec)
@@ -2463,12 +2582,29 @@ test('galaxy_phone_inbox, world_look and world_act enforce phone gating for exte
     assert.ok(text.includes('[pmsg_001] qq·Alice（message；delivered）：在吗？晚上一起吃饭'))
     assert.ok(text.includes('[pmsg_002] wechat·Bob（notification；delivered）：群通知：明天开会'))
     assert.ok(text.includes('手机门控：回复外部消息用 phone_reply'))
+    // Held: the phone pulse module becomes visible to AI-facing self_core again.
+    scText = await mock.tools.get('galaxy_self_core').execute({}, exec)
+    assert.ok(scText.includes('phone(2)'), 'phone pulse count should be visible while the phone is held')
 
-    // 7) Held: inbox shows held/on state; pre-step phone block includes messages + reply guidance.
-    text = await inbox.execute({ limit: 10 }, exec)
+    // 7) Held: AI inbox shows full content; mapped thread with no messages falls back to global inbox (2 requests).
+    text = await inbox.execute({ thread_id: 'thr_qq_abc', limit: 10 }, exec)
+    request = backend.requests.filter((r) => r.method === 'GET' && r.path === '/api/phone').at(-1)
+    assert.equal(request.search, '?limit=10&view=ai&thread_id=thr_qq_abc')
     assert.ok(text.includes('手机：位置 held（在手上）'))
     assert.ok(text.includes('屏幕 on'))
     assert.ok(text.includes('[pmsg_001] qq·Alice（message；delivered'))
+    const beforeHeld = backend.requests.filter((r) => r.method === 'GET' && r.path === '/api/phone').length
+    text = await inbox.execute({ limit: 20 }, exec)
+    const heldReqs = backend.requests.filter((r) => r.method === 'GET' && r.path === '/api/phone').slice(beforeHeld)
+    assert.equal(heldReqs.length, 2, 'held + mapped empty thread retries without thread_id')
+    assert.equal(heldReqs[0].search, `?limit=20&view=ai&thread_id=${encodeURIComponent(mapped)}`)
+    assert.equal(heldReqs[1].search, '?limit=20&view=ai')
+    assert.ok(text.includes(`当前会话线程 ${mapped} 没有手机消息，已展示全局手机收件箱`))
+    assert.ok(text.includes('[pmsg_001]') && text.includes('[pmsg_002]') && text.includes('[pmsg_003]'))
+    assert.ok(text.includes('[pmsg_002] wechat·Bob（notification；delivered；delivered='))
+    assert.ok(text.includes('[pmsg_003] bilibili·Carol（message；replied；reply_outbox=out_reply_1；replied='))
+
+    // 8) Held pre-step phone block includes messages + reply guidance.
     const session2 = 'sess-phone-held'
     const agent2 = createAgent(session2, [])
     const next = await mock.listener('agent/pre-step')({
@@ -2482,10 +2618,10 @@ test('galaxy_phone_inbox, world_look and world_act enforce phone gating for exte
     assert.ok(block.includes('手机在手上'))
     assert.ok(block.includes('在吗？晚上一起吃饭'))
     assert.ok(block.includes('phone_reply') && block.includes('outbox'))
-    assert.ok(block.includes('手机放回桌上后外部消息重新排队'))
+    assert.ok(block.includes('手机放回桌上后，新到的外部消息重新排队'))
     assert.ok(block.length <= 2600, `held phone block length ${block.length} <= 2600`)
 
-    // 8) phone_look succeeds; phone_reply queues an Outbox reply; states update.
+    // 9) phone_look succeeds; phone_reply queues an Outbox reply; states update.
     text = await worldAct.execute({ intent: 'phone_look', target: 'phone' }, exec)
     assert.ok(text.includes('已执行：phone_look phone'))
     assert.ok(text.includes('手机屏幕亮起：有 2 条外部消息待处理'))
@@ -2500,11 +2636,11 @@ test('galaxy_phone_inbox, world_look and world_act enforce phone gating for exte
     assert.ok(text.includes('[pmsg_001] qq·Alice（message；replied）：在吗？晚上一起吃饭；reply_outbox=out_reply_1'))
     text = await inbox.execute({ status: 'replied' }, exec)
     request = backend.requests.filter((r) => r.method === 'GET' && r.path === '/api/phone').at(-1)
-    assert.equal(request.search, '?limit=50&status=replied')
+    assert.equal(request.search, '?limit=50&view=ai&status=replied')
     assert.ok(text.includes('[pmsg_001] qq·Alice（message；replied；reply_outbox=out_reply_1'))
     assert.ok(text.includes('replied='))
 
-    // 9) put phone back on desk -> world_look masks content again.
+    // 10) put phone back on desk -> world_look and AI inbox mask content/count again.
     text = await worldAct.execute({ intent: 'put', target: 'phone', params: { container: 'desk' } }, exec)
     actRequest = backend.requests.filter((r) => r.method === 'POST' && r.path === '/api/world/act').at(-1)
     assert.deepEqual(actRequest.body, { intent: 'put', target: 'phone', params: { container: 'desk' }, thread_id: mapped })
@@ -2513,6 +2649,10 @@ test('galaxy_phone_inbox, world_look and world_act enforce phone gating for exte
     text = await worldLook.execute({}, exec)
     assert.ok(text.includes('手机：位置 desk（未拿在手上）'))
     assert.ok(!text.includes('在吗？晚上一起吃饭'), 'content is masked again after putting the phone down')
+    assert.ok(!text.includes('排队待处理'), 'count is masked again after putting the phone down')
+    text = await inbox.execute({ limit: 10 }, exec)
+    assert.ok(text.includes('AI 视图不返回任何外部消息内容/数量'))
+    assert.ok(!text.includes('在吗？晚上一起吃饭') && !text.includes('pmsg_001'))
   } finally {
     backend.resetPhone?.()
   }
@@ -2683,7 +2823,7 @@ test('client.js loads through mock __ModuleLoader__, requires only react, and re
   for (const marker of ['手机与外部消息', '手机门控', 'take phone', 'phone_look', 'phone_reply', '拿手机（take phone）', '看手机（phone_look）', '放回书桌（put phone）', '排队/未读', '已送达待回复', '已回复', 'reply_outbox=', '收件箱']) {
     assert.ok(source.includes(marker), `phone panel should include ${marker}`)
   }
-  for (const marker of ['默契贴片', '潜意识贴片', '画面 ·', '感受 ·', '联想 ·', '不是动机指令', '因为L4提示', '自然接住/秒懂']) {
+  for (const marker of ['默契贴片', '潜意识贴片', '画面 ·', '感受 ·', '联想 ·', '不是动机指令', '可如实说明', '自然接住/秒懂']) {
     assert.ok(source.includes(marker), `tacit panel should include ${marker}`)
   }
   assert.ok(source.includes('approved'), 'confirm/reject API payloads')

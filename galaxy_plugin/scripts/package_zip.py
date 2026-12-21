@@ -63,7 +63,7 @@ FULL_README = f"""# Galaxy Person Hub · 插件包 {VERSION}
 │  ├─ bin/galaxy_person.exe        随包后端（零配置 autoStart）
 │  ├─ bin/web/index.html           随包独立 UI（DSH 后端 18083 也可直接打开）
 │  └─ README.md / docs/DETAIL.md
-├─ tests/                          回归测试（101 项 pytest + 22 项 DSH mock）
+├─ tests/                          回归测试（102 项 pytest + 24 项 DSH mock）
 └─ docs/                           ACCEPTANCE / CAPABILITY_AUDIT / 架构计划
 ```
 
@@ -82,7 +82,7 @@ galaxy_plugin\\build\\galaxy_person.exe --home .galaxy-person --port 18083
    （或把 `dsh-galaxy-person/` 复制到 DSH 的 profile 可访问位置后安装）。
 2. 启用后打开 DSH 左侧栏「Galaxy 人格」；首次打开面板/调用工具会自动拉起
    `dsh-galaxy-person/bin/galaxy_person.exe`（默认端口 18083，home 为 DSH 工作区 `.galaxy-person`）。
-3. 也可手工验证插件包：`node --test tests/test_dsh_plugin.mjs`（在包根目录执行，22 项 mock 测试）。
+3. 也可手工验证插件包：`node --test tests/test_dsh_plugin.mjs`（在包根目录执行，24 项 mock 测试）。
 
 DSH 插件安装细节、配置项、故障排查见 `INSTALL.md` 与 `dsh-galaxy-person/README.md`。
 
@@ -94,10 +94,16 @@ python -m pytest tests -q --disable-warnings
 node --test tests/test_dsh_plugin.mjs
 ```
 
-预期：selftest 13 组 ALL PASSED；pytest 101 passed；DSH 22 passed。
+预期：selftest 13 组 ALL PASSED；pytest 102 passed；DSH 24 passed。
 （需要 Python 3.10+ / Node 20+；Windows 上 pytest 依赖 `requests`、`playwright` 仅 UI 截图脚本使用，测试不依赖浏览器。）
 
-## 4. 边界与说明
+## 4. 安全与边界说明
+
+- **浏览器边界**：后端 CORS 默认**仅同源**（跨源 `Origin` 一律 403；`GALAXY_PLUGIN_CORS_ORIGINS=*` 或精确来源列表才放开）；带 body 的 POST/PUT/PATCH 必须 `application/json`（否则 415）；`Host` 只接受回环/绑定主机（防 DNS rebinding）。独立 UI 同源直接可用；DSH 面板走服务端 `/api/galaxy` 代理无需 CORS；DSH 直连回退需把 DSH Web 源加入白名单。
+- **核心人格确认**：通过提案/回滚/`confirmed:true` 的 core 更新与长期角色晋升需要人工手势头 `X-Galaxy-Admin: 1`；独立 UI 与 DSH 面板会带，DSH agent 工具不能代确认（`galaxy_persona_confirm(approved:true)` 直接拒绝，update/promote 只创建提案）。驳回提案/非 core 更新不受限。
+- **手机门控是 AI 感知门**：AI 视图（`/api/phone?view=ai`、`galaxy_phone_inbox`、`galaxy_world_look`、`/api/timeline?view=ai`、`galaxy_self_core` phone 模块）在手机未拿在手上时不泄露内容/数量；人类观察视图 `/api/phone` 默认、`/api/events`、`/api/world` 仍完整可读用于监督。
+- **DSH autoStart**：不搜索 `PATH`；内置 `bin/galaxy_person.exe` 必须匹配 `bin/galaxy_person.exe.sha256`；显式 `binaryPath` 可用 `binarySha256`/`GALAXY_PERSON_BIN_SHA256` 固定；子进程只继承 OS 必需项 + `GALAXY_*`（不传完整 `process.env`）。`autoStart` 默认仍为 `true`，但只自动运行哈希固定的内置二进制或用户显式路径。
+- **残留**：回环单用户默认免鉴权（本机进程/同用户可访问；共享机器/LAN 请设 `GALAXY_PLUGIN_API_KEY`）；`X-Galaxy-Admin` 是人工手势而非密码学授权；提示注入只能缓解不能消除；`world_act`/`mem_save`/`outbox_send` 仍按"动作不后置"直接执行（Outbox 仅入队，真实发送需适配器）。
 
 - 包内**不含**任何 API key、用户数据、`.galaxy-person` 或日志；密钥只走环境变量/本机 config。
 - 默认 mock 模式用于离线演示/回归；真实上游模型需自行配置 `GALAXY_UPSTREAM_*`（见 INSTALL.md）。
@@ -167,7 +173,7 @@ galaxy_plugin\\build\\galaxy_person.exe --home .galaxy-person --port 18083
 
 ### 3.3 手工验证
 
-- 在包根目录：`node --test tests/test_dsh_plugin.mjs` → 22 passed（mock，不需要真实 DSH/后端）。
+- 在包根目录：`node --test tests/test_dsh_plugin.mjs` → 24 passed（mock，不需要真实 DSH/后端）。
 - 启动后端后 `GET http://127.0.0.1:18083/health`；打开 `http://127.0.0.1:18083/` 可看独立 Web 面板
   （DSH 插件后端也随包携带 `bin/web/index.html`）。
 - DSH 实装后：发一条消息看日志 `pre-step`/`dsh_prepare` 是否落库（`GET /api/events`）。
@@ -184,14 +190,14 @@ galaxy_plugin\\build\\galaxy_person.exe --home .galaxy-person --port 18083
 REM 1) C++ 内置自测（13 组；隔离 .tmp 临时 home）
 galaxy_plugin\\build\\galaxy_person.exe --selftest
 
-REM 2) 插件 HTTP/架构/手机/L4/能力测试（101 项）
+REM 2) 插件 HTTP/架构/手机/L4/能力测试（102 项）
 python -m pytest tests -q --disable-warnings
 
-REM 3) DSH mock（22 项）
+REM 3) DSH mock（24 项）
 node --test tests/test_dsh_plugin.mjs
 ```
 
-预期：`ALL PASSED`；`101 passed`；`22 passed, 0 failed`。
+预期：`ALL PASSED`；`102 passed`；`24 passed, 0 failed`。
 （完整验收记录见 `docs/GALAXY_PLUGIN_ACCEPTANCE.md`；能力边界见 `docs/GALAXY_PLUGIN_CAPABILITY_AUDIT.md`。）
 
 ## 5. 常见问题
@@ -221,7 +227,7 @@ DSH_INSTALL = f"""# DSH 插件包安装说明（dsh-galaxy-person {VERSION}）
 │  ├─ index.js / client.js     20 个 galaxy_* 工具 + pre-step/systemPrompt/observe + React 面板
 │  └─ README.md / docs/DETAIL.md / locale / icon.svg
 ├─ galaxy_plugin/API.md        API 契约（README 中相对链接）
-├─ tests/test_dsh_plugin.mjs   DSH mock 回归（22 项）
+├─ tests/test_dsh_plugin.mjs   DSH mock 回归（24 项）
 ├─ INSTALL.md / SHA256SUMS.txt
 ```
 
@@ -252,15 +258,25 @@ cd {DSH_NAME}
 node --test tests/test_dsh_plugin.mjs
 ```
 
-预期 22 passed（mock，不需要真实 DSH 或后端）。真实后端可单独验证：
+预期 24 passed（mock，不需要真实 DSH 或后端）。真实后端可单独验证：
 `dsh-galaxy-person\\bin\\galaxy_person.exe --home .tmp\\home --port 18083` → `GET /health`；
 打开 <http://127.0.0.1:18083/> 可看独立 Web 面板（手机卡/默契贴片/L4 卡）。
+
+## 安全与兼容
+
+- `package.json` 声明 `engines.dsh: ">=0.2.0-0 || ^0.3.0-0"` 与 `dsh.compatibility`（node ≥20、desktop/web），供 DSH 插件 UI 做兼容判断。
+- 代理 `/api/galaxy` 自加同源守卫（跨源 `Origin`/`Referer` 拒绝，不依赖宿主是否执行 `auth:'required'`）；`X-Galaxy-Admin` 仅从面板转发、不合成；`X-Galaxy-Key` 服务端注入。
+- 自动启动无 `PATH` 搜索；内置 `bin/galaxy_person.exe` 强制校验 `bin/galaxy_person.exe.sha256`；显式路径可配 `binarySha256`/`GALAXY_PERSON_BIN_SHA256`；子进程仅继承 OS 必需项 + `GALAXY_*`。
+- 核心人格确认/回滚/长期角色激活必须由用户在 Galaxy 面板点击；agent 工具的 `galaxy_persona_confirm(approved:true)` 会被拒绝，`galaxy_persona_update`/`promote_role` 只创建待确认提案（不转发 `confirmed:true`）；驳回提案仍可执行。
+- 手机门控：`galaxy_phone_inbox` 走 `/api/phone?view=ai`（未拿手机时不返回内容/数量）；`galaxy_world_look`、`galaxy_timeline?view=ai`、`galaxy_self_core` 同样遮蔽手机内容/模块；人类面板/观察 API 仍完整可读。`put phone` 后只有**新到**消息重新排队。
+- 后端 CORS 默认仅同源；面板直连回退需给后端设 `GALAXY_PLUGIN_CORS_ORIGINS=http://127.0.0.1:<DSH Web 端口>`（或 `*`）；走代理不需要。
+- 回环单用户默认免鉴权；共享机器/LAN 请设 `GALAXY_PLUGIN_API_KEY`。admin 头是人工手势非密码学授权；提示注入只能缓解不能消除。
 
 ## 说明与边界
 
 - 包内不含 API key、用户数据或 `.galaxy-person`；真实上游模型需在启动后端的环境里配置
   `GALAXY_UPSTREAM_*`（或本机 config.json）。默认 mock 可离线演示/回归。
-- DSH 面板实景视觉依赖 DSH Web 登录态；本包已通过 22 项 mock 测试与真实后端渲染 smoke，
+- DSH 面板实景视觉依赖 DSH Web 登录态；本包已通过 24 项 mock 测试与真实后端渲染 smoke，
   但无法替代你本机 DSH 的主题/布局实景检查。
 - 卸载：DSH 插件管理停用/移除 `dsh-galaxy-person`；数据在 DSH 工作区 `.galaxy-person/`（或配置的
   `home`）；必要时 `taskkill /IM galaxy_person.exe /F`。
@@ -320,8 +336,15 @@ SHA256SUMS.txt            文件校验和
 galaxy_person.exe --selftest
 ```
 
-预期 13 组 ALL PASSED（隔离 `.tmp` 临时 home）。完整 101 项 pytest / 22 项 DSH 测试与源码在完整包
+预期 13 组 ALL PASSED（隔离 `.tmp` 临时 home）。完整 102 项 pytest / 24 项 DSH 测试与源码在完整包
 `galaxy-person-plugin-{VERSION}.zip` 中；本运行时包只含运行所需文件。
+
+## 安全说明
+
+- 默认仅同源浏览器访问：CORS 不发跨源许可，跨源 `Origin`（含其他 localhost 页面）返回 403；非 JSON 的 POST body 返回 415；`Host` 仅接受回环/绑定主机。需要外部浏览器适配器时设 `GALAXY_PLUGIN_CORS_ORIGINS=*` 或精确来源。
+- 核心人格确认/回滚/`confirmed:true` 的 core 更新与长期角色晋升需 `X-Galaxy-Admin: 1`（独立 UI 自动带；curl/适配器需自行带）；这是人工手势非密码学授权。
+- 手机门控是 AI 感知门：`/api/phone?view=ai` 未拿手机时不返回内容/数量；`/api/phone` 默认观察视图仍完整可读（人类监督）。
+- 回环单用户默认免鉴权；共享机器/LAN 请设 `GALAXY_PLUGIN_API_KEY`，并限制观察 API 访问。
 
 ## 说明
 
@@ -346,6 +369,8 @@ galaxy_person.exe --home .galaxy-person --port 18083
    `GALAXY_UPSTREAM_MODEL` 后重启；或用 `config.json`（放在 `--home` 目录，勿提交/共享 key）。
 5. 可选：`GALAXY_PLUGIN_API_KEY` 开启 `/api/*` 与 `/v1/*` 鉴权（面板「设置」填同一 Key）；
    `GALAXY_PLUGIN_HOST`/`--host` 改监听地址；`GALAXY_PLUGIN_PORT`/`--port` 改端口。
+   外部浏览器适配器/其他源访问需设 `GALAXY_PLUGIN_CORS_ORIGINS`（`*` 或精确来源列表）；默认仅同源。
+   核心人格确认/回滚等人工操作需 `X-Galaxy-Admin: 1`（面板自动带；脚本调用需自行带）。
 6. 验证：`galaxy_person.exe --selftest` → 13 组 ALL PASSED。
 7. 停止：Ctrl+C 或结束 `galaxy_person.exe` 进程；数据在 `--home` 目录（删除即清空）。
 
@@ -511,7 +536,7 @@ def main() -> int:
 
 | 文件 | 用途 | 大小 |
 |---|---|---|
-| `{built[0].name}` | **完整包**：独立 C++ Hub（exe+源码+Web）+ DSH 插件 + 101 项 pytest + 22 项 DSH mock + 文档 | {built[0].stat().st_size / 1048576:.1f} MiB |
+| `{built[0].name}` | **完整包**：独立 C++ Hub（exe+源码+Web）+ DSH 插件 + 102 项 pytest + 24 项 DSH mock + 文档 | {built[0].stat().st_size / 1048576:.1f} MiB |
 | `{built[1].name}` | **DSH 插件包**：`dsh-galaxy-person/`（20 工具+面板+随包后端）+ `API.md` + DSH mock 测试 + INSTALL | {built[1].stat().st_size / 1048576:.1f} MiB |
 | `{built[2].name}` | **独立运行包（Windows x64）**：`galaxy_person.exe` + Web UI + API/文档，无需源码/测试 | {built[2].stat().st_size / 1048576:.1f} MiB |
 

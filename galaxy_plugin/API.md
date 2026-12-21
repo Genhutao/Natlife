@@ -10,8 +10,36 @@ explicitly documented as HTTP 200 `ok:false`.
 
 Auth: when `GALAXY_PLUGIN_API_KEY` (or `api_key` in config) is non-empty, `/api/*` and `/v1/*`
 require `Authorization: Bearer <key>` or `X-Galaxy-Key: <key>`. `/health` and `/` stay open.
-Default is empty = local-only unauthenticated. CORS is open (`*`) so local browser clients and
-adapters can call the API directly.
+Default is empty = local-only unauthenticated on loopback (recommended for single-user local use;
+set a key when other users/processes share the machine or when binding a LAN address).
+
+**Browser boundary (hardened):** CORS is **same-origin only by default** — no
+`Access-Control-Allow-Origin` is emitted; same-origin browser requests (standalone UI) work
+without CORS, while **any cross-origin request** (external web page, another localhost page, or
+the DSH panel's direct fallback) that carries an `Origin` header is rejected with
+`403 {"ok":false,"code":"origin_forbidden"}` (OpenAI error shape on `/v1/*`) before routing, for
+every method. Opt in explicitly with `GALAXY_PLUGIN_CORS_ORIGINS` (`*` or a comma-separated exact
+origin list, e.g. `http://127.0.0.1:61421` for the DSH Web origin; config key `cors_origins`,
+exposed in `GET /api/config`); allowed origins get `Access-Control-Allow-Origin` echoed +
+`Vary: Origin` and preflight allows `X-Galaxy-Key`/`X-Galaxy-Admin`. The DSH plugin's
+`/api/galaxy` proxy is server-side and needs no CORS allowlist; only its optional direct fallback
+does. The `Host` header is validated against the loopback names + configured bind host (default
+`127.0.0.1`; when bound to `0.0.0.0`/`::` any Host is accepted for LAN mode) — foreign Host
+headers get `403 {"ok":false,"code":"invalid_host"}` before routing, which blocks browser
+DNS-rebinding. **CSRF defense in depth:** state-changing requests (`POST`/`PUT`/`PATCH`) with a
+non-empty body must use `Content-Type: application/json`; non-JSON bodies (text/plain, form,
+sendBeacon) get `415 {"ok":false,"code":"unsupported_media_type"}` before the handler runs.
+
+**Human/admin gesture (`X-Galaxy-Admin: 1`):** required on `POST /api/persona/confirm` when
+approving (`approved` true/default), `POST /api/persona/rollback`, `POST /api/persona/update`
+when `group=="core"` and `confirmed:true`, and `POST /api/persona/promote-role` when
+`confirmed:true`. Missing/incorrect header → `403 {"ok":false,"code":"admin_confirmation_required"}`.
+The standalone Web UI and DSH panel send this header; DSH agent tools never do (the DSH
+`galaxy_persona_confirm(approved:true)` tool refuses without calling the backend, and update/promote
+never forward `confirmed:true`). Rejecting a proposal (`approved:false`) and non-core updates do
+not require the header. This is a human-gesture gate against prompt-injected tool calls, not
+cryptographic authorization: a local process that can call the API can set the header (and can read
+the SQLite data anyway).
 
 Transport/handling details: request bodies are limited to **4 MiB**; oversized requests return
 HTTP 413 with the JSON error contract (`{ok:false,code:"payload_too_large",...}`; `/v1/*` uses the
@@ -184,10 +212,10 @@ default (`auto|upstream|local|mock`).
 ### Persona
 - `GET /api/persona?history_limit=50&proposal_status=pending&proposal_limit=50` → `{ok:true,profile:{id,version,digest,updated_at,updated_by,groups,evidence},history:[...],proposals:[...],persistent_roles:[...],history_limit,proposal_limit}`. `proposal_status=all` returns all.
 - `POST /api/persona/propose` `{group,field,value,reason?,evidence?,mode?,thread_id?}` → `{ok:true,needs_confirmation:true,proposal_id,group,field,old,new,proposal,event_id}`. Always creates a pending proposal (even non-core); 400 on unknown/invalid.
-- `POST /api/persona/update` `{group,field,value,reason?,evidence?,mode?,confirmed?,thread_id?,actor?}` → if core and not confirmed: `{ok:true,needs_confirmation:true,proposal_id,group,field,old,new,proposal,event_id}`; otherwise `{ok:true,needs_confirmation:false,applied:true,version,digest,group,field,old,new,event_id}`. Mode may be `user_edit|feedback|reflection|relationship|long_term_role`.
-- `POST /api/persona/confirm` `{proposal_id,approved?:true,actor?}` → `{ok:true,approved:true,proposal_id,version,digest,group,field,old,new,persistent_role?,event_id}`; reject: `{ok:true,approved:false,proposal_id,status:"rejected",event_id}`; 404 unknown; 409 already resolved.
-- `POST /api/persona/rollback` `{version,reason?,actor?}` → `{ok:true,version,digest,restored_from,roles_updated,event_id}`; 404 unknown.
-- `POST /api/persona/promote-role` `{name,detail?,cue?,thread_id?,reason?,evidence?,confirmed?:false}` → if pending: `{ok:true,needs_confirmation:true,role_id,persistent_role:{id,name,detail,status:"pending"},proposal,event_ids:[...]}`; confirmed: `{ok:true,needs_confirmation:false,role_id,persistent_role:{...,status:"active"},persona:{...},event_ids:[...]}`.
+- `POST /api/persona/update` `{group,field,value,reason?,evidence?,mode?,confirmed?,thread_id?,actor?}` → if core and not confirmed: `{ok:true,needs_confirmation:true,proposal_id,group,field,old,new,proposal,event_id}`; otherwise `{ok:true,needs_confirmation:false,applied:true,version,digest,group,field,old,new,event_id}`. Mode may be `user_edit|feedback|reflection|relationship|long_term_role`. **`group:"core"` + `confirmed:true` requires `X-Galaxy-Admin: 1`** (403 otherwise); non-core and unconfirmed core updates do not.
+- `POST /api/persona/confirm` `{proposal_id,approved?:true,actor?}` → `{ok:true,approved:true,proposal_id,version,digest,group,field,old,new,persistent_role?,event_id}`; reject: `{ok:true,approved:false,proposal_id,status:"rejected",event_id}`; 404 unknown; 409 already resolved. **Approving requires `X-Galaxy-Admin: 1`** (403 `admin_confirmation_required` otherwise); rejecting does not.
+- `POST /api/persona/rollback` `{version,reason?,actor?}` → `{ok:true,version,digest,restored_from,roles_updated,event_id}`; 404 unknown. **Requires `X-Galaxy-Admin: 1`.**
+- `POST /api/persona/promote-role` `{name,detail?,cue?,thread_id?,reason?,evidence?,confirmed?:false}` → if pending: `{ok:true,needs_confirmation:true,role_id,persistent_role:{id,name,detail,status:"pending"},proposal,event_ids:[...]}`; confirmed: `{ok:true,needs_confirmation:false,role_id,persistent_role:{...,status:"active"},persona:{...},event_ids:[...]}`. **`confirmed:true` requires `X-Galaxy-Admin: 1`** (403 otherwise); pending proposals do not.
 - `GET /api/persona/history?limit=50` → `{ok:true,history:[...],count}`
 - `GET /api/persona/proposals?status=pending|approved|rejected|all&limit=50` → `{ok:true,proposals:[...],count}`
 
@@ -197,7 +225,7 @@ default (`auto|upstream|local|mock`).
 
 ### World / actions / outbox
 - `GET /api/world` → `{ok:true,scene,objects,containers,observations,ticks,self_state,phone}`. `phone` is the phone-gated inbox summary (see below).
-- `GET /api/phone?thread_id=&status=&limit=50` → `{ok:true,location:"desk|held",held,state:{screen,unread,last_reply?},unread,pending,unanswered,messages:[{id:"pmsg_...",thread_id,platform,channel,sender,user_id,content,kind:"message|notification",status:"pending|delivered|replied",external_message_id?,received_at,delivered_at?,replied_at?,reply_outbox_id?,meta,event_id?,user_event_id?,delivered_event_id?}],total,note}`. External platform messages (QQ/Bilibili/WeChat/Telegram/Discord/Slack/SMS/group/…) land here first; the AI only sees them / triggers on them after it has the phone (`take phone` / `phone_look`).
+- `GET /api/phone?thread_id=&status=&limit=50&view=observer|ai` → `{ok:true,view:"observer|ai",location:"desk|held",held,state:{screen,unread,last_reply?},unread,pending,unanswered,messages:[{id:"pmsg_...",thread_id,platform,channel,sender,user_id,content,kind:"message|notification",status:"pending|delivered|replied",external_message_id?,received_at,delivered_at?,replied_at?,reply_outbox_id?,meta,event_id?,user_event_id?,delivered_event_id?}],total,note}`. External platform messages (QQ/Bilibili/WeChat/Telegram/Discord/Slack/SMS/group/…) land here first; the AI only sees them / triggers on them after it has the phone (`take phone` / `phone_look`). **Default `view=observer`** is for the human panel and returns the full inbox. **`view=ai`** is the AI-facing view used by DSH `galaxy_phone_inbox`: while the phone is not `held` it returns `{view:"ai",held:false,location,state:{screen:"off",unread:0},unread:0,pending:null,unanswered:null,messages:[],total:null,note}` — no content, counts or existence; when held it returns the full inbox. `/api/timeline?view=ai` hides phone-gated events/content while not held (observer timeline shows them); `/api/world` remains observer-side (the DSH `galaxy_world_look` tool masks the phone block itself). This is a perception gate for the AI, not an access-control boundary: human observers and local processes can still call the observer endpoints.
 - `POST /api/world/act` `{intent,target?,params?,thread_id?,roleplay?:false,actor?}` → `{ok,status,simulated?,roleplay?,intent,target,effects,observation?,error?,action_id,action,event_id,self_state,phone?,delivered?,delivered_event_ids?}`. Domain failure returns HTTP 200 with `ok:false,status:"failed",error`. Missing intent → 400.
   Phone actions: `take phone` moves it to `held`, sets `screen:"on"`, delivers pending external messages (`effects.delivered`, `effects.message_ids`; observation `拿到了手机，屏幕亮起：有 N 条新消息` or `…没有新消息`). `phone_look` and `phone_reply` require the phone **in hand** (`ok:false,error:"phone is not held; take the phone first"` otherwise); `phone_look` lists delivered/unanswered messages; `phone_reply` (`params.content`, optional `params.message_id`, `channel`, `to`) enqueues an Outbox reply to the message's platform/sender (`effects:{reply_queued,content,outbox_id,channel,to,platform,message_id?}`, observation `在手机上回复 …`), marks the message `replied`, sets `screen:"chat"`/`last_reply`. `put phone {container:"desk"}` (or `move phone`) puts it back: `effects.screen:"home"`, observation `把手机放回了书桌，屏幕熄了`; external messages then queue again.
   `look` marks unnoted external observations as noticed (`effects:{looked:true,noticed_observations:N}`; observation `环顾四周…`); only noticed observations enter the prompt world section. External observation with `noticed:false` stays out of the AI context until `look`.
@@ -357,7 +385,7 @@ gate and decays bindings. Cues are the shared seed: cue heat (repeated cues, con
 recency) feeds the gate, hot cues can surface memories as background influence, and bindings record
 `via_cues`. Low-power turns never force citations; `citations` only list memories actually relied on.
 
-**Tacit interaction (默契交互)**: L4 does not only hand the main text flow explicit motives to filter. `l4.tacit` attaches a few non-directive **imagery / feelings / associations** derived from the current vague intent + cues + bound memories, e.g. `{"mode":"low_power|high_power","associations":[{"text":"终末地","source":"memory:mem_x","layer":"L4","strength":0.62}],"imagery":["「终末地」的画面"],"feelings":["平静、熟悉","淡淡的、不急着说清"],"note":"潜意识贴片：只贴画面/感受/联想，不是动机指令；由表层自然接住/秒懂；对不上就忽略。"}`. The `l4` prompt section renders a `L4 潜意识贴片（默契交互；不是动机指令，也不是引用清单）` block with usage: if it naturally matches the current thread, let the thought surface as if it came by itself ("我想到了终末地"); do not explain "because L4 prompted me", do not audit/recite each item, ignore what doesn't fit. Low power = faint background; high power = clearer. Memory hints in `candidates` are reworded as `潜意识贴片…（不是动机）`; operational candidates (repair/outbox/care/continuity/drive/reply) remain. `tacit` is exposed in `/api/context` `l4.tacit`, `/api/chat` `local_worker.l4.tacit`, `/api/self-core` `core.jue.tacit`, `/api/dsh/prepare` `l4.tacit`; constraints rule 9 states the tacit rule. Heuristic derivation: association = 《title》 in gist, else matched cue, else gist fragment; imagery = `「assoc」的画面`; feelings from persona mood + gate (explicit recall/high power/intensity); if no memory matched, active cues are used unless they are generic filler. Local Worker may supply `tacit` in its JSON; heuristic fills gaps.
+**Tacit interaction (默契交互)**: L4 does not only hand the main text flow explicit motives to filter. `l4.tacit` attaches a few non-directive **imagery / feelings / associations** derived from the current vague intent + cues + bound memories, e.g. `{"mode":"low_power|high_power","associations":[{"text":"终末地","source":"memory:mem_x","layer":"L4","strength":0.62}],"imagery":["「终末地」的画面"],"feelings":["平静、熟悉","淡淡的、不急着说清"],"note":"潜意识贴片：只贴画面/感受/联想，不是动机指令；由表层自然接住/秒懂；若用户问起可如实说明是联想到的（不编造经历）；对不上就忽略。"}`. The `l4` prompt section renders a `L4 潜意识贴片（默契交互；不是动机指令，也不是引用清单）` block with usage: if it naturally matches the current thread, let the thought surface as if it came by itself ("我想到了终末地"); do not proactively lecture about the internal L4 mechanism or recite each item; if the user asks why you thought of it, you may naturally say it was a sudden association/remembrance (do not invent experiences), and if asked whether memory/a hint influenced you, you may answer honestly; ignore what doesn't fit. Low power = faint background; high power = clearer. Memory hints in `candidates` are reworded as `潜意识贴片…（不是动机）`; operational candidates (repair/outbox/care/continuity/drive/reply) remain. `tacit` is exposed in `/api/context` `l4.tacit`, `/api/chat` `local_worker.l4.tacit`, `/api/self-core` `core.jue.tacit`, `/api/dsh/prepare` `l4.tacit`; constraints rule 9 states the tacit rule. Heuristic derivation: association = 《title》 in gist, else matched cue, else gist fragment; imagery = `「assoc」的画面`; feelings from persona mood + gate (explicit recall/high power/intensity); if no memory matched, active cues are used unless they are generic filler. Local Worker may supply `tacit` in its JSON; heuristic fills gaps.
 
 Gate state fields: `thread_id, openness (0..1), stage ("L3-recovery"|"L4-opening"|"L4-open"|"L4-deep"),
 circuit ("low_power"|"high_power"), mode_label ("低功耗表层"|"高功耗深思"), persistence, intensity,
@@ -406,10 +434,15 @@ hook is provided for 3D/embodiment/external-world adapters.
   - `world_model`: `{observed_counts,predicted_branches,epistemic_rule,extension_hook}`
   - `pulse`: same shape as `GET /api/pulse`
   - `feedback_loop`: explanation of action → perception re-confirmation → self-state → next prompt.
-- `GET /api/timeline?limit=50&thread_id=&before_seq=` → 时间河 (chronological, oldest→newest in page):
+- `GET /api/timeline?limit=50&thread_id=&before_seq=&view=observer|ai` → 时间河 (chronological, oldest→newest in page):
   `{ok,items:[{seq,id,at,known_at,thread_id,topic,producer,roleplay,epistemic,summary,state_delta}],count,total,has_more,thread_id,before_seq,span:{first_at,last_at},now,epistemic_note}`.
   `epistemic` ∈ `executed|observed|user_said|inferred|roleplay|expressed|pending|failed|record`.
-  `before_seq` returns events with `seq < before_seq`.
+  `before_seq` returns events with `seq < before_seq`. With `view=ai`, while the phone is not `held`,
+  phone-gated events (`phone_message_received/delivered/replied`, queued `ingress_received`,
+  `user_message` with `source:"phone"`, `world_action` for `phone_look`/`phone_reply`) are omitted
+  from `items` and `total`/`has_more` are rebased so the hidden count is not leaked; the response
+  adds `view:"ai"` and (while masking) `gated:"phone"`. When the phone is held the AI view shows
+  the normal timeline. Observer view (default) is unchanged.
 - `GET /api/world/model` → 世界模型 (observed vs predicted; never mutates):
   `{ok,generated_at,observed:{scene,objects,containers,observations,ticks (each with epistemic:"observed")},predicted_branches:[{intent,target,preconditions_met,predicted_effects,source:"world_model",epistemic:"predicted",reason?,params?}],roleplay_recent:[...],epistemic_rule,extension:{hook:"POST /api/ext/world",kinds,description,docs}}`.
   `predicted_branches` enumerates up to 20 deterministic candidates (cook, take×3, put×6 with `params.container` distinguishing pot vs desk surface, read, rest, phone_look, phone_reply, look, clean); `phone_look`/`phone_reply` preconditions require the phone `held`; predictions never mutate the world.
@@ -474,8 +507,8 @@ Env: `GALAXY_PLUGIN_HOME`, `GALAXY_PLUGIN_HOST`, `GALAXY_PLUGIN_PORT`,
 `GALAXY_UPSTREAM_TIMEOUT`, `GALAXY_UPSTREAM_TEMPERATURE`, `GALAXY_UPSTREAM_MAX_TOKENS`,
 `GALAXY_LOCAL_ENABLED`, `GALAXY_LOCAL_BASE_URL`, `GALAXY_LOCAL_API_KEY`,
 `GALAXY_LOCAL_MODEL`, `GALAXY_LOCAL_TIMEOUT`, `GALAXY_MAIN_PROVIDER`,
-`GALAXY_PLUGIN_API_KEY`, `GALAXY_PLUGIN_PROMPT_MAX_CHARS`, `GALAXY_MOCK_SCRIPT`,
-`GALAXY_PLUGIN_WEB_DIR`, `GALAXY_LOG_REQUESTS`.
+`GALAXY_PLUGIN_API_KEY`, `GALAXY_PLUGIN_CORS_ORIGINS`, `GALAXY_PLUGIN_PROMPT_MAX_CHARS`,
+`GALAXY_MOCK_SCRIPT`, `GALAXY_PLUGIN_WEB_DIR`, `GALAXY_LOG_REQUESTS`.
 Defaults: home `~/.galaxy-person`, host `127.0.0.1`, port `18083`, upstream
 `https://api.deepseek.com/v1` + `deepseek-chat`, local disabled with
 `http://127.0.0.1:18081/v1` + `galaxy-v0.1`, main provider `auto`.
@@ -485,8 +518,25 @@ Defaults: home `~/.galaxy-person`, host `127.0.0.1`, port `18083`, upstream
 - `package.json`: `dsh.bundle.patch` + `dsh.client` (web, immediately, inject layout/sidebar).
 - `cordis.patch.yml`: insert row `galaxy-person`, name `dsh-galaxy-person`, config
   `{backendUrl:'http://127.0.0.1:18083', autoStart:true, binaryPath:'', home:''}`.
+- `engines`: `{"node": ">=20", "dsh": ">=0.2.0-0 || ^0.3.0-0"}` (plus `dsh.compatibility` with the
+  same range/modes) so the DSH plugin UI can evaluate compatibility instead of showing
+  "incompatible".
 - `index.js` (Host):
-  - optional `webServer` prefix route `/api/galaxy` (auth required) proxying to the C++ backend;
+  - optional `webServer` prefix route `/api/galaxy` proxying to the C++ backend. The handler
+    enforces its **own same-origin guard** (`Origin`/`Referer` host must equal the request `Host`;
+    cross-origin browser calls → `403 ORIGIN_FORBIDDEN` before reaching the backend), independent
+    of whether the DSH host honors the route's `auth:'required'` flag; it forwards
+    `X-Galaxy-Admin` from the human panel and never synthesizes it. `X-Galaxy-Key` is injected
+    server-side when configured;
+  - auto-start discovers bundled/repo binaries only (no `PATH` search), verifies the bundled
+    `bin/galaxy_person.exe` against `bin/galaxy_person.exe.sha256` (or explicit `binarySha256`),
+    and spawns with a minimal env (OS essentials + `GALAXY_*`; never the full `process.env`);
+  - `galaxy_phone_inbox` / `galaxy_timeline` / `galaxy_self_core` use the AI-gated views
+    (`/api/phone?view=ai`, `/api/timeline?view=ai`, masked phone pulse module); `galaxy_world_look`
+    masks the phone block itself;
+  - core-persona hard gate: `galaxy_persona_confirm(approved:true)` returns a refusal without
+    calling the backend; `galaxy_persona_update`/`galaxy_persona_promote_role` never forward
+    `confirmed:true`; the human panel confirms via the proxy with `X-Galaxy-Admin`;
   - `agent/pre-step`: call `/api/dsh/prepare` for the last real user message, cache compact
     context per agent (timeout ~700ms; stale/fallback tolerated, never blocks the turn);
   - `systemPrompt.section`: emit `【Galaxy 人格中枢】` block (persona/relationship/world/actions/

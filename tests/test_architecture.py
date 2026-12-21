@@ -203,6 +203,79 @@ def test_world_model_predicted_branches_cover_phone_look_and_surface_put(factory
     assert {"pot", "desk"} <= containers, puts
 
 
+def test_cors_explicit_opt_in_and_phone_ai_view_masking(factory):
+    # CORS default is loopback-only; an explicit env opt-in allows a chosen origin.
+    srv = factory(name="arch_cors_exact", env={"GALAXY_PLUGIN_CORS_ORIGINS": "https://app.example"})
+    base = srv.base_url
+    cfg = requests.get(base + "/api/config", timeout=10).json()
+    assert cfg["cors_origins"] == "https://app.example"
+    allowed = requests.get(base + "/api/state", headers={"Origin": "https://app.example"}, timeout=10)
+    assert allowed.headers.get("Access-Control-Allow-Origin") == "https://app.example"
+    assert "Origin" in (allowed.headers.get("Vary") or "")
+    denied = requests.get(base + "/api/state", headers={"Origin": "https://evil.example"}, timeout=10)
+    assert "Access-Control-Allow-Origin" not in denied.headers
+    # Loopback origins are NOT implicitly allowed once an explicit allowlist is set.
+    loop = requests.get(base + "/api/state", headers={"Origin": "http://127.0.0.1:61421"}, timeout=10)
+    assert "Access-Control-Allow-Origin" not in loop.headers
+    assert loop.status_code == 403 and loop.json().get("code") == "origin_forbidden"
+
+    # Phone AI view: observer (/api/phone default) sees the inbox; view=ai masks
+    # content, counts and existence until the phone is actually held.
+    srv2 = factory(name="arch_phone_ai")
+    c = srv2.client
+    q = c.post("/api/ingress/qq", {"text": "秘密消息：晚上一起吃饭", "user_id": "u_ai", "sender": "小林"})
+    assert q["queued"] is True and q["reply"] == ""
+    observer = c.get("/api/phone")
+    assert observer["held"] is False and observer["pending"] == 1
+    assert observer["messages"] and observer["messages"][0]["content"] == "秘密消息：晚上一起吃饭"
+    assert observer["view"] == "observer"
+    ai = c.get("/api/phone", params={"view": "ai"})
+    assert ai["view"] == "ai" and ai["held"] is False
+    assert ai["messages"] == [] and ai["pending"] is None and ai["unanswered"] is None and ai["total"] is None
+    assert ai["unread"] == 0 and ai["state"] == {"screen": "off", "unread": 0}
+    assert "秘密消息" not in json.dumps(ai, ensure_ascii=False)
+    assert "小林" not in json.dumps(ai, ensure_ascii=False)
+    # Timeline AI view hides phone-gated events/content while not held; observer sees them.
+    obs_tl = c.get("/api/timeline", params={"thread_id": q["thread_id"], "limit": 100})
+    assert any(e["topic"] == "ingress_received" for e in obs_tl["items"])
+    assert "秘密消息" in json.dumps(obs_tl, ensure_ascii=False)
+    ai_tl = c.get("/api/timeline", params={"thread_id": q["thread_id"], "limit": 100, "view": "ai"})
+    assert ai_tl["view"] == "ai" and ai_tl.get("gated") == "phone"
+    assert not any(e["topic"].startswith("phone_message") for e in ai_tl["items"])
+    assert not any(e["topic"] == "ingress_received" for e in ai_tl["items"])
+    assert "秘密消息" not in json.dumps(ai_tl, ensure_ascii=False)
+    assert "小林" not in json.dumps(ai_tl, ensure_ascii=False)
+    c.post("/api/world/act", {"intent": "take", "target": "phone"})
+    # Held: AI timeline can see the delivered phone message events again.
+    held_tl = c.get("/api/timeline", params={"thread_id": q["thread_id"], "limit": 100, "view": "ai"})
+    assert "秘密消息" in json.dumps(held_tl, ensure_ascii=False)
+    assert any(e["topic"] == "phone_message_delivered" for e in held_tl["items"])
+    held_ai = c.get("/api/phone", params={"view": "ai"})
+    assert held_ai["held"] is True and held_ai["view"] == "ai"
+    assert held_ai["messages"][0]["content"] == "秘密消息：晚上一起吃饭"
+    # take phone delivered the queued message: pending=0, unanswered=1, total=1.
+    assert held_ai["pending"] == 0 and held_ai["unanswered"] == 1 and held_ai["total"] == 1
+    # put phone back -> AI view masked again; the observer still sees the delivered
+    # message (already-delivered messages stay delivered), and a NEW external message
+    # queues again while the phone is on the desk.
+    c.post("/api/world/act", {"intent": "put", "target": "phone", "params": {"container": "desk"}})
+    ai2 = c.get("/api/phone", params={"view": "ai"})
+    assert ai2["held"] is False and ai2["messages"] == [] and ai2["pending"] is None
+    assert "秘密消息" not in json.dumps(ai2, ensure_ascii=False)
+    obs2 = c.get("/api/phone")
+    assert obs2["held"] is False and obs2["pending"] == 0
+    assert any(m["content"] == "秘密消息：晚上一起吃饭" for m in obs2["messages"])
+    q2 = c.post("/api/ingress/qq", {"text": "新消息：到家了吗", "user_id": "u_ai2", "sender": "阿青"})
+    assert q2["queued"] is True and q2["reply"] == ""
+    ai3 = c.get("/api/phone", params={"view": "ai"})
+    assert ai3["messages"] == [] and ai3["pending"] is None
+    assert "新消息" not in json.dumps(ai3, ensure_ascii=False) and "阿青" not in json.dumps(ai3, ensure_ascii=False)
+    obs3 = c.get("/api/phone")
+    assert obs3["pending"] == 1 and any(m["content"] == "新消息：到家了吗" for m in obs3["messages"])
+    # phone_look / phone_reply require the phone in hand.
+    assert c.post_response("/api/world/act", {"intent": "phone_look", "target": "phone"}).json["ok"] is False
+
+
 def test_security_headers_and_payload_limit(factory):
     srv = factory(name="arch_headers")
     base = srv.base_url

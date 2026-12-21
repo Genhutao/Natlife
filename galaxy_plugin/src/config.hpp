@@ -32,6 +32,11 @@ struct Config {
     double kb_timeout = 1.5;
 
     std::string api_key;
+    // Browser CORS policy: empty = same-origin only (default; no cross-origin
+    // Access-Control-Allow-Origin and cross-origin Origin headers are rejected);
+    // "*" = any origin (explicit opt-in); comma-separated list = exact origins only
+    // (e.g. the DSH Web origin for the panel's direct fallback).
+    std::string cors_origins;
     std::string main_provider = "auto";
 
     int max_history_turns = 6;

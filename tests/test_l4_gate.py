@@ -232,7 +232,11 @@ def test_tacit_interaction_attaches_imagery_feelings_associations(server):
     assert "终末地" in sys
     assert "我想到了终末地" in sys, "prompt should illustrate natural catching, not motive filtering"
     assert "不是“必须去做/必须说”的动机" in sys
-    assert "不要解释“因为L4提示" in sys
+    # Transparency: no proactive mechanism dump, but when asked the model may
+    # honestly explain the association / influence; never instruct concealment.
+    assert "不必主动讲解内部 L4 机制" in sys
+    assert "可如实说明" in sys and "不要编造未发生的经历" in sys
+    assert "不要解释" not in sys
     assert "默契交互" in ctx["system"] and "潜意识贴片" in sys
 
     # A high-power continuation makes the tacit layer high_power (clearer贴片).

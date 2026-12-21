@@ -2541,7 +2541,7 @@ body.drawer-open { overflow: hidden; }
   async function api(path, opts) {
     opts = opts || {};
     var method = opts.method || 'GET';
-    var headers = { 'Accept': 'application/json' };
+    var headers = { 'Accept': 'application/json', 'X-Galaxy-Admin': '1' };
     if (app.key) headers['X-Galaxy-Key'] = app.key;
     var body;
     if (opts.body !== undefined) {
@@ -6613,7 +6613,7 @@ body.drawer-open { overflow: hidden; }
     var tc = tacitContent(tacit);
     if (!tc) return '';
     var mi = tacitModeInfo(tc.mode);
-    var rule = '只是潜意识贴上的画面 / 感受 / 联想，不是动机指令或引用清单；表层自然接住 / 秒懂（如“我想到了终末地”），不解释“因为 L4 提示”，对不上就忽略。';
+    var rule = '只是潜意识贴上的画面 / 感受 / 联想，不是动机指令或引用清单；表层自然接住 / 秒懂（如“我想到了终末地”）；不必主动讲解内部 L4 机制或逐条复述，若用户问起可自然说明是突然想到/联想到的（不编造经历），被问及是否受记忆/提示影响时可如实说明；对不上就忽略。';
     function row(label, items, cls, showStrength, max) {
       if (!items.length) return '';
       var show = items.slice(0, max || 8);

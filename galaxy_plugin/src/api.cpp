@@ -28,9 +28,9 @@ namespace {
 namespace fs = std::filesystem;
 
 void apply_common_headers(httplib::Response& res) {
-    res.set_header("Access-Control-Allow-Origin", "*");
-    res.set_header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Galaxy-Key, X-Galaxy-Thread");
-    res.set_header("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
+    // CORS headers are applied per request in the pre-routing handler (origin
+    // allowlist + Host validation); see apply_cors below. Never emit a blanket
+    // Access-Control-Allow-Origin: * here.
     res.set_header("X-Content-Type-Options", "nosniff");
     res.set_header("X-Frame-Options", "DENY");
     res.set_header("Referrer-Policy", "no-referrer");
@@ -179,6 +179,107 @@ bool auth_ok(const httplib::Request& req, const Config& cfg) {
     return false;
 }
 
+// Human/admin gesture marker for core-persona mutations (confirm/rollback/confirmed
+// update/promote). Browser UI and DSH panel send it; DSH model tools never do, so a
+// prompt-injected tool call cannot change core identity or roll back the persona.
+bool admin_ok(const httplib::Request& req) {
+    std::string v = to_lower_ascii(trim(req.get_header_value("X-Galaxy-Admin")));
+    return v == "1" || v == "true" || v == "yes";
+}
+
+std::string host_without_port(const std::string& raw) {
+    std::string h = trim(raw);
+    if (h.empty()) return h;
+    if (h.front() == '[') {
+        size_t end = h.find(']');
+        if (end != std::string::npos) return h.substr(0, end + 1);
+        return h;
+    }
+    size_t first = h.find(':');
+    if (first != std::string::npos && h.find(':', first + 1) == std::string::npos) return h.substr(0, first);
+    return h;
+}
+
+bool is_loopback_host(const std::string& h) {
+    return h == "127.0.0.1" || h == "localhost" || h == "::1" || h == "[::1]";
+}
+
+// True when an Origin header refers to the same origin as the request Host
+// (scheme http/https + host[:port], with default-port normalization). Same-origin
+// browser requests (e.g. the standalone Web UI's JSON POSTs) are allowed without
+// CORS; every other cross-origin request must be explicitly allowlisted.
+bool origin_matches_host(const std::string& raw_origin, const httplib::Request& req) {
+    std::string o = to_lower_ascii(trim(raw_origin));
+    size_t sep = o.find("://");
+    if (sep == std::string::npos) return false;
+    std::string scheme = o.substr(0, sep);
+    if (scheme != "http" && scheme != "https") return false;
+    std::string rest = o.substr(sep + 3);
+    size_t slash = rest.find('/');
+    if (slash != std::string::npos) rest = rest.substr(0, slash);
+    if (rest.empty() || rest.find('@') != std::string::npos) return false;
+    std::string host = to_lower_ascii(trim(req.get_header_value("Host")));
+    if (host.empty()) return false;
+    if (rest == host) return true;
+    std::string def_port = scheme == "https" ? ":443" : ":80";
+    auto has_port = [](const std::string& hp) {
+        if (hp.empty()) return false;
+        if (hp.front() == '[') return hp.find("]:") != std::string::npos;
+        return hp.find(':') != std::string::npos;
+    };
+    if (!has_port(rest) && rest + def_port == host) return true;
+    if (!has_port(host) && host + def_port == rest) return true;
+    return false;
+}
+
+// Host allowlist: loopback names + the explicitly configured bind host. When bound
+// to 0.0.0.0/:: (LAN mode) any Host is accepted; the default 127.0.0.1 bind rejects
+// foreign Host headers, which blocks browser DNS-rebinding attacks.
+bool host_allowed(const httplib::Request& req, const Config& cfg) {
+    std::string raw = trim(req.get_header_value("Host"));
+    if (raw.empty()) return true;
+    std::string h = host_without_port(to_lower_ascii(raw));
+    if (is_loopback_host(h)) return true;
+    std::string cfg_host = to_lower_ascii(trim(cfg.host));
+    if (cfg_host == "0.0.0.0" || cfg_host == "::" || cfg_host == "[::]") return true;
+    if (!cfg_host.empty() && (h == cfg_host || h == "[" + cfg_host + "]")) return true;
+    return false;
+}
+
+bool origin_allowed(const std::string& origin, const Config& cfg) {
+    std::string o = trim(origin);
+    if (o.empty()) return false;
+    std::string configured = trim(cfg.cors_origins);
+    if (configured == "*") return true;
+    // Default: same-origin only. The standalone UI is served from the same origin
+    // and needs no CORS; any cross-origin browser request is rejected (403) unless
+    // its exact origin is explicitly allowlisted (or "*" is set). This also blocks
+    // other localhost pages from reading the Hub.
+    if (configured.empty()) return false;
+    std::string lo = to_lower_ascii(o);
+    for (const auto& part : split(configured, ',')) {
+        std::string c = to_lower_ascii(trim(part));
+        if (!c.empty() && c == lo) return true;
+    }
+    return false;
+}
+
+void apply_cors(const httplib::Request& req, httplib::Response& res, const Config& cfg) {
+    std::string origin = trim(req.get_header_value("Origin"));
+    // Same-origin requests need no CORS headers; only explicitly allowlisted
+    // origins get Access-Control-Allow-Origin.
+    if (origin.empty() || !origin_allowed(origin, cfg)) return;
+    if (trim(cfg.cors_origins) == "*") {
+        res.set_header("Access-Control-Allow-Origin", "*");
+    } else {
+        res.set_header("Access-Control-Allow-Origin", origin);
+        res.set_header("Vary", "Origin");
+    }
+    res.set_header("Access-Control-Allow-Headers",
+                   "Content-Type, Authorization, X-Galaxy-Key, X-Galaxy-Thread, X-Galaxy-Admin");
+    res.set_header("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
+}
+
 }  // namespace
 
 int run_server(Config cfg) {
@@ -195,10 +296,63 @@ int run_server(Config cfg) {
         svr.set_logger([](const httplib::Request&, const httplib::Response&) {});
     }
 
-    // CORS preflight only. Auth is checked inside route handlers, after httplib
-    // has consumed the request body, so a rejected POST cannot leave unread bytes
-    // in a keep-alive socket (Windows RST race).
-    svr.set_pre_routing_handler([](const httplib::Request& req, httplib::Response& res) {
+    // Request-boundary guards run before routing:
+    //   1) Host allowlist (loopback + configured bind host) blocks DNS rebinding.
+    //   2) CORS is same-origin only by default (explicit opt-in via
+    //      GALAXY_PLUGIN_CORS_ORIGINS=* or an exact origin list); cross-origin
+    //      browser requests (including other localhost pages) are rejected 403.
+    //   3) OPTIONS preflight handled here; auth still runs inside route handlers
+    //      after httplib consumed the body (avoids keep-alive RST races).
+    svr.set_pre_routing_handler([&cfg](const httplib::Request& req, httplib::Response& res) {
+        if (!host_allowed(req, cfg)) {
+            if (starts_with(req.path, "/v1/")) {
+                send_openai_error(res, 403, "invalid Host header (loopback/configured host only)", "invalid_host");
+            } else {
+                send_json(res, 403, error_body(403, "invalid_host", "invalid Host header (loopback/configured host only)"));
+            }
+            // Reject before route/body handling: close the connection so a POST
+            // body cannot desync a keep-alive socket for the next request.
+            res.set_header("Connection", "close");
+            return httplib::Server::HandlerResponse::Handled;
+        }
+        // CSRF guard: any browser request carrying an Origin that is neither the
+        // request's own origin nor explicitly allowlisted is rejected outright, for
+        // every method. This blocks cross-origin "simple" POSTs (text/plain / form /
+        // sendBeacon) even though they skip preflight, and blocks other localhost
+        // pages from reading the Hub by default.
+        std::string origin = trim(req.get_header_value("Origin"));
+        if (!origin.empty() && !origin_allowed(origin, cfg) && !origin_matches_host(origin, req)) {
+            if (starts_with(req.path, "/v1/")) {
+                send_openai_error(res, 403, "cross-origin request rejected (Origin not allowed)", "origin_forbidden");
+            } else {
+                send_json(res, 403, error_body(403, "origin_forbidden", "cross-origin request rejected (Origin not allowed)"));
+            }
+            res.set_header("Connection", "close");
+            return httplib::Server::HandlerResponse::Handled;
+        }
+        // State-changing bodies must be JSON. This blocks text/plain / form-based
+        // cross-origin "simple requests" (no preflight) from reaching handlers that
+        // would otherwise parse a JSON-looking body regardless of Content-Type.
+        if (req.method == "POST" || req.method == "PUT" || req.method == "PATCH") {
+            std::string ct = to_lower_ascii(trim(req.get_header_value("Content-Type")));
+            bool has_body = false;
+            std::string cl = trim(req.get_header_value("Content-Length"));
+            if (!cl.empty()) {
+                try { has_body = std::stoll(cl) > 0; } catch (...) { has_body = true; }
+            }
+            if (!req.get_header_value("Transfer-Encoding").empty()) has_body = true;
+            bool json_ct = ct.find("application/json") != std::string::npos;
+            if ((has_body || !ct.empty()) && !json_ct) {
+                if (starts_with(req.path, "/v1/")) {
+                    send_openai_error(res, 415, "Content-Type must be application/json", "unsupported_media_type");
+                } else {
+                    send_json(res, 415, error_body(415, "unsupported_media_type", "Content-Type must be application/json"));
+                }
+                res.set_header("Connection", "close");
+                return httplib::Server::HandlerResponse::Handled;
+            }
+        }
+        apply_cors(req, res, cfg);
         if (req.method == "OPTIONS") {
             apply_common_headers(res);
             res.status = 204;
@@ -345,17 +499,36 @@ int run_server(Config cfg) {
     POST("/api/persona/propose", [&hub](const httplib::Request& req, httplib::Response& res) {
         send_json(res, 200, hub.persona_propose(parse_body(req)));
     });
-    POST("/api/persona/update", [&hub](const httplib::Request& req, httplib::Response& res) {
-        send_json(res, 200, hub.persona_update(parse_body(req)));
+    // Core-persona mutations require the human/admin gesture header. DSH model
+    // tools never send X-Galaxy-Admin, so prompt-injected tool calls can propose
+    // changes but cannot confirm/rollback/overwrite core identity or promote roles.
+    auto require_human_confirm = [](const httplib::Request& req, const char* what) {
+        if (!admin_ok(req)) {
+            throw ApiError(403, "admin_confirmation_required",
+                           std::string(what) + " requires explicit user confirmation in the Galaxy panel (X-Galaxy-Admin); agent tools cannot perform it");
+        }
+    };
+    POST("/api/persona/update", [&hub, &require_human_confirm](const httplib::Request& req, httplib::Response& res) {
+        json body = parse_body(req);
+        if (jstr(body, "group", "") == "core" && jbool(body, "confirmed", false)) {
+            require_human_confirm(req, "confirmed core persona update");
+        }
+        send_json(res, 200, hub.persona_update(body));
     });
-    POST("/api/persona/confirm", [&hub](const httplib::Request& req, httplib::Response& res) {
-        send_json(res, 200, hub.persona_confirm(parse_body(req)));
+    POST("/api/persona/confirm", [&hub, &require_human_confirm](const httplib::Request& req, httplib::Response& res) {
+        json body = parse_body(req);
+        if (jbool(body, "approved", true)) require_human_confirm(req, "approving a persona proposal");
+        send_json(res, 200, hub.persona_confirm(body));
     });
-    POST("/api/persona/rollback", [&hub](const httplib::Request& req, httplib::Response& res) {
-        send_json(res, 200, hub.persona_rollback(parse_body(req)));
+    POST("/api/persona/rollback", [&hub, &require_human_confirm](const httplib::Request& req, httplib::Response& res) {
+        json body = parse_body(req);
+        require_human_confirm(req, "persona rollback");
+        send_json(res, 200, hub.persona_rollback(body));
     });
-    POST("/api/persona/promote-role", [&hub](const httplib::Request& req, httplib::Response& res) {
-        send_json(res, 200, hub.persona_promote_role(parse_body(req)));
+    POST("/api/persona/promote-role", [&hub, &require_human_confirm](const httplib::Request& req, httplib::Response& res) {
+        json body = parse_body(req);
+        if (jbool(body, "confirmed", false)) require_human_confirm(req, "confirmed long-term role promotion");
+        send_json(res, 200, hub.persona_promote_role(body));
     });
 
     // ---------------- feedback ----------------
@@ -369,7 +542,9 @@ int run_server(Config cfg) {
     // ---------------- world / actions / outbox ----------------
     GET("/api/world", [&hub](const httplib::Request&, httplib::Response& res) { send_json(res, 200, hub.world()); });
     GET("/api/phone", [&hub](const httplib::Request& req, httplib::Response& res) {
-        send_json(res, 200, hub.phone_inbox(qp(req, "thread_id"), qp(req, "status"), qint(req, "limit", 50)));
+        std::string view = to_lower_ascii(qp(req, "view"));
+        bool ai_view = view == "ai" || view == "agent";
+        send_json(res, 200, hub.phone_inbox(qp(req, "thread_id"), qp(req, "status"), qint(req, "limit", 50), ai_view));
     });
     POST("/api/world/act", [&hub](const httplib::Request& req, httplib::Response& res) {
         send_json(res, 200, hub.world_act(parse_body(req)));
@@ -491,7 +666,9 @@ int run_server(Config cfg) {
             } catch (...) {
             }
         }
-        send_json(res, 200, hub.timeline(qp(req, "thread_id"), qint(req, "limit", 50), before));
+        std::string view = to_lower_ascii(qp(req, "view"));
+        bool ai_view = view == "ai" || view == "agent";
+        send_json(res, 200, hub.timeline(qp(req, "thread_id"), qint(req, "limit", 50), before, ai_view));
     });
     GET("/api/world/model", [&hub](const httplib::Request&, httplib::Response& res) {
         send_json(res, 200, hub.world_model());

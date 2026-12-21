@@ -85,7 +85,7 @@ bool PersonHub::phone_held_locked() {
     return phone_object_location_locked(db_) == "held";
 }
 
-json PersonHub::phone_summary_locked(const std::string& thread_id, const std::string& status, int limit) {
+json PersonHub::phone_summary_locked(const std::string& thread_id, const std::string& status, int limit, bool ai_view) {
     if (limit <= 0) limit = 50;
     if (limit > 200) limit = 200;
     json phone = world_.get_object("phone").value_or(json(nullptr));
@@ -109,7 +109,26 @@ json PersonHub::phone_summary_locked(const std::string& thread_id, const std::st
     int pending = pending_count_locked(db_);
     int unanswered = unanswered_count_locked(db_);
     bool held = loc == "held";
+    // AI-facing view: while the phone is not in hand, hide message content, unread
+    // counts, pending/unanswered counts and even whether any message exists. This is
+    // the view used by DSH's galaxy_phone_inbox / galaxy_world_look tools; the human
+    // panel (observer view) still sees the full inbox for oversight.
+    if (ai_view && !held) {
+        return json{
+            {"view", "ai"},
+            {"location", loc},
+            {"held", false},
+            {"state", {{"screen", "off"}, {"unread", 0}}},
+            {"unread", 0},
+            {"pending", nullptr},
+            {"unanswered", nullptr},
+            {"messages", json::array()},
+            {"total", nullptr},
+            {"note", "手机不在手上（未拿手机）：外部消息只在手机上排队，内容/数量对 AI 不可见；先 take phone（或 take phone 后 phone_look）才能查看。人类观察视图（/api/phone 默认）仍可查看收件箱。"},
+        };
+    }
     json out = {
+        {"view", ai_view ? "ai" : "observer"},
         {"location", loc},
         {"held", held},
         {"state", state},
@@ -123,9 +142,9 @@ json PersonHub::phone_summary_locked(const std::string& thread_id, const std::st
     return out;
 }
 
-json PersonHub::phone_inbox(const std::string& thread_id, const std::string& status, int limit) {
+json PersonHub::phone_inbox(const std::string& thread_id, const std::string& status, int limit, bool ai_view) {
     std::lock_guard<std::recursive_mutex> lock(mu_);
-    json s = phone_summary_locked(thread_id, status, limit);
+    json s = phone_summary_locked(thread_id, status, limit, ai_view);
     s["ok"] = true;
     return s;
 }

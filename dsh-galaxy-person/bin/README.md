@@ -19,9 +19,14 @@ Lookup order when neither `config.binaryPath` nor `GALAXY_PERSON_BIN` is set:
 1. `bin/galaxy_person.exe`, `bin/galaxy_person`
 2. `../galaxy_plugin/build/galaxy_person.exe`, `../galaxy_plugin/build/Release/galaxy_person.exe`
    (and the same without `.exe`)
-3. `galaxy_person(.exe)` on `PATH`
 
-An explicit `binaryPath` or `GALAXY_PERSON_BIN` is the only candidate (no fallback search).
+There is **no `PATH` search**. An explicit `binaryPath` or `GALAXY_PERSON_BIN` is the only
+candidate (no fallback search). Before auto-starting, the binary is verified against a pinned
+SHA-256: the bundled exe is always checked against `bin/galaxy_person.exe.sha256` (refused if
+missing/mismatched); an explicit path can be pinned with `binarySha256` /
+`GALAXY_PERSON_BIN_SHA256` (unpinned explicit paths are allowed but logged as a warning). The
+child process receives a minimal environment (OS essentials + `GALAXY_*` only), never the full
+`process.env`.
 When `home` is not configured, auto-start uses `<repo>/.galaxy-person` (or
 `GALAXY_PERSON_HOME` / `config.home`); it never falls back to `~/.galaxy-person` while a
 workspace root is detectable.

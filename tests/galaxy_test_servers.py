@@ -991,6 +991,19 @@ class GalaxyClient:
     def post_response(self, path: str, json: Any = None, **kwargs: Any) -> HttpResponse:
         return self.request("POST", path, json=json, **kwargs)
 
+    # Human/admin gesture header required by core-persona mutations (confirm
+    # approve / rollback / confirmed core update / confirmed promote-role).
+    def admin_post(self, path: str, json: Any = None, *, expect: int | tuple[int, ...] = 200,
+                   **kwargs: Any) -> Any:
+        headers = dict(kwargs.pop("headers", None) or {})
+        headers["X-Galaxy-Admin"] = "1"
+        return self.post(path, json, expect=expect, headers=headers, **kwargs)
+
+    def admin_post_response(self, path: str, json: Any = None, **kwargs: Any) -> HttpResponse:
+        headers = dict(kwargs.pop("headers", None) or {})
+        headers["X-Galaxy-Admin"] = "1"
+        return self.post_response(path, json, headers=headers, **kwargs)
+
     def delete(self, path: str, *, expect: int | tuple[int, ...] = 200,
                **kwargs: Any) -> Any:
         response = self.request("DELETE", path, **kwargs)

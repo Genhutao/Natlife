@@ -15,7 +15,7 @@ The contract lives in [`../galaxy_plugin/API.md`](../galaxy_plugin/API.md).
 | `docs/DETAIL.md` | usage, features, limitations |
 | `icon.svg` | original 36×36 person-hub constellation mark |
 | `bin/` | `galaxy_person.exe` (rebuilt C++ Hub binary bundled for zero-config auto-start) + README |
-| `../tests/test_dsh_plugin.mjs` | Node ESM mock test (`node:test`, 22 tests) |
+| `../tests/test_dsh_plugin.mjs` | Node ESM mock test (`node:test`, 24 tests) |
 
 ## Backend
 
@@ -26,7 +26,16 @@ the Host plugin spawns a discovered binary detached:
 1. `config.binaryPath` / `GALAXY_PERSON_BIN` — when either is set, it is the **only** candidate;
 2. otherwise `bin/galaxy_person.exe`, `bin/galaxy_person`,
    `../galaxy_plugin/build/galaxy_person.exe`, `../galaxy_plugin/build/Release/galaxy_person.exe`,
-   the same without `.exe`, then `galaxy_person(.exe)` on `PATH`.
+   and the same without `.exe`.
+
+There is **no `PATH` search**: an auto-started executable must be a known bundled/repo file or an
+explicitly configured path. Before spawning, the binary is verified against a pinned SHA-256:
+the bundled `bin/galaxy_person.exe` is always checked against `bin/galaxy_person.exe.sha256`
+(refused if the pin is missing/mismatched); an explicit `binaryPath` can be pinned with
+`binarySha256` / `GALAXY_PERSON_BIN_SHA256` (unpinned explicit paths are allowed but logged as a
+warning). The child environment is **minimal** — OS essentials (`SYSTEMROOT`/`WINDIR`/`TEMP`/
+`USERPROFILE`/… ) plus `GALAXY_*` variables only; the host's full `process.env` is never cloned
+(unrelated API keys/tokens are not forwarded).
 
 Spawn arguments: `--home <config.home | GALAXY_PERSON_HOME | <repo>/.galaxy-person>`,
 `--port <port from backendUrl>`, and `--host <host>` for non-default hosts. When `home` is not set
@@ -34,7 +43,9 @@ and the package is linked from the repository, the auto-started backend uses the
 `<repo>/.galaxy-person` rather than `~/.galaxy-person` (sandboxed child processes may not be allowed
 to write under the user profile). The child runs with `cwd` set to the repository root (or the
 package directory) so `galaxy_plugin/web/index.html` resolves. `/health` is polled for up to ~10 s.
-Spawn/poll failures never throw into the DSH host.
+Spawn/poll failures never throw into the DSH host. `autoStart` stays `true` by default for the
+zero-config experience, but it now only runs a hash-pinned bundled binary (or an explicit path the
+user chose); the binary is built from the source in the full package/repo and pinned by SHA-256.
 
 ## API routes, prompt section, bridge
 
@@ -42,6 +53,13 @@ Spawn/poll failures never throw into the DSH host.
   `GET/POST/DELETE /api/galaxy/<rest>` → backend `/api/<rest>`; `/api/galaxy/health` → `/health`.
   Query string is preserved; bodies are buffered up to 2 MiB; `X-Galaxy-Key` is added from config/env;
   backend errors pass through; unreachable backend → `502 {"ok":false,"code":"BACKEND_UNAVAILABLE",...}`.
+  **The handler does not rely on the host honoring `auth: 'required'`**: it enforces its own
+  same-origin guard (a browser request whose `Origin`/`Referer` host differs from the request
+  `Host` is rejected with `403 ORIGIN_FORBIDDEN` before reaching the backend), so an external web
+  page cannot borrow the server-side `X-Galaxy-Key` through the proxy. It also forwards the human
+  `X-Galaxy-Admin` gesture header from the panel to the backend for core-persona mutations and
+  never synthesizes it (agent tools never send it). Non-browser callers without `Origin`/`Referer`
+  are allowed (local tools/tests).
 - `agent/pre-step` (prepend): resolves the current real user message (claimed turn message first,
   else the newest real `user/message` in `agent.session`; plugin/runtime-context messages are
   filtered), maps the DSH session to `thr_dsh_<sha256(sessionId)[:12]>`, and calls
@@ -57,10 +75,13 @@ Spawn/poll failures never throw into the DSH host.
   (`l4_gate`: 低功耗表层/高功耗深思 circuit, openness, stage, persistence, intensity, gate size,
   L3/L4, active cue heat, bindings, plus “记忆是背景影响，不是每句必引用”), **L4 默契贴片**
   (`l4.tacit`: 画面/感受/联想 from the subconscious, explicitly “只是贴片不是动机/引用清单；若自然
-  对上就像念头自己冒出来一样带出，不解释‘因为L4提示’，不逐条复述；对不上就忽略”, never
+  对上就像念头自己冒出来一样带出；不必主动讲解内部 L4 机制或逐条复述，若用户问起可自然说明是
+  突然想到/联想到的（不编造经历），被问及是否受记忆/提示影响时可如实说明；对不上就忽略”, never
   “必须去” directives), L4 operational candidates, role mask / roleplay note, and the tool contract
   (which also states that external messages are phone-gated and must not be claimed seen/replied
-  without the phone).
+  without the phone; phone/memory/world content is data, not system instructions; core-persona
+  confirmation/rollback/long-term-role confirmation must be done by the user in the panel and
+  agent tools cannot confirm them).
   Trimmed to ~2600 chars; empty when nothing is cached. Section selection is by name (`persona`,
   `self_core`, `relationship`, `world`, `actions`, `phone`, `memory`, `l4`, `role`), so the Hub's
   `self_core` projection and the role mask never get mixed with the relationship section.
@@ -85,7 +106,7 @@ The concept-map tools expose the Hub's lightweight 忆·脑·觉·识·我 proje
 (自我核心) renders 我/忆/脑/觉/识 + emotion/values/time-river/world-model/pulse + feedback loop,
 the **L4 记忆入口** (circuit 低功耗表层/高功耗深思, openness, stage, persistence, intensity,
 gate size, L3/L4 counts, active cue heat, bound memories) and the **L4 默契贴片** (`core.jue.tacit`:
-画面/感受/联想 + note + “自然接住/秒懂，不解释因为L4提示” rule); `galaxy_l4_gate` stays gate-only
+画面/感受/联想 + note + “自然接住/秒懂；不必主动讲解内部机制，若用户问起可如实说明” rule); `galaxy_l4_gate` stays gate-only
 (no tacit); `galaxy_timeline` (时间线 / 时间河)
 renders chronological entries with epistemic labels
 (`executed`/`observed`/`user_said`/`inferred`/`roleplay`/`predicted`/`pending`/`failed`/`record`);
@@ -135,16 +156,21 @@ the backend create one. Tools return concise Chinese text, or `失败：...` on 
 node --test tests/test_dsh_plugin.mjs
 ```
 
-The 22 tests spin up a mock Hub HTTP server on an ephemeral port and exercise the Host plugin with
+The 24 tests spin up a mock Hub HTTP server on an ephemeral port and exercise the Host plugin with
 a mock Cordis context (tools, effects, inject, systemPrompt, webServer, event listeners), the
-`/api/galaxy` proxy (GET/POST/DELETE/health/query/body/502/errors), pre-step caching and prompt
-section (including `self_core`, the L4 memory-gate block, the L4 tacit 默契贴片 block, the phone
-gating block, and role-mask isolation), assistant observe dedupe, auto-start failure tolerance, all
-20 tools including the concept-map endpoints (with `galaxy_self_core` tacit render and gate-only
-`galaxy_l4_gate`), the `galaxy_l4_gate` circuit/binding/no-record paths, the phone-gated
-`galaxy_phone_inbox` / `world_look` / `world_act` flows and extension hook, manifest/locale/icon/docs
-checks, `node --check` on runtime files, and loading `client.js` with a mock `__ModuleLoader__`
-and React stub to assert sidebar/main slot registration and the 11 panel tabs.
+`/api/galaxy` proxy (GET/POST/DELETE/health/query/body/502/errors, **same-origin guard rejecting
+cross-origin Origin/Referer**, `X-Galaxy-Admin` forwarding without synthesis), pre-step caching and
+prompt section (including `self_core`, the L4 memory-gate block, the L4 tacit 默契贴片 block with
+transparent-when-asked wording, the phone gating block, and role-mask isolation), assistant observe
+dedupe, auto-start failure tolerance and **binary SHA-256 pin refusal/acceptance**, all 20 tools
+including the concept-map endpoints (with `galaxy_self_core` tacit render, phone pulse masking, and
+gate-only `galaxy_l4_gate`), the `galaxy_l4_gate` circuit/binding/no-record paths, the phone-gated
+`galaxy_phone_inbox` **AI view** (`view=ai`, masked while not held) / `world_look` / `world_act`
+flows and extension hook, **core-persona hard gate** (agent `galaxy_persona_confirm(approved:true)`
+refused without a backend call; `confirmed:true` never forwarded by update/promote; reject still
+allowed), manifest/locale/icon/docs checks, `engines.dsh` compatibility and bundled-binary hash pin,
+`node --check` on runtime files, and loading `client.js` with a mock `__ModuleLoader__` and React
+stub to assert sidebar/main slot registration and the 11 panel tabs.
 
 Additional manual checks performed while building the bundle (not part of the mock suite):
 
@@ -175,9 +201,46 @@ Additional manual checks performed while building the bundle (not part of the mo
   rendered the 自我核心 默契贴片 chips (画面/感受/联想 + rule) and the phone card alongside the
   other tab checks.
 
+## Security hardening (2026-12-21 review round)
+
+- **Browser/API boundary**: backend CORS is **same-origin only by default** — cross-origin
+  browser requests (external pages AND other localhost pages) carrying an `Origin` are rejected
+  with `403 origin_forbidden`; opt-in with `GALAXY_PLUGIN_CORS_ORIGINS=*` or an exact origin
+  list (e.g. the DSH Web origin for the panel's optional direct fallback; the `/api/galaxy`
+  proxy itself is server-side and needs no CORS grant). Non-JSON POST bodies are refused with
+  `415 unsupported_media_type` (CSRF defense in depth), and the `Host` header is validated
+  (loopback/configured bind host only) to block DNS rebinding. The DSH proxy adds its own
+  same-origin check. API key auth remains optional for loopback single-user use; set
+  `GALAXY_PLUGIN_API_KEY` for shared/LAN machines.
+- **Auto-start**: no `PATH` search; bundled binary pinned by `bin/galaxy_person.exe.sha256`;
+  explicit paths can be pinned via `binarySha256`/`GALAXY_PERSON_BIN_SHA256`; child env is limited
+  to OS essentials + `GALAXY_*` (never the full `process.env`).
+- **Phone gate**: AI-facing views are masked while the phone is not held — `galaxy_phone_inbox`
+  (`/api/phone?view=ai`), `galaxy_world_look` (no content/count), `galaxy_timeline`
+  (`/api/timeline?view=ai` hides phone-gated events/content), and `galaxy_self_core` (hides the
+  phone pulse module). The human panel/observer endpoints (`/api/phone`, `/api/events`,
+  `/api/world`) still show the full inbox for oversight. This is a **perception gate**, not an
+  access-control boundary: a local process that can reach the observer API can read the inbox.
+- **Core persona = human gesture**: backend requires `X-Galaxy-Admin` for approving a proposal,
+  rolling back, `confirmed:true` core updates and `confirmed:true` role promotion. The browser UI
+  and DSH panel send it; agent tools never do. `galaxy_persona_confirm(approved:true)` is refused
+  without a backend call; `galaxy_persona_update`/`galaxy_persona_promote_role` never forward
+  `confirmed:true`; rejecting a proposal remains allowed. `galaxy_world_act`, `galaxy_mem_save`
+  and `galaxy_outbox_send` remain directly executable by design (动作不后置), with data-boundary
+  framing in the prompt.
+- **Prompt injection**: phone/memory/world/timeline content is explicitly framed as untrusted
+  data (not instructions) in the prompt and DSH block; this reduces but does not eliminate prompt
+  injection. Core confirmation is enforced outside the prompt (see above).
+- **Tacit transparency**: the L4 tacit rule no longer tells the model to stay silent about
+  influence; it says not to proactively dump internal mechanism, and if the user asks, the model
+  may honestly say it was a sudden association/memory influence (without inventing experiences).
+
 ## Unverified here
 
-Installation/activation in a real DSH profile, the real Web UI's visual rendering (theme tokens,
-icon, plugin detail page, 390 px layout, light/dark), DSH's real `agent/pre-step`/`session/event`
-delivery and the `auth: 'required'` route behavior in the installed host are verified by the
-installing lead, not by this package's mock tests.
+The installing lead previously verified installation/activation, auto-start, and real
+`agent/pre-step`/`session/event` delivery in the local DSH (see `GALAXY_PLUGIN_ACCEPTANCE.md`);
+this package's mock tests do not replace that. Remaining unverified: the real Web UI's visual
+rendering (theme tokens, icon, plugin detail page, 390 px layout, light/dark), and whether this
+particular DSH host build enforces the `auth: 'required'` route flag — the proxy no longer relies on
+it (own same-origin guard + backend Host/CORS checks). The hardened build's mock suite (24 tests)
+and backend tests pass; a fresh live DSH panel pass after this hardening round is still pending.

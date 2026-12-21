@@ -119,7 +119,9 @@ public:
     // world / actions / outbox / phone inbox
     json world();
     json world_act(const json& body);
-    json phone_inbox(const std::string& thread_id, const std::string& status, int limit);
+    // ai_view=true masks message content/unread/pending when the phone is not held
+    // (the AI-facing view used by DSH tools); observer (default) is for the human UI.
+    json phone_inbox(const std::string& thread_id, const std::string& status, int limit, bool ai_view = false);
     json actions(const std::string& thread_id, int limit);
     json action_record(const json& body);
     json self_state(const std::string& thread_id, int limit);
@@ -158,7 +160,10 @@ public:
 
     // concept-map projections (lightweight; see CONCEPT_MAP_INTEGRATION.md)
     json self_core();
-    json timeline(const std::string& thread_id, int limit, const std::optional<int64_t>& before_seq);
+    // ai_view=true hides phone-gated external-message events/content while the
+    // phone is not held (AI-facing timeline); observer (default) is for the human UI.
+    json timeline(const std::string& thread_id, int limit, const std::optional<int64_t>& before_seq,
+                  bool ai_view = false);
     json world_model();
     json pulse();
     json ext_world(const json& body);
@@ -190,7 +195,8 @@ private:
     json ensure_thread_locked(const std::string& thread_id, const std::string& kind, const std::string& title,
                               const std::string& summary = "", const json& tags = json::array());
     // phone inbox / device gating helpers (phone.cpp)
-    json phone_summary_locked(const std::string& thread_id = "", const std::string& status = "", int limit = 50);
+    json phone_summary_locked(const std::string& thread_id = "", const std::string& status = "", int limit = 50,
+                              bool ai_view = false);
     json phone_enqueue_locked(const std::string& platform, const std::string& channel, const std::string& sender,
                               const std::string& user_id, const std::string& content, const std::string& kind,
                               const std::string& external_message_id, const std::string& thread_id, const json& meta);

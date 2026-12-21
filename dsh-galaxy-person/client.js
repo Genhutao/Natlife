@@ -424,6 +424,9 @@ window.__ModuleLoader__.load({
       const timeoutMs = options.timeoutMs || REQUEST_TIMEOUT_MS
       const timer = setTimeout(() => { try { controller.abort() } catch { /* noop */ } }, timeoutMs)
       const headers = { accept: 'application/json' }
+      // Human panel gesture: backend requires X-Galaxy-Admin for core-persona
+      // confirm/rollback/confirmed update/promote. Agent tools never send it.
+      headers['x-galaxy-admin'] = '1'
       if (mode === 'direct' && apiKey) headers['x-galaxy-key'] = apiKey
       let body
       if (options.body !== undefined) {
@@ -991,7 +994,7 @@ window.__ModuleLoader__.load({
                   ...tacit.associations.slice(0, 5).map((item, index) => h('span', { key: `tacit-assoc-${index}`, className: 'gp-chip static' }, `联想 · ${shortText(item, 42)}`)),
                 ]),
                 h('p', { className: 'gp-faint gp-preline' }, tacit.note || '潜意识贴片：只贴画面/感受/联想，不是动机指令；由表层自然接住/秒懂；对不上就忽略。'),
-                h('p', { className: 'gp-faint' }, '若与当前话头自然对上，就像念头自己冒出来一样带出，不解释“因为L4提示”，不逐条复述；对不上就忽略。')) : null,
+                h('p', { className: 'gp-faint' }, '若与当前话头自然对上，就像念头自己冒出来一样带出；不必主动讲解内部 L4 机制或逐条复述，若用户问起可自然说明是突然想到/联想到的（不编造经历），被问及是否受记忆/提示影响时可如实说明；对不上就忽略。')) : null,
             h('p', { className: 'gp-faint gp-preline' }, gateNote || '记忆是背景影响，不是每句必引用；低功耗表层多数话只走表层，高功耗深思时才逐渐绑定 L4；切换话题入口回落并衰减；L3 恢复不等于已绑定。'),
             h('p', { className: 'gp-faint' }, '高/低功耗是过思考回路，不是内容安全门禁；记忆入口随话题持续、强度与线索热度渐变，切换话题会回落。')),
 
@@ -1955,7 +1958,7 @@ window.__ModuleLoader__.load({
 
           h('section', { className: 'gp-card' },
             h('h2', null, '执行世界动作'),
-            h('p', { className: 'gp-muted' }, '动作只改变 Galaxy 的模拟世界并记入动作账本，不是现实世界操作；只有成功且非角色扮演的动作才改库存/状态；失败会记录并不改世界。手机门控：take phone 拿到手机并送达排队消息；phone_look / phone_reply 需要手机在手；phone_reply 用 params.content（可选 message_id）回复并进入 Outbox；put phone {container:"desk"} 放回书桌并让外部消息重新排队。'),
+            h('p', { className: 'gp-muted' }, '动作只改变 Galaxy 的模拟世界并记入动作账本，不是现实世界操作；只有成功且非角色扮演的动作才改库存/状态；失败会记录并不改世界。手机门控：take phone 拿到手机并送达排队消息；phone_look / phone_reply 需要手机在手；phone_reply 用 params.content（可选 message_id）回复并进入 Outbox；put phone {container:"desk"} 放回书桌；之后新到的外部消息重新排队（未拿手机时 AI 看不到任何消息）。'),
             h('div', { className: 'gp-row' },
               h('span', { className: 'gp-faint' }, '手机预设（点击填入表单，不直接执行）：'),
               PHONE_PRESETS.map((preset) => h('button', { key: preset.intent, type: 'button', className: 'sm', onClick: () => applyPreset(preset) }, preset.label))),

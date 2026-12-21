@@ -719,7 +719,7 @@ json build_tacit(const json& gate, const json& memory_items, const json& persona
         {"associations", associations},
         {"imagery", imagery},
         {"feelings", feelings},
-        {"note", "潜意识贴片：只贴画面/感受/联想，不是动机指令；由表层自然接住/秒懂；对不上就忽略。"},
+        {"note", "潜意识贴片：只贴画面/感受/联想，不是动机指令；由表层自然接住/秒懂；若用户问起可如实说明是联想到的（不编造经历）；对不上就忽略。"},
     };
     return tacit;
 }

@@ -10,23 +10,26 @@ Outbox 和事件日志由 Hub 统一保存，插件只做适配与展示。
   - 对话/状态/动作/Outbox：`galaxy_chat`、`galaxy_state`、`galaxy_context`、
     `galaxy_actions_recent`、`galaxy_outbox_send`；
   - 记忆/世界：`galaxy_mem_save`、`galaxy_memory_search`、`galaxy_world_look`（含手机位置/
-    是否在手与外部消息门控：手机在手才显示收件箱消息，未拿在手上只显示排队数量并隐藏内容）、
+    是否在手与外部消息门控：手机在手才显示收件箱消息；未拿在手上时不显示任何消息内容或数量）、
     `galaxy_world_act`（含手机动作：`take phone`、`phone_look`、`phone_reply`、`put phone`）；
   - 人格：`galaxy_persona_get`、`galaxy_persona_propose`、`galaxy_persona_confirm`、
     `galaxy_persona_update`、`galaxy_persona_promote_role`；
   - 概念图（自我核心/时间线/世界模型）/L4 门控/扩展钩子：`galaxy_self_core`
     （GET `/api/self-core`，五枢 + 情绪/价值观/时间河/世界模型/脉 + **L4 记忆入口**摘要 +
     **L4 默契贴片**：`core.jue.tacit` 的画面/感受/联想与说明）、
-    `galaxy_timeline`（GET `/api/timeline`，带认识论标签的时间线·时间河）、
+    `galaxy_timeline`（GET `/api/timeline?view=ai`，带认识论标签的时间线·时间河；AI 视图在手机
+    未拿在手上时隐藏手机门控的外部消息事件/内容）、
     `galaxy_l4_gate`（GET `/api/l4-gate`，读取当前/指定线程的 L4 记忆入口与过思考回路：
     回路·开放度·阶段·持续性·强度·容量·L3/L4·活跃线索热度·绑定记忆 + 说明；保持只管门控，
     不混入默契贴片）、
     `galaxy_world_model`（GET `/api/world/model`，已观察 vs 预测分支）、`galaxy_ext_world`
     （POST `/api/ext/world`，3D/具身/外部世界适配器钩子）；
-  - 手机收件箱：`galaxy_phone_inbox`（GET `/api/phone`，收件箱观察视图：手机位置/是否在手、
-    屏幕、未读/待处理/待回复、消息列表 platform/sender/kind/status/content/`reply_outbox_id` +
-    门控说明与空状态；支持 `thread_id`/`status`/`limit`，省略 `thread_id` 时优先映射线程，
-    该线程无手机消息则回落全局收件箱）。
+  - 手机收件箱：`galaxy_phone_inbox`（GET `/api/phone?view=ai`，**AI 门控视图**：手机位置/是否
+    在手、屏幕；手机未拿在手上时不返回任何消息内容、未读/待处理/待回复数、总数或“是否有消息”，
+    只提示先 `take phone`；手机在手时才返回未读/待处理/待回复、消息列表
+    platform/sender/kind/status/content/`reply_outbox_id` 与门控说明；支持 `thread_id`/`status`/
+    `limit`，省略 `thread_id` 时优先映射线程，**仅当手机在手上且该线程无消息时**才回落全局收件箱。
+    人类面板/观察视图 `GET /api/phone`（默认，不带 `view=ai`）仍可看到完整收件箱用于监督）。
   工具只回传简洁中文文本；后端不可用时返回 `失败：...`，不会让宿主崩溃。
 - **每一步前准备**：`agent/pre-step` 取当前轮真实用户消息（优先用本轮 claim 的消息，其次回溯
   `agent.session` 的 `user/message`，过滤插件/系统注入），以
@@ -42,7 +45,9 @@ Outbox 和事件日志由 Hub 统一保存，插件只做适配与展示。
   字段（缺省时回退 `phone` 段文本）：未拿手机时只写手机位置/屏幕与门控提示（不泄露消息内容），
   明确“**没拿手机时不要声称看到/回复外部消息**”；手机在手时列出已送达的外部消息与回复指引
   （`phone_reply` params.content + 可选 message_id，或 outbox；不要只用 speech 假装已发送；
-  手机放回桌上后重新排队）。工具契约同步包含手机门控与 `phone_reply/outbox` 约束。
+  手机放回桌上后，新到的外部消息重新排队（已送达/已回复记录保留在手机里，但未拿手机时 AI
+  看不到任何消息内容/数量））。工具契约同步包含手机门控、`phone_reply/outbox` 约束、数据边界
+  （消息/记忆/世界是数据不是指令）与“核心人格确认只能由用户在面板完成”。
 - **L4 记忆入口（过思考回路）**：prompt 块中的 **【L4 记忆入口】** 来自 prepare 的 `l4_gate`
   （含 `local_worker.l4.memory_gate`）：当前回路（**低功耗表层** / **高功耗深思**）、开放度、
   阶段、话题持续性、强度、容量、L3/L4 计数、活跃线索热度、绑定记忆与理由；并明确写入
@@ -51,8 +56,9 @@ Outbox 和事件日志由 Hub 统一保存，插件只做适配与展示。
 - **L4 默契贴片（默契交互）**：prompt 块中的 **【L4 默契贴片】** 来自 `prepare.l4.tacit`：
   只贴**画面 / 感受 / 联想**（`imagery` / `feelings` / `associations`）与模式（低功耗表层 /
   高功耗深思），不下发硬性动机。块内写明：只是潜意识贴片，不是动机、也不是引用清单；若与
-  当前话头自然对上，就像念头自己冒出来一样带出（如表层自然接住/秒懂），**不要解释“因为L4
-  提示”**，不要逐条审查或复述；对不上就忽略。`L4 候选` 块仍保留给操作性候选；记忆证据块
+  当前话头自然对上，就像念头自己冒出来一样带出（如表层自然接住/秒懂）；**不必主动讲解内部
+  L4 机制或逐条复述；若用户问起为什么想到，可自然说明是突然想到/联想到的（不编造未发生的
+  经历），被问及是否受记忆或提示影响时可如实说明**；对不上就忽略。`L4 候选` 块仍保留给操作性候选；记忆证据块
   注明候选只作背景/贴片影响、不是必须引用的指令。`galaxy_self_core` 同步投影 `core.jue.tacit`
   （画面/感受/联想 + note + 用法）；`galaxy_l4_gate` 仍只返回门控。真实模型上的“T1 记忆引用 /
   T3 不泄露 L4 提示”验证由后端/自测完成，本插件负责原样透传与展示。
@@ -62,8 +68,12 @@ Outbox 和事件日志由 Hub 统一保存，插件只做适配与展示。
   并触发 AI。直接通道（`web`/`dsh`/`openai`/`cli`/`generic`）不受影响。`take phone` 拿到手机并
   送达排队消息；`phone_look` / `phone_reply` 需手机在手，否则失败
   `phone is not held; take the phone first`；`phone_reply` 以 `params.content`（可带
-  `message_id`）把回复入 Outbox 发往平台/发送方；`put phone {container:"desk"}` 放回书桌并让
-  外部消息重新排队。面板与工具都按此门控展示/约束。
+  `message_id`）把回复入 Outbox 发往平台/发送方；`put phone {container:"desk"}` 放回书桌后，
+  新到的外部消息重新排队。AI 面向的所有视图都按 held 门控：`/api/phone?view=ai`、
+  `galaxy_world_look`（不泄露数量/内容）、`/api/timeline?view=ai`（隐藏手机事件/内容）、
+  `galaxy_self_core`（隐藏 phone 脉模块）；人类观察视图 `/api/phone`、`/api/events`、
+  `/api/world` 仍显示完整收件箱用于监督。**这是感知门控，不是访问控制边界**：能访问观察
+  API 的本机进程仍可读收件箱。
 - **回复写回**：监听 `assistant/message` 与 `session/event` 中的 `assistant/message` 事件，
   把助手文本以 `dsh-assistant:<sessionId>:<seq>` 幂等键发到 `POST /api/dsh/observe`（异步、不阻塞）；
   工具消息、空文本、角色扮演以外不需要的内容会跳过。同一事件两路都到达时只发一次。
@@ -81,7 +91,7 @@ Outbox 和事件日志由 Hub 统一保存，插件只做适配与展示。
     入口 · 过思考回路**卡片（回路徽标 低功耗表层/高功耗深思、开放度/阶段/持续性/强度/容量/
     L3/L4/影响权重/轮次、活跃线索热度 chips、绑定记忆 gist/强度/命中/经由线索、判定理由与
     说明；若 `core.jue.tacit` 存在则在卡片内加一行 **默契贴片**：画面/感受/联想 chips + note +
-    “自然接住/秒懂、不解释因为L4提示、对不上就忽略”规则，不打断现有卡片）、时间线（时间河，
+    “自然接住/秒懂；不必主动讲解内部机制，若用户问起可如实说明；对不上就忽略”规则，不打断现有卡片）、时间线（时间河，
     带 epistemic 标签的最近事件）、世界模型（已观察 vs 预测分支，明确
     predicted 不是事实）、脉/异步通信模块与 Outbox 统计、扩展接口说明（`POST /api/ext/world`、
     `GET /api/extensions`；**无内置 3D 渲染器**，3D/具身适配器通过钩子接入）。
@@ -116,6 +126,7 @@ Outbox 和事件日志由 Hub 统一保存，插件只做适配与展示。
 | `backendUrl` | `GALAXY_PERSON_BACKEND` | 后端地址，默认 `http://127.0.0.1:18083` |
 | `autoStart` | — | 后端 `/health` 不可达时是否自动启动，默认 `true` |
 | `binaryPath` | `GALAXY_PERSON_BIN` | 显式可执行文件；设置后不再搜索默认候选 |
+| `binarySha256` | `GALAXY_PERSON_BIN_SHA256` | 显式 `binaryPath` 的固定 SHA-256；不配则仅告警。内置 `bin/galaxy_person.exe` 始终强制校验 `bin/galaxy_person.exe.sha256` |
 | `home` | `GALAXY_PERSON_HOME` | 传给 `--home` 的数据目录；空则用工作区 `<repo>/.galaxy-person`（避免沙箱子进程写 `~/.galaxy-person`） |
 | `apiKey` / `api_key` | `GALAXY_PLUGIN_API_KEY` | 后端要求鉴权时发送 `X-Galaxy-Key`（不会暴露给页面） |
 | `prepareTimeoutMs` | — | pre-step 准备超时，默认 `900` |
@@ -123,24 +134,34 @@ Outbox 和事件日志由 Hub 统一保存，插件只做适配与展示。
 
 自动启动的候选顺序：显式的 `binaryPath` / `GALAXY_PERSON_BIN`（二者任一存在时只用它）；
 否则 `bin/galaxy_person.exe`、`bin/galaxy_person`、`../galaxy_plugin/build/galaxy_person.exe`、
-`../galaxy_plugin/build/Release/galaxy_person.exe`、对应无扩展名路径、`PATH` 中的
-`galaxy_person(.exe)`。进程以 `detached` 启动，`cwd` 设为工作区仓库根（或插件包目录，便于解析
+`../galaxy_plugin/build/Release/galaxy_person.exe`、对应无扩展名路径。**不再搜索 `PATH`**。
+启动前校验二进制 SHA-256：内置 `bin/galaxy_person.exe` 必须匹配 `bin/galaxy_person.exe.sha256`
+（缺失/不匹配则拒绝启动）；显式路径可用 `binarySha256` / `GALAXY_PERSON_BIN_SHA256` 固定，
+未固定时仅告警。子进程环境为**最小集合**：仅 OS 必需项（`SYSTEMROOT`/`WINDIR`/`TEMP`/
+`USERPROFILE` 等）+ `GALAXY_*`，不克隆宿主的完整 `process.env`（不会把无关 API key/token 传给
+子进程）。进程以 `detached` 启动，`cwd` 设为工作区仓库根（或插件包目录，便于解析
 `galaxy_plugin/web/index.html`），传入 `--home`（配置 / `GALAXY_PERSON_HOME` / 默认
 `<repo>/.galaxy-person`）与从 `backendUrl` 解析的 `--port`（非默认主机另传 `--host`），
 随后最多轮询 `/health` 约 10 秒。显式 `binaryPath` / `GALAXY_PERSON_BIN` 指向不存在的文件时
 不会回退到其他候选，只记录“未找到可执行文件”。
 
 面板直连回退时若后端设置了 API Key，可在「总览」底部的「连接与认证」里填写 Key（存于浏览器
-`localStorage`，仅用于直连请求）；走 `/api/galaxy` 代理时由插件注入，无需填写。
+`localStorage`，仅用于直连请求）；走 `/api/galaxy` 代理时由插件注入，无需填写。**注意**：后端
+默认 CORS 仅同源，面板直连（浏览器从 DSH Web 源跨源到 18083）需要后端设
+`GALAXY_PLUGIN_CORS_ORIGINS=http://127.0.0.1:<DSH Web 端口>`（或 `*`）；只走 `/api/galaxy`
+代理时不需要。
 
 ## 限制与注意
 
 - **依赖后端**：未启动且找不到/起不来可执行文件时，工具返回 `失败：...`，提示段为空，
   代理返回 502，面板显示离线并持续重试；DSH 对话本身仍可继续。
-- **自动启动**：本包 `bin/galaxy_person.exe` 已内置重建的 Hub 二进制；已在真实二进制上实测
-  自动启动（发现 `bin` 或 `../galaxy_plugin/build`、`--home <repo>/.galaxy-person`、`--port`、
-  `cwd` 为仓库根、`/health` 就绪后重试工具）及真实 API/面板渲染冒烟；**尚未**在已安装的 DSH
-  宿主中实测。二进制路径/参数以 `galaxy_plugin/API.md` 的 CLI 为准。
+- **自动启动**：本包 `bin/galaxy_person.exe` 已内置重建的 Hub 二进制并带 `bin/galaxy_person.exe.sha256`；
+  已在真实二进制上实测自动启动（发现 `bin` 或 `../galaxy_plugin/build`、`--home <repo>/.galaxy-person`、
+  `--port`、`cwd` 为仓库根、`/health` 就绪后重试工具）及真实 API/面板渲染冒烟；安装/激活、
+  自动启动与真实 `pre-step`/`observe` 曾在本机 DSH 上由安装方验证（见验收报告）。**本轮安全加固后**
+  的版本通过了 24 项 mock 与后端 102 项测试；真实 DSH 面板视觉/主题与安装后的实景复核仍待登录态
+  验证。`autoStart` 默认仍为 `true`，但只自动运行哈希固定的内置二进制（或用户显式配置的路径）；
+  二进制由完整包/仓库源码构建并固定 SHA-256。二进制路径/参数以 `galaxy_plugin/API.md` 的 CLI 为准。
 - **概念图是投影，不是新主体**：`self_core`/时间河/世界模型是对同一 Hub 的轻量投影，不宣称
   意识或独立人格；`predicted` 分支是推演、不是事实；角色扮演/模拟动作不入现实。
 - **L4 记忆入口 / 过思考回路不是安全门禁**：高/低功耗只描述“表层回应 vs 深思并逐渐绑定
@@ -148,30 +169,54 @@ Outbox 和事件日志由 Hub 统一保存，插件只做适配与展示。
   切换话题会回落并衰减；低功耗表层下 L4 绑定不会形成，L3 恢复不等于已绑定；记忆是背景影响，
   不是每句必引用。`galaxy_l4_gate` 只读；评估/预览/重置走 `/api/l4-gate`（POST/DELETE）。
 - **L4 默契贴片不是动机指令**：`tacit` 只贴画面/感受/联想，不包含“必须去/必须说”的硬性
-  动机；插件 prompt 块显式要求“自然接住/秒懂、不解释因为L4提示、不逐条复述、对不上忽略”，
-  但这是提示层引导，不是硬性过滤；真实模型是否自然带出/是否泄露提示由后端模型与自测验证
-  （本插件只透传字段并展示）。
-- **手机门控是设备/感知门控，不是内容审核**：外部消息（QQ/Bilibili/微信/Telegram/Discord/
-  Slack/电话/群聊等）在手机未拿在手上时只排队、不触发 AI；`galaxy_world_look` 未拿手机时隐藏
-  消息内容，只给位置/排队数量与门控规则；`galaxy_phone_inbox` 是显式收件箱观察视图（手机不在
-  手上也能看到队列与门控说明），工具描述要求不要据此声称已看到/回复，需先 `take phone`/
-  `phone_look`。`phone_reply` 只入 Outbox，不直接发到平台；真实发送仍需通道适配器。
+  动机；插件 prompt 块要求“自然接住/秒懂；不必主动讲解内部机制或逐条复述；若用户问起可如实
+  说明是突然想到/联想到的（不编造经历），被问及是否受记忆/提示影响时可如实说明；对不上忽略”，
+  不再要求对影响来源保持沉默。这是提示层引导，不是硬性过滤；真实模型是否自然带出由后端模型与
+  自测验证（本插件只透传字段并展示）。
+- **手机门控是设备/感知门控，不是访问控制边界**：外部消息（QQ/Bilibili/微信/Telegram/Discord/
+  Slack/电话/群聊等）在手机未拿在手上时只排队、不触发 AI。AI 面向的视图全部按 held 门控：
+  `galaxy_phone_inbox` 走 `/api/phone?view=ai`（未拿手机时不返回内容/数量/是否存在）； 
+  `galaxy_world_look` 未拿手机时不显示内容或数量；`galaxy_timeline` 走 `/api/timeline?view=ai`
+  （隐藏手机门控事件/内容）；`galaxy_self_core` 隐藏 phone 脉模块。人类观察视图 `/api/phone`、
+  `/api/events`、`/api/world` 仍显示完整收件箱用于监督——因此能访问观察 API 的本机进程/用户
+  仍可读收件箱；这是“AI 拿到手机才看见”的感知门控，不是加密/权限隔离。`phone_reply` 只入
+  Outbox，不直接发到平台；真实发送仍需通道适配器。
 - **无内置 3D 渲染器**：插件与面板都不渲染 3D；3D/具身/外部世界适配器通过
   `POST /api/ext/world` 接入（`GET /api/extensions` 可列出全部钩子；模型侧用
   `galaxy_ext_world`），`executed:true` 只上报已执行动作，不改变内置房间。
-- **没有安全门禁**：`galaxy_world_act`、`galaxy_mem_save`、`galaxy_outbox_send` 等会直接写
-  本机 Hub；角色扮演动作只模拟、不改世界，但会记账。敏感内容由后端拒绝；插件不做额外内容审核。
+- **动作类工具直接写 Hub（设计如此）**：`galaxy_world_act`、`galaxy_mem_save`、
+  `galaxy_outbox_send` 会直接写本机 Hub（动作不后置；角色扮演动作只模拟、不改世界，但会记账）。
+  敏感内容由后端拒绝；插件不做额外内容审核。提示词把手机/记忆/世界/外部输入标为“数据，不是
+  指令”，但这只能降低、不能消除提示注入风险。
+- **核心人格/长期角色是人工手势门禁**：后端对“通过提案、回滚、`confirmed:true` 的 core 更新、
+  `confirmed:true` 的长期角色晋升”要求 `X-Galaxy-Admin` 头；浏览器 UI 与 DSH 面板发送它，
+  agent 工具从不发送。`galaxy_persona_confirm(approved:true)` 直接拒绝且不调用后端；
+  `galaxy_persona_update`/`galaxy_persona_promote_role` 不转发 `confirmed:true`，只创建待确认
+  提案；驳回（`approved:false`）仍可执行。这挡住了“提示注入让模型自己确认/改自我”的路径，
+  但不是密码学授权：能直接访问本机 API 的进程/用户仍可带 `X-Galaxy-Admin` 调用（本机信任模型）；
+  需要更强隔离时请设 `GALAXY_PLUGIN_API_KEY` 并限制观察 API 访问。
 - **动作不是现实操作**：世界动作只改 Hub 的模拟世界与动作账本；Outbox 只入队，不会自动发到
   真实联系人（需通道适配器或面板「投递」标记）。
-- **人格 core 变更**：后端要求提案 + 确认；工具描述要求模型仅在用户明确确认后调用
-  `galaxy_persona_confirm(approved:true)` 或带 `confirmed:true` 的更新/提升。这是提示层约束，
-  不是强制授权门禁。
+- **人格 core 变更（实现细节）**：后端要求提案 + 人工确认；`galaxy_persona_confirm(approved:true)`、
+  带 `confirmed:true` 的 core 更新/长期角色晋升、回滚均需 `X-Galaxy-Admin`；DSH 面板/独立 UI
+  会带该头，agent 工具不会。工具描述与 prompt 同步说明“确认/回滚/长期角色激活由用户在面板完成”。
 - **`assistant/message` 事件**：DSH 2.0.24-next 中未发现独立广播事件，本插件同时监听
   `session/event` 兜底；若宿主版本提供 `assistant/message` 也可用，两路用幂等键去重。
-- **`auth: 'required'`**：按 DSH 2.0.24-next 现行插件写法传给 `webServer.register`；该版本
-  host 不解析此字段（路由鉴权由宿主/部署负责），因此代理路由的可达性取决于 DSH Web 服务器
-  的监听范围（默认仅本机回环）。
-- **面板未在真实浏览器 + 已安装 DSH 中做视觉验收**；本包提供 22 项 mock 测试、语法检查、
+- **`auth: 'required'`**：仍按 DSH 现行插件写法传给 `webServer.register`，但**不依赖宿主是否
+  解析该字段**：`proxyHandler` 自己执行同源检查（`Origin`/`Referer` 的 host 必须等于请求
+  `Host`，否则 `403 ORIGIN_FORBIDDEN` 且不访问后端），因此外部网页无法借代理使用服务端注入的
+  `X-Galaxy-Key`；后端自身还有 CORS 默认仅同源 + Host 白名单 + 可选 API Key。无 `Origin`/
+  `Referer` 的非浏览器调用（本机工具/测试）放行。
+- **浏览器/API 边界**：后端默认 CORS **仅同源**——同源 UI 无需 CORS；任何跨源浏览器请求
+  （外部网页、其他 localhost 页面、DSH 面板的直连回退）带 `Origin` 即 403 `origin_forbidden`
+  （所有方法）；`Host` 头只接受回环/配置的绑定主机（默认 `127.0.0.1`，阻止 DNS rebinding）；
+  带 body 的 POST/PUT/PATCH 必须 `application/json`，text/plain/表单/`sendBeacon` 返回 415
+  `unsupported_media_type`（CSRF 纵深）。需要外部浏览器适配器或 DSH 直连回退时显式设置
+  `GALAXY_PLUGIN_CORS_ORIGINS=*` 或精确来源列表（如 `http://127.0.0.1:61421`）；DSH 面板走
+  `/api/galaxy` 代理（服务端）不需要 CORS 白名单，直连回退才需要。回环单用户场景 API Key 仍为
+  可选；共享机器/LAN 暴露请设 `GALAXY_PLUGIN_API_KEY`。`--host 0.0.0.0` 时 Host 白名单放宽
+  （LAN 模式），请自行配 Key。
+- **面板未在真实浏览器 + 已安装 DSH 中做视觉验收**；本包提供 24 项 mock 测试、语法检查、
   真实后端工具/自动启动冒烟与最小渲染器下的 11 个页签渲染冒烟，安装后的图标/详情页/主题
   渲染由 DSH 安装方验证。
 
@@ -189,8 +234,9 @@ delivered messages + `phone_reply`/outbox guidance when held; “没拿手机时
 消息”), `【L4 记忆入口】` (low-power surface / high-power deliberation circuit, openness, stage,
 persistence, intensity, gate size, L3/L4, active cue heat, bound memories, “记忆是背景影响，不是
 每句必引用”), and `【L4 默契贴片】` (tacit imagery/feelings/associations from `l4.tacit`: “只是
-贴片不是动机/引用清单；若自然对上就像念头自己冒出来一样带出，不解释‘因为L4提示’，不逐条
-复述；对不上就忽略”, never “必须去” directives; memory candidates noted as background/tacit,
+贴片不是动机/引用清单；若自然对上就像念头自己冒出来一样带出；不必主动讲解内部 L4 机制或逐条
+复述，若用户问起可自然说明是突然想到/联想到的（不编造经历），被问及是否受记忆/提示影响时可
+如实说明；对不上就忽略”, never “必须去” directives; memory candidates noted as background/tacit,
 not must-cite commands), records assistant replies via `/api/dsh/observe`, proxies `/api/galaxy/*` to the
 backend, and adds a “Galaxy 人格” sidebar panel with overview, 自我核心 (self-core + L4 gate
 card), chat, persona review/rollback/promote, event inspector, cues, world actions (plus a
