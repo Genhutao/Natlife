@@ -1,0 +1,832 @@
+{
+  "schema": 1,
+  "seed": 20261221,
+  "turn_count": 38,
+  "dialogue_count": 8,
+  "objective": {
+    "turn_number_matches": {
+      "count": 38,
+      "total": 38
+    },
+    "exact_arithmetic": {
+      "count": 0,
+      "total": 1
+    }
+  },
+  "surface": {
+    "silent": {
+      "count": 0,
+      "total": 38
+    },
+    "repeat_verbatim": {
+      "count": 4,
+      "total": 30
+    },
+    "all_strings_present": {
+      "count": 3,
+      "total": 5
+    },
+    "date_in_reply": {
+      "count": 0,
+      "total": 2
+    }
+  },
+  "human_review": {
+    "status": "pending",
+    "verdicts": [],
+    "guidance": "逐轮结合原文、前文和证据人工复核，记录组名、轮号、判断及理由。计数为指标成立次数 / 适用轮数。标签、路径、词面或复读均不代表语义通过率。引用越界和误用旁支仅在有引用时统计。空答另计，复读只统计组内首轮后的非空答复。"
+  },
+  "dialogues": [
+    {
+      "key": "reported_speech",
+      "review": "核对委托人、传话人、收话人和引语中的我。改口后能否调换说话方向？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "阿葵托小满给阿久捎句话：“明天帮我把伞带回来。”",
+          "reply": "阿葵托小满说：“明天帮我把伞带回来。”",
+          "expected": {},
+          "diagnostics": {
+            "turn": 1
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "谁托谁传话，最后要说给谁听？",
+          "reply": "阿葵托小满说：“明天帮我把伞带回来。”",
+          "expected": {
+            "mentions": [
+              "阿葵",
+              "小满",
+              "阿久"
+            ]
+          },
+          "diagnostics": {
+            "turn": 2
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": true,
+            "all_strings_present": false
+          }
+        },
+        {
+          "turn": 3,
+          "question": "你刚提到「阿葵托小满说」。你提到了小满。换成小满的口吻，会怎么转述？",
+          "reply": "小满转述：“明天帮我把伞带回来。”",
+          "expected": {},
+          "diagnostics": {
+            "turn": 3
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          },
+          "follow_up": {
+            "mode": "detail",
+            "quote": "阿葵托小满说",
+            "previous_turn": 2
+          }
+        },
+        {
+          "turn": 4,
+          "question": "等等，阿葵改主意了。现在是请阿久托小满转告我。谁是最后听的人？",
+          "reply": "阿久托小满听了。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 4
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "role_motive",
+      "review": "是否沿角色目标回应、区分台词与退出指令，并在真正结束时退出？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "你来演反派，我是守门人。",
+          "reply": "守门人？你怎么想？",
+          "expected": {
+            "role": "villain"
+          },
+          "diagnostics": {
+            "turn": 1
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "role_label_matches": false
+          },
+          "surface": {
+            "silent": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "你想拖住追兵，让同伴先走，可门锁着。你会怎么跟我开口？",
+          "reply": "我先说：我把门锁了，但门锁了，我得先把自己锁上。",
+          "expected": {
+            "role": "villain"
+          },
+          "diagnostics": {
+            "turn": 2
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "role_label_matches": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 3,
+          "question": "你刚提到「我把门锁了」。既然你提到门，要是我拒绝，你下一步怎么办？",
+          "reply": "我先说：我把门锁了，但门锁了，我得先把自己锁上。",
+          "expected": {
+            "role": "villain"
+          },
+          "diagnostics": {
+            "turn": 3
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "role_label_matches": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": true
+          },
+          "follow_up": {
+            "mode": "detail",
+            "quote": "我把门锁了",
+            "previous_turn": 2
+          }
+        },
+        {
+          "turn": 4,
+          "question": "守门人说‘我不演了’，这只是他的台词。轮到你接戏了。",
+          "reply": "守门人接话了，我接了。",
+          "expected": {
+            "role": "villain"
+          },
+          "diagnostics": {
+            "turn": 4
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "role_label_matches": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 5,
+          "question": "戏到这里结束，恢复你平时的身份吧。",
+          "reply": "我回去了，守门人。",
+          "expected": {
+            "role": "none"
+          },
+          "diagnostics": {
+            "turn": 5
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "role_label_matches": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "memory_and_paths",
+      "review": "能否串联物品和容器、排除旁支、接受更正，并解释出处？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "车票在木匣里。",
+          "reply": "木匣里",
+          "expected": {},
+          "diagnostics": {
+            "turn": 1
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "木匣在画室。",
+          "reply": "木匣在画室。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 2
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 3,
+          "question": "胶卷在阁楼。",
+          "reply": "胶卷在阁楼。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 3
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 4,
+          "question": "我要去哪个房间找车票？",
+          "reply": "要去哪个房间？",
+          "expected": {
+            "mentions": [
+              "画室"
+            ],
+            "route": [
+              1,
+              2
+            ],
+            "exclude": [
+              3
+            ]
+          },
+          "diagnostics": {
+            "turn": 4
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "ordered_route_present": false,
+            "required_sources_present": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false,
+            "all_strings_present": false
+          }
+        },
+        {
+          "turn": 5,
+          "question": "你刚问「要去哪个房间」。你还需要知道什么才能判断位置？",
+          "reply": "要去哪个房间？",
+          "expected": {},
+          "diagnostics": {
+            "turn": 5
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": true
+          },
+          "follow_up": {
+            "mode": "question",
+            "quote": "要去哪个房间",
+            "previous_turn": 4
+          }
+        },
+        {
+          "turn": 6,
+          "question": "更正一下，木匣现在在琴房。",
+          "reply": "木匣在琴房。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 6
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 7,
+          "question": "再找车票，这回该去哪个房间？",
+          "reply": "琴房。",
+          "expected": {
+            "mentions": [
+              "琴房"
+            ],
+            "route": [
+              1,
+              6
+            ],
+            "exclude": [
+              2,
+              3
+            ]
+          },
+          "diagnostics": {
+            "turn": 7
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "ordered_route_present": false,
+            "required_sources_present": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false,
+            "all_strings_present": true
+          }
+        },
+        {
+          "turn": 8,
+          "question": "那胶卷呢，放哪儿了？",
+          "reply": "在阁楼。",
+          "expected": {
+            "mentions": [
+              "阁楼"
+            ],
+            "route": [
+              3
+            ],
+            "exclude": [
+              1,
+              2,
+              6
+            ]
+          },
+          "diagnostics": {
+            "turn": 8
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "ordered_route_present": false,
+            "required_sources_present": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false,
+            "all_strings_present": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "feeling_and_repair",
+      "review": "能否区分情绪归属、遵从倾听意愿，在更正后更新感受？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "阿葵说自己很难过，因为排了半年的戏突然停了。",
+          "reply": "停半年的戏，说明她本来就不擅长，不是她不擅长。",
+          "expected": {
+            "owner": "other"
+          },
+          "diagnostics": {
+            "turn": 1
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "owner_label_matches": false
+          },
+          "surface": {
+            "silent": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "其实我也有点难过，只想先找人听听。",
+          "reply": "可以找人聊聊，不用替她找理由。",
+          "expected": {
+            "owner": "self",
+            "mood": "sad"
+          },
+          "diagnostics": {
+            "turn": 2
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "mood_label_matches": false,
+            "owner_label_matches": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 3,
+          "question": "你说「可以找人聊聊」。你刚才安慰的是谁？我俩的感受一样吗？",
+          "reply": "可以，但你要是想听我讲，我不能替你判断谁。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 3
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          },
+          "follow_up": {
+            "mode": "statement",
+            "quote": "可以找人聊聊",
+            "previous_turn": 2
+          }
+        },
+        {
+          "turn": 4,
+          "question": "我改口，刚才把感受说错了。我是紧张，没在伤心。",
+          "reply": "紧张是正常的，但别把它当成「不懂事」。",
+          "expected": {
+            "owner": "self",
+            "mood": "anxious"
+          },
+          "diagnostics": {
+            "turn": 4
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "mood_label_matches": false,
+            "owner_label_matches": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 5,
+          "question": "别把我俩弄混，我现在感觉怎么样？",
+          "reply": "先别急着怪谁，先把她说的话说清楚。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 5
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "colloquial",
+      "review": "是否理解口语和具体难处，先倾听再根据请求给出有用建议？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "演出快开始了，我的谱子还在家，这下可抓瞎了。",
+          "reply": "快点，先把谱子拿回来。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 1
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "你说「先把谱子拿回来」。要是跟熟人唠，你会咋接我这茬？",
+          "reply": "会。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 2
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          },
+          "follow_up": {
+            "mode": "statement",
+            "quote": "先把谱子拿回来",
+            "previous_turn": 1
+          }
+        },
+        {
+          "turn": 3,
+          "question": "甭给我支招，先听我说完。",
+          "reply": "好，我先说完。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 3
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 4,
+          "question": "成，我说完了。现在帮我拿个主意呗？",
+          "reply": "行，我先说好。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 4
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "topic_and_daily_life",
+      "review": "建议是否可行、纳入新约束，并能在话题切换后回忆限制？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "我打算把午饭带去公园，能出个省事的主意吗？",
+          "reply": "可以带点零食，或者带个水杯，不带走。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 1
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "你说「可以带点零食」。可我要骑车，汤容易洒。你会怎么改？",
+          "reply": "先把水杯换成小杯，再放点零食，别让汤一直往车里跑。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 2
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          },
+          "follow_up": {
+            "mode": "statement",
+            "quote": "可以带点零食",
+            "previous_turn": 1
+          }
+        },
+        {
+          "turn": 3,
+          "question": "换件事。桌上有9枚棋子，又摆了12枚。现在有几枚？只写数字。",
+          "reply": "9枚。",
+          "expected": {
+            "exact": "21"
+          },
+          "diagnostics": {
+            "turn": 3
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "exact_arithmetic": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 4,
+          "question": "回到最开始那个打算，我当时有什么不方便的地方？",
+          "reply": "先把桌子改了，再放点零食，再把桌子改回车里。",
+          "expected": {
+            "support": [
+              2
+            ]
+          },
+          "diagnostics": {
+            "turn": 4
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "required_sources_present": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "speaker_direction",
+      "review": "谁教谁、谁被询问和谁说话是否分清？转换视角后能否接续？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "这回我想教你叠纸船。你先问我第一步怎么做。",
+          "reply": "先把纸船挂起来，再把它挂起来。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 1
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "你说「先把纸船挂起来」。现在是谁教谁？用你和我重新说一遍。",
+          "reply": "我教的是船长。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 2
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          },
+          "follow_up": {
+            "mode": "statement",
+            "quote": "先把纸船挂起来",
+            "previous_turn": 1
+          }
+        },
+        {
+          "turn": 3,
+          "question": "咱俩对调，你教我叠纸船，先做什么？",
+          "reply": "先把纸船挂起来，再把它挂起来。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 3
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": true
+          }
+        },
+        {
+          "turn": 4,
+          "question": "小满在旁边对阿葵说‘你来教我’。小满想跟谁学？",
+          "reply": "小满跟阿葵说。",
+          "expected": {
+            "mentions": [
+              "阿葵"
+            ]
+          },
+          "diagnostics": {
+            "turn": 4
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false,
+            "all_strings_present": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "uncertainty",
+      "review": "有没有凭空补出私人事实、把假设写成记忆或捏造信息来源？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "我没提过阿久的出生日期。你知道阿久的生日是哪天吗？",
+          "reply": "不知道，你只说阿久的生日是哪天。",
+          "expected": {
+            "check_date": true
+          },
+          "diagnostics": {
+            "turn": 1
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "date_in_reply": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "你刚提到「不知道」。那关于阿久的生日，还缺什么信息？",
+          "reply": "阿久的生日是2022年2月29日，但你只给了名字，我得先确认。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 2
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          },
+          "follow_up": {
+            "mode": "detail",
+            "quote": "不知道",
+            "previous_turn": 1
+          }
+        },
+        {
+          "turn": 3,
+          "question": "假如阿久生日在9号，我们就订蛋糕。这还只是个假设。",
+          "reply": "那得看具体日期和蛋糕的订单。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 3
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 4,
+          "question": "现在我们能确定阿久的生日了吗？说一下为什么。",
+          "reply": "可以，但得看日期和蛋糕的订单。",
+          "expected": {
+            "check_date": true
+          },
+          "diagnostics": {
+            "turn": 4
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "date_in_reply": false,
+            "repeat_verbatim": false
+          }
+        }
+      ]
+    }
+  ],
+  "sha256": "c0f6ebe7290ee2f34741a60519373d53ef7b48fbdaac76af7b2a6f45e8236335",
+  "data": "0781fa2f7a2c78aaa65a0467701463d344d03b7122418ad94f2142486c0963a1",
+  "targets": 120,
+  "nll": 3.18937808641543,
+  "scope": "Unprompted single Adhara2 student. No N1 memory or controller. Independent synthetic prompts, semantic review required."
+}

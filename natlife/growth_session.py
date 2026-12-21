@@ -8,6 +8,7 @@ from torch.nn import functional as F
 from .attention_plan import AFFINITIES, QUESTS, FocusPolicy, Turn
 from .dialogue_state import ROLES
 from .dialogue_voice import DialogueVoice
+from .discourse import Discourse, DiscourseForm
 from .framing import PERFORM, Framing
 from .growth_language import EDGES, QUESTIONS, GrowthEncoder, Reading
 from .growth_memory import Experience, Growth, codes
@@ -143,7 +144,8 @@ class Learning:
 
     @classmethod
     def load(cls, language="n1_sprout", topic="n1_predicate"):
-        extended = topic == "n1_meaning"
+        depth = topic == "n1_discourse_depth"
+        extended = depth or topic == "n1_meaning"
         revised = extended or topic == "n1_redirect"
         graph = Growth.load(encoder=language, branches=revised)
         relative = GrowthEncoder.load("n1_sprout_wide")
@@ -155,15 +157,21 @@ class Learning:
             voices.append(load_voice("n1_intention_voice"))
         if extended:
             voices.append(load_voice("n1_concept_voice"))
+        if depth:
+            voices.append(load_voice("n1_depth_voice"))
         return cls(
             graph,
             relative,
-            Meaning.load(topic)
+            Discourse.load(topic)
+            if depth
+            else Meaning.load(topic)
             if extended
             else Framing.load(topic)
             if framed
             else Preference.load(topic),
-            ExchangeForm.load("n1_exchange_form")
+            DiscourseForm.load("n1_exchange_depth")
+            if depth
+            else ExchangeForm.load("n1_exchange_form")
             if extended
             else ResponseForm.load("n1_factorial" if revised else "n1_purpose_form")
             if framed

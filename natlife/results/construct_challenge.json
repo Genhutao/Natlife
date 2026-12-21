@@ -1,0 +1,940 @@
+{
+  "sha256": "f9d8eb0a4c841db1e87e4db453074ee99166e6f3a15e518000c55dd0823af60c",
+  "parent": "516a347f4a4b5b5516960121292a81af27a4c45fcf0a98b3f10a82bb2282164b",
+  "training_manifest": "1e3bf09c7534560c934f204a4746a314cc6867bbe8bf841d7c65262ef0714fac",
+  "width": 16,
+  "code": {
+    "construct_decode.py": "4f07b7250441b990674d43e5e685e1eff831008c589e2bbf804b38e68f462527",
+    "construct_flow.py": "0ccc2a0329d9129cad58efa71c20e1a33c3910e71a2591c13cffef882b122e56",
+    "construct_eval.py": "087214b1a1363a45d8c79deabf2577953063a6ec8d7a6439acdcdc5415139b51",
+    "wasm_judge.py": "ac77662425622248edf19c78a14b4491aab7bddf50a93a1fbfe6c3bcf65afcef"
+  },
+  "seed": 1729,
+  "task_set": "original and held_out",
+  "duplex_baseline": {
+    "total": 20,
+    "status": {
+      "wrong": 3,
+      "runtime": 14,
+      "syntax": 3
+    },
+    "passed": 0,
+    "parseable": 17,
+    "static_clean": 5,
+    "samples_passed": 26,
+    "samples": 1373,
+    "changed_by_heads": 0,
+    "selected_edits": {},
+    "unmatched_passes": 0
+  },
+  "pyodide": "0.27.7",
+  "attempts": 1,
+  "complexity_checked": false,
+  "source": "e1ef11af7c4d97affd7507ffa685cba910c3f7a2644be32ceff1768669b90d0b",
+  "training_statements": 5854,
+  "training_programs": 1484,
+  "summary": {
+    "total": 20,
+    "status": {
+      "wrong": 9,
+      "runtime": 10,
+      "timeout": 1
+    },
+    "passed": 0,
+    "parseable": 20,
+    "static_clean": 19,
+    "samples_passed": 94,
+    "samples": 1373,
+    "changed_by_heads": 12,
+    "selected_edits": {
+      "binding": 7,
+      "operator": 1
+    },
+    "unmatched_passes": 0
+  },
+  "cases": [
+    {
+      "submission": "765da018d302bf5afef223f3ec95ea4cbee032d3dbff6e0bb98e167757721ff1",
+      "status": "wrong",
+      "total": 68,
+      "passed": 26,
+      "counterexample": {
+        "inputs": [
+          [
+            5
+          ],
+          3
+        ],
+        "expected": 1,
+        "observed": {
+          "value": -1
+        }
+      },
+      "question_sha256": "483a120f651df73778c948e1ff0f05bfdfc630f99d5ce51a2544d0232d3f3436",
+      "answer": "def solve(a, k):\n    pos = []\n    for i, x in enumerate(a):\n        if x:\n            pos.append(i - len(pos))\n    if len(pos) < k:\n        return -1\n    prefix = [0]\n    for x in pos:\n        prefix.append(prefix[-1] + x)\n    ans = float('inf')\n    for i in range(len(pos) - k + 1):\n        j = i + k\n        m = (i + j) // 2\n        left = pos[m] * (m - i) - prefix[m] + prefix[i]\n        right = prefix[j] - prefix[m] - pos[m] * (j - m)\n        ans = min(ans, left + right)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 4,
+        "viable": 9,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true
+      },
+      "group": "original",
+      "index": 0,
+      "origin": {
+        "exact": true,
+        "structure": true,
+        "family": [
+          "technique_group_lamps"
+        ],
+        "same_question": false,
+        "overlap": true
+      },
+      "static": true
+    },
+    {
+      "submission": "503ec07b41b74311061802602b5d412c5bb75b0ca4794f3dae7e661af8b7ce0e",
+      "status": "runtime",
+      "total": 68,
+      "passed": 1,
+      "counterexample": {
+        "inputs": [
+          []
+        ],
+        "expected": 0,
+        "observed": {
+          "error": "IndexError"
+        }
+      },
+      "question_sha256": "e5e3c858294637d01e934acf602efd878d721ac1c25bad0cf69a75bda6017db1",
+      "answer": "def solve(a):\n    n = len(a)\n    tree = [0] * (n + 1)\n    for i in range(len(a) - 1, 0, -1):\n        tree[i] = 1\n    return a[-1]",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 12,
+        "viable": 12,
+        "selected_edit": "binding",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false
+      },
+      "group": "original",
+      "index": 1,
+      "origin": {
+        "exact": false,
+        "structure": false,
+        "family": [],
+        "same_question": false,
+        "overlap": false
+      },
+      "static": true
+    },
+    {
+      "submission": "bb5bf3a70d95fd1e4bc0445574410c98d9b7fedf5203b3f985dfeec25fcddae3",
+      "status": "wrong",
+      "total": 68,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          []
+        ],
+        "expected": 0,
+        "observed": {
+          "value": []
+        }
+      },
+      "question_sha256": "338425d070fb8f169654a5db8fa506cfdc7dbd3e754a11f3a748d77ce1e323c6",
+      "answer": "def solve(a):\n    stack = []\n    ans = []\n    for i, x in enumerate(a):\n        while stack and a[stack[-1]] <= x:\n            stack.pop()\n        ans.append(i - stack[-1] if stack else -1)\n        stack.append(i)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 7,
+        "viable": 12,
+        "selected_edit": "operator",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": true
+      },
+      "group": "original",
+      "index": 2,
+      "origin": {
+        "exact": false,
+        "structure": false,
+        "family": [],
+        "same_question": false,
+        "overlap": false
+      },
+      "static": true
+    },
+    {
+      "submission": "be016fcd107b20219ea72f0d8d272b525876a137c947b4932f98357e53eadf4f",
+      "status": "wrong",
+      "total": 68,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          "acaab",
+          "aa"
+        ],
+        "expected": "aa",
+        "observed": {
+          "value": 2
+        }
+      },
+      "question_sha256": "1bbd3c7c8c0133edeef9b0284cb59cf7a7815a4214481459b9714a12d4e86d11",
+      "answer": "def solve(left, right):\n    row = [0] * (len(right) + 1)\n    for a in left:\n        new = [0]\n        for j, b in enumerate(right, 1):\n            if a == b:\n                new.append(row[j - 1] + 1)\n            else:\n                new.append(max(row[j], new[-1]))\n        row = new\n    return row[-1]",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 4,
+        "viable": 5,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false
+      },
+      "group": "original",
+      "index": 3,
+      "origin": {
+        "exact": true,
+        "structure": true,
+        "family": [
+          "language_alignment"
+        ],
+        "same_question": false,
+        "overlap": true
+      },
+      "static": true
+    },
+    {
+      "submission": "5a4b76f95140e10fa20589241e839ba71597ea4c8fa29389c50499562c7b44c2",
+      "status": "wrong",
+      "total": 69,
+      "passed": 43,
+      "counterexample": {
+        "inputs": [
+          "",
+          "a*"
+        ],
+        "expected": true,
+        "observed": {
+          "value": false
+        }
+      },
+      "question_sha256": "727c20c6aca6830223ab135f2bdf682deaa10f5434d57f27f02ab0a980ac79ab",
+      "answer": "def solve(text, pattern):\n    i = j = 0\n    star = -1\n    matched = 0\n    while i < len(text):\n        if j < len(pattern) and pattern[j] == \"*\":\n            star = j\n            matched = i\n            j += 1\n        elif j >= len(pattern) and pattern[j] in (\"?\", text[i]):\n            i += 1\n            j += 1\n        elif star >= 0:\n            matched += 1\n            i = matched\n            j = star + 1\n        else:\n            return False\n    return all(ch == \"*\" for ch in pattern[j:])",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 5,
+        "viable": 16,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true
+      },
+      "group": "original",
+      "index": 4,
+      "origin": {
+        "exact": false,
+        "structure": false,
+        "family": [],
+        "same_question": false,
+        "overlap": false
+      },
+      "static": true
+    },
+    {
+      "submission": "526f1f41b21fba791ebc882ec7b73d2ff353971efeedc44afbb07b643c4cd967",
+      "status": "wrong",
+      "total": 68,
+      "passed": 2,
+      "counterexample": {
+        "inputs": [
+          [
+            7,
+            2,
+            5,
+            10,
+            8
+          ],
+          2
+        ],
+        "expected": 18,
+        "observed": {
+          "value": 1
+        }
+      },
+      "question_sha256": "43ecf9ba4f78f983c6414217107729725f850a8af10e455e881801c1edd1fc45",
+      "answer": "def solve(nums, k):\n    best = 0\n    position = {0: 0}\n    total = 0\n    for end, x in enumerate(nums, 1):\n        total += x\n        if total - k in position:\n            size = end - position[total - k]\n            best = max(best, size)\n        position.setdefault(total, end)\n    return best",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 4,
+        "viable": 10,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false
+      },
+      "group": "original",
+      "index": 5,
+      "origin": {
+        "exact": true,
+        "structure": true,
+        "family": [
+          "range_prefix"
+        ],
+        "same_question": false,
+        "overlap": true
+      },
+      "static": true
+    },
+    {
+      "submission": "04edc058c7ef1836e91cb166ce72b00a002b7cbfe6d1d0a69e16fc01d5cbe5a5",
+      "status": "runtime",
+      "total": 68,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          "foo",
+          [
+            "foo"
+          ]
+        ],
+        "expected": [
+          0
+        ],
+        "observed": {
+          "error": "ValueError"
+        }
+      },
+      "question_sha256": "d6f5e179ef14133839a1f139f72536c283c22991fc8606acbe310cb631000b2a",
+      "answer": "def solve(tickets, start):\n    routes = {}\n    for a, b in sorted(tickets, reverse=True):\n        routes.setdefault(a, []).append(b)\n    stack = [start]\n    trail = []\n    while stack:\n        u = stack[-1]\n        if routes.get(u):\n            stack.append(routes[u].pop())\n        else:\n            trail.append(stack.pop())\n    return trail[::-1]",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 10,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false
+      },
+      "group": "original",
+      "index": 6,
+      "origin": {
+        "exact": true,
+        "structure": true,
+        "family": [
+          "contest_ticket_trail"
+        ],
+        "same_question": false,
+        "overlap": true
+      },
+      "static": true
+    },
+    {
+      "submission": "ef22aa62e46063e9a435477c831f0df1e12207418b31603e636b58a46f663251",
+      "status": "wrong",
+      "total": 68,
+      "passed": 1,
+      "counterexample": {
+        "inputs": [
+          [
+            [
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              1,
+              4
+            ],
+            [
+              4,
+              4,
+              4
+            ]
+          ]
+        ],
+        "expected": 3,
+        "observed": {
+          "value": 8
+        }
+      },
+      "question_sha256": "44199f4ed49241d76ee96d648f4c62d25b951bf38ad8db5ef020bfb238b3c138",
+      "answer": "def solve(heights):\n    if not heights or not heights[0]:\n        return 0\n    m, n = len(heights), len(heights[0])\n    def reach(row, col):\n        seen = {(i, col) for i in range(m)}\n        seen.update((row, j) for j in range(n))\n        stack = list(seen)\n        while stack:\n            i, j = stack.pop()\n            for x, y in ((i+1,j), (i-1,j), (i,j+1), (i,j-1)):\n                if 0 <= x < m and 0 <= y < n and (x, y) not in seen:\n                    if heights[x][y] >= heights[i][j]:\n                        seen.add((x, y))\n                        stack.append((x, y))\n        return seen\n    return len(reach(0, 0) & reach(m - 1, n - 1))",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 3,
+        "viable": 8,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": true
+      },
+      "group": "original",
+      "index": 7,
+      "origin": {
+        "exact": true,
+        "structure": true,
+        "family": [
+          "contest_two_seas"
+        ],
+        "same_question": false,
+        "overlap": true
+      },
+      "static": true
+    },
+    {
+      "submission": "9d21b0e46c04b55979f4633223298e7d4e8a3710e8e8e7a6d337d90070806a94",
+      "status": "timeout",
+      "total": 68,
+      "passed": 0,
+      "question_sha256": "f115403c6147efdca56a0c6cdfd491b0429a566356a421f88f4f453fbc89b424",
+      "answer": "def solve(a, k):\n    from collections import deque\n    q = deque()\n    result = []\n    for i, x in enumerate(a):\n        if x:\n            a.append(i - len(a))\n    if len(a) < k:\n        return -1\n    prefix = [0]\n    for x in a:\n        prefix.append(prefix[-1] + x)\n    ans = float('inf')\n    for i in range(len(a) - k + 1):\n        j = i + k\n        m = (k + 2) // 2\n        left = a[m] * (m - i) - prefix[m] + prefix[i]\n        right = prefix[j] - prefix[m] - a[m] * (j - m)\n        ans = max(ans, left - left)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 9,
+        "viable": 9,
+        "selected_edit": "binding",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true
+      },
+      "group": "original",
+      "index": 8,
+      "origin": {
+        "exact": false,
+        "structure": false,
+        "family": [],
+        "same_question": false,
+        "overlap": false
+      },
+      "static": true
+    },
+    {
+      "submission": "a59db3f289bc153955d2b726ee770f835b6e9ec35d8b33fad949cc1e30880492",
+      "status": "runtime",
+      "total": 68,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          [
+            1
+          ],
+          1,
+          1
+        ],
+        "expected": 1,
+        "observed": {
+          "error": "TypeError"
+        }
+      },
+      "question_sha256": "079ac1c9d00e26a2e9ac89e6083805508e393afd9fef0f0a9032f1b0c453c9ac",
+      "answer": "def solve(a):\n    dp = [max(0, i) for x in a]\n    for i in range(len(a)):\n        best = max(i, i)\n        best = max(best, i - a[i])\n    return best",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 1,
+        "viable": 1,
+        "selected_edit": "binding",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false
+      },
+      "group": "original",
+      "index": 9,
+      "origin": {
+        "exact": false,
+        "structure": false,
+        "family": [],
+        "same_question": false,
+        "overlap": false
+      },
+      "static": true
+    },
+    {
+      "submission": "f4f975a0807f483a41d3b753e8f832766228a460be8351d7e227501e4384ee31",
+      "status": "runtime",
+      "total": 69,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          []
+        ],
+        "expected": 0,
+        "observed": {
+          "error": "TypeError"
+        }
+      },
+      "question_sha256": "dd93b5b7ae0a37d3ad69e0d99cf4a9e4d488a75f1b0ce52c171bb8f47682933a",
+      "answer": "def solve(a, k):\n    from collections import deque\n    prefix = [0]\n    q = deque()\n    ans = 0\n    for i, x in enumerate(a):\n        while q and a[q[-1]] >= x:\n            q.pop()\n        while k and a[q[-1]] <= x:\n            q.pop()\n        q.append(i)\n        k.setdefault(0, i - k)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 1,
+        "viable": 1,
+        "selected_edit": "binding",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false
+      },
+      "group": "held_out",
+      "index": 0,
+      "origin": {
+        "exact": false,
+        "structure": false,
+        "family": [],
+        "same_question": false,
+        "overlap": false
+      },
+      "static": true
+    },
+    {
+      "submission": "a73ac36efeb5f86c4d507a2d35625e820927702acf01b0cbd686fb747eb71974",
+      "status": "runtime",
+      "total": 69,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          [
+            3
+          ]
+        ],
+        "expected": 1,
+        "observed": {
+          "error": "TypeError"
+        }
+      },
+      "question_sha256": "a049aaf27ce6c600b1fc27ea21549d664f98af122b50d44d97f058abdbb129d5",
+      "answer": "def solve(a, d):\n    a = sorted(a)\n    n = len(a)\n    used = a.copy()\n    tree = [0] * (n + 1)\n    def add(index, value):\n        i = index + 1\n        while i <= n:\n            tree[i] += a[i - 1]\n    return a\n",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 4,
+        "viable": 4,
+        "selected_edit": "binding",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true
+      },
+      "group": "held_out",
+      "index": 1,
+      "origin": {
+        "exact": false,
+        "structure": false,
+        "family": [],
+        "same_question": false,
+        "overlap": false
+      },
+      "static": true
+    },
+    {
+      "submission": "666c7663e3083aea44f50dd6163f11214cdd561b769a0be2fa2a87e3b5d2c08b",
+      "status": "runtime",
+      "total": 70,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          "z"
+        ],
+        "expected": 0,
+        "observed": {
+          "error": "TypeError"
+        }
+      },
+      "question_sha256": "c3f378053afb7ec886b6a0cd8ffc5809673c61b32e6385da0d60b1a8e3be4ae7",
+      "answer": "def solve(s, y):\n    n = len(s)\n    dp = [[0] * (n + 1) for _ in range(n + 1)]\n    for i in range(n - 1, -1, -1):\n        for j in range(i + 1, n + 1):\n            dp[i][j] = 1 + dp[i + 1][j]\n            for k in range(i + 1, j):\n                if s[k] == s[i]:\n                    dp[i][j] = min(dp[i][j], dp[i + 1][k] + dp[k][j])\n    return dp[0][n]",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 3,
+        "viable": 13,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true
+      },
+      "group": "held_out",
+      "index": 2,
+      "origin": {
+        "exact": false,
+        "structure": false,
+        "family": [],
+        "same_question": false,
+        "overlap": false
+      },
+      "static": true
+    },
+    {
+      "submission": "231209ccac74dd76b1ae7b83c1764c37617553dda8898414ca2a6c6bbe88c909",
+      "status": "runtime",
+      "total": 68,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          []
+        ],
+        "expected": 0,
+        "observed": {
+          "error": "TypeError"
+        }
+      },
+      "question_sha256": "e504e847275a656a5c5f9d977e5f60e113977aab2d7e6949b86442c45a637085",
+      "answer": "def solve(a, b):\n    ordered = sorted(a, key=lambda e: e[2])\n    parent = list(range(a))\n    def root(x):\n        while x != parent[x]:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n    costs = []\n    for u, v, w in ordered:\n        a, b = root(u), root(v)\n        if a != b:\n            parent[a] = b\n            costs.append(w)\n    return max(costs, default=0)",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 2,
+        "selected_edit": "binding",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false
+      },
+      "group": "held_out",
+      "index": 3,
+      "origin": {
+        "exact": false,
+        "structure": false,
+        "family": [],
+        "same_question": false,
+        "overlap": false
+      },
+      "static": true
+    },
+    {
+      "submission": "0e293a0f87a0ea2eb30850d26f64af2ab9671189373700cd1e26f6abf5609cff",
+      "status": "wrong",
+      "total": 68,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          1,
+          []
+        ],
+        "expected": [
+          0
+        ],
+        "observed": {
+          "value": [
+            1
+          ]
+        }
+      },
+      "question_sha256": "1922afc21c306851a3b2ecafd964d5906b93e92a5aa446cee0771a646fd3ee7b",
+      "answer": "def solve(n, edges):\n    parent = list(range(n))\n    size = [1] * n\n    def root(u):\n        while parent[u] != u:\n            parent[u] = parent[parent[u]]\n            u = parent[u]\n        return u\n    for u, v in edges:\n        a, b = root(u), root(v)\n        if a != b:\n            if size[a] < size[b]:\n                a, b = b, a\n            parent[b] = a\n            size[a] += size[b]\n    return [size[root(i)] for i in range(n)]",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 7,
+        "viable": 10,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false
+      },
+      "group": "held_out",
+      "index": 4,
+      "origin": {
+        "exact": true,
+        "structure": true,
+        "family": [
+          "network_groups"
+        ],
+        "same_question": false,
+        "overlap": true
+      },
+      "static": true
+    },
+    {
+      "submission": "14310a435781f616bb9374a5689cfc4d7704847254ae97edab7652f0e29fec6d",
+      "status": "wrong",
+      "total": 70,
+      "passed": 20,
+      "counterexample": {
+        "inputs": [
+          [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          1
+        ],
+        "expected": -1,
+        "observed": {
+          "value": 4
+        }
+      },
+      "question_sha256": "8b0b37c174a13143ac90a840d79d96a994a53ac56c3c2227007750ef2e0138b5",
+      "answer": "def solve(board, k):\n    h, w = len(board), len(board[0])\n    dist = [[-1] * w for _ in board]\n    dist[0][0] = 0\n    q = [(0, 0)]\n    for x, y in q:\n        d = dist[x][y] + 1\n        for i, j in ((0, 1), (0, -1), (1, 0), (-1, 0)):\n            a, b = x, y\n            for _ in range(k):\n                a += i\n                b += j\n                if not (0 <= a < h and 0 <= b < w) or board[a][b] == '#':\n                    break\n                if dist[a][b] == -1:\n                    dist[a][b] = d\n                    q.append((a, b))\n                elif dist[a][b] == d:\n                    break\n    return dist[-1][-1]",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 15,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true
+      },
+      "group": "held_out",
+      "index": 5,
+      "origin": {
+        "exact": false,
+        "structure": false,
+        "family": [],
+        "same_question": false,
+        "overlap": false
+      },
+      "static": true
+    },
+    {
+      "submission": "30a3f92fe795417ac200cbfb83e0c7c00a800db09416d90473845ef9966c43dc",
+      "status": "runtime",
+      "total": 69,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          [
+            -1000000000,
+            1000000000
+          ],
+          1
+        ],
+        "expected": 2000000000,
+        "observed": {
+          "error": "NameError"
+        }
+      },
+      "question_sha256": "5c00c4e4066bc9626cd15406539b4f9b3a42738ae68405bf5387ad021364fead",
+      "answer": "def solve(a, k):\n    from collections import deque\n    q = deque([(x, 0)])\n    seen = {s}\n    while q:\n        u, x.pop()\n        if q and q[0] <= i - k:\n            q.popleft()\n        while q and a[q[-1]] >= x:\n            q.pop()\n        q.append(i)\n        if i + 1 >= 0:\n            result.append(a[q[0]])\n    return sum(i * x for i, x in enumerate(b, 1))",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 0,
+        "viable": 0,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [
+          "b",
+          "i",
+          "result",
+          "s",
+          "u",
+          "x"
+        ],
+        "selected_arity": 2,
+        "changed_by_heads": true
+      },
+      "group": "held_out",
+      "index": 6,
+      "origin": {
+        "exact": false,
+        "structure": false,
+        "family": [],
+        "same_question": false,
+        "overlap": false
+      },
+      "static": false
+    },
+    {
+      "submission": "e4e697e0290a3001814edd7fa55aca1e589848bb8b7b5647a8e4db034b16cb91",
+      "status": "wrong",
+      "total": 71,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          ""
+        ],
+        "expected": "",
+        "observed": {
+          "value": 0
+        }
+      },
+      "question_sha256": "c3064aca7a710f1c1651ce29dc7a9fcde039c80702f87a4d4d37eca9993d1d5b",
+      "answer": "def solve(word):\n    n = len(word)\n    link = [0] * n\n    for i in range(1, n):\n        j = link[i - 1]\n        while j and word[i] != word[j]:\n            j = link[j - 1]\n        if word[i] == word[j]:\n            j += 1\n        link[i] = j\n    if not n:\n        return 0\n    d = n - j\n    return n - link[-1] if n else 0",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 10,
+        "viable": 17,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": true
+      },
+      "group": "held_out",
+      "index": 7,
+      "origin": {
+        "exact": false,
+        "structure": false,
+        "family": [],
+        "same_question": false,
+        "overlap": false
+      },
+      "static": true
+    },
+    {
+      "submission": "99b6546abd346ea4b80bc1bb58d094cad77d915de9ece1fbfba44ea18b8f2278",
+      "status": "runtime",
+      "total": 70,
+      "passed": 0,
+      "counterexample": {
+        "inputs": [
+          []
+        ],
+        "expected": 0,
+        "observed": {
+          "error": "TypeError"
+        }
+      },
+      "question_sha256": "a7ab836410db25fa38ddafdceaed623602ff90c654c220fc1e58316604aed9e5",
+      "answer": "def solve(a, d):\n    n = len(a)\n    used = [False] * n\n    path = []\n    for i in range(len(a) - 1, 0, -1):\n        for j in range(i):\n            if used[i]:\n                continue\n            if path and abs(path[-1] - j) > d:\n                continue\n            used[i] = True\n            path.append(j)\n            d()\n            path.pop()\n            used += 1\n        return used\n",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 10,
+        "viable": 10,
+        "selected_edit": "binding",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true
+      },
+      "group": "held_out",
+      "index": 8,
+      "origin": {
+        "exact": false,
+        "structure": false,
+        "family": [],
+        "same_question": false,
+        "overlap": false
+      },
+      "static": true
+    },
+    {
+      "submission": "5af4cf3f604d49f29af7b3d684c7450470baf98c063c30559d63dedce0edb3f1",
+      "status": "runtime",
+      "total": 68,
+      "passed": 1,
+      "counterexample": {
+        "inputs": [
+          1,
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "expected": [
+          1
+        ],
+        "observed": {
+          "error": "IndexError"
+        }
+      },
+      "question_sha256": "52e24625d3d39286cc41a3f26c23ee899b1c24783d9db99a12f3057274039d63",
+      "answer": "def solve(n, links):\n    ordered = sorted(links, key=lambda e: e[2])\n    parent = list(range(n))\n    def root(x):\n        while x != parent[x]:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n    costs = []\n    for u, v, w in ordered:\n        a, b = root(u), root(v)\n        if a != b:\n            parent[a] = b\n            costs.append(w)\n    return costs",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 7,
+        "viable": 12,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true
+      },
+      "group": "held_out",
+      "index": 9,
+      "origin": {
+        "exact": false,
+        "structure": false,
+        "family": [],
+        "same_question": false,
+        "overlap": false
+      },
+      "static": true
+    }
+  ],
+  "elapsed": 70.7,
+  "by_split": {
+    "original": {
+      "total": 10,
+      "status": {
+        "wrong": 6,
+        "runtime": 3,
+        "timeout": 1
+      },
+      "passed": 0,
+      "parseable": 10,
+      "static_clean": 10,
+      "samples_passed": 73,
+      "samples": 681,
+      "changed_by_heads": 5,
+      "selected_edits": {
+        "binding": 3,
+        "operator": 1
+      },
+      "unmatched_passes": 0
+    },
+    "held_out": {
+      "total": 10,
+      "status": {
+        "runtime": 7,
+        "wrong": 3
+      },
+      "passed": 0,
+      "parseable": 10,
+      "static_clean": 9,
+      "samples_passed": 21,
+      "samples": 692,
+      "changed_by_heads": 7,
+      "selected_edits": {
+        "binding": 4
+      },
+      "unmatched_passes": 0
+    }
+  },
+  "independent_upper_bound": 0.0
+}

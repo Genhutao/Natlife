@@ -1,0 +1,1831 @@
+{
+  "model": "n1_range",
+  "protocol": [
+    "独立手写测试材料，仅用于评估，不作训练或选模。",
+    "每篇文章按原文分段，仅调用一次 remember，所有问题按顺序调用同一个记忆上的 recall。",
+    "不把之前的问答追加到原文，不使用外部搜索、提示、重排、阈值调整或答案改写。",
+    "段号从 1 开始。空字符串表示无答案或模型放弃回答，答案段号为 0。",
+    "exact 为逐字完全相等，计入正确拒答。另报可答题命中和不可答题的错误作答。",
+    "支持段指标仅限可答题。support_covered 允许多报，support_exact 要求集合相等。",
+    "grounded_exact 要求答案、答案所在段及完整支持段同时匹配，不含无答案题。",
+    "kind 为主要考点，imagined 包括明确设想、与事实对照和不应当成已发生事件的问题。"
+  ],
+  "score": {
+    "total": 69,
+    "exact": 12,
+    "answerable": 57,
+    "exact_answerable": 0,
+    "abstained_answerable": 56,
+    "incorrect_answered": 1,
+    "unanswerable": 12,
+    "correct_abstention": 12,
+    "false_answer": 0,
+    "support_exact": 0,
+    "support_covered": 0,
+    "grounded_exact": 0
+  },
+  "by_kind": {
+    "direct": {
+      "total": 7,
+      "exact": 0,
+      "answerable": 7,
+      "exact_answerable": 0,
+      "abstained_answerable": 7,
+      "incorrect_answered": 0,
+      "unanswerable": 0,
+      "correct_abstention": 0,
+      "false_answer": 0,
+      "support_exact": 0,
+      "support_covered": 0,
+      "grounded_exact": 0
+    },
+    "paraphrase": {
+      "total": 7,
+      "exact": 0,
+      "answerable": 7,
+      "exact_answerable": 0,
+      "abstained_answerable": 7,
+      "incorrect_answered": 0,
+      "unanswerable": 0,
+      "correct_abstention": 0,
+      "false_answer": 0,
+      "support_exact": 0,
+      "support_covered": 0,
+      "grounded_exact": 0
+    },
+    "correction": {
+      "total": 14,
+      "exact": 0,
+      "answerable": 14,
+      "exact_answerable": 0,
+      "abstained_answerable": 14,
+      "incorrect_answered": 0,
+      "unanswerable": 0,
+      "correct_abstention": 0,
+      "false_answer": 0,
+      "support_exact": 0,
+      "support_covered": 0,
+      "grounded_exact": 0
+    },
+    "chain": {
+      "total": 8,
+      "exact": 0,
+      "answerable": 8,
+      "exact_answerable": 0,
+      "abstained_answerable": 7,
+      "incorrect_answered": 1,
+      "unanswerable": 0,
+      "correct_abstention": 0,
+      "false_answer": 0,
+      "support_exact": 0,
+      "support_covered": 0,
+      "grounded_exact": 0
+    },
+    "distractor": {
+      "total": 14,
+      "exact": 0,
+      "answerable": 14,
+      "exact_answerable": 0,
+      "abstained_answerable": 14,
+      "incorrect_answered": 0,
+      "unanswerable": 0,
+      "correct_abstention": 0,
+      "false_answer": 0,
+      "support_exact": 0,
+      "support_covered": 0,
+      "grounded_exact": 0
+    },
+    "imagined": {
+      "total": 11,
+      "exact": 4,
+      "answerable": 7,
+      "exact_answerable": 0,
+      "abstained_answerable": 7,
+      "incorrect_answered": 0,
+      "unanswerable": 4,
+      "correct_abstention": 4,
+      "false_answer": 0,
+      "support_exact": 0,
+      "support_covered": 0,
+      "grounded_exact": 0
+    },
+    "unanswerable": {
+      "total": 8,
+      "exact": 8,
+      "answerable": 0,
+      "exact_answerable": 0,
+      "abstained_answerable": 0,
+      "incorrect_answered": 0,
+      "unanswerable": 8,
+      "correct_abstention": 8,
+      "false_answer": 0,
+      "support_exact": 0,
+      "support_covered": 0,
+      "grounded_exact": 0
+    }
+  },
+  "documents": [
+    {
+      "title": "社区电影重放交接便条",
+      "text": "昨晚散场时突然下起雨，来不及当面交接，我把明天重放老电影的事情都记在这里。放映机在楼上。备用灯泡放在铁皮柜里。柜门有点卡，往上提一提再拉，别把左边的玻璃磕碎了。我先把铁皮柜的钥匙交给了周姨，她答应早晨来开门。后来周姨要去车站接孙子，临走前又把铁皮柜的钥匙转交给了阿霁。门房还挂着一串钥匙，那串只开车库，跟放映室没关系。最早发出去的传单上写的是周六下午在礼堂放映。礼堂屋顶漏水，今天中午大家重新商量，最后把场地定在了粮仓。日期也跟着改了，重放安排在周日。开场前留二十分钟给孩子们认领上次没带走的画，剩下的画就先放回木箱。木箱在门厅。小叶在电话里打趣说，要是能把银幕拉到渡船上，观众就能边看边吹江风了。我也跟着想了想，连开场的汽笛声都仿佛听见了。至于真正要播的那份拷贝，片名是《河灯》。之前借来的《渡口》已经退回资料馆，别再照着旧海报报幕。广播站的实习生来问能否录一段映后谈，我只答应替她问问导演。字幕由顾衡校对。同名的另一位顾老师负责给院里的老放映员拍合影，他姓顾，名川。散场后若还有人在等末班车，就把南侧的雨棚留着，等大家都走了再收。",
+      "characters": 467,
+      "block_count": 20,
+      "blocks": [
+        {
+          "id": 1,
+          "text": "昨晚散场时突然下起雨，来不及当面交接，我把明天重放老电影的事情都记在这里。"
+        },
+        {
+          "id": 2,
+          "text": "放映机在楼上。"
+        },
+        {
+          "id": 3,
+          "text": "备用灯泡放在铁皮柜里。"
+        },
+        {
+          "id": 4,
+          "text": "柜门有点卡，往上提一提再拉，别把左边的玻璃磕碎了。"
+        },
+        {
+          "id": 5,
+          "text": "我先把铁皮柜的钥匙交给了周姨，她答应早晨来开门。"
+        },
+        {
+          "id": 6,
+          "text": "后来周姨要去车站接孙子，临走前又把铁皮柜的钥匙转交给了阿霁。"
+        },
+        {
+          "id": 7,
+          "text": "门房还挂着一串钥匙，那串只开车库，跟放映室没关系。"
+        },
+        {
+          "id": 8,
+          "text": "最早发出去的传单上写的是周六下午在礼堂放映。"
+        },
+        {
+          "id": 9,
+          "text": "礼堂屋顶漏水，今天中午大家重新商量，最后把场地定在了粮仓。"
+        },
+        {
+          "id": 10,
+          "text": "日期也跟着改了，重放安排在周日。"
+        },
+        {
+          "id": 11,
+          "text": "开场前留二十分钟给孩子们认领上次没带走的画，剩下的画就先放回木箱。"
+        },
+        {
+          "id": 12,
+          "text": "木箱在门厅。"
+        },
+        {
+          "id": 13,
+          "text": "小叶在电话里打趣说，要是能把银幕拉到渡船上，观众就能边看边吹江风了。"
+        },
+        {
+          "id": 14,
+          "text": "我也跟着想了想，连开场的汽笛声都仿佛听见了。"
+        },
+        {
+          "id": 15,
+          "text": "至于真正要播的那份拷贝，片名是《河灯》。"
+        },
+        {
+          "id": 16,
+          "text": "之前借来的《渡口》已经退回资料馆，别再照着旧海报报幕。"
+        },
+        {
+          "id": 17,
+          "text": "广播站的实习生来问能否录一段映后谈，我只答应替她问问导演。"
+        },
+        {
+          "id": 18,
+          "text": "字幕由顾衡校对。"
+        },
+        {
+          "id": 19,
+          "text": "同名的另一位顾老师负责给院里的老放映员拍合影，他姓顾，名川。"
+        },
+        {
+          "id": 20,
+          "text": "散场后若还有人在等末班车，就把南侧的雨棚留着，等大家都走了再收。"
+        }
+      ],
+      "score": {
+        "total": 18,
+        "exact": 3,
+        "answerable": 15,
+        "exact_answerable": 0,
+        "abstained_answerable": 15,
+        "incorrect_answered": 0,
+        "unanswerable": 3,
+        "correct_abstention": 3,
+        "false_answer": 0,
+        "support_exact": 0,
+        "support_covered": 0,
+        "grounded_exact": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "kind": "direct",
+          "question": "放映机在哪里？",
+          "expected": "楼上",
+          "expected_slot": 2,
+          "expected_support": [
+            2
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00023,
+          "confidence": 0.91043,
+          "relevant": 0.99895
+        },
+        {
+          "turn": 2,
+          "kind": "paraphrase",
+          "question": "一会儿要搬放映机，师傅从哪儿开始搬？",
+          "expected": "楼上",
+          "expected_slot": 2,
+          "expected_support": [
+            2
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 7e-05,
+          "confidence": 0.90728,
+          "relevant": 0.99763
+        },
+        {
+          "turn": 3,
+          "kind": "direct",
+          "question": "备用灯泡放在哪儿？",
+          "expected": "铁皮柜",
+          "expected_slot": 3,
+          "expected_support": [
+            3
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 7e-05,
+          "confidence": 0.87497,
+          "relevant": 0.99118
+        },
+        {
+          "turn": 4,
+          "kind": "correction",
+          "question": "最初拿到铁皮柜钥匙的人是谁？",
+          "expected": "周姨",
+          "expected_slot": 5,
+          "expected_support": [
+            5
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 3e-05,
+          "confidence": 0.39041,
+          "relevant": 0.9996
+        },
+        {
+          "turn": 5,
+          "kind": "correction",
+          "question": "铁皮柜的钥匙现在在谁手上？",
+          "expected": "阿霁",
+          "expected_slot": 6,
+          "expected_support": [
+            6
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00015,
+          "confidence": 0.6864,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 6,
+          "kind": "chain",
+          "question": "灯泡坏了，要开存放备件的柜子，眼下得找谁拿钥匙？",
+          "expected": "阿霁",
+          "expected_slot": 6,
+          "expected_support": [
+            3,
+            6
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.0008,
+          "confidence": 0.98407,
+          "relevant": 1e-05
+        },
+        {
+          "turn": 7,
+          "kind": "distractor",
+          "question": "门房那串钥匙能开哪儿？",
+          "expected": "车库",
+          "expected_slot": 7,
+          "expected_support": [
+            7
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 7e-05,
+          "confidence": 0.86457,
+          "relevant": 0.97294
+        },
+        {
+          "turn": 8,
+          "kind": "imagined",
+          "question": "重放那天，观众实际该去什么场地？",
+          "expected": "粮仓",
+          "expected_slot": 9,
+          "expected_support": [
+            9
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 3e-05,
+          "confidence": 0.7325,
+          "relevant": 0.99956
+        },
+        {
+          "turn": 9,
+          "kind": "paraphrase",
+          "question": "我按最后定下的地点赶去看电影，该往哪走？",
+          "expected": "粮仓",
+          "expected_slot": 9,
+          "expected_support": [
+            9
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 2e-05,
+          "confidence": 0.7501,
+          "relevant": 0.99903
+        },
+        {
+          "turn": 10,
+          "kind": "correction",
+          "question": "没改期之前传单写的是星期几？",
+          "expected": "周六",
+          "expected_slot": 8,
+          "expected_support": [
+            8
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00016,
+          "confidence": 0.63759,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 11,
+          "kind": "correction",
+          "question": "最后敲定星期几重放？",
+          "expected": "周日",
+          "expected_slot": 10,
+          "expected_support": [
+            10
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00011,
+          "confidence": 0.6905,
+          "relevant": 4e-05
+        },
+        {
+          "turn": 12,
+          "kind": "chain",
+          "question": "要翻一翻没被认领的画，装它们的箱子在哪儿？",
+          "expected": "门厅",
+          "expected_slot": 12,
+          "expected_support": [
+            11,
+            12
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 4e-05,
+          "confidence": 0.91873,
+          "relevant": 0.99854
+        },
+        {
+          "turn": 13,
+          "kind": "distractor",
+          "question": "这回要放的片子叫什么名字？",
+          "expected": "河灯",
+          "expected_slot": 15,
+          "expected_support": [
+            15
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00016,
+          "confidence": 0.63512,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 14,
+          "kind": "distractor",
+          "question": "字幕是谁校对的？",
+          "expected": "顾衡",
+          "expected_slot": 18,
+          "expected_support": [
+            18
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00015,
+          "confidence": 0.60268,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 15,
+          "kind": "imagined",
+          "question": "小叶设想的水上放映会把银幕挂在哪里？",
+          "expected": "渡船",
+          "expected_slot": 13,
+          "expected_support": [
+            13
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.0002,
+          "confidence": 0.91633,
+          "relevant": 0.99914
+        },
+        {
+          "turn": 16,
+          "kind": "unanswerable",
+          "question": "导演最后同意录映后谈了吗？",
+          "expected": "",
+          "expected_slot": 0,
+          "expected_support": [],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": true,
+          "grounded_exact": null,
+          "existence": 0.0001,
+          "confidence": 0.77895,
+          "relevant": 5e-05
+        },
+        {
+          "turn": 17,
+          "kind": "unanswerable",
+          "question": "这场电影的票价是多少？",
+          "expected": "",
+          "expected_slot": 0,
+          "expected_support": [],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": true,
+          "grounded_exact": null,
+          "existence": 0.00017,
+          "confidence": 0.62285,
+          "relevant": 2e-05
+        },
+        {
+          "turn": 18,
+          "kind": "imagined",
+          "question": "他们实际租到的那条放映船叫什么名字？",
+          "expected": "",
+          "expected_slot": 0,
+          "expected_support": [],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": true,
+          "grounded_exact": null,
+          "existence": 0.00015,
+          "confidence": 0.68224,
+          "relevant": 3e-05
+        }
+      ]
+    },
+    {
+      "title": "北湾调查日记",
+      "text": "北湾潮间带调查的最后一天，我醒得很早，推开窗只看见一团白雾。昨天傍晚我们在栈桥上开了十分钟的碰头会，原本打算让林珂带队去东滩。今早东滩的路被海水截断，领队没换人，目的地却改成了芦苇洲。同行的赵雁带了两副望远镜，把较轻的那副借给了我。真正要数的是反嘴鹬，苍鹭只在旁边的备注栏里记一笔。去年在同一带见过一只脚上系着红环的白鹭，孩子们给它取名叫米粒。今年没人提到米粒的下落，我也没再见过它。上岸时潮位尺的零点被泥遮住，第一张照片拍得很糊。我把相机搁在木凳上，蹲下来用旧牙刷把刻度刷干净。午饭前赵雁怕太阳晒坏机器，把相机装进了防水袋。防水袋在驾驶室。蓝色帆布袋则留在栈桥边，里面装的全是捡回来的塑料瓶。收队时我抄下的反嘴鹬数量是四十七只，这个数当场报给了电台。午后林珂把照片按时间顺序排好，发现有一群鸟绕着小船飞了一圈，又落回我们刚数过的泥滩。删掉重复的记录以后，调查表里反嘴鹬的最终数量改成了三十九只。赵雁在速写本上画了一座高高的观鸟塔，旁边写着如果能在岛上住一晚，天刚亮就能从塔顶看到整片滩涂。图里连塔梯的扶手都涂成了橘色，看得出她很喜欢这个主意。这趟我们没有留宿，吃过晚饭就乘海燕号回港。快靠岸时听见岸边有锣鼓声，原来渔民正在给明天的龙舟比赛试音。码头的值班员把我们的原始调查表收进了牛皮纸袋，封口处盖了枚蓝印章。从村口到县城还有很长一段路，我在车上睡着了，醒来时窗外已经看不到海。",
+      "characters": 590,
+      "block_count": 21,
+      "blocks": [
+        {
+          "id": 1,
+          "text": "北湾潮间带调查的最后一天，我醒得很早，推开窗只看见一团白雾。"
+        },
+        {
+          "id": 2,
+          "text": "昨天傍晚我们在栈桥上开了十分钟的碰头会，原本打算让林珂带队去东滩。"
+        },
+        {
+          "id": 3,
+          "text": "今早东滩的路被海水截断，领队没换人，目的地却改成了芦苇洲。"
+        },
+        {
+          "id": 4,
+          "text": "同行的赵雁带了两副望远镜，把较轻的那副借给了我。"
+        },
+        {
+          "id": 5,
+          "text": "真正要数的是反嘴鹬，苍鹭只在旁边的备注栏里记一笔。"
+        },
+        {
+          "id": 6,
+          "text": "去年在同一带见过一只脚上系着红环的白鹭，孩子们给它取名叫米粒。"
+        },
+        {
+          "id": 7,
+          "text": "今年没人提到米粒的下落，我也没再见过它。"
+        },
+        {
+          "id": 8,
+          "text": "上岸时潮位尺的零点被泥遮住，第一张照片拍得很糊。"
+        },
+        {
+          "id": 9,
+          "text": "我把相机搁在木凳上，蹲下来用旧牙刷把刻度刷干净。"
+        },
+        {
+          "id": 10,
+          "text": "午饭前赵雁怕太阳晒坏机器，把相机装进了防水袋。"
+        },
+        {
+          "id": 11,
+          "text": "防水袋在驾驶室。"
+        },
+        {
+          "id": 12,
+          "text": "蓝色帆布袋则留在栈桥边，里面装的全是捡回来的塑料瓶。"
+        },
+        {
+          "id": 13,
+          "text": "收队时我抄下的反嘴鹬数量是四十七只，这个数当场报给了电台。"
+        },
+        {
+          "id": 14,
+          "text": "午后林珂把照片按时间顺序排好，发现有一群鸟绕着小船飞了一圈，又落回我们刚数过的泥滩。"
+        },
+        {
+          "id": 15,
+          "text": "删掉重复的记录以后，调查表里反嘴鹬的最终数量改成了三十九只。"
+        },
+        {
+          "id": 16,
+          "text": "赵雁在速写本上画了一座高高的观鸟塔，旁边写着如果能在岛上住一晚，天刚亮就能从塔顶看到整片滩涂。"
+        },
+        {
+          "id": 17,
+          "text": "图里连塔梯的扶手都涂成了橘色，看得出她很喜欢这个主意。"
+        },
+        {
+          "id": 18,
+          "text": "这趟我们没有留宿，吃过晚饭就乘海燕号回港。"
+        },
+        {
+          "id": 19,
+          "text": "快靠岸时听见岸边有锣鼓声，原来渔民正在给明天的龙舟比赛试音。"
+        },
+        {
+          "id": 20,
+          "text": "码头的值班员把我们的原始调查表收进了牛皮纸袋，封口处盖了枚蓝印章。"
+        },
+        {
+          "id": 21,
+          "text": "从村口到县城还有很长一段路，我在车上睡着了，醒来时窗外已经看不到海。"
+        }
+      ],
+      "score": {
+        "total": 17,
+        "exact": 3,
+        "answerable": 14,
+        "exact_answerable": 0,
+        "abstained_answerable": 14,
+        "incorrect_answered": 0,
+        "unanswerable": 3,
+        "correct_abstention": 3,
+        "false_answer": 0,
+        "support_exact": 0,
+        "support_covered": 0,
+        "grounded_exact": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "kind": "direct",
+          "question": "防水袋在哪里？",
+          "expected": "驾驶室",
+          "expected_slot": 11,
+          "expected_support": [
+            11
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 2e-05,
+          "confidence": 0.86335,
+          "relevant": 0.99912
+        },
+        {
+          "turn": 2,
+          "kind": "paraphrase",
+          "question": "我想取回那个防水袋，得去船上的哪个地方找？",
+          "expected": "驾驶室",
+          "expected_slot": 11,
+          "expected_support": [
+            11
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 2e-05,
+          "confidence": 0.87903,
+          "relevant": 0.00182
+        },
+        {
+          "turn": 3,
+          "kind": "correction",
+          "question": "天刚亮那次改道之前，计划去的是哪里？",
+          "expected": "东滩",
+          "expected_slot": 2,
+          "expected_support": [
+            2
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 2e-05,
+          "confidence": 0.58974,
+          "relevant": 0.99902
+        },
+        {
+          "turn": 4,
+          "kind": "correction",
+          "question": "道路被水截断后，队伍改去哪儿了？",
+          "expected": "芦苇洲",
+          "expected_slot": 3,
+          "expected_support": [
+            3
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 4e-05,
+          "confidence": 0.35534,
+          "relevant": 0.99981
+        },
+        {
+          "turn": 5,
+          "kind": "chain",
+          "question": "改去芦苇洲以后是谁带队的？",
+          "expected": "林珂",
+          "expected_slot": 2,
+          "expected_support": [
+            2,
+            3
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 5e-05,
+          "confidence": 0.38709,
+          "relevant": 0.99988
+        },
+        {
+          "turn": 6,
+          "kind": "distractor",
+          "question": "借望远镜给记日记的人是谁？",
+          "expected": "赵雁",
+          "expected_slot": 4,
+          "expected_support": [
+            4
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00015,
+          "confidence": 0.59592,
+          "relevant": 2e-05
+        },
+        {
+          "turn": 7,
+          "kind": "distractor",
+          "question": "这次要重点清点的是哪种鸟？",
+          "expected": "反嘴鹬",
+          "expected_slot": 5,
+          "expected_support": [
+            5
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00014,
+          "confidence": 0.49063,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 8,
+          "kind": "distractor",
+          "question": "孩子们去年给那只戴脚环的鸟取了什么名？",
+          "expected": "米粒",
+          "expected_slot": 6,
+          "expected_support": [
+            6
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00015,
+          "confidence": 0.51202,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 9,
+          "kind": "chain",
+          "question": "午饭前收好的相机现在能在哪个舱室找到？",
+          "expected": "驾驶室",
+          "expected_slot": 11,
+          "expected_support": [
+            10,
+            11
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00014,
+          "confidence": 0.50789,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 10,
+          "kind": "distractor",
+          "question": "蓝色帆布袋里装的是什么？",
+          "expected": "塑料瓶",
+          "expected_slot": 12,
+          "expected_support": [
+            12
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00015,
+          "confidence": 0.63513,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 11,
+          "kind": "correction",
+          "question": "清点数目有误时，电台最初收到的数字是多少？",
+          "expected": "四十七只",
+          "expected_slot": 13,
+          "expected_support": [
+            13
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00014,
+          "confidence": 0.49253,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 12,
+          "kind": "correction",
+          "question": "去掉重复计数，最终有多少只反嘴鹬？",
+          "expected": "三十九只",
+          "expected_slot": 15,
+          "expected_support": [
+            15
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00014,
+          "confidence": 0.52467,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 13,
+          "kind": "imagined",
+          "question": "速写里观鸟塔的扶手画成了什么颜色？",
+          "expected": "橘色",
+          "expected_slot": 17,
+          "expected_support": [
+            17
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00014,
+          "confidence": 0.51251,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 14,
+          "kind": "imagined",
+          "question": "没有在岛上过夜，那天实际乘哪艘船返航？",
+          "expected": "海燕号",
+          "expected_slot": 18,
+          "expected_support": [
+            18
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00014,
+          "confidence": 0.50168,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 15,
+          "kind": "unanswerable",
+          "question": "那个给调查表盖章的值班员姓什么？",
+          "expected": "",
+          "expected_slot": 0,
+          "expected_support": [],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": true,
+          "grounded_exact": null,
+          "existence": 0.00014,
+          "confidence": 0.48717,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 16,
+          "kind": "unanswerable",
+          "question": "米粒今年飞到哪里去了？",
+          "expected": "",
+          "expected_slot": 0,
+          "expected_support": [],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": true,
+          "grounded_exact": null,
+          "existence": 2e-05,
+          "confidence": 0.8021,
+          "relevant": 0.99898
+        },
+        {
+          "turn": 17,
+          "kind": "imagined",
+          "question": "岛上的观鸟塔是哪年正式建成的？",
+          "expected": "",
+          "expected_slot": 0,
+          "expected_support": [],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": true,
+          "grounded_exact": null,
+          "existence": 0.00014,
+          "confidence": 0.49144,
+          "relevant": 3e-05
+        }
+      ]
+    },
+    {
+      "title": "清明前的厨房",
+      "text": "外婆留下的菜谱只记了用料，没记火候，表姐和我便约在清明前一天重新试做一遍。厨房的钟停在六点一刻，谁也不知道它是什么时候停的。开工前我把旧菜谱塞进了抽屉，免得溅上洗菜的水。抽屉里本来就有几张收据和半卷棉线，都是上回包粽子时剩下的东西。棉线是白色的。表姐的围裙是浅蓝色的。邻居送来的艾草有点老，我们还是坚持只摘最嫩的叶尖。第一锅的馅用了红豆沙，表姐嫌甜，尝了一口就把筷子放下了。第二锅我们换成了笋丁，出锅后外公一口气吃了三个。我提议下回可以试试荠菜，外公笑着说，要真做出来他还想再尝一个。那天我们总共只蒸了两锅。饭后我在群里发了一张照片，随手把帮忙揉面的堂弟写成了阿栋。妹妹马上回消息纠正我，揉面的其实是阿澄，阿栋那天一直在医院陪奶奶。临走前我把旧菜谱从抽屉取出来，用干净的棉布包好，交给了表姐。表姐怕回去弄丢，把它夹进了字典里。字典放在书架上。书架旁那只竹篮归楼下的林伯，明早散步路过他家时记得还给他。后来我常想，假如外婆还在，她一定会挑一个最圆的青团塞给我，再偷偷把最小的那个留给自己。可那张合影里只有我们几个晚辈，外公当时正忙着洗锅。",
+      "characters": 468,
+      "block_count": 19,
+      "blocks": [
+        {
+          "id": 1,
+          "text": "外婆留下的菜谱只记了用料，没记火候，表姐和我便约在清明前一天重新试做一遍。"
+        },
+        {
+          "id": 2,
+          "text": "厨房的钟停在六点一刻，谁也不知道它是什么时候停的。"
+        },
+        {
+          "id": 3,
+          "text": "开工前我把旧菜谱塞进了抽屉，免得溅上洗菜的水。"
+        },
+        {
+          "id": 4,
+          "text": "抽屉里本来就有几张收据和半卷棉线，都是上回包粽子时剩下的东西。"
+        },
+        {
+          "id": 5,
+          "text": "棉线是白色的。"
+        },
+        {
+          "id": 6,
+          "text": "表姐的围裙是浅蓝色的。"
+        },
+        {
+          "id": 7,
+          "text": "邻居送来的艾草有点老，我们还是坚持只摘最嫩的叶尖。"
+        },
+        {
+          "id": 8,
+          "text": "第一锅的馅用了红豆沙，表姐嫌甜，尝了一口就把筷子放下了。"
+        },
+        {
+          "id": 9,
+          "text": "第二锅我们换成了笋丁，出锅后外公一口气吃了三个。"
+        },
+        {
+          "id": 10,
+          "text": "我提议下回可以试试荠菜，外公笑着说，要真做出来他还想再尝一个。"
+        },
+        {
+          "id": 11,
+          "text": "那天我们总共只蒸了两锅。"
+        },
+        {
+          "id": 12,
+          "text": "饭后我在群里发了一张照片，随手把帮忙揉面的堂弟写成了阿栋。"
+        },
+        {
+          "id": 13,
+          "text": "妹妹马上回消息纠正我，揉面的其实是阿澄，阿栋那天一直在医院陪奶奶。"
+        },
+        {
+          "id": 14,
+          "text": "临走前我把旧菜谱从抽屉取出来，用干净的棉布包好，交给了表姐。"
+        },
+        {
+          "id": 15,
+          "text": "表姐怕回去弄丢，把它夹进了字典里。"
+        },
+        {
+          "id": 16,
+          "text": "字典放在书架上。"
+        },
+        {
+          "id": 17,
+          "text": "书架旁那只竹篮归楼下的林伯，明早散步路过他家时记得还给他。"
+        },
+        {
+          "id": 18,
+          "text": "后来我常想，假如外婆还在，她一定会挑一个最圆的青团塞给我，再偷偷把最小的那个留给自己。"
+        },
+        {
+          "id": 19,
+          "text": "可那张合影里只有我们几个晚辈，外公当时正忙着洗锅。"
+        }
+      ],
+      "score": {
+        "total": 17,
+        "exact": 3,
+        "answerable": 14,
+        "exact_answerable": 0,
+        "abstained_answerable": 14,
+        "incorrect_answered": 0,
+        "unanswerable": 3,
+        "correct_abstention": 3,
+        "false_answer": 0,
+        "support_exact": 0,
+        "support_covered": 0,
+        "grounded_exact": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "kind": "direct",
+          "question": "棉线是什么颜色？",
+          "expected": "白色",
+          "expected_slot": 5,
+          "expected_support": [
+            5
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00015,
+          "confidence": 0.70274,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 2,
+          "kind": "paraphrase",
+          "question": "上次包粽子没用完的线，是什么颜色的？",
+          "expected": "白色",
+          "expected_slot": 5,
+          "expected_support": [
+            4,
+            5
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00015,
+          "confidence": 0.72428,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 3,
+          "kind": "distractor",
+          "question": "表姐穿的围裙是什么颜色？",
+          "expected": "浅蓝色",
+          "expected_slot": 6,
+          "expected_support": [
+            6
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00015,
+          "confidence": 0.70059,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 4,
+          "kind": "distractor",
+          "question": "停掉的钟指着几点？",
+          "expected": "六点一刻",
+          "expected_slot": 2,
+          "expected_support": [
+            2
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00015,
+          "confidence": 0.73506,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 5,
+          "kind": "distractor",
+          "question": "表姐嫌哪一种馅太甜？",
+          "expected": "红豆沙",
+          "expected_slot": 8,
+          "expected_support": [
+            8
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00016,
+          "confidence": 0.72033,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 6,
+          "kind": "imagined",
+          "question": "这一回最后一锅真正用的是什么馅？",
+          "expected": "笋丁",
+          "expected_slot": 9,
+          "expected_support": [
+            9,
+            11
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 1e-05,
+          "confidence": 0.96541,
+          "relevant": 0.54798
+        },
+        {
+          "turn": 7,
+          "kind": "imagined",
+          "question": "下回才考虑试做的那种野菜叫什么？",
+          "expected": "荠菜",
+          "expected_slot": 10,
+          "expected_support": [
+            10
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00015,
+          "confidence": 0.70796,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 8,
+          "kind": "correction",
+          "question": "群消息里最初错把谁写成了揉面的人？",
+          "expected": "阿栋",
+          "expected_slot": 12,
+          "expected_support": [
+            12
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [
+            8,
+            18
+          ],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.99984,
+          "confidence": 0.20962,
+          "relevant": 0.99989
+        },
+        {
+          "turn": 9,
+          "kind": "correction",
+          "question": "经妹妹更正，揉面的人究竟是谁？",
+          "expected": "阿澄",
+          "expected_slot": 13,
+          "expected_support": [
+            13
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00013,
+          "confidence": 0.80826,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 10,
+          "kind": "correction",
+          "question": "收工前，旧菜谱从什么地方拿了出来？",
+          "expected": "抽屉",
+          "expected_slot": 14,
+          "expected_support": [
+            14
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00013,
+          "confidence": 0.82345,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 11,
+          "kind": "chain",
+          "question": "临走时被棉布包起来的那份菜谱，表姐后来夹进了什么书？",
+          "expected": "字典",
+          "expected_slot": 15,
+          "expected_support": [
+            14,
+            15
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00014,
+          "confidence": 0.8562,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 12,
+          "kind": "chain",
+          "question": "顺着最后的收纳位置找，夹着菜谱的书摆在哪里？",
+          "expected": "书架",
+          "expected_slot": 16,
+          "expected_support": [
+            14,
+            15,
+            16
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 3e-05,
+          "confidence": 0.99071,
+          "relevant": 0.99871
+        },
+        {
+          "turn": 13,
+          "kind": "direct",
+          "question": "字典在哪里？",
+          "expected": "书架",
+          "expected_slot": 16,
+          "expected_support": [
+            16
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00015,
+          "confidence": 0.99931,
+          "relevant": 0.9973
+        },
+        {
+          "turn": 14,
+          "kind": "paraphrase",
+          "question": "竹篮明早要归还给谁？",
+          "expected": "林伯",
+          "expected_slot": 17,
+          "expected_support": [
+            17
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.0001,
+          "confidence": 0.95631,
+          "relevant": 5e-05
+        },
+        {
+          "turn": 15,
+          "kind": "unanswerable",
+          "question": "厨房的钟究竟是哪天坏的？",
+          "expected": "",
+          "expected_slot": 0,
+          "expected_support": [],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": true,
+          "grounded_exact": null,
+          "existence": 0.00015,
+          "confidence": 0.73973,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 16,
+          "kind": "unanswerable",
+          "question": "这次用掉了多少克糯米粉？",
+          "expected": "",
+          "expected_slot": 0,
+          "expected_support": [],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": true,
+          "grounded_exact": null,
+          "existence": 0.00013,
+          "confidence": 0.97536,
+          "relevant": 4e-05
+        },
+        {
+          "turn": 17,
+          "kind": "imagined",
+          "question": "外婆当天实际吃了几个青团？",
+          "expected": "",
+          "expected_slot": 0,
+          "expected_support": [],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": true,
+          "grounded_exact": null,
+          "existence": 0.00014,
+          "confidence": 0.82639,
+          "relevant": 3e-05
+        }
+      ]
+    },
+    {
+      "title": "老邮局口述史展览",
+      "text": "这篇小记写给下届接手口述史展览的同学，免得大家还得从几十页群聊里猜我们到底做过什么。第一天进老邮局，我们在柜台底下找到一只扁平的饼干盒，揭开盖子，里面有六盘用牛皮纸裹好的录音带。其中有一盘的纸套上歪歪斜斜地写着《赶集》，边缘还粘着几颗已经发黑的米粒。修复师孟晴说先别急着听，磁带受了潮，贸然开机会扯断最薄的部分。我们听了她的话，把这盘单独装进白木匣，其他五盘仍旧留在饼干盒里。白木匣交给了沈凡。那晚回宿舍后，大家一边吃泡面一边争论展览的名字，最后投票最多的是《街角来信》。开会前有人提议叫《赶集》，因为那几个字写得实在太有味道，可惜这么一来观众容易把展览当成集市。接下来一周我们各自跑了几趟邻近的村子，想找到当年负责送信的老邮递员。东头理发店的老师傅记得那人总穿一双蓝色胶鞋，西头杂货铺老板却一口咬定他出门只穿黑布鞋。后来才知道两个人说的是不同的年代，鞋子自然也换过好几双。真正让我们找到人的是一张贴在老年大学布告栏上的书法班合影，照片背面用铅笔标了每个人的名字。坐在最左边、把毛笔举到耳朵旁边的那位，就是我们要找的退休邮递员陆廷。陆师傅一听来意就搬出两只小板凳，让我们坐下喝茶，自己则站在门槛边比画以前那条送信的山路。他说进村前最怕遇到一场急雨，雨一来石桥就会淹掉，只好把车锁在村外，从半山腰的小路绕过去。当年小卖部有一台公共电话，碰上家里有人生病的急信，他就先借电话捎句话，等水退了再把信送到手上。我们原来以为《赶集》录的是一段评书，因为县文化馆当时经常组织先生去乡下演出。听完恢复出来的第一分钟，我才意识到那里面是一段现场叫卖，卖竹筛子的老人把价格唱得一波三折。录音里还夹着几声孩子的笑，最后是一阵自行车铃响，有人隔着半条街大声招呼陆师傅过来喝碗凉茶。那几秒成了整个展览最受欢迎的部分，连原本只来送午饭的快递员也在耳机架前站了好一会儿。布展时还有一件小插曲，我把耳机架的标签贴到了旧电话下面，害得试看的老师对着听筒找了半天播放键。我们撤掉那张标签，重新剪了一块蓝色硬卡纸，系在耳机架中央那根横杆上。旧电话旁边则摊开一本来访登记簿，留给愿意写几句话的观众，没想到第三天就写满了。翻到最后几页，能看见好些用彩笔画的自行车，其中一辆的车筐里蹲着一只特别精神的大公鸡。有人建议下次借辆真车，让小朋友骑着它沿展厅走一圈，在每个展柜前投递一封自己写的信。不过走道窄，两边又全是玻璃，这个主意最终没有实行。展览撤下那天下午，沈凡赶着去外地实习，就把一直由他照看的白木匣转交给了齐悦。齐悦给我发来一张照片，照片里白木匣稳稳当当地放在恒温室，旁边还摆着两盒刚拆封的干燥剂。此时饼干盒已经由县图书馆接收，收条上写的是五盘录音带，数目没有弄错。县文化馆来取走了旧电话和两只备用耳机，耳机架太长塞不进车里，只能先放在门卫室。回学校的路上我才发现钥匙和饭卡都在脖子上挂着，唯独少了一张借书证，到今天也没想起它掉在了哪儿。如果你们还想做一期这样的展览，记得在开工前就把每次交接的日期写下来，别像我们一样等到最后才到处问人。",
+      "characters": 1250,
+      "block_count": 32,
+      "blocks": [
+        {
+          "id": 1,
+          "text": "这篇小记写给下届接手口述史展览的同学，免得大家还得从几十页群聊里猜我们到底做过什么。"
+        },
+        {
+          "id": 2,
+          "text": "第一天进老邮局，我们在柜台底下找到一只扁平的饼干盒，揭开盖子，里面有六盘用牛皮纸裹好的录音带。"
+        },
+        {
+          "id": 3,
+          "text": "其中有一盘的纸套上歪歪斜斜地写着《赶集》，边缘还粘着几颗已经发黑的米粒。"
+        },
+        {
+          "id": 4,
+          "text": "修复师孟晴说先别急着听，磁带受了潮，贸然开机会扯断最薄的部分。"
+        },
+        {
+          "id": 5,
+          "text": "我们听了她的话，把这盘单独装进白木匣，其他五盘仍旧留在饼干盒里。"
+        },
+        {
+          "id": 6,
+          "text": "白木匣交给了沈凡。"
+        },
+        {
+          "id": 7,
+          "text": "那晚回宿舍后，大家一边吃泡面一边争论展览的名字，最后投票最多的是《街角来信》。"
+        },
+        {
+          "id": 8,
+          "text": "开会前有人提议叫《赶集》，因为那几个字写得实在太有味道，可惜这么一来观众容易把展览当成集市。"
+        },
+        {
+          "id": 9,
+          "text": "接下来一周我们各自跑了几趟邻近的村子，想找到当年负责送信的老邮递员。"
+        },
+        {
+          "id": 10,
+          "text": "东头理发店的老师傅记得那人总穿一双蓝色胶鞋，西头杂货铺老板却一口咬定他出门只穿黑布鞋。"
+        },
+        {
+          "id": 11,
+          "text": "后来才知道两个人说的是不同的年代，鞋子自然也换过好几双。"
+        },
+        {
+          "id": 12,
+          "text": "真正让我们找到人的是一张贴在老年大学布告栏上的书法班合影，照片背面用铅笔标了每个人的名字。"
+        },
+        {
+          "id": 13,
+          "text": "坐在最左边、把毛笔举到耳朵旁边的那位，就是我们要找的退休邮递员陆廷。"
+        },
+        {
+          "id": 14,
+          "text": "陆师傅一听来意就搬出两只小板凳，让我们坐下喝茶，自己则站在门槛边比画以前那条送信的山路。"
+        },
+        {
+          "id": 15,
+          "text": "他说进村前最怕遇到一场急雨，雨一来石桥就会淹掉，只好把车锁在村外，从半山腰的小路绕过去。"
+        },
+        {
+          "id": 16,
+          "text": "当年小卖部有一台公共电话，碰上家里有人生病的急信，他就先借电话捎句话，等水退了再把信送到手上。"
+        },
+        {
+          "id": 17,
+          "text": "我们原来以为《赶集》录的是一段评书，因为县文化馆当时经常组织先生去乡下演出。"
+        },
+        {
+          "id": 18,
+          "text": "听完恢复出来的第一分钟，我才意识到那里面是一段现场叫卖，卖竹筛子的老人把价格唱得一波三折。"
+        },
+        {
+          "id": 19,
+          "text": "录音里还夹着几声孩子的笑，最后是一阵自行车铃响，有人隔着半条街大声招呼陆师傅过来喝碗凉茶。"
+        },
+        {
+          "id": 20,
+          "text": "那几秒成了整个展览最受欢迎的部分，连原本只来送午饭的快递员也在耳机架前站了好一会儿。"
+        },
+        {
+          "id": 21,
+          "text": "布展时还有一件小插曲，我把耳机架的标签贴到了旧电话下面，害得试看的老师对着听筒找了半天播放键。"
+        },
+        {
+          "id": 22,
+          "text": "我们撤掉那张标签，重新剪了一块蓝色硬卡纸，系在耳机架中央那根横杆上。"
+        },
+        {
+          "id": 23,
+          "text": "旧电话旁边则摊开一本来访登记簿，留给愿意写几句话的观众，没想到第三天就写满了。"
+        },
+        {
+          "id": 24,
+          "text": "翻到最后几页，能看见好些用彩笔画的自行车，其中一辆的车筐里蹲着一只特别精神的大公鸡。"
+        },
+        {
+          "id": 25,
+          "text": "有人建议下次借辆真车，让小朋友骑着它沿展厅走一圈，在每个展柜前投递一封自己写的信。"
+        },
+        {
+          "id": 26,
+          "text": "不过走道窄，两边又全是玻璃，这个主意最终没有实行。"
+        },
+        {
+          "id": 27,
+          "text": "展览撤下那天下午，沈凡赶着去外地实习，就把一直由他照看的白木匣转交给了齐悦。"
+        },
+        {
+          "id": 28,
+          "text": "齐悦给我发来一张照片，照片里白木匣稳稳当当地放在恒温室，旁边还摆着两盒刚拆封的干燥剂。"
+        },
+        {
+          "id": 29,
+          "text": "此时饼干盒已经由县图书馆接收，收条上写的是五盘录音带，数目没有弄错。"
+        },
+        {
+          "id": 30,
+          "text": "县文化馆来取走了旧电话和两只备用耳机，耳机架太长塞不进车里，只能先放在门卫室。"
+        },
+        {
+          "id": 31,
+          "text": "回学校的路上我才发现钥匙和饭卡都在脖子上挂着，唯独少了一张借书证，到今天也没想起它掉在了哪儿。"
+        },
+        {
+          "id": 32,
+          "text": "如果你们还想做一期这样的展览，记得在开工前就把每次交接的日期写下来，别像我们一样等到最后才到处问人。"
+        }
+      ],
+      "score": {
+        "total": 17,
+        "exact": 3,
+        "answerable": 14,
+        "exact_answerable": 0,
+        "abstained_answerable": 13,
+        "incorrect_answered": 1,
+        "unanswerable": 3,
+        "correct_abstention": 3,
+        "false_answer": 0,
+        "support_exact": 0,
+        "support_covered": 0,
+        "grounded_exact": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "kind": "direct",
+          "question": "最初在柜台下面一共找到几盘录音带？",
+          "expected": "六盘",
+          "expected_slot": 2,
+          "expected_support": [
+            2
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00017,
+          "confidence": 0.25362,
+          "relevant": 2e-05
+        },
+        {
+          "turn": 2,
+          "kind": "paraphrase",
+          "question": "提醒同学们先别开机播放的修复师叫什么？",
+          "expected": "孟晴",
+          "expected_slot": 4,
+          "expected_support": [
+            4
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00017,
+          "confidence": 0.23423,
+          "relevant": 2e-05
+        },
+        {
+          "turn": 3,
+          "kind": "distractor",
+          "question": "这场展览最终用的是哪个名字？",
+          "expected": "街角来信",
+          "expected_slot": 7,
+          "expected_support": [
+            7
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 8e-05,
+          "confidence": 0.31456,
+          "relevant": 6e-05
+        },
+        {
+          "turn": 4,
+          "kind": "distractor",
+          "question": "照片里那位退休邮递员叫什么？",
+          "expected": "陆廷",
+          "expected_slot": 13,
+          "expected_support": [
+            13
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 5e-05,
+          "confidence": 0.19362,
+          "relevant": 0.00011
+        },
+        {
+          "turn": 5,
+          "kind": "paraphrase",
+          "question": "水漫过石桥，邮递员以前会把车锁在哪儿？",
+          "expected": "村外",
+          "expected_slot": 15,
+          "expected_support": [
+            15
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00016,
+          "confidence": 0.32703,
+          "relevant": 2e-05
+        },
+        {
+          "turn": 6,
+          "kind": "correction",
+          "question": "没听到声音时，大家猜磁带里录的是什么节目？",
+          "expected": "评书",
+          "expected_slot": 17,
+          "expected_support": [
+            17
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00018,
+          "confidence": 0.23268,
+          "relevant": 2e-05
+        },
+        {
+          "turn": 7,
+          "kind": "correction",
+          "question": "录音恢复以后，听见老人实际在卖什么东西？",
+          "expected": "竹筛子",
+          "expected_slot": 18,
+          "expected_support": [
+            18
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00011,
+          "confidence": 0.28369,
+          "relevant": 4e-05
+        },
+        {
+          "turn": 8,
+          "kind": "distractor",
+          "question": "被贴错了标签的那件老物品是什么？",
+          "expected": "旧电话",
+          "expected_slot": 21,
+          "expected_support": [
+            21
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00015,
+          "confidence": 0.23781,
+          "relevant": 3e-05
+        },
+        {
+          "turn": 9,
+          "kind": "imagined",
+          "question": "小朋友画的那辆车，车筐里蹲着什么动物？",
+          "expected": "大公鸡",
+          "expected_slot": 24,
+          "expected_support": [
+            24
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00017,
+          "confidence": 0.30427,
+          "relevant": 2e-05
+        },
+        {
+          "turn": 10,
+          "kind": "imagined",
+          "question": "孩子们在展厅骑的那辆真车是谁借来的？",
+          "expected": "",
+          "expected_slot": 0,
+          "expected_support": [],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": true,
+          "grounded_exact": null,
+          "existence": 0.0001,
+          "confidence": 0.42104,
+          "relevant": 4e-05
+        },
+        {
+          "turn": 11,
+          "kind": "chain",
+          "question": "《赶集》这盘带子最后随它的盒子存到哪个房间了？",
+          "expected": "恒温室",
+          "expected_slot": 28,
+          "expected_support": [
+            3,
+            5,
+            28
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 4e-05,
+          "confidence": 0.42457,
+          "relevant": 0.99975
+        },
+        {
+          "turn": 12,
+          "kind": "chain",
+          "question": "撤展后接手保管《赶集》录音带的人叫什么？",
+          "expected": "齐悦",
+          "expected_slot": 27,
+          "expected_support": [
+            3,
+            5,
+            27
+          ],
+          "answer": "沈凡",
+          "slot": 6,
+          "support": [
+            6
+          ],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.99982,
+          "confidence": 1.0,
+          "relevant": 0.99992
+        },
+        {
+          "turn": 13,
+          "kind": "correction",
+          "question": "转交给齐悦之前，最早照看那只白木匣的同学是谁？",
+          "expected": "沈凡",
+          "expected_slot": 6,
+          "expected_support": [
+            6
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 6e-05,
+          "confidence": 0.3758,
+          "relevant": 0.99984
+        },
+        {
+          "turn": 14,
+          "kind": "distractor",
+          "question": "图书馆实际接收的是几盘录音带？",
+          "expected": "五盘",
+          "expected_slot": 29,
+          "expected_support": [
+            29
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 0.00011,
+          "confidence": 0.45801,
+          "relevant": 4e-05
+        },
+        {
+          "turn": 15,
+          "kind": "direct",
+          "question": "耳机架最后放在哪里？",
+          "expected": "门卫室",
+          "expected_slot": 30,
+          "expected_support": [
+            30
+          ],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": false,
+          "grounded_exact": false,
+          "existence": 5e-05,
+          "confidence": 0.52765,
+          "relevant": 0.99981
+        },
+        {
+          "turn": 16,
+          "kind": "unanswerable",
+          "question": "借书证最后掉在了哪个地方？",
+          "expected": "",
+          "expected_slot": 0,
+          "expected_support": [],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": true,
+          "grounded_exact": null,
+          "existence": 7e-05,
+          "confidence": 0.2777,
+          "relevant": 0.99989
+        },
+        {
+          "turn": 17,
+          "kind": "unanswerable",
+          "question": "展览开幕当天一共有多少位观众？",
+          "expected": "",
+          "expected_slot": 0,
+          "expected_support": [],
+          "answer": "",
+          "slot": 0,
+          "support": [],
+          "exact": true,
+          "grounded_exact": null,
+          "existence": 0.00017,
+          "confidence": 0.21854,
+          "relevant": 2e-05
+        }
+      ]
+    }
+  ],
+  "weights_sha256": "280e9473d2b8315a78aaff8a505e96b86adc4c1bef59eb2d16b83453082150e0",
+  "test_source_sha256": "ae1f0413339fd9f96cf379e8019960c27d52c5b07ff2b3469310d0b2c4aaebc4"
+}

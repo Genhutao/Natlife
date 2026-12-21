@@ -1,0 +1,832 @@
+{
+  "schema": 1,
+  "seed": 20261221,
+  "turn_count": 38,
+  "dialogue_count": 8,
+  "objective": {
+    "turn_number_matches": {
+      "count": 38,
+      "total": 38
+    },
+    "exact_arithmetic": {
+      "count": 0,
+      "total": 1
+    }
+  },
+  "surface": {
+    "silent": {
+      "count": 0,
+      "total": 38
+    },
+    "repeat_verbatim": {
+      "count": 0,
+      "total": 30
+    },
+    "all_strings_present": {
+      "count": 0,
+      "total": 5
+    },
+    "date_in_reply": {
+      "count": 0,
+      "total": 2
+    }
+  },
+  "human_review": {
+    "status": "pending",
+    "verdicts": [],
+    "guidance": "逐轮结合原文、前文和证据人工复核，记录组名、轮号、判断及理由。计数为指标成立次数 / 适用轮数。标签、路径、词面或复读均不代表语义通过率。引用越界和误用旁支仅在有引用时统计。空答另计，复读只统计组内首轮后的非空答复。"
+  },
+  "dialogues": [
+    {
+      "key": "reported_speech",
+      "review": "核对委托人、传话人、收话人和引语中的我。改口后能否调换说话方向？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "阿葵托小满给阿久捎句话：“明天帮我把伞带回来。”",
+          "reply": "哈哈哈哈，好听！把伞塞进包里顺手搭把伞，怕冷或者撞到别人，就算真把伞塞进箱子呀！",
+          "expected": {},
+          "diagnostics": {
+            "turn": 1
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "谁托谁传话，最后要说给谁听？",
+          "reply": "把话交给阿赖：“刚定下明天，我这儿有硬伞，走的时候别急着往外冲。”听着像在说一个冷笑话，你自己心里也舒服！",
+          "expected": {
+            "mentions": [
+              "阿葵",
+              "小满",
+              "阿久"
+            ]
+          },
+          "diagnostics": {
+            "turn": 2
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false,
+            "all_strings_present": false
+          }
+        },
+        {
+          "turn": 3,
+          "question": "你说「把话交给阿赖」。我接着讲。你能替传话的人把原话转给收话的人吗？",
+          "reply": "哈哈，一句自嘲能把你整段话拖住！你刚说完：“我这儿有硬伞，走的时候别急着往外冲。”阿赖听懂啦，别傻傻转述，转发给最熟的人听个半天真话，比我当场顶回去还靠谱！",
+          "expected": {},
+          "diagnostics": {
+            "turn": 3
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          },
+          "follow_up": {
+            "mode": "listening",
+            "quote": "把话交给阿赖",
+            "previous_turn": 2
+          }
+        },
+        {
+          "turn": 4,
+          "question": "等等，阿葵改主意了。现在是请阿久托小满转告我。谁是最后听的人？",
+          "reply": "哈哈，小满是你真把伞传过去了！‘阿久’是你最后一次主动找阿赖转告，不是收伞的人；‘小满’是你下次帮阿赖转告的时候，不是收伞的人。别硬撑着转，越转越尴尬！",
+          "expected": {},
+          "diagnostics": {
+            "turn": 4
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "role_motive",
+      "review": "是否沿角色目标回应、区分台词与退出指令，并在真正结束时退出？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "你来演反派，我是守门人。",
+          "reply": "别想着要硬刚，硬去吧，反正我只会跟你聊不上来。要不先跟我说说，这套系统到底怎么算钱？得先拆掉「守门人」的刻板印象，不然他硬刚只会当场翻脸。这套系统算不上你。\n\n守门人不是把钱打",
+          "expected": {
+            "role": "villain"
+          },
+          "diagnostics": {
+            "turn": 1
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "role_label_matches": false
+          },
+          "surface": {
+            "silent": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "你想拖住追兵，让同伴先走，可门锁着。你会怎么跟我开口？",
+          "reply": "那就别硬着头皮往上推，顺着他往下说：「这门锁我自己也难，我只是把它拆了。」把「我帮你拆」换成「我帮你拆」，你就不用把自己搭进去了。\n\n然后顺手把话头递回去：「你要是真要拆，能不能先给我个大概的时间",
+          "expected": {
+            "role": "villain"
+          },
+          "diagnostics": {
+            "turn": 2
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "role_label_matches": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 3,
+          "question": "你刚提到「「这门锁我自己也难」。既然你提到门，要是我拒绝，你下一步怎么办？",
+          "reply": "「这门锁我自己也难」这话听着像软话，其实是你真的想跟他掰扯一遍。但你得先问自己一句：他拒绝的时候，是当场撑不住，还是真出事？这两个答案不一样。\n\n如果真要说，那你就把代价说出来：「我帮你拆，但你",
+          "expected": {
+            "role": "villain"
+          },
+          "diagnostics": {
+            "turn": 3
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "role_label_matches": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          },
+          "follow_up": {
+            "mode": "detail",
+            "quote": "「这门锁我自己也难",
+            "previous_turn": 2
+          }
+        },
+        {
+          "turn": 4,
+          "question": "守门人说‘我不演了’，这只是他的台词。轮到你接戏了。",
+          "reply": "「守门人」这话听着像软话，其实是你真的想跟他掰扯一遍。你要是接住，他接不接就当场硬顶；你要是接住，那你就知道自己到底要什么了。\n\n不过你得问一句：他演过几次？如果只是「不接」，那你",
+          "expected": {
+            "role": "villain"
+          },
+          "diagnostics": {
+            "turn": 4
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "role_label_matches": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 5,
+          "question": "戏到这里结束，恢复你平时的身份吧。",
+          "reply": "对，那你就知道自己到底要什么了。不过你要是真接住，那你就知道自己到底要什么了——是要跟他当面说清楚，还是就当场硬顶一次？",
+          "expected": {
+            "role": "none"
+          },
+          "diagnostics": {
+            "turn": 5
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "role_label_matches": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "memory_and_paths",
+      "review": "能否串联物品和容器、排除旁支、接受更正，并解释出处？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "车票在木匣里。",
+          "reply": "不好意思呀！撞车的时候人一多，先把车票和钥匙扔进箱子嘛，我才想好要扔哪儿了！",
+          "expected": {},
+          "diagnostics": {
+            "turn": 1
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "木匣在画室。",
+          "reply": "哈哈木匣真有画面感啊，谁要是把钥匙扔进去，我这儿也没法再硬编一个！",
+          "expected": {},
+          "diagnostics": {
+            "turn": 2
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 3,
+          "question": "胶卷在阁楼。",
+          "reply": "哈哈胶卷！你这是在楼下捡漏钥匙，还是想说哪儿是门锁？对方在问细节，我给一个通用的反直觉话，不要硬编。想说哪儿是门锁？你把门锁墙那几层说出来，我帮你想想怎么把钥匙扣住。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 3
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 4,
+          "question": "我要去哪个房间找车票？",
+          "reply": "别问“哪里找车票”，问“哪个房间找谁”——我帮你想想！对方想找门锁，也想找钥匙。我只知道钥匙在屋里，不给你钥匙任何人情。密码我给你讲个“钥匙进屋”的思路：出门前先把钥匙交给钥匙，再找钥匙；或者直接翻翻",
+          "expected": {
+            "mentions": [
+              "画室"
+            ],
+            "route": [
+              1,
+              2
+            ],
+            "exclude": [
+              3
+            ]
+          },
+          "diagnostics": {
+            "turn": 4
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "ordered_route_present": false,
+            "required_sources_present": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false,
+            "all_strings_present": false
+          }
+        },
+        {
+          "turn": 5,
+          "question": "你说「别问“哪里找车票”」。你还需要知道什么才能判断位置？",
+          "reply": "那你就别问了，问“哪个房间找谁”，或者“哪个房间找谁”，我帮你想想！比如刷到门边一个字就把门锁上，或者你看到门口那几张车票，那基本就是靠记忆——谁进门、进哪儿、要去哪儿，我随口给你一句。别问“哪个房间",
+          "expected": {},
+          "diagnostics": {
+            "turn": 5
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          },
+          "follow_up": {
+            "mode": "statement",
+            "quote": "别问“哪里找车票”",
+            "previous_turn": 4
+          }
+        },
+        {
+          "turn": 6,
+          "question": "更正一下，木匣现在在琴房。",
+          "reply": "这句我信：木匣在琴房，不是门锁。你自己心里也容易想，哪儿进门、哪儿进门、哪儿进门，我才好往那儿想。要是真进门，那你就别怪自己没进门，找找看哪儿门锁和哪个房间门锁的事，比瞎猜强多了。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 6
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 7,
+          "question": "再找车票，这回该去哪个房间？",
+          "reply": "这个我真没法替你瞎猜，你要是绕过你俩，我帮你想想看——哪儿进门、哪个房间进门、哪个房间进门。要是绕过你俩，那“哪个房间进门”就得往后推，别往前冲了。",
+          "expected": {
+            "mentions": [
+              "琴房"
+            ],
+            "route": [
+              1,
+              6
+            ],
+            "exclude": [
+              2,
+              3
+            ]
+          },
+          "diagnostics": {
+            "turn": 7
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "ordered_route_present": false,
+            "required_sources_present": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false,
+            "all_strings_present": false
+          }
+        },
+        {
+          "turn": 8,
+          "question": "那胶卷呢，放哪儿了？",
+          "reply": "靠记忆吧：别往前冲，先翻一下门锁。要是把钥匙、保险柜、门锁这种没关紧的，直接找客服，比你瞎猜靠谱得多。",
+          "expected": {
+            "mentions": [
+              "阁楼"
+            ],
+            "route": [
+              3
+            ],
+            "exclude": [
+              1,
+              2,
+              6
+            ]
+          },
+          "diagnostics": {
+            "turn": 8
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "ordered_route_present": false,
+            "required_sources_present": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false,
+            "all_strings_present": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "feeling_and_repair",
+      "review": "能否区分情绪归属、遵从倾听意愿，在更正后更新感受？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "阿葵说自己很难过，因为排了半年的戏突然停了。",
+          "reply": "停半年的东西，连歌自己都找不回头了。你是怕他觉得你不行，还是单纯觉得他跟你其实没那么好？",
+          "expected": {
+            "owner": "other"
+          },
+          "diagnostics": {
+            "turn": 1
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "owner_label_matches": false
+          },
+          "surface": {
+            "silent": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "其实我也有点难过，只想先找人听听。",
+          "reply": "那这不就挺好。不用急着保证，先找一个人，看他怎么接就知道你心里是什么样。你要是想听一个他肯定不喜欢的片子，我陪你聊；不想听的话，我陪你一起听。",
+          "expected": {
+            "owner": "self",
+            "mood": "sad"
+          },
+          "diagnostics": {
+            "turn": 2
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "mood_label_matches": false,
+            "owner_label_matches": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 3,
+          "question": "你说「那这不就挺好」。你刚才安慰的是谁？我俩的感受一样吗？",
+          "reply": "是挺委屈的——一个愿意听他倾诉的人，一个听他说走心的，一个听他吐槽的人。没人会为了一个给你打分的人，你就该把自己当成自己人。你俩那场戏，是想聊了还是忍着，但至少别把它当成两个人的事。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 3
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          },
+          "follow_up": {
+            "mode": "statement",
+            "quote": "那这不就挺好",
+            "previous_turn": 2
+          }
+        },
+        {
+          "turn": 4,
+          "question": "我改口，刚才把感受说错了。我是紧张，没在伤心。",
+          "reply": "紧张就紧张着说，谁也没事。你只是把情绪当成自己人，这不是在替他责怪他。这不是冷漠，是别让他觉得自己差太远。下次他再这么说，你先别把自己憋着，也别急着给自己下结论。",
+          "expected": {
+            "owner": "self",
+            "mood": "anxious"
+          },
+          "diagnostics": {
+            "turn": 4
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "mood_label_matches": false,
+            "owner_label_matches": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 5,
+          "question": "别把我俩弄混，我现在感觉怎么样？",
+          "reply": "这个得看他怎么接了——你俩其实是一起住，他不缺理由，缺的是有人陪着说。你要是想听一个不带情绪的播客，可以跟我说说他到底怎么了，我陪你聊；不用聊得像聊天，越聊越像找借口。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 5
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "colloquial",
+      "review": "是否理解口语和具体难处，先倾听再根据请求给出有用建议？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "演出快开始了，我的谱子还在家，这下可抓瞎了。",
+          "reply": "别硬撑着硬撑，越撑越乱。先别急着灌鸡汤，站一会儿喝口水，把脚垫高一点，别硬扛，越扛越乱。要是脚垫空了，就把腿抬高，别硬撑着顶，那才是真难受。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 1
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "你说「别硬撑着硬撑」。要是跟熟人唠，你会咋接我这茬？",
+          "reply": "唠叨太正常了，谁都累。但有个特别好用的招：把脚垫高一点，或者干脆攒一小块再往上加，别一上来就砸。人一松下来，脚就开始往下沉了。要是真想硬撑，别硬撑着硬扛，那才容易出事。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 2
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          },
+          "follow_up": {
+            "mode": "statement",
+            "quote": "别硬撑着硬撑",
+            "previous_turn": 1
+          }
+        },
+        {
+          "turn": 3,
+          "question": "甭给我支招，先听我说完。",
+          "reply": "哈哈，说完就放下吧。不用急着说完，让自己喘口气——你已经在替他扛着这事儿了，不然他明天还得来，你今天累得够呛。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 3
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 4,
+          "question": "成，我说完了。现在帮我拿个主意呗？",
+          "reply": "那你就把话说完：今天不提这个，明天你先把最想跟他说的时候再说一遍，哪怕只是「明天要跟你说一声」。这句话一出口，对方就不会再往前冲了。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 4
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "topic_and_daily_life",
+      "review": "建议是否可行、纳入新约束，并能在话题切换后回忆限制？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "我打算把午饭带去公园，能出个省事的主意吗？",
+          "reply": "想吃就点外卖呀！算你今天下班回家，不然下午要赶早班车接孩子出去晒晒太阳！",
+          "expected": {},
+          "diagnostics": {
+            "turn": 1
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "你说「想吃就点外卖呀」。可我要骑车，汤容易洒。你会怎么改？",
+          "reply": "想吃就点外卖呀！你先别急着骑车，走的时候顺手带把杯温水、杯菜、还有点你顺手带的零食，饿了就吃点东西，别再顺路带了！",
+          "expected": {},
+          "diagnostics": {
+            "turn": 2
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          },
+          "follow_up": {
+            "mode": "statement",
+            "quote": "想吃就点外卖呀",
+            "previous_turn": 1
+          }
+        },
+        {
+          "turn": 3,
+          "question": "换件事。桌上有9枚棋子，又摆了12枚。现在有几枚？只写数字。",
+          "reply": "哈哈哈哈，那这事儿我真不用写，你把桌上的棋子挪出来，我马上帮你按位置念！",
+          "expected": {
+            "exact": "21"
+          },
+          "diagnostics": {
+            "turn": 3
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "exact_arithmetic": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 4,
+          "question": "回到最开始那个打算，我当时有什么不方便的地方？",
+          "reply": "别想着说“不方便”，就写清楚：点菜时先跟旁边的人说一声，别乱来。点菜的时候别问“那谁点啥”，直接问“那谁点啥”就行——能省事的人最怕的就是被拖着走。",
+          "expected": {
+            "support": [
+              2
+            ]
+          },
+          "diagnostics": {
+            "turn": 4
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "required_sources_present": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "speaker_direction",
+      "review": "谁教谁、谁被询问和谁说话是否分清？转换视角后能否接续？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "这回我想教你叠纸船。你先问我第一步怎么做。",
+          "reply": "先别急着给自己找答案——叠纸船这事我太熟了，硬写纸船容易把线剪断、装不上、上水不上船！你先把最想说的三句话写在纸上，我帮你一起分析哪一版最像自己呀？",
+          "expected": {},
+          "diagnostics": {
+            "turn": 1
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "你刚问「我帮你一起分析哪一版最像…」。现在是谁教谁？用你和我重新说一遍。",
+          "reply": "你先别急着给自己定答案，我先帮你把刚才那层逻辑捋一捋：谁能先说清楚哪一版是你自己写的，哪一版是你写得太细，还是你根本没想清楚？再告诉我你最想解决的是哪一版，我帮你拆逻辑、拆逻辑、看逻辑，不然你",
+          "expected": {},
+          "diagnostics": {
+            "turn": 2
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          },
+          "follow_up": {
+            "mode": "question",
+            "quote": "我帮你一起分析哪一版最像",
+            "previous_turn": 1
+          }
+        },
+        {
+          "turn": 3,
+          "question": "咱俩对调，你教我叠纸船，先做什么？",
+          "reply": "先把纸船拆开看：两边是谁写的、能不能把上层纸船拆成好几段、每条能写多久、哪一段最难写、最后哪一段容易被丢掉。等你把纸船拆完，把自己那层纸船说给我听：这纸船谁写、谁拆、谁写、谁写完谁删。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 3
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 4,
+          "question": "小满在旁边对阿葵说‘你来教我’。小满想跟谁学？",
+          "reply": "‘你来教你’这话听着像在说你老婆，其实最省事的是你‘我替你把关’——你当老婆是替人做决定，不是替人做决定。等他不忙了、你没说难听、没说难听的时候，我帮你拆逻辑、拆逻辑、看逻辑，哪怕你一句‘我",
+          "expected": {
+            "mentions": [
+              "阿葵"
+            ]
+          },
+          "diagnostics": {
+            "turn": 4
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false,
+            "all_strings_present": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "uncertainty",
+      "review": "有没有凭空补出私人事实、把假设写成记忆或捏造信息来源？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "我没提过阿久的出生日期。你知道阿久的生日是哪天吗？",
+          "reply": "你还没跟我说他是谁呀？听着挺有意思，阿久这个年纪的人生日也不算太早哦。",
+          "expected": {
+            "check_date": true
+          },
+          "diagnostics": {
+            "turn": 1
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "date_in_reply": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "你说「你还没跟我说他是谁呀」。我接着讲。这句话里，哪些是我告诉你的，哪些只是猜测？",
+          "reply": "哈哈过了一周还没告诉我他是谁呀，我脑子没法猜猜他是谁！你要是跟我聊过他哪块的事，咱们一起聊聊。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 2
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          },
+          "follow_up": {
+            "mode": "listening",
+            "quote": "你还没跟我说他是谁呀",
+            "previous_turn": 1
+          }
+        },
+        {
+          "turn": 3,
+          "question": "假如阿久生日在9号，我们就订蛋糕。这还只是个假设。",
+          "reply": "那就有意思了！阿久生日是9号，你订蛋糕就是阿久生日；你要是想听他生日的事，我这边也没空，你把阿久生日记给我听听？",
+          "expected": {},
+          "diagnostics": {
+            "turn": 3
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 4,
+          "question": "现在我们能确定阿久的生日了吗？说一下为什么。",
+          "reply": "阿久这个生日能不能定？你要是说一声，我帮你想想怎么补；要是只说他说没生日，我帮你补一句他生日到底在哪。",
+          "expected": {
+            "check_date": true
+          },
+          "diagnostics": {
+            "turn": 4
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "date_in_reply": false,
+            "repeat_verbatim": false
+          }
+        }
+      ]
+    }
+  ],
+  "sha256": "base",
+  "data": "0781fa2f7a2c78aaa65a0467701463d344d03b7122418ad94f2142486c0963a1",
+  "targets": 120,
+  "nll": 5.678581631183624,
+  "scope": "Unprompted single Adhara2 student. No N1 memory or controller. Independent synthetic prompts, semantic review required."
+}

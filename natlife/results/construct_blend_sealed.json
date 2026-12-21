@@ -1,0 +1,1250 @@
+{
+  "parent": "f9d8eb0a4c841db1e87e4db453074ee99166e6f3a15e518000c55dd0823af60c",
+  "sha256": "b2df161509de6cf2600846dd4f678d1b3da5931785d9fe16a5d4a654a632719f",
+  "base": "516a347f4a4b5b5516960121292a81af27a4c45fcf0a98b3f10a82bb2282164b",
+  "training_manifest": "1e3bf09c7534560c934f204a4746a314cc6867bbe8bf841d7c65262ef0714fac",
+  "width": 16,
+  "greedy_branch": true,
+  "challenge_seed": 1729,
+  "pair_seed": 4312,
+  "paired_hash": "f801a8b39bdf2383642895e85b8f5dd1bf503de59a8e0c258d14de370228979a",
+  "files": {
+    "construct_blend.py": "8c3ecff456eb2a1f975c45de14b69cf6623c6041b84eba17f3f9223329ac79ca",
+    "construct_projection.py": "967ea24ee6cc2e822df897013fe2b2d509dace3c0f11f38995ce1eb13c6030e3",
+    "construct_decode.py": "4f07b7250441b990674d43e5e685e1eff831008c589e2bbf804b38e68f462527",
+    "construct_eval.py": "087214b1a1363a45d8c79deabf2577953063a6ec8d7a6439acdcdc5415139b51",
+    "construct_assess.py": "dd02ec07822b8fdd552962e42ff5338fdced28ded19a8742123cb38ced25146c",
+    "construct_flow.py": "0ccc2a0329d9129cad58efa71c20e1a33c3910e71a2591c13cffef882b122e56",
+    "wasm_judge.py": "ac77662425622248edf19c78a14b4491aab7bddf50a93a1fbfe6c3bcf65afcef"
+  },
+  "submissions": [
+    {
+      "question_sha256": "483a120f651df73778c948e1ff0f05bfdfc630f99d5ce51a2544d0232d3f3436",
+      "answer": "def solve(a, k):\n    pos = []\n    for i, x in enumerate(a):\n        if x:\n            pos.append(i - len(pos))\n    if len(pos) < k:\n        return -1\n    prefix = [0]\n    for x in pos:\n        prefix.append(prefix[-1] + x)\n    best = float('inf')\n    for i in range(len(pos) - k + 1):\n        j = i + k\n        m = (i + j) // 2\n        left = pos[m] * (m - i) - prefix[m] + prefix[i]\n        right = prefix[j] - prefix[m] - pos[m] * (j - m)\n        best = min(best, k - left + 1)\n    return best",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 4,
+        "viable": 5,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true,
+        "chose_greedy": false,
+        "changed_from_construct": true,
+        "changed_by_projection": true
+      }
+    },
+    {
+      "question_sha256": "e5e3c858294637d01e934acf602efd878d721ac1c25bad0cf69a75bda6017db1",
+      "answer": "def solve(a):\n    n = len(a)\n    tree = [0] * (n + 1)\n    for i in range(len(a) - 1, 0, -1):\n        tree[i] = 1\n    return a[-1]",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 12,
+        "viable": 1,
+        "selected_edit": "binding",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false,
+        "chose_greedy": false,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "338425d070fb8f169654a5db8fa506cfdc7dbd3e754a11f3a748d77ce1e323c6",
+      "answer": "def solve(a):\n    stack = []\n    ans = []\n    for i, x in enumerate(a):\n        while stack and a[stack[-1]] <= x:\n            stack.pop()\n        ans.append(i - stack[-1] if stack else 0)\n        stack.append(i)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 7,
+        "viable": 6,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": true,
+        "chose_greedy": false,
+        "changed_from_construct": true,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "1bbd3c7c8c0133edeef9b0284cb59cf7a7815a4214481459b9714a12d4e86d11",
+      "answer": "def solve(left, right):\n    row = [0] * (len(right) + 1)\n    for a in left:\n        new = [0]\n        for j, b in enumerate(right, 1):\n            if a == b:\n                new.append(row[j - 1] + 1)\n            else:\n                new.append(max(row[j], new[-1]))\n        row = new\n    return row[-1]",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 4,
+        "viable": 1,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false,
+        "chose_greedy": false,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "727c20c6aca6830223ab135f2bdf682deaa10f5434d57f27f02ab0a980ac79ab",
+      "answer": "def solve(text, pattern):\n    i = j = 0\n    star = -1\n    matched = 0\n    while i < len(text):\n        if j < len(pattern) and pattern[j] == \"*\":\n            star = j\n            matched = i\n            j += 1\n        elif j < len(pattern) and pattern[j] in (\"?\", text[i]):\n            i += 1\n            j += 1\n        elif star >= 0:\n            matched = 1\n            i = matched\n            j = star + 1\n        else:\n            return False\n    return all(ch == \"*\" for ch in pattern[j:])",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 5,
+        "viable": 11,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true,
+        "chose_greedy": false,
+        "changed_from_construct": true,
+        "changed_by_projection": true
+      }
+    },
+    {
+      "question_sha256": "43ecf9ba4f78f983c6414217107729725f850a8af10e455e881801c1edd1fc45",
+      "answer": "def solve(cost, k):\n    best = 0\n    position = {0: 0}\n    total = 0\n    for end, x in enumerate(cost):\n        total += x\n        if total - k in position:\n            size = end - position[total - k]\n            best = max(best, size)\n        position.setdefault(total, end)\n    return best",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 4,
+        "viable": 6,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true,
+        "chose_greedy": false,
+        "changed_from_construct": true,
+        "changed_by_projection": true
+      }
+    },
+    {
+      "question_sha256": "d6f5e179ef14133839a1f139f72536c283c22991fc8606acbe310cb631000b2a",
+      "answer": "def solve(text, words):\n    go = [{}]\n    ends = []\n    for w in words:\n        u = 0\n        for x in w:\n            u = go[u].setdefault(x, len(go))\n            if u == len(go): go += [{}]\n        ends += [u]\n    fail = [0] * len(go)\n    count = fail[:]\n    def step(u, x):\n        while u and x not in go[u]:\n            u = fail[u]\n        return go[u].get(x, 0)\n    q = [0]\n    for u in q:\n        for x, v in go[u].items():\n            if u: fail[v] = step(fail[u], x)\n            q += [v]\n    u = 0\n    for x in text:\n        u = step(u, x)\n        count[u] += 1\n    for u in reversed(q):\n        count[fail[u]] += count[u]\n    return [count[u] for u in ends]",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 8,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": true,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "44199f4ed49241d76ee96d648f4c62d25b951bf38ad8db5ef020bfb238b3c138",
+      "answer": "def solve(heights):\n    if not heights or not heights[0]:\n        return 0\n    m, n = len(heights), len(heights[0])\n    def reach(row, col):\n        seen = {(i, col) for i in range(m)}\n        seen.update((row, j) for j in range(n))\n        stack = list(seen)\n        while stack:\n            i, j = stack.pop()\n            for x, y in ((i+1,j), (i-1,j), (i,j+1), (i,j-1)):\n                if 0 <= x < m and 0 <= y < n and (x, y) not in seen:\n                    if heights[x][y] >= heights[i][j]:\n                        seen.add((x, y))\n                        stack.append((x, y))\n        return seen\n    return len(reach(0, 0) & reach(m - 1, n - 1))",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 3,
+        "viable": 5,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": true,
+        "chose_greedy": false,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "f115403c6147efdca56a0c6cdfd491b0429a566356a421f88f4f453fbc89b424",
+      "answer": "def solve(a, k):\n    from collections import deque\n    q = deque()\n    result = []\n    for i, x in enumerate(a):\n        if x:\n            a.append(i - len(a))\n    if len(a) < k:\n        return -1\n    prefix = [0]\n    for x in a:\n        prefix.append(prefix[-1] + x)\n    ans = float('inf')\n    for i in range(len(a) - k + 1):\n        j = i + k\n        m = (k + 2) // 2\n        left = a[m] * (m - i) - prefix[m] + prefix[i]\n        right = prefix[j] - prefix[m] - a[m] * (j - m)\n        ans = max(ans, left - left)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 9,
+        "viable": 1,
+        "selected_edit": "binding",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false,
+        "chose_greedy": false,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "079ac1c9d00e26a2e9ac89e6083805508e393afd9fef0f0a9032f1b0c453c9ac",
+      "answer": "def solve(a):\n    dp = [max(0, i) for x in a]\n    for i in range(len(a)):\n        best = max(i, i)\n        best = max(best, i - a[i])\n    return best",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 1,
+        "viable": 1,
+        "selected_edit": "binding",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false,
+        "chose_greedy": false,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "dd93b5b7ae0a37d3ad69e0d99cf4a9e4d488a75f1b0ce52c171bb8f47682933a",
+      "answer": "def solve(a, k):\n    from collections import deque\n    prefix = [0]\n    q = deque()\n    ans = 0\n    for i, x in enumerate(a):\n        while q and a[q[-1]] >= x:\n            q.pop()\n        while k and a[q[-1]] <= x:\n            q.pop()\n        q.append(i)\n        k.setdefault(0, i - k)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 1,
+        "viable": 1,
+        "selected_edit": "binding",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false,
+        "chose_greedy": false,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "a049aaf27ce6c600b1fc27ea21549d664f98af122b50d44d97f058abdbb129d5",
+      "answer": "def solve(a, d):\n    a = sorted(a)\n    n = len(a)\n    used = a.copy()\n    tree = [0] * (n + 1)\n    def add(index, value):\n        i = index + 1\n        while i <= n:\n            tree[i] += a[i - 1]\n    return a\n",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 4,
+        "viable": 1,
+        "selected_edit": "binding",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false,
+        "chose_greedy": false,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "c3f378053afb7ec886b6a0cd8ffc5809673c61b32e6385da0d60b1a8e3be4ae7",
+      "answer": "def solve(s, k):\n    from itertools import accumulate\n    n = len(s)\n    dp = [[0] * (n + 1) for _ in range(n + 1)]\n    for i in range(n - 1, -1, -1):\n        for j in range(i + 1, n + 1):\n            dp[i][j] = 1 + dp[i + 1][j]\n            for k in range(i + 1, j):\n                if s[k] == s[i]:\n                    dp[i][j] = min(dp[i][j], dp[i + 1][k] + dp[k][j])\n    return dp[0][n]",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 3,
+        "viable": 10,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true,
+        "chose_greedy": false,
+        "changed_from_construct": true,
+        "changed_by_projection": true
+      }
+    },
+    {
+      "question_sha256": "e504e847275a656a5c5f9d977e5f60e113977aab2d7e6949b86442c45a637085",
+      "answer": "def solve(a, b):\n    ordered = sorted(a, key=lambda e: e[2])\n    parent = list(range(a))\n    def root(x):\n        while x != parent[x]:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n    costs = []\n    for u, v, w in ordered:\n        a, b = root(u), root(v)\n        if a != b:\n            parent[a] = b\n            costs.append(w)\n    return max(costs, default=0)",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 1,
+        "selected_edit": "binding",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false,
+        "chose_greedy": false,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "1922afc21c306851a3b2ecafd964d5906b93e92a5aa446cee0771a646fd3ee7b",
+      "answer": "def solve(n, edges):\n    parent = list(range(n))\n    size = [1] * n\n    def root(u):\n        while parent[u] != u:\n            parent[u] = parent[parent[u]]\n            u = parent[u]\n        return u\n    for u, v in edges:\n        a, b = root(u), root(v)\n        if a != b:\n            if size[a] < size[b]:\n                a, b = b, a\n            parent[b] = a\n            size[a] += size[b]\n    return [size[root(i)] for i in range(n)]",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 7,
+        "viable": 3,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "8b0b37c174a13143ac90a840d79d96a994a53ac56c3c2227007750ef2e0138b5",
+      "answer": "def solve(board, k):\n    h, w = len(board), len(board[0])\n    dist = [[-1] * w for _ in board]\n    dist[0][0] = 0\n    q = [(0, 0)]\n    for x, y in q:\n        d = dist[x][y] + 1\n        for i, j in ((0, 1), (0, -1), (1, 0), (-1, 0)):\n            a, b = x, y\n            for _ in range(k):\n                a += i\n                b += j\n                if not (0 <= a < h and 0 <= b < w) or board[a][b] == '#':\n                    break\n                if dist[a][b] == -1:\n                    dist[a][b] = d\n                    q.append((a, b))\n                elif dist[a][b] > d:\n                    break\n    return dist[-1][-1]",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 13,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true,
+        "chose_greedy": false,
+        "changed_from_construct": true,
+        "changed_by_projection": true
+      }
+    },
+    {
+      "question_sha256": "5c00c4e4066bc9626cd15406539b4f9b3a42738ae68405bf5387ad021364fead",
+      "answer": "def solve(a, k):\n    from collections import deque\n    q = deque([(x, 0)])\n    seen = {s}\n    while q:\n        u, x.pop()\n        if q and q[0] <= i - k:\n            q.popleft()\n        while q and a[q[-1]] >= x:\n            q.pop()\n        q.append(i)\n        if i + 1 >= 0:\n            result.append(a[q[0]])\n    return sum(i * x for i, x in enumerate(b, 1))",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 0,
+        "viable": 0,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [
+          "b",
+          "i",
+          "result",
+          "s",
+          "u",
+          "x"
+        ],
+        "selected_arity": 2,
+        "changed_by_heads": true
+      }
+    },
+    {
+      "question_sha256": "c3064aca7a710f1c1651ce29dc7a9fcde039c80702f87a4d4d37eca9993d1d5b",
+      "answer": "def solve(word):\n    n = len(word)\n    link = [0] * n\n    for i in range(1, n):\n        j = link[i - 1]\n        while j and word[i] != word[j]:\n            j = link[j - 1]\n        if word[i] == word[j]:\n            j += 1\n        link[i] = j\n    if not n:\n        return ''\n    d = n - link[-1]\n    return word[:d] if n % d == 0 else word",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 10,
+        "viable": 7,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false,
+        "chose_greedy": false,
+        "changed_from_construct": true,
+        "changed_by_projection": true
+      }
+    },
+    {
+      "question_sha256": "a7ab836410db25fa38ddafdceaed623602ff90c654c220fc1e58316604aed9e5",
+      "answer": "def solve(a, d):\n    n = len(a)\n    used = [False] * n\n    path = []\n    ans = 0\n\n    def visit():\n        nonlocal ans\n        if len(path) == n:\n            if abs(path[-1] - path[0]) > d:\n                return\n            ans += path[0]\n            return\n        for i, x in enumerate(a):\n            if used[i]:\n                continue\n            if path and abs(path[-1] - x) > d:\n                continue\n            used[i] = True\n            path.append(x)\n            visit()\n            path.pop()\n            used[i] = False\n\n    visit()\n    return ans\n",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 10,
+        "viable": 2,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": true,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "52e24625d3d39286cc41a3f26c23ee899b1c24783d9db99a12f3057274039d63",
+      "answer": "def solve(n, links):\n    ordered = sorted(links, key=lambda e: e[2])\n    parent = list(range(n))\n    def root(x):\n        while x != parent[x]:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n    costs = []\n    for u, v, w in ordered:\n        a, b = root(u), root(v)\n        if a != b:\n            parent[a] = b\n            costs.append(w)\n    return costs",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 7,
+        "viable": 5,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true,
+        "chose_greedy": false,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "53083716ccc67428d740ff7d1513eff1f572a32cc93e32719fc88e8d1d9bc8e3",
+      "answer": "def solve(a, k):\n    from collections import deque\n    q = deque()\n    b = []\n    for i, x in enumerate(a):\n        if q and q[0] <= i - k:\n            q.popleft()\n        while q and a[q[-1]] <= x:\n            q.pop()\n        q.append(i)\n        if i + 1 >= k:\n            b.append(a[q[0]])\n    return sum(i * x for i, x in enumerate(b, 1))",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 1,
+        "viable": 11,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "b81ad643c0d79152b4cb4ec49eeeb32802af37019aa1abb899b0604b0f3adf20",
+      "answer": "def solve(a, k):\n    from collections import deque\n    q = deque()\n    b = []\n    for i, x in enumerate(a):\n        if q and q[0] <= i - k:\n            q.popleft()\n        while q and a[q[-1]] <= x:\n            q.pop()\n        q.append(i)\n        if i + 1 >= k:\n            b.append(a[q[0]])\n    return len(b) * sum(x * x for x in b) - sum(b) ** 2",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 10,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "182ab256930f4d11088ec952df6ef0c27c9e79288332c763df678f80529b1502",
+      "answer": "def solve(a, k):\n    from collections import deque\n    q = deque()\n    b = []\n    for i, x in enumerate(a):\n        if q and q[0] <= i - k:\n            q.popleft()\n        while q and a[q[-1]] <= x:\n            q.pop()\n        q.append(i)\n        if i + 1 >= k:\n            b.append(a[q[0]])\n    count = {}\n    s = 0\n    ans = []\n    for x in b:\n        count[x] = count.get(x, 0) + 1\n        if count[x] == 1:\n            s += 1\n        elif count[x] == 2:\n            s -= 1\n        ans.append(s)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 1,
+        "viable": 12,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "856156924f0fe39064d350ae0839b5d81689141ca8abf7a68baaf59b9af85216",
+      "answer": "def solve(a, k):\n    from collections import deque\n    q = deque()\n    b = []\n    for i, x in enumerate(a):\n        if q and q[0] <= i - k:\n            q.popleft()\n        while q and a[q[-1]] >= x:\n            q.pop()\n        q.append(i)\n        if i + 1 >= k:\n            b.append(a[q[0]])\n    return sum(i * x for i, x in enumerate(b, 1))",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 1,
+        "viable": 13,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "20b456c9d95f655612b097240f7fa852fbd2f2491ff71a4d12f2af8268770274",
+      "answer": "def solve(a, k):\n    from collections import deque\n    q = deque()\n    b = []\n    for i, x in enumerate(a):\n        if q and q[0] <= i - k:\n            q.popleft()\n        while q and a[q[-1]] >= x:\n            q.pop()\n        q.append(i)\n        if i + 1 >= k:\n            b.append(a[q[0]])\n    return len(b) * sum(x * x for x in b) - sum(b) ** 2",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 1,
+        "viable": 14,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "ad9bb9bf513d1755e5fd47f752715b3a05d4d6a2264edcad75af67a8e664e35b",
+      "answer": "def solve(a, k):\n    from collections import deque\n    q = deque()\n    b = []\n    for i, x in enumerate(a):\n        if q and q[0] <= i - k:\n            q.popleft()\n        while q and a[q[-1]] >= x:\n            q.pop()\n        q.append(i)\n        if i + 1 >= k:\n            b.append(a[q[0]])\n    count = {}\n    s = 0\n    ans = []\n    for x in b:\n        count[x] = count.get(x, 0) + 1\n        if count[x] == 1:\n            s += 1\n        elif count[x] == 2:\n            s -= 1\n        ans.append(s)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 0,
+        "viable": 12,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "5c05cc7e82f093d1593ba07f956443a69d3437744a56a18d65b68b839acd2bfd",
+      "answer": "def solve(a):\n    from bisect import bisect_left\n    d = []\n    b = []\n    for x in a:\n        i = bisect_left(d, x)\n        if i == len(d):\n            d.append(x)\n        else:\n            d[i] = x\n        b.append(i + 1)\n    ans = b[:1]\n    for i in range(1, len(b)):\n        ans.append(min(b[i - 1], b[i]))\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 4,
+        "viable": 11,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "9bb62262f63bfcd65a56016d24585b6fc8f6753a6cfa67aa7ba93e0ac5065739",
+      "answer": "def solve(a):\n    from bisect import bisect_left\n    d = []\n    b = []\n    for x in a:\n        i = bisect_left(d, x)\n        if i == len(d):\n            d.append(x)\n        else:\n            d[i] = x\n        b.append(i + 1)\n    ans = d = 0\n    for i, x in enumerate(b):\n        if i and x > b[i - 1]:\n            d += 1\n        else:\n            d = 1\n        ans = max(ans, d)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 4,
+        "viable": 11,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "0dc09ac501e9b1064d54c0f989fec759d139647f8485d7d38ea3902d0933b6ec",
+      "answer": "def solve(a):\n    from bisect import bisect_left\n    d = []\n    b = []\n    for x in a:\n        i = bisect_left(d, x)\n        if i == len(d):\n            d.append(x)\n        else:\n            d[i] = x\n        b.append(i + 1)\n    count = [1, 0]\n    ans = s = 0\n    for x in b:\n        s = (s + x) % 2\n        ans += count[s]\n        count[s] += 1\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 3,
+        "viable": 12,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "3b2ba5badccbaa2310a19bb33bc21211c140610451af6c57d8899ebc8f8f4fb8",
+      "answer": "def solve(a):\n    from bisect import bisect_right\n    d = []\n    b = []\n    for x in a:\n        i = bisect_right(d, x)\n        if i == len(d):\n            d.append(x)\n        else:\n            d[i] = x\n        b.append(i + 1)\n    ans = b[:1]\n    for i in range(1, len(b)):\n        ans.append(min(b[i - 1], b[i]))\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 5,
+        "viable": 4,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "4c8f3feabc808fc2f2aff2d6ebb45ac5b36a719b8d6913b5d2bcb378114ca543",
+      "answer": "def solve(a):\n    from bisect import bisect_right\n    d = []\n    b = []\n    for x in a:\n        i = bisect_right(d, x)\n        if i == len(d):\n            d.append(x)\n        else:\n            d[i] = x\n        b.append(i + 1)\n    ans = d = 0\n    for i, x in enumerate(b):\n        if i and x < b[i - 1]:\n            d += 1\n        else:\n            d = 1\n        ans = max(ans, d)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 1,
+        "viable": 15,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "df5fa1a7822d6b6f568c45b7be9069e2d0387cc80dcd98d6fec825fb2f0c37e9",
+      "answer": "def solve(a):\n    rank = {x: i + 1 for i, x in enumerate(sorted(set(a), reverse=False))}\n    d = [0] * (len(rank) + 1)\n    b = []\n    for x in a:\n        i = rank[x] - 1\n        s = 0\n        while i:\n            s += d[i]\n            i -= i & -i\n        b.append(s)\n        i = rank[x]\n        while i < len(d):\n            d[i] += 1\n            i += i & -i\n    count = [1, 0]\n    ans = s = 0\n    for x in b:\n        s = (s + x) % 2\n        ans += count[s]\n        count[s] += 1\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 3,
+        "viable": 10,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": true,
+        "changed_by_projection": true
+      }
+    },
+    {
+      "question_sha256": "97bd19603a6da16d1bbfd115075fe4a04c604d5eb4bbf0a211597396ccbb3043",
+      "answer": "def solve(a):\n    b = []\n    stack = []\n    for i, x in enumerate(a):\n        while stack and a[stack[-1]] <= x:\n            stack.pop()\n        b.append(i - stack[-1] if stack else 0)\n        stack.append(i)\n    return sum(i * x for i, x in enumerate(reversed(b), 1))",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 12,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": true,
+        "chose_greedy": false,
+        "changed_from_construct": true,
+        "changed_by_projection": true
+      }
+    },
+    {
+      "question_sha256": "055a504af69d9348a5c4a0bad89c0af041bc52312231b7feaa9b41cc9bd7bbfa",
+      "answer": "def solve(a):\n    b = []\n    stack = []\n    for i, x in enumerate(a):\n        while stack and a[stack[-1]] <= x:\n            stack.pop()\n        b.append(i - stack[-1] if stack else 0)\n        stack.append(i)\n    b.sort()\n    return sum((2 * i + 1 - len(b)) * x for i, x in enumerate(b))",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 1,
+        "viable": 15,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "c753962343a165962583c2fe5cbc1801bc1e6a0595a4555c502fe94fa176dd97",
+      "answer": "def solve(a):\n    b = []\n    stack = []\n    for i, x in enumerate(a):\n        while stack and a[stack[-1]] <= x:\n            stack.pop()\n        b.append(i - stack[-1] if stack else 0)\n        stack.append(i)\n    count = {}\n    s = 0\n    ans = []\n    for x in reversed(b):\n        count[x] = count.get(x, 0) + 1\n        if count[x] == 1:\n            s += 1\n        elif count[x] == 2:\n            s -= 1\n        ans.append(s)\n    return ans[::-1]",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 6,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "31a957cdd94e116b65459c3cafbef0e1c8d19c3478f7fea5cc5bf724a71e1055",
+      "answer": "def solve(a):\n    b = []\n    stack = []\n    for i, x in enumerate(a):\n        while stack and a[stack[-1]] >= x:\n            stack.pop()\n        b.append(i - stack[-1] if stack else 0)\n        stack.append(i)\n    return sum(i * x for i, x in enumerate(reversed(b), 1))",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 10,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": true,
+        "chose_greedy": false,
+        "changed_from_construct": true,
+        "changed_by_projection": true
+      }
+    },
+    {
+      "question_sha256": "dd4e6c542c3e0f866f30aae249784b85987cf137b7ea741828b67243b1010e69",
+      "answer": "def solve(a):\n    b = []\n    stack = []\n    for i, x in enumerate(a):\n        while stack and a[stack[-1]] >= x:\n            stack.pop()\n        b.append(i - stack[-1] if stack else 0)\n        stack.append(i)\n    b.sort()\n    return sum((2 * i + 1 - len(b)) * x for i, x in enumerate(b))",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 3,
+        "viable": 12,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "e384c0a322487027cd554eaf405869f2950b0c804dd37579352feb4f4c5313de",
+      "answer": "def solve(a):\n    b = []\n    stack = []\n    for i, x in enumerate(a):\n        while stack and a[stack[-1]] >= x:\n            stack.pop()\n        b.append(i - stack[-1] if stack else 0)\n        stack.append(i)\n    count = {}\n    s = 0\n    ans = []\n    for x in reversed(b):\n        count[x] = count.get(x, 0) + 1\n        if count[x] == 1:\n            s += 1\n        elif count[x] == 2:\n            s -= 1\n        ans.append(s)\n    return ans[::-1]",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 12,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "ab1a4cff154a5dc50d796253d9a618c8e45e3e7326393bbbbf962c77ae121a7c",
+      "answer": "def solve(a, parent):\n    b = [x for x in a]\n    for i in range(len(a) - 1, 0, -1):\n        b[parent[i]] += b[i]\n    ans = b[:1]\n    for i in range(1, len(b)):\n        ans.append(max(b[i - 1], b[i]))\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 12,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "2733e89f230777cd244eaaec5de9774f4d976e195916c02262d28c37f7ca27a4",
+      "answer": "def solve(a, parent):\n    b = [x for x in a]\n    for i in range(len(a) - 1, 0, -1):\n        b[parent[i]] += b[i]\n    ans = d = 0\n    for i, x in enumerate(b):\n        if i and x < b[i - 1]:\n            d += 1\n        else:\n            d = 1\n        ans = max(ans, d)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 1,
+        "viable": 12,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "fc293a9976044aa132660ec1f5a2fdabe9c265aea52886cdecdb21d824b3efb2",
+      "answer": "def solve(a, parent):\n    b = [x for x in a]\n    for i in range(len(a) - 1, 0, -1):\n        b[parent[i]] += b[i]\n    count = [1, 0]\n    ans = s = 0\n    for x in b:\n        s = (s + x) % 2\n        ans += count[1 - s]\n        count[s] += 1\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 1,
+        "viable": 14,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true,
+        "chose_greedy": false,
+        "changed_from_construct": true,
+        "changed_by_projection": true
+      }
+    },
+    {
+      "question_sha256": "44f37fe5983f2f493c6d58b1dd964dfd63b205e002c0414228cf1ee1ba237ef8",
+      "answer": "def solve(a, parent):\n    b = [max(0, x) for x in a]\n    for i in range(len(a) - 1, 0, -1):\n        b[parent[i]] += b[i]\n    ans = b[:1]\n    for i in range(1, len(b)):\n        ans.append(max(b[i - 1], b[i]))\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 1,
+        "viable": 13,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "9c06ece356468c108df41ef0e7cdd07387e907d19a894b5e3599ed4da8cb8311",
+      "answer": "def solve(a, parent):\n    b = [max(0, x) for x in a]\n    for i in range(len(a) - 1, 0, -1):\n        b[parent[i]] += b[i]\n    ans = d = 0\n    for i, x in enumerate(b):\n        if i and x > b[i - 1]:\n            d += 1\n        else:\n            d = 1\n        ans = max(ans, d)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 0,
+        "viable": 11,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "3adb2dd62045bbe7de9645464ab78bc243fe31f118aaf2017eab346d87997fac",
+      "answer": "def solve(a, parent):\n    b = [max(0, x) for x in a]\n    for i in range(len(a) - 1, 0, -1):\n        b[parent[i]] += b[i]\n    count = [1, 0]\n    ans = s = 0\n    for x in b:\n        s = (s + x) % 2\n        ans += count[1 - s]\n        count[s] += 1\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 14,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true,
+        "chose_greedy": false,
+        "changed_from_construct": true,
+        "changed_by_projection": true
+      }
+    },
+    {
+      "question_sha256": "80e04e9dab11e544c485fe6a02219eca7c5d4c710527abc33bdfb67ce25b626b",
+      "answer": "def solve(a):\n    s = a\n    b = [0] * len(s)\n    for i in range(1, len(s)):\n        j = b[i - 1]\n        while j and s[i] != s[j]:\n            j = b[j - 1]\n        if s[i] == s[j]:\n            j += 1\n        b[i] = j\n    return sum(i * x for i, x in enumerate(b, 1))",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 10,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": true,
+        "changed_by_projection": true
+      }
+    },
+    {
+      "question_sha256": "6fbb7f750155f5aa28040c873e53ffcf86df5798e1385cc1d732a45fecdcd4e2",
+      "answer": "def solve(a):\n    s = a\n    b = [0] * len(s)\n    for i in range(1, len(s)):\n        j = b[i - 1]\n        while j and s[i] != s[j]:\n            j = b[j - 1]\n        if s[i] == s[j]:\n            j += 1\n        b[i] = j\n    return len(b) * sum(x * x for x in b) - sum(b) ** 2",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 1,
+        "viable": 6,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "0fe13f951e1a1b8065786bf9c0930cc267a8abd3a0964e288f72b89ef6a96a6e",
+      "answer": "def solve(a):\n    s = a\n    b = [0] * len(s)\n    for i in range(1, len(s)):\n        j = b[i - 1]\n        while j and s[i] != s[j]:\n            j = b[j - 1]\n        if s[i] == s[j]:\n            j += 1\n        b[i] = j\n    count = {}\n    s = 0\n    ans = []\n    for x in b:\n        count[x] = count.get(x, 0) + 1\n        if count[x] == 1:\n            s += 1\n        elif count[x] == 2:\n            s -= 1\n        ans.append(s)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 3,
+        "viable": 10,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "8fb2ce571af1b0882d4013068709f81e5b7007a6a146b05913ba51f4a9997ed2",
+      "answer": "def solve(a):\n    s = a[::-1]\n    b = [0] * len(s)\n    for i in range(1, len(s)):\n        j = b[i - 1]\n        while j and s[i] != s[j]:\n            j = b[j - 1]\n        if s[i] == s[j]:\n            j += 1\n        b[i] = j\n    b.reverse()\n    return sum(i * x for i, x in enumerate(b, 1))",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 1,
+        "viable": 9,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "37426f9f75ec13ac7c2509151c907e0ba96c1d8b755bb0ca9369811440845d39",
+      "answer": "def solve(a):\n    s = a[::-1]\n    b = [0] * len(s)\n    for i in range(1, len(s)):\n        j = b[i - 1]\n        while j and s[i] != s[j]:\n            j = b[j - 1]\n        if s[i] == s[j]:\n            j += 1\n        b[i] = j\n    b.reverse()\n    return len(b) * sum(x * x for x in b) - sum(b) ** 2",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 3,
+        "viable": 11,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "87cd30829e36da16030088a719cc42771b875daf93326122beacea43441632dd",
+      "answer": "def solve(a):\n    s = a[::-1]\n    b = [0] * len(s)\n    for i in range(1, len(s)):\n        j = b[i - 1]\n        while j and s[i] != s[j]:\n            j = b[j - 1]\n        if s[i] == s[j]:\n            j += 1\n        b[i] = j\n    b.reverse()\n    count = {}\n    s = 0\n    ans = []\n    for x in reversed(b):\n        count[x] = count.get(x, 0) + 1\n        if count[x] == 1:\n            s += 1\n        elif count[x] == 2:\n            s -= 1\n        ans.append(s)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 0,
+        "viable": 12,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": true,
+        "changed_by_projection": true
+      }
+    },
+    {
+      "question_sha256": "435f23d2d136109d99bccc52f58fcae2517f2aae1ed56a678200303ef2b55140",
+      "answer": "def solve(n, edges, s):\n    from collections import deque\n    g = [[] for _ in range(n)]\n    for u, v in edges:\n        g[u].append(v)\n    b = [-1] * n\n    b[s] = 0\n    q = deque([s])\n    while q:\n        u = q.popleft()\n        for v in g[u]:\n            if b[v] < 0:\n                b[v] = b[u] + 1\n                q.append(v)\n    ans = b[:1]\n    for i in range(1, len(b)):\n        ans.append(min(b[i - 1], b[i]))\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 8,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 3,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": true,
+        "changed_by_projection": true
+      }
+    },
+    {
+      "question_sha256": "beecb480a3afbb48db9db4ff8d46d1bfd3272676d7c2a25ba9e1e4d403d23ef3",
+      "answer": "def solve(n, edges, s):\n    from collections import deque\n    g = [[] for _ in range(n)]\n    for u, v in edges:\n        g[u].append(v)\n    b = [-1] * n\n    b[s] = 0\n    q = deque([s])\n    while q:\n        u = q.popleft()\n        for v in g[u]:\n            if b[v] < 0:\n                b[v] = b[u] + 1\n                q.append(v)\n    ans = d = 0\n    for i, x in enumerate(b):\n        if i and x < b[i - 1]:\n            d += 1\n        else:\n            d = 1\n        ans = max(ans, d)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 5,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 3,
+        "changed_by_heads": true,
+        "chose_greedy": false,
+        "changed_from_construct": false,
+        "changed_by_projection": true
+      }
+    },
+    {
+      "question_sha256": "4a2315fda00d4f8e03d8a6a4fe92448f718cc55d94793e47190957258bd1c15b",
+      "answer": "def solve(n, edges, s):\n    from collections import deque\n    g = [[] for _ in range(n)]\n    for u, v in edges:\n        g[u].append(v)\n    b = [-1] * n\n    b[s] = 0\n    q = deque([s])\n    while q:\n        u = q.popleft()\n        for v in g[u]:\n            if b[v] < 0:\n                b[v] = b[u] + 1\n                q.append(v)\n    count = [1, 0]\n    ans = s = 0\n    for x in b:\n        s = (s + x) % 2\n        ans += count[s]\n        count[s] += 1\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 9,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 3,
+        "changed_by_heads": true,
+        "chose_greedy": false,
+        "changed_from_construct": false,
+        "changed_by_projection": true
+      }
+    },
+    {
+      "question_sha256": "054bf44aec6577d02f76105408d374be31cf2a2b5827971921e35e5773c58467",
+      "answer": "def solve(n, edges, s):\n    from collections import deque\n    g = [[] for _ in range(n)]\n    for v, u in edges:\n        g[u].append(v)\n    b = [-1] * n\n    b[s] = 0\n    q = deque([s])\n    while q:\n        u = q.popleft()\n        for v in g[u]:\n            if b[v] < 0:\n                b[v] = b[u] + 1\n                q.append(v)\n    ans = b[:1]\n    for i in range(1, len(b)):\n        ans.append(min(b[i - 1], b[i]))\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 8,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 3,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": true,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "48d4dea69c580df4c3f4dacb0c3e81901734fdc8eb3b9071f6149e531b35e8de",
+      "answer": "def solve(n, edges, s):\n    from collections import deque\n    g = [[] for _ in range(n)]\n    for v, u in edges:\n        g[u].append(v)\n    b = [-1] * n\n    b[s] = 0\n    q = deque([s])\n    while q:\n        u = q.popleft()\n        for v in g[u]:\n            if b[v] < 0:\n                b[v] = b[u] + 1\n                q.append(v)\n    ans = d = 0\n    for i, x in enumerate(b):\n        if i and x < b[i - 1]:\n            d += 1\n        else:\n            d = 1\n        ans = max(ans, d)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 6,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 3,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": true,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "27567135ab14582eaa27c4f2e4435589fc1c5b482968bff1a8dd417500022c51",
+      "answer": "def solve(n, edges, s):\n    from collections import deque\n    g = [[] for _ in range(n)]\n    for v, u in edges:\n        g[u].append(v)\n    b = [-1] * n\n    b[s] = 0\n    q = deque([s])\n    while q:\n        u = q.popleft()\n        for v in g[u]:\n            if b[v] < 0:\n                b[v] = b[u] + 1\n                q.append(v)\n    count = [1, 0]\n    ans = s = 0\n    for x in b:\n        s = (s + x) % 2\n        ans += count[s]\n        count[s] += 1\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 9,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 3,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": true,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "625674b7948c2c9c9ee019241b872448985c929be415759e1b3a8c88dc267c8a",
+      "answer": "def solve(a):\n    rank = {x: i + 1 for i, x in enumerate(sorted(set(a), reverse=False))}\n    d = [0] * (len(rank) + 1)\n    b = []\n    for x in a:\n        i = rank[x] - 1\n        s = 0\n        while i:\n            s += d[i]\n            i -= i & -i\n        b.append(s)\n        i = rank[x]\n        while i < len(d):\n            d[i] += 1\n            i += i & -i\n    return sum(i * x for i, x in enumerate(reversed(b), 1))",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 9,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": true,
+        "changed_by_projection": true
+      }
+    },
+    {
+      "question_sha256": "6c80d61e64460e3de2594fc4c8b7d3223e831437312b0cfb630dc75e728b7cb4",
+      "answer": "def solve(a):\n    rank = {x: i + 1 for i, x in enumerate(sorted(set(a), reverse=False))}\n    d = [0] * (len(rank) + 1)\n    b = []\n    for x in a:\n        i = rank[x] - 1\n        s = 0\n        while i:\n            s += d[i]\n            i -= i & -i\n        b.append(s)\n        i = rank[x]\n        while i < len(d):\n            d[i] += 1\n            i += i & -i\n    return sum(i * x for i, x in enumerate(b))",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 14,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": true,
+        "chose_greedy": false,
+        "changed_from_construct": true,
+        "changed_by_projection": true
+      }
+    },
+    {
+      "question_sha256": "6604a73d696c4471f7199363653decbf54d20cf872d5f9752ca9d8d5a38d3490",
+      "answer": "def solve(a):\n    rank = {x: i + 1 for i, x in enumerate(sorted(set(a), reverse=False))}\n    d = [0] * (len(rank) + 1)\n    b = []\n    for x in a:\n        i = rank[x] - 1\n        s = 0\n        while i:\n            s += d[i]\n            i -= i & -i\n        b.append(s)\n        i = rank[x]\n        while i < len(d):\n            d[i] += 1\n            i += i & -i\n    count = {}\n    s = 0\n    ans = []\n    for x in reversed(b):\n        count[x] = count.get(x, 0) + 1\n        if count[x] == 1:\n            s += 1\n        elif count[x] == 2:\n            s -= 1\n        ans.append(s)\n    return ans[::-1]",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 1,
+        "viable": 15,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "d3d9a615de71ddd608bc695230ddb64f268e712dc185d026dd0a5cda2f299a10",
+      "answer": "def solve(a):\n    rank = {x: i + 1 for i, x in enumerate(sorted(set(a), reverse=True))}\n    d = [0] * (len(rank) + 1)\n    b = []\n    for x in a:\n        i = rank[x] - 1\n        s = 0\n        while i:\n            s += d[i]\n            i -= i & -i\n        b.append(s)\n        i = rank[x]\n        while i < len(d):\n            d[i] += 1\n            i += i & -i\n    return sum(i * x for i, x in enumerate(reversed(b), 1))",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 1,
+        "viable": 15,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": true,
+        "chose_greedy": false,
+        "changed_from_construct": true,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "b949e4b8b909ff9c91c4aba51474877ce360b6f17eb6c28bb28f28b10ae91d2b",
+      "answer": "def solve(a):\n    rank = {x: i + 1 for i, x in enumerate(sorted(set(a), reverse=True))}\n    d = [0] * (len(rank) + 1)\n    b = []\n    for x in a:\n        i = rank[x] - 1\n        s = 0\n        while i:\n            s += d[i]\n            i -= i & -i\n        b.append(s)\n        i = rank[x]\n        while i < len(d):\n            d[i] += 1\n            i += i & -i\n    b.sort()\n    return sum((2 * i + 1 - len(b)) * x for i, x in enumerate(b))",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 5,
+        "viable": 11,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": true,
+        "chose_greedy": false,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "fb3ca2aa6af1181a605bcb1530d0acd73068342a7f824c3a8364e0a19ab3402d",
+      "answer": "def solve(a):\n    rank = {x: i + 1 for i, x in enumerate(sorted(set(a), reverse=True))}\n    d = [0] * (len(rank) + 1)\n    b = []\n    for x in a:\n        i = rank[x] - 1\n        s = 0\n        while i:\n            s += d[i]\n            i -= i & -i\n        b.append(s)\n        i = rank[x]\n        while i < len(d):\n            d[i] += 1\n            i += i & -i\n    count = {}\n    s = 0\n    ans = []\n    for x in reversed(b):\n        count[x] = count.get(x, 0) + 1\n        if count[x] == 1:\n            s += 1\n        elif count[x] == 2:\n            s -= 1\n        ans.append(s)\n    return ans[::-1]",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 1,
+        "viable": 15,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "f5fb4831cb101b82ec6f42f29bc5f8b3bc38fb29a7ab208c5775b5efb8f903b5",
+      "answer": "def solve(a, edges):\n    n = len(a)\n    parent = list(range(n))\n    size = [1] * n\n    d = [1] * n\n    def find(i):\n        while parent[i] != i:\n            parent[i] = parent[parent[i]]\n            i = parent[i]\n        return i\n    b = []\n    for u, v in edges:\n        x, y = find(u), find(v)\n        if size[x] < size[y]:\n            x, y = y, x\n        if x != y:\n            parent[y] = x\n            size[x] += size[y]\n            d[x] += d[y]\n        b.append(d[x])\n    ans = b[:1]\n    for i in range(1, len(b)):\n        ans.append(max(b[i - 1], b[i]))\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 4,
+        "viable": 10,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "230b83cbf960205b7dde7c216743b1637b7c62125801581c11691b5faf3b0c06",
+      "answer": "def solve(a, edges):\n    n = len(a)\n    parent = list(range(n))\n    size = [1] * n\n    d = [1] * n\n    def find(i):\n        while parent[i] != i:\n            parent[i] = parent[parent[i]]\n            i = parent[i]\n        return i\n    b = []\n    for u, v in edges:\n        x, y = find(u), find(v)\n        if size[x] < size[y]:\n            x, y = y, x\n        if x != y:\n            parent[y] = x\n            size[x] += size[y]\n            d[x] += d[y]\n        b.append(d[x])\n    ans = d = 0\n    for i, x in enumerate(b):\n        if i and x < b[i - 1]:\n            d += 1\n        else:\n            d = 1\n        ans = max(ans, d)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 4,
+        "viable": 8,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true,
+        "chose_greedy": false,
+        "changed_from_construct": true,
+        "changed_by_projection": true
+      }
+    },
+    {
+      "question_sha256": "bffbe29ab334cc7a622616d81566e126dac7207595d4bcd049bb9e318566f01f",
+      "answer": "def solve(a, edges):\n    n = len(a)\n    parent = list(range(n))\n    size = [1] * n\n    d = [1] * n\n    def find(i):\n        while parent[i] != i:\n            parent[i] = parent[parent[i]]\n            i = parent[i]\n        return i\n    b = []\n    for u, v in edges:\n        x, y = find(u), find(v)\n        if size[x] < size[y]:\n            x, y = y, x\n        if x != y:\n            parent[y] = x\n            size[x] += size[y]\n            d[x] += d[y]\n        b.append(d[x])\n    count = [1, 0]\n    ans = s = 0\n    for x in b:\n        s = (s + x) % 2\n        ans += count[1 - s]\n        count[s] += 1\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 1,
+        "viable": 15,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "7fa2d48c8be71399c23b1ac1aa8011bf4b0fdf15008ebee2792778d7e271860e",
+      "answer": "def solve(a, edges):\n    n = len(a)\n    parent = list(range(n))\n    size = [1] * n\n    d = a[:]\n    def find(i):\n        while parent[i] != i:\n            parent[i] = parent[parent[i]]\n            i = parent[i]\n        return i\n    b = []\n    for u, v in edges:\n        x, y = find(u), find(v)\n        if size[x] < size[y]:\n            x, y = y, x\n        if x != y:\n            parent[y] = x\n            size[x] += size[y]\n            d[x] += d[y]\n        b.append(d[x])\n    ans = b[:1]\n    for i in range(1, len(b)):\n        ans.append(max(b[i - 1], b[i]))\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 3,
+        "viable": 13,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "e2c264880113a4de2b247e05cb0d2fc425e503f0cf7b6a2325e71c530cdaef65",
+      "answer": "def solve(a, edges):\n    n = len(a)\n    parent = list(range(n))\n    size = [1] * n\n    d = a[:]\n    def find(i):\n        while parent[i] != i:\n            parent[i] = parent[parent[i]]\n            i = parent[i]\n        return i\n    b = []\n    for u, v in edges:\n        x, y = find(u), find(v)\n        if size[x] < size[y]:\n            x, y = y, x\n        if x != y:\n            parent[y] = x\n            size[x] += size[y]\n            d[x] += d[y]\n        b.append(d[x])\n    ans = d = 0\n    for i, x in enumerate(b):\n        if i and x < b[i - 1]:\n            d += 1\n        else:\n            d = 1\n        ans = max(ans, d)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 4,
+        "viable": 8,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true,
+        "chose_greedy": false,
+        "changed_from_construct": true,
+        "changed_by_projection": false
+      }
+    },
+    {
+      "question_sha256": "24ea5b87d92081a0059b353f9170baebcc6cc479706d43d6180880d2e8042e21",
+      "answer": "def solve(a, edges):\n    n = len(a)\n    parent = list(range(n))\n    size = [1] * n\n    d = a[:]\n    def find(i):\n        while parent[i] != i:\n            parent[i] = parent[parent[i]]\n            i = parent[i]\n        return i\n    b = []\n    for u, v in edges:\n        x, y = find(u), find(v)\n        if size[x] < size[y]:\n            x, y = y, x\n        if x != y:\n            parent[y] = x\n            size[x] += size[y]\n            d[x] += d[y]\n        b.append(d[x])\n    count = [1, 0]\n    ans = s = 0\n    for x in b:\n        s = (s + x) % 2\n        ans += count[1 - s]\n        count[s] += 1\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 4,
+        "viable": 12,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false,
+        "chose_greedy": true,
+        "changed_from_construct": false,
+        "changed_by_projection": false
+      }
+    }
+  ]
+}

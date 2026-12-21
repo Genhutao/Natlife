@@ -20,6 +20,7 @@ from .initiative_model import (
     features,
     load_controller,
 )
+from .live_activity import notify_parallel
 from .neural_dialogue import Conversation, entity_tensor, restore
 from .timeline import batch_text
 
@@ -152,6 +153,7 @@ class InitiatedConversation(Conversation):
             future = pool.submit(write)
             if not started.wait(10):
                 raise TimeoutError("speech did not start")
+            notify_parallel()
             before = time.perf_counter_ns()
             decision = self.system.controller(torch.tensor([[expected]]), self.drive)
             after = time.perf_counter_ns()

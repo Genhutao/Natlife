@@ -1,0 +1,273 @@
+"""Public explanations of observed model decisions. No prompts or generated private monologue.
+
+All inferred words in this view come from the same actual model call, a
+verified memory path, or a separate, read-only counterfactual check. A feature
+changing the output is useful evidence, but not a proof that the answer is true.
+"""
+
+from time import perf_counter_ns
+
+import torch
+
+from .timeline import decode
+
+SUBJECT = {
+    "silence": "你想先安静一会儿，不希望我接着打扰",
+    "pause": "你想先暂停一下",
+    "bye": "你准备结束这次聊天",
+    "idea_love": "你想了解爱是什么意思",
+    "affinity_why": "你在问喜欢你的具体原因",
+    "affection": "你想知道我对你的感受",
+    "mutual": "你在表达对我的好感",
+    "turn_page": "你想把原来的话题先放下",
+    "concern": "你在关心我现在的状态",
+    "recovery": "你在更新刚才的感受，现在已经缓过来一些",
+    "human": "你在问如何理解人类",
+    "language": "你在问语言的含义",
+    "feeling": "你在问情感这个概念",
+    "memory": "你在问记忆是怎么回事",
+    "learning": "你在问什么是学习",
+    "animal": "你想了解动物这个类别",
+    "self_model": "你在问意识和自我认知",
+    "teach_me": "你希望由我来教你",
+    "teach_you": "你想教我一些东西",
+    "accept_example": "你想确认我能不能跟着例子学",
+    "instant_learning": "你在问一次示范能不能带来持久的改变",
+    "understand": "你在确认我能不能听懂你的意思",
+    "pace_reason": "你在问为什么回复得这么快",
+    "pace": "你希望我放慢一点",
+    "food": "你在问我的口味",
+    "drink": "你在问我喜欢喝什么",
+    "music": "你想聊音乐偏好",
+    "interests": "你在问我平时喜欢做什么",
+    "about": "你在问我的身份",
+    "ability": "你想知道我能做些什么",
+    "limits": "你想了解我的能力边界",
+    "example": "你想看一个具体的例子",
+    "reason": "你在追问原因",
+    "clarify": "你想弄清上一句话的意思",
+    "rephrase": "你希望我换一种说法",
+    "brief": "你希望我直接给出简答",
+    "repeat": "你希望我再答一次",
+    "hesitation": "你给了一个简短的反应",
+    "company": "你想找人陪一会儿",
+    "enact_love": "你希望我演出喜欢你的感觉",
+    "enact_sad": "你希望我表演难过的情绪",
+    "enact_joy": "你想看高兴的表现",
+    "enact_anger": "你想看生气的表现",
+    "enact_fear": "你想看害怕的表现",
+    "enact_miss": "你让我表现出想念",
+    "greet": "你在打招呼",
+    "listen": "你希望先把话说完",
+    "advice": "你想听一个建议",
+    "surprise": "你对前面的话有些意外",
+    "deny": "你在否认先前的判断",
+    "correct": "你在指出前面的理解有误",
+    "time_ask": "你在按时间回想之前的事情",
+    "time_write": "你提到了一件带有时间的事",
+    "place_ask": "你在查找位置",
+    "place_write": "你在更新位置信息",
+    "imagine": "你想听一段想象中的情节",
+    "role_exit": "你希望结束当前扮演",
+    "identity": "你在确认我的身份",
+    "binary": "你只要一个明确的简答",
+    "role_keep": "你还想延续之前的角色",
+    "self_feel": "你在问我的感受",
+    "companion": "你想找个聊天伙伴",
+    "see": "你想确认我能感知到什么",
+    "topic": "你想转移话题",
+    "task_start": "你想继续任务",
+    "task_fail": "你在反馈刚才的尝试没有成功",
+    "task_done": "你在反馈任务已完成",
+    "role_talk": "你想接着演下去",
+    "hint": "你在给我补充线索",
+}
+ROLES = {"cat": "一只小猫", "knight": "骑士", "villain": "反派", "named": "你指定的角色"}
+MOODS = {
+    "sad": "难过",
+    "angry": "生气",
+    "anxious": "担心",
+    "lonely": "孤单",
+    "relieved": "松了口气",
+    "happy": "开心",
+}
+QUERIES = {
+    "where": "当前位置",
+    "original": "最早的位置",
+    "property": "特点",
+    "purpose": "用途",
+    "kind": "类别",
+    "keeper": "保管人",
+    "direct": "直接放置的位置",
+}
+EDGE = {
+    "located": "地点",
+    "container": "容器",
+    "carrier": "保管人",
+    "type": "类别",
+    "use": "用途",
+    "trait": "特征",
+}
+
+
+def codeword(seq):
+    try:
+        return decode(seq)
+    except (ValueError, TypeError):
+        return ""
+
+
+def memory_summary(after, focus, checks, day):
+    att = after.acquired.attention
+    route = focus.get("provenance") or {}
+    answer = focus.get("evidence")
+    if answer in ("introduced", "written") and att.recent:
+        recent = att.recent
+        name = codeword(recent.subject)
+        if answer == "introduced":
+            return f"我把「{name}」记成这段对话里的新对象。"
+        pairs = after.acquired.memory.recent
+        if pairs and recent.act in EDGE and pairs[-1][0] == recent.subject:
+            val = codeword(pairs[-1][1])
+            return f"我把这句话理解成一条新线索。「{name}」对应的{EDGE[recent.act]}是「{val}」。"
+    cue = att.question
+    if not cue or answer not in ("observed", "inferred", "unknown", "partial"):
+        return ""
+    name = codeword(cue.subject)
+    if not name:
+        return ""
+    memory = after.acquired.memory
+    graph = after.system.learning.graph
+    when = day.toordinal()
+    fact = graph.query(memory, cue.subject, cue.act, when)
+    lead = f"我理解你想查的是「{name}」的{QUERIES.get(cue.act, '相关信息')}。"
+    if answer == "unknown":
+        return lead + "现有记录还不足以确定答案。"
+    if answer == "partial":
+        if fact.words:
+            return lead + f"线索只追到「{codeword(fact.words[-1])}」，后面还缺一段。"
+        return lead + "我只找到一部分关联，无法确认最终结论。"
+    if answer == "inferred":
+        info = focus.get("trend") or {}
+        test = graph.query(memory, cue.subject, cue.act, when, without="weight")
+        if fact.guessed and not test.guessed:
+            checks.append("在副本中清零经验权重后，原先的推测不再出现。")
+        examples = info.get("turns") or []
+        return lead + f"这是从{len(examples)}组同类经历推测出来的，不能当作这个对象的已知事实。"
+    if not fact.settled:
+        return lead + "这一次重新查找没能复现原来的结论。"
+    paths = route.get("routes", ())
+    if len(paths) > 1:
+        lead += f"有{len(paths)}条路径指向同一个结果。"
+    if len(fact.words) > 1:
+        vals = [codeword(k) for k in fact.words]
+        lead += "其中一条关联是" + " → ".join([name, *vals]) + "。"
+        test = graph.query(memory, cue.subject, cue.act, when, without="link")
+        if not test.settled or test.words[-1] != fact.words[-1]:
+            checks.append("暂时切断对象之间的联系再查，无法得到同一个结论。")
+        else:
+            checks.append("去掉跨对象连接后仍能得到同一个结果。")
+    elif fact.words:
+        lead += f"直接关联到的记录是「{codeword(fact.words[-1])}」。"
+    if route.get("revised"):
+        lead += "同一对象还有其他时间的记录。"
+    if route.get("alternatives"):
+        lead += "另有线索指向不同结果，仍需留意冲突。"
+    return lead
+
+
+def describe(before, after, text, day, out):
+    """Describe accepted state only. This function never picks or edits the answer."""
+    checks = []
+    f = out.get("focus") or {}
+    t = f.get("topic")
+    role = out.get("role", "none")
+    act = out.get("signal")
+    social = out.get("social") or {}
+    topic = t if t in SUBJECT else act
+    refs = list(
+        dict.fromkeys(int(n) for n in out.get("sources", ()) if type(n) == int and 0 < n <= after.turn)
+    )
+    summary = ""
+    if getattr(after, "acquired", None) is not None and f.get("evidence") not in (None, "dialogue"):
+        summary = memory_summary(after, f, checks, day)
+    if not summary:
+        if out.get("voluntary"):
+            if out.get("pending_work") or out.get("work") not in ("none", None, "wait"):
+                summary = "这条补充来自正在进行的模拟任务。"
+            elif out.get("style") in ("story", "twist", "spark") or out.get("continuation") in (
+                "story",
+                "ending",
+            ):
+                summary = "这次没有新的提问。我沿着之前的故事继续了一小段。"
+            elif out.get("mood") in MOODS:
+                summary = f"这次是主动补充。此前保留的情绪判断是「{MOODS[out['mood']]}」。"
+            else:
+                summary = "这次没有新提问，是沿着上一段对话主动补充的。"
+        elif act in ROLES and role in ROLES:
+            summary = f"我把这句理解为切换角色。接下来以{ROLES[role]}的身份回应。"
+        elif topic == "greet":
+            summary = "我把这句话当作问候。先简单打个招呼，把接下来聊什么留给你。"
+        elif topic in SUBJECT:
+            summary = "我的理解是，" + SUBJECT[topic] + "。"
+        elif act in MOODS:
+            summary = f"从你这次的表达里，我读到的是「{MOODS[act]}」。这只是对语气的判断。"
+        elif out.get("style") == "recall":
+            summary = "我从先前提到的内容中取出了一段与这次提问相关的记录。"
+        elif social.get("owner") == "other":
+            summary = "这句话更像是在讲别人的情况。我暂时没把对方的感受算作你的。"
+        else:
+            summary = "这句话的具体意图我还没判断清楚。"
+        if t == "idea_love" and out.get("style") == "idea_love":
+            summary += "这次回答着重解释这种感受，和直接表态是否喜欢你有区别。"
+        if t == "affinity_why" and out.get("style") == "affinity_why":
+            summary += "这里的重点是解释缘由，单说喜欢还没有回答完整。"
+        if role in ROLES and act not in ROLES:
+            summary += f"当前仍在扮演{ROLES[role]}。"
+        if f.get("form") == "short" and topic not in ("brief", "binary"):
+            summary += "你还要求简短作答。"
+        if (
+            social.get("owner") == "self"
+            and social.get("feeling") in MOODS
+            and act not in MOODS
+            and topic != "recovery"
+        ):
+            summary += f"同时，我从这句话里读到一点{MOODS[social['feeling']]}的感觉。"
+        if f.get("evidence") == "dialogue" and text and refs and before.acquired.attention.previous:
+            prior = before.acquired.attention.previous
+            if prior.source in refs:
+                contrast = before.system.learning.attend(
+                    before.acquired,
+                    text,
+                    before.turn + 1,
+                    day.toordinal(),
+                    before.active_role,
+                    without="focus",
+                    event=(out.get("reflection") or {}).get("event", ""),
+                )
+                if not contrast.response or contrast.response.style != f.get("style"):
+                    summary += f"这句还承接了第{prior.source}轮的话题。"
+                    checks.append("清空短期专注后，模型选择了不同的回答方式。")
+    if out.get("corrected"):
+        summary = "我按你刚才的纠正更新了这一轮的判断。" + summary
+        checks.append("已用更新后的参数核对意图，未重复写入这条消息。")
+    if social.get("owner") and social.get("request") == "listen":
+        checks.append("检测到先倾听的请求。")
+    if out.get("used_preview"):
+        checks.append("本轮采用了上一轮生成回复时并行做出的预判。")
+    return dict(summary=summary, checks=checks, sources=refs, model="Galaxy N1 · 语义与证据摘要")
+
+
+@torch.inference_mode()
+def explain(before, after, text, day, out, started):
+    if not out.get("text"):
+        return
+    try:
+        data = describe(before, after, text, day, out)
+    except (ValueError, AttributeError, IndexError, KeyError, RuntimeError, TypeError):
+        # Losing optional diagnostics may not change the reply or prevent a successful turn.
+        data = dict(
+            summary="这轮未能完整复核判断依据。", sources=[], model="Galaxy N1", checks=["摘要不可用"]
+        )
+    data["elapsed_ms"] = round((perf_counter_ns() - started) / 1e6, 3)
+    out["deliberation"] = data

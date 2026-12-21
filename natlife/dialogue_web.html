@@ -45,6 +45,37 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items
 #basis{display:block;font-size:13px;color:var(--muted);margin:4px 0 0 31px;overflow-wrap:anywhere}
 small,.sub{font-size:12px;color:var(--muted)}
 #clock{font-family:Consolas,monospace}
+#activity{margin-top:6px;font-size:12px}
+#activity>summary{display:flex;gap:7px;align-items:center;min-height:28px;font-weight:600;list-style:none}
+#activity>summary>span{white-space:nowrap;flex:none}
+#activity>summary::-webkit-details-marker{display:none}
+#activity>summary::before{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin:0 4px 0 2px}
+#activity[open]>summary::before{transform:rotate(45deg) translateY(-2px)}
+#activityCount{color:var(--purple);font:600 12px/1.6 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;border-radius:12px;background:var(--lav);padding:0 7px}
+#activityHint{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;margin-left:auto}
+#activityList{list-style:none;margin:2px 0 0;padding:0;max-height:clamp(82px,16dvh,156px);overflow:auto;scrollbar-width:thin;overflow-anchor:none}
+#activityList:empty{display:none}
+#activityList li{display:grid;grid-template-columns:55px 12px 1fr;column-gap:6px;align-items:start;line-height:1.7}
+#activityList time{font:12px/1.7 Consolas,monospace;color:var(--muted);padding-top:4px}
+#activityList li::before{content:'';grid-column:2;grid-row:1;width:7px;height:7px;border-radius:50%;background:var(--dot,#8c93ad);margin:11px auto 0;z-index:1;box-shadow:0 0 0 3px #fbfbff}
+#activityList li::after{content:'';grid-column:2;grid-row:1;width:1px;background:var(--line);height:100%;margin:auto}
+#activityList li:first-child::after{margin-top:14px;height:calc(100% - 14px)}
+#activityList li:last-child::after{height:14px;margin-top:0}
+#activityList li:only-child::after{display:none}
+#activityList li>div{grid-column:3;grid-row:1;padding:4px 3px 4px 0;overflow-wrap:anywhere;min-width:0}
+#activityList b{font-weight:600;color:var(--ink)}
+#activityList [data-kind=think]{--dot:#7662ce}
+#activityList [data-kind=speech]{--dot:var(--jade)}
+#activityList [data-kind=cancel]{--dot:#b97730}
+#activityList .evidence{margin:0;border:0;padding:0;font-size:inherit;line-height:1.8}
+#activityList .evidence summary{width:fit-content}
+#activityList .ref{line-height:inherit}
+@media(max-width:570px),(max-height:660px){
+ #activityList{max-height:clamp(64px,14dvh,108px)}
+ #activityList li{column-gap:3px}
+ #activity>summary{min-height:32px}
+ #activity{margin-top:3px}
+}
 #savedReview{overflow-wrap:anywhere}
 #log{flex:1;min-height:0;overflow:auto;padding:18px 26px;scroll-behavior:smooth;scrollbar-width:thin}
 #welcome{min-height:100%;display:grid;align-content:center;justify-items:center;gap:13px;text-align:center;padding:16px 0}
@@ -61,6 +92,30 @@ small,.sub{font-size:12px;color:var(--muted)}
 .avatar{width:31px;height:31px;border-radius:11px}
 .avatar svg{width:23px}
 .bubble.idle .avatar{background:#eef1ff;color:var(--purple)}
+/* The summary is separate from the selectable answer and its exported metadata. */
+.deliberation,#pendingThought{user-select:none;-webkit-user-select:none}
+.deliberation{font-size:14px;color:#60657a;line-height:1.8;max-width:44em;margin:0 0 6px}
+.deliberation>summary,.thoughtMeta>summary{display:flex;align-items:center;gap:6px;list-style:none;width:fit-content;min-height:31px}
+.deliberation summary::-webkit-details-marker{display:none}
+.deliberation>summary{color:#565b76;font-weight:600}
+.deliberation time{font:400 13px/1.5 "Microsoft YaHei UI",sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
+.deliberation summary::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-2px);margin-left:3px}
+.deliberation[open]>summary::after,.thoughtMeta[open]>summary::after{transform:rotate(225deg) translateY(-1px)}
+.thoughtBody{padding-left:14px;border-left:2px solid #dedfed;margin:6px 0 9px 1px}
+.thoughtText{white-space:pre-wrap}
+.thoughtMeta{margin-top:3px;font-size:12px;line-height:1.8}
+.thoughtMeta>summary{min-height:24px;color:var(--purple)}
+.thoughtMeta button{padding:0 4px;color:var(--purple);background:none}
+.thoughtMeta ul{margin:0;padding-left:1.5em}
+#pendingThought{font-size:14px;line-height:31px;color:var(--muted)}
+#log:has(#pendingThought) #welcome{display:none}
+@media(max-width:570px){
+ .deliberation{font-size:14px;line-height:1.75}
+ .deliberation time{font-size:12px}
+ .thoughtBody{padding-left:10px}
+ .thoughtMeta>summary{min-height:29px}
+ .bubble>div:last-child{min-width:0}
+}
 .bubble.idle p{font-size:14px;color:#474c71}
 .ref{font-size:12px;display:inline;background:none;color:var(--purple);padding:0 3px}
 .evidence{font-size:12px;color:var(--muted);margin-top:5px;line-height:2;border-left:2px solid #d5cff3;padding-left:10px}
@@ -139,6 +194,14 @@ textarea{font-size:16px}
 .right{gap:8px}
 .card{border-radius:17px}
 }
+@media(max-width:360px){
+ header .brand,header .right{gap:5px;white-space:nowrap}
+ header #mark{width:27px;height:27px}
+ header h1{font-size:17px}
+ header h1 span{font-size:11px;margin-left:4px}
+ header #reset{font-size:12px;padding:5px 6px}
+ #live{padding:8px 11px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute"><symbol id="star" viewBox="0 0 32 32">
@@ -149,10 +212,14 @@ textarea{font-size:16px}
 </header>
 <main>
 <section class="card chat">
- <div id="live" aria-live="polite">
-  <div class="row"><div class="brand"><span class="pulse"><i></i><i></i><i></i><i></i><i></i></span><span id="headline">等待输入</span></div><small id="clock"></small></div>
+ <div id="live">
+  <div class="row" aria-live="polite"><div class="brand"><span class="pulse"><i></i><i></i><i></i><i></i><i></i></span><span id="headline">等待输入</span></div><small id="clock"></small></div>
   <span id="basis">这里显示本轮动作、情绪判断和记忆来源。</span>
   <small id="disposition" hidden></small>
+  <details id="activity">
+   <summary><span>活动记录</span><span id="activityCount">0</span><small id="activityHint">仅记录本次对话的实际活动</small></summary>
+   <ol id="activityList" tabindex="0" aria-label="活动时间线，最新在前"></ol>
+  </details>
  </div>
  <div id="log" role="log" aria-label="聊天记录"></div>
  <form id="compose">
@@ -306,6 +373,7 @@ function worldStatus(active,caption){
  $('tick').disabled=!online||(!turn&&!active);
 }
 function clear(){
+ resetActivity();
  updateGrowth({episodes:0,archived:0,examples:0,dates:0,parameters:0,habits:0});
  log.replaceChildren($('start').content.cloneNode(true));
  $('saveReview').disabled=true;txt('savedReview','');
@@ -357,12 +425,169 @@ function evidenceTree(body,r){
  if(data.bounded)card.append('路径较多，仅展示部分候选。');
  body.append(card)
 }
+// Keep a single row per operation. A fast decision stays visible after the live status changes.
+const activityList=$('activityList');
+let pendingActivity=null,consideredTurn=null;
+function activityHint(){
+ const count=activityList.childElementCount;
+ txt('activityCount',count);
+ txt('activityHint',!count?'仅记录本次对话的实际活动':$('activity').open?'本机接收时间 · 最新在前':activityList.firstElementChild.querySelector('b').textContent)
+}
+$('activity').ontoggle=activityHint;
+function resetActivity(){
+ pendingActivity=consideredTurn=null;
+ activityList.replaceChildren();activityHint()
+}
+function recordActivity(kind,title,detail='',result=null){
+ const row=document.createElement('li'),time=document.createElement('time'),body=document.createElement('div'),heading=document.createElement('b');
+ const now=new Date();
+ time.dateTime=now.toISOString();time.textContent=now.toTimeString().slice(0,8);
+ row.dataset.kind=kind;heading.textContent=title;body.append(heading);
+ if(detail)body.append(' · ',detail);
+ if(result){
+  evidenceTree(body,result);
+  if(!body.querySelector('.evidence')){
+   const ids=result.sources?.length?result.sources:result.source?[result.source]:[];
+   if(ids.length)body.append(' · 来源 ');
+   ids.slice(0,4).forEach((n,i)=>{if(i)body.append('、');body.append(reference(n))});
+   if(ids.length>4)body.append(' 等 '+ids.length+' 条')
+  }
+ }
+ row.append(time,body);
+ const top=activityList.scrollTop,height=activityList.scrollHeight;
+ activityList.prepend(row);
+ // Reading earlier events should not move the visible rows on each background tick.
+ if(top>1)activityList.scrollTop=top+activityList.scrollHeight-height;
+ activityHint()
+}
+function beginActivity(r){
+ if(r.phase==='cancelled'){
+  pendingActivity=null;
+  recordActivity('cancel','后台检查已取消','收到新操作，未采用本次结果');
+  txt('headline','后台检查已取消');return
+ }
+ const label=!r.idle?'处理消息':r.background===false?'手动推进':r.background?'自主检查':'空闲回顾';
+ const parallel=r.phase==='parallel';
+ pendingActivity={label,parallel};
+ showPending(r);
+ txt('headline',parallel?'正在生成回复，同时预判下一步':!r.idle?'正在处理这条消息':label+'中')
+}
+function focusLabel(f){
+ const verb={rewrite:'改换说法',explain:'解释前文',challenge:'回应质疑',short:'简答',continue:'继续',why:'解释原因',demonstrate:'举例'};
+ const type={written:'记录线索',introduced:'认识新对象',observed:'读取经历',partial:'找到部分线索',inferred:'根据同类推测',unknown:'暂无充分线索',dialogue:'当前话题'};
+ return verb[f.form]||type[f.evidence]
+}
+function recordDecision(r){
+ const trigger=pendingActivity?.label;
+ const parallel=pendingActivity?.parallel;
+ pendingActivity=null;
+ const thought=r.activity==='think'||r.continuation==='consider'||r.focus?.action==='consider';
+ const spoken=!!r.text;
+ const followup=r.voluntary&&consideredTurn===r.turn&&!r.plan_cancelled;
+ consideredTurn=thought&&!spoken?r.turn:null;
+ let outcome;
+ if(r.resumed&&spoken)outcome='接着第 '+r.resumed+' 轮回应';
+ else if(spoken)outcome=followup?'思考后补发':r.voluntary?'主动发言':r.tick?'空闲回顾已发言':'已回应';
+ else if(r.floor==='quiet')outcome='保持安静';
+ else if(r.floor==='defer')outcome='等你说完';
+ else if(thought)outcome='继续考虑，暂不发言';
+ else if(r.activity==='wait'||r.move==='wait')outcome='静置，未发言';
+ else outcome='未发言';
+ const topic=r.focus?.evidence?focusLabel(r.focus):r.linked?'线索回忆':'';
+ const head=[r.turn?'第 '+r.turn+' 轮':'',r.corrected?'纠正后':r.tick?trigger||'空闲回顾':'',topic,outcome].filter(Boolean);
+ const parts=[];
+ if(r.used_preview)parts.push('采用上一步的预判');
+ if(r.overlap_us>0){
+  parts.push('生成时预判下一步，重叠 '+overlapTime(r.overlap_us))
+ }else if(parallel)parts.push('预判了下一步，未测到并行重叠');
+ if(r.device)parts.push([r.device.device,deviceAction[r.device.action],deviceStatus[r.device.status],r.device.parallel?'并行复核':''].filter(Boolean).join(' · '));
+ if(r.pending_focus)parts.push('保留后续线索');
+ recordActivity(spoken?'speech':thought?'think':'quiet',head.join(' · '),parts.join(' · '),r)
+}
+function activityEvent(r){
+ if(r.plan_cancelled||r.preview_discarded){
+  consideredTurn=null;
+  const reason=r.input?'收到新消息':r.type==='day'?'日期已变更':r.type==='exercise'?'模拟任务已变更':'';
+  const labels=[r.plan_cancelled?'先前的计划已取消':'',r.preview_discarded?'未采用上次预判':''];
+  recordActivity('cancel',labels.filter(Boolean).join(' · '),reason)
+ }
+ switch(r.type){
+  case 'activity':beginActivity(r);break;
+  case 'step':recordDecision(r);break;
+  case 'day':consideredTurn=null;recordActivity('quiet','时间已推进',r.day);break;
+  case 'auto':recordActivity('quiet',r.auto?'已开启后台活动':'已暂停后台活动');break;
+  case 'exercise':recordActivity('quiet',r.active?'开始模拟任务':'已结束模拟任务');break;
+  case 'undo':consideredTurn=null;recordActivity('quiet','已撤销第 '+r.turn+' 轮的纠正');break;
+  case 'error':if(pendingActivity)recordActivity('cancel',pendingActivity.label+'未完成');pendingActivity=null;break
+ }
+}
 function updateGrowth(g){
  if(!g)return;
  txt('recentCount',g.episodes+' · '+(g.archived||0));
  txt('lessonCount',g.examples+' 条 · '+g.dates+' 天');
  txt('weightCount',g.parameters+' 个');
  txt('tasteCount',g.habits+' 次')
+}
+function avatar(){
+ const icon=document.createElement('div');
+ icon.className='avatar';icon.setAttribute('aria-hidden','true');
+ icon.innerHTML='<svg width="22" height="22"><use href="#star"/></svg>';
+ return icon
+}
+function nearEnd(){return log.scrollHeight-log.clientHeight-log.scrollTop<36}
+function showPending(r){
+ const follow=!r.idle||nearEnd();
+ let row=$('pendingThought');
+ if(!row){
+  row=document.createElement('div');row.id='pendingThought';row.className='bubble';
+  row.append(avatar(),document.createElement('span'));log.append(row)
+ }
+ row.lastChild.textContent=r.phase==='parallel'?'正在生成回复，同时预判下一步…':r.idle?'正在回顾…':'正在理解…';
+ if(follow)log.scrollTo({top:log.scrollHeight,behavior:'instant'})
+}
+function elapsedTime(ms){
+ if(ms>=1000)return Number((ms/1000).toFixed(2))+' 秒';
+ return (ms>0&&ms<0.01?'不足 0.01':Number(ms.toFixed(2)))+' 毫秒'
+}
+function overlapTime(us){
+ return us>=1000?(us/1000).toFixed(2)+' 毫秒':us<1?'不足 1 微秒':Math.round(us)+' 微秒'
+}
+// Only the server can provide the text and runtime of a summary.
+function deliberation(body,r){
+ const d=r?.deliberation;
+ if(typeof d?.summary!=='string'||!d.summary.trim()||!Number.isFinite(d.elapsed_ms)||d.elapsed_ms<0)return;
+ const panel=document.createElement('details'),title=document.createElement('summary'),clock=document.createElement('time');
+ panel.className='deliberation';panel.open=true;
+ clock.dateTime='PT'+(d.elapsed_ms/1000)+'S';
+ clock.textContent='· 用时 '+elapsedTime(d.elapsed_ms);clock.title='实测用时 '+d.elapsed_ms+' 毫秒';
+ title.append('思考摘要',clock);panel.append(title);
+ const content=document.createElement('div'),text=document.createElement('div');
+ content.className='thoughtBody';text.className='thoughtText';text.textContent=d.summary;
+ content.append(text);
+ const meta=document.createElement('details'),label=document.createElement('summary');
+ meta.className='thoughtMeta';label.textContent='查看详情';meta.append(label);
+ function line(value){const el=document.createElement('div');el.textContent=value;meta.append(el);return el}
+ if(d.model)line('模型 · '+d.model);
+ const ids=Array.isArray(d.sources)?d.sources.filter(n=>Number.isInteger(n)&&n>0):[];
+ if(ids.length){
+  const sources=line('参考消息');
+  for(const n of ids){
+   const link=reference(n);
+   if(link.tagName==='BUTTON')link.className='thoughtRef';
+   sources.append(' ',link)
+  }
+ }
+ if(r.overlap_us>0)line('生成回复与预判下一步的重叠时间 · '+overlapTime(r.overlap_us));
+ if(Number.isFinite(r.review))line('复核分支权重 · '+Math.round(r.review*100)+'%');
+ if(Array.isArray(d.checks)&&d.checks.length){
+  const list=document.createElement('ul');
+  for(const check of d.checks){
+   const li=document.createElement('li');li.textContent=check;list.append(li)
+  }
+  meta.append(list)
+ }
+ if(meta.childElementCount>1)content.append(meta);
+ panel.append(content);body.append(panel)
 }
 function push(content,kind,meta,sources,number){
  $('welcome')?.remove();
@@ -371,18 +596,19 @@ function push(content,kind,meta,sources,number){
  if(last?.turn===turn){item.dataset.signal=last.signal||'';item.dataset.mood=last.mood||''}
  $('saveReview').disabled=false;
  if(number)item.id='u'+number;
- if(kind!=='user'){const a=document.createElement('div');a.className='avatar';a.innerHTML='<svg width="22" height="22"><use href="#star"/></svg>';item.append(a)}
+ if(kind!=='user')item.append(avatar());
  const body=document.createElement('div'),p=document.createElement('p'),foot=document.createElement('small');
  p.textContent=content;foot.textContent=meta;
  const ids=(Array.isArray(sources)?sources:[sources]).filter(Boolean);
  for(const source of ids.slice(0,4))foot.append(' · ',reference(source,'来源 #'));
  if(ids.length>4)foot.append(' · 共 '+ids.length+' 条');
+ if(kind!=='user')deliberation(body,last);
  body.append(p,foot);
  if(kind!=='user')evidenceTree(body,last);
- item.append(body);log.append(item);log.scrollTop=log.scrollHeight;
+ item.append(body);log.append(item);
 }
 $('saveReview').onclick=async()=>{
- const lines=Array.from(log.children).filter(row=>row.id!=='welcome').map(row=>{
+ const lines=Array.from(log.children).filter(row=>row.id!=='welcome'&&row.id!=='pendingThought').map(row=>{
    if(row.tagName!=='ARTICLE')return {kind:'day',text:row.textContent,turn:0};
    return {kind:row.classList[1],text:row.querySelector('p').textContent,detail:row.querySelector('small').textContent,
      turn:Number(row.dataset.turn),signal:row.dataset.signal||'',mood:row.dataset.mood||''};
@@ -432,7 +658,10 @@ function journalStatus(j){
 $('journal').onchange=()=>{ $('journal').disabled=true;send('journal',{enabled:$('journal').checked}) };
 $('discardLog').onclick=()=>{if(confirm('删除本次自动日志并停止记录？聊天页面、单独保存的快照和模型档案会保留。'))send('discard_log')};
 function receive(r){
- $('live').classList.toggle('work',r.type==='activity');
+ const follow=!r.tick||nearEnd();
+ if(r.type!=='activity'||r.phase==='cancelled')$('pendingThought')?.remove();
+ $('live').classList.toggle('work',r.type==='activity'&&r.phase!=='cancelled');
+ if(r.type!=='step')activityEvent(r);
  if(r.day)txt('clock',r.day);
  if(r.auto!==undefined)$('auto').checked=r.auto;
  if(r.journal)journalStatus(r.journal);
@@ -497,7 +726,7 @@ function receive(r){
    log.append(...saved.removed);last=saved.state;saved=null;showState(last);coach(last);
    log.scrollTop=log.scrollHeight;return
  }
- if(r.type==='activity'){txt('headline',r.idle?(initiative?'正在整理新线索':'空闲回顾中'):'正在处理这条消息');return}
+ if(r.type==='activity')return;
  if(r.type==='error'){txt('alert',r.message);txt('headline','等待输入');return}
  if(r.type==='auto'){txt('headline',initiative?(r.auto?'允许主动发言':'已暂停后台活动'):(r.auto?'已开启空闲回顾':'已暂停空闲回顾'));return}
  if(r.type==='day'){
@@ -515,6 +744,8 @@ function receive(r){
  turn=r.turn;last=r;status(true);showState(r);
  if(r.input)push(r.input,'user','#'+r.turn,null,r.turn);
  if(r.text)push(r.text,r.voluntary?'extra':r.tick?'idle':'reply',(r.corrected?'已纠正 · ':'')+(r.voluntary?'主动发言 · '+roles[r.role]:r.tick?'空闲回顾 · '+moves[r.move]:roles[r.role])+(r.recorded?' · 已记入日历':'')+(r.ended?'':' · 已截断'),r.sources||r.source);
+ activityEvent(r);
+ if(follow&&(r.text||r.input))log.scrollTop=log.scrollHeight;
 }
 function showState(r){
  const state=r.reflection,d=$('disposition');
@@ -531,7 +762,8 @@ function showState(r){
  txt('headline',r.linked?'根据线索回忆':(r.tick?'空闲 · ':'')+action);txt('basis',[reads[r.track],ref,role,affect].join('　·　'));
  if(r.activity){
   const delivery=r.voluntary?'主动发言':r.outgoing?'已回应':'暂不发言';
-  txt('headline',modes[r.activity]+' · '+delivery);
+  const mode=r.activity==='both'&&!r.overlap_us?(r.device?.parallel?'并行复核':'本轮处理完成'):modes[r.activity];
+  txt('headline',mode+' · '+delivery);
   if((r.floor==='quiet'||r.floor==='defer')&&!r.tick)txt('headline',r.timing_cue==='mute'?'已听到 · 保持安静':'正在听 · 等你说完');
   if(r.resumed)txt('headline','接着第 '+r.resumed+' 轮回应');
   if(r.continuation==='consider')txt('headline','继续联想 · 暂不发言');
@@ -556,9 +788,7 @@ function showState(r){
  updateGrowth(r.growth);
  if(r.focus?.evidence){
    const f=r.focus, paths=f.provenance;
-   const verb={rewrite:'改换说法',explain:'解释前文',challenge:'回应质疑',short:'简答',continue:'继续',why:'解释原因',demonstrate:'举例'};
-   const type={written:'记录线索',introduced:'认识新对象',observed:'读取经历',partial:'找到部分线索',inferred:'根据同类推测',unknown:'暂无充分线索',dialogue:'当前话题'};
-   const info=[verb[f.form]||type[f.evidence],ref];
+   const info=[focusLabel(f),ref];
    if(paths?.routes?.length)info.push(paths.routes.length+' 条支持路径');
    if(paths?.alternatives?.length)info.push('有不同结论');
    if(f.trend?.examples)info.push(f.trend.examples+' 次观察');
@@ -568,9 +798,9 @@ function showState(r){
 
 }
 function connect(){
- socket=new WebSocket('ws://'+location.host+'/session');
+ socket=new WebSocket('ws://'+location.host+'/session?activity=1'+(transient?'&transient=1':''));
  socket.onmessage=e=>receive(JSON.parse(e.data));
- socket.onclose=()=>{status(false);txt('headline','本轮连接已结束');txt('basis','点击新对话重新连接。')};
+ socket.onclose=()=>{$('pendingThought')?.remove();$('live').classList.remove('work');activityEvent({type:'error'});status(false);txt('headline','本轮连接已结束');txt('basis','点击新对话重新连接。')};
 }
 input.addEventListener('input',resize);
 input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('compose').requestSubmit()}});

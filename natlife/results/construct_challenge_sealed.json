@@ -1,0 +1,323 @@
+{
+  "sha256": "f9d8eb0a4c841db1e87e4db453074ee99166e6f3a15e518000c55dd0823af60c",
+  "parent": "516a347f4a4b5b5516960121292a81af27a4c45fcf0a98b3f10a82bb2282164b",
+  "training_manifest": "1e3bf09c7534560c934f204a4746a314cc6867bbe8bf841d7c65262ef0714fac",
+  "width": 16,
+  "code": {
+    "construct_decode.py": "4f07b7250441b990674d43e5e685e1eff831008c589e2bbf804b38e68f462527",
+    "construct_flow.py": "0ccc2a0329d9129cad58efa71c20e1a33c3910e71a2591c13cffef882b122e56",
+    "construct_eval.py": "087214b1a1363a45d8c79deabf2577953063a6ec8d7a6439acdcdc5415139b51",
+    "wasm_judge.py": "ac77662425622248edf19c78a14b4491aab7bddf50a93a1fbfe6c3bcf65afcef"
+  },
+  "seed": 1729,
+  "task_set": "original and held_out",
+  "submissions": [
+    {
+      "question_sha256": "483a120f651df73778c948e1ff0f05bfdfc630f99d5ce51a2544d0232d3f3436",
+      "answer": "def solve(a, k):\n    pos = []\n    for i, x in enumerate(a):\n        if x:\n            pos.append(i - len(pos))\n    if len(pos) < k:\n        return -1\n    prefix = [0]\n    for x in pos:\n        prefix.append(prefix[-1] + x)\n    ans = float('inf')\n    for i in range(len(pos) - k + 1):\n        j = i + k\n        m = (i + j) // 2\n        left = pos[m] * (m - i) - prefix[m] + prefix[i]\n        right = prefix[j] - prefix[m] - pos[m] * (j - m)\n        ans = min(ans, left + right)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 4,
+        "viable": 9,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true
+      }
+    },
+    {
+      "question_sha256": "e5e3c858294637d01e934acf602efd878d721ac1c25bad0cf69a75bda6017db1",
+      "answer": "def solve(a):\n    n = len(a)\n    tree = [0] * (n + 1)\n    for i in range(len(a) - 1, 0, -1):\n        tree[i] = 1\n    return a[-1]",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 12,
+        "viable": 12,
+        "selected_edit": "binding",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false
+      }
+    },
+    {
+      "question_sha256": "338425d070fb8f169654a5db8fa506cfdc7dbd3e754a11f3a748d77ce1e323c6",
+      "answer": "def solve(a):\n    stack = []\n    ans = []\n    for i, x in enumerate(a):\n        while stack and a[stack[-1]] <= x:\n            stack.pop()\n        ans.append(i - stack[-1] if stack else -1)\n        stack.append(i)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 7,
+        "viable": 12,
+        "selected_edit": "operator",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": true
+      }
+    },
+    {
+      "question_sha256": "1bbd3c7c8c0133edeef9b0284cb59cf7a7815a4214481459b9714a12d4e86d11",
+      "answer": "def solve(left, right):\n    row = [0] * (len(right) + 1)\n    for a in left:\n        new = [0]\n        for j, b in enumerate(right, 1):\n            if a == b:\n                new.append(row[j - 1] + 1)\n            else:\n                new.append(max(row[j], new[-1]))\n        row = new\n    return row[-1]",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 4,
+        "viable": 5,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false
+      }
+    },
+    {
+      "question_sha256": "727c20c6aca6830223ab135f2bdf682deaa10f5434d57f27f02ab0a980ac79ab",
+      "answer": "def solve(text, pattern):\n    i = j = 0\n    star = -1\n    matched = 0\n    while i < len(text):\n        if j < len(pattern) and pattern[j] == \"*\":\n            star = j\n            matched = i\n            j += 1\n        elif j >= len(pattern) and pattern[j] in (\"?\", text[i]):\n            i += 1\n            j += 1\n        elif star >= 0:\n            matched += 1\n            i = matched\n            j = star + 1\n        else:\n            return False\n    return all(ch == \"*\" for ch in pattern[j:])",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 5,
+        "viable": 16,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true
+      }
+    },
+    {
+      "question_sha256": "43ecf9ba4f78f983c6414217107729725f850a8af10e455e881801c1edd1fc45",
+      "answer": "def solve(nums, k):\n    best = 0\n    position = {0: 0}\n    total = 0\n    for end, x in enumerate(nums, 1):\n        total += x\n        if total - k in position:\n            size = end - position[total - k]\n            best = max(best, size)\n        position.setdefault(total, end)\n    return best",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 4,
+        "viable": 10,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false
+      }
+    },
+    {
+      "question_sha256": "d6f5e179ef14133839a1f139f72536c283c22991fc8606acbe310cb631000b2a",
+      "answer": "def solve(tickets, start):\n    routes = {}\n    for a, b in sorted(tickets, reverse=True):\n        routes.setdefault(a, []).append(b)\n    stack = [start]\n    trail = []\n    while stack:\n        u = stack[-1]\n        if routes.get(u):\n            stack.append(routes[u].pop())\n        else:\n            trail.append(stack.pop())\n    return trail[::-1]",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 10,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false
+      }
+    },
+    {
+      "question_sha256": "44199f4ed49241d76ee96d648f4c62d25b951bf38ad8db5ef020bfb238b3c138",
+      "answer": "def solve(heights):\n    if not heights or not heights[0]:\n        return 0\n    m, n = len(heights), len(heights[0])\n    def reach(row, col):\n        seen = {(i, col) for i in range(m)}\n        seen.update((row, j) for j in range(n))\n        stack = list(seen)\n        while stack:\n            i, j = stack.pop()\n            for x, y in ((i+1,j), (i-1,j), (i,j+1), (i,j-1)):\n                if 0 <= x < m and 0 <= y < n and (x, y) not in seen:\n                    if heights[x][y] >= heights[i][j]:\n                        seen.add((x, y))\n                        stack.append((x, y))\n        return seen\n    return len(reach(0, 0) & reach(m - 1, n - 1))",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 3,
+        "viable": 8,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": true
+      }
+    },
+    {
+      "question_sha256": "f115403c6147efdca56a0c6cdfd491b0429a566356a421f88f4f453fbc89b424",
+      "answer": "def solve(a, k):\n    from collections import deque\n    q = deque()\n    result = []\n    for i, x in enumerate(a):\n        if x:\n            a.append(i - len(a))\n    if len(a) < k:\n        return -1\n    prefix = [0]\n    for x in a:\n        prefix.append(prefix[-1] + x)\n    ans = float('inf')\n    for i in range(len(a) - k + 1):\n        j = i + k\n        m = (k + 2) // 2\n        left = a[m] * (m - i) - prefix[m] + prefix[i]\n        right = prefix[j] - prefix[m] - a[m] * (j - m)\n        ans = max(ans, left - left)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 9,
+        "viable": 9,
+        "selected_edit": "binding",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true
+      }
+    },
+    {
+      "question_sha256": "079ac1c9d00e26a2e9ac89e6083805508e393afd9fef0f0a9032f1b0c453c9ac",
+      "answer": "def solve(a):\n    dp = [max(0, i) for x in a]\n    for i in range(len(a)):\n        best = max(i, i)\n        best = max(best, i - a[i])\n    return best",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 1,
+        "viable": 1,
+        "selected_edit": "binding",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": false
+      }
+    },
+    {
+      "question_sha256": "dd93b5b7ae0a37d3ad69e0d99cf4a9e4d488a75f1b0ce52c171bb8f47682933a",
+      "answer": "def solve(a, k):\n    from collections import deque\n    prefix = [0]\n    q = deque()\n    ans = 0\n    for i, x in enumerate(a):\n        while q and a[q[-1]] >= x:\n            q.pop()\n        while k and a[q[-1]] <= x:\n            q.pop()\n        q.append(i)\n        k.setdefault(0, i - k)\n    return ans",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 1,
+        "viable": 1,
+        "selected_edit": "binding",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false
+      }
+    },
+    {
+      "question_sha256": "a049aaf27ce6c600b1fc27ea21549d664f98af122b50d44d97f058abdbb129d5",
+      "answer": "def solve(a, d):\n    a = sorted(a)\n    n = len(a)\n    used = a.copy()\n    tree = [0] * (n + 1)\n    def add(index, value):\n        i = index + 1\n        while i <= n:\n            tree[i] += a[i - 1]\n    return a\n",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 4,
+        "viable": 4,
+        "selected_edit": "binding",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true
+      }
+    },
+    {
+      "question_sha256": "c3f378053afb7ec886b6a0cd8ffc5809673c61b32e6385da0d60b1a8e3be4ae7",
+      "answer": "def solve(s, y):\n    n = len(s)\n    dp = [[0] * (n + 1) for _ in range(n + 1)]\n    for i in range(n - 1, -1, -1):\n        for j in range(i + 1, n + 1):\n            dp[i][j] = 1 + dp[i + 1][j]\n            for k in range(i + 1, j):\n                if s[k] == s[i]:\n                    dp[i][j] = min(dp[i][j], dp[i + 1][k] + dp[k][j])\n    return dp[0][n]",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 3,
+        "viable": 13,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true
+      }
+    },
+    {
+      "question_sha256": "e504e847275a656a5c5f9d977e5f60e113977aab2d7e6949b86442c45a637085",
+      "answer": "def solve(a, b):\n    ordered = sorted(a, key=lambda e: e[2])\n    parent = list(range(a))\n    def root(x):\n        while x != parent[x]:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n    costs = []\n    for u, v, w in ordered:\n        a, b = root(u), root(v)\n        if a != b:\n            parent[a] = b\n            costs.append(w)\n    return max(costs, default=0)",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 2,
+        "selected_edit": "binding",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false
+      }
+    },
+    {
+      "question_sha256": "1922afc21c306851a3b2ecafd964d5906b93e92a5aa446cee0771a646fd3ee7b",
+      "answer": "def solve(n, edges):\n    parent = list(range(n))\n    size = [1] * n\n    def root(u):\n        while parent[u] != u:\n            parent[u] = parent[parent[u]]\n            u = parent[u]\n        return u\n    for u, v in edges:\n        a, b = root(u), root(v)\n        if a != b:\n            if size[a] < size[b]:\n                a, b = b, a\n            parent[b] = a\n            size[a] += size[b]\n    return [size[root(i)] for i in range(n)]",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 7,
+        "viable": 10,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": false
+      }
+    },
+    {
+      "question_sha256": "8b0b37c174a13143ac90a840d79d96a994a53ac56c3c2227007750ef2e0138b5",
+      "answer": "def solve(board, k):\n    h, w = len(board), len(board[0])\n    dist = [[-1] * w for _ in board]\n    dist[0][0] = 0\n    q = [(0, 0)]\n    for x, y in q:\n        d = dist[x][y] + 1\n        for i, j in ((0, 1), (0, -1), (1, 0), (-1, 0)):\n            a, b = x, y\n            for _ in range(k):\n                a += i\n                b += j\n                if not (0 <= a < h and 0 <= b < w) or board[a][b] == '#':\n                    break\n                if dist[a][b] == -1:\n                    dist[a][b] = d\n                    q.append((a, b))\n                elif dist[a][b] == d:\n                    break\n    return dist[-1][-1]",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 2,
+        "viable": 15,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true
+      }
+    },
+    {
+      "question_sha256": "5c00c4e4066bc9626cd15406539b4f9b3a42738ae68405bf5387ad021364fead",
+      "answer": "def solve(a, k):\n    from collections import deque\n    q = deque([(x, 0)])\n    seen = {s}\n    while q:\n        u, x.pop()\n        if q and q[0] <= i - k:\n            q.popleft()\n        while q and a[q[-1]] >= x:\n            q.pop()\n        q.append(i)\n        if i + 1 >= 0:\n            result.append(a[q[0]])\n    return sum(i * x for i, x in enumerate(b, 1))",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 0,
+        "viable": 0,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [
+          "b",
+          "i",
+          "result",
+          "s",
+          "u",
+          "x"
+        ],
+        "selected_arity": 2,
+        "changed_by_heads": true
+      }
+    },
+    {
+      "question_sha256": "c3064aca7a710f1c1651ce29dc7a9fcde039c80702f87a4d4d37eca9993d1d5b",
+      "answer": "def solve(word):\n    n = len(word)\n    link = [0] * n\n    for i in range(1, n):\n        j = link[i - 1]\n        while j and word[i] != word[j]:\n            j = link[j - 1]\n        if word[i] == word[j]:\n            j += 1\n        link[i] = j\n    if not n:\n        return 0\n    d = n - j\n    return n - link[-1] if n else 0",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 10,
+        "viable": 17,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 1,
+        "changed_by_heads": true
+      }
+    },
+    {
+      "question_sha256": "a7ab836410db25fa38ddafdceaed623602ff90c654c220fc1e58316604aed9e5",
+      "answer": "def solve(a, d):\n    n = len(a)\n    used = [False] * n\n    path = []\n    for i in range(len(a) - 1, 0, -1):\n        for j in range(i):\n            if used[i]:\n                continue\n            if path and abs(path[-1] - j) > d:\n                continue\n            used[i] = True\n            path.append(j)\n            d()\n            path.pop()\n            used += 1\n        return used\n",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 10,
+        "viable": 10,
+        "selected_edit": "binding",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true
+      }
+    },
+    {
+      "question_sha256": "52e24625d3d39286cc41a3f26c23ee899b1c24783d9db99a12f3057274039d63",
+      "answer": "def solve(n, links):\n    ordered = sorted(links, key=lambda e: e[2])\n    parent = list(range(n))\n    def root(x):\n        while x != parent[x]:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n    costs = []\n    for u, v, w in ordered:\n        a, b = root(u), root(v)\n        if a != b:\n            parent[a] = b\n            costs.append(w)\n    return costs",
+      "eos": true,
+      "diag": {
+        "generated": 16,
+        "edits": 7,
+        "viable": 12,
+        "selected_edit": "",
+        "errors": [],
+        "unresolved": [],
+        "selected_arity": 2,
+        "changed_by_heads": true
+      }
+    }
+  ]
+}

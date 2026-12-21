@@ -15,6 +15,7 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 from .concept_train import ROOT, tokenizer, tokens
+from .live_activity import pending_plan, traced
 from .neural_dialogue import Conversation, NeuralDialogue
 from .online_correction import OPTIONS
 from .timeline import symbols
@@ -78,8 +79,13 @@ class Event(BaseModel):
 
 def infer(c, text, day):
     try:
+        started = time.perf_counter_ns()
         branch = c.branch()
         result = branch.step(text, day)
+        if hasattr(c, "system"):
+            from .deliberation import explain
+
+            explain(c, branch, text, day, result, started)
         return branch, result
     finally:
         tokens.cache_clear()
@@ -165,7 +171,7 @@ def create_app(
             if growth:
                 from .growth_session import Learning
 
-                app.state.network.learning = Learning.load(topic=topic)
+                app.state.network.learning = Learning.load(language=components["language"], topic=topic)
             if facts:
                 from .reader import load_reader
 
@@ -211,17 +217,21 @@ def create_app(
     if growth:
         components.update(
             topic=topic,
-            language="n1_sprout",
+            language="n1_sprout_clues" if topic == "n1_discourse_depth" else "n1_sprout",
             cursor="n1_conflicts",
             experience="n1_plastic",
-            policy_focus="n1_exchange_form"
+            policy_focus="n1_exchange_depth"
+            if topic == "n1_discourse_depth"
+            else "n1_exchange_form"
             if topic == "n1_meaning"
             else "n1_factorial"
             if topic == "n1_redirect"
             else "n1_purpose_form"
             if topic == "n1_framing"
             else "n1_focus_dialogue",
-            branches="n1_spread" if topic in ("n1_redirect", "n1_meaning") else None,
+            branches="n1_spread"
+            if topic in ("n1_redirect", "n1_meaning", "n1_discourse_depth")
+            else None,
         )
     attach(app, authority, journal_folder or ROOT / "adapters" / "chat_reviews", components)
 
@@ -280,6 +290,7 @@ def create_app(
 
         log = Recording(app.state.journal, components)
 
+        observe = ws.query_params.get("activity") == "1"
         store = app.state.profiles
         profile = None
         start_turn = 0
@@ -315,6 +326,14 @@ def create_app(
                     log.enabled = False
                     payload["journal"] = dict(**log.status(), failed=True)
             await ws.send_json(payload)
+
+        async def activity(phase=None):
+            info = {} if not observe else {"background": background}
+            if phase:
+                if not observe:
+                    return
+                info["phase"] = phase
+            await deliver(dict(type="activity", idle=item.action == "tick", **info))
 
         inbox = asyncio.Queue(maxsize=12)
         pending = 0
@@ -497,12 +516,23 @@ def create_app(
                     if not proactive or (item.action == "exercise" and item.exercise not in exercises):
                         await deliver(dict(type="error", message="当前会话没有这个模拟任务。"))
                         continue
+                    previewed = getattr(c, "preview", None) is not None
+                    cancelled = pending_plan(c) or c.simulation is not None
                     c.simulation = DeviceEpisode(item.exercise) if item.action == "exercise" else None
                     c.latest = c.undo = None
                     c.clear_plan()
                     deadline = time.monotonic() + min(delay, 1.0) if auto and c.simulation else None
                     await deliver(
-                        dict(type="exercise", case=item.exercise, active=c.simulation is not None)
+                        dict(
+                            type="exercise",
+                            case=item.exercise,
+                            active=c.simulation is not None,
+                            **(
+                                {"plan_cancelled": cancelled, "preview_discarded": previewed}
+                                if observe
+                                else {}
+                            ),
+                        )
                     )
                     continue
                 if item.action == "auto":
@@ -518,9 +548,14 @@ def create_app(
                     try:
                         if item.action == "feedback":
                             async with app.state.lock:
+                                started = time.perf_counter_ns()
                                 candidate, output = await run_in_threadpool(
                                     c.correct, item.turn, item.intent
                                 )
+                                if proactive:
+                                    from .deliberation import explain
+
+                                    explain(c, candidate, None, day, output, started)
                             c = candidate
                             await deliver(dict(type="step", input="", day=str(day), **output))
                         else:
@@ -538,29 +573,49 @@ def create_app(
                     if item.days > (date.max - day).days:
                         await deliver(dict(type="error", message="日期超出可用范围。"))
                         continue
+                    previewed = getattr(c, "preview", None) is not None
+                    cancelled = pending_plan(c)
                     day += timedelta(days=item.days)
                     if proactive:
                         c.clear_plan(new_day=True)
                     c.latest = c.undo = None
                     deadline = None
-                    await deliver(dict(type="day", day=str(day), days=item.days))
+                    await deliver(
+                        dict(
+                            type="day",
+                            day=str(day),
+                            days=item.days,
+                            **(
+                                {"plan_cancelled": cancelled, "preview_discarded": previewed}
+                                if observe
+                                else {}
+                            ),
+                        )
+                    )
                     continue
                 if item.action == "tick" and c.turn <= start_turn and not getattr(c, "simulation", None):
                     deadline = None
                     await deliver(dict(type="error", message="先说一句话，再观察空闲动作。"))
                     continue
-                if date.today() > day:
+                old_preview = getattr(c, "preview", None)
+                planned = pending_plan(c)
+                crossed_day = date.today() > day
+                if crossed_day:
                     day = date.today()
                     if proactive:
                         c.clear_plan(new_day=True)
                     c.latest = c.undo = None
                 snapshot = pending
-                await deliver(dict(type="activity", idle=item.action == "tick"))
+                await activity()
                 try:
                     async with app.state.lock:
                         if background and (snapshot != pending or not inbox.empty()):
+                            await activity("cancelled")
                             continue
-                        branch, output = await run_in_threadpool(infer, c, item.text or None, day)
+                        if observe:
+                            branch, output = await traced(infer, c, item.text or None, day, activity)
+                        else:
+                            branch, output = await run_in_threadpool(infer, c, item.text or None, day)
                 except (ValueError, OverflowError):
                     deadline = None
                     await deliver(
@@ -569,7 +624,25 @@ def create_app(
                     continue
                 # An external action arriving during a background read invalidates the speculative snapshot.
                 if background and (snapshot != pending or not inbox.empty()):
+                    await activity("cancelled")
                     continue
+                if observe:
+                    cancelled = planned and (
+                        crossed_day
+                        or (
+                            bool(item.text)
+                            and not pending_plan(branch)
+                            and not output.get("resumed")
+                            and not output.get("voluntary")
+                        )
+                    )
+                    output.update(
+                        background=background,
+                        plan_cancelled=cancelled,
+                        preview_discarded=old_preview is not None
+                        and old_preview is not getattr(branch, "preview", None)
+                        and not output.get("used_preview"),
+                    )
                 c = branch
                 await deliver(dict(type="step", input=item.text, day=str(day), **output))
                 deadline = next_tick(output) if auto and (c.turn or output.get("pending_work")) else None
@@ -643,7 +716,14 @@ if __name__ == "__main__":
     parser.add_argument("--profiles", action="store_true")
     parser.add_argument(
         "--topic",
-        choices=("n1_predicate", "n1_preference", "n1_framing", "n1_redirect", "n1_meaning"),
+        choices=(
+            "n1_predicate",
+            "n1_preference",
+            "n1_framing",
+            "n1_redirect",
+            "n1_meaning",
+            "n1_discourse_depth",
+        ),
         default="n1_predicate",
     )
     parser.add_argument(
