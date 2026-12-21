@@ -76,6 +76,6 @@ python -m pytest tests/test_galaxy_plugin.py tests/test_l4_gate.py tests/test_ph
 node --test tests/test_dsh_plugin.mjs
 ```
 - `--selftest`：ALL PASSED（12 组，含 L4 门控/默契贴片/手机排队→take→held ingress）。
-- 插件测试：79 passed；L4：5 passed；手机门控：6 passed；能力细节：6 passed；架构：5 passed（合计 101；全仓 **349 passed, 2 skipped, 1191 subtests passed**，见 `GALAXY_PLUGIN_ACCEPTANCE.md` §2）。
+- 插件测试：79 passed；L4：5 passed；手机门控：6 passed；能力细节：6 passed；架构：5 passed（合计 101；全仓 **409 passed, 2 skipped, 1622 subtests passed**，见 `GALAXY_PLUGIN_ACCEPTANCE.md` §2；包内只含本插件测试，解压后 101 passed）。
 - DSH：22 passed（20 工具，含 `galaxy_phone_inbox`；tacit 小改后以队友最终报告/测试为准）。
 - 真实模型/真实网页：见 `GALAXY_PLUGIN_ACCEPTANCE.md` §6（10 轮 + 5 轮网页 + 手机门控 5 轮 + 默契交互 T1–T3）。

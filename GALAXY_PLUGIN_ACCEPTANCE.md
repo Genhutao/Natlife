@@ -28,12 +28,12 @@
 | 手机门控专项 | `python -m pytest tests/test_phone_gate.py -q` | **6 passed**（排队不触发/未拿手机提示词不泄露/take 送达/put 重新排队/held ingress/phone_reply 路由/auto_outbox 去重/direct generic/noticed+look） |
 | 能力细节专项 | `python -m pytest tests/test_capability_details.py -q` | **6 passed**（反馈列表 join/隔离开关/Outbox 死信/预留开关/角色门控/look 观察） |
 | 架构专项 | `python -m pytest tests/test_architecture.py -q` | **5 passed**（慢模型不阻塞读接口/并发 chat 重叠/空 JSON 容器/裁剪元数据/预测分支/安全头+413） |
-| 全仓回归 | `python -m pytest tests -q --disable-warnings` | **349 passed, 2 skipped, 1191 subtests passed**（101.51s；含旧路径、插件、其他并行工作未提交测试；无失败） |
+| 全仓回归 | `python -m pytest tests -q --disable-warnings` | **409 passed, 2 skipped, 1622 subtests passed**（102.14s；含旧路径、插件、其他并行工作未提交测试；无失败） |
 | DSH 插件 mock | `node --test tests/test_dsh_plugin.mjs` | **22 passed, 0 failed**（02:29 版；本轮 tacit 小改后以队友最终报告为准，见 §5）；`node --check` 通过 |
 | Web 面板（Playwright headless Chromium） | 见 §3 | 12 导航项、L4 卡/对话回执/事件抽屉/世界动作/聊天/9 组人格/手机卡/响应式 1280×800/390 移动端均通过；0 页面错误、0 console error |
 | DSH 实装/实跑 | 见 §4 | 已安装 applied；autoStart 成功；pre-step/observe 实跑；20 工具；面板视觉因 Web 鉴权未能截图（见 §7） |
 
-> 说明：`tests/` 中另有并行工作（其他 agent）的未提交测试/代码；全仓 349 passed 为当前工作区实际结果。本次只提交本任务文件（见 §8）。
+> 说明：`tests/` 中另有并行工作（其他 agent）的未提交测试/代码；全仓 409 passed 为当前工作区实际结果（本插件相关 101 项；包内只含本插件测试，解压后实测 101 passed）。本次只提交本任务文件（见 §9）。
 
 ## 3. Web 面板验证
 
@@ -180,7 +180,23 @@
 - 本 DSH 会话沙箱禁止原生进程写工作区外（`%TEMP%`/`~/.galaxy-person` 报 Access denied）；测试/联调 home 放工作区（`.tmp/`、`tests/.tmp/`、`.galaxy-person`）；普通桌面环境默认 `~/.galaxy-person` 可用，不可写时代码自动回退 `<cwd>/.galaxy-person`。
 - 不宣称意识/主观体验/官方 R1；不训练主模型权重；不做激素/生理仿真；不新增通用安全/拒绝/许可门禁；长期角色/关系写人格需确认（core）并可审计/回滚；角色剧情动作仅模拟；敏感信息不入记忆；密钥只走 env/本机 config，不入库、不提交。
 
-## 8. 变更/提交范围
+## 8. 分发包（zip 插件包）
+
+由 `python galaxy_plugin/scripts/package_zip.py` 生成到 `dist/`（可复现；固定 zip 时间戳；不含 key/用户数据/构建中间产物）：
+
+| 包 | 内容 | 大小 | 校验 |
+|---|---|---|---|
+| `dist/galaxy-person-plugin-1.0.0.zip` | 完整包：独立 C++ Hub（exe+源码+Web+文档/截图）+ `dsh-galaxy-person/`（含随包 exe 与 `bin/web`）+ `tests/`（101 pytest + 22 DSH）+ 验收/审计/计划文档 | ~14.2 MiB | `dist/SHA256SUMS.txt` + 包内 `SHA256SUMS.txt` |
+| `dist/dsh-galaxy-person-1.0.0.zip` | DSH 插件包：`dsh-galaxy-person/`（20 工具+面板+随包后端+`bin/web`）+ `galaxy_plugin/API.md` + `tests/test_dsh_plugin.mjs` + `INSTALL.md` | ~1.8 MiB | 同上 |
+| `dist/galaxy-person-hub-1.0.0-win64.zip` | 独立运行包：`galaxy_person.exe` + `web/index.html` + `API.md` + 架构/概念/验收文档 + `INSTALL.md` | ~1.7 MiB | 同上 |
+
+**解压后实测**（`.tmp/pkg_verify`，独立解压目录）：
+- 完整包：`--selftest` ALL PASSED；`pytest tests -q` **101 passed**；`node --test tests/test_dsh_plugin.mjs` **22 passed**；包内 `SHA256SUMS` 86 项全部一致。
+- DSH 插件包：`node --check` 通过；`node --test tests/test_dsh_plugin.mjs` **22 passed**；随包 exe `--selftest` ALL PASSED；`bin/web/index.html` 含手机/默契贴片标记；包内 SHA 14 项一致。
+- 独立运行包：`--selftest` ALL PASSED；启动后 `/health` ok、`/` 返回含手机/默契贴片标记的 UI、`/api/phone` 正常、外部 QQ ingress 在未拿手机时 `queued:true, reply:""`；包内 SHA 7 项一致。
+- 三个 zip `testzip()` 无损坏、无 `..`/绝对路径/`.tmp`/`.galaxy-person`/`.sqlite3`、无真实 API key 字样（含 `sk-` 开头的密钥串）；`dist/SHA256SUMS.txt` 与 zip 实际 SHA 一致。
+
+## 9. 变更/提交范围
 
 本任务新增/修改：`galaxy_plugin/**`（含 `src/phone.cpp`、`docs/INTERNAL_ARCHITECTURE.md`）、`dsh-galaxy-person/**`、`tests/galaxy_test_servers.py`、`tests/test_galaxy_plugin.py`、`tests/test_l4_gate.py`、`tests/test_phone_gate.py`、`tests/test_capability_details.py`、`tests/test_architecture.py`、`tests/test_dsh_plugin.mjs`、`GALAXY_PLUGIN_ACCEPTANCE.md`、`GALAXY_PLUGIN_CAPABILITY_AUDIT.md`、`.gitignore`、`UNIFIED_PERSON_ARCHITECTURE_PLAN.md`（v1.4 说明）。未提交/未改动其他并行工作文件（`natlife/` 等未提交改动保持原样）。
 

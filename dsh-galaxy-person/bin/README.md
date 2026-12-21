@@ -6,6 +6,9 @@ This directory ships the rebuilt Galaxy Person Hub binary for zero-config auto-s
   concept-map endpoints, the L4 memory-gate / overthinking-circuit endpoints, L4 tacit
   默契交互 fields (`l4.tacit` / `core.jue.tacit`) and the phone-gated external-message endpoints:
   `/api/phone`, `/api/ingress/{platform}`, phone actions)
+- Standalone Web UI: `bin/web/index.html` (bundled copy of `galaxy_plugin/web/index.html`; the
+  backend serves it at `http://127.0.0.1:18083/` even when the DSH bundle is installed in an
+  isolated profile directory without the repo's `galaxy_plugin/` source tree).
 
 Auto-start checks `bin/galaxy_person.exe` before the repository build directories, so a
 profile-installed copy of this bundle still finds a runnable Hub. Linux/macOS builds can place
