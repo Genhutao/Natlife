@@ -1,0 +1,162 @@
+{
+  "scope": "Structural match within the original demonstration stream. Separate groups by normalized program hash. No execution, reference challenge loading, or hidden test feedback.",
+  "training": "29546d76c36df3632919d5dcb4c09f3282c3aa99c290033433b4ae46c9eb4a94",
+  "calibration": "1759aa40c176ef210564456324fd8fb29f4e1769fc5b1989206b714085132f35",
+  "assessment": "59ba44616a6c52eeed295802fec8fdf0e9782b1de99618ec848ddb4f733016ea",
+  "train_programs": 1345,
+  "distinct_training_structures": 1342,
+  "calibration_programs": 52,
+  "assessment_programs": 87,
+  "tree": {
+    "programs": 826,
+    "questions": 3306,
+    "layouts": 74,
+    "output_channels": 938,
+    "shared": 352,
+    "coefficients": 3842048,
+    "distinct_choices": 188,
+    "max_choices": 4
+  },
+  "alignment": {
+    "rows": 1342,
+    "questions": 5305,
+    "participating": 949,
+    "grammars": 44,
+    "coefficients": 884235,
+    "axes": 190,
+    "choices": 562,
+    "possible": 7180
+  },
+  "gates": {
+    "tree": 0.4282962679862976,
+    "alignment": 0.1642044633626938
+  },
+  "validation": {
+    "tree": {
+      "prompts": 206,
+      "programs": 52,
+      "valid": 206,
+      "structural": 85,
+      "accepted": 3,
+      "correct": 3,
+      "false_accepts": 0
+    },
+    "alignment": {
+      "prompts": 206,
+      "programs": 52,
+      "valid": 162,
+      "structural": 135,
+      "accepted": 144,
+      "correct": 132,
+      "false_accepts": 12
+    }
+  },
+  "evaluation": {
+    "original": {
+      "tree": {
+        "prompts": 343,
+        "programs": 87,
+        "valid": 343,
+        "structural": 127,
+        "accepted": 6,
+        "correct": 6,
+        "false_accepts": 0
+      },
+      "alignment": {
+        "prompts": 343,
+        "programs": 87,
+        "valid": 264,
+        "structural": 206,
+        "accepted": 221,
+        "correct": 195,
+        "false_accepts": 26
+      }
+    },
+    "renamed": {
+      "tree": {
+        "prompts": 343,
+        "programs": 87,
+        "valid": 343,
+        "structural": 125,
+        "accepted": 6,
+        "correct": 6,
+        "false_accepts": 0,
+        "different": 5,
+        "robust_exact": 125
+      },
+      "alignment": {
+        "prompts": 343,
+        "programs": 87,
+        "valid": 251,
+        "structural": 187,
+        "accepted": 192,
+        "correct": 165,
+        "false_accepts": 27,
+        "different": 35,
+        "robust_exact": 187
+      }
+    },
+    "counterfactual": {
+      "tree": {
+        "prompts": 343,
+        "programs": 87,
+        "valid": 343,
+        "structural": 0,
+        "accepted": 9,
+        "correct": 0,
+        "false_accepts": 9
+      },
+      "alignment": {
+        "prompts": 343,
+        "programs": 87,
+        "valid": 264,
+        "structural": 0,
+        "accepted": 227,
+        "correct": 0,
+        "false_accepts": 227
+      }
+    },
+    "no_shared": {
+      "tree": {
+        "prompts": 343,
+        "programs": 87,
+        "valid": 343,
+        "structural": 121,
+        "accepted": 5,
+        "correct": 5,
+        "false_accepts": 0,
+        "different": 22,
+        "robust_exact": 121
+      }
+    },
+    "change_first": {
+      "tree": {
+        "prompts": 343,
+        "programs": 87,
+        "valid": 343,
+        "structural": 9,
+        "accepted": 6,
+        "correct": 0,
+        "false_accepts": 6,
+        "different": 343,
+        "robust_exact": 0
+      }
+    }
+  },
+  "files": {
+    "compositional_stage.py": "79af3744eae53597271d095da0b82254b7c5abc6a9a519f1b384e5ee5cf45513",
+    "compositional_stage_tree.py": "40db598f37c5e1cf93516e85d15449f15f173d418a3537424784fd0aed5ee469",
+    "compositional_stage_fit.py": "0b48cc709e1fd18b0b43408c3e857e54dc6bc6863cb3c6b1f935fa0253205261",
+    "compositional_junction.py": "07c149526c802183c25f8a5791549c89c9487bda29423bf2a8c074cebfa8ee85",
+    "compositional_junction_run.py": "9aaa4fb8f249875b4c774bcbf8b97b0b1aa71a353d7acff5d09255f4fa116102",
+    "induction_train.py": "76b7f0f15a58c81a56515a22dd5e5335163441deb352add075fb345f512de469",
+    "induction_codec.py": "1ffbfa92e6715f1d69ad10561bce3ebc33e44efed85a4670c30e4c3c6a781f24",
+    "induction_sections.py": "84b09d255f28d4bb89be7989709744c9b2070a397b0f81e3460fff723b5f75c9",
+    "induction_probe.py": "49c549962ddad8236ae93c83af1edfebe128ff91793e87b744b9e923c147fb91",
+    "program_model.py": "6a64dff68c9d8b89b1805b37b474c924ed18af3f1ae4bddd60c52bace91e8c06",
+    "program_provenance.py": "b7240c9a91fe2b77335bb77d9c08b6321ded416f01d1fc436469faf959a3ff65",
+    "construct_projection.py": "967ea24ee6cc2e822df897013fe2b2d509dace3c0f11f38995ce1eb13c6030e3",
+    "construct_structure.py": "5186c0fe02e3082816eda731e26ff8f1d6b93bbb747a5ee046784b9cb6fe3e7b"
+  },
+  "checkpoint": "65ed7fc89dbf1a0ba70e12fddf3db1602bb5e272f99def771ffe6aad72a8de48"
+}

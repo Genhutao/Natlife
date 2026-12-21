@@ -1,0 +1,364 @@
+{
+  "protocol": "Each branch is a frozen model. Whole-problem counts include training matches only in the raw column. Independent figures retain all denominators. Passing finite examples does not demonstrate complexity or unrestricted correctness.",
+  "caveat": "Versions share the same evaluation suites. Never pool successes or treat later runs as fresh unseen suites. Exact counterfactual matches concern greedy positional code on historical demonstrations, not hard-task correctness.",
+  "source": "68a5018d99c08c041d5e240e4d2e03980e01a761f523d73bc345d6b498815a44",
+  "archives": {
+    "construct_blend": "86350cc2d3639f83f993df9c54f2adc06d5a20ab32bf6e2a12e0c3ad2a56d40d",
+    "construct_audit": "a330dc0acb6b251fe6235e269d8d1f1f95ac5b411ebed355a1d99d1ff090e737",
+    "induction_sealed": "dfbd6777bd462719b203ffdab6f3b02db8df61ece37083c5961c5901ad0f8533",
+    "induction_evaluation": "972232677f2248e3dd87ee323e8e8410798b113b7b8cec8c18f4c08b399755b1",
+    "induction_section_sealed": "9902bf95041bfca7dabcd3587fdd4c276c94a0c763c82f16a30c629fbbf23551",
+    "induction_section_evaluation": "d380c5e338ed52f98385483cdb0f5b109d3d06377bcfc5762eb9e04ec6d76b8d",
+    "induction_dual_sealed": "ca9b2b99907cf613822294876daece909217742318ffad11f543f05a148faeec",
+    "induction_dual_evaluation": "ff3f6d0a4caaf9d3535acd37fcc53daa42d3e3460ef39fe151faea0a9fa49b58",
+    "induction_counterfactual": "1341a3a195308060e36f2a997a8bd7bdf5fdd757a2fb834f7f9c8ebce15e473a",
+    "induction_writer": "379c9744ba9057684966b094bb6dbd4c9c9a727220de9de2d341eb2cb2e2eedb",
+    "induction_transfer": "aee94afc76f312072a399c7bce48531eb4a3621cfe620187e7668eafe0f48a41",
+    "induction_mixture": "45006cfe8fa225cc7e20e833d2d86930a1bd8f2d5fb555408f820a4aa15b38c4"
+  },
+  "studies": {
+    "construct_blend": {
+      "challenge": {
+        "questions": 20,
+        "samples": 1373,
+        "status": {
+          "wrong": 9,
+          "runtime": 9,
+          "timeout": 2
+        },
+        "passed": 0,
+        "samples_passed": 57,
+        "exact_training_program": 5,
+        "structural_training_match": 5,
+        "exact_training_program_passes": 0,
+        "no_overlap_programs": 15,
+        "no_overlap_samples_passed": 50,
+        "independent_pass_upper_bound": 0
+      },
+      "pairs": {
+        "questions": 48,
+        "samples": 576,
+        "status": {
+          "small_cases_passed": 41,
+          "wrong": 7
+        },
+        "passed": 41,
+        "samples_passed": 526,
+        "exact_training_program": 5,
+        "structural_training_match": 5,
+        "exact_training_program_passes": 0,
+        "no_overlap_programs": 43,
+        "no_overlap_samples_passed": 503,
+        "independent_pass_upper_bound": 41
+      }
+    },
+    "standalone": {
+      "challenge": {
+        "questions": 20,
+        "samples": 1373,
+        "status": {
+          "wrong": 15,
+          "runtime": 5
+        },
+        "passed": 0,
+        "samples_passed": 118,
+        "exact_training_program": 9,
+        "structural_training_match": 16,
+        "exact_training_program_passes": 0,
+        "no_overlap_programs": 4,
+        "no_overlap_samples_passed": 0,
+        "independent_pass_upper_bound": 0
+      },
+      "pairs": {
+        "questions": 48,
+        "samples": 576,
+        "status": {
+          "small_cases_passed": 36,
+          "wrong": 12
+        },
+        "passed": 36,
+        "samples_passed": 472,
+        "exact_training_program": 11,
+        "structural_training_match": 11,
+        "exact_training_program_passes": 0,
+        "no_overlap_programs": 37,
+        "no_overlap_samples_passed": 440,
+        "independent_pass_upper_bound": 36
+      }
+    },
+    "combined": {
+      "challenge": {
+        "questions": 20,
+        "samples": 1373,
+        "status": {
+          "wrong": 14,
+          "runtime": 6
+        },
+        "passed": 0,
+        "samples_passed": 119,
+        "exact_training_program": 10,
+        "structural_training_match": 17,
+        "exact_training_program_passes": 0,
+        "no_overlap_programs": 3,
+        "no_overlap_samples_passed": 0,
+        "independent_pass_upper_bound": 0
+      },
+      "pairs": {
+        "questions": 48,
+        "samples": 576,
+        "status": {
+          "small_cases_passed": 36,
+          "wrong": 12
+        },
+        "passed": 36,
+        "samples_passed": 472,
+        "exact_training_program": 11,
+        "structural_training_match": 11,
+        "exact_training_program_passes": 0,
+        "no_overlap_programs": 37,
+        "no_overlap_samples_passed": 440,
+        "independent_pass_upper_bound": 36
+      }
+    },
+    "sections": {
+      "challenge": {
+        "questions": 20,
+        "samples": 1373,
+        "status": {
+          "runtime": 9,
+          "wrong": 11
+        },
+        "passed": 0,
+        "samples_passed": 91,
+        "exact_training_program": 6,
+        "structural_training_match": 8,
+        "exact_training_program_passes": 0,
+        "no_overlap_programs": 12,
+        "no_overlap_samples_passed": 45,
+        "independent_pass_upper_bound": 0
+      },
+      "pairs": {
+        "questions": 48,
+        "samples": 576,
+        "status": {
+          "wrong": 20,
+          "small_cases_passed": 26,
+          "runtime": 2
+        },
+        "passed": 26,
+        "samples_passed": 422,
+        "exact_training_program": 8,
+        "structural_training_match": 8,
+        "exact_training_program_passes": 0,
+        "no_overlap_programs": 40,
+        "no_overlap_samples_passed": 378,
+        "independent_pass_upper_bound": 26
+      }
+    },
+    "transfer": {
+      "challenge": {
+        "questions": 20,
+        "samples": 1373,
+        "status": {
+          "runtime": 6,
+          "wrong": 12,
+          "timeout": 1,
+          "small_cases_passed": 1
+        },
+        "passed": 1,
+        "samples_passed": 178,
+        "exact_training_program": 10,
+        "structural_training_match": 18,
+        "exact_training_program_passes": 1,
+        "no_overlap_programs": 2,
+        "no_overlap_samples_passed": 1,
+        "independent_pass_upper_bound": 0
+      },
+      "pairs": {
+        "questions": 48,
+        "samples": 576,
+        "status": {
+          "small_cases_passed": 33,
+          "wrong": 15
+        },
+        "passed": 33,
+        "samples_passed": 447,
+        "exact_training_program": 11,
+        "structural_training_match": 11,
+        "exact_training_program_passes": 0,
+        "no_overlap_programs": 37,
+        "no_overlap_samples_passed": 426,
+        "independent_pass_upper_bound": 33
+      }
+    },
+    "mixture": {
+      "challenge": {
+        "questions": 20,
+        "samples": 1373,
+        "status": {
+          "runtime": 6,
+          "wrong": 11,
+          "syntax": 1,
+          "timeout": 1,
+          "small_cases_passed": 1
+        },
+        "passed": 1,
+        "samples_passed": 189,
+        "exact_training_program": 9,
+        "structural_training_match": 18,
+        "exact_training_program_passes": 1,
+        "no_overlap_programs": 2,
+        "no_overlap_samples_passed": 1,
+        "independent_pass_upper_bound": 0
+      },
+      "pairs": {
+        "questions": 48,
+        "samples": 576,
+        "status": {
+          "small_cases_passed": 35,
+          "wrong": 13
+        },
+        "passed": 35,
+        "samples_passed": 468,
+        "exact_training_program": 10,
+        "structural_training_match": 10,
+        "exact_training_program_passes": 0,
+        "no_overlap_programs": 38,
+        "no_overlap_samples_passed": 444,
+        "independent_pass_upper_bound": 35
+      }
+    }
+  },
+  "historical_probe": {
+    "before_calibration": {
+      "questions": 549,
+      "programs": 139,
+      "renamed": 549,
+      "canonical_input_unchanged": 523,
+      "versions": {
+        "teacher": {
+          "original": {
+            "total": 549,
+            "exact": 418,
+            "structural": 418,
+            "valid": 538,
+            "arity": 536
+          },
+          "aliases": {
+            "total": 549,
+            "exact": 65,
+            "structural": 65,
+            "valid": 332,
+            "arity": 216
+          },
+          "identical": 90,
+          "robust_exact": 65
+        },
+        "transfer": {
+          "original": {
+            "total": 549,
+            "exact": 411,
+            "structural": 411,
+            "valid": 542,
+            "arity": 532
+          },
+          "aliases": {
+            "total": 549,
+            "exact": 394,
+            "structural": 394,
+            "valid": 531,
+            "arity": 514
+          },
+          "identical": 524,
+          "robust_exact": 394
+        }
+      }
+    },
+    "excluded_from_calibration": {
+      "questions": 152,
+      "programs": 38,
+      "renamed": 152,
+      "canonical_input_unchanged": 145,
+      "versions": {
+        "teacher": {
+          "original": {
+            "total": 152,
+            "exact": 123,
+            "structural": 123,
+            "valid": 148,
+            "arity": 148
+          },
+          "aliases": {
+            "total": 152,
+            "exact": 32,
+            "structural": 32,
+            "valid": 100,
+            "arity": 70
+          },
+          "identical": 37,
+          "robust_exact": 32,
+          "swapped": {
+            "total": 152,
+            "exact": 0,
+            "structural": 0,
+            "valid": 149,
+            "arity": 149
+          },
+          "changed_on_swap": 152
+        },
+        "transfer": {
+          "original": {
+            "total": 152,
+            "exact": 122,
+            "structural": 122,
+            "valid": 152,
+            "arity": 149
+          },
+          "aliases": {
+            "total": 152,
+            "exact": 117,
+            "structural": 117,
+            "valid": 149,
+            "arity": 146
+          },
+          "identical": 146,
+          "robust_exact": 117,
+          "swapped": {
+            "total": 152,
+            "exact": 0,
+            "structural": 0,
+            "valid": 152,
+            "arity": 149
+          },
+          "changed_on_swap": 152
+        },
+        "mixture": {
+          "original": {
+            "total": 152,
+            "exact": 123,
+            "structural": 123,
+            "valid": 149,
+            "arity": 149
+          },
+          "aliases": {
+            "total": 152,
+            "exact": 116,
+            "structural": 116,
+            "valid": 148,
+            "arity": 147
+          },
+          "identical": 138,
+          "robust_exact": 116,
+          "swapped": {
+            "total": 152,
+            "exact": 0,
+            "structural": 0,
+            "valid": 149,
+            "arity": 149
+          },
+          "changed_on_swap": 152
+        }
+      }
+    }
+  }
+}

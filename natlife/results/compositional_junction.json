@@ -1,0 +1,152 @@
+{
+  "protocol": "One sealed submission per task and branch. The two fixed suites are development regressions. No pooling or asymptotic claim.",
+  "checkpoint": "d9f6aafbac5814d2b7ac969a2db70266571715c27df0ea35e5b33a2b41169f51",
+  "baseline": "516a347f4a4b5b5516960121292a81af27a4c45fcf0a98b3f10a82bb2282164b",
+  "seal": "9f797a12d5bea4627016dd39dde72c887d8f7251eba0fbb064ffc57c40055106",
+  "trained": {
+    "training": "29546d76c36df3632919d5dcb4c09f3282c3aa99c290033433b4ae46c9eb4a94",
+    "calibration": "c09ebbc76e4d870057523ba4f848f33c60ea71e9f9cae2d32bdb3911af6f7ecb",
+    "programs": 1345,
+    "calibration_programs": 139,
+    "support": 3,
+    "paired": 141,
+    "texts": 441,
+    "producers": 22,
+    "consumers": 15,
+    "coefficients": 269693,
+    "diagnostic": {
+      "prompts": 549,
+      "reachable": 45,
+      "joint": 45,
+      "accepted": 43,
+      "accepted_correct": 43,
+      "false_accepts": 0,
+      "gate": 0.28657722473144537
+    },
+    "files": {
+      "compositional_junction.py": "07c149526c802183c25f8a5791549c89c9487bda29423bf2a8c074cebfa8ee85",
+      "compositional_junction_run.py": "9aaa4fb8f249875b4c774bcbf8b97b0b1aa71a353d7acff5d09255f4fa116102",
+      "construct_projection.py": "967ea24ee6cc2e822df897013fe2b2d509dace3c0f11f38995ce1eb13c6030e3",
+      "construct_decode.py": "4f07b7250441b990674d43e5e685e1eff831008c589e2bbf804b38e68f462527",
+      "construct_structure.py": "5186c0fe02e3082816eda731e26ff8f1d6b93bbb747a5ee046784b9cb6fe3e7b",
+      "construct_eval.py": "087214b1a1363a45d8c79deabf2577953063a6ec8d7a6439acdcdc5415139b51",
+      "induction_train.py": "76b7f0f15a58c81a56515a22dd5e5335163441deb352add075fb345f512de469",
+      "induction_eval.py": "6c1274cf5a215a1c471ce0706f99fbaf85b86b30204a1170a59ffcb2299e133d",
+      "induction_codec.py": "1ffbfa92e6715f1d69ad10561bce3ebc33e44efed85a4670c30e4c3c6a781f24",
+      "program_provenance.py": "b7240c9a91fe2b77335bb77d9c08b6321ded416f01d1fc436469faf959a3ff65",
+      "wasm_judge.py": "ac77662425622248edf19c78a14b4491aab7bddf50a93a1fbfe6c3bcf65afcef"
+    }
+  },
+  "branches": {
+    "duplex": {
+      "challenge": {
+        "questions": 20,
+        "samples": 1373,
+        "status": {
+          "wrong": 3,
+          "runtime": 14,
+          "syntax": 3
+        },
+        "passed": 0,
+        "samples_passed": 26,
+        "exact_training_program": 3,
+        "structural_training_match": 3,
+        "exact_training_program_passes": 0,
+        "no_overlap_programs": 17,
+        "no_overlap_samples_passed": 20,
+        "independent_pass_upper_bound": 0,
+        "branches": {
+          "duplex": 20
+        },
+        "question_overlap": 0,
+        "independent_new_shape": 0
+      },
+      "pairs": {
+        "questions": 48,
+        "samples": 576,
+        "status": {
+          "small_cases_passed": 26,
+          "wrong": 20,
+          "runtime": 2
+        },
+        "passed": 26,
+        "samples_passed": 381,
+        "exact_training_program": 14,
+        "structural_training_match": 14,
+        "exact_training_program_passes": 0,
+        "no_overlap_programs": 34,
+        "no_overlap_samples_passed": 350,
+        "independent_pass_upper_bound": 26,
+        "branches": {
+          "duplex": 48
+        },
+        "question_overlap": 0,
+        "independent_new_shape": 26
+      }
+    },
+    "junction": {
+      "challenge": {
+        "questions": 20,
+        "samples": 1373,
+        "status": {
+          "wrong": 3,
+          "runtime": 14,
+          "syntax": 3
+        },
+        "passed": 0,
+        "samples_passed": 26,
+        "exact_training_program": 3,
+        "structural_training_match": 3,
+        "exact_training_program_passes": 0,
+        "no_overlap_programs": 17,
+        "no_overlap_samples_passed": 20,
+        "independent_pass_upper_bound": 0,
+        "branches": {
+          "duplex": 20
+        },
+        "question_overlap": 0,
+        "independent_new_shape": 0
+      },
+      "pairs": {
+        "questions": 48,
+        "samples": 576,
+        "status": {
+          "small_cases_passed": 47,
+          "wrong": 1
+        },
+        "passed": 47,
+        "samples_passed": 571,
+        "exact_training_program": 1,
+        "structural_training_match": 1,
+        "exact_training_program_passes": 0,
+        "no_overlap_programs": 47,
+        "no_overlap_samples_passed": 564,
+        "independent_pass_upper_bound": 47,
+        "branches": {
+          "junction": 46,
+          "duplex": 2
+        },
+        "question_overlap": 0,
+        "independent_new_shape": 47
+      }
+    }
+  },
+  "judge": "Pyodide 0.27.7",
+  "attempts": 1,
+  "complexity_checked": false,
+  "change": {
+    "challenge": {
+      "different": 0,
+      "won": 0,
+      "lost": 0,
+      "delta_samples": 0
+    },
+    "pairs": {
+      "different": 46,
+      "won": 21,
+      "lost": 0,
+      "delta_samples": 190
+    }
+  },
+  "evidence": "a498902c8c9ee409536af6c4c8a4894622b0ea3277c81294937f40a663ccef11"
+}
