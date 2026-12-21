@@ -36,6 +36,8 @@ class Finding:
     sources: tuple[int, ...]
     confidence: float
     spans: tuple[float, ...]
+    bridge: int | None = None
+    weight: float = 0.0
 
     def score(self):
         return min([self.confidence, *self.spans])
@@ -101,4 +103,13 @@ class Book:
             words.append(value)
             sources.append(notes[i].turn)
             rating.append(float(p * score))
-        return Finding(kind, tuple(words), tuple(sources), float(conf), tuple(rating))
+        bridge = None
+        weight = 0.0
+        if words and hasattr(pred, "bridge") and ablate not in ("concept", "association", "bridge"):
+            # We expose the strongest *candidate* intermediate row, not a verified proof.
+            heat = pred.bridge[0].softmax(-1).reshape(len(notes), -1).sum(-1)
+            peak, slot = heat.max(0)
+            if notes[int(slot)].turn not in sources:
+                bridge = notes[int(slot)].turn
+                weight = float(peak)
+        return Finding(kind, tuple(words), tuple(sources), float(conf), tuple(rating), bridge, weight)

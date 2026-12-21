@@ -12,9 +12,9 @@ import torch
 from .concept_train import ROOT
 from .continual import digest
 from .fact_exercises import sample
-from .fact_model import load_facts
 from .fact_session import Book
 from .fact_train import batch, draw, metrics
+from .reader import load_reader
 
 
 def stress(model, rows, seed):
@@ -63,7 +63,7 @@ def stress(model, rows, seed):
 def audit(name, seed=2651):
     torch.set_num_threads(2)
     rng = Random(seed)
-    model = load_facts(name)
+    model = load_reader(name)
     report = dict(seed=seed, sha256=digest(ROOT / "adapters" / (name + ".pt")), results={})
     for heldout in (False, True):
         rows = [sample(rng, heldout) for _ in range(2350)]
@@ -74,7 +74,7 @@ def audit(name, seed=2651):
             label = ("heldout" if heldout else "in_domain") + ("_" + ablation if ablation else "")
             report["results"][label] = count
             print(label, count, flush=True)
-    if name == "n1_cues":
+    if name in ("n1_cues", "n1_reading", "n1_paths", "n1_trails"):
         from . import social_exercises
 
         social_rng = Random()
@@ -109,12 +109,12 @@ def gpu(name, seed=71315):
 
     torch.set_num_threads(1)
     rng = Random(seed)
-    cpu = load_facts(name)
+    cpu = load_reader(name)
     device = dml.device()
     results = []
     with warnings.catch_warnings():
         warnings.filterwarnings("error", message=".*will fall back to run on the CPU.*")
-        accelerator = load_facts(name).to(device)
+        accelerator = load_reader(name).to(device)
         if any(p.device != device for p in accelerator.parameters()):
             raise RuntimeError("parameter not on DirectML")
         for n in (1, 4, 8, 16, 32):
@@ -145,9 +145,17 @@ def gpu(name, seed=71315):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--name", choices=("n1_facts", "n1_facts_pilot", "n1_cues"), default="n1_facts")
+    ap.add_argument(
+        "--name",
+        choices=("n1_facts", "n1_facts_pilot", "n1_cues", "n1_reading", "n1_paths", "n1_trails"),
+        default="n1_facts",
+    )
     ap.add_argument("--gpu", action="store_true")
     args = ap.parse_args()
+    if not args.name.endswith("pilot"):
+        meta = json.loads((ROOT / "results" / f"train_{args.name}.json").read_text(encoding="utf8"))
+        if digest(ROOT / "adapters" / f"{args.name}.pt") != meta["sha256"]:
+            raise ValueError("incomplete training")
     data = gpu(args.name) if args.gpu else audit(args.name)
     path = (
         ROOT

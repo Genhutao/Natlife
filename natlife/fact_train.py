@@ -94,20 +94,40 @@ def train(steps=10800, batch_size=24, threads=3, seed=34619, resume=False, name=
     torch.set_num_threads(threads)
     torch.manual_seed(seed)
     rng = Random(seed)
-    transferring = name == "n1_cues"
+    path_data = name in ("n1_trails", "n1_paths")
+    natural = name == "n1_reading" or path_data
+    if path_data:
+        from .trail_data import task
+        from .trail_model import Trails, path_loss
+    transferring = name == "n1_cues" or natural
+    parent_name = "n1_cues" if natural else "n1_facts"
+    if natural:
+        from .reading_data import FILES, corpus, reading, revisions
+
+        evidence, total = corpus("train")
     if transferring:
         from .fact_model import load_facts
         from .fact_variation import varied
 
-        parent = ROOT / "adapters" / "n1_facts.pt"
-        ancestry = json.loads((ROOT / "results" / "train_n1_facts.json").read_text(encoding="utf8"))
+        parent = ROOT / "adapters" / f"{parent_name}.pt"
+        ancestry = json.loads(
+            (ROOT / "results" / f"train_{parent_name}.json").read_text(encoding="utf8")
+        )
         if digest(parent) != ancestry["sha256"]:
             raise ValueError("unfinished fact checkpoint")
-        model = load_facts("n1_facts")
+        model = load_facts(parent_name)
+        if name == "n1_trails":
+            with torch.random.fork_rng(devices=[]):
+                graph = Trails(model.d)
+            result = graph.load_state_dict(model.state_dict(), strict=False)
+            assert not result.unexpected_keys
+            model = graph
     else:
         model = Facts()
     opt = torch.optim.AdamW(
-        model.parameters(), lr=0.0011 if transferring else 0.0019, weight_decay=0.008
+        model.parameters(),
+        lr=0.0007 if natural else 0.0011 if transferring else 0.0019,
+        weight_decay=0.008,
     )
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps, eta_min=0.00023)
     path = ROOT / "adapters" / (name + ".pt")
@@ -127,6 +147,19 @@ def train(steps=10800, batch_size=24, threads=3, seed=34619, resume=False, name=
             variation=digest(ROOT / "fact_variation.py"),
             social=digest(ROOT / "social_exercises.py"),
         )
+    if natural:
+        report.update(
+            corpus=FILES["train"],
+            supported=len(evidence),
+            questions=total,
+            reading=digest(ROOT / "reading_data.py"),
+        )
+    if path_data:
+        report.update(
+            path_input=digest(ROOT / "trail_data.py"),
+            path_model=digest(ROOT / "trail_model.py"),
+            mode=name,
+        )
     start = time.monotonic()
     first = 1
     if resume:
@@ -144,7 +177,15 @@ def train(steps=10800, batch_size=24, threads=3, seed=34619, resume=False, name=
     print({k: v for k, v in report.items() if k != "log"}, flush=True)
     for i in range(first, steps + 1):
         model.train()
-        if transferring:
+        stream = rng.random() if natural else 1.0
+        use_path = path_data and stream < 0.28
+        if use_path:
+            rows = [task(rng) for _ in range(batch_size)]
+        elif stream < (0.51 if path_data else 0.34):
+            rows = [reading(rng) for _ in range(max(4, batch_size // 2))]
+        elif stream < (0.64 if path_data else 0.50):
+            rows = [revisions(rng) for _ in range(batch_size)]
+        elif transferring:
             rows = [varied(rng) for _ in range(batch_size)]
             if rng.random() < 0.17:
                 noisy = []
@@ -188,11 +229,13 @@ def train(steps=10800, batch_size=24, threads=3, seed=34619, resume=False, name=
         opt.zero_grad(set_to_none=True)
         out = model(x, q, d)
         loss = fact_loss(out, y, positions, lengths)
+        if use_path and name == "n1_trails":
+            loss = loss + 0.33 * path_loss(out, x, rows)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0, error_if_nonfinite=True)
         opt.step()
         schedule.step()
-        if i == 1 or i % 100 == 0 or i == steps:
+        if i == 1 or i % (500 if natural else 100) == 0 or i == steps:
             model.eval()
             dev = Random(17115)
             m = metrics(model, [draw(dev) for _ in range(48)])
@@ -235,6 +278,10 @@ if __name__ == "__main__":
     ap.add_argument("--steps", type=int, default=10800)
     ap.add_argument("--threads", type=int, default=3)
     ap.add_argument("--batch-size", type=int, default=24)
-    ap.add_argument("--name", choices=("n1_facts", "n1_facts_pilot", "n1_cues"), default="n1_facts")
+    ap.add_argument(
+        "--name",
+        choices=("n1_facts", "n1_facts_pilot", "n1_cues", "n1_reading", "n1_paths", "n1_trails"),
+        default="n1_facts",
+    )
     ap.add_argument("--resume", action="store_true")
     train(**vars(ap.parse_args()))
