@@ -76,10 +76,27 @@ def train(
     compose=False,
     breadth=False,
     algorithms=False,
+    planning=False,
 ):
     torch.set_num_threads(4)
     torch.manual_seed(seed)
     rng = random.Random(seed)
+    if planning:
+        algorithms = True
+        from . import contest_practice
+        from .algorithm_verify import corpus
+        from .plan_program import PlanningProgram, blueprint, paraphrase
+
+        programs, count, stream = corpus(contest_practice)
+        audit = json.loads((ROOT / "results" / "contest_corpus.json").read_text(encoding="utf8"))
+        if (
+            not programs
+            or count != audit["totals"]["questions"]
+            or audit["stream_sha256"] != stream
+            or audit["failures"]
+            or len(programs) != audit["totals"]["accepted"]
+        ):
+            raise ValueError("unverified practice programs")
     if algorithms:
         from .algorithm_lessons import samples as algorithm_samples
 
@@ -105,6 +122,12 @@ def train(
         for q, p, family in compositional_rows(breadth, algorithms):
             data.append((q, p))
             families[p] = family
+    if planning:
+        for q, p, family in contest_practice.samples():
+            data.append((q, p))
+            families[p] = family
+        if len(set(q for q, p in data)) != len(data):
+            raise ValueError("duplicate instruction")
     words = vocabulary(p for q, p in data)
     lookup = {w: i for i, w in enumerate(words)}
     if compose:
@@ -116,7 +139,12 @@ def train(
             / "adapters"
             / ("n1_breadth.pt" if algorithms else "n1_composition.pt" if breadth else "n1_grounded.pt")
         )
-        model = warm_start((load_contextual if breadth else load_program)(parent), words)
+        if planning:
+            parent = ROOT / "adapters" / "n1_algorithms.pt"
+            model = warm_start(load_contextual(parent), words, PlanningProgram)
+            plans = {p: blueprint(p, words) for p in sorted(set(p for q, p in data))}
+        else:
+            model = warm_start((load_contextual if breadth else load_program)(parent), words)
     else:
         model = ProgramN1(words)
     sequences = [[BOS, *[lookup[w] for w in lex(p)], EOS] for q, p in data]
@@ -126,6 +154,8 @@ def train(
         name = "n1_composition"
     if breadth:
         name = "n1_algorithms" if algorithms else "n1_breadth"
+    if planning:
+        name = "n1_planning"
     path = ROOT / "adapters" / (name + ".pt")
     groups = {p: i for i, p in enumerate(sorted({p for _, p in data}))}
     if compose:
@@ -139,7 +169,9 @@ def train(
         params += list(objective.parameters())
     opt = torch.optim.AdamW(
         params,
-        lr=0.00061
+        lr=0.00046
+        if planning
+        else 0.00061
         if algorithms
         else 0.00072
         if breadth
@@ -193,7 +225,13 @@ def train(
         first = report["log"][-1]["step"] + 1
     for step in range(first, steps + 1):
         if not batches:
-            ids = sorted(sorted_ids, key=lambda j: len(sequences[j]) + rng.uniform(-22, 22))
+            work = sorted_ids
+            if planning:
+                work = (
+                    work
+                    + [i for i in sorted_ids if families.get(data[i][1], "").startswith("contest_")] * 3
+                )
+            ids = sorted(work, key=lambda j: len(sequences[j]) + rng.uniform(-22, 22))
             batches = [ids[i : i + bs] for i in range(0, len(ids), bs)]
             rng.shuffle(batches)
         indices = batches.pop()
@@ -211,6 +249,8 @@ def train(
                 + q
                 for q in prompts
             ]
+        if planning:
+            prompts = [paraphrase(q, rng) for q in prompts]
         q, l = batch_text(prompts)
         # Vary individual input characters. Targets and their boundaries stay complete.
         q.masked_fill_((q >= 8) & (torch.rand(q.shape) < (0.018 if compose else 0.075)), 3)
@@ -220,6 +260,8 @@ def train(
         supervision = (
             (objective, torch.tensor([groups[data[j][1]] for j in indices])) if grounded else None
         )
+        if planning:
+            supervision = (*supervision, torch.tensor([plans[data[j][1]] for j in indices]))
         loss, exact = model.loss(q, l, y, supervision)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(params, 1.0, error_if_nonfinite=True)
@@ -279,4 +321,5 @@ if __name__ == "__main__":
     ap.add_argument("--compose", action="store_true")
     ap.add_argument("--breadth", action="store_true")
     ap.add_argument("--algorithms", action="store_true")
+    ap.add_argument("--planning", action="store_true")
     train(**vars(ap.parse_args()))

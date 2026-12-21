@@ -12,14 +12,14 @@ from .continual import digest
 from .program_model import load_program
 
 
-def audit(name, seed=1729):
+def audit(name, seed=1729, review=False):
     torch.set_num_threads(3)
     weights = ROOT / "adapters" / (name + ".pt")
     report = json.loads((ROOT / "results" / ("train_" + name + ".json")).read_text(encoding="utf8"))
     checksum = digest(weights)
     if checksum != report["sha256"]:
         raise ValueError("weights differ from final training report")
-    if name in {"n1_composition", "n1_breadth", "n1_algorithms"}:
+    if name in {"n1_composition", "n1_breadth", "n1_algorithms", "n1_planning"}:
         from .compositional_code import load_contextual
 
         model = load_contextual(weights)
@@ -33,7 +33,22 @@ def audit(name, seed=1729):
         ("held_out", unseen_challenge.TASKS, unseen_challenge.examples),
     ]
     prompts = [code_challenge.prompt(text) for _, tasks, _ in groups for text in tasks]
-    responses = iter(model.generate(prompts))
+    if review:
+        from .program_review import Review, reviewed
+
+        path = ROOT / "adapters" / "n1_review.pt"
+        metadata = json.loads((ROOT / "results" / "train_n1_review.json").read_text(encoding="utf8"))
+        if metadata["parent"] != checksum or digest(path) != metadata["sha256"]:
+            raise ValueError("incompatible review checkpoint")
+        data = torch.load(path, weights_only=True, map_location="cpu")
+        if data["words"] != model.words or data["parent"] != checksum:
+            raise ValueError("invalid token inventory")
+        critic = Review(len(data["words"]))
+        critic.load_state_dict(data["model"])
+        critic.eval()
+        responses = iter(reviewed(model, critic, prompts))
+    else:
+        responses = iter(model.generate(prompts))
     evaluation = dict(
         sha256=checksum,
         seed=seed,
@@ -42,6 +57,8 @@ def audit(name, seed=1729):
         complexity_checked=False,
         pyodide=json.loads((wasm_judge.ASSETS / "package.json").read_text(encoding="utf8"))["version"],
     )
+    if review:
+        evaluation.update(decoding="neural_review", width=12, review_sha256=metadata["sha256"])
     if evaluation["pyodide"] != "0.27.7":
         raise RuntimeError("unexpected judge version")
     with sync_playwright() as p:
@@ -75,13 +92,22 @@ def audit(name, seed=1729):
                 )
         finally:
             browser.close()
-    out = ROOT / "results" / ("program_" + name + ".json")
+    out = ROOT / "results" / ("program_" + ("n1_review" if review else name) + ".json")
     out.write_text(json.dumps(evaluation, ensure_ascii=False, indent=2), encoding="utf8")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "name", choices=("n1_program", "n1_grounded", "n1_composition", "n1_breadth", "n1_algorithms")
+        "name",
+        choices=(
+            "n1_program",
+            "n1_grounded",
+            "n1_composition",
+            "n1_breadth",
+            "n1_algorithms",
+            "n1_planning",
+        ),
     )
+    parser.add_argument("--review", action="store_true")
     audit(**vars(parser.parse_args()))

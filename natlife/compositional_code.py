@@ -71,8 +71,8 @@ class ContextualProgram(ProgramN1):
         return ce + 0.12 * align + 0.5 * lex + 0.003 * aux, exact
 
 
-def warm_start(base, words):
-    model = ContextualProgram(words, config=base.config, hidden=base.writer.hidden_size)
+def warm_start(base, words, model_class=ContextualProgram):
+    model = model_class(words, config=base.config, hidden=base.writer.hidden_size)
     with torch.no_grad():
         source = base.state_dict()
         current = model.state_dict()
@@ -94,6 +94,11 @@ def warm_start(base, words):
 
 def load_contextual(path):
     data = torch.load(path, weights_only=True, map_location="cpu")
-    model = ContextualProgram(data["words"], NatlifeConfig(**data["config"]), data["hidden"])
+    cls = ContextualProgram
+    if data.get("architecture") == "planning-v1":
+        from .plan_program import PlanningProgram
+
+        cls = PlanningProgram
+    model = cls(data["words"], NatlifeConfig(**data["config"]), data["hidden"])
     model.load_state_dict(data["model"])
     return model.eval()

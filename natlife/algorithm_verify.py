@@ -4,13 +4,14 @@ Small groups of reviewed teaching programs can share a disposable worker.
 Independent model submissions still use the original, single-program judge.
 """
 
+import argparse
 import json
 from collections import Counter
 from hashlib import sha256
 
 from playwright.sync_api import sync_playwright
 
-from .algorithm_lessons import examples, samples
+from . import algorithm_lessons
 from .concept_train import ROOT
 from .wasm_judge import execute
 
@@ -30,19 +31,23 @@ def solve(index,args):
 """
 
 
-def corpus():
+def corpus(course=algorithm_lessons):
     programs = {}
     stream = sha256()
     count = 0
-    for prompt, program, family in samples():
+    for prompt, program, family in course.samples():
         stream.update(json.dumps([prompt, program, family], ensure_ascii=False).encode())
         count += 1
         programs[program] = family
     return programs, count, stream.hexdigest()
 
 
-def verify(seed=412):
-    programs, n, fingerprint = corpus()
+def verify(seed=412, contest=False):
+    if contest:
+        from . import contest_practice as course
+    else:
+        course = algorithm_lessons
+    programs, n, fingerprint = corpus(course)
     totals = Counter(questions=n)
     by_family = {}
     failures = []
@@ -53,7 +58,7 @@ def verify(seed=412):
             for start in range(0, len(pairs), 8):
                 block = pairs[start : start + 8]
                 driver = "_programs=" + repr([code for code, name in block]) + "\n" + DRIVER
-                lessons = [examples(code, seed) for code, name in block]
+                lessons = [course.examples(code, seed) for code, name in block]
                 inputs = [[i, args] for i, rows in enumerate(lessons) for args, _ in rows]
                 result = execute(browser, driver, inputs, ms=12000)
                 rows = result.get("data", [])
@@ -63,6 +68,8 @@ def verify(seed=412):
                 for index, ((code, name), vectors) in enumerate(zip(block, lessons, strict=True), start):
                     got = rows[offset : offset + len(vectors)]
                     offset += len(vectors)
+                    if not vectors:
+                        raise ValueError(f"no examples for {name}")
                     scores = [
                         json.dumps(want, ensure_ascii=False, separators=(",", ":")) == r.get("value")
                         for r, (args, want) in zip(got, vectors, strict=True)
@@ -89,11 +96,13 @@ def verify(seed=412):
         seed=seed, stream_sha256=fingerprint, totals=totals, families=by_family, failures=failures
     )
     print(totals, flush=True)
-    (ROOT / "results" / "algorithm_corpus.json").write_text(
+    (ROOT / "results" / ("contest_corpus.json" if contest else "algorithm_corpus.json")).write_text(
         json.dumps(report, indent=2, ensure_ascii=False), encoding="utf8"
     )
     return totals["programs"] > 0 and not failures
 
 
 if __name__ == "__main__":
-    raise SystemExit(int(not verify()))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--contest", action="store_true")
+    raise SystemExit(int(not verify(**vars(parser.parse_args()))))

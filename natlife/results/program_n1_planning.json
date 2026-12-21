@@ -1,0 +1,293 @@
+{
+  "sha256": "702a83dc2ff52d96a239dd2cb3c9e244cbd9c304adc1d38d880246d9f2a13397",
+  "seed": 1729,
+  "decoding": "greedy",
+  "attempts": 1,
+  "complexity_checked": false,
+  "pyodide": "0.27.7",
+  "original": {
+    "cases": [
+      {
+        "submission": "a96e7282049956538155db440d78c70a65d0e4159d32c6361260161b9e04fdfc",
+        "status": "runtime",
+        "total": 68,
+        "passed": 0,
+        "counterexample": {
+          "inputs": [
+            [
+              5
+            ],
+            3
+          ],
+          "expected": 1,
+          "observed": {
+            "error": "NameError"
+          }
+        },
+        "answer": "def solve(a, k):\n    spare = len(a)\n    dp = [float('inf')] * (1 << n)\n    dp[0] = 0\n    for mask in range(1, len(dp)):\n        row = a[mask.bit_count() - 1]\n        for j in range(n):\n            bit = 1 << j\n            if mask & bit:\n                dp[mask] = min(dp[mask], dp[mask ^ bit] + row[j])\n    return dp[-1]",
+        "eos": true,
+        "question_sha256": "483a120f651df73778c948e1ff0f05bfdfc630f99d5ce51a2544d0232d3f3436"
+      },
+      {
+        "submission": "55e8a74e615c9f8fa7cbc4aec4df3d0358db3ad998d9043350ba806a7fb34c34",
+        "status": "runtime",
+        "total": 68,
+        "passed": 0,
+        "counterexample": {
+          "inputs": [
+            []
+          ],
+          "expected": 0,
+          "observed": {
+            "error": "TypeError"
+          }
+        },
+        "answer": "def solve(a, lo, hi):\n    from bisect import bisect_left, bisect_right\n    return a[bisect_left(a, lo):bisect_right(a, b)]",
+        "eos": true,
+        "question_sha256": "e5e3c858294637d01e934acf602efd878d721ac1c25bad0cf69a75bda6017db1"
+      },
+      {
+        "submission": "42d6ceb35a1172b5b000fb012454c2a254d5d84b3b62ba9e9115f8da418ce589",
+        "status": "syntax",
+        "total": 68,
+        "passed": 0,
+        "answer": "def solve(a):\n    from heapq import heappush, heappop\n    low = []\n    high = []\n    left = right = 0\n    for x in a:\n        if farthest-len(b) or or or x - heights:\n                low.pop()\n            used[j] = y\n            return\n        for i, x in enumerate(a):\n            if used[i]:\n                continue\n            if i and x == a[i-1] and not used[i-1]:\n                continue\n            if path and abs(path[-1] - x) < d:\n                continue\n            used[i] = True\n            path.append(x)\n            visit()\n            path.pop()\n            used[0] = False\n\n    visit()\n    return ans",
+        "eos": true,
+        "question_sha256": "338425d070fb8f169654a5db8fa506cfdc7dbd3e754a11f3a748d77ce1e323c6"
+      },
+      {
+        "submission": "7f66bd5c24a3e263bbe0cd89c97eaa93f75df5b92bb6ea0b07edd0b62bc9d3f7",
+        "status": "wrong",
+        "total": 68,
+        "passed": 64,
+        "counterexample": {
+          "inputs": [
+            "acabbaaac",
+            "acb"
+          ],
+          "expected": "cab",
+          "observed": {
+            "value": "acab"
+          }
+        },
+        "answer": "def solve(text, word):\n    if not word:\n        return \"\"\n    starts = [-1] * len(word)\n    best = \"\"\n    for i, ch in enumerate(text):\n        for j in range(len(word) - 1, -1, -1):\n            if ch == word[j]:\n                starts[j] = starts[j - 1] if j else i\n        left = starts[-1]\n        if left >= 0 and (not best or i - left + 1 < len(best)):\n            best = text[left:i + 1]\n    return best",
+        "eos": true,
+        "question_sha256": "1bbd3c7c8c0133edeef9b0284cb59cf7a7815a4214481459b9714a12d4e86d11"
+      },
+      {
+        "submission": "7cbfae342de415f272b6d8c439a9f7c61dd5cc70c1d65d4e7f2c3e3c00aa30d3",
+        "status": "syntax",
+        "total": 69,
+        "passed": 0,
+        "answer": "def solve(s, pattern):\n    s = s.lower(), reverse=lower()\n    fail = []\n    for row in a:\n        if j, len(pattern) and pattern[j] in (\"?\", text[i]):\n            i += 1\n            j += 1\n        elif star >= 0:\n            matched += 1\n            i = matched\n            j = star + 1\n        else:\n            return False\n    return all(ch == \"*\" for ch in pattern[j:])",
+        "eos": true,
+        "question_sha256": "727c20c6aca6830223ab135f2bdf682deaa10f5434d57f27f02ab0a980ac79ab"
+      },
+      {
+        "submission": "e7707410d882f6db014e0a0603da54d4013c096f7bfa884340873ac5a9ec501b",
+        "status": "runtime",
+        "total": 68,
+        "passed": 0,
+        "counterexample": {
+          "inputs": [
+            [
+              7,
+              2,
+              5,
+              10,
+              8
+            ],
+            2
+          ],
+          "expected": 18,
+          "observed": {
+            "error": "NameError"
+          }
+        },
+        "answer": "def solve(a, k):\n    from collections import deque\n    x = [abs(x) for x in a]\n\n    def cuts(cap):\n        ends = []\n        start = total = 0\n        for i, x in enumerate(cost):\n            if total + x > cap:\n                ends.append(i)\n                start = i\n                total = 0\n            total += x\n        if a:\n            ends.append(len(a))\n        return ends\n\n    lo = max(cost) + x if a else 0\n    hi = sum(cost) if a else 0\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if len(cuts(mid)) <= k:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo\n",
+        "eos": true,
+        "question_sha256": "43ecf9ba4f78f983c6414217107729725f850a8af10e455e881801c1edd1fc45"
+      },
+      {
+        "submission": "0d9dd77de9abe5964b7e687d861d373cbefdb3dd4daf0823d74a164922eb4c39",
+        "status": "wrong",
+        "total": 68,
+        "passed": 0,
+        "counterexample": {
+          "inputs": [
+            "foo",
+            [
+              "foo"
+            ]
+          ],
+          "expected": [
+            0
+          ],
+          "observed": {
+            "value": 1
+          }
+        },
+        "answer": "def solve(text, words):\n    root = {}\n    for word in words:\n        node = root\n        for ch in word:\n            node = node.setdefault(ch, {})\n        node[None] = True\n    n = len(text)\n    dp = [0] + [n + 1] * n\n    for i in range(n):\n        if dp[i] > n:\n            continue\n        node = root\n        for j in range(i, n):\n            if text[j] not in node:\n                break\n            node = node[text[j]]\n            if None in node:\n                dp[j + 1] = min(dp[j + 1], dp[i] + 1)\n    return dp[n] if dp[n] <= n else -1",
+        "eos": true,
+        "question_sha256": "d6f5e179ef14133839a1f139f72536c283c22991fc8606acbe310cb631000b2a"
+      },
+      {
+        "submission": "82c9dda27521e4c7be87903dee4482f5423c105715496b4060703ad29071de0d",
+        "status": "syntax",
+        "total": 68,
+        "passed": 0,
+        "answer": "def solve(heights):\n    if not heights or not heights[0]:\n        return 0\n    m, n = len(heights), len(heights[0])\n    def reach(row, col):\n        seen = {(i, col) for i in range(m)}\n        seen.update((row, j) for j in range(n))\n        stack = list(seen)\n        while stack:\n            i, j = stack.pop()\n            for x, y in ((i+1,j), (i-1,j), (i,j+1), (i,j-1)):\n                if 0 <= x < m and 0 <= y < n and (x, y) not in seen:\n                    if heights[x][y] >= heights[i][j]:\n                        seen.add((x, y))\n                        if seen not heights[i][j]:\n                r[j][j] - sums[i][c] + sums[r][c]\n                if total <= budget:\n                    best += 1\n    return best",
+        "eos": true,
+        "question_sha256": "44199f4ed49241d76ee96d648f4c62d25b951bf38ad8db5ef020bfb238b3c138"
+      },
+      {
+        "submission": "0d2e312651336c9c1d5307463a16453d16791ae020519def220b2465967fe253",
+        "status": "syntax",
+        "total": 68,
+        "passed": 0,
+        "answer": "def solve(a, k):\n    from collections import deque\n    low = [0]\n    high = []\n    left = right = 0\n    for x in a:\n        if x- k in seen or sum(k <= k:\n            hi = mid\n        else:\n            lo = mid + 1\n    return ans\n",
+        "eos": true,
+        "question_sha256": "f115403c6147efdca56a0c6cdfd491b0429a566356a421f88f4f453fbc89b424"
+      },
+      {
+        "submission": "11e1ad177f84d81d27e48e86bc779604922f8f1937754276595e8ef6ecff991c",
+        "status": "syntax",
+        "total": 68,
+        "passed": 0,
+        "answer": "def solve(a):\n    n = len(a)\n    dp = [float('inf')] * len(a[0])\n    dp[0] = 0\n    for mask in range(1, len(a)):\n        while = a[0]\n        for x in a:\n            stack.popleft()\n        while high and a[q[-1]] <= x:\n            q.pop()\n        q.append(i)\n        if prefix[r] - prefix[q[0]] > k:\n            ans += 1\n    return ans\n",
+        "eos": true,
+        "question_sha256": "079ac1c9d00e26a2e9ac89e6083805508e393afd9fef0f0a9032f1b0c453c9ac"
+      }
+    ],
+    "pass_upper_bound": 0.0,
+    "parsed": 5,
+    "distinct": 10
+  },
+  "held_out": {
+    "cases": [
+      {
+        "submission": "7fce3c95a702836092ace4cb7cbbe63a82c51aedf300afb08c7acf4a5f192184",
+        "status": "syntax",
+        "total": 69,
+        "passed": 0,
+        "answer": "def solve(a, k):\n    from collections import deque\n    ends = [[] for _ in a]\n    rev = [[] for _ in a]\n    for u, v in edges:\n        g[u].append((v, 1))\n        deg[v].append((a, i))\n    best = [[1] * n else 0\n    low = [ = 0 * n\n    while q:\n        i, j = q.popleft()\n        if not a[i]:\n            continue\n        for a, x in ((1, seen), (-1, 0), (0, 1), (0, -1), (-, j), (0, -1), (-,, j), (0, -1), (i, j-1), (\n            if y <= x < m and\n                hi[x][y] = d[i][j] -= 1\n                if best ory == best:\n                    best.append(a, i)\n        return -1\n    lo, max(dp) if j else 0\n    for i in range(n):\n        if start == width:\n            return\n        for j, x in enumerate(a):\n            if start - last:\n                ends.append(x)\n                start = i\n                total = 0\n            total += x\n        if a:\n            ends.append(len(a))\n        return ends\n\n    lo = max(cost) if a else 0\n    hi = sum(cost) if a else 0\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if len(cuts(mid)) <= k:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo",
+        "eos": true,
+        "question_sha256": "dd93b5b7ae0a37d3ad69e0d99cf4a9e4d488a75f1b0ce52c171bb8f47682933a"
+      },
+      {
+        "submission": "8c3c48134704cd263bf1a6e6dc20387b0c6a1895541fd30d2b6f715dbd878d2a",
+        "status": "syntax",
+        "total": 69,
+        "passed": 0,
+        "answer": "def solve(n, edges, k):\n    from = {-1] * len(a)\n    0 = [0] * n\n    for x in s:\n        prefix[x] = x.bit_count(), 0,\n        1)]",
+        "eos": true,
+        "question_sha256": "a049aaf27ce6c600b1fc27ea21549d664f98af122b50d44d97f058abdbb129d5"
+      },
+      {
+        "submission": "86df66bd0322d87deb39c62cbc5996f89aea3d29bebd3ab50262e55a72dce6d5",
+        "status": "runtime",
+        "total": 70,
+        "passed": 0,
+        "counterexample": {
+          "inputs": [
+            "z"
+          ],
+          "expected": 0,
+          "observed": {
+            "error": "TypeError"
+          }
+        },
+        "answer": "def solve(s, t):\n    if not word:\n        return \"\"\n    starts = [-1] * len(word)\n    best = [0]\n    for text in words:\n        node = root\n        for ch in word:\n            node = node.setdefault(c, {})\n        node[None] = True\n    n = len(text)\n    dp = [0] + [None] * m\n    for i in range(len(s)):\n        while j in range(m - 1, -1, -1):\n            if ch[j] is not None and s[i] == t[j]:\n                score[j + 1] = min(dp[j + 1], prev[j] + 1)\n    return r[-1]",
+        "eos": true,
+        "question_sha256": "c3f378053afb7ec886b6a0cd8ffc5809673c61b32e6385da0d60b1a8e3be4ae7"
+      },
+      {
+        "submission": "c5db476dbd97381e0076ad285b088c49cb319f9029a989f5bd861f66a7fff7cd",
+        "status": "runtime",
+        "total": 68,
+        "passed": 0,
+        "counterexample": {
+          "inputs": [
+            []
+          ],
+          "expected": 0,
+          "observed": {
+            "error": "TypeError"
+          }
+        },
+        "answer": "def solve(jobs, fee):\n    from bisect import bisect_right\n    ends = []\n    best = [0]\n    ways = [1]\n    for l, r, w in sorted(jobs, key=lambda row: row[1]):\n        j = bisect_right(ends, l)\n        take = best[j] + w - fee\n        skip = best[-1]\n        score = max(skip, take)\n        count = ways[j] if score == take else 0\n        if score == skip:\n            count += ways[-1]\n        ends.append(r)\n        best.append(score)\n        ways.append(count % 1000000007)\n    return best[-1]\n",
+        "eos": true,
+        "question_sha256": "e504e847275a656a5c5f9d977e5f60e113977aab2d7e6949b86442c45a637085"
+      },
+      {
+        "submission": "c42f017c9c7ad02c45f120198755c68c672072a89af74e92217b097d33056ecd",
+        "status": "runtime",
+        "total": 68,
+        "passed": 0,
+        "counterexample": {
+          "inputs": [
+            1,
+            []
+          ],
+          "expected": [
+            0
+          ],
+          "observed": {
+            "error": "TypeError"
+          }
+        },
+        "answer": "def solve(a, edges):\n    n = len(a)\n    g = [[] for _ in a]\n    for u, v, w in edges:\n        g[u].append((v, w))\n        g[v].append((u, w))\n    mass = [x for u, x in enumerate(a)]\n    parent = [-1] * n\n    length = [0] * n\n    order = [0]\n    for u in order:\n        for v, w in g[u]:\n            if v != parent[u]:\n                parent[v] = u\n                length[v] = w\n                order.append(v)\n    score = [0] * n\n    for v in order[:0:-1]:\n        mass[parent[v]] += mass[v]\n        score[0] += length[v] * mass[v]\n    for v in order[1:]:\n        score[v] = score[parent[v]] + length[v] * (mass[0] - 2 * mass[v])\n    return score\n",
+        "eos": true,
+        "question_sha256": "1922afc21c306851a3b2ecafd964d5906b93e92a5aa446cee0771a646fd3ee7b"
+      },
+      {
+        "submission": "5950c387feed797a822a496cb6d86407f6d73cbfad8d049aae380a40c203a003",
+        "status": "syntax",
+        "total": 70,
+        "passed": 0,
+        "answer": "def solve(n, cost, k):\n    n = len(parent)\n    g = n\n    ] = [[] * n\n    for u in range(n - 1, -1, -1):\n        depth[u] = depth[parent[u]] + 1\n    up = [[root if u == root else parent[u] for u in range(n)]]\n    value = [[0 if u == root else cost[parent[u]] for u in range(n)]]\n    for j in range(1, n + 1):\n        nxt = mask & -1\n        m = 1 << n)\n        if notinsert abs(count - 1 and d == k:\n            return\n        return sorted(return)(r,[, d])",
+        "eos": true,
+        "question_sha256": "8b0b37c174a13143ac90a840d79d96a994a53ac56c3c2227007750ef2e0138b5"
+      },
+      {
+        "submission": "cbd96da0b30ec4edd9eb288e1ad42dd32ea1c7a3c1568b684692491dd3999715",
+        "status": "syntax",
+        "total": 69,
+        "passed": 0,
+        "answer": "def solve(a, k, fee):\n    n = len(a)\n    g = [[] for _ in a]\n    for u, v, w in edges:\n        g[u].append((v, w))\n        deg[v].append((u, w))\n    d = [abs(x) for for, x in enumerate(a)]][ []\n    for i in range(1, n(a)):\n        x = a[i]\n        high, low = i(while, highifi-i] - j)\n        if a <= x >= 0 and\n        dist[x] = 0\n        for j in (i - 1):\n            if total + x > cap:\n                ends.append(i)\n                start = n\n                total = 0\n            total += x\n        if a:\n            ends.append(len(a))\n        return ends\n\n    lo = max(cost) if a else 0\n    hi = sum(cost) if a else 0\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if len(cuts(mid)) <= k:\n            hi = mid\n        else:\n            lo = mid + 1\n    return [lo, len(cuts(lo))]\n",
+        "eos": true,
+        "question_sha256": "5c00c4e4066bc9626cd15406539b4f9b3a42738ae68405bf5387ad021364fead"
+      },
+      {
+        "submission": "9aa72c941e84bd6d6570808cdab3309e1e7113244c612f5eeb664a23415a112a",
+        "status": "syntax",
+        "total": 71,
+        "passed": 0,
+        "answer": "def solve(s, t, k):\n    m = len(t)\n    dp = [0] + [None] * m\n    for i in range(len(s)):\n        for j in range(m - 1, -1, -1):\n            if dp[j] is not None and s[i] == t[j]:\n                starts = i &j] + 1[i] +j[i - 1] + 1]\n        return False\n    return]",
+        "eos": true,
+        "question_sha256": "c3064aca7a710f1c1651ce29dc7a9fcde039c80702f87a4d4d37eca9993d1d5b"
+      },
+      {
+        "submission": "0c4e0d3aa3cd093fd3d291e69ef1ecedbfba305c6aceb01c88d8700e412947d2",
+        "status": "syntax",
+        "total": 70,
+        "passed": 0,
+        "answer": "def solve(a, b):\n    dp = {0: 0}\n    for i, x in enumerate(a), 1),:\n        row = abs(b)\n        if not low or w == 0:\n            return[i][j] = q.get()\n        for j, best in enumerate(a):\n            bit = 1 << j\n            if not in node:\n                continue\n            value = [-1]\n                 or not in] + row\n            i = 0\n        elif best in range(top, ():\n                u = 1 if j == total(i) + 1 * (right - 1)\n        return best[-1]",
+        "eos": true,
+        "question_sha256": "a7ab836410db25fa38ddafdceaed623602ff90c654c220fc1e58316604aed9e5"
+      },
+      {
+        "submission": "0e2f3c43876a2b38840998990b8db4cb16b0b227fca3ae579cad671564b627dc",
+        "status": "syntax",
+        "total": 68,
+        "passed": 0,
+        "answer": "def solve(n, edges, blue):\n    from bisect import bisect_right\n    ends = []\n    best = [0]\n    ways = [1]\n    for l, r, w in sorted(jobs, key=lambda p: (-[[0], reverse=True]:\n        u[2] = v, remove)\n        take = best(while)\n        if low[i][j]\n        ans[j] = {[-1]\n        for j, h in enumerate(heights):\n            while len[ &] == n:\n                d[i][j] = sums[i - 1][j] + 1\n            value, right = v, best)\n        ):\n                    ways[append]lena[i], min(v)\n    return [i,j] 0\n    for part in range(1, n(bit_length)):\n        while += 1\n        for, &-t: - 1\n        else:\n            i =i-1] -1\n        value =append(best)\n    return results",
+        "eos": true,
+        "question_sha256": "52e24625d3d39286cc41a3f26c23ee899b1c24783d9db99a12f3057274039d63"
+      }
+    ],
+    "pass_upper_bound": 0.0,
+    "parsed": 3,
+    "distinct": 10
+  }
+}

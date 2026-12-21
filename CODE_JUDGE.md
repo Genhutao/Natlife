@@ -1,5 +1,31 @@
 # Galaxy 代码能力复核
 
+## 程序规划与独立选稿
+
+参数扩到 3,588,547，其中可训练 3,566,147。新加入的 [31 个程序](natlife/results/contest_corpus.json) 有 93 种问法和 206 个小例，全部在隔离环境中核对。剔除存在题意重合风险的九个候选练习后才训练。共 1,025 个程序、4,085 个训练表述。教师程序的参数个数、名称和语法树节点用于联合训练，生成时由 N1 自己从题面预测。[同类组合](natlife/results/n1_planning_combinations.json) 实测 138/144，上一版 139/144。
+
+独立的 103,885 参数评估网络学习识别课程程序的删除、重复和替换。保留的 100 个程序只对评估网络留出，编写网络已经见过。2,048 个真伪样本判断正确 1,892。每题生成 12 条候选路径，由模型按概率、完整度及参数个数一致性选一条。只执行选中的程序，模型看不到测试输入、输出和执行反馈。
+
+| 相同 20 题 | 语法失败 | 运行失败 | 答案错误 | 通过小例 /1,373 | 通过整题 |
+|---|---:|---:|---:|---:|---:|
+| [直接生成](natlife/results/program_n1_planning.json) | 12 | 6 | 2 | 64 | 0 |
+| [神经网络选稿](natlife/results/program_n1_review.json) | 5 | 10 | 5 | 123 | 0 |
+
+目标至少为 18 道整题。两版均未达标。运行时未验证渐近复杂度。[生成网络](natlife/results/gpu_n1_planning.json) 6 个对照样例和[评估网络](natlife/results/gpu_n1_review.json) 32 个原程序及 32 个损坏版本在 RX 5500 XT 上与 CPU 的决策相同。设备测试未覆盖完整的候选搜索。
+
+从 n1_algorithms 接续，最后两条用项目 DirectML 环境执行。
+
+```powershell
+python -m natlife.algorithm_verify --contest
+python -m natlife.program_train --planning --steps 10200
+python -m natlife.program_eval n1_planning
+python -m natlife.composition_eval n1_planning
+python -m natlife.program_review_train
+python -m natlife.program_eval n1_planning --review
+python -m natlife.program_gpu n1_planning
+python -m natlife.review_gpu
+```
+
 ## 追加十三类课程后的复测
 
 新增加的[训练程序](natlife/algorithm_lessons.py)共 312 份，每份有三种中文和一种英文问法。它们只用于训练。[离线验证](natlife/results/algorithm_corpus.json)运行了 3,216 个小例，逐个核对类型和内容。训练开始时再次校对输入摘要。复测用的 144 个组合仍来自前十六类，题面选择、样例与提交次数保持不变。

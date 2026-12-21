@@ -16,7 +16,7 @@ from .concept_train import ROOT
 from .continual import digest
 
 
-def cases(seed, breadth=False, algorithms=False):
+def cases(seed, breadth=False, algorithms=False, planning=False):
     from .program_train import lesson_modules, split
 
     # Preserve probe order and selections for the first two modules.
@@ -26,6 +26,10 @@ def cases(seed, breadth=False, algorithms=False):
     old = set(p for q, p in split()[0])
     for module in modules:
         old.update(p for q, p, k in module.samples())
+    if planning:
+        from . import contest_practice
+
+        old.update(p for q, p, k in contest_practice.samples())
     evaluation = []
     for module in modules:
         buckets = {}
@@ -49,7 +53,12 @@ def run(name="n1_composition", seed=412):
     if checksum != training["sha256"]:
         raise ValueError("training identity mismatch")
     model = load_contextual(path)
-    evaluation, old = cases(seed, name in ("n1_breadth", "n1_algorithms"), name == "n1_algorithms")
+    evaluation, old = cases(
+        seed,
+        name in ("n1_breadth", "n1_algorithms", "n1_planning"),
+        name in ("n1_algorithms", "n1_planning"),
+        name == "n1_planning",
+    )
     questions = [prompt(q) for _, _, _, variants, _ in evaluation for q in variants]
     generated = []
     for offset in range(0, len(questions), 16):
@@ -122,7 +131,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "name",
         nargs="?",
-        choices=("n1_composition", "n1_breadth", "n1_algorithms"),
+        choices=("n1_composition", "n1_breadth", "n1_algorithms", "n1_planning"),
         default="n1_composition",
     )
     run(**vars(parser.parse_args()))
