@@ -115,7 +115,21 @@ def create_app(
     profiles=False,
     profile_folder=None,
     topic="n1_predicate",
+    attribution=False,
+    citation=False,
+    verbatim=None,
+    affective=None,
+    retention=None,
 ):
+    if retention and not growth:
+        raise ValueError("durable concepts require growth")
+    if affective and not (proactive and stance):
+        raise ValueError("affective memory requires initiative and stance")
+    if verbatim and not proactive:
+        raise ValueError("verbatim requires the initiative system")
+    attribution = attribution or citation
+    if attribution and not growth:
+        raise ValueError("attribution requires growth")
     if profiles and not growth:
         raise ValueError("profiles require growth")
     if growth and not proactive:
@@ -172,6 +186,34 @@ def create_app(
                 from .growth_session import Learning
 
                 app.state.network.learning = Learning.load(language=components["language"], topic=topic)
+                if retention:
+                    from .durability import Durability
+
+                    app.state.network.learning.graph.retention = Durability.load(retention)
+                if attribution:
+                    from .attribution import Attributor
+
+                    if citation:
+                        from .citation import Citation
+
+                        app.state.network.learning.attribution = Citation.load(components["attribution"])
+                    else:
+                        app.state.network.learning.attribution = Attributor.load(
+                            components["attribution"]
+                        )
+            if affective:
+                from .affective_memory import AffectiveMemory
+
+                app.state.network.affective = AffectiveMemory.load(affective)
+            if verbatim:
+                from .verbatim import Verbatim
+
+                if verbatim.startswith("n1_exact"):
+                    from .verbatim_scope import ExactReader
+
+                    app.state.network.verbatim = ExactReader.load(verbatim)
+                else:
+                    app.state.network.verbatim = Verbatim.load(verbatim)
             if facts:
                 from .reader import load_reader
 
@@ -233,6 +275,14 @@ def create_app(
             if topic in ("n1_redirect", "n1_meaning", "n1_discourse_depth")
             else None,
         )
+    if retention:
+        components["retention"] = retention
+    if affective:
+        components["affective"] = affective
+    if verbatim:
+        components["verbatim"] = verbatim
+    if attribution:
+        components["attribution"] = "n1_citation" if citation else "n1_attribution"
     attach(app, authority, journal_folder or ROOT / "adapters" / "chat_reviews", components)
 
     def conversation():
@@ -713,6 +763,11 @@ if __name__ == "__main__":
     parser.add_argument("--scope", action="store_true")
     parser.add_argument("--journal", action="store_true")
     parser.add_argument("--growth", action="store_true")
+    parser.add_argument("--attribution", action="store_true")
+    parser.add_argument("--citation", action="store_true")
+    parser.add_argument("--verbatim")
+    parser.add_argument("--affective")
+    parser.add_argument("--retention")
     parser.add_argument("--profiles", action="store_true")
     parser.add_argument(
         "--topic",
@@ -764,6 +819,11 @@ if __name__ == "__main__":
             scope=args.scope,
             journal=args.journal,
             growth=args.growth,
+            attribution=args.attribution,
+            citation=args.citation,
+            verbatim=args.verbatim,
+            affective=args.affective,
+            retention=args.retention,
             profiles=args.profiles,
             topic=args.topic,
             policy=args.policy,

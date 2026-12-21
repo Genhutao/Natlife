@@ -1,0 +1,641 @@
+{
+  "source": "be9715b19751d50fc470abeeff5271ae356184a004939e745b14e82631bcf1d3",
+  "depth_source": "6cef9e7c15ff7c0b7efdaa92da031549f9aba60201a12906705248a8007acf55",
+  "base": "bb784e362a695aedd027a113a6a8fd7ace94f7cd6e0e8a6cc2293a788d234ce8",
+  "backend": "privateuseone:0",
+  "device": "Radeon RX 5500 XT",
+  "torch": "2.4.1+cpu",
+  "directml": "0.2.5.dev240914",
+  "seed": 942361,
+  "scope": "CPU and DirectML parity, native single-example decisions, state and selected first-call readout gradients. Host input, source bookkeeping and decoding. No weight updates, semantic accuracy or end-to-end GPU chat claims. Negative controls are reported separately.",
+  "model_sources": {
+    "citation": "aeaa159e9c07066ec06deb1df2f05e9aa03d69ea395b2fa5cc157f93132ac3d6",
+    "verbatim": "85dec5887dfbac397fc9ab7e10baecddf149d799e53acc346d35c5f61e59df0b",
+    "verbatim_scope": "591ee1f63887a8b37d484258eec2657dc514f49f618b4ae7b265b903261fb3f6",
+    "affective_memory": "0aed8c7e847cf5454c0c908f8cd9f0f4fa9201c1a2d8fc41af6861108048a657",
+    "affective_voice": "6b667efa82f46ebe140892aedc50119093431497950109a342a7b8821e87e343",
+    "affective_contrast": "b1e4bd1f8d3a622d5fbb06cc6cbc772da56abd13de400a2afd41c69d56bfad47",
+    "affective_intervene": "4d5cb2dd5b20fdf98a2fe5086b57cff851abf845964959a2f9aa149f8204a31f"
+  },
+  "max_abs_limit": 0.01,
+  "models": {
+    "n1_exact": {
+      "max_abs": {
+        "operation": 7.62939453125e-06,
+        "ranges": 1.33514404296875e-05,
+        "announcement": 3.814697265625e-06
+      },
+      "decisions": {
+        "intent": {
+          "total": 150,
+          "same": 150
+        },
+        "response": {
+          "total": 150,
+          "same": 150
+        },
+        "announcement": {
+          "total": 96,
+          "same": 96
+        },
+        "native_agreement": {
+          "total": 150,
+          "same": 150
+        }
+      },
+      "passed": true,
+      "weights": {
+        "n1_exact": "c89b32bd28e50f2a8c033b96522c73f6dbe2a2920eeb6c5155fe896645ada461"
+      },
+      "compatibility": [
+        "GRU with masked bidirectional recurrence",
+        "float32 masks for every convolution stage"
+      ],
+      "parameters": 1621734,
+      "gradients": {
+        "max_abs": {
+          "classify": 1.430511474609375e-06,
+          "bounds": 7.62939453125e-06,
+          "ack.3": 9.313225746154785e-09
+        },
+        "passed": true,
+        "elements": {
+          "classify": 1152,
+          "bounds": 160,
+          "ack.3": 70656
+        },
+        "norms": {
+          "classify": [
+            24.21366310119629,
+            24.213661193847656
+          ],
+          "bounds": [
+            145.23345947265625,
+            145.23342895507812
+          ],
+          "ack.3": [
+            1.2389241456985474,
+            1.2389240264892578
+          ]
+        }
+      },
+      "batch": "equal input lengths",
+      "cpu": {
+        "matches_native": 150,
+        "records": 150,
+        "predicted_classes": 9,
+        "accepted": 102
+      },
+      "gpu": {
+        "matches_native": 150,
+        "records": 150,
+        "predicted_classes": 9,
+        "accepted": 102
+      },
+      "mixed_length_control": {
+        "max_abs": {
+          "operation": 6.198883056640625e-06,
+          "ranges": 1.1444091796875e-05,
+          "announcement": 3.814697265625e-06
+        },
+        "decisions": {
+          "intent": {
+            "total": 150,
+            "same": 150
+          },
+          "response": {
+            "total": 150,
+            "same": 150
+          },
+          "announcement": {
+            "total": 96,
+            "same": 96
+          },
+          "native_agreement": {
+            "total": 150,
+            "same": 150
+          }
+        },
+        "passed": true,
+        "weights": {
+          "n1_exact": "c89b32bd28e50f2a8c033b96522c73f6dbe2a2920eeb6c5155fe896645ada461"
+        },
+        "compatibility": [
+          "GRU with masked bidirectional recurrence",
+          "float32 masks for every convolution stage"
+        ],
+        "parameters": 1621734,
+        "gradients": {
+          "max_abs": {
+            "classify": 7.152557373046875e-07,
+            "bounds": 4.9591064453125e-05,
+            "ack.3": 9.313225746154785e-09
+          },
+          "passed": true,
+          "elements": {
+            "classify": 1152,
+            "bounds": 160,
+            "ack.3": 70656
+          },
+          "norms": {
+            "classify": [
+              20.517799377441406,
+              20.517797470092773
+            ],
+            "bounds": [
+              159.94094848632812,
+              159.94094848632812
+            ],
+            "ack.3": [
+              1.2389241456985474,
+              1.2389240264892578
+            ]
+          }
+        },
+        "batch": "mixed lengths padded to longest",
+        "cpu": {
+          "matches_native": 150,
+          "records": 150,
+          "predicted_classes": 9,
+          "accepted": 102
+        },
+        "gpu": {
+          "matches_native": 150,
+          "records": 150,
+          "predicted_classes": 9,
+          "accepted": 102
+        }
+      }
+    },
+    "n1_citation": {
+      "max_abs": {
+        "cue": 3.814697265625e-06,
+        "clause": 6.866455078125e-05
+      },
+      "decisions": {
+        "request": {
+          "total": 208,
+          "same": 208
+        },
+        "templates": {
+          "total": 192,
+          "same": 192
+        },
+        "emissions": {
+          "total": 2216,
+          "same": 2216
+        },
+        "native_agreement": {
+          "total": 208,
+          "same": 208
+        }
+      },
+      "passed": true,
+      "weights": {
+        "n1_citation": "20b3e5ff87bd817ddc9e3424d957c9a1b8b4b0a0528612c9d049690b91db2070"
+      },
+      "compatibility": [
+        "one-hot via equality",
+        "float32 masks for every citation stage"
+      ],
+      "parameters": 1509390,
+      "gradients": {
+        "max_abs": {
+          "read.2": 5.7220458984375e-06,
+          "write.4": 7.62939453125e-06
+        },
+        "passed": true,
+        "elements": {
+          "read.2": 64,
+          "write.4": 9856
+        },
+        "norms": {
+          "read.2": [
+            68.31877136230469,
+            68.31875610351562
+          ],
+          "write.4": [
+            484.7080383300781,
+            484.7079772949219
+          ]
+        }
+      },
+      "mask_embeddings": true,
+      "pad_vector_max_abs": 0.539656400680542,
+      "batch": "equal input lengths",
+      "cpu": {
+        "matches_native": 208,
+        "records": 208,
+        "asked": 14,
+        "max_abs_vs_native_cue": 2.86102294921875e-06,
+        "mismatch_indices": []
+      },
+      "gpu": {
+        "matches_native": 208,
+        "records": 208,
+        "asked": 14,
+        "max_abs_vs_native_cue": 2.86102294921875e-06,
+        "mismatch_indices": []
+      },
+      "mixed_length_control": {
+        "max_abs": {
+          "cue": 4.76837158203125e-06,
+          "clause": 6.866455078125e-05
+        },
+        "decisions": {
+          "request": {
+            "total": 208,
+            "same": 208
+          },
+          "templates": {
+            "total": 192,
+            "same": 192
+          },
+          "emissions": {
+            "total": 2216,
+            "same": 2216
+          },
+          "native_agreement": {
+            "total": 208,
+            "same": 208
+          }
+        },
+        "passed": true,
+        "weights": {
+          "n1_citation": "20b3e5ff87bd817ddc9e3424d957c9a1b8b4b0a0528612c9d049690b91db2070"
+        },
+        "compatibility": [
+          "one-hot via equality",
+          "float32 masks for every citation stage"
+        ],
+        "parameters": 1509390,
+        "gradients": {
+          "max_abs": {
+            "read.2": 3.4332275390625e-05,
+            "write.4": 7.62939453125e-06
+          },
+          "passed": true,
+          "elements": {
+            "read.2": 64,
+            "write.4": 9856
+          },
+          "norms": {
+            "read.2": [
+              155.60728454589844,
+              155.60728454589844
+            ],
+            "write.4": [
+              484.7080383300781,
+              484.7079772949219
+            ]
+          }
+        },
+        "mask_embeddings": true,
+        "pad_vector_max_abs": 0.539656400680542,
+        "batch": "mixed lengths padded to longest",
+        "cpu": {
+          "matches_native": 208,
+          "records": 208,
+          "asked": 14,
+          "max_abs_vs_native_cue": 2.86102294921875e-06,
+          "mismatch_indices": []
+        },
+        "gpu": {
+          "matches_native": 208,
+          "records": 208,
+          "asked": 14,
+          "max_abs_vs_native_cue": 3.814697265625e-06,
+          "mismatch_indices": []
+        }
+      }
+    },
+    "n1_affective_v2": {
+      "max_abs": {
+        "user": 1.1444091796875e-05,
+        "other": 1.33514404296875e-05,
+        "request": 1.1444091796875e-05,
+        "elapsed": 5.960464477539063e-08,
+        "rows": 5.0067901611328125e-06,
+        "gate": 0.0001430511474609375,
+        "action": 0.000240325927734375,
+        "support": 0.0002498626708984375,
+        "frame": 0.0,
+        "voice": 9.1552734375e-05
+      },
+      "decisions": {
+        "source_transitions": {
+          "total": 341,
+          "same": 341
+        },
+        "reply": {
+          "total": 341,
+          "same": 341
+        },
+        "native_agreement": {
+          "total": 341,
+          "same": 341
+        },
+        "salience": {
+          "total": 1023,
+          "same": 1023
+        },
+        "mood_and_action": {
+          "total": 341,
+          "same": 341
+        }
+      },
+      "passed": true,
+      "weights": {
+        "n1_affective_v2": "827a09ef4ed901c0820d78a833ec3c6509e9f84c580b6f3f5fbab23355762b4e",
+        "n1_affective_voice": "9f132def9daded061f0299232a9ac5fd717a2e01ce1dc8f205a3ffdc419b6f00"
+      },
+      "compatibility": [
+        "float32 masks",
+        "explicit gated linear units",
+        "one-hot via equality"
+      ],
+      "parameters": 1805456,
+      "gradients": {
+        "max_abs": {
+          "learn.0": 1.0728836059570312e-06,
+          "learn.1": 2.205371856689453e-06,
+          "learn.2": 1.1920928955078125e-06,
+          "revise.2": 1.9073486328125e-06,
+          "act.4": 1.1444091796875e-05,
+          "words.words.4": 3.337860107421875e-06
+        },
+        "passed": true,
+        "elements": {
+          "learn.0": 3360,
+          "learn.1": 3360,
+          "learn.2": 2880,
+          "revise.2": 2160,
+          "act.4": 1248,
+          "words.words.4": 39872
+        },
+        "norms": {
+          "learn.0": [
+            26.79949378967285,
+            26.79949378967285
+          ],
+          "learn.1": [
+            49.494876861572266,
+            49.494876861572266
+          ],
+          "learn.2": [
+            43.435211181640625,
+            43.435211181640625
+          ],
+          "revise.2": [
+            60.65876770019531,
+            60.65876007080078
+          ],
+          "act.4": [
+            263.26361083984375,
+            263.26361083984375
+          ],
+          "words.words.4": [
+            267.5771484375,
+            267.5771179199219
+          ]
+        }
+      },
+      "cpu": {
+        "matches_native": 341,
+        "records": 341,
+        "dialogues": 139,
+        "spoken": 301,
+        "multi_source": 35
+      },
+      "gpu": {
+        "matches_native": 341,
+        "records": 341,
+        "dialogues": 139,
+        "spoken": 301,
+        "multi_source": 35
+      }
+    }
+  },
+  "previous_control": {
+    "sha256": "f87173f93fe3d40a404bfcc4987d7374390d963a85c56872905dc08c55d2c6fe",
+    "parameters": 1621734,
+    "max_abs": {
+      "operation": 7.62939453125e-06,
+      "ranges": 1.52587890625e-05,
+      "announcement": 3.814697265625e-06
+    },
+    "decisions": {
+      "intent": {
+        "total": 150,
+        "same": 150
+      },
+      "response": {
+        "total": 150,
+        "same": 150
+      },
+      "announcement": {
+        "total": 96,
+        "same": 96
+      },
+      "native_agreement": {
+        "total": 150,
+        "same": 150
+      }
+    },
+    "passed": true,
+    "compatibility": [
+      "bidirectional GRU with explicit masks in place of packed sequences",
+      "float32 validity masks"
+    ],
+    "gradients": {
+      "max_abs": {
+        "classify": 1.6689300537109375e-06,
+        "bounds": 4.76837158203125e-06,
+        "ack.3": 9.313225746154785e-09
+      },
+      "passed": true,
+      "elements": {
+        "classify": 1152,
+        "bounds": 160,
+        "ack.3": 70656
+      },
+      "norms": {
+        "classify": [
+          22.47372055053711,
+          22.473718643188477
+        ],
+        "bounds": [
+          46.13612365722656,
+          46.13613510131836
+        ],
+        "ack.3": [
+          1.2389241456985474,
+          1.2389240264892578
+        ]
+      }
+    },
+    "instructions": {
+      "batch": "equal input lengths",
+      "cpu": {
+        "accepted": 97,
+        "matches_native": 150,
+        "predicted_classes": 9
+      },
+      "gpu": {
+        "accepted": 97,
+        "matches_native": 150,
+        "predicted_classes": 9
+      }
+    },
+    "mixed_length_control": {
+      "sha256": "f87173f93fe3d40a404bfcc4987d7374390d963a85c56872905dc08c55d2c6fe",
+      "parameters": 1621734,
+      "max_abs": {
+        "operation": 5.7220458984375e-06,
+        "ranges": 9.5367431640625e-06,
+        "announcement": 3.814697265625e-06
+      },
+      "decisions": {
+        "intent": {
+          "total": 150,
+          "same": 150
+        },
+        "response": {
+          "total": 150,
+          "same": 150
+        },
+        "announcement": {
+          "total": 96,
+          "same": 96
+        },
+        "native_agreement": {
+          "total": 150,
+          "same": 150
+        }
+      },
+      "passed": false,
+      "compatibility": [
+        "bidirectional GRU with explicit masks in place of packed sequences",
+        "float32 validity masks"
+      ],
+      "gradients": {
+        "max_abs": {
+          "classify": 4.76837158203125e-07,
+          "bounds": 2.002716064453125e-05,
+          "ack.3": 9.313225746154785e-09
+        },
+        "passed": true,
+        "elements": {
+          "classify": 1152,
+          "bounds": 160,
+          "ack.3": 70656
+        },
+        "norms": {
+          "classify": [
+            19.218753814697266,
+            19.21875
+          ],
+          "bounds": [
+            118.91870880126953,
+            118.918701171875
+          ],
+          "ack.3": [
+            1.2389241456985474,
+            1.2389240264892578
+          ]
+        }
+      },
+      "instructions": {
+        "batch": "mixed lengths padded to longest",
+        "cpu": {
+          "accepted": 97,
+          "matches_native": 146,
+          "predicted_classes": 9
+        },
+        "gpu": {
+          "accepted": 97,
+          "matches_native": 146,
+          "predicted_classes": 9
+        }
+      }
+    }
+  },
+  "unmasked_citation_control": {
+    "max_abs": {
+      "cue": 4.76837158203125e-06,
+      "clause": 6.866455078125e-05
+    },
+    "decisions": {
+      "request": {
+        "total": 208,
+        "same": 208
+      },
+      "templates": {
+        "total": 192,
+        "same": 192
+      },
+      "emissions": {
+        "total": 2216,
+        "same": 2216
+      },
+      "native_agreement": {
+        "total": 208,
+        "same": 208
+      }
+    },
+    "passed": false,
+    "weights": {
+      "n1_citation": "20b3e5ff87bd817ddc9e3424d957c9a1b8b4b0a0528612c9d049690b91db2070"
+    },
+    "compatibility": [
+      "one-hot via equality",
+      "float32 masks for every citation stage"
+    ],
+    "parameters": 1509390,
+    "gradients": {
+      "max_abs": {
+        "read.2": 3.0517578125e-05,
+        "write.4": 7.62939453125e-06
+      },
+      "passed": true,
+      "elements": {
+        "read.2": 64,
+        "write.4": 9856
+      },
+      "norms": {
+        "read.2": [
+          257.0733337402344,
+          257.0733642578125
+        ],
+        "write.4": [
+          484.7080383300781,
+          484.7079772949219
+        ]
+      }
+    },
+    "mask_embeddings": false,
+    "pad_vector_max_abs": 0.539656400680542,
+    "batch": "mixed lengths padded to longest",
+    "cpu": {
+      "matches_native": 206,
+      "records": 208,
+      "asked": 12,
+      "max_abs_vs_native_cue": 4.237518310546875,
+      "mismatch_indices": [
+        53,
+        121
+      ]
+    },
+    "gpu": {
+      "matches_native": 206,
+      "records": 208,
+      "asked": 12,
+      "max_abs_vs_native_cue": 4.237520217895508,
+      "mismatch_indices": [
+        53,
+        121
+      ]
+    }
+  },
+  "passed": true
+}

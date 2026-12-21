@@ -126,6 +126,9 @@ def memory_summary(after, focus, checks, day):
         name = codeword(recent.subject)
         if answer == "introduced":
             return f"我把「{name}」记成这段对话里的新对象。"
+        for binding in after.acquired.memory.bindings:
+            if binding.witnesses[-1].turn == after.turn:
+                return f"关于「{name}」的同一条线索已在 {len(binding.witnesses)} 个日期得到确认。我更新了个人概念权重。"
         pairs = after.acquired.memory.recent
         if pairs and recent.act in EDGE and pairs[-1][0] == recent.subject:
             val = codeword(pairs[-1][1])
@@ -140,7 +143,11 @@ def memory_summary(after, focus, checks, day):
     graph = after.system.learning.graph
     when = day.toordinal()
     fact = graph.query(memory, cue.subject, cue.act, when)
-    lead = f"我理解你想查的是「{name}」的{QUERIES.get(cue.act, '相关信息')}。"
+    lead = (
+        f"你在追问「{name}」那条回答的依据。我重新核对了当时的记录。"
+        if focus.get("action") == "explain"
+        else f"我理解你想查的是「{name}」的{QUERIES.get(cue.act, '相关信息')}。"
+    )
     if answer == "unknown":
         return lead + "现有记录还不足以确定答案。"
     if answer == "partial":
@@ -156,6 +163,12 @@ def memory_summary(after, focus, checks, day):
         return lead + f"这是从{len(examples)}组同类经历推测出来的，不能当作这个对象的已知事实。"
     if not fact.settled:
         return lead + "这一次重新查找没能复现原来的结论。"
+    if route.get("bindings"):
+        counts = [b["days"] for b in route["bindings"]]
+        lead += f"这里用到了跨{min(counts)}天以上重复确认的概念。"
+        control = graph.query(memory, cue.subject, cue.act, when, without="binding")
+        if not control.settled or control.words[-1] != fact.words[-1]:
+            checks.append("在副本中移除固化权重后，没能找回相同的结论。")
     paths = route.get("routes", ())
     if len(paths) > 1:
         lead += f"有{len(paths)}条路径指向同一个结果。"
@@ -189,7 +202,48 @@ def describe(before, after, text, day, out):
         dict.fromkeys(int(n) for n in out.get("sources", ()) if type(n) == int and 0 < n <= after.turn)
     )
     summary = ""
-    if getattr(after, "acquired", None) is not None and f.get("evidence") not in (None, "dialogue"):
+    op = out.get("operation") or {}
+    if out.get("style") == "verbatim":
+        count = op["count"]
+        if op["operation"] == "span":
+            a, b = op["range"]
+            summary = f"你要求原样复述。我从这句话中选出了要读的 {count} 个字符，保留原有的写法。"
+            if text[a:b] == out["text"]:
+                checks.append(f"已逐字比对本轮输入的第 {a + 1} 至 {b} 个字符，内容一致。")
+        elif op["operation"] == "echo":
+            summary = "上一条跟读指令仍有效，本轮复述整条消息。"
+            if text == out["text"]:
+                checks.append("已与输入全文逐字比对。")
+        elif op["operation"] in ("target", "last_user", "last_reply"):
+            part = {"last_user": "你发来的原话", "last_reply": "我的答复", "target": "上次复述的内容"}[
+                op["operation"]
+            ]
+            summary = f"按你的要求，取出第 {op['source']} 轮中{part}。"
+        else:
+            summary = {
+                "continuous": "你希望我持续跟读，后续消息按原文复述。",
+                "once": "你要我只跟读下一条消息。",
+                "stop": "你希望结束跟读，恢复普通对话。",
+            }[op["operation"]]
+    if out.get("channel") == "calendar" and act == "time_ask":
+        if not refs:
+            summary = "我尝试用日期和已有线索定位这次经历，还没找到能确认的记录。"
+        elif out.get("linked") and len(refs) > 1:
+            summary = "我先用你给的线索定位日期，再从同一天的记录里找你问的那件事。"
+            checks.append("本次回忆关联了不同来源的事件。")
+        elif out.get("linked"):
+            summary = "这次我沿用了前一个问题的时间或目标，并结合这一轮的提示回忆。"
+        else:
+            summary = "我在按日期变化的记忆中查找这段经历。"
+    if out.get("style") == "affective":
+        from .affective_bridge import evidence
+
+        summary = evidence(out["affective"], before, after, text, day, refs, checks)
+    if (
+        not summary
+        and getattr(after, "acquired", None) is not None
+        and f.get("evidence") not in (None, "dialogue")
+    ):
         summary = memory_summary(after, f, checks, day)
     if not summary:
         if out.get("voluntary"):

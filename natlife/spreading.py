@@ -25,6 +25,7 @@ class Evidence:
     related: tuple = ()
     origins: tuple = ()
     bounded: bool = False
+    bindings: tuple = ()
 
     def report(self):
         return dict(
@@ -34,13 +35,18 @@ class Evidence:
             related=self.related,
             origins=self.origins,
             bounded=self.bounded,
+            **(dict(bindings=self.bindings) if self.bindings else {}),
         )
 
     @property
     def support(self):
         return tuple(
             dict.fromkeys(
-                (*[i for path in self.routes for i in path], *[i for edge in self.origins for i in edge])
+                (
+                    *[i for path in self.routes for i in path],
+                    *[i for edge in self.origins for i in edge],
+                    *[i for row in self.bindings for i in row["sources"]],
+                )
             )
         )
 

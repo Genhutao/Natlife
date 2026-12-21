@@ -1,0 +1,703 @@
+{
+  "source": "6cef9e7c15ff7c0b7efdaa92da031549f9aba60201a12906705248a8007acf55",
+  "base": "bb784e362a695aedd027a113a6a8fd7ace94f7cd6e0e8a6cc2293a788d234ce8",
+  "torch": "2.4.1+cpu",
+  "directml": "0.2.5.dev240914",
+  "device": "Radeon RX 5500 XT",
+  "backend": "privateuseone:0",
+  "seed": 942361,
+  "reading_seed": 78147,
+  "max_abs_limit": 0.01,
+  "scope": "Parity of synthetic neural forwards, decoded choices, state and selected first-call readout gradients. No weight updates, narrative quality or end-to-end GPU chat claims. Inputs, address choice and decisions decoded by host.",
+  "models": {
+    "n1_verbatim": {
+      "sha256": "f87173f93fe3d40a404bfcc4987d7374390d963a85c56872905dc08c55d2c6fe",
+      "parameters": 1621734,
+      "max_abs": {
+        "operation": 7.62939453125e-06,
+        "ranges": 1.52587890625e-05,
+        "announcement": 3.814697265625e-06
+      },
+      "decisions": {
+        "intent": {
+          "total": 150,
+          "same": 150
+        },
+        "response": {
+          "total": 150,
+          "same": 150
+        },
+        "announcement": {
+          "total": 96,
+          "same": 96
+        },
+        "native_agreement": {
+          "total": 150,
+          "same": 150
+        }
+      },
+      "passed": true,
+      "compatibility": [
+        "bidirectional GRU with explicit masks in place of packed sequences",
+        "float32 validity masks"
+      ],
+      "gradients": {
+        "max_abs": {
+          "classify": 1.6689300537109375e-06,
+          "bounds": 4.76837158203125e-06,
+          "ack.3": 9.313225746154785e-09
+        },
+        "passed": true,
+        "elements": {
+          "classify": 1152,
+          "bounds": 160,
+          "ack.3": 70656
+        },
+        "norms": {
+          "classify": [
+            22.47372055053711,
+            22.473718643188477
+          ],
+          "bounds": [
+            46.13612365722656,
+            46.13613510131836
+          ],
+          "ack.3": [
+            1.2389241456985474,
+            1.2389240264892578
+          ]
+        }
+      },
+      "instructions": {
+        "batch": "equal input lengths",
+        "cpu": {
+          "accepted": 97,
+          "matches_native": 150,
+          "predicted_classes": 9
+        },
+        "gpu": {
+          "accepted": 97,
+          "matches_native": 150,
+          "predicted_classes": 9
+        }
+      },
+      "mixed_length_control": {
+        "sha256": "f87173f93fe3d40a404bfcc4987d7374390d963a85c56872905dc08c55d2c6fe",
+        "parameters": 1621734,
+        "max_abs": {
+          "operation": 5.7220458984375e-06,
+          "ranges": 9.5367431640625e-06,
+          "announcement": 3.814697265625e-06
+        },
+        "decisions": {
+          "intent": {
+            "total": 150,
+            "same": 150
+          },
+          "response": {
+            "total": 150,
+            "same": 150
+          },
+          "announcement": {
+            "total": 96,
+            "same": 96
+          },
+          "native_agreement": {
+            "total": 150,
+            "same": 150
+          }
+        },
+        "passed": false,
+        "compatibility": [
+          "bidirectional GRU with explicit masks in place of packed sequences",
+          "float32 validity masks"
+        ],
+        "gradients": {
+          "max_abs": {
+            "classify": 4.76837158203125e-07,
+            "bounds": 2.002716064453125e-05,
+            "ack.3": 9.313225746154785e-09
+          },
+          "passed": true,
+          "elements": {
+            "classify": 1152,
+            "bounds": 160,
+            "ack.3": 70656
+          },
+          "norms": {
+            "classify": [
+              19.218753814697266,
+              19.21875
+            ],
+            "bounds": [
+              118.91870880126953,
+              118.918701171875
+            ],
+            "ack.3": [
+              1.2389241456985474,
+              1.2389240264892578
+            ]
+          }
+        },
+        "instructions": {
+          "batch": "mixed lengths padded to longest",
+          "cpu": {
+            "accepted": 97,
+            "matches_native": 146,
+            "predicted_classes": 9
+          },
+          "gpu": {
+            "accepted": 97,
+            "matches_native": 146,
+            "predicted_classes": 9
+          }
+        }
+      }
+    },
+    "n1_sprout_clues": {
+      "sha256": "7d490c4791c5b6869a5276477a7773d40c95b40c2ce5c3047d259a9cfde7152e",
+      "parameters": 3184895,
+      "max_abs": {
+        "relation": 1.0669231414794922e-05,
+        "spans": 3.62396240234375e-05,
+        "salience": 3.0517578125e-05
+      },
+      "decisions": {
+        "relation": {
+          "total": 192,
+          "same": 192
+        },
+        "admitted": {
+          "total": 192,
+          "same": 192
+        },
+        "subject": {
+          "total": 192,
+          "same": 192
+        },
+        "value": {
+          "total": 192,
+          "same": 192
+        },
+        "salient": {
+          "total": 192,
+          "same": 192
+        }
+      },
+      "passed": true,
+      "routing": {
+        "max_abs": {
+          "index": 0.0,
+          "gate": 1.1026859283447266e-06,
+          "balance": 1.1920928955078125e-07
+        },
+        "decisions": {
+          "expert": {
+            "total": 35328,
+            "same": 35328
+          }
+        },
+        "passed": true
+      },
+      "compatibility": [
+        "signed permutation RoPE",
+        "top-k gate masks over promoted experts in place of index_add"
+      ],
+      "gradients": {
+        "max_abs": {
+          "label": 4.6938657760620117e-07,
+          "salience": 1.52587890625e-05,
+          "tagger.2": 1.52587890625e-05
+        },
+        "passed": true,
+        "elements": {
+          "label": 2880,
+          "salience": 192,
+          "tagger.2": 256
+        },
+        "norms": {
+          "label": [
+            5.5893120765686035,
+            5.5893120765686035
+          ],
+          "salience": [
+            173.4631805419922,
+            173.46316528320312
+          ],
+          "tagger.2": [
+            282.52227783203125,
+            282.52227783203125
+          ]
+        }
+      }
+    },
+    "n1_discourse_depth": {
+      "sha256": "002c93eb883618a76a13380b75a4cf6ed6140c3a3b72fff83734252f366295c4",
+      "parameters": 3237629,
+      "max_abs": {
+        "topic": 6.8247318267822266e-06,
+        "referent": 1.9073486328125e-06,
+        "form": 6.67572021484375e-06
+      },
+      "decisions": {
+        "topic": {
+          "total": 192,
+          "same": 192
+        },
+        "referent": {
+          "total": 192,
+          "same": 192
+        },
+        "form": {
+          "total": 192,
+          "same": 192
+        },
+        "topic_confident": {
+          "total": 192,
+          "same": 192
+        },
+        "referent_confident": {
+          "total": 192,
+          "same": 192
+        },
+        "form_confident": {
+          "total": 192,
+          "same": 192
+        }
+      },
+      "passed": true,
+      "routing": {
+        "max_abs": {
+          "index": 0.0,
+          "gate": 9.834766387939453e-07,
+          "balance": 1.1920928955078125e-07
+        },
+        "decisions": {
+          "expert": {
+            "total": 35328,
+            "same": 35328
+          }
+        },
+        "passed": true
+      },
+      "compatibility": [
+        "signed permutation RoPE",
+        "top-k gate masks over promoted experts in place of index_add"
+      ],
+      "gradients": {
+        "max_abs": {
+          "head": 1.043081283569336e-07,
+          "reference": 1.9073486328125e-06
+        },
+        "passed": true,
+        "elements": {
+          "head": 14208,
+          "reference": 576
+        },
+        "norms": {
+          "head": [
+            2.716670036315918,
+            2.716670274734497
+          ],
+          "reference": [
+            24.39630699157715,
+            24.39630889892578
+          ]
+        }
+      }
+    },
+    "n1_exchange_depth": {
+      "sha256": "e07915b7cd480def87be82dd19e169bd11471dd775fbac0d2deb63dabdbac1e4",
+      "parameters": 82051,
+      "max_abs": {
+        "style": 0.0001220703125,
+        "update": 5.340576171875e-05,
+        "signal": 6.103515625e-05,
+        "agenda": 1.4901161193847656e-07
+      },
+      "decisions": {
+        "style": {
+          "total": 2048,
+          "same": 2048
+        },
+        "update": {
+          "total": 2048,
+          "same": 2048
+        },
+        "signal": {
+          "total": 2048,
+          "same": 2048
+        },
+        "agenda": {
+          "total": 2048,
+          "same": 2048
+        },
+        "accepted": {
+          "total": 2048,
+          "same": 2048
+        }
+      },
+      "passed": true,
+      "compatibility": [],
+      "gradients": {
+        "max_abs": {
+          "output.0": 7.62939453125e-06,
+          "output.1": 6.103515625e-05,
+          "output.2": 7.62939453125e-06,
+          "agenda.2": 3.725290298461914e-09
+        },
+        "passed": true,
+        "elements": {
+          "output.0": 16016,
+          "output.1": 528,
+          "output.2": 7392,
+          "agenda.2": 144
+        },
+        "norms": {
+          "output.0": [
+            394.6868896484375,
+            394.68682861328125
+          ],
+          "output.1": [
+            1402.61083984375,
+            1402.610595703125
+          ],
+          "output.2": [
+            457.3159484863281,
+            457.3158874511719
+          ],
+          "agenda.2": [
+            0.10687590390443802,
+            0.10687590390443802
+          ]
+        }
+      }
+    },
+    "n1_depth_voice": {
+      "sha256": "11e55836a52ec7bdba9b5cf6ef35b5585a3837331aafb7210c64583293b360a0",
+      "parameters": 395418,
+      "max_abs": {
+        "context": 1.9073486328125e-06,
+        "tokens": 0.0,
+        "logits": 2.09808349609375e-05
+      },
+      "decisions": {
+        "utterance": {
+          "total": 160,
+          "same": 160
+        },
+        "characters": {
+          "total": 3587,
+          "same": 3587
+        }
+      },
+      "passed": true,
+      "compatibility": [],
+      "gradients": {
+        "max_abs": {
+          "readout.1": 5.960464477539063e-08
+        },
+        "passed": true,
+        "elements": {
+          "readout.1": 63360
+        },
+        "norms": {
+          "readout.1": [
+            1.8800837993621826,
+            1.8800837993621826
+          ]
+        }
+      }
+    },
+    "n1_polarity": {
+      "sha256": "0002dad2befe336527343f3d4996037f0f828cccba3c368665cdb0a095dbc997",
+      "parameters": 3397331,
+      "max_abs": {
+        "mood": 3.0994415283203125e-06,
+        "request": 5.9604644775390625e-06,
+        "speaker": 2.5033950805664062e-06,
+        "mixture": 7.152557373046875e-07
+      },
+      "decisions": {
+        "mood": {
+          "total": 208,
+          "same": 208
+        },
+        "request": {
+          "total": 208,
+          "same": 208
+        },
+        "speaker": {
+          "total": 208,
+          "same": 208
+        },
+        "mixture": {
+          "total": 624,
+          "same": 624
+        }
+      },
+      "passed": true,
+      "routing": {
+        "max_abs": {
+          "index": 0.0,
+          "gate": 1.1622905731201172e-06,
+          "balance": 2.384185791015625e-07
+        },
+        "decisions": {
+          "expert": {
+            "total": 38272,
+            "same": 38272
+          }
+        },
+        "passed": true
+      },
+      "compatibility": [
+        "signed permutation RoPE",
+        "top-k gate masks over promoted experts in place of index_add"
+      ],
+      "gradients": {
+        "max_abs": {
+          "label.0": 7.152557373046875e-07,
+          "label.1": 5.960464477539062e-07,
+          "label.2": 1.1920928955078125e-06,
+          "choose": 4.76837158203125e-07
+        },
+        "passed": true,
+        "elements": {
+          "label.0": 2240,
+          "label.1": 3840,
+          "label.2": 1280,
+          "choose": 2304
+        },
+        "norms": {
+          "label.0": [
+            13.596680641174316,
+            13.5966796875
+          ],
+          "label.1": [
+            8.631184577941895,
+            8.631183624267578
+          ],
+          "label.2": [
+            16.757917404174805,
+            16.757919311523438
+          ],
+          "choose": [
+            12.21484661102295,
+            12.21484661102295
+          ]
+        }
+      }
+    },
+    "n1_attribution": {
+      "sha256": "17b723a753301ed1ddc7c0d2f294e6c7bedd13d07e4ef12c435282d132260986",
+      "parameters": 1509390,
+      "max_abs": {
+        "cue": 5.7220458984375e-06,
+        "clause": 6.866455078125e-05
+      },
+      "decisions": {
+        "request": {
+          "total": 208,
+          "same": 208
+        },
+        "templates": {
+          "total": 192,
+          "same": 192
+        },
+        "emissions": {
+          "total": 2216,
+          "same": 2216
+        }
+      },
+      "passed": true,
+      "compatibility": [
+        "one-hot via equality instead of scatter",
+        "float32 validity masks"
+      ],
+      "gradients": {
+        "max_abs": {
+          "read.2": 4.57763671875e-05,
+          "write.4": 7.62939453125e-06
+        },
+        "passed": true,
+        "elements": {
+          "read.2": 64,
+          "write.4": 9856
+        },
+        "norms": {
+          "read.2": [
+            479.8841857910156,
+            479.8841857910156
+          ],
+          "write.4": [
+            484.7080383300781,
+            484.7079772949219
+          ]
+        }
+      },
+      "accepted": 2
+    },
+    "n1_range": {
+      "sha256": "280e9473d2b8315a78aaff8a505e96b86adc4c1bef59eb2d16b83453082150e0",
+      "parameters": 1641759,
+      "max_abs": {
+        "keys": 1.430511474609375e-06,
+        "gate": 1.1444091796875e-05,
+        "edges": 1.52587890625e-05,
+        "span": 0.0023040771484375
+      },
+      "decisions": {
+        "location": {
+          "total": 25,
+          "same": 25
+        },
+        "span": {
+          "total": 25,
+          "same": 25
+        },
+        "admit": {
+          "total": 25,
+          "same": 25
+        },
+        "evidence": {
+          "total": 25,
+          "same": 25
+        },
+        "native_agreement": {
+          "total": 25,
+          "same": 25
+        }
+      },
+      "passed": true,
+      "compatibility": [
+        "float32 validity masks",
+        "GPU round-to-nearest-even into float16 value cache"
+      ],
+      "gradients": {
+        "max_abs": {
+          "accept": 1.1444091796875e-05,
+          "attend.2": 0.0001983642578125,
+          "span": 0.00030517578125
+        },
+        "passed": true,
+        "elements": {
+          "accept": 128,
+          "attend.2": 160,
+          "span": 192
+        },
+        "norms": {
+          "accept": [
+            115.13802337646484,
+            115.13800048828125
+          ],
+          "attend.2": [
+            591.89697265625,
+            591.8965454101562
+          ],
+          "span": [
+            4491.40283203125,
+            4491.40234375
+          ]
+        }
+      },
+      "documents": {
+        "total": 10,
+        "longest": 833,
+        "questions": 25,
+        "cpu": {
+          "accepted": 15,
+          "matches_native": 25
+        },
+        "gpu": {
+          "accepted": 15,
+          "matches_native": 25
+        }
+      },
+      "cache_control": {
+        "samples": 253946,
+        "native_mismatches": 95228,
+        "rounded_mismatches": 0,
+        "correct_rounding": true,
+        "passed": true
+      },
+      "uncorrected_cast_control": {
+        "sha256": "280e9473d2b8315a78aaff8a505e96b86adc4c1bef59eb2d16b83453082150e0",
+        "parameters": 1641759,
+        "max_abs": {
+          "keys": 1.430511474609375e-06,
+          "gate": 1.1444091796875e-05,
+          "edges": 1.52587890625e-05,
+          "span": 0.054229736328125
+        },
+        "decisions": {
+          "location": {
+            "total": 25,
+            "same": 25
+          },
+          "span": {
+            "total": 25,
+            "same": 25
+          },
+          "admit": {
+            "total": 25,
+            "same": 25
+          },
+          "evidence": {
+            "total": 25,
+            "same": 25
+          },
+          "native_agreement": {
+            "total": 25,
+            "same": 25
+          }
+        },
+        "passed": false,
+        "compatibility": [
+          "float32 validity masks"
+        ],
+        "gradients": {
+          "max_abs": {
+            "accept": 1.1444091796875e-05,
+            "attend.2": 0.0001983642578125,
+            "span": 0.1197509765625
+          },
+          "passed": false,
+          "elements": {
+            "accept": 128,
+            "attend.2": 160,
+            "span": 192
+          },
+          "norms": {
+            "accept": [
+              115.13802337646484,
+              115.13800048828125
+            ],
+            "attend.2": [
+              591.89697265625,
+              591.8965454101562
+            ],
+            "span": [
+              4491.40283203125,
+              4490.82470703125
+            ]
+          }
+        },
+        "documents": {
+          "total": 10,
+          "longest": 833,
+          "questions": 25,
+          "cpu": {
+            "accepted": 15,
+            "matches_native": 25
+          },
+          "gpu": {
+            "accepted": 15,
+            "matches_native": 25
+          }
+        }
+      }
+    }
+  },
+  "passed": true
+}

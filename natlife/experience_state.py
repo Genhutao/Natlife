@@ -2,6 +2,7 @@
 
 import torch
 
+from .binding import restore_rows
 from .cue_archive import FILTER_SIZE, MAX_ARCHIVE, Trace
 from .experience_rows import MAX_ROWS, MAX_SUPPORT, Example, Trend
 from .growth_memory import Episodes, Experience
@@ -15,6 +16,11 @@ def dump_experience(state):
         recent=state.recent if state.episodic else (),
         dropped=hex(state.dropped),
         parents=state.parents,
+        **(
+            dict(bindings=[r.to_dict() for r in state.bindings], clock=state.clock)
+            if state.clock or state.bindings
+            else {}
+        ),
         trends=[
             dict(
                 group=r.group,
@@ -94,4 +100,6 @@ def load_experience(data):
         or len(dict(parents)) != len(parents)
     ):
         raise ValueError("invalid observation ancestry")
-    return Experience(episodic, tuple(rows), archive, recent, dropped, parents)
+    clock = data.get("clock", 0)
+    bindings = restore_rows(data.get("bindings", ()), clock)
+    return Experience(episodic, tuple(rows), archive, recent, dropped, parents, bindings, clock)

@@ -40,6 +40,8 @@ class Response:
     trend: dict | None = None
     variation: int | None = None
     provenance: dict | None = None
+    chain: tuple = ()
+    edges: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -70,7 +72,17 @@ class Acquired:
             groups=len(mem.trends),
             examples=sum(len(x.support) for x in mem.trends),
             dates=len({t.day for x in mem.trends for t in x.support}),
-            parameters=sum(x.learned.weight.numel() for x in mem.trends),
+            parameters=sum(x.learned.weight.numel() for x in mem.trends)
+            + sum(x.matrix.numel() for x in mem.bindings),
+            **(
+                dict(
+                    bindings=len(mem.bindings),
+                    consolidated=sum(x.matrix.numel() for x in mem.bindings),
+                    encounters=sum(len(x.witnesses) for x in mem.bindings),
+                )
+                if mem.clock
+                else {}
+            ),
             habits=len(self.tastes),
         )
 
@@ -182,6 +194,10 @@ class Learning:
     def speak(self, r, role, variant):
         if r.variation is not None:
             variant = r.variation
+        if r.chain and r.edges and getattr(self, "attribution", None) is not None:
+            text, ok = self.attribution.realize(r.chain, r.edges, role, variant)
+            if ok:
+                return text, ok
         voice = self.voices[r.style]
         text, ok = voice.realize(r.style, entity_tensor(decode(r.word)), role, variant)
         if r.word and (not ok or decode(r.word) not in text):
@@ -196,7 +212,9 @@ class Learning:
                 (*path.sources, *path.evidence.support, *((cue.origin,) if cue.origin else ()))
             )
         )
-        provenance = path.evidence.report() if self.graph.spread is not None else None
+        provenance = (
+            path.evidence.report() if self.graph.spread is not None or path.evidence.bindings else None
+        )
         if path.settled:
             return Response(
                 cue.act, path.words[-1], src, path.confidence, "observed", provenance=provenance
@@ -339,6 +357,56 @@ class Learning:
         out = None
         if pending and (pending.day != day or turn - pending.turn > 3):
             pending = None
+        # Only a still-focused, grounded answer can license its public explanation.
+        # Re-read the actual graph, including the ablations used in causal tests.
+        explain_net = getattr(self, "attribution", None)
+        if (
+            explain_net is not None
+            # A newly grounded assertion/question changes the graph focus.
+            # A reference to an older answer may only consume an unbound turn.
+            and not (current and style == "evidence")
+            and question
+            and previous
+            and previous.question == "evidence"
+            and day == question.day
+            and 0 < turn - question.turn <= 3
+            and event not in ("hypothetical", "retract")
+        ):
+            score = explain_net.requests(text)
+            if score >= 0.85:
+                path = self.graph.query(mem, question.subject, question.act, day, without)
+                if path.settled and path.relations and len(path.relations) == len(path.words):
+                    refs = tuple(
+                        dict.fromkeys(
+                            (
+                                *path.sources,
+                                *path.evidence.support,
+                                *((question.origin,) if question.origin else ()),
+                                question.turn,
+                            )
+                        )
+                    )
+                    out = Response(
+                        question.act,
+                        path.words[-1],
+                        refs,
+                        min(score, path.confidence),
+                        "observed",
+                        provenance=path.evidence.report(),
+                        chain=(question.subject, *path.words),
+                        edges=path.relations,
+                    )
+                    ready = replace(a, contact=turn, open_request=None, candidate=None)
+                    return Change(
+                        replace(state, attention=ready),
+                        "trace_basis",
+                        question.act,
+                        score,
+                        out,
+                        "other",
+                        question.turn,
+                        action="explain",
+                    )
         if style == "evidence" and current:
             new = Cue(codes(reading.subject), reading.act, turn, day, origin)
             recent = new

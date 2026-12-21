@@ -28,7 +28,7 @@ LIMIT = 8 * 1024 * 1024
 def signature(config):
     hashes = {
         k: digest(ROOT / "adapters" / (config[k] + ".pt"))
-        for k in ("version", "policy", "language", "cursor", "experience", "stance")
+        for k in ("version", "policy", "language", "cursor", "experience", "stance", "retention")
         if config.get(k)
     }
     return json.dumps([1, hashes], sort_keys=True)
@@ -83,6 +83,10 @@ def install(c, blob, now):
         int(memory.episodic.source[-1]) > turn or int(memory.episodic.when[-1]) > stamp.toordinal()
     ):
         raise ValueError("future observation")
+    if memory.clock > turn or any(
+        b.witnesses[-1].turn > turn or b.witnesses[-1].day > stamp.toordinal() for b in memory.bindings
+    ):
+        raise ValueError("future consolidation")
     c.acquired = Acquired(memory, tastes=tastes)
     c.turn = turn
     a, b = state["adaptation"]

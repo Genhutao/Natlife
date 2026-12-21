@@ -36,6 +36,8 @@ class Experience:
     recent: tuple[tuple[tuple, tuple], ...] = ()
     dropped: int = 0
     parents: tuple = ()
+    bindings: tuple = ()
+    clock: int = 0
 
 
 @dataclass(frozen=True)
@@ -47,6 +49,7 @@ class Path:
     trend: dict | None = None
     guessed: tuple[int, ...] = ()
     evidence: Evidence = Evidence()
+    relations: tuple[int, ...] = ()
 
     @property
     def value(self):
@@ -68,6 +71,7 @@ class Growth:
         self.embedding = F.normalize(encoder.tok_emb.weight.detach(), dim=-1)
         self.capacity = capacity
         self.spread = None
+        self.retention = None
 
     @classmethod
     def load(cls, cursor="n1_conflicts", encoder="n1_growth", capacity=128, branches=False):
@@ -119,12 +123,23 @@ class Growth:
     @torch.inference_mode()
     def query(self, state, start, q, day, without=""):
         mem = state.episodic
+        restored, certificate = (), {}
+        if state.bindings and self.retention is not None:
+            from .binding import active
+
+            restored, certificate = active(self, state, start, day, without)
         if state.archive and without != "archive":
-            selected, complete = fetch(state.archive, state.recent if mem else (), start)
+            bridges = tuple((t.key, t.value) for t in restored)
+            selected, complete = fetch(state.archive, (*(state.recent if mem else ()), *bridges), start)
             if not complete:
                 return Path(False, (), (), 0.0)
             if selected:
                 mem = self.restore_traces(selected, mem)
+        if restored:
+            mem = self.restore_traces(restored, mem)
+            # Preserve source chronology across archived, live, and parameter reads.
+            order = mem.source.argsort()
+            mem = Episodes(*(col[order] for col in mem))
         result = Path(False, (), (), 1.0)
         if mem is not None:
             x = self.addresses(mem, self.vector(start), q, day)
@@ -140,14 +155,31 @@ class Growth:
                 and any(state.dropped & footprint(k) for k in (start, *words[:-1]))
             ):
                 return Path(False, (), (), 0.0)
-            result = Path(done and prob >= 0.70, src, words, prob)
+            result = Path(
+                done and prob >= 0.70,
+                src,
+                words,
+                prob,
+                relations=tuple(int(mem.kind[i].argmax()) for i in idx),
+            )
             if self.spread is not None and without not in ("branches", "experience"):
                 matching = response_key(mem.value, mem.value)[None]
                 evidence = self.spread.explain(
                     x, matching, mem.source, idx, result.settled, state.parents
                 )
                 result = replace(result, evidence=evidence)
-        if result.settled or q not in ("purpose", "property") or without == "experience":
+            backed = tuple(
+                certificate[n]
+                for n in dict.fromkeys((*src, *result.evidence.support))
+                if n in certificate
+            )
+            if backed:
+                result = replace(result, evidence=replace(result.evidence, bindings=backed))
+        if (
+            result.settled
+            or q not in ("purpose", "property")
+            or without in ("experience", "no_transfer")
+        ):
             return result
         task = QUESTIONS.index(q)
         # A generalization may be requested for a class or an individual. Never write it back as observed.
@@ -202,7 +234,7 @@ class Growth:
                 group, origin = y, turn
                 rows = reclassify(self.learner, rows, x, y, turn, day)
                 for task in ("property", "purpose"):
-                    earlier = self.query(state, x, task, day, without="experience")
+                    earlier = self.query(state, x, task, day, without="no_transfer")
                     if earlier.settled and len(earlier.sources) == 1:
                         rows = learn(
                             self.learner,
@@ -212,7 +244,7 @@ class Growth:
                             Example(x, earlier.words[0], day, origin, earlier.sources[0]),
                         )
             else:
-                category = self.query(state, x, "kind", day, without="experience")
+                category = self.query(state, x, "kind", day, without="no_transfer")
                 known = member_class(rows, x)
                 if (
                     category.settled
@@ -228,4 +260,17 @@ class Growth:
             if not 0 < parent < turn:
                 raise ValueError("a reference must precede its observation")
             parents = (*parents, (turn, parent))[-2176:]
-        return Experience(updated, rows, archive, recent, dropped, parents)
+        result = replace(
+            state,
+            episodic=updated,
+            trends=rows,
+            archive=archive,
+            recent=recent,
+            dropped=dropped,
+            parents=parents,
+        )
+        if self.retention is not None and without not in ("experience", "binding"):
+            from .binding import commit
+
+            result = commit(self, state, result, Trace(x, y, idx, day, reading.strength, turn))
+        return result

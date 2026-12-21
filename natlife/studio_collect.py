@@ -177,6 +177,84 @@ class Ledger:
             )
 
 
+def classify_failure(response):
+    # Keep external diagnostics private. Only bounded categories reach the ledger.
+    status = response.status_code
+    if status != 400:
+        return "http_" + str(status)
+    try:
+        obj = response.json()
+    except (ValueError, TypeError, AttributeError):
+        return "http_400"
+    if not isinstance(obj, dict):
+        return "http_400"
+    msg = str(obj.get("error", "")).casefold()
+    if re.search(r"\bstream\b", msg) and "upstream" not in msg:
+        return "http_400_format"
+    for kind, terms in (
+        (
+            "content",
+            (
+                "moderation",
+                "content_filter",
+                "content policy",
+                "inappropriate",
+                "sensitive",
+                "安全",
+                "敏感",
+                "违规",
+                "content management",
+            ),
+        ),
+        (
+            "budget",
+            (
+                "exceeded your current quota",
+                "insufficient_quota",
+                "insufficient funds",
+                "no balance",
+                "insufficient balance",
+                "余额不足",
+                "额度已用尽",
+            ),
+        ),
+        ("length", ("length", "max_tokens", "maximum context", "长度", "token limit")),
+        (
+            "format",
+            (
+                "format",
+                "parameter",
+                "messages",
+                "invalid request",
+                "参数",
+                "schema",
+                "thinking",
+                "stream_options",
+                "temperature",
+            ),
+        ),
+        (
+            "service",
+            (
+                "upstream",
+                "busy",
+                "quota",
+                "capacity",
+                "overload",
+                "timeout",
+                "server",
+                "rate",
+                "上游",
+                "超时",
+                "繁忙",
+            ),
+        ),
+    ):
+        if any(x in msg for x in terms):
+            return "http_400_" + kind
+    return "http_400"
+
+
 def query(auth, t, quiet=True):
     url, key, model = auth
     payload = dict(
@@ -198,7 +276,7 @@ def query(auth, t, quiet=True):
             allow_redirects=False,
         )
         if r.status_code != 200:
-            return "http_" + str(r.status_code), usage, None
+            return classify_failure(r), usage, None
         data = r.json()
         if isinstance(data.get("usage"), dict):
             usage = data["usage"]
@@ -208,7 +286,15 @@ def query(auth, t, quiet=True):
         answer = record["message"]["content"]
         if not isinstance(answer, str) or key in answer:
             return "invalid", usage, None
-        if t.version == "prose1":
+        if t.version in ("clue1", "clue_test1"):
+            from .cue_distill import check, extract
+
+            result = (extract if t.version == "clue1" else check)(t, answer)
+        elif t.version in ("clause1", "clause2"):
+            from .paraphrase import parse_pairs
+
+            result = parse_pairs(answer, compact=(t.version == "clause2"))
+        elif t.version == "prose1":
             from .prose import parse_article
 
             result = parse_article(answer)
@@ -265,26 +351,33 @@ def run(args):
                 n = sum(status.values())
                 if (
                     code.startswith("http_4")
-                    and code not in ("http_400", "http_408", "http_429")
+                    and not code.startswith("http_400")
+                    and code not in ("http_408", "http_429")
                     or code.startswith("http_3")
+                    or code == "http_400_budget"
                 ):
                     stop.set()
                 if (
                     n >= 6
                     and (n - status["ok"]) / n > 0.55
-                    or status["http_400"] >= 6
-                    and status["http_400"] / n > 0.2
+                    or sum(v for k, v in status.items() if k.startswith("http_400")) >= max(8, n * 0.25)
                 ):
                     stop.set()
                 if n <= 3 or n % 20 == 0 or stop.is_set():
                     print(args.batch, ledger.stats(args.batch), flush=True)
-            if code in ("ok", "http_400", "disagreement") or retry + 1 == args.attempts:
+            if (
+                code.startswith("http_400")
+                or code in ("ok", "disagreement")
+                or retry + 1 == args.attempts
+            ):
                 return
             if stop.wait(min(45, (4 if code == "http_429" else 1) * 2**retry + random.random())):
                 return
 
-    if args.judge or getattr(args, "verify", False):
-        if args.judge:
+    if args.judge or getattr(args, "verify", False) or getattr(args, "clue_test", False):
+        if getattr(args, "clue_test", False):
+            from .cue_distill import audits as tasks
+        elif args.judge:
             from .studio_grade import tasks
         else:
             from .prose import reviews as tasks
@@ -296,6 +389,10 @@ def run(args):
 
         args.start = 0
         args.count = len(review)
+    elif getattr(args, "clues", False):
+        from .cue_distill import form_task as task
+    elif getattr(args, "pairs", False):
+        from .paraphrase import form_task as task
     elif getattr(args, "prose", False):
         from .prose import form_task as task
     elif args.long:
@@ -336,7 +433,10 @@ def main():
     group.add_argument("--long", action="store_true")
     group.add_argument("--judge", action="store_true")
     group.add_argument("--prose", action="store_true")
+    group.add_argument("--pairs", action="store_true")
     group.add_argument("--verify", action="store_true")
+    group.add_argument("--clues", action="store_true")
+    group.add_argument("--clue-test", action="store_true")
     ap.add_argument("--reason", action="store_true")
     args = ap.parse_args()
     if (

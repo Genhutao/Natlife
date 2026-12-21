@@ -43,6 +43,8 @@ class InitiativeSystem:
     stance: object = None
     reflection: object = None
     learning: object = None
+    verbatim: object = None
+    affective: object = None
 
     @classmethod
     def load(cls, base, devices=False, version="n1_timing"):
@@ -114,6 +116,12 @@ class InitiatedConversation(Conversation):
         self.impressions = None
         self.book = None
         self.acquired = None
+        self.tape = None
+        self.affect_trace = None
+        if getattr(system, "verbatim", None) is not None:
+            from .verbatim import Tape
+
+            self.tape = Tape()
         if system.learning is not None:
             from .growth_session import Acquired
 
@@ -129,6 +137,11 @@ class InitiatedConversation(Conversation):
         if getattr(self, "acquired", None) is not None:
             self.acquired = self.acquired.clear()
         if new_day:
+            self.affect_trace = None
+            if getattr(self, "tape", None) is not None:
+                from .verbatim import Tape
+
+                self.tape = Tape()
             self.delayed = self.floor_state = None
             self.floor_action = "pass"
             self.floor_cue = "ordinary"
@@ -176,6 +189,74 @@ class InitiatedConversation(Conversation):
 
     @torch.inference_mode()
     def step(self, text, day, *, ablate="", variant=None):
+        if getattr(self, "tape", None) is None or text is None:
+            return self._converse(text, day, ablate=ablate, variant=variant)
+        from .verbatim import Tape
+
+        now = day.toordinal()
+        tape = self.tape.retain(now, self.turn + 1) if ablate != "focus" else Tape()
+        copy = self.system.verbatim.decide(text, tape, self.turn + 1)
+        if copy is None:
+            result = self._converse(text, day, ablate=ablate, variant=variant)
+        else:
+            refs = tuple(
+                dict.fromkeys(i for i in (copy.source, tape.enabled if copy.kind == "echo" else 0) if i)
+            )
+            result = self._operate(day, copy.value, "verbatim", copy.report(), refs, ablate, variant)
+        self.tape = tape.record(text, result.get("text", ""), now, self.turn, copy)
+        return result
+
+    def _operate(self, day, value, style, report, refs, ablate, variant):
+        # A span selected as text to copy cannot also assert a new fact, change
+        # a character, or enter a mood into long-term memory. Advance the same
+        # learned turn state without passing the operand into event encoders.
+        self.latest = self.undo = None
+        self.turn += 1
+        self.ticks = 0
+        self.clear_plan()
+        self.pending_voice = self.floor_state = self.delayed = None
+        self.floor_action = "pass"
+        self.floor_cue = "ordinary"
+        signal = F.one_hot(torch.tensor([SIGNALS.index("other")]), len(SIGNALS)).float()
+        row = self._decide(None, day, signal, torch.zeros_like(self.person), ablate, variant)
+        self.pending_voice = None
+        self.active_role = row["role"]
+        self.sequence += 1
+        self.open = False
+        self.drive_source = self.turn
+        row.update(
+            text=value,
+            ended=True,
+            activity="act",
+            pace="rest",
+            voluntary=False,
+            style=style,
+            channel="speak",
+            track="focus",
+            intention=style,
+            thought_step=self.sequence,
+            outgoing=True,
+            source=refs[0] if refs else None,
+            sources=list(refs),
+            linked=any(x != self.turn for x in refs),
+            review=0.0,
+            match=report["confidence"],
+            confidence=report["confidence"],
+            operation=report,
+            recorded=False,
+            pending_focus=False,
+            pending_work=self.simulation is not None,
+            overlap_us=0.0,
+            delivery=1.0,
+            floor="pass",
+            timing_cue="ordinary",
+            used_preview=False,
+        )
+        if self.acquired is not None:
+            row["growth"] = self.acquired.metrics()
+        return row
+
+    def _converse(self, text, day, *, ablate="", variant=None):
         from .impression_model import REGISTERS
 
         special = "plain"
@@ -193,6 +274,20 @@ class InitiatedConversation(Conversation):
             self.floor_cue, self.floor_action, self.floor_state = self.system.floor.sense(
                 text, self.floor_state
             )
+        affect = trace = None
+        if text is not None and getattr(self.system, "affective", None) is not None:
+            trace, affect = self.system.affective.step(
+                getattr(self, "affect_trace", None),
+                text,
+                self.turn + 1,
+                day.toordinal(),
+                ablate="history"
+                if ablate == "affect_history"
+                else ablate.removeprefix("affect_")
+                if ablate.startswith("affect_")
+                else "",
+            )
+            social_read = affect.project(social_read)
         reading = name_override = binding = view = role_confidence = None
         finding = None
         if self.book is not None and text is not None:
@@ -336,6 +431,11 @@ class InitiatedConversation(Conversation):
             social_read=social_read,
             boundary=boundary,
         )
+        if affect is not None:
+            # Commit after super().step captures the undo branch. Rejected
+            # corrections and speculative branches cannot leak into the prior.
+            self.affect_trace = trace
+            output["affective"] = affect.metrics()
         if social_read is not None:
             output["social"] = social_read.metrics()
         act = output["signal"]
@@ -404,6 +504,11 @@ class InitiatedConversation(Conversation):
             )
             output["reflection"] = describe(self.impressions, impression)
             output["reflection"]["event"] = memory_event
+        # A dated recall uses the fast calendar with its age and participant
+        # constraints. A generic pointer has no such constraints and must not
+        # overwrite that retrieval, or treat a question as a new experience.
+        if act == "time_ask" and output.get("channel") == "calendar":
+            finding = None
         if finding is not None:
             if not querying and (
                 getattr(self.system.reader, "keep_questions", False)
@@ -444,7 +549,14 @@ class InitiatedConversation(Conversation):
                     view.reading.cue, self.turn, view.terse, variant=self.sequence % VARIANTS
                 )
         return self.express(
-            output, act, day, finding=finding, reading=reading, impression=impression, change=change
+            output,
+            act,
+            day,
+            finding=finding,
+            reading=reading,
+            impression=impression,
+            change=change,
+            affect=affect,
         )
 
     @torch.inference_mode()
@@ -475,7 +587,9 @@ class InitiatedConversation(Conversation):
         edited.suspended = None
         return edited, edited.express(row, intent, self.latest[-1])
 
-    def express(self, out, act, day, *, finding=None, reading=None, impression=None, change=None):
+    def express(
+        self, out, act, day, *, finding=None, reading=None, impression=None, change=None, affect=None
+    ):
         self.active_role = out["role"]
         work = "none"
         work_mode = "wait"
@@ -530,12 +644,23 @@ class InitiatedConversation(Conversation):
                     reading,
                     impression,
                     change,
+                    affect,
                 )
             elif self.floor_action == "resume" and self.delayed is not None:
-                deferred_turn, act, self.pending_voice, fields, finding, reading, impression, change = (
-                    self.delayed
-                )
+                (
+                    deferred_turn,
+                    act,
+                    self.pending_voice,
+                    fields,
+                    finding,
+                    reading,
+                    impression,
+                    change,
+                    affect,
+                ) = self.delayed
                 out.update(fields)
+                if affect is not None:
+                    out["affective"] = affect.metrics()
                 out["resumed"] = deferred_turn
                 self.delayed = None
             elif self.floor_action != "quiet":
@@ -667,7 +792,26 @@ class InitiatedConversation(Conversation):
             message, out["overlap_us"] = self._parallel(speak, expected)
             return message
 
-        if addition is not None:
+        vocal = ""
+        if affect is not None and speech != "quiet" and not out.get("corrected"):
+            from .affective_bridge import eligible
+
+            if eligible(affect, out, change, act):
+                vocal = render(lambda: affect.realize(variant))
+        if vocal:
+            refs = list(affect.sources)
+            out.update(
+                text=vocal,
+                ended=True,
+                style="affective",
+                channel="speak",
+                track="affect",
+                source=refs[0] if refs else None,
+                sources=refs,
+                linked=any(t < self.turn for t in refs),
+                match=round(affect.confidence, 5),
+            )
+        elif addition is not None:
             if narrative is not None and addition.narrative_step:
                 text, complete = render(
                     lambda: narrative.realize(addition.style, addition.word, out["role"], variant)

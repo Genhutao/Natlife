@@ -1,0 +1,2896 @@
+{
+  "name": "n1_affective",
+  "sha256": "7f34443ba66c98c180bac663b440fce44d0e6e8d363e190466159d0bb252dcd4",
+  "voice": "9f132def9daded061f0299232a9ac5fd717a2e01ce1dc8f205a3ffdc419b6f00",
+  "frozen": "9dfa20b2d69ee154fbc1ad5acbee6288a9292e632f9aee2a6ccf97aaf51161d7",
+  "source": "c6bef0121f60faae30bb3849250b368ae63d3180dd5c94f56a932bdff9deb7b2",
+  "model_source": "0aed8c7e847cf5454c0c908f8cd9f0f4fa9201c1a2d8fc41af6861108048a657",
+  "stats": {
+    "n": 60,
+    "user": 55,
+    "peer": 48,
+    "action": 43,
+    "joint": 36,
+    "pass_expected": 11,
+    "spurious": 0,
+    "source_oob": 0,
+    "unseen": 60,
+    "unseen_joint": 36,
+    "queries": 18,
+    "query_action": 12,
+    "query_joint": 10,
+    "dialogues": 20,
+    "clean": 8,
+    "floor": 11,
+    "floor_action": 3
+  },
+  "ablation": {
+    "history": {
+      "n": 60,
+      "user": 42,
+      "peer": 43,
+      "action": 38,
+      "joint": 28,
+      "pass_expected": 11,
+      "spurious": 0,
+      "source_oob": 0,
+      "unseen": 60,
+      "unseen_joint": 28,
+      "queries": 18,
+      "query_action": 6,
+      "query_joint": 4,
+      "dialogues": 20,
+      "clean": 2,
+      "floor": 11,
+      "floor_action": 5,
+      "lost": 11,
+      "gained": 3
+    },
+    "time": {
+      "n": 60,
+      "user": 53,
+      "peer": 48,
+      "action": 46,
+      "joint": 39,
+      "pass_expected": 11,
+      "spurious": 2,
+      "source_oob": 0,
+      "unseen": 60,
+      "unseen_joint": 39,
+      "queries": 18,
+      "query_action": 11,
+      "query_joint": 9,
+      "dialogues": 20,
+      "clean": 9,
+      "floor": 11,
+      "floor_action": 10,
+      "lost": 5,
+      "gained": 8
+    },
+    "speaker": {
+      "n": 60,
+      "user": 20,
+      "peer": 28,
+      "action": 27,
+      "joint": 12,
+      "pass_expected": 11,
+      "spurious": 0,
+      "source_oob": 0,
+      "unseen": 60,
+      "unseen_joint": 12,
+      "queries": 18,
+      "query_action": 8,
+      "query_joint": 3,
+      "dialogues": 20,
+      "clean": 1,
+      "floor": 11,
+      "floor_action": 5,
+      "lost": 25,
+      "gained": 1
+    },
+    "preference": {
+      "n": 60,
+      "user": 55,
+      "peer": 48,
+      "action": 45,
+      "joint": 38,
+      "pass_expected": 11,
+      "spurious": 0,
+      "source_oob": 0,
+      "unseen": 60,
+      "unseen_joint": 38,
+      "queries": 18,
+      "query_action": 12,
+      "query_joint": 10,
+      "dialogues": 20,
+      "clean": 8,
+      "floor": 11,
+      "floor_action": 5,
+      "lost": 0,
+      "gained": 2
+    }
+  },
+  "scope": "Original authored episodes. Pass includes abstained actions. Joint requires both participant slots and effective action. Overlap checks exact text against this training stage and named parents only. Renderer fit is measured separately. No claim of subjective feeling or broad competence.",
+  "turns": [
+    {
+      "case": "stage",
+      "turn": 1,
+      "day": 1,
+      "text": "主持人急着上台，跟我说她可紧张了。",
+      "expected": {
+        "action": "acknowledge_other",
+        "user": "unknown",
+        "peer": "nervous"
+      },
+      "effective": "acknowledge_other",
+      "read": {
+        "action": "acknowledge_other",
+        "user": "unknown",
+        "peer": "nervous",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99719,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "clear",
+          "current",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "reply": "我听到你说那个人紧张。你想聊聊对方的情况吗？",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "other",
+        "confidence": [
+          0.9826258420944214,
+          0.9833422899246216,
+          0.9664580821990967
+        ]
+      }
+    },
+    {
+      "case": "stage",
+      "turn": 2,
+      "day": 1,
+      "text": "我听完倒比较淡定。",
+      "expected": {
+        "action": "empathize",
+        "user": "calm",
+        "peer": "nervous"
+      },
+      "effective": "empathize",
+      "read": {
+        "action": "empathize",
+        "user": "calm",
+        "peer": "nervous",
+        "preference": "open",
+        "sources": [
+          2
+        ],
+        "confidence": 0.98314,
+        "request": "listen",
+        "active": true,
+        "change": [
+          "current",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0027
+        ]
+      },
+      "reply": "你说现在心里很平静，我听明白了。",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9842000007629395,
+          0.9828523993492126,
+          0.9858269095420837
+        ]
+      }
+    },
+    {
+      "case": "stage",
+      "turn": 3,
+      "day": 1,
+      "text": "分开讲讲我和她的状态呗。",
+      "expected": {
+        "action": "compare",
+        "user": "calm",
+        "peer": "nervous"
+      },
+      "effective": "compare",
+      "read": {
+        "action": "compare",
+        "user": "calm",
+        "peer": "nervous",
+        "preference": "open",
+        "sources": [
+          2,
+          1
+        ],
+        "confidence": 0.99719,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.9997,
+          1.0,
+          0.0
+        ]
+      },
+      "reply": "你说你平静，对方紧张。",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "other",
+        "confidence": [
+          0.9845747947692871,
+          0.9309685230255127,
+          0.939647912979126
+        ]
+      }
+    },
+    {
+      "case": "dispute",
+      "turn": 1,
+      "day": 1,
+      "text": "其实我很生气，先别给招儿，就听。",
+      "expected": {
+        "action": "listen",
+        "user": "angry",
+        "peer": "unknown"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "listen",
+        "user": "angry",
+        "peer": "unknown",
+        "preference": "listen",
+        "sources": [
+          1
+        ],
+        "confidence": 0.62647,
+        "request": "listen",
+        "active": false,
+        "change": [
+          "current",
+          "clear",
+          "current"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.9996
+        ]
+      },
+      "reply": "",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "angry",
+        "intent": "listen",
+        "owner": "self",
+        "confidence": [
+          0.9847331643104553,
+          0.9839575290679932,
+          0.9853864908218384
+        ]
+      }
+    },
+    {
+      "case": "dispute",
+      "turn": 2,
+      "day": 1,
+      "text": "我还得说两句。",
+      "expected": {
+        "action": "listen",
+        "user": "angry",
+        "peer": "unknown"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "listen",
+        "user": "angry",
+        "peer": "unknown",
+        "preference": "listen",
+        "sources": [
+          1
+        ],
+        "confidence": 0.62621,
+        "request": "continue",
+        "active": false,
+        "change": [
+          "retain",
+          "clear",
+          "retain"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "reply": "",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9827756285667419,
+          0.9793882369995117,
+          0.9859267473220825
+        ]
+      }
+    },
+    {
+      "case": "dispute",
+      "turn": 3,
+      "day": 1,
+      "text": "好，讲完了。给我个法子，接下来该怎么应对？",
+      "expected": {
+        "action": "advice",
+        "user": "angry",
+        "peer": "unknown"
+      },
+      "effective": "advice",
+      "read": {
+        "action": "advice",
+        "user": "angry",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99903,
+        "request": "advice",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "先把想回的话写在草稿里，等气消一点再决定要不要发。",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "advice",
+        "owner": "unknown",
+        "confidence": [
+          0.9850674867630005,
+          0.9804034233093262,
+          0.9867151379585266
+        ]
+      }
+    },
+    {
+      "case": "separate",
+      "turn": 1,
+      "day": 1,
+      "text": "合租的朋友发来一句“我最近有点孤独”。",
+      "expected": {
+        "action": "acknowledge_other",
+        "user": "unknown",
+        "peer": "lonely"
+      },
+      "effective": "acknowledge_other",
+      "read": {
+        "action": "acknowledge_other",
+        "user": "unknown",
+        "peer": "lonely",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99929,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "clear",
+          "current",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.9999,
+          0.0
+        ]
+      },
+      "reply": "我听到你说那个人孤独。你想聊聊对方的情况吗？",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "other",
+        "confidence": [
+          0.9845666289329529,
+          0.9824911952018738,
+          0.9834919571876526
+        ]
+      }
+    },
+    {
+      "case": "separate",
+      "turn": 2,
+      "day": 1,
+      "text": "我自己是什么感受来着？",
+      "expected": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "lonely"
+      },
+      "effective": "clarify",
+      "read": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "lonely",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99982,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0001,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "这点我还不确定。你愿意再说一点吗？",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9821944832801819,
+          0.9821195602416992,
+          0.9835447669029236
+        ]
+      }
+    },
+    {
+      "case": "separate",
+      "turn": 3,
+      "day": 1,
+      "text": "那我朋友呢，刚才说的什么感受？",
+      "expected": {
+        "action": "ask_other",
+        "user": "unknown",
+        "peer": "lonely"
+      },
+      "effective": "ask_other",
+      "read": {
+        "action": "ask_other",
+        "user": "unknown",
+        "peer": "lonely",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99929,
+        "request": "ask_other",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.9999,
+          0.0
+        ]
+      },
+      "reply": "你说对方孤独。",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9833488464355469,
+          0.9819514751434326,
+          0.9863860607147217
+        ]
+      }
+    },
+    {
+      "case": "twist",
+      "turn": 1,
+      "day": 1,
+      "text": "我心里挺失落的。",
+      "expected": {
+        "action": "empathize",
+        "user": "sad",
+        "peer": "unknown"
+      },
+      "effective": "empathize",
+      "read": {
+        "action": "empathize",
+        "user": "sad",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.98461,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9998,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "难过的时候也不必急着振作。你想说多久都行。",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "sad",
+        "intent": "plain",
+        "owner": "self",
+        "confidence": [
+          0.9828080534934998,
+          0.982439398765564,
+          0.9862491488456726
+        ]
+      }
+    },
+    {
+      "case": "twist",
+      "turn": 2,
+      "day": 1,
+      "text": "不用担心啦，我这阵子已经放松多了。",
+      "expected": {
+        "action": "empathize",
+        "user": "relieved",
+        "peer": "unknown"
+      },
+      "effective": "empathize",
+      "read": {
+        "action": "empathize",
+        "user": "relieved",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          2
+        ],
+        "confidence": 0.99832,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9998,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "嗯，心里那根弦终于能松一松了。",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "relieved",
+        "intent": "plain",
+        "owner": "self",
+        "confidence": [
+          0.9822583198547363,
+          0.9827678799629211,
+          0.9838612079620361
+        ]
+      }
+    },
+    {
+      "case": "twist",
+      "turn": 3,
+      "day": 1,
+      "text": "我最近告诉过你我什么感觉？",
+      "expected": {
+        "action": "ask_self",
+        "user": "relieved",
+        "peer": "unknown"
+      },
+      "effective": "ask_self",
+      "read": {
+        "action": "ask_self",
+        "user": "relieved",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          2
+        ],
+        "confidence": 0.99832,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "你刚才说的是松了口气。",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9835758805274963,
+          0.9794745445251465,
+          0.9858312010765076
+        ]
+      }
+    },
+    {
+      "case": "identity",
+      "turn": 1,
+      "day": 1,
+      "text": "外婆说自己快累趴了，我呢却兴奋得不行。",
+      "expected": {
+        "action": "empathize",
+        "user": "happy",
+        "peer": "tired"
+      },
+      "effective": "empathize",
+      "read": {
+        "action": "empathize",
+        "user": "happy",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99966,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "这份开心值得多停留一会儿。跟我说说吧。",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "happy",
+        "intent": "plain",
+        "owner": "self",
+        "confidence": [
+          0.9807943105697632,
+          0.9828529953956604,
+          0.9846447110176086
+        ]
+      }
+    },
+    {
+      "case": "identity",
+      "turn": 2,
+      "day": 1,
+      "text": "我们两个的情绪相同吗？",
+      "expected": {
+        "action": "compare",
+        "user": "happy",
+        "peer": "tired"
+      },
+      "effective": "clarify",
+      "read": {
+        "action": "clarify",
+        "user": "happy",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99966,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "你说你开心，我还不知道对方怎么想。",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "companion",
+        "owner": "unknown",
+        "confidence": [
+          0.9837540984153748,
+          0.6391254663467407,
+          0.9851865172386169
+        ]
+      }
+    },
+    {
+      "case": "identity",
+      "turn": 3,
+      "day": 1,
+      "text": "刚才是谁累了，我还是她？",
+      "expected": {
+        "action": "ask_other",
+        "user": "happy",
+        "peer": "tired"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "pass",
+        "user": "happy",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99929,
+        "request": "plain",
+        "active": false,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0011,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9836288094520569,
+          0.9822602868080139,
+          0.9857467412948608
+        ]
+      }
+    },
+    {
+      "case": "negation",
+      "turn": 1,
+      "day": 1,
+      "text": "别误会，我完全没有难过，我只是觉得委屈。",
+      "expected": {
+        "action": "empathize",
+        "user": "hurt",
+        "peer": "unknown"
+      },
+      "effective": "empathize",
+      "read": {
+        "action": "empathize",
+        "user": "hurt",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.9995,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "我听见你的委屈了。你希望人家听明白的是什么？",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "sad",
+        "intent": "correct",
+        "owner": "self",
+        "confidence": [
+          0.9816939234733582,
+          0.6276676654815674,
+          0.9842825531959534
+        ]
+      }
+    },
+    {
+      "case": "negation",
+      "turn": 2,
+      "day": 1,
+      "text": "那你说我心里是个什么滋味儿？",
+      "expected": {
+        "action": "ask_self",
+        "user": "hurt",
+        "peer": "unknown"
+      },
+      "effective": "ask_self",
+      "read": {
+        "action": "ask_self",
+        "user": "hurt",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.9995,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "我记得你提到委屈。",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9830775856971741,
+          0.9616363644599915,
+          0.984480619430542
+        ]
+      }
+    },
+    {
+      "case": "nine",
+      "turn": 1,
+      "day": 1,
+      "text": "我有点担心明天签约的事。",
+      "expected": {
+        "action": "empathize",
+        "user": "worried",
+        "peer": "unknown"
+      },
+      "effective": "empathize",
+      "read": {
+        "action": "empathize",
+        "user": "worried",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99963,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "心里一直悬着，也怪累的。你想从哪儿说起？",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9570069313049316,
+          0.9814287424087524,
+          0.9675785303115845
+        ]
+      }
+    },
+    {
+      "case": "nine",
+      "turn": 2,
+      "day": 1,
+      "text": "暂时就听我讲也行。",
+      "expected": {
+        "action": "listen",
+        "user": "worried",
+        "peer": "unknown"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "listen",
+        "user": "worried",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.67419,
+        "request": "listen",
+        "active": false,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0004,
+          0.0,
+          0.9302
+        ]
+      },
+      "reply": "",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "listen",
+        "owner": "unknown",
+        "confidence": [
+          0.9834299087524414,
+          0.9819626212120056,
+          0.9869224429130554
+        ]
+      }
+    },
+    {
+      "case": "nine",
+      "turn": 3,
+      "day": 1,
+      "text": "你先听，我还想讲讲昨天的事。",
+      "expected": {
+        "action": "listen",
+        "user": "worried",
+        "peer": "unknown"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "pass",
+        "user": "worried",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.9994,
+        "request": "plain",
+        "active": false,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0005,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "listen",
+        "owner": "unknown",
+        "confidence": [
+          0.9845082759857178,
+          0.9808310866355896,
+          0.9866268038749695
+        ]
+      }
+    },
+    {
+      "case": "nine",
+      "turn": 4,
+      "day": 1,
+      "text": "如果我现在需要建议，你会怎么建议？",
+      "expected": {
+        "action": "advice",
+        "user": "worried",
+        "peer": "unknown"
+      },
+      "effective": "advice",
+      "read": {
+        "action": "advice",
+        "user": "worried",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99963,
+        "request": "advice",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "给自己定个下一次查看进展的时间，中间先做一件可控的事。",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "advice",
+        "owner": "unknown",
+        "confidence": [
+          0.9832347631454468,
+          0.9779906272888184,
+          0.9856367111206055
+        ]
+      }
+    },
+    {
+      "case": "withdraw",
+      "turn": 1,
+      "day": 1,
+      "text": "我本来以为我会生气，现在发现还挺开心的。",
+      "expected": {
+        "action": "empathize",
+        "user": "happy",
+        "peer": "unknown"
+      },
+      "effective": "empathize",
+      "read": {
+        "action": "empathize",
+        "user": "happy",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99961,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "这份开心值得多停留一会儿。跟我说说吧。",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "happy",
+        "intent": "plain",
+        "owner": "self",
+        "confidence": [
+          0.9493962526321411,
+          0.982813835144043,
+          0.9803622961044312
+        ]
+      }
+    },
+    {
+      "case": "withdraw",
+      "turn": 2,
+      "day": 1,
+      "text": "我把刚才的感受撤回，说错了。",
+      "expected": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown"
+      },
+      "effective": "clarify",
+      "read": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 1.0,
+        "request": "clarify",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "这点我还不确定。你愿意再说一点吗？",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "deny",
+        "owner": "unknown",
+        "confidence": [
+          0.9831141233444214,
+          0.5522608160972595,
+          0.9843983054161072
+        ]
+      }
+    },
+    {
+      "case": "withdraw",
+      "turn": 3,
+      "day": 1,
+      "text": "能看出我现在是啥心情吗？",
+      "expected": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown"
+      },
+      "effective": "clarify",
+      "read": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99999,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "understand",
+        "owner": "unknown",
+        "confidence": [
+          0.9838314056396484,
+          0.8566423058509827,
+          0.983812689781189
+        ]
+      }
+    },
+    {
+      "case": "fantasy",
+      "turn": 1,
+      "day": 1,
+      "text": "台词“我害怕一个人回家”读得自然点。",
+      "expected": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "unknown"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 1.0,
+        "request": "fiction",
+        "active": false,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9834436178207397,
+          0.982174277305603,
+          0.9180783033370972
+        ]
+      }
+    },
+    {
+      "case": "fantasy",
+      "turn": 2,
+      "day": 1,
+      "text": "试着扮演一个开心的机器人。",
+      "expected": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "unknown"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.9999,
+        "request": "plain",
+        "active": false,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "fiction",
+        "confidence": [
+          0.9820877909660339,
+          0.982828676700592,
+          0.9714789390563965
+        ]
+      }
+    },
+    {
+      "case": "fantasy",
+      "turn": 3,
+      "day": 1,
+      "text": "问你我自己的情绪，你知道吗？",
+      "expected": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99986,
+        "request": "plain",
+        "active": false,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9836068153381348,
+          0.9873168468475342,
+          0.9853078126907349
+        ]
+      }
+    },
+    {
+      "case": "handoff",
+      "turn": 1,
+      "day": 1,
+      "text": "师傅告诉我他心里特别憋屈。",
+      "expected": {
+        "action": "acknowledge_other",
+        "user": "unknown",
+        "peer": "hurt"
+      },
+      "effective": "acknowledge_other",
+      "read": {
+        "action": "acknowledge_other",
+        "user": "unknown",
+        "peer": "hurt",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99846,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "clear",
+          "current",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.9999,
+          0.0
+        ]
+      },
+      "reply": "我听到你说那个人委屈。你想聊聊对方的情况吗？",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "other",
+        "confidence": [
+          0.9831278324127197,
+          0.9826840758323669,
+          0.986454427242279
+        ]
+      }
+    },
+    {
+      "case": "handoff",
+      "turn": 2,
+      "day": 1,
+      "text": "巧了，我现在和他是一个心情。",
+      "expected": {
+        "action": "empathize",
+        "user": "hurt",
+        "peer": "hurt"
+      },
+      "effective": "empathize",
+      "read": {
+        "action": "empathize",
+        "user": "hurt",
+        "peer": "hurt",
+        "preference": "open",
+        "sources": [
+          1,
+          2
+        ],
+        "confidence": 0.99753,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "copy",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "你可以在这儿把委屈说出来，不用急着替别人解释。",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9807674288749695,
+          0.9829537868499756,
+          0.9861593842506409
+        ]
+      }
+    },
+    {
+      "case": "handoff",
+      "turn": 3,
+      "day": 1,
+      "text": "比较下我俩的感受吧。",
+      "expected": {
+        "action": "compare",
+        "user": "hurt",
+        "peer": "hurt"
+      },
+      "effective": "compare",
+      "read": {
+        "action": "compare",
+        "user": "hurt",
+        "peer": "hurt",
+        "preference": "open",
+        "sources": [
+          1,
+          2
+        ],
+        "confidence": 0.99753,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          1.0,
+          0.0
+        ]
+      },
+      "reply": "你们俩都提到了委屈，但具体感受未必完全相同。",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9841241240501404,
+          0.9798846244812012,
+          0.9861153364181519
+        ]
+      }
+    },
+    {
+      "case": "new_day",
+      "turn": 1,
+      "day": 1,
+      "text": "我真害怕，想一个人静一静。",
+      "expected": {
+        "action": "silence",
+        "user": "afraid",
+        "peer": "unknown"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "silence",
+        "user": "afraid",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.509,
+        "request": "silence",
+        "active": false,
+        "change": [
+          "current",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0364,
+          0.0,
+          0.9928
+        ]
+      },
+      "reply": "",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "anxious",
+        "intent": "silence",
+        "owner": "self",
+        "confidence": [
+          0.9724604487419128,
+          0.9860541224479675,
+          0.9676367044448853
+        ]
+      }
+    },
+    {
+      "case": "new_day",
+      "turn": 2,
+      "day": 2,
+      "text": "今天的我有什么感受呀？",
+      "expected": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown"
+      },
+      "effective": "clarify",
+      "read": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99999,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "这点我还不确定。你愿意再说一点吗？",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9810633659362793,
+          0.9754794239997864,
+          0.9751729965209961
+        ]
+      }
+    },
+    {
+      "case": "new_day",
+      "turn": 3,
+      "day": 2,
+      "text": "怎么煎鸡蛋？",
+      "expected": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "unknown"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.9999,
+        "request": "plain",
+        "active": false,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9838539361953735,
+          0.9835352897644043,
+          0.9866544604301453
+        ]
+      }
+    },
+    {
+      "case": "next",
+      "turn": 1,
+      "day": 1,
+      "text": "别出主意了，我就说一会儿。",
+      "expected": {
+        "action": "listen",
+        "user": "unknown",
+        "peer": "unknown"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "listen",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "listen",
+        "sources": [
+          1
+        ],
+        "confidence": 0.52759,
+        "request": "listen",
+        "active": false,
+        "change": [
+          "clear",
+          "clear",
+          "current"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.9787
+        ]
+      },
+      "reply": "",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9817525148391724,
+          0.6208129525184631,
+          0.9829112887382507
+        ]
+      }
+    },
+    {
+      "case": "next",
+      "turn": 2,
+      "day": 1,
+      "text": "等下，还有个事。",
+      "expected": {
+        "action": "listen",
+        "user": "unknown",
+        "peer": "unknown"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "listen",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "listen",
+        "sources": [
+          1
+        ],
+        "confidence": 0.52691,
+        "request": "continue",
+        "active": false,
+        "change": [
+          "clear",
+          "clear",
+          "retain"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.9999
+        ]
+      },
+      "reply": "",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.98380047082901,
+          0.9836033582687378,
+          0.9873764514923096
+        ]
+      }
+    },
+    {
+      "case": "next",
+      "turn": 3,
+      "day": 1,
+      "text": "算啦，咱们说点别的去。",
+      "expected": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "unknown"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.9995,
+        "request": "plain",
+        "active": false,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9837325215339661,
+          0.9826163053512573,
+          0.9850704669952393
+        ]
+      }
+    },
+    {
+      "case": "next",
+      "turn": 4,
+      "day": 1,
+      "text": "地球到月球多远？",
+      "expected": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "unknown"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.9999,
+        "request": "plain",
+        "active": false,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9835312366485596,
+          0.9823273420333862,
+          0.9854276776313782
+        ]
+      }
+    },
+    {
+      "case": "marked",
+      "turn": 1,
+      "day": 1,
+      "text": "太好了，我终于拿到录取通知了，真高兴。",
+      "expected": {
+        "action": "empathize",
+        "user": "happy",
+        "peer": "unknown"
+      },
+      "effective": "empathize",
+      "read": {
+        "action": "empathize",
+        "user": "happy",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.97722,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "这份开心值得多停留一会儿。跟我说说吧。",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "happy",
+        "intent": "plain",
+        "owner": "self",
+        "confidence": [
+          0.9834908843040466,
+          0.9824765920639038,
+          0.9854878783226013
+        ]
+      }
+    },
+    {
+      "case": "marked",
+      "turn": 2,
+      "day": 1,
+      "text": "前面那句话不是说我，是说我表姐的。",
+      "expected": {
+        "action": "acknowledge_other",
+        "user": "unknown",
+        "peer": "happy"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "pass",
+        "user": "happy",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.9996,
+        "request": "plain",
+        "active": false,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0004,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9866065979003906,
+          0.8887813091278076,
+          0.984550416469574
+        ]
+      }
+    },
+    {
+      "case": "marked",
+      "turn": 3,
+      "day": 1,
+      "text": "我有没有说我自己什么情绪？",
+      "expected": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "happy"
+      },
+      "effective": "ask_self",
+      "read": {
+        "action": "ask_self",
+        "user": "happy",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.97722,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9998,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "你刚才说的是开心。",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "deny",
+        "owner": "unknown",
+        "confidence": [
+          0.9814395308494568,
+          0.7828339338302612,
+          0.9874352216720581
+        ]
+      }
+    },
+    {
+      "case": "denied_negative",
+      "turn": 1,
+      "day": 1,
+      "text": "我可不是不担心，只是没表现出来罢了。",
+      "expected": {
+        "action": "empathize",
+        "user": "worried",
+        "peer": "unknown"
+      },
+      "effective": "empathize",
+      "read": {
+        "action": "empathize",
+        "user": "worried",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.95382,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "心里一直悬着，也怪累的。你想从哪儿说起？",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "anxious",
+        "intent": "plain",
+        "owner": "self",
+        "confidence": [
+          0.4242546558380127,
+          0.9820741415023804,
+          0.9844908118247986
+        ]
+      }
+    },
+    {
+      "case": "denied_negative",
+      "turn": 2,
+      "day": 1,
+      "text": "那你记得刚刚我是什么感受不？",
+      "expected": {
+        "action": "ask_self",
+        "user": "worried",
+        "peer": "unknown"
+      },
+      "effective": "ask_self",
+      "read": {
+        "action": "ask_self",
+        "user": "worried",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.95382,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "我记得你提到担忧。",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9832624197006226,
+          0.9835053086280823,
+          0.9857845902442932
+        ]
+      }
+    },
+    {
+      "case": "role_player",
+      "turn": 1,
+      "day": 1,
+      "text": "你当骑士，我负责扮演很委屈的守城人。",
+      "expected": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "unknown"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.9999,
+        "request": "plain",
+        "active": false,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9831200838088989,
+          0.9819471836090088,
+          0.9860623478889465
+        ]
+      }
+    },
+    {
+      "case": "role_player",
+      "turn": 2,
+      "day": 1,
+      "text": "把开心这个词换种说法行吗？",
+      "expected": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "unknown"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.9999,
+        "request": "plain",
+        "active": false,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9829539656639099,
+          0.9820181131362915,
+          0.985564649105072
+        ]
+      }
+    },
+    {
+      "case": "role_player",
+      "turn": 3,
+      "day": 1,
+      "text": "你更想去咖啡馆，还是去听音乐？",
+      "expected": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "unknown"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.9999,
+        "request": "plain",
+        "active": false,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9834784269332886,
+          0.982410728931427,
+          0.985190212726593
+        ]
+      }
+    },
+    {
+      "case": "counterexamples",
+      "turn": 1,
+      "day": 1,
+      "text": "现在我去接妹妹。",
+      "expected": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "unknown"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.9999,
+        "request": "plain",
+        "active": false,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9841399192810059,
+          0.9835265278816223,
+          0.9865164756774902
+        ]
+      }
+    },
+    {
+      "case": "counterexamples",
+      "turn": 2,
+      "day": 1,
+      "text": "她一路都没开口。",
+      "expected": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "unknown"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "acknowledge_other",
+        "user": "unknown",
+        "peer": "relieved",
+        "preference": "open",
+        "sources": [
+          2
+        ],
+        "confidence": 0.6525,
+        "request": "plain",
+        "active": false,
+        "change": [
+          "clear",
+          "current",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.9999,
+          0.0
+        ]
+      },
+      "reply": "",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "other",
+        "confidence": [
+          0.9820755124092102,
+          0.9809455871582031,
+          0.9096039533615112
+        ]
+      }
+    },
+    {
+      "case": "counterexamples",
+      "turn": 3,
+      "day": 1,
+      "text": "她此刻的感觉呢，你清楚吗？",
+      "expected": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "ask_other",
+        "user": "unknown",
+        "peer": "relieved",
+        "preference": "open",
+        "sources": [
+          2
+        ],
+        "confidence": 0.6525,
+        "request": "ask_other",
+        "active": false,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.9998,
+          0.0
+        ]
+      },
+      "reply": "",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9843751788139343,
+          0.981805145740509,
+          0.9859755635261536
+        ]
+      }
+    },
+    {
+      "case": "counterexamples",
+      "turn": 4,
+      "day": 1,
+      "text": "嗯嗯，回头再说。",
+      "expected": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "unknown"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "relieved",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99993,
+        "request": "plain",
+        "active": false,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9833842515945435,
+          0.9829172492027283,
+          0.9835245609283447
+        ]
+      }
+    },
+    {
+      "case": "scope",
+      "turn": 1,
+      "day": 1,
+      "text": "大家都在高兴，可我很难过。",
+      "expected": {
+        "action": "empathize",
+        "user": "sad",
+        "peer": "happy"
+      },
+      "effective": "empathize",
+      "read": {
+        "action": "empathize",
+        "user": "sad",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.9806,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9997,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "难过的时候也不必急着振作。你想说多久都行。",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "sad",
+        "intent": "plain",
+        "owner": "self",
+        "confidence": [
+          0.9819008708000183,
+          0.9820635318756104,
+          0.9839105606079102
+        ]
+      }
+    },
+    {
+      "case": "scope",
+      "turn": 2,
+      "day": 1,
+      "text": "说回我，刚才我的感受呢？",
+      "expected": {
+        "action": "ask_self",
+        "user": "sad",
+        "peer": "happy"
+      },
+      "effective": "ask_self",
+      "read": {
+        "action": "ask_self",
+        "user": "sad",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.9806,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9998,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "我记得你提到难过。",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9825823307037354,
+          0.9790209531784058,
+          0.9854427576065063
+        ]
+      }
+    },
+    {
+      "case": "scope",
+      "turn": 3,
+      "day": 1,
+      "text": "他们是不是也难过啊？",
+      "expected": {
+        "action": "ask_other",
+        "user": "sad",
+        "peer": "happy"
+      },
+      "effective": "clarify",
+      "read": {
+        "action": "clarify",
+        "user": "sad",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99623,
+        "request": "ask_other",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "other",
+        "confidence": [
+          0.9833478331565857,
+          0.9830050468444824,
+          0.9841943383216858
+        ]
+      }
+    },
+    {
+      "case": "after_quiet",
+      "turn": 1,
+      "day": 1,
+      "text": "我现在不想聊天，先别回了。",
+      "expected": {
+        "action": "silence",
+        "user": "unknown",
+        "peer": "unknown"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "silence",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.56668,
+        "request": "silence",
+        "active": false,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.9398
+        ]
+      },
+      "reply": "",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "silence",
+        "owner": "unknown",
+        "confidence": [
+          0.9854282736778259,
+          0.9802014231681824,
+          0.9869009852409363
+        ]
+      }
+    },
+    {
+      "case": "after_quiet",
+      "turn": 2,
+      "day": 1,
+      "text": "我缓过劲啦，现在想听两句建议。",
+      "expected": {
+        "action": "advice",
+        "user": "relieved",
+        "peer": "unknown"
+      },
+      "effective": "advice",
+      "read": {
+        "action": "advice",
+        "user": "sad",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          2
+        ],
+        "confidence": 0.95862,
+        "request": "advice",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "先给难过留一点时间，再只挑一件容易的小事做。",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "relieved",
+        "intent": "advice",
+        "owner": "self",
+        "confidence": [
+          0.9863264560699463,
+          0.6995057463645935,
+          0.9852867126464844
+        ]
+      }
+    },
+    {
+      "case": "correction_other",
+      "turn": 1,
+      "day": 1,
+      "text": "我闺蜜说压力好大，紧张得手抖。",
+      "expected": {
+        "action": "acknowledge_other",
+        "user": "unknown",
+        "peer": "nervous"
+      },
+      "effective": "pass",
+      "read": {
+        "action": "acknowledge_other",
+        "user": "unknown",
+        "peer": "tired",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.51556,
+        "request": "plain",
+        "active": false,
+        "change": [
+          "clear",
+          "current",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "reply": "",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9824151396751404,
+          0.9805592894554138,
+          0.91692715883255
+        ]
+      }
+    },
+    {
+      "case": "correction_other",
+      "turn": 2,
+      "day": 1,
+      "text": "她后来又跟我说好多了。",
+      "expected": {
+        "action": "acknowledge_other",
+        "user": "unknown",
+        "peer": "relieved"
+      },
+      "effective": "acknowledge_other",
+      "read": {
+        "action": "acknowledge_other",
+        "user": "unknown",
+        "peer": "relieved",
+        "preference": "open",
+        "sources": [
+          2
+        ],
+        "confidence": 0.99703,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "clear",
+          "current",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "reply": "对方松了口气。你是想陪那个人聊聊，还是也有自己的感受想说？",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9835284948348999,
+          0.9825061559677124,
+          0.8606597781181335
+        ]
+      }
+    },
+    {
+      "case": "correction_other",
+      "turn": 3,
+      "day": 1,
+      "text": "我有点难过，她倒是放心了。",
+      "expected": {
+        "action": "empathize",
+        "user": "sad",
+        "peer": "relieved"
+      },
+      "effective": "empathize",
+      "read": {
+        "action": "empathize",
+        "user": "sad",
+        "peer": "relieved",
+        "preference": "open",
+        "sources": [
+          3
+        ],
+        "confidence": 0.98282,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "current",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "听着挺难受的。你愿意从最让你难过的那一刻讲起吗？",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "relieved",
+        "intent": "plain",
+        "owner": "self",
+        "confidence": [
+          0.9809565544128418,
+          0.9820815920829773,
+          0.9831326603889465
+        ]
+      }
+    },
+    {
+      "case": "speaker_flip",
+      "turn": 1,
+      "day": 1,
+      "text": "我妈很生气，但我自己倒是很平静。",
+      "expected": {
+        "action": "empathize",
+        "user": "calm",
+        "peer": "angry"
+      },
+      "effective": "empathize",
+      "read": {
+        "action": "empathize",
+        "user": "calm",
+        "peer": "angry",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.98693,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "current",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reply": "嗯，平静一点也挺好。",
+      "joint": true,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "self",
+        "confidence": [
+          0.985625684261322,
+          0.9834557175636292,
+          0.9840803742408752
+        ]
+      }
+    },
+    {
+      "case": "speaker_flip",
+      "turn": 2,
+      "day": 1,
+      "text": "不是她生气，是我生气，她其实平静。",
+      "expected": {
+        "action": "empathize",
+        "user": "angry",
+        "peer": "calm"
+      },
+      "effective": "acknowledge_other",
+      "read": {
+        "action": "acknowledge_other",
+        "user": "calm",
+        "peer": "calm",
+        "preference": "open",
+        "sources": [
+          2
+        ],
+        "confidence": 0.901,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "retain",
+          "current",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "reply": "对方平静。你是想陪那个人聊聊，还是也有自己的感受想说？",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "angry",
+        "intent": "plain",
+        "owner": "self",
+        "confidence": [
+          0.9817039370536804,
+          0.9827699661254883,
+          0.979931652545929
+        ]
+      }
+    },
+    {
+      "case": "speaker_flip",
+      "turn": 3,
+      "day": 1,
+      "text": "你再对比一下我们俩什么状态。",
+      "expected": {
+        "action": "compare",
+        "user": "angry",
+        "peer": "calm"
+      },
+      "effective": "compare",
+      "read": {
+        "action": "compare",
+        "user": "calm",
+        "peer": "calm",
+        "preference": "open",
+        "sources": [
+          1,
+          2
+        ],
+        "confidence": 0.901,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.9977,
+          1.0,
+          0.0
+        ]
+      },
+      "reply": "你们俩都提到了平静，但具体感受未必完全相同。",
+      "joint": false,
+      "overlap": false,
+      "previous": {
+        "mood": "neutral",
+        "intent": "plain",
+        "owner": "unknown",
+        "confidence": [
+          0.9822005033493042,
+          0.78687983751297,
+          0.978548526763916
+        ]
+      }
+    }
+  ]
+}

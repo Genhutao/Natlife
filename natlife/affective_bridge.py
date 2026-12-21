@@ -1,0 +1,73 @@
+"""Arbitrate disjoint learned affect and discourse actions. Only typed outputs cross this boundary."""
+
+from .dialogue_state import MOODS, ROLES
+
+NAMES = dict(
+    sad="难过",
+    hurt="委屈",
+    angry="生气",
+    nervous="紧张",
+    worried="担心",
+    afraid="害怕",
+    lonely="孤独",
+    happy="开心",
+    relieved="松了口气",
+    tired="疲惫",
+    calm="平静",
+)
+
+
+def eligible(d, out, change, act):
+    if not d.active or d.action in ("pass", "silence"):
+        return False
+    if act in (*ROLES[1:], "role_exit", "silence", "pause", "bye") or out.get("role", "none") != "none":
+        return False
+    if change is not None and change.response is not None and change.response.evidence != "dialogue":
+        return False
+    social = out.get("social") or {}
+    if social.get("request", "plain") not in ("plain", "listen", "advice", "silence"):
+        return False
+    if d.action in ("ask_self", "ask_other", "compare", "clarify"):
+        return d.request in ("ask_self", "ask_other", "compare", "clarify") and (
+            d.confidence >= 0.90 or bool(d.sources)
+        )
+    if d.action in ("advice", "listen"):
+        return (
+            d.request in ("advice", "listen", "continue")
+            or d.preference == "listen"
+            and d.user != "unknown"
+        )
+    if change and change.response:
+        return False
+    if d.action == "acknowledge_other":
+        return d.peer != "unknown" and d.change[1] in ("copy", "current") and d.confidence >= 0.92
+    return (
+        d.action == "empathize"
+        and act in (*MOODS[1:], "other")
+        and d.user != "unknown"
+        and d.confidence >= 0.90
+    )
+
+
+def evidence(data, before, after, text, day, refs, checks):
+    pieces = []
+    for i, key in enumerate(("user", "peer")):
+        if data["salience"][i] >= 0.5 and data[key] in NAMES:
+            pieces.append(("你" if i == 0 else "对方") + "的感受可能是" + NAMES[data[key]])
+    if data["salience"][2] >= 0.5 and data["preference"] == "listen":
+        pieces.append("你希望我先听你说")
+    if data["action"] == "advice":
+        pieces.append("你现在想听建议")
+    summary = (
+        "我理解的是，" + "，".join(pieces) + "。"
+        if pieces
+        else "我在核对这份感受属于谁，以及你希望我怎样回应。"
+    )
+    if not refs and data["action"] == "clarify":
+        summary = "我还没有足够的线索确定当事人的感受，先向你确认。"
+    prior = getattr(before, "affect_trace", None)
+    if text and prior is not None and any(n < after.turn for n in refs) and not after.turn <= prior.turn:
+        _, no_history = before.system.affective.step(None, text, after.turn, day.toordinal())
+        if any(getattr(no_history, k) != data[k] for k in ("action", "user", "peer", "preference")):
+            checks.append("撤去先前的情绪与倾听记录后，本轮的判断发生了变化。")
+    return summary

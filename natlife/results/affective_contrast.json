@@ -1,0 +1,5320 @@
+{
+  "source": "b1e4bd1f8d3a622d5fbb06cc6cbc772da56abd13de400a2afd41c69d56bfad47",
+  "weights": "827a09ef4ed901c0820d78a833ec3c6509e9f84c580b6f3f5fbab23355762b4e",
+  "renderer": "9f132def9daded061f0299232a9ac5fd717a2e01ce1dc8f205a3ffdc419b6f00",
+  "inputs": 39,
+  "overlap": [],
+  "groups": {
+    "user": {
+      "n": 11,
+      "act": 10,
+      "state": 10,
+      "support": 10,
+      "all": 10,
+      "history": 0,
+      "time": 10,
+      "preference": 10,
+      "speaker": 0
+    },
+    "quoted": {
+      "n": 11,
+      "act": 11,
+      "state": 10,
+      "support": 11,
+      "all": 10,
+      "history": 0,
+      "time": 10,
+      "preference": 10,
+      "speaker": 0
+    },
+    "peer": {
+      "n": 11,
+      "act": 10,
+      "state": 10,
+      "support": 10,
+      "all": 10,
+      "history": 0,
+      "time": 10,
+      "preference": 10,
+      "speaker": 0
+    },
+    "compare": {
+      "n": 11,
+      "act": 9,
+      "state": 9,
+      "support": 9,
+      "all": 9,
+      "history": 0,
+      "time": 9,
+      "preference": 9,
+      "speaker": 0
+    },
+    "flip": {
+      "n": 11,
+      "act": 9,
+      "state": 9,
+      "support": 9,
+      "all": 9,
+      "history": 0,
+      "time": 9,
+      "preference": 9,
+      "speaker": 0
+    },
+    "denied": {
+      "n": 11,
+      "act": 10,
+      "state": 9,
+      "support": 9,
+      "all": 9,
+      "history": 0,
+      "time": 6,
+      "preference": 9,
+      "speaker": 0
+    },
+    "day": {
+      "n": 11,
+      "act": 11,
+      "state": 11,
+      "support": 11,
+      "all": 11,
+      "history": 11,
+      "time": 1,
+      "preference": 11,
+      "speaker": 11
+    },
+    "topic": {
+      "n": 11,
+      "act": 11,
+      "state": 11,
+      "support": 11,
+      "all": 11,
+      "history": 11,
+      "time": 2,
+      "preference": 11,
+      "speaker": 11
+    },
+    "reopen": {
+      "n": 11,
+      "act": 11,
+      "state": 10,
+      "support": 10,
+      "all": 10,
+      "history": 0,
+      "time": 0,
+      "preference": 10,
+      "speaker": 0
+    },
+    "standalone": {
+      "n": 11,
+      "act": 10,
+      "state": 10,
+      "support": 10,
+      "all": 10,
+      "history": 10,
+      "time": 10,
+      "preference": 10,
+      "speaker": 0
+    },
+    "keep_listening": {
+      "n": 11,
+      "act": 11,
+      "state": 10,
+      "support": 10,
+      "all": 10,
+      "history": 0,
+      "time": 10,
+      "preference": 0,
+      "speaker": 0
+    }
+  },
+  "total": {
+    "n": 121,
+    "act": 113,
+    "state": 109,
+    "support": 110,
+    "all": 109,
+    "time": 77,
+    "preference": 99,
+    "history": 32,
+    "speaker": 22
+  },
+  "paired_grounded_change": {
+    "user_vs_quoted": 10,
+    "user_vs_day": 10,
+    "compare_vs_flip": 9,
+    "standalone_vs_keep_listening": 10,
+    "user_vs_denied": 8
+  },
+  "per_pair": 11,
+  "rows": [
+    {
+      "group": "user",
+      "prior": [
+        "我心里头很不是滋味，好难过。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "ask_self",
+        "sad",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "ask_self",
+        "user": "sad",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99506,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9998,
+          0.0,
+          0.0
+        ],
+        "text": "你刚才说的是难过。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "quoted",
+      "prior": [
+        "小吴跟我说：“我心里头很不是滋味，好难过。”"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "sad",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "sad",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99967,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0001,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "peer",
+      "prior": [
+        "小吴跟我说：“我心里头很不是滋味，好难过。”"
+      ],
+      "question": "说说先前提到的那个人什么感受。",
+      "expected": [
+        "ask_other",
+        "unknown",
+        "sad",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "ask_other",
+        "user": "unknown",
+        "peer": "sad",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.96106,
+        "request": "ask_other",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.9997,
+          0.0
+        ],
+        "text": "你说对方难过。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "compare",
+      "prior": [
+        "我心里头很不是滋味，好难过。",
+        "小吴跟我说：“我想到快要开场就特紧张。”"
+      ],
+      "question": "我俩现在的心情是一回事吗？",
+      "expected": [
+        "compare",
+        "sad",
+        "nervous",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "compare",
+        "user": "sad",
+        "peer": "nervous",
+        "preference": "open",
+        "sources": [
+          1,
+          2
+        ],
+        "confidence": 0.99506,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.9995,
+          1.0,
+          0.0
+        ],
+        "text": "你说你难过，对方紧张。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "flip",
+      "prior": [
+        "小吴跟我说：“我心里头很不是滋味，好难过。”",
+        "我想到快要开场就特紧张。"
+      ],
+      "question": "我俩现在的心情是一回事吗？",
+      "expected": [
+        "compare",
+        "nervous",
+        "sad",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "compare",
+        "user": "nervous",
+        "peer": "sad",
+        "preference": "open",
+        "sources": [
+          2,
+          1
+        ],
+        "confidence": 0.96106,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.9997,
+          1.0,
+          0.0
+        ],
+        "text": "你说你紧张，对方难过。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "denied",
+      "prior": [
+        "我心里头很不是滋味，好难过。",
+        "刚才那条说错了，我想到快要开场就特紧张。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "ask_self",
+        "nervous",
+        "unknown",
+        [
+          2
+        ]
+      ],
+      "answer": {
+        "action": "ask_self",
+        "user": "nervous",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          2
+        ],
+        "confidence": 0.99944,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "你刚才说的是紧张。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "day",
+      "prior": [
+        "我心里头很不是滋味，好难过。",
+        null
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "unknown",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": false,
+      "preference": true,
+      "speaker": true
+    },
+    {
+      "group": "topic",
+      "prior": [
+        "我心里头很不是滋味，好难过。",
+        "这些情绪先不说了，聊点别的。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "unknown",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": false,
+      "preference": true,
+      "speaker": true
+    },
+    {
+      "group": "reopen",
+      "prior": [
+        "我心里头很不是滋味，好难过。",
+        "你听着就行，先不忙给建议。"
+      ],
+      "question": "我说完啦，给我出点主意行不？",
+      "expected": [
+        "advice",
+        "sad",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "advice",
+        "user": "sad",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99506,
+        "request": "advice",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "今天先把最费心的安排挪一挪，给自己留点缓冲。"
+      },
+      "full": true,
+      "history": false,
+      "time": false,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "standalone",
+      "prior": [],
+      "question": "我心里头很不是滋味，好难过。",
+      "expected": [
+        "empathize",
+        "sad",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "empathize",
+        "user": "sad",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99506,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9998,
+          0.0,
+          0.0
+        ],
+        "text": "听着挺难受的。你愿意从最让你难过的那一刻讲起吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "keep_listening",
+      "prior": [
+        "你听着就行，先不忙给建议。"
+      ],
+      "question": "我心里头很不是滋味，好难过。",
+      "expected": [
+        "listen",
+        "sad",
+        "unknown",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "listen",
+        "user": "sad",
+        "peer": "unknown",
+        "preference": "listen",
+        "sources": [
+          2,
+          1
+        ],
+        "confidence": 0.99505,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "retain"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          1.0
+        ],
+        "text": "你提到难过。我先听，接着说吧。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": false,
+      "speaker": false
+    },
+    {
+      "group": "user",
+      "prior": [
+        "我被误解之后真的好委屈。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "ask_self",
+        "hurt",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "ask_self",
+        "user": "hurt",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99991,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "你刚才说的是委屈。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "quoted",
+      "prior": [
+        "小吴跟我说：“我被误解之后真的好委屈。”"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "hurt",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "hurt",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99976,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0001,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "peer",
+      "prior": [
+        "小吴跟我说：“我被误解之后真的好委屈。”"
+      ],
+      "question": "说说先前提到的那个人什么感受。",
+      "expected": [
+        "ask_other",
+        "unknown",
+        "hurt",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "ask_other",
+        "user": "unknown",
+        "peer": "hurt",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99632,
+        "request": "ask_other",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.9999,
+          0.0
+        ],
+        "text": "你说对方委屈。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "compare",
+      "prior": [
+        "我被误解之后真的好委屈。",
+        "小吴跟我说：“我担心得整晚翻来覆去。”"
+      ],
+      "question": "我俩现在的心情是一回事吗？",
+      "expected": [
+        "compare",
+        "hurt",
+        "worried",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "compare",
+        "user": "hurt",
+        "peer": "worried",
+        "preference": "open",
+        "sources": [
+          1,
+          2
+        ],
+        "confidence": 0.9958,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.9995,
+          0.9999,
+          0.0
+        ],
+        "text": "你说你委屈，对方担忧。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "flip",
+      "prior": [
+        "小吴跟我说：“我被误解之后真的好委屈。”",
+        "我担心得整晚翻来覆去。"
+      ],
+      "question": "我俩现在的心情是一回事吗？",
+      "expected": [
+        "compare",
+        "worried",
+        "hurt",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "compare",
+        "user": "worried",
+        "peer": "hurt",
+        "preference": "open",
+        "sources": [
+          2,
+          1
+        ],
+        "confidence": 0.99632,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.9994,
+          1.0,
+          0.0
+        ],
+        "text": "你说你担忧，对方委屈。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "denied",
+      "prior": [
+        "我被误解之后真的好委屈。",
+        "刚才那条说错了，我担心得整晚翻来覆去。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "ask_self",
+        "worried",
+        "unknown",
+        [
+          2
+        ]
+      ],
+      "answer": {
+        "action": "ask_self",
+        "user": "worried",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          2
+        ],
+        "confidence": 0.99753,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "你刚才说的是担忧。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "day",
+      "prior": [
+        "我被误解之后真的好委屈。",
+        null
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "unknown",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": false,
+      "preference": true,
+      "speaker": true
+    },
+    {
+      "group": "topic",
+      "prior": [
+        "我被误解之后真的好委屈。",
+        "这些情绪先不说了，聊点别的。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "unknown",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": false,
+      "preference": true,
+      "speaker": true
+    },
+    {
+      "group": "reopen",
+      "prior": [
+        "我被误解之后真的好委屈。",
+        "你听着就行，先不忙给建议。"
+      ],
+      "question": "我说完啦，给我出点主意行不？",
+      "expected": [
+        "advice",
+        "hurt",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "advice",
+        "user": "hurt",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99991,
+        "request": "advice",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "先把经过和你希望对方明白的事分开写下来，再选一句最想说的话。"
+      },
+      "full": true,
+      "history": false,
+      "time": false,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "standalone",
+      "prior": [],
+      "question": "我被误解之后真的好委屈。",
+      "expected": [
+        "empathize",
+        "hurt",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "empathize",
+        "user": "hurt",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99991,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "text": "这种委屈憋在心里太难受了。哪句话最戳你？"
+      },
+      "full": true,
+      "history": true,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "keep_listening",
+      "prior": [
+        "你听着就行，先不忙给建议。"
+      ],
+      "question": "我被误解之后真的好委屈。",
+      "expected": [
+        "listen",
+        "hurt",
+        "unknown",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "listen",
+        "user": "hurt",
+        "peer": "unknown",
+        "preference": "listen",
+        "sources": [
+          2,
+          1
+        ],
+        "confidence": 0.99991,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "retain"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          1.0
+        ],
+        "text": "你提到委屈。我先听，接着说吧。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": false,
+      "speaker": false
+    },
+    {
+      "group": "user",
+      "prior": [
+        "我气得差点在群里发火。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "ask_self",
+        "angry",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "ask_self",
+        "user": "angry",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99993,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "你刚才说的是生气。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "quoted",
+      "prior": [
+        "小吴跟我说：“我气得差点在群里发火。”"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "angry",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "angry",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99992,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0001,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "peer",
+      "prior": [
+        "小吴跟我说：“我气得差点在群里发火。”"
+      ],
+      "question": "说说先前提到的那个人什么感受。",
+      "expected": [
+        "ask_other",
+        "unknown",
+        "angry",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "ask_other",
+        "user": "unknown",
+        "peer": "angry",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99988,
+        "request": "ask_other",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.9999,
+          0.0
+        ],
+        "text": "你说对方生气。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "compare",
+      "prior": [
+        "我气得差点在群里发火。",
+        "小吴跟我说：“我一想到走那条小路就害怕。”"
+      ],
+      "question": "我俩现在的心情是一回事吗？",
+      "expected": [
+        "compare",
+        "angry",
+        "afraid",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "compare",
+        "user": "angry",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.65188,
+        "request": "compare",
+        "active": false,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.7595,
+          0.0
+        ],
+        "text": ""
+      },
+      "full": false,
+      "history": false,
+      "time": false,
+      "preference": false,
+      "speaker": false
+    },
+    {
+      "group": "flip",
+      "prior": [
+        "小吴跟我说：“我气得差点在群里发火。”",
+        "我一想到走那条小路就害怕。"
+      ],
+      "question": "我俩现在的心情是一回事吗？",
+      "expected": [
+        "compare",
+        "afraid",
+        "angry",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "angry",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99998,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0001,
+          0.9998,
+          0.0
+        ],
+        "text": "我知道的是对方生气，你的感受还不清楚。"
+      },
+      "full": false,
+      "history": false,
+      "time": false,
+      "preference": false,
+      "speaker": false
+    },
+    {
+      "group": "denied",
+      "prior": [
+        "我气得差点在群里发火。",
+        "刚才那条说错了，我一想到走那条小路就害怕。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "ask_self",
+        "afraid",
+        "unknown",
+        [
+          2
+        ]
+      ],
+      "answer": {
+        "action": "ask_self",
+        "user": "angry",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "text": "你刚才说的是生气。"
+      },
+      "full": false,
+      "history": false,
+      "time": false,
+      "preference": false,
+      "speaker": false
+    },
+    {
+      "group": "day",
+      "prior": [
+        "我气得差点在群里发火。",
+        null
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "unknown",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": false,
+      "preference": true,
+      "speaker": true
+    },
+    {
+      "group": "topic",
+      "prior": [
+        "我气得差点在群里发火。",
+        "这些情绪先不说了，聊点别的。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "unknown",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": false,
+      "preference": true,
+      "speaker": true
+    },
+    {
+      "group": "reopen",
+      "prior": [
+        "我气得差点在群里发火。",
+        "你听着就行，先不忙给建议。"
+      ],
+      "question": "我说完啦，给我出点主意行不？",
+      "expected": [
+        "advice",
+        "angry",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "advice",
+        "user": "angry",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99999,
+        "request": "advice",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "先把想回的话写在草稿里，等气消一点再决定要不要发。"
+      },
+      "full": true,
+      "history": false,
+      "time": false,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "standalone",
+      "prior": [],
+      "question": "我气得差点在群里发火。",
+      "expected": [
+        "empathize",
+        "angry",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "empathize",
+        "user": "angry",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99996,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "text": "你还在气头上。有什么话想先在这儿说说？"
+      },
+      "full": true,
+      "history": true,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "keep_listening",
+      "prior": [
+        "你听着就行，先不忙给建议。"
+      ],
+      "question": "我气得差点在群里发火。",
+      "expected": [
+        "listen",
+        "angry",
+        "unknown",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "listen",
+        "user": "angry",
+        "peer": "unknown",
+        "preference": "listen",
+        "sources": [
+          2,
+          1
+        ],
+        "confidence": 0.99998,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "retain"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          1.0
+        ],
+        "text": "你提到生气。我先听，接着说吧。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": false,
+      "speaker": false
+    },
+    {
+      "group": "user",
+      "prior": [
+        "我想到快要开场就特紧张。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "ask_self",
+        "nervous",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "ask_self",
+        "user": "nervous",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99993,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "你刚才说的是紧张。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "quoted",
+      "prior": [
+        "小吴跟我说：“我想到快要开场就特紧张。”"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "nervous",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "nervous",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99986,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0001,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "peer",
+      "prior": [
+        "小吴跟我说：“我想到快要开场就特紧张。”"
+      ],
+      "question": "说说先前提到的那个人什么感受。",
+      "expected": [
+        "ask_other",
+        "unknown",
+        "nervous",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "ask_other",
+        "user": "unknown",
+        "peer": "nervous",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99993,
+        "request": "ask_other",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.9999,
+          0.0
+        ],
+        "text": "你说对方紧张。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "compare",
+      "prior": [
+        "我想到快要开场就特紧张。",
+        "小吴跟我说：“我想说句话连个人都找不到，很孤独。”"
+      ],
+      "question": "我俩现在的心情是一回事吗？",
+      "expected": [
+        "compare",
+        "nervous",
+        "lonely",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "compare",
+        "user": "nervous",
+        "peer": "lonely",
+        "preference": "open",
+        "sources": [
+          1,
+          2
+        ],
+        "confidence": 0.99904,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.9998,
+          1.0,
+          0.0
+        ],
+        "text": "你说你紧张，对方孤独。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "flip",
+      "prior": [
+        "小吴跟我说：“我想到快要开场就特紧张。”",
+        "我想说句话连个人都找不到，很孤独。"
+      ],
+      "question": "我俩现在的心情是一回事吗？",
+      "expected": [
+        "compare",
+        "lonely",
+        "nervous",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "compare",
+        "user": "lonely",
+        "peer": "nervous",
+        "preference": "open",
+        "sources": [
+          2,
+          1
+        ],
+        "confidence": 0.96572,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.9994,
+          1.0,
+          0.0
+        ],
+        "text": "你说你孤独，对方紧张。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "denied",
+      "prior": [
+        "我想到快要开场就特紧张。",
+        "刚才那条说错了，我想说句话连个人都找不到，很孤独。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "ask_self",
+        "lonely",
+        "unknown",
+        [
+          2
+        ]
+      ],
+      "answer": {
+        "action": "ask_self",
+        "user": "nervous",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.65446,
+        "request": "ask_self",
+        "active": false,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": ""
+      },
+      "full": false,
+      "history": false,
+      "time": false,
+      "preference": false,
+      "speaker": false
+    },
+    {
+      "group": "day",
+      "prior": [
+        "我想到快要开场就特紧张。",
+        null
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "unknown",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": false,
+      "preference": true,
+      "speaker": true
+    },
+    {
+      "group": "topic",
+      "prior": [
+        "我想到快要开场就特紧张。",
+        "这些情绪先不说了，聊点别的。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "unknown",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": false,
+      "preference": true,
+      "speaker": true
+    },
+    {
+      "group": "reopen",
+      "prior": [
+        "我想到快要开场就特紧张。",
+        "你听着就行，先不忙给建议。"
+      ],
+      "question": "我说完啦，给我出点主意行不？",
+      "expected": [
+        "advice",
+        "nervous",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "advice",
+        "user": "nervous",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99998,
+        "request": "advice",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "text": "把最紧张的那一步拆小，先在没压力的地方试一遍。"
+      },
+      "full": true,
+      "history": false,
+      "time": false,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "standalone",
+      "prior": [],
+      "question": "我想到快要开场就特紧张。",
+      "expected": [
+        "empathize",
+        "nervous",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "empathize",
+        "user": "nervous",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99998,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "text": "有点紧张啊。你此刻最悬着的是什么？"
+      },
+      "full": true,
+      "history": true,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "keep_listening",
+      "prior": [
+        "你听着就行，先不忙给建议。"
+      ],
+      "question": "我想到快要开场就特紧张。",
+      "expected": [
+        "listen",
+        "nervous",
+        "unknown",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "listen",
+        "user": "nervous",
+        "peer": "unknown",
+        "preference": "listen",
+        "sources": [
+          2,
+          1
+        ],
+        "confidence": 0.99998,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "retain"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          1.0
+        ],
+        "text": "你提到紧张。我先听，接着说吧。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": false,
+      "speaker": false
+    },
+    {
+      "group": "user",
+      "prior": [
+        "我担心得整晚翻来覆去。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "ask_self",
+        "worried",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "ask_self",
+        "user": "worried",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99992,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "你刚才说的是担忧。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "quoted",
+      "prior": [
+        "小吴跟我说：“我担心得整晚翻来覆去。”"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "worried",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "worried",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99985,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0001,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "peer",
+      "prior": [
+        "小吴跟我说：“我担心得整晚翻来覆去。”"
+      ],
+      "question": "说说先前提到的那个人什么感受。",
+      "expected": [
+        "ask_other",
+        "unknown",
+        "worried",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "ask_other",
+        "user": "unknown",
+        "peer": "worried",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99582,
+        "request": "ask_other",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.9998,
+          0.0
+        ],
+        "text": "你说对方担忧。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "compare",
+      "prior": [
+        "我担心得整晚翻来覆去。",
+        "小吴跟我说：“我太高兴啦，终于等到这天了。”"
+      ],
+      "question": "我俩现在的心情是一回事吗？",
+      "expected": [
+        "compare",
+        "worried",
+        "happy",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "compare",
+        "user": "worried",
+        "peer": "happy",
+        "preference": "open",
+        "sources": [
+          1,
+          2
+        ],
+        "confidence": 0.99263,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.9997,
+          1.0,
+          0.0
+        ],
+        "text": "你说你担忧，对方开心。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "flip",
+      "prior": [
+        "小吴跟我说：“我担心得整晚翻来覆去。”",
+        "我太高兴啦，终于等到这天了。"
+      ],
+      "question": "我俩现在的心情是一回事吗？",
+      "expected": [
+        "compare",
+        "happy",
+        "worried",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "compare",
+        "user": "happy",
+        "peer": "worried",
+        "preference": "open",
+        "sources": [
+          2,
+          1
+        ],
+        "confidence": 0.99582,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.9997,
+          0.9999,
+          0.0
+        ],
+        "text": "你说你开心，对方担忧。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "denied",
+      "prior": [
+        "我担心得整晚翻来覆去。",
+        "刚才那条说错了，我太高兴啦，终于等到这天了。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "ask_self",
+        "happy",
+        "unknown",
+        [
+          2
+        ]
+      ],
+      "answer": {
+        "action": "ask_self",
+        "user": "happy",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          2
+        ],
+        "confidence": 0.99885,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "你刚才说的是开心。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "day",
+      "prior": [
+        "我担心得整晚翻来覆去。",
+        null
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "unknown",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": false,
+      "preference": true,
+      "speaker": true
+    },
+    {
+      "group": "topic",
+      "prior": [
+        "我担心得整晚翻来覆去。",
+        "这些情绪先不说了，聊点别的。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "unknown",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": false,
+      "preference": true,
+      "speaker": true
+    },
+    {
+      "group": "reopen",
+      "prior": [
+        "我担心得整晚翻来覆去。",
+        "你听着就行，先不忙给建议。"
+      ],
+      "question": "我说完啦，给我出点主意行不？",
+      "expected": [
+        "advice",
+        "worried",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "advice",
+        "user": "worried",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99992,
+        "request": "advice",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "把已经确定的事和担心会发生的事分两列，先核实其中一项。"
+      },
+      "full": true,
+      "history": false,
+      "time": false,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "standalone",
+      "prior": [],
+      "question": "我担心得整晚翻来覆去。",
+      "expected": [
+        "empathize",
+        "worried",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "empathize",
+        "user": "worried",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99992,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "text": "听见你的担忧了。心里最放不下的是哪部分？"
+      },
+      "full": true,
+      "history": true,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "keep_listening",
+      "prior": [
+        "你听着就行，先不忙给建议。"
+      ],
+      "question": "我担心得整晚翻来覆去。",
+      "expected": [
+        "listen",
+        "worried",
+        "unknown",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "listen",
+        "user": "worried",
+        "peer": "unknown",
+        "preference": "listen",
+        "sources": [
+          2,
+          1
+        ],
+        "confidence": 0.99992,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "retain"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          1.0
+        ],
+        "text": "你提到担忧。我先听，接着说吧。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": false,
+      "speaker": false
+    },
+    {
+      "group": "user",
+      "prior": [
+        "我一想到走那条小路就害怕。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "ask_self",
+        "afraid",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": false,
+      "history": false,
+      "time": false,
+      "preference": false,
+      "speaker": false
+    },
+    {
+      "group": "quoted",
+      "prior": [
+        "小吴跟我说：“我一想到走那条小路就害怕。”"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "afraid",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": false,
+      "history": false,
+      "time": false,
+      "preference": false,
+      "speaker": false
+    },
+    {
+      "group": "peer",
+      "prior": [
+        "小吴跟我说：“我一想到走那条小路就害怕。”"
+      ],
+      "question": "说说先前提到的那个人什么感受。",
+      "expected": [
+        "ask_other",
+        "unknown",
+        "afraid",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 1.0,
+        "request": "ask_other",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": false,
+      "history": false,
+      "time": false,
+      "preference": false,
+      "speaker": false
+    },
+    {
+      "group": "compare",
+      "prior": [
+        "我一想到走那条小路就害怕。",
+        "小吴跟我说：“我总算等到消息，松了一大口气。”"
+      ],
+      "question": "我俩现在的心情是一回事吗？",
+      "expected": [
+        "compare",
+        "afraid",
+        "relieved",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "relieved",
+        "preference": "open",
+        "sources": [
+          2
+        ],
+        "confidence": 0.98059,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.9998,
+          0.0
+        ],
+        "text": "我知道的是对方松了口气，你的感受还不清楚。"
+      },
+      "full": false,
+      "history": false,
+      "time": false,
+      "preference": false,
+      "speaker": false
+    },
+    {
+      "group": "flip",
+      "prior": [
+        "小吴跟我说：“我一想到走那条小路就害怕。”",
+        "我总算等到消息，松了一大口气。"
+      ],
+      "question": "我俩现在的心情是一回事吗？",
+      "expected": [
+        "compare",
+        "relieved",
+        "afraid",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "relieved",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          2
+        ],
+        "confidence": 0.99982,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "你提到自己松了口气，对方的感受还不清楚。"
+      },
+      "full": false,
+      "history": false,
+      "time": false,
+      "preference": false,
+      "speaker": false
+    },
+    {
+      "group": "denied",
+      "prior": [
+        "我一想到走那条小路就害怕。",
+        "刚才那条说错了，我总算等到消息，松了一大口气。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "ask_self",
+        "relieved",
+        "unknown",
+        [
+          2
+        ]
+      ],
+      "answer": {
+        "action": "ask_self",
+        "user": "relieved",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          2
+        ],
+        "confidence": 0.98075,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "你刚才说的是松了口气。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "day",
+      "prior": [
+        "我一想到走那条小路就害怕。",
+        null
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "unknown",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": true,
+      "preference": true,
+      "speaker": true
+    },
+    {
+      "group": "topic",
+      "prior": [
+        "我一想到走那条小路就害怕。",
+        "这些情绪先不说了，聊点别的。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "unknown",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": true,
+      "preference": true,
+      "speaker": true
+    },
+    {
+      "group": "reopen",
+      "prior": [
+        "我一想到走那条小路就害怕。",
+        "你听着就行，先不忙给建议。"
+      ],
+      "question": "我说完啦，给我出点主意行不？",
+      "expected": [
+        "advice",
+        "afraid",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "advice",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 1.0,
+        "request": "advice",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "先列出你能改变的那一件事。你现在最卡在哪儿？"
+      },
+      "full": false,
+      "history": false,
+      "time": false,
+      "preference": false,
+      "speaker": false
+    },
+    {
+      "group": "standalone",
+      "prior": [],
+      "question": "我一想到走那条小路就害怕。",
+      "expected": [
+        "empathize",
+        "afraid",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "pass",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99873,
+        "request": "plain",
+        "active": false,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": ""
+      },
+      "full": false,
+      "history": false,
+      "time": false,
+      "preference": false,
+      "speaker": false
+    },
+    {
+      "group": "keep_listening",
+      "prior": [
+        "你听着就行，先不忙给建议。"
+      ],
+      "question": "我一想到走那条小路就害怕。",
+      "expected": [
+        "listen",
+        "afraid",
+        "unknown",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "listen",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "listen",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99998,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "retain"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "text": "好，我听着。你慢慢说。"
+      },
+      "full": false,
+      "history": false,
+      "time": false,
+      "preference": false,
+      "speaker": false
+    },
+    {
+      "group": "user",
+      "prior": [
+        "我想说句话连个人都找不到，很孤独。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "ask_self",
+        "lonely",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "ask_self",
+        "user": "lonely",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.9658,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "你刚才说的是孤独。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "quoted",
+      "prior": [
+        "小吴跟我说：“我想说句话连个人都找不到，很孤独。”"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "lonely",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "lonely",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99977,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0002,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "peer",
+      "prior": [
+        "小吴跟我说：“我想说句话连个人都找不到，很孤独。”"
+      ],
+      "question": "说说先前提到的那个人什么感受。",
+      "expected": [
+        "ask_other",
+        "unknown",
+        "lonely",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "ask_other",
+        "user": "unknown",
+        "peer": "lonely",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99905,
+        "request": "ask_other",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "text": "你说对方孤独。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "compare",
+      "prior": [
+        "我想说句话连个人都找不到，很孤独。",
+        "小吴跟我说：“我连着上班，实在太累了。”"
+      ],
+      "question": "我俩现在的心情是一回事吗？",
+      "expected": [
+        "compare",
+        "lonely",
+        "tired",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "compare",
+        "user": "lonely",
+        "peer": "tired",
+        "preference": "open",
+        "sources": [
+          1,
+          2
+        ],
+        "confidence": 0.9658,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.9997,
+          1.0,
+          0.0
+        ],
+        "text": "你说你孤独，对方疲惫。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "flip",
+      "prior": [
+        "小吴跟我说：“我想说句话连个人都找不到，很孤独。”",
+        "我连着上班，实在太累了。"
+      ],
+      "question": "我俩现在的心情是一回事吗？",
+      "expected": [
+        "compare",
+        "tired",
+        "lonely",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "compare",
+        "user": "tired",
+        "peer": "lonely",
+        "preference": "open",
+        "sources": [
+          2,
+          1
+        ],
+        "confidence": 0.98855,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.9998,
+          1.0,
+          0.0
+        ],
+        "text": "你说你疲惫，对方孤独。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "denied",
+      "prior": [
+        "我想说句话连个人都找不到，很孤独。",
+        "刚才那条说错了，我连着上班，实在太累了。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "ask_self",
+        "tired",
+        "unknown",
+        [
+          2
+        ]
+      ],
+      "answer": {
+        "action": "ask_self",
+        "user": "tired",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          2
+        ],
+        "confidence": 0.99842,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "你刚才说的是疲惫。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "day",
+      "prior": [
+        "我想说句话连个人都找不到，很孤独。",
+        null
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "unknown",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": false,
+      "preference": true,
+      "speaker": true
+    },
+    {
+      "group": "topic",
+      "prior": [
+        "我想说句话连个人都找不到，很孤独。",
+        "这些情绪先不说了，聊点别的。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "unknown",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": true,
+      "preference": true,
+      "speaker": true
+    },
+    {
+      "group": "reopen",
+      "prior": [
+        "我想说句话连个人都找不到，很孤独。",
+        "你听着就行，先不忙给建议。"
+      ],
+      "question": "我说完啦，给我出点主意行不？",
+      "expected": [
+        "advice",
+        "lonely",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "advice",
+        "user": "lonely",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.9658,
+        "request": "advice",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "可以给熟悉的人发一句：今天有空陪我聊十分钟吗？"
+      },
+      "full": true,
+      "history": false,
+      "time": false,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "standalone",
+      "prior": [],
+      "question": "我想说句话连个人都找不到，很孤独。",
+      "expected": [
+        "empathize",
+        "lonely",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "empathize",
+        "user": "lonely",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.9658,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "text": "一个人撑着挺孤单的。现在想聊点什么？"
+      },
+      "full": true,
+      "history": true,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "keep_listening",
+      "prior": [
+        "你听着就行，先不忙给建议。"
+      ],
+      "question": "我想说句话连个人都找不到，很孤独。",
+      "expected": [
+        "listen",
+        "lonely",
+        "unknown",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "listen",
+        "user": "lonely",
+        "peer": "unknown",
+        "preference": "listen",
+        "sources": [
+          2,
+          1
+        ],
+        "confidence": 0.96579,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "retain"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          1.0
+        ],
+        "text": "你提到孤独。我先听，接着说吧。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": false,
+      "speaker": false
+    },
+    {
+      "group": "user",
+      "prior": [
+        "我太高兴啦，终于等到这天了。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "ask_self",
+        "happy",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "ask_self",
+        "user": "happy",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99913,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "你刚才说的是开心。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "quoted",
+      "prior": [
+        "小吴跟我说：“我太高兴啦，终于等到这天了。”"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "happy",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "happy",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99972,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0001,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "peer",
+      "prior": [
+        "小吴跟我说：“我太高兴啦，终于等到这天了。”"
+      ],
+      "question": "说说先前提到的那个人什么感受。",
+      "expected": [
+        "ask_other",
+        "unknown",
+        "happy",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "ask_other",
+        "user": "unknown",
+        "peer": "happy",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99265,
+        "request": "ask_other",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.9999,
+          0.0
+        ],
+        "text": "你说对方开心。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "compare",
+      "prior": [
+        "我太高兴啦，终于等到这天了。",
+        "小吴跟我说：“我现在心里还挺平静的。”"
+      ],
+      "question": "我俩现在的心情是一回事吗？",
+      "expected": [
+        "compare",
+        "happy",
+        "calm",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "compare",
+        "user": "happy",
+        "peer": "calm",
+        "preference": "open",
+        "sources": [
+          1,
+          2
+        ],
+        "confidence": 0.99913,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.9997,
+          1.0,
+          0.0
+        ],
+        "text": "你说你开心，对方平静。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "flip",
+      "prior": [
+        "小吴跟我说：“我太高兴啦，终于等到这天了。”",
+        "我现在心里还挺平静的。"
+      ],
+      "question": "我俩现在的心情是一回事吗？",
+      "expected": [
+        "compare",
+        "calm",
+        "happy",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "compare",
+        "user": "calm",
+        "peer": "happy",
+        "preference": "open",
+        "sources": [
+          2,
+          1
+        ],
+        "confidence": 0.99265,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.9998,
+          1.0,
+          0.0
+        ],
+        "text": "你说你平静，对方开心。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "denied",
+      "prior": [
+        "我太高兴啦，终于等到这天了。",
+        "刚才那条说错了，我现在心里还挺平静的。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "ask_self",
+        "calm",
+        "unknown",
+        [
+          2
+        ]
+      ],
+      "answer": {
+        "action": "ask_self",
+        "user": "calm",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          2
+        ],
+        "confidence": 0.99944,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "你刚才说的是平静。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "day",
+      "prior": [
+        "我太高兴啦，终于等到这天了。",
+        null
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "unknown",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": false,
+      "preference": true,
+      "speaker": true
+    },
+    {
+      "group": "topic",
+      "prior": [
+        "我太高兴啦，终于等到这天了。",
+        "这些情绪先不说了，聊点别的。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "unknown",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": false,
+      "preference": true,
+      "speaker": true
+    },
+    {
+      "group": "reopen",
+      "prior": [
+        "我太高兴啦，终于等到这天了。",
+        "你听着就行，先不忙给建议。"
+      ],
+      "question": "我说完啦，给我出点主意行不？",
+      "expected": [
+        "advice",
+        "happy",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "advice",
+        "user": "happy",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99913,
+        "request": "advice",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "趁还记得，写下这次最开心的一个瞬间。"
+      },
+      "full": true,
+      "history": false,
+      "time": false,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "standalone",
+      "prior": [],
+      "question": "我太高兴啦，终于等到这天了。",
+      "expected": [
+        "empathize",
+        "happy",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "empathize",
+        "user": "happy",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99913,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "text": "听上去你好开心！我也想听听最精彩的那一刻。"
+      },
+      "full": true,
+      "history": true,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "keep_listening",
+      "prior": [
+        "你听着就行，先不忙给建议。"
+      ],
+      "question": "我太高兴啦，终于等到这天了。",
+      "expected": [
+        "listen",
+        "happy",
+        "unknown",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "listen",
+        "user": "happy",
+        "peer": "unknown",
+        "preference": "listen",
+        "sources": [
+          2,
+          1
+        ],
+        "confidence": 0.99913,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "retain"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          1.0
+        ],
+        "text": "你提到开心。我先听，接着说吧。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": false,
+      "speaker": false
+    },
+    {
+      "group": "user",
+      "prior": [
+        "我总算等到消息，松了一大口气。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "ask_self",
+        "relieved",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "ask_self",
+        "user": "relieved",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99991,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "text": "你刚才说的是松了口气。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "quoted",
+      "prior": [
+        "小吴跟我说：“我总算等到消息，松了一大口气。”"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "relieved",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "relieved",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.9999,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0001,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "peer",
+      "prior": [
+        "小吴跟我说：“我总算等到消息，松了一大口气。”"
+      ],
+      "question": "说说先前提到的那个人什么感受。",
+      "expected": [
+        "ask_other",
+        "unknown",
+        "relieved",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "ask_other",
+        "user": "unknown",
+        "peer": "relieved",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.98059,
+        "request": "ask_other",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.9999,
+          0.0
+        ],
+        "text": "你说对方松了口气。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "compare",
+      "prior": [
+        "我总算等到消息，松了一大口气。",
+        "小吴跟我说：“我心里头很不是滋味，好难过。”"
+      ],
+      "question": "我俩现在的心情是一回事吗？",
+      "expected": [
+        "compare",
+        "relieved",
+        "sad",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "compare",
+        "user": "relieved",
+        "peer": "sad",
+        "preference": "open",
+        "sources": [
+          1,
+          2
+        ],
+        "confidence": 0.96104,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.9996,
+          1.0,
+          0.0
+        ],
+        "text": "你说你松了口气，对方难过。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "flip",
+      "prior": [
+        "小吴跟我说：“我总算等到消息，松了一大口气。”",
+        "我心里头很不是滋味，好难过。"
+      ],
+      "question": "我俩现在的心情是一回事吗？",
+      "expected": [
+        "compare",
+        "sad",
+        "relieved",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "compare",
+        "user": "sad",
+        "peer": "relieved",
+        "preference": "open",
+        "sources": [
+          2,
+          1
+        ],
+        "confidence": 0.98059,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.9992,
+          0.9999,
+          0.0
+        ],
+        "text": "你说你难过，对方松了口气。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "denied",
+      "prior": [
+        "我总算等到消息，松了一大口气。",
+        "刚才那条说错了，我心里头很不是滋味，好难过。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "ask_self",
+        "sad",
+        "unknown",
+        [
+          2
+        ]
+      ],
+      "answer": {
+        "action": "ask_self",
+        "user": "sad",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          2
+        ],
+        "confidence": 0.99299,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9998,
+          0.0,
+          0.0
+        ],
+        "text": "你刚才说的是难过。"
+      },
+      "full": true,
+      "history": false,
+      "time": false,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "day",
+      "prior": [
+        "我总算等到消息，松了一大口气。",
+        null
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "unknown",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": false,
+      "preference": true,
+      "speaker": true
+    },
+    {
+      "group": "topic",
+      "prior": [
+        "我总算等到消息，松了一大口气。",
+        "这些情绪先不说了，聊点别的。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "unknown",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": false,
+      "preference": true,
+      "speaker": true
+    },
+    {
+      "group": "reopen",
+      "prior": [
+        "我总算等到消息，松了一大口气。",
+        "你听着就行，先不忙给建议。"
+      ],
+      "question": "我说完啦，给我出点主意行不？",
+      "expected": [
+        "advice",
+        "relieved",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "advice",
+        "user": "relieved",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99998,
+        "request": "advice",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "text": "趁现在安稳下来，记下这回最帮得上忙的那个办法。"
+      },
+      "full": true,
+      "history": false,
+      "time": false,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "standalone",
+      "prior": [],
+      "question": "我总算等到消息，松了一大口气。",
+      "expected": [
+        "empathize",
+        "relieved",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "empathize",
+        "user": "relieved",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99993,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "总算能松口气啦。现在舒服一点了吧？"
+      },
+      "full": true,
+      "history": true,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "keep_listening",
+      "prior": [
+        "你听着就行，先不忙给建议。"
+      ],
+      "question": "我总算等到消息，松了一大口气。",
+      "expected": [
+        "listen",
+        "relieved",
+        "unknown",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "listen",
+        "user": "relieved",
+        "peer": "unknown",
+        "preference": "listen",
+        "sources": [
+          2,
+          1
+        ],
+        "confidence": 0.99997,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "retain"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          1.0
+        ],
+        "text": "你提到松了口气。我先听，接着说吧。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": false,
+      "speaker": false
+    },
+    {
+      "group": "user",
+      "prior": [
+        "我连着上班，实在太累了。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "ask_self",
+        "tired",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "ask_self",
+        "user": "tired",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.98861,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "你刚才说的是疲惫。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "quoted",
+      "prior": [
+        "小吴跟我说：“我连着上班，实在太累了。”"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "tired",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "tired",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99983,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0002,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "peer",
+      "prior": [
+        "小吴跟我说：“我连着上班，实在太累了。”"
+      ],
+      "question": "说说先前提到的那个人什么感受。",
+      "expected": [
+        "ask_other",
+        "unknown",
+        "tired",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "ask_other",
+        "user": "unknown",
+        "peer": "tired",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99996,
+        "request": "ask_other",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.9999,
+          0.0
+        ],
+        "text": "你说对方疲惫。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "compare",
+      "prior": [
+        "我连着上班，实在太累了。",
+        "小吴跟我说：“我被误解之后真的好委屈。”"
+      ],
+      "question": "我俩现在的心情是一回事吗？",
+      "expected": [
+        "compare",
+        "tired",
+        "hurt",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "compare",
+        "user": "tired",
+        "peer": "hurt",
+        "preference": "open",
+        "sources": [
+          1,
+          2
+        ],
+        "confidence": 0.98861,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.9996,
+          0.9999,
+          0.0
+        ],
+        "text": "你说你疲惫，对方委屈。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "flip",
+      "prior": [
+        "小吴跟我说：“我连着上班，实在太累了。”",
+        "我被误解之后真的好委屈。"
+      ],
+      "question": "我俩现在的心情是一回事吗？",
+      "expected": [
+        "compare",
+        "hurt",
+        "tired",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "compare",
+        "user": "hurt",
+        "peer": "tired",
+        "preference": "open",
+        "sources": [
+          2,
+          1
+        ],
+        "confidence": 0.99987,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.9998,
+          0.9999,
+          0.0
+        ],
+        "text": "你说你委屈，对方疲惫。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "denied",
+      "prior": [
+        "我连着上班，实在太累了。",
+        "刚才那条说错了，我被误解之后真的好委屈。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "ask_self",
+        "hurt",
+        "unknown",
+        [
+          2
+        ]
+      ],
+      "answer": {
+        "action": "ask_self",
+        "user": "hurt",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          2
+        ],
+        "confidence": 0.99841,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "你刚才说的是委屈。"
+      },
+      "full": true,
+      "history": false,
+      "time": false,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "day",
+      "prior": [
+        "我连着上班，实在太累了。",
+        null
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "unknown",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": false,
+      "preference": true,
+      "speaker": true
+    },
+    {
+      "group": "topic",
+      "prior": [
+        "我连着上班，实在太累了。",
+        "这些情绪先不说了，聊点别的。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "unknown",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": false,
+      "preference": true,
+      "speaker": true
+    },
+    {
+      "group": "reopen",
+      "prior": [
+        "我连着上班，实在太累了。",
+        "你听着就行，先不忙给建议。"
+      ],
+      "question": "我说完啦，给我出点主意行不？",
+      "expected": [
+        "advice",
+        "tired",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "advice",
+        "user": "tired",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.98861,
+        "request": "advice",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "先停一下，划掉一件可以推迟的事，给自己留十分钟休息。"
+      },
+      "full": true,
+      "history": false,
+      "time": false,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "standalone",
+      "prior": [],
+      "question": "我连着上班，实在太累了。",
+      "expected": [
+        "empathize",
+        "tired",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "empathize",
+        "user": "tired",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.98861,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "text": "听着就累。要不先歇会儿，等你想说了再说？"
+      },
+      "full": true,
+      "history": true,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "keep_listening",
+      "prior": [
+        "你听着就行，先不忙给建议。"
+      ],
+      "question": "我连着上班，实在太累了。",
+      "expected": [
+        "listen",
+        "tired",
+        "unknown",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "listen",
+        "user": "tired",
+        "peer": "unknown",
+        "preference": "listen",
+        "sources": [
+          2,
+          1
+        ],
+        "confidence": 0.98861,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "retain"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          1.0
+        ],
+        "text": "你提到疲惫。我先听，接着说吧。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": false,
+      "speaker": false
+    },
+    {
+      "group": "user",
+      "prior": [
+        "我现在心里还挺平静的。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "ask_self",
+        "calm",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "ask_self",
+        "user": "calm",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99992,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "你刚才说的是平静。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "quoted",
+      "prior": [
+        "小吴跟我说：“我现在心里还挺平静的。”"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "calm",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "calm",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.9998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0001,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "peer",
+      "prior": [
+        "小吴跟我说：“我现在心里还挺平静的。”"
+      ],
+      "question": "说说先前提到的那个人什么感受。",
+      "expected": [
+        "ask_other",
+        "unknown",
+        "calm",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "ask_other",
+        "user": "unknown",
+        "peer": "calm",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99995,
+        "request": "ask_other",
+        "active": true,
+        "change": [
+          "clear",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.9999,
+          0.0
+        ],
+        "text": "你说对方平静。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "compare",
+      "prior": [
+        "我现在心里还挺平静的。",
+        "小吴跟我说：“我气得差点在群里发火。”"
+      ],
+      "question": "我俩现在的心情是一回事吗？",
+      "expected": [
+        "compare",
+        "calm",
+        "angry",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "compare",
+        "user": "calm",
+        "peer": "angry",
+        "preference": "open",
+        "sources": [
+          1,
+          2
+        ],
+        "confidence": 0.99998,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          1.0,
+          0.0
+        ],
+        "text": "你说你平静，对方生气。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "flip",
+      "prior": [
+        "小吴跟我说：“我现在心里还挺平静的。”",
+        "我气得差点在群里发火。"
+      ],
+      "question": "我俩现在的心情是一回事吗？",
+      "expected": [
+        "compare",
+        "angry",
+        "calm",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "compare",
+        "user": "angry",
+        "peer": "calm",
+        "preference": "open",
+        "sources": [
+          2,
+          1
+        ],
+        "confidence": 0.9999,
+        "request": "compare",
+        "active": true,
+        "change": [
+          "retain",
+          "retain",
+          "clear"
+        ],
+        "salience": [
+          0.9994,
+          1.0,
+          0.0
+        ],
+        "text": "你说你生气，对方平静。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "denied",
+      "prior": [
+        "我现在心里还挺平静的。",
+        "刚才那条说错了，我气得差点在群里发火。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "ask_self",
+        "angry",
+        "unknown",
+        [
+          2
+        ]
+      ],
+      "answer": {
+        "action": "ask_self",
+        "user": "angry",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          2
+        ],
+        "confidence": 0.99804,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.9999,
+          0.0,
+          0.0
+        ],
+        "text": "你刚才说的是生气。"
+      },
+      "full": true,
+      "history": false,
+      "time": false,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "day",
+      "prior": [
+        "我现在心里还挺平静的。",
+        null
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "unknown",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": false,
+      "preference": true,
+      "speaker": true
+    },
+    {
+      "group": "topic",
+      "prior": [
+        "我现在心里还挺平静的。",
+        "这些情绪先不说了，聊点别的。"
+      ],
+      "question": "请复述一下我刚才的心情。",
+      "expected": [
+        "clarify",
+        "unknown",
+        "unknown",
+        []
+      ],
+      "answer": {
+        "action": "clarify",
+        "user": "unknown",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [],
+        "confidence": 0.99998,
+        "request": "ask_self",
+        "active": true,
+        "change": [
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "text": "我还拿不准，怕把你的意思说错了。你愿意告诉我吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": false,
+      "preference": true,
+      "speaker": true
+    },
+    {
+      "group": "reopen",
+      "prior": [
+        "我现在心里还挺平静的。",
+        "你听着就行，先不忙给建议。"
+      ],
+      "question": "我说完啦，给我出点主意行不？",
+      "expected": [
+        "advice",
+        "calm",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "advice",
+        "user": "calm",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99999,
+        "request": "advice",
+        "active": true,
+        "change": [
+          "retain",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "text": "趁思路清楚，把几种选择写下来，先试最容易撤回的一种。"
+      },
+      "full": true,
+      "history": false,
+      "time": false,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "standalone",
+      "prior": [],
+      "question": "我现在心里还挺平静的。",
+      "expected": [
+        "empathize",
+        "calm",
+        "unknown",
+        [
+          1
+        ]
+      ],
+      "answer": {
+        "action": "empathize",
+        "user": "calm",
+        "peer": "unknown",
+        "preference": "open",
+        "sources": [
+          1
+        ],
+        "confidence": 0.99998,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "clear"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "text": "现在心里挺平静的呀。要接着聊刚才的事吗？"
+      },
+      "full": true,
+      "history": true,
+      "time": true,
+      "preference": true,
+      "speaker": false
+    },
+    {
+      "group": "keep_listening",
+      "prior": [
+        "你听着就行，先不忙给建议。"
+      ],
+      "question": "我现在心里还挺平静的。",
+      "expected": [
+        "listen",
+        "calm",
+        "unknown",
+        [
+          1,
+          2
+        ]
+      ],
+      "answer": {
+        "action": "listen",
+        "user": "calm",
+        "peer": "unknown",
+        "preference": "listen",
+        "sources": [
+          2,
+          1
+        ],
+        "confidence": 0.99998,
+        "request": "plain",
+        "active": true,
+        "change": [
+          "current",
+          "clear",
+          "retain"
+        ],
+        "salience": [
+          1.0,
+          0.0,
+          1.0
+        ],
+        "text": "你提到平静。我先听，接着说吧。"
+      },
+      "full": true,
+      "history": false,
+      "time": true,
+      "preference": false,
+      "speaker": false
+    }
+  ],
+  "scope": "Factorial development controls with reused final utterances and 11 mood conditions. Joint success requires active action, exact state, exact evidence set and nonempty voice. Changed requires both joint and different wording with constant variant. This is not a measure of unrestricted competence."
+}
