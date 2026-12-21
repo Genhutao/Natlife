@@ -79,9 +79,13 @@ def create_app(
     turn_taking=False,
     floor_name="n1_dialogic",
     facts=None,
+    theatre=None,
+    afterthought=False,
 ):
-    if (turn_taking or facts) and not proactive:
-        raise ValueError("turn-taking and fact reading require proactive dialogue")
+    if afterthought and theatre not in ("n1_viewpoint", "n1_nuance", "n1_discourse", "n1_shared"):
+        raise ValueError("afterthought requires learned cast memory")
+    if (turn_taking or facts or theatre) and not proactive:
+        raise ValueError("turn-taking, fact reading and theatre require proactive dialogue")
     authority = f"{HOST}:{port}"
 
     @asynccontextmanager
@@ -99,10 +103,20 @@ def create_app(
                 from .turntaking import load_floor
 
                 app.state.network.floor = load_floor(floor_name)
-            if facts:
-                from .fact_model import load_facts
+            if theatre:
+                from .theatre_model import Theatre
 
-                app.state.network.reader = load_facts(facts)
+                app.state.network.theatre = Theatre.load(theatre)
+                if afterthought:
+                    from .afterthought import Continuation
+
+                    app.state.network.continuation = Continuation.load(
+                        app.state.network.theatre.memory.binding
+                    )
+            if facts:
+                from .reader import load_reader
+
+                app.state.network.reader = load_reader(facts)
         app.state.lock = asyncio.Lock()
         app.state.connections = 0
         yield
@@ -130,7 +144,12 @@ def create_app(
             "later": min(delay, 10.5),
             "rest": max(delay, 45),
         }
-        return time.monotonic() + interval[output["pace"]]
+        # A distinct focus policy may still be active after the general controller rests.
+        # Wake it for a decision. This never forces a message.
+        seconds = interval[output["pace"]]
+        if output.get("pending_focus"):
+            seconds = min(seconds, interval["normal"])
+        return time.monotonic() + seconds
 
     @app.get("/")
     def home():
@@ -192,6 +211,8 @@ def create_app(
                     proactive=proactive,
                     turn_taking=turn_taking,
                     facts=facts,
+                    theatre=theatre,
+                    afterthought=afterthought,
                     exercises=exercises,
                     auto=auto,
                     day=str(day),
@@ -345,7 +366,23 @@ if __name__ == "__main__":
         choices=("n1_turns", "n1_interval", "n1_handoff", "n1_dialogic"),
         default="n1_dialogic",
     )
-    parser.add_argument("--facts", choices=("n1_facts", "n1_cues"))
+    parser.add_argument(
+        "--theatre",
+        choices=(
+            "n1_stage",
+            "n1_perform",
+            "n1_cast",
+            "n1_props",
+            "n1_viewpoint",
+            "n1_nuance",
+            "n1_discourse",
+            "n1_shared",
+        ),
+    )
+    parser.add_argument(
+        "--facts", choices=("n1_facts", "n1_cues", "n1_reading", "n1_paths", "n1_trails")
+    )
+    parser.add_argument("--afterthought", action="store_true")
     parser.add_argument(
         "--version",
         choices=[
@@ -370,6 +407,8 @@ if __name__ == "__main__":
             turn_taking=args.turn_taking,
             floor_name=args.floor_name,
             facts=args.facts,
+            theatre=args.theatre,
+            afterthought=args.afterthought,
         ),
         host=HOST,
         port=args.port,

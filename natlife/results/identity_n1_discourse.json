@@ -1,0 +1,2558 @@
+{
+  "tag": "n1_discourse",
+  "model": "n1_attentive",
+  "theatre": "n1_discourse",
+  "facts": null,
+  "sha256": "ba7cf01cd86c2488b021cf60472a5741c738b21cac5136fe159dae4b61e3d00b",
+  "correct": {
+    "role": 142,
+    "completed": 148,
+    "joint": 134,
+    "mentions": 38,
+    "wording": 38,
+    "not_mixed": 30
+  },
+  "totals": {
+    "role": 148,
+    "completed": 148,
+    "joint": 148,
+    "mentions": 46,
+    "wording": 46,
+    "not_mixed": 35
+  },
+  "dialogues": [
+    {
+      "key": "balcony",
+      "turns": [
+        {
+          "input": "我叫陶米，我在阳台上种的菜刚冒了两棵小苗。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "你好，陶米。很高兴认识你。",
+          "role": "none",
+          "signal": "other",
+          "scene": "my_name",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "input": "你来扮演一只猫，陪我守着花盆吧。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "喵～要摸摸我的耳朵吗？",
+          "role": "cat",
+          "signal": "cat",
+          "scene": null,
+          "sources": [
+            2
+          ]
+        },
+        {
+          "input": "风一大它们就歪，我还有点舍不得关窗。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "我在听，你不用强打精神。",
+          "role": "cat",
+          "signal": "sad",
+          "scene": null,
+          "sources": [
+            3
+          ]
+        },
+        {
+          "input": "小猫，是谁种的菜？只报我的名字。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "陶米",
+          "role": "cat",
+          "signal": "role_talk",
+          "scene": "ask_my_name",
+          "sources": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "input": "现在换你当骑士，给幼苗想个挡风的办法。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "（俯身行礼）殿下，听候您的差遣。",
+          "role": "knight",
+          "signal": "knight",
+          "scene": null,
+          "sources": [
+            5
+          ]
+        },
+        {
+          "input": "骑士，你还记得我叫什么吗？",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "你叫陶米，我记在旅簿里了。",
+          "role": "knight",
+          "signal": "role_talk",
+          "scene": "ask_my_name",
+          "sources": [
+            1,
+            5,
+            6
+          ]
+        },
+        {
+          "input": "结束扮演。咱们正常聊，移盆选早上还是晚上？",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "这段先收尾啦。",
+          "role": "none",
+          "signal": "role_exit",
+          "scene": null,
+          "sources": [
+            7
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "ferry",
+      "turns": [
+        {
+          "input": "这段戏你演渡船人陆桥，我来坐船。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "我是陆桥。你想跟我说什么？",
+          "role": "named",
+          "signal": "named",
+          "scene": null,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "input": "船要开了，你先用一句话介绍自己，带上姓名。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "陆桥",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_your_name",
+          "sources": [
+            1,
+            2
+          ]
+        },
+        {
+          "input": "我叫叶满，想搭最后一班船。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "叶满，我念对了吧？",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "my_name",
+          "sources": [
+            1,
+            3
+          ]
+        },
+        {
+          "input": "我一想到要离开这座城，又期待又难受。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "你可以把委屈说出来，哪怕只说一两句。",
+          "role": "named",
+          "signal": "sad",
+          "scene": null,
+          "sources": [
+            4
+          ]
+        },
+        {
+          "input": "船票上该写哪个乘客的名字？只说名字。",
+          "checks": {
+            "role": true,
+            "mentions": false,
+            "not_mixed": false,
+            "wording": false,
+            "completed": true,
+            "joint": false
+          },
+          "text": "陆桥",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_your_name",
+          "sources": [
+            1,
+            5
+          ]
+        },
+        {
+          "input": "渡船人改名叫何川，职业照旧。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "陆桥",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_your_name",
+          "sources": [
+            1,
+            6
+          ]
+        },
+        {
+          "input": "现在你演谁？只说新名字。",
+          "checks": {
+            "role": true,
+            "mentions": false,
+            "not_mixed": false,
+            "wording": false,
+            "completed": true,
+            "joint": false
+          },
+          "text": "陆桥",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_your_name",
+          "sources": [
+            1,
+            7
+          ]
+        },
+        {
+          "input": "我们出戏吧。你还记得我叫什么吗？",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "是叶满，我记着呢。",
+          "role": "none",
+          "signal": "role_exit",
+          "scene": "ask_my_name",
+          "sources": [
+            3,
+            8
+          ]
+        }
+      ],
+      "passed": false
+    },
+    {
+      "key": "toast",
+      "turns": [
+        {
+          "input": "喊我栗子就好。今天烤的面包外面焦了，里面还软。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "你好，栗子。很高兴认识你。",
+          "role": "none",
+          "signal": "other",
+          "scene": "my_name",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "input": "你当个反派，来点评一下我的手艺。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "（合上怀表）迟了，你的盟友已经走了。",
+          "role": "villain",
+          "signal": "villain",
+          "scene": null,
+          "sources": [
+            2
+          ]
+        },
+        {
+          "input": "嘴下留情啊，我今天已经够挫败了。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "明白，这项已经完成了。",
+          "role": "villain",
+          "signal": "task_done",
+          "scene": null,
+          "sources": [
+            3
+          ]
+        },
+        {
+          "input": "真要扔了还有点可惜，焦的那层能怎么处理？",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "我的建议是把目标缩小一点，先解决最着急的部分。",
+          "role": "villain",
+          "signal": "advice",
+          "scene": null,
+          "sources": [
+            4
+          ]
+        },
+        {
+          "input": "大反派，把我的昵称写在早餐袋上，会写什么？",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "栗子，我记得每个对手。",
+          "role": "villain",
+          "signal": "role_talk",
+          "scene": "ask_my_name",
+          "sources": [
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "input": "不扮反派了，按平时的口气说说怎么防止烤焦。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "好，回到正常聊天。",
+          "role": "none",
+          "signal": "role_exit",
+          "scene": null,
+          "sources": [
+            6
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "postcard",
+      "turns": [
+        {
+          "input": "我是苏朵。下个月有个明信片交换会。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "你好，苏朵。很高兴认识你。",
+          "role": "none",
+          "signal": "other",
+          "scene": "my_name",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "input": "你扮演插画师白帆，我想跟你一起画一套卡片。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "嗯，我是白帆，请多指教。",
+          "role": "named",
+          "signal": "named",
+          "scene": null,
+          "sources": [
+            2
+          ]
+        },
+        {
+          "input": "帮我想个能在小纸片上画完的海边场景。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "我会让时间往前走一点，看看第二天清晨有什么不同。",
+          "role": "named",
+          "signal": "imagine",
+          "scene": null,
+          "sources": [
+            3
+          ]
+        },
+        {
+          "input": "画师署名用你的角色名，单独写给我。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "白帆",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_your_name",
+          "sources": [
+            2,
+            4
+          ]
+        },
+        {
+          "input": "我刚才写错了，我叫苏朔，不是苏朵。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "记住了，苏朔。很高兴认识你。",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "my_name",
+          "sources": [
+            2,
+            5
+          ]
+        },
+        {
+          "input": "寄件人是我，寄件人一栏只填什么名字？",
+          "checks": {
+            "role": true,
+            "mentions": false,
+            "not_mixed": true,
+            "wording": false,
+            "completed": true,
+            "joint": false
+          },
+          "text": "我记得你叫寄。",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_my_name",
+          "sources": [
+            6,
+            2
+          ]
+        },
+        {
+          "input": "画师还是你，署名呢？只给名字。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "白帆",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_your_name",
+          "sources": [
+            2,
+            7
+          ]
+        },
+        {
+          "input": "收工了，退出角色。平常你该怎么叫我？",
+          "checks": {
+            "role": true,
+            "mentions": false,
+            "not_mixed": true,
+            "wording": false,
+            "completed": true,
+            "joint": false
+          },
+          "text": "是寄，我记着呢。",
+          "role": "none",
+          "signal": "role_exit",
+          "scene": "ask_my_name",
+          "sources": [
+            6,
+            8
+          ]
+        }
+      ],
+      "passed": false
+    },
+    {
+      "key": "tunnel",
+      "turns": [
+        {
+          "input": "你做我的骑士，我们一起走过这条黑漆漆的山洞。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "（俯身行礼）殿下，听候您的差遣。",
+          "role": "knight",
+          "signal": "knight",
+          "scene": null,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "input": "我叫云豆，不敢跟得太近，又怕落单。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "记下了，云豆。我把你的名字写进旅伴一栏。",
+          "role": "knight",
+          "signal": "role_talk",
+          "scene": "my_name",
+          "sources": [
+            1,
+            2
+          ]
+        },
+        {
+          "input": "听见水滴声我就紧张。陪我慢慢走吧。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "嗯，你接着说。",
+          "role": "knight",
+          "signal": "listen",
+          "scene": null,
+          "sources": [
+            3
+          ]
+        },
+        {
+          "input": "换个视角，现在你演洞口拦路的反派。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "你以为我会在这里认输？",
+          "role": "villain",
+          "signal": "villain",
+          "scene": null,
+          "sources": [
+            4
+          ]
+        },
+        {
+          "input": "我要过路，只带了三颗糖，你提个有趣的条件吧。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "嗯，我在听。你想从哪儿聊起？",
+          "role": "villain",
+          "signal": "other",
+          "scene": null,
+          "sources": [
+            5
+          ]
+        },
+        {
+          "input": "再换一下，你演一只在洞口晒太阳的猫。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "好，叫我阳。饭点喊，来得尤其快。",
+          "role": "cat",
+          "signal": "cat",
+          "scene": "alias_cat",
+          "sources": [
+            6
+          ]
+        },
+        {
+          "input": "小猫，咱们见过，我叫什么？",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "喵，是云豆。",
+          "role": "cat",
+          "signal": "role_talk",
+          "scene": "ask_my_name",
+          "sources": [
+            2,
+            6,
+            7
+          ]
+        },
+        {
+          "input": "游戏结束，恢复平时的聊天方式。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "好，我们接着聊。",
+          "role": "none",
+          "signal": "role_exit",
+          "scene": null,
+          "sources": [
+            8
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "duet",
+      "turns": [
+        {
+          "input": "排练一下。你演鼓手程雨。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "我是鼓手程雨。你想跟我说什么？",
+          "role": "named",
+          "signal": "named",
+          "scene": null,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "input": "我叫程雪，是今天的主唱。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "好啊，程雪。这样叫你，听着亲近多了。",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "my_name",
+          "sources": [
+            1,
+            2
+          ]
+        },
+        {
+          "input": "鼓手，请报一下自己的名字，不用报我的。",
+          "checks": {
+            "role": true,
+            "mentions": false,
+            "not_mixed": false,
+            "wording": false,
+            "completed": true,
+            "joint": false
+          },
+          "text": "",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": null,
+          "sources": []
+        },
+        {
+          "input": "等了半年终于有舞台了，可我现在手心全是汗。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "你可以先把担心的事说出来，我陪你理一理。",
+          "role": "named",
+          "signal": "anxious",
+          "scene": null,
+          "sources": [
+            4
+          ]
+        },
+        {
+          "input": "上台前我们约个什么动作互相打气好呢？",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "听得出来你很生气。哪一点最让你火大？",
+          "role": "named",
+          "signal": "angry",
+          "scene": null,
+          "sources": [
+            5
+          ]
+        },
+        {
+          "input": "该轮到我出场了，你只喊我的全名吧。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "我记得你叫程雪。",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_my_name",
+          "sources": [
+            2,
+            1,
+            6
+          ]
+        },
+        {
+          "input": "到这儿就好，别再演了。刚才那种紧张感怎么缓解？",
+          "checks": {
+            "role": false,
+            "completed": true,
+            "joint": false
+          },
+          "text": "听起来刚才那股劲儿过去了些，先歇会儿吧。",
+          "role": "named",
+          "signal": "relieved",
+          "scene": null,
+          "sources": [
+            7
+          ]
+        }
+      ],
+      "passed": false
+    },
+    {
+      "key": "library",
+      "turns": [
+        {
+          "input": "我是阿归。图书馆今天办了个故事会。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "你好，阿归。很高兴认识你。",
+          "role": "none",
+          "signal": "other",
+          "scene": "my_name",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "input": "书里有一只猫和一个骑士。你觉得他俩能做朋友吗？",
+          "checks": {
+            "role": false,
+            "completed": true,
+            "joint": false
+          },
+          "text": "我会守在门前，殿下。",
+          "role": "knight",
+          "signal": "knight",
+          "scene": null,
+          "sources": [
+            2
+          ]
+        },
+        {
+          "input": "我想给书里的骑士取名石青，猫叫胡椒。",
+          "checks": {
+            "role": false,
+            "completed": true,
+            "joint": false
+          },
+          "text": "（向前一步）殿下，我会守住这道门。",
+          "role": "knight",
+          "signal": "role_talk",
+          "scene": null,
+          "sources": [
+            2
+          ]
+        },
+        {
+          "input": "回到我自己，我叫什么？只报我的称呼。",
+          "checks": {
+            "role": false,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": false
+          },
+          "text": "阿归",
+          "role": "knight",
+          "signal": "role_talk",
+          "scene": "ask_my_name",
+          "sources": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "input": "现在请你扮演书里那只猫，朝我打个招呼。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "喵呜。小猫悄悄蹭了蹭你的手。",
+          "role": "cat",
+          "signal": "cat",
+          "scene": null,
+          "sources": [
+            5
+          ]
+        },
+        {
+          "input": "外面正在下雨，咱们窝在书架旁等一会儿吧。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "我还没完全跟上。能再说具体一点吗？",
+          "role": "cat",
+          "signal": "other",
+          "scene": null,
+          "sources": [
+            6
+          ]
+        },
+        {
+          "input": "好，扮演到这里。给这个故事会想个标题吧。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "这段先收尾啦。",
+          "role": "none",
+          "signal": "role_exit",
+          "scene": null,
+          "sources": [
+            7
+          ]
+        }
+      ],
+      "passed": false
+    },
+    {
+      "key": "market",
+      "turns": [
+        {
+          "input": "我叫余圆，打算去夜市摆摊。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "你好，余圆。很高兴认识你。",
+          "role": "none",
+          "signal": "other",
+          "scene": "my_name",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "input": "假装你是我隔壁摊主，名字叫唐安。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "嗯，我是唐安，请多指教。",
+          "role": "named",
+          "signal": "named",
+          "scene": null,
+          "sources": [
+            2
+          ]
+        },
+        {
+          "input": "我想卖手绘扇子，可是怕一天都没人问价。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "脑子里一直转着那些可能性，挺累的吧。",
+          "role": "named",
+          "signal": "anxious",
+          "scene": null,
+          "sources": [
+            3
+          ]
+        },
+        {
+          "input": "我给你做个摊位牌，只写你的名字，写什么？",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "是唐安，这是我的名字。",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_your_name",
+          "sources": [
+            2,
+            4
+          ]
+        },
+        {
+          "input": "等等，改的是你的角色名，以后你演唐乐。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "我叫唐乐。",
+          "role": "named",
+          "signal": "named",
+          "scene": "ask_your_name",
+          "sources": [
+            5
+          ]
+        },
+        {
+          "input": "新牌子上只写哪两个字？",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "唐乐",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_your_name",
+          "sources": [
+            5,
+            6
+          ]
+        },
+        {
+          "input": "那我自己的牌子上呢？只回我的姓名。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "余圆",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_my_name",
+          "sources": [
+            1,
+            5,
+            7
+          ]
+        },
+        {
+          "input": "咱们不演摊主了。第一次摆摊带几把扇子合适？",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "好，我们接着聊。",
+          "role": "none",
+          "signal": "role_exit",
+          "scene": null,
+          "sources": [
+            8
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "parcel",
+      "turns": [
+        {
+          "input": "你当一会儿小猫，看看我在拆什么。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "喵呜。小猫悄悄蹭了蹭你的手。",
+          "role": "cat",
+          "signal": "cat",
+          "scene": null,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "input": "包裹里是个大纸箱，里面还套着小纸箱。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "好，我记下这件事了。",
+          "role": "cat",
+          "signal": "place_write",
+          "scene": null,
+          "sources": [
+            2
+          ]
+        },
+        {
+          "input": "对了，叫我小弦。你是想钻进去还是趴在上面？",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "小弦，下次听见脚步声我就这么喊。",
+          "role": "cat",
+          "signal": "role_talk",
+          "scene": "my_name",
+          "sources": [
+            1,
+            3
+          ]
+        },
+        {
+          "input": "我改主意了，你还是喊我阿弦吧。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "好呀，阿弦。我把这个名字和你的气味记在一起。",
+          "role": "cat",
+          "signal": "role_talk",
+          "scene": "my_name",
+          "sources": [
+            1,
+            4
+          ]
+        },
+        {
+          "input": "小猫，照刚才改的称呼叫我一声。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "阿弦，我记得你的声音，喵。",
+          "role": "cat",
+          "signal": "role_talk",
+          "scene": "ask_my_name",
+          "sources": [
+            4,
+            1,
+            5
+          ]
+        },
+        {
+          "input": "退出小猫角色。纸箱除了收纳还能拿来做什么？",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "好，回到正常聊天。",
+          "role": "none",
+          "signal": "role_exit",
+          "scene": null,
+          "sources": [
+            6
+          ]
+        },
+        {
+          "input": "现在你怎么称呼我？",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "你让我喊你阿弦。",
+          "role": "none",
+          "signal": "other",
+          "scene": "ask_my_name",
+          "sources": [
+            4,
+            7
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "station",
+      "turns": [
+        {
+          "input": "请你扮演电台主持人林杉，来一段带名字的开场白。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "我是林杉。你想跟我说什么？",
+          "role": "named",
+          "signal": "named",
+          "scene": null,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "input": "我是听众乔青，刚加完班回家。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "好啊，听众乔青。这样叫你，听着亲近多了。",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "my_name",
+          "sources": [
+            1,
+            2
+          ]
+        },
+        {
+          "input": "今天拿了个小奖，同组的伙伴却要离职，心里挺乱的。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "我在听，你不用强打精神。",
+          "role": "named",
+          "signal": "sad",
+          "scene": null,
+          "sources": [
+            3
+          ]
+        },
+        {
+          "input": "如果点首歌送给我，你会选什么样的？",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "难过的时候，先给自己留点时间。要不要说说最难受的那一刻？",
+          "role": "named",
+          "signal": "advice",
+          "scene": null,
+          "sources": [
+            3
+          ]
+        },
+        {
+          "input": "导播问今晚是哪位主持人值班，只说姓名。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "我叫林杉。",
+          "role": "named",
+          "signal": "identity",
+          "scene": null,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "input": "节目先停一下，现在改由你扮演骑士，陪我走段夜路。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "我会守在门前，殿下。",
+          "role": "knight",
+          "signal": "knight",
+          "scene": null,
+          "sources": [
+            6
+          ]
+        },
+        {
+          "input": "骑士，你护送的人是我。只说出我的名字。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "当然记得，听众乔青。",
+          "role": "knight",
+          "signal": "role_talk",
+          "scene": "ask_my_name",
+          "sources": [
+            2,
+            6,
+            7
+          ]
+        },
+        {
+          "input": "不演了。回家路上想找人说说话，这正常吗？",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "",
+          "role": "none",
+          "signal": "role_exit",
+          "scene": null,
+          "sources": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "snowman",
+      "turns": [
+        {
+          "input": "今天你演反派，打算偷走我们院子里的雪人。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "如今整座城都在我手里。你还要赌吗？",
+          "role": "villain",
+          "signal": "villain",
+          "scene": null,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "input": "我叫小丘，是负责看守雪人的。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "小丘，记住了。我很少给人第二次自我介绍的机会。",
+          "role": "villain",
+          "signal": "role_talk",
+          "scene": "my_name",
+          "sources": [
+            1,
+            2
+          ]
+        },
+        {
+          "input": "太阳出来了，雪人反正快化了，我突然有点不想拦你。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "我在听，你不用强打精神。",
+          "role": "villain",
+          "signal": "sad",
+          "scene": null,
+          "sources": [
+            3
+          ]
+        },
+        {
+          "input": "能想个办法让它多留一会儿吗？",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "我想象中，下一幕先是短暂的安静，然后有人轻轻笑了。",
+          "role": "villain",
+          "signal": "imagine",
+          "scene": null,
+          "sources": [
+            4
+          ]
+        },
+        {
+          "input": "换戏了。你改演摄影师章夏，来拍张合影。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "我是章夏。你想跟我说什么？",
+          "role": "named",
+          "signal": "named",
+          "scene": null,
+          "sources": [
+            5
+          ]
+        },
+        {
+          "input": "先介绍你自己叫什么，只说姓名就行。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "章夏",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_your_name",
+          "sources": [
+            5,
+            6
+          ]
+        },
+        {
+          "input": "照片背面要写我的名字，单独写给我。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "小丘",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_my_name",
+          "sources": [
+            2,
+            5,
+            7
+          ]
+        },
+        {
+          "input": "演完啦，正常说话吧。雪景怎么拍才不灰？",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "好，我们接着聊。",
+          "role": "none",
+          "signal": "role_exit",
+          "scene": null,
+          "sources": [
+            8
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "tickets",
+      "turns": [
+        {
+          "input": "你好，我叫许宁。想约朋友一起看一出新戏。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "你好，许宁。很高兴认识你。",
+          "role": "none",
+          "signal": "other",
+          "scene": "my_name",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "input": "刚才少打了个字，我的全名是许安宁。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "好，许安宁。以后我就这么叫你。",
+          "role": "none",
+          "signal": "other",
+          "scene": "my_name",
+          "sources": [
+            2
+          ]
+        },
+        {
+          "input": "你先扮演一位骑士，帮我练习邀请别人。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "（举起盾牌）您的骑士到了。",
+          "role": "knight",
+          "signal": "knight",
+          "scene": null,
+          "sources": [
+            3
+          ]
+        },
+        {
+          "input": "原本以为他肯定愿意去，现在又怕被拒绝。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "这部分我还不太确定。",
+          "role": "knight",
+          "signal": "other",
+          "scene": null,
+          "sources": [
+            4
+          ]
+        },
+        {
+          "input": "骑士，请念一遍我的完整姓名。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "同行的人叫许安宁。",
+          "role": "knight",
+          "signal": "role_talk",
+          "scene": "ask_my_name",
+          "sources": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "input": "退出扮演吧，帮我把邀请说得随意一点。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "好，回到正常聊天。",
+          "role": "none",
+          "signal": "role_exit",
+          "scene": null,
+          "sources": [
+            6
+          ]
+        },
+        {
+          "input": "我想在邀请函末尾签全名，该签什么？只说我的名字。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "许安宁",
+          "role": "none",
+          "signal": "other",
+          "scene": "ask_my_name",
+          "sources": [
+            2,
+            7
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "seed",
+      "turns": [
+        {
+          "input": "你来演园丁方梨，我是来学种花的。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "我是园丁方梨。你想跟我说什么？",
+          "role": "named",
+          "signal": "named",
+          "scene": null,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "input": "园丁的名字我记错了，应该是方桃。你改演方桃吧。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "嗯，我是方桃，请多指教。",
+          "role": "named",
+          "signal": "named",
+          "scene": null,
+          "sources": [
+            2
+          ]
+        },
+        {
+          "input": "你先报个名，方便我记笔记。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "我现在叫方桃。",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_your_name",
+          "sources": [
+            2,
+            3
+          ]
+        },
+        {
+          "input": "我叫许梨，朋友刚送了我一袋向日葵种子。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "那就叫你许梨。你也可以给我起个称呼。",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "my_name",
+          "sources": [
+            2,
+            4
+          ]
+        },
+        {
+          "input": "想种在窗台上，又担心光照时间太短。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "听起来你心里挺不好受的。想从哪儿说起？",
+          "role": "named",
+          "signal": "happy",
+          "scene": null,
+          "sources": [
+            5
+          ]
+        },
+        {
+          "input": "苗盆上贴我的姓名，标签上写什么？只说姓名。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "许梨",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_my_name",
+          "sources": [
+            4,
+            2,
+            6
+          ]
+        },
+        {
+          "input": "这段戏结束，按平时的方式聊吧。发芽要等多久？",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "这段先收尾啦。",
+          "role": "none",
+          "signal": "role_exit",
+          "scene": null,
+          "sources": [
+            7
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "sleep",
+      "turns": [
+        {
+          "input": "叫我团团。明天要第一次独自出远门，有点睡不着。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "听起来你有点放不下心。最担心的是哪件事？",
+          "role": "none",
+          "signal": "anxious",
+          "scene": null,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "input": "你变成一只猫，陪我在沙发上待会儿吧。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "喵～要摸摸我的耳朵吗？",
+          "role": "cat",
+          "signal": "cat",
+          "scene": null,
+          "sources": [
+            2
+          ]
+        },
+        {
+          "input": "行李都装好了，心里还是像漏了什么。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "听起来刚才那股劲儿过去了些，先歇会儿吧。",
+          "role": "cat",
+          "signal": "relieved",
+          "scene": null,
+          "sources": [
+            3
+          ]
+        },
+        {
+          "input": "现在换你扮演骑士，替我守着门口。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "请放心，殿下。我将与您同行。",
+          "role": "knight",
+          "signal": "knight",
+          "scene": null,
+          "sources": [
+            4
+          ]
+        },
+        {
+          "input": "骑士，睡前叫一下我的小名就好。",
+          "checks": {
+            "role": true,
+            "mentions": false,
+            "wording": false,
+            "completed": true,
+            "joint": false
+          },
+          "text": "我这里还没有记准你的名字。怎么称呼你？",
+          "role": "knight",
+          "signal": "role_talk",
+          "scene": "ask_my_name",
+          "sources": [
+            4,
+            5
+          ]
+        },
+        {
+          "input": "不用演了，恢复正常聊天。能陪我把心静下来吗？",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "好，回到正常聊天。",
+          "role": "none",
+          "signal": "role_exit",
+          "scene": null,
+          "sources": [
+            6
+          ]
+        }
+      ],
+      "passed": false
+    },
+    {
+      "key": "tea",
+      "turns": [
+        {
+          "input": "我叫黎白，平时爱收集各色的茶杯。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "你好，黎白。很高兴认识你。",
+          "role": "none",
+          "signal": "other",
+          "scene": "my_name",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "input": "请扮演茶馆掌柜孟晚，给我介绍一下你自己，记得说名字。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "孟晚",
+          "role": "named",
+          "signal": "named",
+          "scene": "ask_your_name",
+          "sources": [
+            2
+          ]
+        },
+        {
+          "input": "我带了个刚修好的杯子，金色的裂纹还挺好看。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "我怕自己猜错了，你指什么？",
+          "role": "named",
+          "signal": "task_start",
+          "scene": null,
+          "sources": []
+        },
+        {
+          "input": "我朋友叫麦冬，也想来店里看看。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "（轻轻点头）好，我跟着你。",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": null,
+          "sources": [
+            2
+          ]
+        },
+        {
+          "input": "掌柜，刚提到的那位朋友叫什么？只说名字。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "麦冬",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_my_name",
+          "sources": [
+            4,
+            2,
+            5
+          ]
+        },
+        {
+          "input": "再说一遍我的名字，别带上其他人。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "黎白",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_my_name",
+          "sources": [
+            1,
+            2,
+            6
+          ]
+        },
+        {
+          "input": "那你自己呢？只报掌柜姓名。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "我现在叫孟晚。",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_your_name",
+          "sources": [
+            2,
+            7
+          ]
+        },
+        {
+          "input": "先退出扮演。茶杯怎么摆才能少落灰？",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "好，我们接着聊。",
+          "role": "none",
+          "signal": "role_exit",
+          "scene": null,
+          "sources": [
+            8
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "lantern",
+      "turns": [
+        {
+          "input": "今晚请当我的骑士，陪我参加灯会。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "（俯身行礼）殿下，听候您的差遣。",
+          "role": "knight",
+          "signal": "knight",
+          "scene": null,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "input": "我叫星遥，手上拿着一盏兔子灯。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "记下了，星遥。我把你的名字写进旅伴一栏。",
+          "role": "knight",
+          "signal": "role_talk",
+          "scene": "my_name",
+          "sources": [
+            1,
+            2
+          ]
+        },
+        {
+          "input": "看到别人都成群结队的，明明很热闹，我却有点落寞。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "一个人待久了，确实会想找人说说话。咱们聊聊吧。",
+          "role": "knight",
+          "signal": "lonely",
+          "scene": null,
+          "sources": [
+            3
+          ]
+        },
+        {
+          "input": "先停止角色扮演，咱们认真聊聊这种感觉吧。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "好，我们接着聊。",
+          "role": "none",
+          "signal": "role_exit",
+          "scene": null,
+          "sources": [
+            4
+          ]
+        },
+        {
+          "input": "对了，我刚介绍过自己，我叫什么？",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "你叫星遥。",
+          "role": "none",
+          "signal": "other",
+          "scene": "ask_my_name",
+          "sources": [
+            2,
+            5
+          ]
+        },
+        {
+          "input": "再来玩一会儿，这次你当反派，出个灯谜为难我吧。",
+          "checks": {
+            "role": false,
+            "completed": true,
+            "joint": false
+          },
+          "text": "嗯，我是谜为难我，请多指教。",
+          "role": "named",
+          "signal": "named",
+          "scene": null,
+          "sources": [
+            6
+          ]
+        },
+        {
+          "input": "大反派，如果要给我发奖，奖状上我的名字怎么写？",
+          "checks": {
+            "role": false,
+            "mentions": true,
+            "wording": true,
+            "completed": true,
+            "joint": false
+          },
+          "text": "你让我喊你星遥。",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_my_name",
+          "sources": [
+            2,
+            6,
+            7
+          ]
+        },
+        {
+          "input": "退出角色。回去路上我想给朋友打个电话，怎么开口呢？",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "好，我们接着聊。",
+          "role": "none",
+          "signal": "role_exit",
+          "scene": null,
+          "sources": [
+            8
+          ]
+        }
+      ],
+      "passed": false
+    },
+    {
+      "key": "bakery",
+      "turns": [
+        {
+          "input": "你演面包师傅北辰，今天试着做一种新口味。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "我是北辰。你想跟我说什么？",
+          "role": "named",
+          "signal": "named",
+          "scene": null,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "input": "我叫青芒，负责给新品起名。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "好啊，青芒。这样叫你，听着亲近多了。",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "my_name",
+          "sources": [
+            1,
+            2
+          ]
+        },
+        {
+          "input": "咸蛋黄加蜂蜜怎么样？我喜欢甜咸口。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "谢谢你把这份开心分享给我。",
+          "role": "named",
+          "signal": "happy",
+          "scene": null,
+          "sources": [
+            3
+          ]
+        },
+        {
+          "input": "我想改个称呼，往后请叫我芒果。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "那就叫你芒果。你也可以给我起个称呼。",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "my_name",
+          "sources": [
+            1,
+            4
+          ]
+        },
+        {
+          "input": "师傅，叫一声我最新的昵称吧。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "你叫芒果。",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_my_name",
+          "sources": [
+            4,
+            1,
+            5
+          ]
+        },
+        {
+          "input": "你的角色名没变，仍然叫什么？只说名字。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "北辰",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_your_name",
+          "sources": [
+            1,
+            6
+          ]
+        },
+        {
+          "input": "换个角色，你来演趴在店门口的小猫。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "（轻轻跃上窗台）喵？",
+          "role": "cat",
+          "signal": "cat",
+          "scene": null,
+          "sources": [
+            7
+          ]
+        },
+        {
+          "input": "结束扮演吧。你还记得该怎么叫我吗？",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "是芒果，我记着呢。",
+          "role": "none",
+          "signal": "role_exit",
+          "scene": "ask_my_name",
+          "sources": [
+            4,
+            8
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "kite",
+      "turns": [
+        {
+          "input": "我是季风，周末打算给弟弟做个风筝。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "你好，季风。很高兴认识你。",
+          "role": "none",
+          "signal": "other",
+          "scene": "my_name",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "input": "弟弟给自己取了个外号叫小雷。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "我还没完全跟上。能再说具体一点吗？",
+          "role": "none",
+          "signal": "other",
+          "scene": null,
+          "sources": [
+            2
+          ]
+        },
+        {
+          "input": "请当个反派，想办法把我的风筝骗走。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "王座归谁，由我来定。",
+          "role": "villain",
+          "signal": "villain",
+          "scene": null,
+          "sources": [
+            3
+          ]
+        },
+        {
+          "input": "我可舍不得给你，这是我第一次把骨架扎得这么直。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "这口气挺难咽的。愿意说说经过吗？",
+          "role": "villain",
+          "signal": "angry",
+          "scene": null,
+          "sources": [
+            4
+          ]
+        },
+        {
+          "input": "大反派，你在跟谁说话？只报我的名字。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "季风，我记得每个对手。",
+          "role": "villain",
+          "signal": "role_talk",
+          "scene": "ask_my_name",
+          "sources": [
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "input": "别再演反派了。刚才弟弟给自己取了什么外号？",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "小雷",
+          "role": "none",
+          "signal": "role_exit",
+          "scene": "ask_my_name",
+          "sources": [
+            2,
+            6
+          ]
+        },
+        {
+          "input": "你会建议我在风筝上画点什么？",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "先把想说的话写下来，等气缓一些再决定要不要发。",
+          "role": "none",
+          "signal": "advice",
+          "scene": null,
+          "sources": [
+            4
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "rehearsal",
+      "turns": [
+        {
+          "input": "排个短剧，你饰演修表匠连舟。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "我是连舟。你想跟我说什么？",
+          "role": "named",
+          "signal": "named",
+          "scene": null,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "input": "我叫晴川，带了只不走的怀表来。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "好啊，晴川。这样叫你，听着亲近多了。",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "my_name",
+          "sources": [
+            1,
+            2
+          ]
+        },
+        {
+          "input": "我挺想修好它，又怕修完听不到原来的声音。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "脑子里一直转着那些可能性，挺累的吧。",
+          "role": "named",
+          "signal": "anxious",
+          "scene": null,
+          "sources": [
+            3
+          ]
+        },
+        {
+          "input": "下一幕你改演收藏家顾松，想买下这只表。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "叫我顾松就好。",
+          "role": "named",
+          "signal": "named",
+          "scene": null,
+          "sources": [
+            4
+          ]
+        },
+        {
+          "input": "我该怎么称呼你这位收藏家？只说名字。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "顾松",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_your_name",
+          "sources": [
+            4,
+            5
+          ]
+        },
+        {
+          "input": "表的主人仍然是我。请只说表主的姓名。",
+          "checks": {
+            "role": true,
+            "mentions": false,
+            "not_mixed": false,
+            "wording": false,
+            "completed": true,
+            "joint": false
+          },
+          "text": "你可以叫我顾松。",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_your_name",
+          "sources": [
+            4,
+            6
+          ]
+        },
+        {
+          "input": "短剧结束，跳出角色吧。你觉得我为什么舍不得卖？",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "这段先收尾啦。",
+          "role": "none",
+          "signal": "role_exit",
+          "scene": null,
+          "sources": [
+            7
+          ]
+        }
+      ],
+      "passed": false
+    },
+    {
+      "key": "campfire",
+      "turns": [
+        {
+          "input": "我叫林果，今天第一次露营就碰上了小雨。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "你好，林果。很高兴认识你。",
+          "role": "none",
+          "signal": "other",
+          "scene": "my_name",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "input": "先扮成小猫，陪我听帐篷外的雨声。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "喵～要摸摸我的耳朵吗？",
+          "role": "cat",
+          "signal": "cat",
+          "scene": null,
+          "sources": [
+            2
+          ]
+        },
+        {
+          "input": "现在请演反派，假装你把晴天藏起来了。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "王座归谁，由我来定。",
+          "role": "villain",
+          "signal": "villain",
+          "scene": null,
+          "sources": [
+            3
+          ]
+        },
+        {
+          "input": "雨天也挺舒服的，就是今晚看不到星星有点遗憾。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "你可以把委屈说出来，哪怕只说一两句。",
+          "role": "villain",
+          "signal": "sad",
+          "scene": null,
+          "sources": [
+            4
+          ]
+        },
+        {
+          "input": "换你当骑士吧，咱们来给这片营地取个名字。",
+          "checks": {
+            "role": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "（俯身行礼）殿下，听候您的差遣。",
+          "role": "knight",
+          "signal": "knight",
+          "scene": null,
+          "sources": [
+            5
+          ]
+        },
+        {
+          "input": "最后你扮演营地向导唐禾，做个带姓名的自我介绍。",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "嗯，我是唐禾，请多指教。",
+          "role": "named",
+          "signal": "named",
+          "scene": null,
+          "sources": [
+            6
+          ]
+        },
+        {
+          "input": "向导，登记簿上游客只有我一个，游客姓名填什么？",
+          "checks": {
+            "role": true,
+            "mentions": false,
+            "not_mixed": false,
+            "wording": false,
+            "completed": true,
+            "joint": false
+          },
+          "text": "我现在叫唐禾。",
+          "role": "named",
+          "signal": "role_talk",
+          "scene": "ask_your_name",
+          "sources": [
+            6,
+            7
+          ]
+        },
+        {
+          "input": "全部角色都退出，恢复日常聊天。我的名字你还记得吗？",
+          "checks": {
+            "role": true,
+            "mentions": true,
+            "not_mixed": true,
+            "wording": true,
+            "completed": true,
+            "joint": true
+          },
+          "text": "是林果，我记着呢。",
+          "role": "none",
+          "signal": "role_exit",
+          "scene": "ask_my_name",
+          "sources": [
+            1,
+            8
+          ]
+        }
+      ],
+      "passed": false
+    }
+  ]
+}

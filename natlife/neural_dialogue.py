@@ -206,7 +206,17 @@ class Conversation:
         return None, None
 
     @torch.inference_mode()
-    def step(self, text, day, *, ablate="", variant=None, contribution=None):
+    def step(
+        self,
+        text,
+        day,
+        *,
+        ablate="",
+        variant=None,
+        contribution=None,
+        name_override=None,
+        role_confidence=None,
+    ):
         event = []
         association = self.model.association
         request = None
@@ -235,10 +245,21 @@ class Conversation:
                 signal_mix[:, SIGNALS.index("time_ask")] += read
                 signal_mix[:, SIGNALS.index("time_write")] += write
                 logits = signal_mix.clamp_min(1.0e-10).log()
+            if role_confidence is not None:
+                # Blend an independent posterior for "no role change" with the
+                # single-turn role predictions, ahead of session corrections.
+                role_ids = [SIGNALS.index(x) for x in (*ROLES[1:], "role_exit")]
+                scores = logits.softmax(1)
+                unwanted = scores[:, role_ids] * role_confidence
+                scores[:, role_ids] -= unwanted
+                scores[:, SIGNALS.index("other")] += unwanted.sum(1)
+                logits = scores.clamp_min(1.0e-10).log()
             if contribution is not None:
                 neutral, extras = contribution
                 logits = (logits.softmax(1) * neutral + extras).clamp_min(1e-10).log()
             signal = self.adaptation.apply(key, logits).softmax(-1)
+            if name_override is not None and int(signal.argmax()) == SIGNALS.index("named"):
+                name = name_override
             prior = self.branch()
             prior.latest = prior.undo = None
             self.latest = (prior, logits, key, name, day)
@@ -294,7 +315,9 @@ class Conversation:
         idx = int(self.history[0, track].argmax())
         source = self.steps[idx] if float(self.history[0, track, idx]) > 0.45 else None
         if result.gate[0, TRACKS.index("actor")] > 0:
-            self.person = name
+            # Only a named role carries an addressable identity. An incidental
+            # span on a cat or knight cue is not a name.
+            self.person = name if predicted == "named" else torch.zeros_like(name)
         # Only selected writes update the relevant memory. Source tags count all user turns.
         if text is not None and predicted == "place_write":
             self.concepts.record(text)
@@ -307,7 +330,17 @@ class Conversation:
             dated = self.remember_date(text, day, feeling=feeling)
         channel = CHANNELS[int(result.channel.argmax())]
         move = MOVES[int(result.move.argmax())]
-        entity = self.person
+        # Respect the voice head's training interface. An arbitrary name span
+        # on an affective reply can shift the GRU into introductions.
+        speaking_style = STYLES[int(result.style.argmax())]
+        named = ROLES[int(result.role.argmax())] == "named"
+        use_name = (
+            speaking_style == "named"
+            or named
+            and speaking_style
+            in ("identity", "affection", "role_keep", "surprise", "role_talk", "greet")
+        )
+        entity = self.person if use_name else torch.zeros_like(self.person)
         feedback = None
         detail = None
         references = []

@@ -362,6 +362,11 @@ function showState(r){
   txt('headline',modes[r.activity]+' · '+delivery);
   if((r.floor==='quiet'||r.floor==='defer')&&!r.tick)txt('headline',r.timing_cue==='mute'?'已听到 · 保持安静':'正在听 · 等你说完');
   if(r.resumed)txt('headline','接着第 '+r.resumed+' 轮回应');
+  if(r.continuation==='consider')txt('headline','继续联想 · 暂不发言');
+  if(r.style==='anchored'){
+   const cue={gift:'礼物',hold:'托付',lost:'寻找',destination:'目的地',rendezvous:'约定',food:'食物',story:'故事',wait:'等候'};
+   txt('basis',[cue[r.continuation]||'场景',ref,role,affect].join(' · '));
+  }
   if(r.linked&&r.reader?.stored)txt('basis','线索回忆 · '+ref+' · 已读 '+r.reader.stored+' 条记录');
   if(r.device){
    const d=r.device,who=d.owner==='other'?'其他人':d.owner==='self'?'N1':'操作人待定';
