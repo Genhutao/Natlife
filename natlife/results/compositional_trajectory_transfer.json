@@ -1,0 +1,181 @@
+{
+  "protocol": "Fixed 20 and unseen bound/output pairs. One submission per arm. No pooling.",
+  "arms": {
+    "strict": {
+      "challenge": {
+        "questions": 20,
+        "samples": 1373,
+        "status": {
+          "wrong": 15,
+          "runtime": 5
+        },
+        "passed": 0,
+        "samples_passed": 139,
+        "exact_training_program": 0,
+        "structural_training_match": 19,
+        "exact_training_program_passes": 0,
+        "no_overlap_programs": 1,
+        "no_overlap_samples_passed": 34,
+        "independent_pass_upper_bound": 0,
+        "question_overlap": 0,
+        "independent_new_shape": 0,
+        "active_graphs": 7
+      },
+      "windows": {
+        "questions": 48,
+        "samples": 1728,
+        "status": {
+          "wrong": 48
+        },
+        "passed": 0,
+        "samples_passed": 959,
+        "exact_training_program": 0,
+        "structural_training_match": 48,
+        "exact_training_program_passes": 0,
+        "no_overlap_programs": 0,
+        "no_overlap_samples_passed": 0,
+        "independent_pass_upper_bound": 0,
+        "question_overlap": 0,
+        "independent_new_shape": 0,
+        "active_graphs": 1
+      }
+    },
+    "mutual": {
+      "challenge": {
+        "questions": 20,
+        "samples": 1373,
+        "status": {
+          "wrong": 15,
+          "runtime": 5
+        },
+        "passed": 0,
+        "samples_passed": 172,
+        "exact_training_program": 0,
+        "structural_training_match": 18,
+        "exact_training_program_passes": 0,
+        "no_overlap_programs": 2,
+        "no_overlap_samples_passed": 69,
+        "independent_pass_upper_bound": 0,
+        "question_overlap": 0,
+        "independent_new_shape": 0,
+        "active_graphs": 7
+      },
+      "windows": {
+        "questions": 48,
+        "samples": 1728,
+        "status": {
+          "small_cases_passed": 48
+        },
+        "passed": 48,
+        "samples_passed": 1728,
+        "exact_training_program": 0,
+        "structural_training_match": 0,
+        "exact_training_program_passes": 0,
+        "no_overlap_programs": 48,
+        "no_overlap_samples_passed": 1728,
+        "independent_pass_upper_bound": 48,
+        "question_overlap": 0,
+        "independent_new_shape": 24,
+        "active_graphs": 1
+      }
+    }
+  },
+  "seal": "520ba9287be8e6b370232f43ec0fb169dc3ec45c0c549fdbc88776c2bbb9d81d",
+  "model": "4c25c2d10902d05e39c88c89b7a2bc5373923c12e562f060cdd3805e49c097db",
+  "training": {
+    "upstream": {
+      "files": {
+        "compositional_trajectory.py": "124bc698dc530abe4d41d909438fd179e9f363aae90f246cb572af2f805aabbd",
+        "compositional_trajectory_run.py": "a936b18092d0d4721cb5c365ddfe8d7a5ea8a6149e5db69e3e243dc285b09836",
+        "compositional_trajectory_verify.py": "c06a31e23f6fd36cf2d8a59b3dcd76e7e5d7976ad9cb1138bfda16208b531630",
+        "compositional_stage_course.py": "f8a070399e4bc03954ccc25bfc4e85c3bbdcd24f234a14dddce0dc8bad41c386",
+        "induction_eval.py": "6c1274cf5a215a1c471ce0706f99fbaf85b86b30204a1170a59ffcb2299e133d",
+        "induction_codec.py": "1ffbfa92e6715f1d69ad10561bce3ebc33e44efed85a4670c30e4c3c6a781f24",
+        "induction_sections.py": "84b09d255f28d4bb89be7989709744c9b2070a397b0f81e3460fff723b5f75c9",
+        "induction_audit.py": "de32b8b442843ad6871097d4a52e16da24b7a2573ea035e5dad74220711e6ed4",
+        "induction_evidence.py": "68a5018d99c08c041d5e240e4d2e03980e01a761f523d73bc345d6b498815a44",
+        "construct_projection.py": "967ea24ee6cc2e822df897013fe2b2d509dace3c0f11f38995ce1eb13c6030e3",
+        "construct_structure.py": "5186c0fe02e3082816eda731e26ff8f1d6b93bbb747a5ee046784b9cb6fe3e7b",
+        "construct_eval.py": "087214b1a1363a45d8c79deabf2577953063a6ec8d7a6439acdcdc5415139b51",
+        "program_provenance.py": "b7240c9a91fe2b77335bb77d9c08b6321ded416f01d1fc436469faf959a3ff65",
+        "wasm_judge.py": "ac77662425622248edf19c78a14b4491aab7bddf50a93a1fbfe6c3bcf65afcef"
+      },
+      "historical": "8a685c9873b5f378e4342a66039994c855d077eec820ee09ba209ab519761332",
+      "teaching": {
+        "files": {
+          "compositional_trajectory_verify.py": "c06a31e23f6fd36cf2d8a59b3dcd76e7e5d7976ad9cb1138bfda16208b531630",
+          "compositional_stage_course.py": "f8a070399e4bc03954ccc25bfc4e85c3bbdcd24f234a14dddce0dc8bad41c386",
+          "wasm_judge.py": "ac77662425622248edf19c78a14b4491aab7bddf50a93a1fbfe6c3bcf65afcef"
+        },
+        "prompts": 1152,
+        "programs": 288,
+        "references": 6912,
+        "stream": "1fbff6ac85bdfce0a18f8bd1f84bf1354b02ea6e3ee74506f88361a41d57dae2",
+        "judge": "0.27.7",
+        "failures": 0
+      },
+      "seeds": {
+        "challenge": 1729,
+        "course": 8837,
+        "wording": 941
+      }
+    },
+    "windows": {
+      "files": {
+        "compositional_trajectory_validate.py": "091e755e3af322b9bdbb38293cb37ba87c24bfe1704cde0e06d8ce62166b75ef",
+        "compositional_trajectory_windows.py": "23eafa821f4eb2e09569f34cf9de3a57a960201646e6a0446894dfc7ab1ad226",
+        "compositional_trajectory_verify.py": "c06a31e23f6fd36cf2d8a59b3dcd76e7e5d7976ad9cb1138bfda16208b531630",
+        "wasm_judge.py": "ac77662425622248edf19c78a14b4491aab7bddf50a93a1fbfe6c3bcf65afcef"
+      },
+      "prompts": 576,
+      "programs": 144,
+      "references": 5184,
+      "stream": "227c00c6730b20fcb50ff822262b0021068ff641d4a4c98d74b4651e6953e0d3",
+      "judge": "0.27.7",
+      "failures": 0
+    },
+    "files": {
+      "compositional_trajectory.py": "124bc698dc530abe4d41d909438fd179e9f363aae90f246cb572af2f805aabbd",
+      "compositional_trajectory_run.py": "a936b18092d0d4721cb5c365ddfe8d7a5ea8a6149e5db69e3e243dc285b09836",
+      "compositional_trajectory_verify.py": "c06a31e23f6fd36cf2d8a59b3dcd76e7e5d7976ad9cb1138bfda16208b531630",
+      "compositional_stage_course.py": "f8a070399e4bc03954ccc25bfc4e85c3bbdcd24f234a14dddce0dc8bad41c386",
+      "induction_eval.py": "6c1274cf5a215a1c471ce0706f99fbaf85b86b30204a1170a59ffcb2299e133d",
+      "induction_codec.py": "1ffbfa92e6715f1d69ad10561bce3ebc33e44efed85a4670c30e4c3c6a781f24",
+      "induction_sections.py": "84b09d255f28d4bb89be7989709744c9b2070a397b0f81e3460fff723b5f75c9",
+      "induction_audit.py": "de32b8b442843ad6871097d4a52e16da24b7a2573ea035e5dad74220711e6ed4",
+      "induction_evidence.py": "68a5018d99c08c041d5e240e4d2e03980e01a761f523d73bc345d6b498815a44",
+      "construct_projection.py": "967ea24ee6cc2e822df897013fe2b2d509dace3c0f11f38995ce1eb13c6030e3",
+      "construct_structure.py": "5186c0fe02e3082816eda731e26ff8f1d6b93bbb747a5ee046784b9cb6fe3e7b",
+      "construct_eval.py": "087214b1a1363a45d8c79deabf2577953063a6ec8d7a6439acdcdc5415139b51",
+      "program_provenance.py": "b7240c9a91fe2b77335bb77d9c08b6321ded416f01d1fc436469faf959a3ff65",
+      "wasm_judge.py": "ac77662425622248edf19c78a14b4491aab7bddf50a93a1fbfe6c3bcf65afcef",
+      "compositional_trajectory_transfer.py": "906fe0fceb39f421480f1b8d953ceecd34c6c33a60621e2e78795aac90efb244",
+      "compositional_trajectory_validate.py": "091e755e3af322b9bdbb38293cb37ba87c24bfe1704cde0e06d8ce62166b75ef",
+      "compositional_trajectory_windows.py": "23eafa821f4eb2e09569f34cf9de3a57a960201646e6a0446894dfc7ab1ad226",
+      "induction_interface.py": "c54bdb6ecfb60f4f681fe9eb5ae505bd404f399a9c2d71d60f3a92aeb402663f",
+      "induction_rank.py": "2708f45d35cab489d75c207ba941a126b8dd567f8d60fc3e8bbb671969e1719e",
+      "construct_flow.py": "0ccc2a0329d9129cad58efa71c20e1a33c3910e71a2591c13cffef882b122e56"
+    },
+    "seeds": {
+      "held": 8593,
+      "wording": 1087,
+      "fixed": 1729
+    },
+    "role_model": "b4dc1dbe2d26e66794beacee5532a3c702601a8e018185c5a71d9331a6265718",
+    "role_training": "29546d76c36df3632919d5dcb4c09f3282c3aa99c290033433b4ae46c9eb4a94"
+  },
+  "attempts": 1,
+  "complexity_checked": false,
+  "pyodide": "0.27.7",
+  "architecture": {
+    "paths": 1560,
+    "prompts": 6192,
+    "graphs": 50,
+    "instructions": 1568,
+    "coefficients": 2485697
+  },
+  "changes": {
+    "challenge": 1,
+    "windows": 48
+  }
+}

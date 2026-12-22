@@ -1,0 +1,141 @@
+{
+  "protocol": "One frozen submission per task and model. Offline test cases only. No pooling.",
+  "explicitly_screened": "Union of historical training and additional demonstrations for both arms.",
+  "seal": "6933c81d69adee179a2cad2d8dbb267b369c1f048578c655e2452008d9b98352",
+  "checkpoint": "a5407661dee2f108ad5797490ecd0cc66968455aabc407b743bc0f99a5e2ecf8",
+  "training": {
+    "files": {
+      "compositional_trajectory.py": "124bc698dc530abe4d41d909438fd179e9f363aae90f246cb572af2f805aabbd",
+      "compositional_trajectory_run.py": "a936b18092d0d4721cb5c365ddfe8d7a5ea8a6149e5db69e3e243dc285b09836",
+      "compositional_trajectory_verify.py": "c06a31e23f6fd36cf2d8a59b3dcd76e7e5d7976ad9cb1138bfda16208b531630",
+      "compositional_stage_course.py": "f8a070399e4bc03954ccc25bfc4e85c3bbdcd24f234a14dddce0dc8bad41c386",
+      "induction_eval.py": "6c1274cf5a215a1c471ce0706f99fbaf85b86b30204a1170a59ffcb2299e133d",
+      "induction_codec.py": "1ffbfa92e6715f1d69ad10561bce3ebc33e44efed85a4670c30e4c3c6a781f24",
+      "induction_sections.py": "84b09d255f28d4bb89be7989709744c9b2070a397b0f81e3460fff723b5f75c9",
+      "induction_audit.py": "de32b8b442843ad6871097d4a52e16da24b7a2573ea035e5dad74220711e6ed4",
+      "induction_evidence.py": "68a5018d99c08c041d5e240e4d2e03980e01a761f523d73bc345d6b498815a44",
+      "construct_projection.py": "967ea24ee6cc2e822df897013fe2b2d509dace3c0f11f38995ce1eb13c6030e3",
+      "construct_structure.py": "5186c0fe02e3082816eda731e26ff8f1d6b93bbb747a5ee046784b9cb6fe3e7b",
+      "construct_eval.py": "087214b1a1363a45d8c79deabf2577953063a6ec8d7a6439acdcdc5415139b51",
+      "program_provenance.py": "b7240c9a91fe2b77335bb77d9c08b6321ded416f01d1fc436469faf959a3ff65",
+      "wasm_judge.py": "ac77662425622248edf19c78a14b4491aab7bddf50a93a1fbfe6c3bcf65afcef"
+    },
+    "historical": "8a685c9873b5f378e4342a66039994c855d077eec820ee09ba209ab519761332",
+    "teaching": {
+      "files": {
+        "compositional_trajectory_verify.py": "c06a31e23f6fd36cf2d8a59b3dcd76e7e5d7976ad9cb1138bfda16208b531630",
+        "compositional_stage_course.py": "f8a070399e4bc03954ccc25bfc4e85c3bbdcd24f234a14dddce0dc8bad41c386",
+        "wasm_judge.py": "ac77662425622248edf19c78a14b4491aab7bddf50a93a1fbfe6c3bcf65afcef"
+      },
+      "prompts": 1152,
+      "programs": 288,
+      "references": 6912,
+      "stream": "1fbff6ac85bdfce0a18f8bd1f84bf1354b02ea6e3ee74506f88361a41d57dae2",
+      "judge": "0.27.7",
+      "failures": 0
+    },
+    "seeds": {
+      "challenge": 1729,
+      "course": 8837,
+      "wording": 941
+    },
+    "historical_model": {
+      "paths": 1128,
+      "prompts": 4464,
+      "graphs": 48,
+      "instructions": 1459,
+      "coefficients": 2270969
+    },
+    "expanded_model": {
+      "paths": 1416,
+      "prompts": 5616,
+      "graphs": 49,
+      "instructions": 1518,
+      "coefficients": 2393849
+    }
+  },
+  "pyodide": "0.27.7",
+  "attempts": 1,
+  "complexity_checked": false,
+  "arms": {
+    "expanded": {
+      "challenge": {
+        "questions": 20,
+        "samples": 1373,
+        "status": {
+          "wrong": 6,
+          "runtime": 14
+        },
+        "passed": 0,
+        "samples_passed": 40,
+        "exact_training_program": 0,
+        "structural_training_match": 20,
+        "exact_training_program_passes": 0,
+        "no_overlap_programs": 0,
+        "no_overlap_samples_passed": 0,
+        "independent_pass_upper_bound": 0,
+        "question_overlap": 0,
+        "independent_new_shape": 0,
+        "active_graphs": 10
+      },
+      "course": {
+        "questions": 96,
+        "samples": 2304,
+        "status": {
+          "small_cases_passed": 96
+        },
+        "passed": 96,
+        "samples_passed": 2304,
+        "exact_training_program": 0,
+        "structural_training_match": 0,
+        "exact_training_program_passes": 0,
+        "no_overlap_programs": 96,
+        "no_overlap_samples_passed": 2304,
+        "independent_pass_upper_bound": 96,
+        "question_overlap": 0,
+        "independent_new_shape": 96,
+        "active_graphs": 1
+      }
+    },
+    "historical": {
+      "challenge": {
+        "questions": 20,
+        "samples": 1373,
+        "status": {
+          "wrong": 6,
+          "runtime": 14
+        },
+        "passed": 0,
+        "samples_passed": 64,
+        "exact_training_program": 0,
+        "structural_training_match": 20,
+        "exact_training_program_passes": 0,
+        "no_overlap_programs": 0,
+        "no_overlap_samples_passed": 0,
+        "independent_pass_upper_bound": 0,
+        "question_overlap": 0,
+        "independent_new_shape": 0,
+        "active_graphs": 8
+      },
+      "course": {
+        "questions": 96,
+        "samples": 2304,
+        "status": {
+          "runtime": 87,
+          "wrong": 9
+        },
+        "passed": 0,
+        "samples_passed": 13,
+        "exact_training_program": 0,
+        "structural_training_match": 96,
+        "exact_training_program_passes": 0,
+        "no_overlap_programs": 0,
+        "no_overlap_samples_passed": 0,
+        "independent_pass_upper_bound": 0,
+        "question_overlap": 0,
+        "independent_new_shape": 0,
+        "active_graphs": 10
+      }
+    }
+  }
+}
