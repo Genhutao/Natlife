@@ -194,9 +194,10 @@ class InitiatedConversation(Conversation):
         return self.steps[int(coefficient.argmax())] if coefficient.max() > 0.45 else None
 
     @torch.inference_mode()
-    def step(self, text, day, *, ablate="", variant=None):
+    def step(self, text, day, *, ablate="", variant=None, idea=None):
         if text is None or (
-            getattr(self, "tape", None) is None
+            idea is None
+            and getattr(self, "tape", None) is None
             and getattr(self.system, "frames", None) is None
             and getattr(self.system, "quantities", None) is None
         ):
@@ -218,7 +219,12 @@ class InitiatedConversation(Conversation):
         style = "participants"
         if copy is None and not tape.mode and self.active_role == "none":
             without = "memory" if ablate == "focus" else ""
-            if frames is not None:
+            if idea and ablate != "focus":
+                reader, displayed = idea
+                reading = reader.answer(text, displayed)
+                if reading is not None:
+                    style = "reverie"
+            if reading is None and frames is not None:
                 trace, reading = frames.step(trace, text, self.turn + 1, now, without=without)
             if reading is None and quantity is not None:
                 style = "quantity"

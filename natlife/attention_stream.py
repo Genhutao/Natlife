@@ -1,6 +1,6 @@
 """Independent, interruptible attention over immutable, bounded N1 state.
 
-Only a public description of completed probes is delivered. The read-only lane
+Only completed observations and clearly marked fiction are delivered. This lane
 cannot write an observation, train a personal row, or send dialogue. Only the
 existing initiative system can emit an unsolicited reply or act in the world.
 """
@@ -15,7 +15,9 @@ from fastapi.concurrency import run_in_threadpool
 from .deliberation import QUERIES, codeword
 from .growth_language import EDGES, QUESTIONS
 from .initiative_model import MODES, PACE, SAY, features
+from .mental_pace import Pulse, choose
 from .reactivation import MAX_STEPS, Effort, Recollection, sources, substantiated
+from .reverie import Published
 
 READ_AS = dict(zip(EDGES, ("where", "where", "keeper", "kind", "purpose", "property"), strict=True))
 RUNS = {"low": (0.24, 4.8, 30.0), "normal": (0.60, 2.6, 16.0), "deep": (1.0, 1.3, 9.0)}
@@ -436,8 +438,8 @@ def clear_recall(c, *, forget):
 @torch.inference_mode()
 def assess(model, frame, system, level, busy=False, join_only=False):
     start = time.perf_counter()
-    # In an empty session the same policy can only choose rest. No imaginary
-    # user, inferred medical state or synthetic training event is introduced.
+    # This evidence reader alone can only rest without cues. Free composition
+    # is independent and never becomes an evidence item.
     available = tuple(
         item
         for item in frame.agenda
@@ -477,15 +479,54 @@ def assess(model, frame, system, level, busy=False, join_only=False):
     return frame, result
 
 
+@torch.inference_mode()
+def reflect(model, frame, system, setting, tempo, composer, state, now, joining=False):
+    """Run the chosen computation off the socket thread. State is immutable
+    until its owning stream checks the generation and accepts the result."""
+    if tempo is None:
+        updated, event = assess(model, frame, system, setting, joining, joining)
+        return updated, event, None
+    t0 = time.perf_counter()
+    choice = choose(tempo, frame, state, now, setting, joining)
+    action = choice.action
+    if action in RUNS:
+        updated, event = assess(model, frame, system, choice.level, joining, joining)
+    elif joining:
+        return frame, None, choice
+    else:
+        updated = frame
+        event = dict(
+            kind="quiet", title="休息", summary="", sources=[], turn=frame.turn, details={}, join=False
+        )
+        if action == "wander":
+            # No chat text, profile, evidence or user identifiers reach the composer.
+            brief = composer.make(frame.mood, state.recent)
+            event.update(kind="wander", title="自由联想", summary=brief, details=dict(fiction=True))
+    if event is not None:
+        event.update(
+            effective=action,
+            next_seconds=round(choice.delay, 2),
+            elapsed_ms=round((time.perf_counter() - t0) * 1000, 3),
+        )
+    return updated, event, choice
+
+
 class Stream:
     """One small lane per connected page. The epoch guards both the input and the send boundary."""
 
-    def __init__(self, model, system, send, inbox=None):
+    def __init__(self, model, system, send, inbox=None, *, tempo=None, composer=None):
+        if (tempo is None) != (composer is None):
+            raise ValueError("autonomous attention requires both models")
+        self.tempo = tempo
+        self.composer = composer
+        now = time.monotonic()
+        self.pulse = Pulse(now, now)
+        self.latest = self.imagery = None
         self.inbox = inbox
         self.model = model
         self.system = system
         self.send = send
-        self.level = "deep"
+        self.level = "auto" if tempo is not None else "deep"
         self.epoch = 0
         self.count = 0
         self.checks = 0
@@ -494,6 +535,34 @@ class Stream:
         self.ready = False
         self.last_kind = None
 
+    def clear_ideas(self):
+        now = time.monotonic()
+        self.pulse = Pulse(now, now)
+        self.latest = self.imagery = None
+
+    def record_public(self, epoch, event):
+        """Only remember useful, actually delivered observations, not worker snapshots."""
+        if not self.tempo or not self.ready or self.epoch != epoch or self.level == "off":
+            return
+        if not event or event["kind"] in ("error", "quiet", "focus", "forecast"):
+            return
+        if self.frame is None or self.frame.turn != event["turn"]:
+            return
+        fiction = event["kind"] == "wander"
+        refs = () if fiction else tuple(event["sources"])
+        self.latest = Published(
+            event["turn"], self.frame.day, time.monotonic(), event["summary"], refs, fiction
+        )
+        if fiction:
+            self.imagery = self.latest
+
+    def visible_idea(self, turn, day, now=None):
+        when = time.monotonic() if now is None else now
+        return tuple(
+            item if self.level != "off" and item and item.visible(turn, day.toordinal(), when) else None
+            for item in (self.latest, self.imagery)
+        )
+
     def interrupt(self):
         self.epoch += 1
         self.ready = False
@@ -501,6 +570,7 @@ class Stream:
 
     def reset(self, c, day):
         self.interrupt()
+        self.clear_ideas()
         self.count = self.checks = 0
         self.frame = freeze(c, day, {})
         self.ready = True
@@ -509,6 +579,10 @@ class Stream:
 
     def set_level(self, level):
         self.interrupt()
+        if level == "off":
+            self.clear_ideas()
+            if self.frame and self.frame.recall:
+                self.frame = replace(self.frame, recall=None)
         self.level = level
         self.ready = True
         self.wake.set()
@@ -524,20 +598,37 @@ class Stream:
         self.last_kind = event["kind"]
         packet = dict(type="awareness", level=self.level, number=self.count, checks=self.checks, **event)
         await self.send(packet, epoch)
+        self.record_public(epoch, event)
 
     async def accept(self, c, day, out):
         self.interrupt()
         epoch = self.epoch
+        now = time.monotonic()
+        if self.frame is None or self.frame.day != day.toordinal() or out.get("corrected"):
+            self.clear_ideas()
+        elif not out.get("tick") and c.turn != self.frame.turn:
+            self.pulse = self.pulse.input(now)
         frame = freeze(c, day, out, self.frame)
         self.frame = frame
         if self.level != "off" and not out.get("tick") and frame.agenda:
-            checked, event = await run_in_threadpool(
-                assess, self.model, frame, self.system, self.level, True, True
+            checked, event, decision = await run_in_threadpool(
+                reflect,
+                self.model,
+                frame,
+                self.system,
+                self.level,
+                self.tempo,
+                self.composer,
+                self.pulse,
+                now,
+                True,
             )
             if epoch != self.epoch:
                 return None
             if event:
                 self.frame = checked
+                if decision:
+                    self.pulse = self.pulse.advance(time.monotonic(), decision.action, event["kind"])
                 self.count += 1
                 self.checks += 1
                 event.update(type="awareness", level=self.level, number=self.count, checks=self.checks)
@@ -556,17 +647,26 @@ class Stream:
                 pass
             else:
                 self.wake.clear()
-                wait = 0.45 if self.level == "deep" else 0.95
+                wait = 0.45 if self.level in ("auto", "deep") else 0.95
                 continue
             if not self.ready or self.level == "off" or self.frame is None:
                 wait = 60
                 continue
             epoch = self.epoch
             frame = self.frame
-            _, active, idle = RUNS[self.level]
+            _, active, idle = RUNS.get(self.level, RUNS["normal"])
+            decision = None
             try:
-                updated, event = await run_in_threadpool(
-                    assess, self.model, frame, self.system, self.level
+                updated, event, decision = await run_in_threadpool(
+                    reflect,
+                    self.model,
+                    frame,
+                    self.system,
+                    self.level,
+                    self.tempo,
+                    self.composer,
+                    self.pulse,
+                    time.monotonic(),
                 )
             except (RuntimeError, ValueError, KeyError, IndexError, TypeError, AttributeError):
                 # Pause the failed check. The user can still chat or reset the session.
@@ -585,6 +685,12 @@ class Stream:
                 continue
             self.frame = updated
             await self.emit(epoch, event)
+            if epoch != self.epoch or not self.ready:
+                continue
+            if decision:
+                when = time.monotonic()
+                sketch = event["summary"] if event["kind"] == "wander" else None
+                self.pulse = self.pulse.advance(when, decision.action, event["kind"], sketch)
             if (
                 self.inbox is not None
                 and self.ready
@@ -594,4 +700,7 @@ class Stream:
                 and not self.inbox.full()
             ):
                 self.inbox.put_nowait(Proposal(epoch, updated))
-            wait = idle if not event or event["kind"] in ("error", "quiet") else active
+            if decision and (self.level == "auto" or decision.action in ("wander", "rest")):
+                wait = decision.delay
+            else:
+                wait = idle if not event or event["kind"] in ("error", "quiet") else active

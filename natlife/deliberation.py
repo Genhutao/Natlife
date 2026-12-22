@@ -210,6 +210,18 @@ def describe(before, after, text, day, out):
     )
     summary = ""
     op = out.get("operation") or {}
+    if out.get("style") == "reverie":
+        if not op["available"]:
+            summary = (
+                "本页没有可以复述的近期联想。"
+                if op.get("creative")
+                else "本页还没有可供复述的近期核验或联想。"
+            )
+        elif op["fiction"]:
+            summary = "取自本页刚才展示的自由联想，内容属于想象。"
+            checks.append("未把想象内容写入事实记忆。")
+        else:
+            summary = "复述本页最近一次展示的线索核验结果，沿用它的原始来源。"
     if out.get("style") == "quantity":
         if op["action"] == "recall":
             summary = "我找回了前面提到的条件。"

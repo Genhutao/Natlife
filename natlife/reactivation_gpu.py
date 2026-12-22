@@ -33,6 +33,38 @@ def prepare(name):
             lambda x: (x,),
             lambda x: {"gain": x["0"].sigmoid().gt(0.075).flatten().tolist()},
         )
+    if name.startswith("n1_tempo"):
+        from .mental_pace import Tempo
+        from .mental_pace_train import tasks
+
+        inputs, _, _ = tasks(torch.Generator().manual_seed(29903), 512)
+        return Tempo.load(name), (inputs,), tuple, lambda y: dict(level=indices(y["0"]))
+    if name.startswith("n1_reverie"):
+        from .reverie import MIN_CONFIDENCE, Reverie
+        from .reverie import encode as query
+        from .reverie_examples import challenge, curriculum
+
+        network = Reverie.load(name)
+        vocab, _, rows = curriculum(51317)
+        assert network.lexicon == vocab
+        rows = rows[::13]
+        ids = torch.tensor([[0, *seq[:-1]] for _, seq in rows])
+        styles = torch.tensor([m for m, _ in rows])
+        positive, negative = challenge()
+        requests = query(positive + negative)
+
+        def choose(out):
+            decisions = {
+                "asks": out["1"][:, 0].sigmoid().ge(MIN_CONFIDENCE).tolist(),
+                "specific": out["1"][:, 1].gt(0).tolist(),
+            }
+            offset = 1
+            for j, words in enumerate(vocab):
+                decisions[f"part_{j}"] = indices(out["0"][:, j, offset : offset + len(words)])
+                offset += len(words)
+            return decisions
+
+        return network, (ids, styles, requests), tuple, choose
     if name == "n1_attention_budget":
         x = torch.rand(88, 9, len(INPUTS))
 
@@ -97,7 +129,7 @@ def compare(name, device):
     )
 
 
-def run(name, quantity, tag):
+def run(name, quantity, tag, tempo="", reverie=""):
     import torch_directml as dml
 
     torch.set_num_threads(1)
@@ -122,6 +154,7 @@ def run(name, quantity, tag):
         "n1_focus_dialogue",
         quantity,
         "n1_role_goal_general",
+        *(s for s in (tempo, reverie) if s),
     ):
         torch.manual_seed(report["seed"])
         try:
@@ -144,7 +177,11 @@ if __name__ == "__main__":
     p.add_argument("--name", default="n1_reinstate")
     p.add_argument("--quantity", default="n1_quantity_rehearse")
     p.add_argument("--tag", default="reactivation")
+    p.add_argument("--tempo", default="")
+    p.add_argument("--reverie", default="")
     args = p.parse_args()
-    if any(not s.replace("_", "").isalnum() for s in vars(args).values()):
+    if not all((args.name, args.quantity, args.tag)) or any(
+        s and not s.replace("_", "").isalnum() for s in vars(args).values()
+    ):
         p.error("invalid tag")
     run(**vars(args))

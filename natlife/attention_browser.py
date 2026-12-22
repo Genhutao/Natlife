@@ -26,7 +26,10 @@ def run(port, tag="attention"):
                 )
                 p.goto(f"http://127.0.0.1:{port}/?transient")
                 p.wait_for_selector("#status:not(.off)")
-                assert p.is_visible("#mind") and p.input_value("#intensity") == "deep"
+                ready = next(e for e in events if e["type"] == "ready")
+                assert p.is_visible("#mind") and p.input_value("#intensity") == (
+                    "auto" if ready.get("autonomy") else "deep"
+                )
                 assert not p.is_checked("#journal") and not p.is_checked("#keepProfile")
 
                 def wait_for(predicate, timeout=15):

@@ -6,6 +6,7 @@ import pickle
 import time
 from contextlib import asynccontextmanager, suppress
 from datetime import date, timedelta
+from functools import partial
 from typing import Literal
 
 import torch
@@ -53,7 +54,7 @@ class Event(BaseModel):
     exercise: str = ""
     calibration: dict[str, list[float | int]] | None = Field(default=None, max_length=8)
     turn: int = Field(default=0, ge=0)
-    intensity: Literal["off", "low", "normal", "deep"] | None = None
+    intensity: Literal["off", "low", "normal", "deep", "auto"] | None = None
 
     @model_validator(mode="after")
     def check(self):
@@ -81,11 +82,11 @@ class Event(BaseModel):
         return self
 
 
-def infer(c, text, day):
+def infer(c, text, day, *, idea=None):
     try:
         started = time.perf_counter_ns()
         branch = c.branch()
-        result = branch.step(text, day)
+        result = branch.step(text, day, idea=idea) if idea else branch.step(text, day)
         if hasattr(c, "system"):
             from .deliberation import explain
 
@@ -133,7 +134,11 @@ def create_app(
     motives=None,
     motive_policy=None,
     reinstatement=None,
+    autonomy=None,
+    reverie="n1_reverie_trace",
 ):
+    if autonomy and not (attention and proactive and reverie):
+        raise ValueError("autonomy requires attention, initiative and a composer")
     if (quantities or motives) and not proactive:
         raise ValueError("additional event encoders require the initiative system")
     if motive_policy and not motives:
@@ -288,6 +293,13 @@ def create_app(
             from .attention_budget import AttentionBudget
 
             app.state.attention = AttentionBudget.load(attention)
+        app.state.tempo = app.state.composer = None
+        if autonomy:
+            from .mental_pace import Tempo
+            from .reverie import Reverie
+
+            app.state.tempo = Tempo.load(autonomy)
+            app.state.composer = Reverie.load(reverie)
         app.state.lock = asyncio.Lock()
         app.state.connections = 0
         from .chat_journal import HOME, Journal
@@ -353,6 +365,8 @@ def create_app(
         components["concept_reader"] = reader
     if attention:
         components["attention"] = attention
+    if autonomy:
+        components.update(autonomy=autonomy, reverie=reverie)
     if reinstatement:
         components.update(reinstatement=reinstatement, agenda="n1_focus_dialogue")
     if frames:
@@ -482,7 +496,10 @@ def create_app(
                     stream.reset(c, day)
                 elif payload["type"] in ("error", "profile") and not stream.ready:
                     stream.reset(c, day)
+            delivered_epoch = stream.epoch if stream else None
             await publish(payload)
+            if stream and payload.get("attention_result"):
+                stream.record_public(delivered_epoch, payload["attention_result"])
 
         async def activity(phase=None):
             info = {} if not observe else {"background": background}
@@ -519,7 +536,14 @@ def create_app(
         if attention and ws.query_params.get("stream") == "1":
             from .attention_stream import Proposal, Stream, clear_recall
 
-            stream = Stream(app.state.attention, app.state.network, publish, inbox)
+            stream = Stream(
+                app.state.attention,
+                app.state.network,
+                publish,
+                inbox,
+                tempo=app.state.tempo,
+                composer=app.state.composer,
+            )
             stream.reset(c, day)
             pump = asyncio.create_task(stream.run())
         deadline = None
@@ -535,6 +559,7 @@ def create_app(
                     type="ready",
                     can_save_review=True,
                     attention=stream.level if stream else None,
+                    autonomy=bool(autonomy and stream),
                     journal_available=journal,
                     growth_enabled=growth,
                     profiles_available=profiles,
@@ -595,6 +620,8 @@ def create_app(
                 if item.action == "attention":
                     if stream is None:
                         await deliver(dict(type="error", message="当前连接没有开启持续思考。"))
+                    elif item.intensity == "auto" and not autonomy:
+                        await deliver(dict(type="error", message="当前服务没有载入自主调节模型。"))
                     else:
                         if item.intensity == "off":
                             clear_recall(c, forget=True)
@@ -797,10 +824,19 @@ def create_app(
                         if background and (snapshot != pending or not inbox.empty()):
                             await activity("cancelled")
                             continue
+                        compute = infer
+                        if (
+                            item.text
+                            and stream
+                            and stream.composer is not None
+                            and stream.level != "off"
+                        ):
+                            idea = stream.visible_idea(c.turn, day)
+                            compute = partial(infer, idea=(stream.composer, idea))
                         if observe:
-                            branch, output = await traced(infer, c, item.text or None, day, activity)
+                            branch, output = await traced(compute, c, item.text or None, day, activity)
                         else:
-                            branch, output = await run_in_threadpool(infer, c, item.text or None, day)
+                            branch, output = await run_in_threadpool(compute, c, item.text or None, day)
                 except (ValueError, OverflowError):
                     deadline = None
                     await deliver(
@@ -911,6 +947,8 @@ if __name__ == "__main__":
     parser.add_argument("--imprint")
     parser.add_argument("--reader")
     parser.add_argument("--attention")
+    parser.add_argument("--autonomy")
+    parser.add_argument("--reverie", default="n1_reverie_trace")
     parser.add_argument("--reinstatement")
     parser.add_argument("--frames")
     parser.add_argument("--resumption")
@@ -976,6 +1014,8 @@ if __name__ == "__main__":
             imprint=args.imprint,
             reader=args.reader,
             attention=args.attention,
+            autonomy=args.autonomy,
+            reverie=args.reverie,
             reinstatement=args.reinstatement,
             frames=args.frames,
             resumption=args.resumption,
