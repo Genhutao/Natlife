@@ -1,6 +1,7 @@
 """Branchable, tensor-only associative observations plus mutable experience in profile weights."""
 
 from dataclasses import dataclass, replace
+from functools import cached_property
 from typing import NamedTuple
 
 import torch
@@ -40,6 +41,12 @@ class Experience:
     clock: int = 0
     drafts: tuple = ()
 
+    @cached_property
+    def index(self):
+        from .cue_index import CueIndex
+
+        return CueIndex.make(self)
+
 
 @dataclass(frozen=True)
 class Path:
@@ -74,6 +81,8 @@ class Growth:
         self.spread = None
         self.retention = None
         self.imprint = None
+        self.reactivation = None
+        self.sparse = False
 
     @classmethod
     def load(cls, cursor="n1_conflicts", encoder="n1_growth", capacity=128, branches=False):
@@ -123,18 +132,27 @@ class Growth:
         return Episodes(*(torch.cat((a, b)) for a, b in zip(extra, live, strict=True)))
 
     @torch.inference_mode()
-    def query(self, state, start, q, day, without=""):
+    def query(self, state, start, q, day, without="", *, effort=None):
         mem = state.episodic
         restored, certificate = (), {}
         if state.bindings and self.retention is not None:
             from .binding import active
 
             restored, certificate = active(self, state, start, day, without)
-        if state.archive and without != "archive":
+        indexed = (self.sparse or effort is not None) and without != "archive"
+        if indexed and mem is not None and len(state.recent) != len(mem.key):
+            indexed = False
+        if (state.archive and without != "archive") or indexed:
             bridges = tuple((t.key, t.value) for t in restored)
-            selected, complete = fetch(state.archive, (*(state.recent if mem else ()), *bridges), start)
+            live = set() if indexed else None
+            selected, complete = fetch(
+                state.archive, bridges, start, index=state.index, live_positions=live
+            )
             if not complete:
                 return Path(False, (), (), 0.0)
+            if live is not None and mem is not None:
+                order = sorted(live)
+                mem = Episodes(*(column[order] for column in mem)) if order else None
             if selected:
                 mem = self.restore_traces(selected, mem)
         if restored:
@@ -147,6 +165,8 @@ class Growth:
             x = self.addresses(mem, self.vector(start), q, day)
             if without in x._fields:
                 x = x.without(without)
+            if effort is not None and self.reactivation is not None and without != "effort":
+                x = effort.project(self.reactivation, x, response_key(mem.value, mem.value)[None])
             done, idx, prob = unpack(self.cursor(x, steps=8))[0]
             src = tuple(int(mem.source[i]) for i in idx)
             words = self.recover(mem.value[list(idx)]) if idx else ()

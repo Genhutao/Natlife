@@ -174,7 +174,7 @@ def presentations(state, new):
                 subject, value = state.recent[i]
                 if subject == new.key and int(live.kind[i].argmax()) == new.relation:
                     yield value, int(live.when[i]), int(live.source[i]), float(live.strength[i])
-        for e in reversed(state.archive):
+        for e in reversed(state.index.archived.get(new.key, ())):
             if e.key == new.key and e.relation == new.relation:
                 yield e.value, e.day, e.source, e.impact
 
@@ -250,15 +250,8 @@ def active(g, state, start, day, without):
     # decode the output direction only for the sparse subgraph that was reached.
     if without in ("experience", "binding", "weight") or not state.bindings:
         return (), {}
-    rows = {}
-    for w in state.bindings:
-        rows.setdefault(w.key, []).append(w)
-    links = {}
-    for k, v in state.recent:
-        links.setdefault(k, set()).add(v)
-    if without != "archive":
-        for x in state.archive:
-            links.setdefault(x.key, set()).add(x.value)
+    index = state.index
+    rows = index.durable
     frontier = {start}
     visited = set()
     extra = []
@@ -267,7 +260,7 @@ def active(g, state, start, day, without):
         next_keys = set()
         candidates = []
         for k in sorted(frontier):
-            next_keys.update(links.get(k, ()))
+            next_keys.update(index.expand(k, archive=without != "archive"))
             candidates.extend(rows.get(k, ()))
         for w, p in zip(candidates, chances(g, candidates, day, state.clock, without), strict=True):
             if p < 0.8:

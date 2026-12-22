@@ -29,13 +29,13 @@ def test_release_encoder_only_during_hold():
     c = branch()
     c.system.floor = SimpleNamespace(sense=lambda *a: ("ordinary", "pass", None))
     c.system.resumption = SimpleNamespace(sense=lambda *a: ("release", "resume", None))
-    assert c._floor_model() is c.system.floor and c._can_project("")
+    assert c._floor_model() is c.system.floor and c._projection("")
     for action in ("quiet", "defer", "listen"):
         c.floor_action = action
-        assert c._floor_model() is c.system.resumption and not c._can_project("")
+        assert c._floor_model() is c.system.resumption and not c._projection("")
     c.floor_action = "pass"
     c.delayed = object()
-    assert c._floor_model() is c.system.resumption and not c._can_project("")
+    assert c._floor_model() is c.system.resumption and not c._projection("")
 
 
 def test_new_role_memory_is_separate_from_permission_to_speak():

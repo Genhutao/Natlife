@@ -16,6 +16,7 @@ from .meaning import ExchangeForm, Meaning
 from .narrative import Narrative
 from .neural_dialogue import entity_tensor, restore
 from .preference_model import Preference
+from .reactivation import Recollection
 from .response_form import HISTORY, ResponseForm
 from .timeline import decode
 
@@ -53,6 +54,7 @@ class Attention:
     candidate: Cue | None = None
     contact: int = 0
     choices: tuple = ()
+    recall: Recollection | None = None
 
 
 @dataclass(frozen=True)
@@ -208,8 +210,26 @@ class Learning:
             return self.voices["unsure"].realize("unsure", entity_tensor(None), role, variant)
         return text, ok
 
-    def answer(self, memory, cue, day, without=""):
+    def enable_recall(self, name):
+        from .reactivation import Reinstater
+
+        net = Reinstater.load(name)
+        # Expanded response-form checkpoints may not contain a trained idle
+        # head. The focus checkpoint has the same features and action labels.
+        self.policy.agenda.load_state_dict(FocusPolicy.load().agenda.state_dict())
+        self.graph.reactivation = net
+        self.graph.sparse = True
+
+    def read(self, memory, cue, day, turn, without="", recall=None):
         path = self.graph.query(memory, cue.subject, cue.act, day, without)
+        if not path.settled and recall is not None:
+            verified = recall.confirm(self.graph, memory, cue, day, turn, without)
+            if verified is not None:
+                return verified, recall.details()
+        return path, None
+
+    def answer(self, memory, cue, day, without="", *, recall=None, turn=None):
+        path, review = self.read(memory, cue, day, turn or cue.turn, without, recall)
         src = tuple(
             dict.fromkeys(
                 (*path.sources, *path.evidence.support, *((cue.origin,) if cue.origin else ()))
@@ -219,8 +239,16 @@ class Learning:
             path.evidence.report() if self.graph.spread is not None or path.evidence.bindings else None
         )
         if path.settled:
+            if review:
+                provenance = dict(provenance or {}, recall=review)
+                src = tuple(dict.fromkeys((*src, review["turn"])))
             return Response(
-                cue.act, path.words[-1], src, path.confidence, "observed", provenance=provenance
+                cue.act,
+                path.words[-1],
+                src,
+                path.confidence,
+                "recalled" if review else "observed",
+                provenance=provenance,
             )
         if path.guessed:
             refs = tuple(dict.fromkeys((*src, *(i for pair in path.trend["turns"] for i in pair))))
@@ -295,7 +323,9 @@ class Learning:
         topic = t.name if t.confidence >= 0.72 else "pass"
         relative = t.referent if t.strength > 0.72 else "explicit"
         recent = a.recent if a.recent and a.recent.day == day and turn - a.recent.turn <= 3 else None
-        reading = (self.auxiliary if relative != "explicit" else getattr(self, "reader", self.graph.encoder)).parse([text])[0]
+        reading = (
+            self.auxiliary if relative != "explicit" else getattr(self, "reader", self.graph.encoder)
+        ).parse([text])[0]
         if reading.confidence < 0.81 or event in ("hypothetical", "retract"):
             reading = Reading("plain", "", "", reading.confidence, 0.0)
         origin = None
@@ -377,7 +407,7 @@ class Learning:
         ):
             score = explain_net.requests(text)
             if score >= 0.85:
-                path = self.graph.query(mem, question.subject, question.act, day, without)
+                path, review = self.read(mem, question, day, turn, without, a.recall)
                 if path.settled and path.relations and len(path.relations) == len(path.words):
                     refs = tuple(
                         dict.fromkeys(
@@ -394,8 +424,10 @@ class Learning:
                         path.words[-1],
                         refs,
                         min(score, path.confidence),
-                        "observed",
-                        provenance=path.evidence.report(),
+                        "recalled" if review else "observed",
+                        provenance=dict(
+                            path.evidence.report(), **({"recall": review} if review else {})
+                        ),
                         chain=(question.subject, *path.words),
                         edges=path.relations,
                     )
@@ -415,7 +447,7 @@ class Learning:
             recent = new
             if reading.act in QUESTIONS:
                 question = new
-                out = self.answer(mem, new, day, without)
+                out = self.answer(mem, new, day, without, recall=a.recall, turn=turn)
                 pending = new if new.act == "where" and out.evidence in ("partial", "unknown") else None
                 previous = Turn("evidence", turn, day)
             else:
@@ -442,7 +474,7 @@ class Learning:
                             pending = None
         elif style == "evidence":
             if question and question.day == day and turn - question.turn <= 3:
-                out = self.answer(mem, question, day, without)
+                out = self.answer(mem, question, day, without, recall=a.recall, turn=turn)
             else:
                 out = Response("which")
         else:
@@ -476,7 +508,8 @@ class Learning:
             variant = (choices.get(out.style, turn - 2) + 1) % 4
             choices[out.style] = variant
             out = replace(out, variation=variant)
-        a = Attention(recent, previous, question, pending, next_cue, turn, tuple(choices.items()))
+        keep = a.recall if out and out.evidence == "recalled" and mem is state.memory else None
+        a = Attention(recent, previous, question, pending, next_cue, turn, tuple(choices.items()), keep)
         after = replace(state, attention=a, memory=mem)
         return Change(
             after,
@@ -496,8 +529,11 @@ class Learning:
         cue = a.candidate
         if cue is None:
             return None
-        evidence = self.answer(state.memory, cue, day)
-        valid = evidence.evidence == "observed" and turn in evidence.sources and day == cue.day
+        evidence = self.answer(state.memory, cue, day, recall=a.recall, turn=turn)
+        valid = day == cue.day and (
+            (evidence.evidence == "observed" and turn in evidence.sources)
+            or (evidence.evidence == "recalled" and turn == cue.turn)
+        )
         action, score = self.policy.consider(
             evidence.quality,
             len(evidence.sources),
@@ -522,6 +558,8 @@ class Learning:
         out = None
         if action == "report":
             out = replace(
-                evidence, style="found", sources=tuple(dict.fromkeys((cue.turn, *evidence.sources)))
+                evidence,
+                style="found" if cue.act == "where" else cue.act,
+                sources=tuple(dict.fromkeys((cue.turn, *evidence.sources))),
             )
         return Change(after, "idle", cue.act, score, out, action=action)

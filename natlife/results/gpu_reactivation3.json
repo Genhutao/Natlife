@@ -1,0 +1,139 @@
+{
+  "backend": "privateuseone:0",
+  "device": "Radeon RX 5500 XT",
+  "torch": "2.4.1+cpu",
+  "directml": "0.2.5.dev240914",
+  "seed": 734407,
+  "max_abs_limit": 0.01,
+  "source": "7c67ad74871722f124fe2ff5e558b582ab602656820dbb986b4eb5981c2307a7",
+  "models": {
+    "n1_reinstate": {
+      "sha256": "5c4833cb7237c9074f4dc2995e162645ab23d3c2582ce35c9094d410075e3cab",
+      "parameters": 8161,
+      "max_abs": {
+        "0": 4.76837158203125e-06
+      },
+      "decisions": {
+        "gain": {
+          "total": 10752,
+          "same": 10752
+        }
+      },
+      "passed": true
+    },
+    "n1_attention_budget": {
+      "sha256": "0a0b1adf955d28acf8b68645f011297b53ca432917caa1730d9c34ba3c667fcb",
+      "parameters": 5761,
+      "max_abs": {
+        "0": 1.7881393432617188e-07,
+        "1": 6.67572021484375e-06,
+        "2": 1.7881393432617188e-07
+      },
+      "decisions": {
+        "choice": {
+          "total": 88,
+          "same": 88
+        },
+        "joined": {
+          "total": 792,
+          "same": 792
+        },
+        "expert": {
+          "total": 792,
+          "same": 792
+        }
+      },
+      "passed": true
+    },
+    "n1_incremental": {
+      "sha256": "8596bd562d13521466418b763e04ffdc35dd5ea07f3bd5a3c24b178123a3a429",
+      "parameters": 1098,
+      "max_abs": {
+        "0": 1.7881393432617188e-07,
+        "1": 1.1920928955078125e-07,
+        "2": 1.1920928955078125e-07
+      },
+      "decisions": {
+        "promotion": {
+          "total": 192,
+          "same": 192
+        }
+      },
+      "passed": true
+    },
+    "n1_focus_dialogue": {
+      "sha256": "37aea3203b8225f4b4dd35f7a5e37e6e93f53536261be3ed74ed03bff9f19a9b",
+      "parameters": 579,
+      "max_abs": {
+        "0": 1.9073486328125e-05
+      },
+      "decisions": {
+        "0": {
+          "total": 192,
+          "same": 192
+        }
+      },
+      "passed": true
+    },
+    "n1_quantity_rehearse": {
+      "sha256": "96a74611d98d6454218a5aae11d2d02434ec846c04f74f7f0df5595e208caecf",
+      "parameters": 1632950,
+      "max_abs": {
+        "0": 2.384185791015625e-06,
+        "1": 1.1920928955078125e-06,
+        "2": 1.430511474609375e-06,
+        "3": 1.1444091796875e-05
+      },
+      "decisions": {
+        "0": {
+          "total": 8,
+          "same": 8
+        },
+        "1": {
+          "total": 8,
+          "same": 8
+        },
+        "2": {
+          "total": 8,
+          "same": 8
+        },
+        "3": {
+          "total": 112,
+          "same": 112
+        }
+      },
+      "passed": true
+    },
+    "n1_role_goal_general": {
+      "sha256": "8370291463d9884206b45ce3f51971ef8b8b2fd1b34142c4968f8fe5a494216a",
+      "parameters": 1657327,
+      "max_abs": {
+        "0": 6.67572021484375e-06,
+        "1": 2.384185791015625e-06,
+        "2": 2.1457672119140625e-06,
+        "3": 7.62939453125e-05
+      },
+      "decisions": {
+        "0": {
+          "total": 8,
+          "same": 8
+        },
+        "1": {
+          "total": 8,
+          "same": 8
+        },
+        "2": {
+          "total": 8,
+          "same": 8
+        },
+        "3": {
+          "total": 48,
+          "same": 48
+        }
+      },
+      "passed": true
+    }
+  },
+  "scope": "Device parity of real neural forwards, with synthetic inputs. Host feature construction and decoding. No end-to-end GPU generation claim.",
+  "passed": true
+}

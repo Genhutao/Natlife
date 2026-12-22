@@ -15,6 +15,7 @@ from fastapi.concurrency import run_in_threadpool
 from .deliberation import QUERIES, codeword
 from .growth_language import EDGES, QUESTIONS
 from .initiative_model import MODES, PACE, SAY, features
+from .reactivation import MAX_STEPS, Effort, Recollection, sources, substantiated
 
 READ_AS = dict(zip(EDGES, ("where", "where", "keeper", "kind", "purpose", "property"), strict=True))
 RUNS = {"low": (0.24, 4.8, 30.0), "normal": (0.60, 2.6, 16.0), "deep": (1.0, 1.3, 9.0)}
@@ -29,6 +30,7 @@ NAMES = {
     "imprint": "检查积累",
     "conflict": "核对变更",
     "quiet": "静候线索",
+    "recollect": "深入回忆",
 }
 
 
@@ -43,6 +45,7 @@ class Item:
     unresolved: bool = False
     conflict: bool = False
     parent: tuple = ()
+    step: int = 0
 
 
 @dataclass(frozen=True)
@@ -62,6 +65,7 @@ class Context:
     agenda: tuple
     seen: tuple = ()
     topic: str = ""
+    recall: Recollection | None = None
 
 
 def freeze(c, day, out, previous=None):
@@ -88,6 +92,19 @@ def freeze(c, day, out, previous=None):
         item = Item("association", cue.subject, query, cue.turn, 0.95, 0.99, partial, clash)
         add(item)
         add(replace(item, kind="verification", salience=0.83))
+        if (
+            cue == a.question
+            and cue.turn == c.turn
+            and activity.get("evidence") in ("partial", "unknown")
+            and not a.recall
+            and not out.get("tick")
+            and getattr(c.system.learning.graph, "reactivation", None) is not None
+            and any(
+                cue.subject in table
+                for table in (memory.index.live, memory.index.archived, memory.index.durable)
+            )
+        ):
+            add(replace(item, kind="recollect", salience=0.99, step=1))
         if clash:
             add(replace(item, kind="conflict"))
         if (
@@ -126,7 +143,9 @@ def freeze(c, day, out, previous=None):
     )
     if same:
         attention.extend(
-            x for x in previous.agenda if x.kind in ("emotion", "imprint", "counterfactual") or x.parent
+            x
+            for x in previous.agenda
+            if x.kind in ("emotion", "imprint", "counterfactual", "recollect") or x.parent
         )
     return Context(
         ordinal,
@@ -144,6 +163,7 @@ def freeze(c, day, out, previous=None):
         tuple(dict.fromkeys(attention))[:16],
         previous.seen if same else (),
         activity.get("topic", "") or (previous.topic if same else ""),
+        a.recall,
     )
 
 
@@ -153,6 +173,7 @@ def fields(x, frame, level, busy):
     cost = {
         "counterfactual": 0.72,
         "association": 0.4,
+        "recollect": 0.65 + 0.045 * x.step,
         "verification": 0.53,
         "imprint": 0.18,
         "conflict": 0.64,
@@ -233,7 +254,7 @@ def inspect(item, frame, system):
         )
     if item.kind == "focus":
         a = frame.acquired.attention
-        if a.open_request:
+        if a.open_request and not frame.recall:
             return (
                 "还有一条关于「" + codeword(a.open_request.subject) + "」的线索没有补全。",
                 (a.open_request.turn,),
@@ -263,7 +284,10 @@ def inspect(item, frame, system):
                     {"norm": round(float(r.matrix.norm()), 5)},
                 )
         return "这项观察已经离开临时权重区。", (), (), {}
-    path = graph.query(memory, item.key, item.query, frame.day)
+    extra_args = {}
+    if frame.recall and frame.recall.key == item.key and frame.recall.query == item.query:
+        extra_args["effort"] = frame.recall.effort
+    path = graph.query(memory, item.key, item.query, frame.day, **extra_args)
     sources = references(path)
     ev = path.evidence
     detail = dict(
@@ -282,7 +306,7 @@ def inspect(item, frame, system):
             return f"「{subject}」有 {len(ev.revised)} 条旧记录已被后续信息修正。", refs, (), detail
         return f"本次读取没有发现「{subject}」的冲突记录。", sources, (), detail
     if item.kind == "counterfactual":
-        control = graph.query(memory, item.key, item.query, frame.day, without="weight")
+        control = graph.query(memory, item.key, item.query, frame.day, without="weight", **extra_args)
         changed = bool(path.value and path.value != control.value)
         line = f"在副本中停用个人权重后，「{subject}」的{QUERIES[item.query]}" + (
             "无法得到相同结果。" if changed else "没有变化。"
@@ -339,19 +363,97 @@ def inspect(item, frame, system):
     return line, sources or (item.turn,), tuple(extra[:3]), detail
 
 
+def recall_one(item, frame, system, level):
+    """Expose only observations from one progressively more expensive read."""
+    graph = system.learning.graph
+    effort = Effort(item.step, RUNS[level][0])
+    path = graph.query(frame.acquired.memory, item.key, item.query, frame.day, effort=effort)
+    cited = sources(path)
+    subject = codeword(item.key)
+    proof = None
+    extras = ()
+    route = tuple(codeword(k) for k in (item.key, *path.words))
+    if substantiated(path):
+        trail = " → ".join(route)
+        line = f"第 {item.step} 轮找回当时的记录「{trail}」。"
+        proof = Recollection(item.key, item.query, item.turn, frame.day, effort, cited)
+    elif path.evidence.alternatives or path.evidence.bounded:
+        line = f"「{subject}」的来源存在冲突或缺口，暂时无法确认。"
+    elif item.step >= MAX_STEPS:
+        line = f"已完成 {item.step} 轮回顾，仍不能确认「{subject}」的{QUERIES[item.query]}。"
+    else:
+        extras = (replace(item, step=item.step + 1),)
+        if path.words and not path.settled:
+            line = f"第 {item.step} 轮从「{subject}」追到「{route[-1]}」，还缺可靠的后续记录。"
+        else:
+            line = f"第 {item.step} 轮回顾仍不足以确认「{subject}」的{QUERIES[item.query]}。"
+    refs = tuple(dict.fromkeys((item.turn, *cited)))
+    details = dict(
+        step=item.step, energy=effort.energy, confirmed=bool(proof), routes=len(path.evidence.routes)
+    )
+    return replace(frame, recall=proof), (line, refs, extras, details)
+
+
+@dataclass(frozen=True)
+class Proposal:
+    epoch: int
+    frame: Context
+
+    def attach(self, c, day, stream, auto):
+        # Called by the sole conversation writer. A queued item is not a
+        # permission to speak. It can offer the question to the idle policy.
+        f = self.frame
+        proof = f.recall
+        if not (
+            stream.ready
+            and self.epoch == stream.epoch
+            and stream.level != "off"
+            and f.acquired is c.acquired
+            and f.turn == c.turn
+            and f.day == day.toordinal()
+            and proof
+            and proof.matches(c.acquired.attention.question, f.day, f.turn)
+        ):
+            return False
+        a = c.acquired.attention
+        can_propose = (
+            auto and c.open and c.floor_action == "pass" and a.candidate is None and c.simulation is None
+        )
+        focus = replace(
+            a, open_request=None, recall=proof, candidate=a.question if can_propose else a.candidate
+        )
+        c.acquired = replace(c.acquired, attention=focus)
+        return can_propose
+
+
+def clear_recall(c, *, forget):
+    a = c.acquired.attention
+    if a.recall:
+        focus = replace(a, candidate=None, recall=None if forget else a.recall)
+        c.acquired = replace(c.acquired, attention=focus)
+
+
 @torch.inference_mode()
 def assess(model, frame, system, level, busy=False, join_only=False):
     start = time.perf_counter()
     # In an empty session the same policy can only choose rest. No imaginary
     # user, inferred medical state or synthetic training event is introduced.
-    available = tuple(item for item in frame.agenda if item not in frame.seen)
+    available = tuple(
+        item
+        for item in frame.agenda
+        if item not in frame.seen and not (item.kind == "recollect" and (join_only or frame.recall))
+    )
     rows = [fields(item, frame, level, busy) for item in available]
     if not rows:
         rows = [[0, 0, 0, 0, 0, 0, 0.9, RUNS[level][0], float(busy), 0, 0]]
     i, utility, sync, expert = model.decide(rows)
     if i is not None and available and (not join_only or sync > 0.65):
         item = available[i]
-        line, refs, extras, details = inspect(item, frame, system)
+        if item.kind == "recollect":
+            frame, result = recall_one(item, frame, system, level)
+            line, refs, extras, details = result
+        else:
+            line, refs, extras, details = inspect(item, frame, system)
         frame = replace(
             frame,
             seen=(*frame.seen, item)[-24:],
@@ -378,7 +480,8 @@ def assess(model, frame, system, level, busy=False, join_only=False):
 class Stream:
     """One small lane per connected page. The epoch guards both the input and the send boundary."""
 
-    def __init__(self, model, system, send):
+    def __init__(self, model, system, send, inbox=None):
+        self.inbox = inbox
         self.model = model
         self.system = system
         self.send = send
@@ -482,4 +585,13 @@ class Stream:
                 continue
             self.frame = updated
             await self.emit(epoch, event)
+            if (
+                self.inbox is not None
+                and self.ready
+                and epoch == self.epoch
+                and not frame.recall
+                and updated.recall
+                and not self.inbox.full()
+            ):
+                self.inbox.put_nowait(Proposal(epoch, updated))
             wait = idle if not event or event["kind"] in ("error", "quiet") else active

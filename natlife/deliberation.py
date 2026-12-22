@@ -134,7 +134,7 @@ def memory_summary(after, focus, checks, day):
             val = codeword(pairs[-1][1])
             return f"我把这句话理解成一条新线索。「{name}」对应的{EDGE[recent.act]}是「{val}」。"
     cue = att.question
-    if not cue or answer not in ("observed", "inferred", "unknown", "partial"):
+    if not cue or answer not in ("observed", "recalled", "inferred", "unknown", "partial"):
         return ""
     name = codeword(cue.subject)
     if not name:
@@ -142,7 +142,9 @@ def memory_summary(after, focus, checks, day):
     memory = after.acquired.memory
     graph = after.system.learning.graph
     when = day.toordinal()
-    fact = graph.query(memory, cue.subject, cue.act, when)
+    effort = att.recall.effort if answer == "recalled" and att.recall else None
+    effort_args = dict(effort=effort) if effort else {}
+    fact = graph.query(memory, cue.subject, cue.act, when, **effort_args)
     lead = (
         f"你在追问「{name}」那条回答的依据。我重新核对了当时的记录。"
         if focus.get("action") == "explain"
@@ -163,10 +165,15 @@ def memory_summary(after, focus, checks, day):
         return lead + f"这是从{len(examples)}组同类经历推测出来的，不能当作这个对象的已知事实。"
     if not fact.settled:
         return lead + "这一次重新查找没能复现原来的结论。"
+    if effort:
+        lead += f"经过 {effort.steps} 轮线索传播，找回了先前的记录。它反映的是当时的情况。"
+        control = graph.query(memory, cue.subject, cue.act, when)
+        if not control.settled or control.words[-1] != fact.words[-1]:
+            checks.append("取消本轮临时激活后，普通检索仍无法找回同一结论。")
     if route.get("bindings"):
         counts = [b["days"] for b in route["bindings"]]
         lead += f"这里用到了跨{min(counts)}天以上重复确认的概念。"
-        control = graph.query(memory, cue.subject, cue.act, when, without="binding")
+        control = graph.query(memory, cue.subject, cue.act, when, without="binding", **effort_args)
         if not control.settled or control.words[-1] != fact.words[-1]:
             checks.append("在副本中移除固化权重后，没能找回相同的结论。")
     paths = route.get("routes", ())
@@ -175,7 +182,7 @@ def memory_summary(after, focus, checks, day):
     if len(fact.words) > 1:
         vals = [codeword(k) for k in fact.words]
         lead += "其中一条关联是" + " → ".join([name, *vals]) + "。"
-        test = graph.query(memory, cue.subject, cue.act, when, without="link")
+        test = graph.query(memory, cue.subject, cue.act, when, without="link", **effort_args)
         if not test.settled or test.words[-1] != fact.words[-1]:
             checks.append("暂时切断对象之间的联系再查，无法得到同一个结论。")
         else:
@@ -203,6 +210,19 @@ def describe(before, after, text, day, out):
     )
     summary = ""
     op = out.get("operation") or {}
+    if out.get("style") == "quantity":
+        if op["action"] == "recall":
+            summary = "我找回了前面提到的条件。"
+        elif op["verified"]:
+            summary = "我核对了涉及的数量、单位和已知条件。"
+        else:
+            summary = "目前的数量或归属信息还不够明确。"
+        if op["committed"]:
+            checks.append("本轮数量已写入短时记忆。")
+    if out.get("style") == "role_goal":
+        summary = "这句回应沿用当前角色的目标和眼前的阻碍。"
+        if op.get("mood_source"):
+            checks.append("角色的情绪也参与了这次选择。")
     if out.get("style") == "participants":
         relation = "传话的起点、经手人和收话人" if op["family"] == "relay" else "谁来教、谁来学"
         if op["known"]:

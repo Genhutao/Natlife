@@ -47,6 +47,8 @@ class InitiativeSystem:
     affective: object = None
     resumption: object = None
     frames: object = None
+    quantities: object = None
+    motives: object = None
 
     @classmethod
     def load(cls, base, devices=False, version="n1_timing"):
@@ -119,7 +121,7 @@ class InitiatedConversation(Conversation):
         self.book = None
         self.acquired = None
         self.tape = None
-        self.frame_state = None
+        self.frame_state = self.quantity_state = self.motive_state = None
         self.affect_trace = None
         if getattr(system, "verbatim", None) is not None:
             from .verbatim import Tape
@@ -140,7 +142,7 @@ class InitiatedConversation(Conversation):
         if getattr(self, "acquired", None) is not None:
             self.acquired = self.acquired.clear()
         if new_day:
-            self.frame_state = None
+            self.frame_state = self.quantity_state = self.motive_state = None
             self.affect_trace = None
             if getattr(self, "tape", None) is not None:
                 from .verbatim import Tape
@@ -194,7 +196,9 @@ class InitiatedConversation(Conversation):
     @torch.inference_mode()
     def step(self, text, day, *, ablate="", variant=None):
         if text is None or (
-            getattr(self, "tape", None) is None and getattr(self.system, "frames", None) is None
+            getattr(self, "tape", None) is None
+            and getattr(self.system, "frames", None) is None
+            and getattr(self.system, "quantities", None) is None
         ):
             return self._converse(text, day, ablate=ablate, variant=variant)
         from .verbatim import Tape
@@ -208,15 +212,33 @@ class InitiatedConversation(Conversation):
         copy = self.system.verbatim.decide(text, tape, self.turn + 1) if self.tape is not None else None
         frames = getattr(self.system, "frames", None)
         reading = None
-        trace = self.frame_state
-        if copy is None and frames is not None and not tape.mode and self.active_role == "none":
-            trace, reading = frames.step(
-                self.frame_state, text, self.turn + 1, now, without="memory" if ablate == "focus" else ""
-            )
-        if reading is not None and self._can_project(text):
+        trace = getattr(self, "frame_state", None)
+        counts = getattr(self, "quantity_state", None)
+        quantity = getattr(self.system, "quantities", None)
+        style = "participants"
+        if copy is None and not tape.mode and self.active_role == "none":
+            without = "memory" if ablate == "focus" else ""
+            if frames is not None:
+                trace, reading = frames.step(trace, text, self.turn + 1, now, without=without)
+            if reading is None and quantity is not None:
+                style = "quantity"
+                counts, reading = quantity.step(
+                    counts,
+                    text,
+                    self.turn + 1,
+                    now,
+                    without=without,
+                    variant=variant if variant is not None else self.turn % 4,
+                )
+        projection = self._projection(text, single=style == "quantity") if reading is not None else None
+        if projection is not None:
             result = self._operate(
-                day, reading.text, "participants", reading.report(), reading.sources, ablate, variant
+                day, reading.text, style, reading.report(), reading.sources, ablate, variant
             )
+            if style == "quantity" and self.system.floor is not None:
+                # A single restricted answer consumes the same recurrent floor state as speech.
+                self.floor_cue, self.floor_action, self.floor_state = projection
+                result.update(floor=self.floor_action, timing_cue=self.floor_cue)
         elif copy is None:
             result = self._converse(text, day, ablate=ablate, variant=variant)
         else:
@@ -224,7 +246,7 @@ class InitiatedConversation(Conversation):
                 dict.fromkeys(i for i in (copy.source, tape.enabled if copy.kind == "echo" else 0) if i)
             )
             result = self._operate(day, copy.value, "verbatim", copy.report(), refs, ablate, variant)
-        self.frame_state = trace
+        self.frame_state, self.quantity_state = trace, counts
         if self.tape is not None:
             self.tape = tape.record(text, result.get("text", ""), now, self.turn, copy)
         return result
@@ -239,14 +261,19 @@ class InitiatedConversation(Conversation):
             return expert
         return self.system.floor
 
-    def _can_project(self, text):
+    def _projection(self, text, *, single=False):
         if self.delayed is not None or self.floor_action in ("quiet", "defer", "listen"):
-            return False
+            return None
         floor = self._floor_model()
         if floor is None:
-            return True
-        cue, action, _ = floor.sense(text, self.floor_state)
-        return cue == "ordinary" and action == "pass"
+            return "ordinary", "pass", None
+        choice = floor.sense(text, self.floor_state)
+        cue, action, _ = choice
+        if (cue == "ordinary" and action == "pass") or (
+            single and cue == "limit" and action == "single"
+        ):
+            return choice
+        return None
 
     def _operate(self, day, value, style, report, refs, ablate, variant):
         # A span selected as text to copy cannot also assert a new fact, change
@@ -590,10 +617,23 @@ class InitiatedConversation(Conversation):
                 self.subject = Focus(
                     view.reading.cue, self.turn, view.terse, variant=self.sequence % VARIANTS
                 )
+        scene_reply = None
+        motives = getattr(self.system, "motives", None)
+        if text is not None and motives is not None:
+            self.motive_state, scene_reply = motives.step(
+                None if ablate == "focus" else self.motive_state,
+                text,
+                self.turn,
+                day.toordinal(),
+                output["role"],
+            )
+            if self.floor_action not in ("pass", "single") or memory_event == "retract":
+                scene_reply = None
         return self.express(
             output,
             act,
             day,
+            scene_reply=scene_reply,
             finding=finding,
             reading=reading,
             impression=impression,
@@ -630,7 +670,17 @@ class InitiatedConversation(Conversation):
         return edited, edited.express(row, intent, self.latest[-1])
 
     def express(
-        self, out, act, day, *, finding=None, reading=None, impression=None, change=None, affect=None
+        self,
+        out,
+        act,
+        day,
+        *,
+        finding=None,
+        reading=None,
+        impression=None,
+        change=None,
+        affect=None,
+        scene_reply=None,
     ):
         self.active_role = out["role"]
         work = "none"
@@ -835,12 +885,31 @@ class InitiatedConversation(Conversation):
             return message
 
         vocal = ""
-        if affect is not None and speech != "quiet" and not out.get("corrected"):
+        if scene_reply is None and affect is not None and speech != "quiet" and not out.get("corrected"):
             from .affective_bridge import eligible
 
             if eligible(affect, out, change, act):
                 vocal = render(lambda: affect.realize(variant))
-        if vocal:
+        if scene_reply is not None and speech != "quiet":
+            # A scene goal uses the same floor and one send path. Drop the idle
+            # continuation of the unrelated generic scene after a goal update.
+            self.subject = self.preview = self.story_source = None
+            mode, pace = "act", "rest"
+            refs = list(scene_reply.sources)
+            out.update(
+                text=scene_reply.text,
+                ended=True,
+                channel="speak",
+                style="role_goal",
+                track="actor",
+                source=refs[0] if refs else None,
+                sources=refs,
+                linked=any(x < self.turn for x in refs),
+                match=round(scene_reply.confidence, 5),
+                operation=scene_reply.report(),
+                overlap_us=0.0,
+            )
+        elif vocal:
             refs = list(affect.sources)
             out.update(
                 text=vocal,

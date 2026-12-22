@@ -129,11 +129,21 @@ def create_app(
     attention=None,
     frames=None,
     resumption=None,
+    quantities=None,
+    motives=None,
+    motive_policy=None,
+    reinstatement=None,
 ):
+    if (quantities or motives) and not proactive:
+        raise ValueError("additional event encoders require the initiative system")
+    if motive_policy and not motives:
+        raise ValueError("specify a role goal reader for this policy")
     if frames and not proactive:
         raise ValueError("speaker frames require the initiative system")
     if resumption and not turn_taking:
         raise ValueError("resume encoder needs active turn taking")
+    if reinstatement and not attention:
+        raise ValueError("recall requires ongoing attention")
     if attention and not growth:
         raise ValueError("ongoing attention needs a concept model")
     if imprint and not retention:
@@ -201,6 +211,14 @@ def create_app(
                 from .participant_frame import Frames
 
                 app.state.network.frames = Frames.load(frames)
+            if quantities:
+                from .quantity_runtime import Quantities
+
+                app.state.network.quantities = Quantities.load(quantities)
+            if motives:
+                from .role_goal_runtime import Motives
+
+                app.state.network.motives = Motives.load(motives, motive_policy or "n1_role_goal_policy")
             if theatre:
                 from .theatre_model import Theatre
 
@@ -223,6 +241,8 @@ def create_app(
                 from .growth_session import Learning
 
                 app.state.network.learning = Learning.load(language=components["language"], topic=topic)
+                if reinstatement:
+                    app.state.network.learning.enable_recall(reinstatement)
                 if retention:
                     from .durability import Durability
 
@@ -333,8 +353,15 @@ def create_app(
         components["concept_reader"] = reader
     if attention:
         components["attention"] = attention
+    if reinstatement:
+        components.update(reinstatement=reinstatement, agenda="n1_focus_dialogue")
     if frames:
         components["frames"] = frames
+    if quantities:
+        components["quantities"] = quantities
+    if motives:
+        components["motives"] = motives
+        components["motive_policy"] = motive_policy or "n1_role_goal_policy"
     if resumption:
         components["resumption"] = resumption
     if affective:
@@ -490,9 +517,9 @@ def create_app(
         day = date.today()
         c = conversation()
         if attention and ws.query_params.get("stream") == "1":
-            from .attention_stream import Stream
+            from .attention_stream import Proposal, Stream, clear_recall
 
-            stream = Stream(app.state.attention, app.state.network, publish)
+            stream = Stream(app.state.attention, app.state.network, publish, inbox)
             stream.reset(c, day)
             pump = asyncio.create_task(stream.run())
         deadline = None
@@ -548,6 +575,13 @@ def create_app(
                     background = True
                 if item is False:
                     return
+                if stream and isinstance(item, Proposal):
+                    if item.attach(c, day, stream, auto):
+                        # Wake the existing writer for a decision. It can
+                        # defer or discard it, and fresh input takes priority.
+                        due = time.monotonic() + 0.25
+                        deadline = due if deadline is None else min(due, deadline)
+                    continue
                 if item is None:
                     await deliver(
                         dict(
@@ -562,6 +596,8 @@ def create_app(
                     if stream is None:
                         await deliver(dict(type="error", message="当前连接没有开启持续思考。"))
                     else:
+                        if item.intensity == "off":
+                            clear_recall(c, forget=True)
                         stream.set_level(item.intensity)
                         await deliver(dict(type="attention", attention=stream.level))
                     continue
@@ -684,6 +720,8 @@ def create_app(
                     continue
                 if item.action == "auto":
                     auto = item.enabled
+                    if stream and not auto:
+                        clear_recall(c, forget=False)
                     deadline = (
                         time.monotonic() + delay
                         if auto and (c.turn > start_turn or getattr(c, "simulation", None))
@@ -873,8 +911,12 @@ if __name__ == "__main__":
     parser.add_argument("--imprint")
     parser.add_argument("--reader")
     parser.add_argument("--attention")
+    parser.add_argument("--reinstatement")
     parser.add_argument("--frames")
     parser.add_argument("--resumption")
+    parser.add_argument("--quantities")
+    parser.add_argument("--motives")
+    parser.add_argument("--motive-policy")
     parser.add_argument("--profiles", action="store_true")
     parser.add_argument(
         "--topic",
@@ -934,8 +976,12 @@ if __name__ == "__main__":
             imprint=args.imprint,
             reader=args.reader,
             attention=args.attention,
+            reinstatement=args.reinstatement,
             frames=args.frames,
             resumption=args.resumption,
+            quantities=args.quantities,
+            motives=args.motives,
+            motive_policy=args.motive_policy,
             profiles=args.profiles,
             topic=args.topic,
             policy=args.policy,

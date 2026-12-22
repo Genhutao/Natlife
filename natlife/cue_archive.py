@@ -37,11 +37,14 @@ def update(archive, dropped, trace):
     return (*archive[:loss], *archive[loss + 1 :], trace), dropped
 
 
-def fetch(archive, recent, start):
-    # Inverted cue index. Recent edges bridge between archived fragments.
-    by_key = {}
-    for row in archive:
-        by_key.setdefault(row.key, []).append(row)
+def fetch(archive, recent, start, *, index=None, live_positions=None):
+    # Reuse the inverted index across questions and asynchronous probes.
+    if index is None:
+        from .cue_index import collect
+
+        by_key = collect((row.key, row) for row in archive)
+    else:
+        by_key = index.archived
     current = {}
     for key, value in recent:
         current.setdefault(key, []).append(value)
@@ -55,6 +58,11 @@ def fetch(archive, recent, start):
         for key in sorted(active):
             visited.add(key)
             children.update(current.get(key, ()))
+            if index is not None:
+                for pos, word in index.live.get(key, ()):
+                    children.add(word)
+                    if live_positions is not None:
+                        live_positions.add(pos)
             history = by_key.get(key, ())
             if len(history) > MAX_FETCH // 2:
                 # Retain both sides of conflicts and the strongest event per relation.
