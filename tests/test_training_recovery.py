@@ -67,3 +67,35 @@ def test_resume_loss_order_and_optimizer(tmp_path, monkeypatch):
     )
     read = lambda p: torch.load(p, map_location="cpu", weights_only=True)
     assert all(torch.equal(t, read(dest)[k]) for k, t in read(tmp_path / "full.pt").items())
+
+
+def test_recovery_with_paired_batches_and_singles(tmp_path, monkeypatch):
+    from neural import tokenizer
+
+    monkeypatch.setattr(tokenizer, "EOS_ID", 2)
+    tiny_environment(monkeypatch)
+    data = tmp_path / "twins.jsonl"
+    rows = [
+        dict(
+            messages=[i + 1],
+            target=str(i + 4),
+            meta={"contrast": str(i // 2), "side": i % 2} if i < 8 else {},
+        )
+        for i in range(13)
+    ]
+    data.write_text("".join(json.dumps(row) + "\n" for row in reversed(rows)), encoding="utf8")
+    options = dict(epochs=1, batch_size=2, seed=726, threads=1, contrast=0.24)
+    base = tmp_path / "base.pt"
+    out = tmp_path / "trial.pt"
+    full = continual.fit(data, base, **options)
+    stop = iter([False] * 4 + [True])
+    with pytest.raises(InterruptedError):
+        continual.fit(data, out, **options, recovery_interval=2, interrupted=lambda: next(stop))
+    with pytest.raises(ValueError, match="incompatible"):
+        continual.fit(data, out, **(options | dict(contrast=0.2)), recovery_interval=2)
+    final = continual.fit(data, out, **options, recovery_interval=2)
+    assert full["contrasted_batches"] == final["contrasted_batches"] == 4
+    assert full["steps"] == final["steps"] == 7
+    assert full["mean_batch_losses"] == final["mean_batch_losses"]
+    read = lambda p: torch.load(p, map_location="cpu", weights_only=True)
+    assert all(torch.equal(t, read(out)[k]) for k, t in read(base).items())

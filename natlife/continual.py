@@ -44,7 +44,7 @@ def grow_from(model, path, rank, alpha):
     return params
 
 
-def answer_loss(model, batch, pad):
+def answer_loss(model, batch, pad, *, contrast=0.0):
     # Right padding cannot affect the causal prefix. Skip the large vocabulary
     # projection on the prompt and padding. Predict the first answer from AI_ID.
     inputs = [torch.tensor(p + t[:-1]) for p, t in batch]
@@ -58,7 +58,21 @@ def answer_loss(model, batch, pad):
     finally:
         hook.remove()
     loss = F.cross_entropy(logits, target, reduction="none")
-    return torch.stack([v.mean() for v in loss.split([len(t) for _, t in batch])]).mean()
+    answer = torch.stack([v.mean() for v in loss.split([len(t) for _, t in batch])]).mean()
+    if not contrast:
+        return answer
+    # The histories are counterfactual twins. Only contrast at the first
+    # different token, before either answer reveals which side it belongs to.
+    if len(batch) != 2 or contrast < 0:
+        raise ValueError("expected a single contrast pair")
+    (_, a), (_, b) = batch
+    for j, (x, y) in enumerate(zip(a, b)):
+        if x != y:
+            rival = torch.stack(
+                (logits[j, y] - logits[j, x], logits[len(a) + j, x] - logits[len(a) + j, y])
+            )
+            return answer + contrast * F.softplus(rival + 0.5).mean()
+    raise ValueError("contrast requires different targets")
 
 
 def fit(
@@ -75,6 +89,7 @@ def fit(
     checkpoint=False,
     interrupted=None,
     recovery_interval=0,
+    contrast=0.0,
 ):
     from fusion.frozen import FrozenAdhara
 
@@ -113,6 +128,13 @@ def fit(
         trainable=sum(p.numel() for p in params),
         modules=len(params) // 2,
     )
+    if contrast:
+        if batch_size != 2 or contrast < 0 or epochs != 1:
+            raise ValueError("contrast requires one epoch and paired batches")
+        from .choice_train import group_pairs
+
+        grouped, pairs = group_pairs(rows, pairs)
+        meta.update(contrast=contrast, contrasted_batches=len(grouped))
     print(meta, flush=True)
     steps = 0
     if recovery_interval and (epochs != 1 or recovery_interval < 1):
@@ -144,19 +166,22 @@ def fit(
         rng.shuffle(pairs)
         pairs.sort(key=lambda pair: (len(pair[0]) + len(pair[1])) // 24)
         batches = [pairs[i : i + batch_size] for i in range(0, len(pairs), batch_size)]
-        rng.shuffle(batches)
+        schedule = [(group, 0.0) for group in batches]
+        if contrast:
+            schedule.extend((group, contrast) for group in grouped)
+        rng.shuffle(schedule)
         losses = list(carried)
-        for batch in batches[len(carried) :]:
+        for batch, strength in schedule[len(carried) :]:
             if interrupted is not None and interrupted():
                 raise InterruptedError("training preempted")
             opt.zero_grad(set_to_none=True)
-            loss = answer_loss(fw.model, batch, PAD_ID)
+            loss = answer_loss(fw.model, batch, PAD_ID, contrast=strength)
             loss.backward()
             grad = torch.nn.utils.clip_grad_norm_(params, 1.0, error_if_nonfinite=True)
             opt.step()
             losses.append(float(loss.detach()))
             steps += 1
-            if recovery_interval and steps % recovery_interval == 0 and steps < len(batches):
+            if recovery_interval and steps % recovery_interval == 0 and steps < len(schedule):
                 temp = recovery.with_suffix(".writing")
                 torch.save(
                     dict(
