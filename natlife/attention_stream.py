@@ -30,6 +30,7 @@ NAMES = {
     "focus": "短时专注",
     "forecast": "评估下一步",
     "imprint": "检查积累",
+    "commitment": "分辨说法与事实",
     "conflict": "核对变更",
     "quiet": "静候线索",
     "recollect": "深入回忆",
@@ -48,6 +49,7 @@ class Item:
     conflict: bool = False
     parent: tuple = ()
     step: int = 0
+    evidence: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -117,6 +119,27 @@ def freeze(c, day, out, previous=None):
         if any(row.key == cue.subject for row in memory.drafts):
             add(replace(item, kind="imprint", salience=0.87))
 
+    if out.get("style") in ("place", "claim"):
+        scope = out["style"]
+        state = getattr(c, scope + "_state", None)
+        if state and state.day == ordinal and state.pointed == c.turn:
+            rows = getattr(state, "inspected", ()) or tuple(
+                r for r in state.rows if r.key == state.focus
+            )
+            if rows:
+                op = out.get("operation") or {}
+                add(
+                    Item(
+                        "commitment",
+                        query=scope,
+                        turn=c.turn,
+                        salience=0.95,
+                        confidence=op.get("confidence", 0.90),
+                        unresolved=not op.get("known"),
+                        conflict=bool(op.get("conflict")),
+                        evidence=rows,
+                    )
+                )
     affect = c.affect_trace
     if affect and affect.day == ordinal and any(affect.citations[:2]):
         latest = max(affect.stamped[:2])
@@ -147,7 +170,7 @@ def freeze(c, day, out, previous=None):
         attention.extend(
             x
             for x in previous.agenda
-            if x.kind in ("emotion", "imprint", "counterfactual", "recollect") or x.parent
+            if x.kind in ("emotion", "imprint", "counterfactual", "recollect", "commitment") or x.parent
         )
     return Context(
         ordinal,
@@ -206,6 +229,47 @@ def inspect(item, frame, system):
     """Produce small, externally checkable observations of actual state."""
     graph = system.learning.graph
     memory = frame.acquired.memory
+    if item.kind == "commitment":
+        from .claims import FACT
+        from .claims_dynamics import judge
+        from .claims_runtime import unique
+
+        layer = system.places if item.query == "place" else system.claims
+        records = judge(layer.temporal, item.evidence)
+        active = [j for j in records if j.status != "inactive"]
+        known = [
+            j.record
+            for j in active
+            if j.record.mode in FACT and not j.record.chain and j.status in ("established", "attributed")
+        ]
+        options = [
+            j.record
+            for j in active
+            if j.status in ("hypothetical", "believed", "hearsay", "speculative")
+        ]
+        distinct = len({r.value for r in known})
+        if distinct > 1:
+            line = f"有 {distinct} 个不同的直接说法，还不能确定以哪个为准。"
+        elif distinct:
+            line = f"找到 {len(known)} 条仍有效的直接记录。"
+        elif any(j.status == "withdrawn" for j in active):
+            line = "原先的说法已撤回，没有可用的直接记录。"
+        else:
+            line = "目前缺少能确定结果的直接记录。"
+        if options:
+            line += f"另有 {len(options)} 条看法、转述或假设，已分开核对。"
+        refs = unique([j.record for j in active])
+        return (
+            line,
+            refs,
+            (),
+            dict(
+                active=len(active),
+                direct=len(known),
+                alternatives=len(options),
+                inactive=len(records) - len(active),
+            ),
+        )
     if item.kind == "forecast":
         x = features("idle", frame.mood, frame.role, frame.present, "none", "wait", frame.opened)
         y = system.controller(torch.tensor([[x]]), frame.drive)

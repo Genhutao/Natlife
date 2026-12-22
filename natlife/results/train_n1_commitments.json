@@ -1,0 +1,70 @@
+{
+  "name": "n1_commitments",
+  "steps": 2200,
+  "batch": 96,
+  "seed": 772398,
+  "parameters": 2297,
+  "sha256": "38899406c7e40dd8d7972dd2a248e4edf03c32b6c061d2402daa111a28b58874",
+  "sources": {
+    "claims_dynamics_train.py": "232397564d0dfc98e4ee69f6ead619ec258cad479e7eaf3889a3560fe36f84b8",
+    "claims_dynamics.py": "373b53f132ed4b62c7cb511d4b54a964a6676f3e7e30821443c61adffb362054"
+  },
+  "diagnostic": {
+    "1": {
+      "timelines": 960,
+      "all_correct": {
+        "full": 960,
+        "no_order": 960,
+        "no_value": 960,
+        "no_type": 174
+      },
+      "rows": 960,
+      "row_correct": 960
+    },
+    "4": {
+      "timelines": 960,
+      "all_correct": {
+        "full": 960,
+        "no_order": 582,
+        "no_value": 899,
+        "no_type": 0
+      },
+      "rows": 3840,
+      "row_correct": 3840
+    },
+    "10": {
+      "timelines": 960,
+      "all_correct": {
+        "full": 960,
+        "no_order": 129,
+        "no_value": 775,
+        "no_type": 0
+      },
+      "rows": 9600,
+      "row_correct": 9600
+    },
+    "16": {
+      "timelines": 960,
+      "all_correct": {
+        "full": 960,
+        "no_order": 24,
+        "no_value": 691,
+        "no_type": 0
+      },
+      "rows": 15360,
+      "row_correct": 15360
+    },
+    "26": {
+      "timelines": 960,
+      "all_correct": {
+        "full": 960,
+        "no_order": 3,
+        "no_value": 637,
+        "no_type": 0
+      },
+      "rows": 24960,
+      "row_correct": 24960
+    }
+  },
+  "scope": "Compare learned retention decisions to a synthetic temporal reference. Training lengths 2 to 9. Gold event types and anonymized equality classes, no language or profile data."
+}

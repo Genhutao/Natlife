@@ -20,11 +20,189 @@ from .reactivation_train import study
 from .role_goal_model import Scene, encode
 
 
+class DeviceOps(torch.overrides.TorchFunctionMode):
+    """Preserve training code hashes while lowering three operations to native DirectML.
+
+    This context only surrounds a single device forward. The CPU reference
+    uses the original operators and no dispatch override. No tensors cross
+    devices here.
+    """
+
+    def __init__(self, device):
+        super().__init__()
+        self.device = device
+
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+        kwargs = dict(kwargs or {})
+        if func is torch.arange and kwargs.get("device") is None:
+            kwargs["device"] = self.device
+        if func is torch.nn.functional.glu:
+            value, gate = args[0].chunk(2, kwargs.get("dim", args[1] if len(args) > 1 else -1))
+            return value * gate.sigmoid()
+        if func in (torch.mul, torch.Tensor.mul, torch.Tensor.__mul__) and len(args) == 2:
+            first, second = args
+            if (
+                isinstance(second, torch.Tensor)
+                and second.dtype == torch.bool
+                and isinstance(first, torch.Tensor)
+                and first.is_floating_point()
+            ):
+                args = (first, second.to(dtype=first.dtype))
+        return func(*args, **kwargs)
+
+
 def all_classes(out):
     return {k: indices(v) for k, v in out.items()}
 
 
 def prepare(name):
+    if name.startswith("n1_citation"):
+        from random import Random
+
+        from .citation import Citation
+        from .citation_quoted import quartet
+        from .growth_language import EDGES
+        from .timeline import batch_text
+
+        class Explain(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.cite = Citation.load(name)
+
+            def forward(self, ids, signals):
+                if ids.device.type == "cpu":
+                    out = self.cite.clause(*signals.T)
+                else:
+                    # DirectML lacks one_hot. Form the same categorical features
+                    # with equality and run every learned layer on the device.
+                    relation, first, last, style, cat = signals.T
+
+                    def one_hot(x, k):
+                        return (x[:, None] == torch.arange(k, device=x.device)[None, :]).float()
+
+                    features = torch.cat(
+                        (
+                            one_hot(relation, len(EDGES)),
+                            first[:, None].float(),
+                            last[:, None].float(),
+                            one_hot(style, 4),
+                            one_hot(cat, 2),
+                        ),
+                        1,
+                    )
+                    out = self.cite.write(
+                        torch.nn.functional.gelu(
+                            self.cite.frame(features)[:, None, :] + self.cite.position.weight[None, :, :]
+                        )
+                    )
+                return self.cite.cue(ids), out
+
+        rng = Random(791547)
+        ids = batch_text([t for _ in range(32) for t, _ in quartet(rng)])[0]
+        cases = torch.cartesian_prod(*(torch.arange(k) for k in (len(EDGES), 2, 2, 4, 2)))
+        return (
+            Explain().eval(),
+            (ids, cases),
+            tuple,
+            lambda y: dict(request=y["0"].sigmoid().ge(0.85).tolist(), clause=indices(y["1"])),
+        )
+    if name.startswith("n1_place_view"):
+        from random import Random
+
+        from .place_view import Lens
+        from .place_view_lessons import sample
+
+        rng = Random(259681)
+        return Lens.load(name), code([sample(rng).text for _ in range(128)]), tuple, all_classes
+    if name == "n1_evidence_role":
+        from .place_evidence import Attach
+        from .place_evidence_train import design
+
+        inputs, _ = design(torch.Generator().manual_seed(528733), 1024)
+        return Attach.load(name), (inputs,), lambda x: (x,), all_classes
+    if name == "n1_claims_voice_place":
+        from .place_voice import PlaceVoice
+
+        model = PlaceVoice.load(name)
+        n = len(model.intents)
+        args = torch.eye(n).repeat_interleave(3, dim=0), torch.eye(3).repeat(n, 1)
+        return model, args, lambda x: (x,), all_classes
+    if name.startswith("statement_source_"):
+        from .statement_source import StatementReader
+        from .statement_source import encode as tokens
+
+        class Linked(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.reader = StatementReader.load(ROOT / "adapters" / (name + ".pt")).model
+
+            def forward(self, ids, batch, starts):
+                h, tags, states = self.reader(ids)
+                pointers = self.reader.pointers(h, ids, batch, starts)
+                return tags, states, pointers.transpose(1, 2)
+
+        texts = [
+            "银耳环在河畔。",
+            "他以为铜币还在车站，实际在花园。",
+            "梅琴说『小佩告诉我，白金以为米糕在书房』。",
+            "核查之后，警卫发现围巾在礼堂。",
+        ]
+        anchors = [
+            (b, t.index(w) + 1)
+            for b, t in enumerate(texts)
+            for w in ("河畔", "车站", "花园", "书房", "礼堂")
+            if w in t
+        ]
+        batch, pos = zip(*anchors)
+        return (
+            Linked().eval(),
+            (tokens(texts), torch.tensor(batch), torch.tensor(pos)),
+            tuple,
+            all_classes,
+        )
+    if name.startswith("n1_situational"):
+        from .situational_net import SituationNet, candidates
+        from .verbatim import encode as dialogue
+
+        class Addressed(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.net = SituationNet.load(name)
+
+            def forward(self, raw, memory):
+                op, route, spans = self.net(raw)
+                return op, route, spans, self.net.score(route.softmax(-1), memory)
+
+        texts = [
+            "准备装个架子。",
+            "不过墙不能动。",
+            "最开始想做什么？",
+            "还有什么要求？",
+            "上一个麻烦解决了。",
+            "计划改成读影集。",
+        ]
+        tasks = [(1, "装个架子"), (4, "搭帐篷"), (6, "读影集")]
+        features = torch.tensor(
+            [candidates(tasks, 4, query) for query in ("", "装架子", "搭", "读影集", "散步", "帐篷")]
+        )
+        return Addressed().eval(), (dialogue(texts), features), tuple, all_classes
+    if name == "n1_commitments":
+        from .claims_dynamics import Dynamics
+        from .claims_dynamics_train import examples
+
+        args, _ = examples(torch.Generator().manual_seed(398741), 72, 24, 5)
+        return Dynamics.load(name), args, lambda x: (x,), all_classes
+    if name == "n1_claims_voice":
+        from .claims_voice import INTENTS, Voice
+
+        args = torch.eye(len(INTENTS)).repeat_interleave(3, dim=0), torch.eye(3).repeat(len(INTENTS), 1)
+        return Voice.load(name), args, lambda x: (x,), all_classes
+    if name.startswith("n1_claims"):
+        from .claims import ClaimReader
+        from .claims_lessons import generate
+
+        events = generate(739271, 128)
+        return ClaimReader.load(name), code([x.text for x in events]), tuple, all_classes
     if name.startswith("n1_reinstate"):
         args, _ = study(torch.Generator().manual_seed(290641), 96, 28)
         return (
@@ -112,7 +290,13 @@ def compare(name, device):
     def compute(dev):
         model.to(dev)
         x = tuple(v.to(dev) for v in args)
-        out = fmt(model(*x))
+        if dev.type == "privateuseone" and name.startswith(
+            ("n1_situational", "statement_source_", "n1_citation")
+        ):
+            with DeviceOps(dev):
+                out = fmt(model(*x))
+        else:
+            out = fmt(model(*x))
         if not all(z.device == dev for z in (*model.parameters(), *model.buffers(), *x, *out)):
             raise RuntimeError("device mismatch")
         return {str(i): v.cpu() for i, v in enumerate(out)}
@@ -129,7 +313,18 @@ def compare(name, device):
     )
 
 
-def run(name, quantity, tag, tempo="", reverie=""):
+def run(
+    name,
+    quantity,
+    tag,
+    tempo="",
+    reverie="",
+    claims="",
+    places="",
+    place_view="",
+    situational="",
+    citation="",
+):
     import torch_directml as dml
 
     torch.set_num_threads(1)
@@ -155,6 +350,9 @@ def run(name, quantity, tag, tempo="", reverie=""):
         quantity,
         "n1_role_goal_general",
         *(s for s in (tempo, reverie) if s),
+        *((claims, "n1_commitments", "n1_claims_voice") if claims else ()),
+        *(s for s in (places, place_view, situational, citation) if s),
+        *(("n1_evidence_role", "n1_claims_voice_place") if places or situational else ()),
     ):
         torch.manual_seed(report["seed"])
         try:
@@ -179,6 +377,11 @@ if __name__ == "__main__":
     p.add_argument("--tag", default="reactivation")
     p.add_argument("--tempo", default="")
     p.add_argument("--reverie", default="")
+    p.add_argument("--claims", default="")
+    p.add_argument("--places", default="")
+    p.add_argument("--place-view", default="")
+    p.add_argument("--situational", default="")
+    p.add_argument("--citation", default="")
     args = p.parse_args()
     if not all((args.name, args.quantity, args.tag)) or any(
         s and not s.replace("_", "").isalnum() for s in vars(args).values()

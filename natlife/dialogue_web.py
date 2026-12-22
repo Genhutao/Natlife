@@ -122,6 +122,7 @@ def create_app(
     topic="n1_predicate",
     attribution=False,
     citation=False,
+    citation_name="n1_citation",
     verbatim=None,
     affective=None,
     retention=None,
@@ -129,6 +130,10 @@ def create_app(
     reader=None,
     attention=None,
     frames=None,
+    claims=None,
+    places=None,
+    place_view="n1_place_view",
+    situational=None,
     resumption=None,
     quantities=None,
     motives=None,
@@ -139,7 +144,7 @@ def create_app(
 ):
     if autonomy and not (attention and proactive and reverie):
         raise ValueError("autonomy requires attention, initiative and a composer")
-    if (quantities or motives) and not proactive:
+    if (quantities or motives or claims or places or situational) and not proactive:
         raise ValueError("additional event encoders require the initiative system")
     if motive_policy and not motives:
         raise ValueError("specify a role goal reader for this policy")
@@ -212,6 +217,24 @@ def create_app(
                     ):
                         raise ValueError("resumption GRU differs from the active floor model")
                     app.state.network.resumption = alternate
+            if places:
+                from .place_runtime import Places
+
+                app.state.network.places = Places.load(places, place_view)
+            if situational:
+                from .place_voice import PlaceVoice
+                from .situational import Situational
+
+                app.state.network.situational = Situational.load(situational)
+                app.state.network.situation_voice = (
+                    app.state.network.places.voice
+                    if places
+                    else PlaceVoice.load("n1_claims_voice_place")
+                )
+            if claims:
+                from .claims_runtime import Claims
+
+                app.state.network.claims = Claims.load(claims)
             if frames:
                 from .participant_frame import Frames
 
@@ -369,6 +392,19 @@ def create_app(
         components.update(autonomy=autonomy, reverie=reverie)
     if reinstatement:
         components.update(reinstatement=reinstatement, agenda="n1_focus_dialogue")
+    if places:
+        components.update(
+            places=places,
+            view=place_view,
+            source_role="n1_evidence_role",
+            commitments="n1_commitments",
+        )
+    if situational:
+        components["situational"] = situational
+    if places or situational:
+        components["place_voice"] = "n1_claims_voice_place"
+    if claims:
+        components.update(claims=claims, commitments="n1_commitments", claim_voice="n1_claims_voice")
     if frames:
         components["frames"] = frames
     if quantities:
@@ -383,7 +419,7 @@ def create_app(
     if verbatim:
         components["verbatim"] = verbatim
     if attribution:
-        components["attribution"] = "n1_citation" if citation else "n1_attribution"
+        components["attribution"] = citation_name if citation else "n1_attribution"
     attach(app, authority, journal_folder or ROOT / "adapters" / "chat_reviews", components)
 
     def conversation():
@@ -941,6 +977,9 @@ if __name__ == "__main__":
     parser.add_argument("--growth", action="store_true")
     parser.add_argument("--attribution", action="store_true")
     parser.add_argument("--citation", action="store_true")
+    parser.add_argument(
+        "--citation-name", choices=("n1_citation", "n1_citation_quoted"), default="n1_citation"
+    )
     parser.add_argument("--verbatim")
     parser.add_argument("--affective")
     parser.add_argument("--retention")
@@ -950,6 +989,13 @@ if __name__ == "__main__":
     parser.add_argument("--autonomy")
     parser.add_argument("--reverie", default="n1_reverie_trace")
     parser.add_argument("--reinstatement")
+    parser.add_argument("--claims")
+    parser.add_argument("--place-view", default="n1_place_view")
+    parser.add_argument(
+        "--places",
+        choices=("statement_source_refined", "statement_source_composed", "statement_source_spans"),
+    )
+    parser.add_argument("--situational")
     parser.add_argument("--frames")
     parser.add_argument("--resumption")
     parser.add_argument("--quantities")
@@ -1008,6 +1054,7 @@ if __name__ == "__main__":
             growth=args.growth,
             attribution=args.attribution,
             citation=args.citation,
+            citation_name=args.citation_name,
             verbatim=args.verbatim,
             affective=args.affective,
             retention=args.retention,
@@ -1018,6 +1065,10 @@ if __name__ == "__main__":
             reverie=args.reverie,
             reinstatement=args.reinstatement,
             frames=args.frames,
+            claims=args.claims,
+            places=args.places,
+            place_view=args.place_view,
+            situational=args.situational,
             resumption=args.resumption,
             quantities=args.quantities,
             motives=args.motives,

@@ -222,6 +222,44 @@ def describe(before, after, text, day, out):
             checks.append("未把想象内容写入事实记忆。")
         else:
             summary = "复述本页最近一次展示的线索核验结果，沿用它的原始来源。"
+    if out.get("style") == "situation":
+        summary = "我从之前的打算和后来补充的限制中找回了你问的部分。"
+        if op.get("cleared"):
+            checks.append("已区分解除限制与当前仍有效的要求。")
+    if (out.get("situation") or {}).get("committed"):
+        checks.append("本轮更新了当前任务的短期记忆。")
+    if out.get("style") == "place":
+        if op["conflict"]:
+            summary = "同一物品有不同的实际位置记录，需要进一步核对。"
+        elif op["status"] in ("relay", "chain", "source", "closest"):
+            summary = "这次查的是引述关系，区分了转述人和持有看法的人。"
+        elif op["status"] in ("difference", "same"):
+            summary = "已分别读出当事人的看法和关于实际地点的记录。"
+        elif op["status"] in ("person", "past", "belief", "compare_missing"):
+            summary = "我找到了当事人原先的看法，单凭这个看法还不能证明实际位置。"
+        elif op["status"] in ("confirmed", "moved", "present", "verifier"):
+            summary = "依据来自直接陈述或后续核实的地点记录。"
+        else:
+            summary = "我按问题对应的人物和物品检查了可用的位置记录。"
+        if "believed" in op["views"]:
+            checks.append("单独保留了当事人的看法。")
+        if "hearsay" in op["views"]:
+            checks.append("没有把转述当作单独核实的结果。")
+    if out.get("style") == "claim":
+        if op["conflict"]:
+            summary = "同一对象有互相冲突的说法，还需要确认。"
+        elif op["known"]:
+            summary = "找到了你直接陈述或确认过的信息。"
+        elif op["status"] == "removed":
+            summary = "撤回的信息已停止参与当前判断。"
+        else:
+            summary = "目前没有足以确认这一点的直接记录。"
+        if "hypothetical" in op["views"] or "speculative" in op["views"]:
+            checks.append("假设和推测与确认过的信息分开保留。")
+        if "hearsay" in op["views"]:
+            checks.append("转述仍有独立来源，重复转述不会变成确认。")
+        if op["committed"]:
+            checks.append("这次变化保留在当前对话的短期记忆中。")
     if out.get("style") == "quantity":
         if op["action"] == "recall":
             summary = "我找回了前面提到的条件。"

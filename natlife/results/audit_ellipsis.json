@@ -1,0 +1,1093 @@
+{
+  "seed": 672373,
+  "repeats": 20,
+  "worlds_sha256": "01b7a2defc64f7c6e4dc6037118dce093db4205d78f08da4ad19635d8f0273cf",
+  "probe": "ec52ccdf1a1e62e375903b65b1d5289e16b214bb178c957db0bec9d649be49d7",
+  "scope": "Paired text interventions. Strict projected roles, answer fragments, exact supports. Graph supplied as edges. Noise after a belief. Historical source-tag diagnostic kept separate. No open-domain metric.",
+  "models": {
+    "statement_source_refined": {
+      "weights": {
+        "statement_source_refined": "264830d54550d058e8602be4e58afd4b3675376179954d07ec21927c793ca800",
+        "n1_place_view_ellipsis": "32502161f9b629a1b0386928260fabce791e11c880c498101c562b1bf45e5a18",
+        "n1_evidence_role": "25a27f556422c481708b92f79b8790d732c9b38892794ecbbdab0d35da3b5764",
+        "n1_commitments": "38899406c7e40dd8d7972dd2a248e4edf03c32b6c061d2402daa111a28b58874",
+        "n1_claims_voice_place": "0eeaa5c874d4e99ef017991ab14a711696769078466ffaa27625b5442352d4bf",
+        "n1_conflicts": "bc93f06b305638438868a6967852181458d15af53ff1490a8a0a2fe4b0d08780"
+      },
+      "historical": {
+        "events": 704,
+        "characters": 28347,
+        "longest": 238,
+        "exact": 520,
+        "positive": 576,
+        "known_empty": 128,
+        "hallucinated": 16,
+        "missing_all": 2,
+        "predicted": 908,
+        "claims": 896,
+        "claim_exact": 686,
+        "place": 889,
+        "status": 848,
+        "subject": 772,
+        "has_holder": 456,
+        "holder": 403,
+        "has_agent": 315,
+        "agent": 270,
+        "high_confidence": 747,
+        "wrong_high_confidence": 134,
+        "factual_predictions": 345,
+        "wrong_factual_pair": 85,
+        "has_chain": 192,
+        "chain": 174,
+        "chain_and_holder": 174
+      },
+      "noise": {
+        "prior_admitted": true,
+        "total": 32,
+        "hits": [
+          {
+            "prompt": "你能讲一段误会和和解的故事吗？",
+            "status": "compare_missing",
+            "write": false
+          }
+        ]
+      },
+      "arms": {
+        "full": {
+          "totals": {
+            "total": 720,
+            "strict": 570,
+            "missing": 51,
+            "wrong_support": 63,
+            "episodes": 200,
+            "perfect": 128,
+            "pairs": 160,
+            "both": 108,
+            "same_output": 11,
+            "uncertain": 160,
+            "false_known": 0
+          },
+          "by_group": {
+            "speaker": {
+              "total": 160,
+              "strict": 119,
+              "missing": 0,
+              "wrong_support": 14,
+              "episodes": 40,
+              "perfect": 22,
+              "pairs": 60,
+              "both": 38,
+              "same_output": 0
+            },
+            "change": {
+              "total": 160,
+              "strict": 138,
+              "missing": 18,
+              "wrong_support": 4,
+              "uncertain": 40,
+              "episodes": 40,
+              "perfect": 30,
+              "pairs": 20,
+              "both": 16,
+              "same_output": 2
+            },
+            "uncertain": {
+              "total": 120,
+              "strict": 99,
+              "missing": 21,
+              "wrong_support": 0,
+              "uncertain": 80,
+              "episodes": 40,
+              "perfect": 23,
+              "pairs": 20,
+              "both": 12,
+              "same_output": 0
+            },
+            "parallel": {
+              "total": 160,
+              "strict": 106,
+              "missing": 0,
+              "wrong_support": 45,
+              "uncertain": 40,
+              "episodes": 40,
+              "perfect": 17,
+              "pairs": 20,
+              "both": 6,
+              "same_output": 9
+            },
+            "graph": {
+              "total": 120,
+              "strict": 108,
+              "missing": 12,
+              "wrong_support": 0,
+              "episodes": 40,
+              "perfect": 36,
+              "pairs": 40,
+              "both": 36,
+              "same_output": 0
+            }
+          },
+          "first_misses": {
+            "parallel": {
+              "turn": 3,
+              "expected": {
+                "text": "她觉得是在什么地方？",
+                "want": "many",
+                "words": [
+                  "秋问",
+                  "仲芷云"
+                ],
+                "exclude": [
+                  "选品室",
+                  "后厅"
+                ],
+                "sources": [
+                  1,
+                  2
+                ],
+                "edge": [],
+                "changes": false
+              },
+              "received": "仲芷云原本以为在选品室。",
+              "refs": [
+                1
+              ]
+            },
+            "uncertain": {
+              "turn": 3,
+              "expected": {
+                "text": "葫芦丝真实的地点是哪里？",
+                "want": "rumour",
+                "words": [
+                  "葫芦丝",
+                  "转播室"
+                ],
+                "exclude": [
+                  "井房"
+                ],
+                "sources": [
+                  1,
+                  2
+                ],
+                "edge": [],
+                "changes": true
+              },
+              "received": "",
+              "refs": []
+            },
+            "speaker": {
+              "turn": 2,
+              "expected": {
+                "text": "谁以为东西在那边？",
+                "want": "person",
+                "words": [
+                  "陈之遥"
+                ],
+                "exclude": [
+                  "梁稚",
+                  "乔锦",
+                  "边墨"
+                ],
+                "sources": [
+                  1
+                ],
+                "edge": [],
+                "changes": true
+              },
+              "received": "这么想的是陈。",
+              "refs": [
+                1
+              ]
+            },
+            "change": {
+              "turn": 2,
+              "expected": {
+                "text": "打气筒真实的地点是哪里？",
+                "want": "compare_missing",
+                "words": [
+                  "秋问",
+                  "转播室"
+                ],
+                "exclude": [
+                  "松林",
+                  "小剧场"
+                ],
+                "sources": [
+                  1
+                ],
+                "edge": [],
+                "changes": false
+              },
+              "received": "",
+              "refs": []
+            },
+            "graph": {
+              "turn": 4,
+              "expected": {
+                "text": "打气筒真实的地点是哪里？",
+                "want": "present",
+                "words": [
+                  "打气筒",
+                  "售票处"
+                ],
+                "exclude": [
+                  "转播室",
+                  "松林"
+                ],
+                "sources": [
+                  1,
+                  2
+                ],
+                "edge": [],
+                "changes": false
+              },
+              "received": "",
+              "refs": []
+            }
+          }
+        },
+        "memory": {
+          "totals": {
+            "total": 720,
+            "strict": 0,
+            "missing": 720,
+            "wrong_support": 0,
+            "episodes": 200,
+            "perfect": 0,
+            "pairs": 160,
+            "both": 0,
+            "same_output": 0,
+            "uncertain": 160,
+            "false_known": 0
+          },
+          "by_group": {
+            "speaker": {
+              "total": 160,
+              "strict": 0,
+              "missing": 160,
+              "wrong_support": 0,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 60,
+              "both": 0,
+              "same_output": 0
+            },
+            "change": {
+              "total": 160,
+              "strict": 0,
+              "missing": 160,
+              "wrong_support": 0,
+              "uncertain": 40,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 20,
+              "both": 0,
+              "same_output": 0
+            },
+            "uncertain": {
+              "total": 120,
+              "strict": 0,
+              "missing": 120,
+              "wrong_support": 0,
+              "uncertain": 80,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 20,
+              "both": 0,
+              "same_output": 0
+            },
+            "parallel": {
+              "total": 160,
+              "strict": 0,
+              "missing": 160,
+              "wrong_support": 0,
+              "uncertain": 40,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 20,
+              "both": 0,
+              "same_output": 0
+            },
+            "graph": {
+              "total": 120,
+              "strict": 0,
+              "missing": 120,
+              "wrong_support": 0,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 40,
+              "both": 0,
+              "same_output": 0
+            }
+          }
+        },
+        "status": {
+          "totals": {
+            "total": 720,
+            "strict": 360,
+            "missing": 86,
+            "wrong_support": 240,
+            "episodes": 200,
+            "perfect": 17,
+            "pairs": 160,
+            "both": 60,
+            "same_output": 47,
+            "uncertain": 160,
+            "false_known": 0
+          },
+          "by_group": {
+            "speaker": {
+              "total": 160,
+              "strict": 88,
+              "missing": 0,
+              "wrong_support": 47,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 60,
+              "both": 38,
+              "same_output": 0
+            },
+            "change": {
+              "total": 160,
+              "strict": 102,
+              "missing": 18,
+              "wrong_support": 40,
+              "uncertain": 40,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 20,
+              "both": 16,
+              "same_output": 2
+            },
+            "uncertain": {
+              "total": 120,
+              "strict": 64,
+              "missing": 56,
+              "wrong_support": 0,
+              "uncertain": 80,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 20,
+              "both": 0,
+              "same_output": 0
+            },
+            "parallel": {
+              "total": 160,
+              "strict": 106,
+              "missing": 0,
+              "wrong_support": 45,
+              "uncertain": 40,
+              "episodes": 40,
+              "perfect": 17,
+              "pairs": 20,
+              "both": 6,
+              "same_output": 9
+            },
+            "graph": {
+              "total": 120,
+              "strict": 0,
+              "missing": 12,
+              "wrong_support": 108,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 40,
+              "both": 0,
+              "same_output": 36
+            }
+          }
+        },
+        "intent": {
+          "totals": {
+            "total": 720,
+            "strict": 420,
+            "missing": 242,
+            "wrong_support": 49,
+            "episodes": 200,
+            "perfect": 87,
+            "pairs": 160,
+            "both": 59,
+            "same_output": 11,
+            "uncertain": 160,
+            "false_known": 0
+          },
+          "by_group": {
+            "speaker": {
+              "total": 160,
+              "strict": 0,
+              "missing": 160,
+              "wrong_support": 0,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 60,
+              "both": 0,
+              "same_output": 0
+            },
+            "change": {
+              "total": 160,
+              "strict": 138,
+              "missing": 18,
+              "wrong_support": 4,
+              "uncertain": 40,
+              "episodes": 40,
+              "perfect": 30,
+              "pairs": 20,
+              "both": 16,
+              "same_output": 2
+            },
+            "uncertain": {
+              "total": 120,
+              "strict": 68,
+              "missing": 52,
+              "wrong_support": 0,
+              "uncertain": 80,
+              "episodes": 40,
+              "perfect": 4,
+              "pairs": 20,
+              "both": 1,
+              "same_output": 0
+            },
+            "parallel": {
+              "total": 160,
+              "strict": 106,
+              "missing": 0,
+              "wrong_support": 45,
+              "uncertain": 40,
+              "episodes": 40,
+              "perfect": 17,
+              "pairs": 20,
+              "both": 6,
+              "same_output": 9
+            },
+            "graph": {
+              "total": 120,
+              "strict": 108,
+              "missing": 12,
+              "wrong_support": 0,
+              "episodes": 40,
+              "perfect": 36,
+              "pairs": 40,
+              "both": 36,
+              "same_output": 0
+            }
+          }
+        },
+        "graph": {
+          "totals": {
+            "total": 720,
+            "strict": 462,
+            "missing": 51,
+            "wrong_support": 171,
+            "episodes": 200,
+            "perfect": 92,
+            "pairs": 160,
+            "both": 72,
+            "same_output": 47,
+            "uncertain": 160,
+            "false_known": 0
+          },
+          "by_group": {
+            "speaker": {
+              "total": 160,
+              "strict": 119,
+              "missing": 0,
+              "wrong_support": 14,
+              "episodes": 40,
+              "perfect": 22,
+              "pairs": 60,
+              "both": 38,
+              "same_output": 0
+            },
+            "change": {
+              "total": 160,
+              "strict": 138,
+              "missing": 18,
+              "wrong_support": 4,
+              "uncertain": 40,
+              "episodes": 40,
+              "perfect": 30,
+              "pairs": 20,
+              "both": 16,
+              "same_output": 2
+            },
+            "uncertain": {
+              "total": 120,
+              "strict": 99,
+              "missing": 21,
+              "wrong_support": 0,
+              "uncertain": 80,
+              "episodes": 40,
+              "perfect": 23,
+              "pairs": 20,
+              "both": 12,
+              "same_output": 0
+            },
+            "parallel": {
+              "total": 160,
+              "strict": 106,
+              "missing": 0,
+              "wrong_support": 45,
+              "uncertain": 40,
+              "episodes": 40,
+              "perfect": 17,
+              "pairs": 20,
+              "both": 6,
+              "same_output": 9
+            },
+            "graph": {
+              "total": 120,
+              "strict": 0,
+              "missing": 12,
+              "wrong_support": 108,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 40,
+              "both": 0,
+              "same_output": 36
+            }
+          }
+        }
+      }
+    },
+    "statement_source_spans": {
+      "weights": {
+        "statement_source_spans": "efec41985d7537b129988c72a46c142dce45b58dd8c04a46e005312f2eaaa01a",
+        "n1_place_view_ellipsis": "32502161f9b629a1b0386928260fabce791e11c880c498101c562b1bf45e5a18",
+        "n1_evidence_role": "25a27f556422c481708b92f79b8790d732c9b38892794ecbbdab0d35da3b5764",
+        "n1_commitments": "38899406c7e40dd8d7972dd2a248e4edf03c32b6c061d2402daa111a28b58874",
+        "n1_claims_voice_place": "0eeaa5c874d4e99ef017991ab14a711696769078466ffaa27625b5442352d4bf",
+        "n1_conflicts": "bc93f06b305638438868a6967852181458d15af53ff1490a8a0a2fe4b0d08780"
+      },
+      "historical": {
+        "events": 704,
+        "characters": 28347,
+        "longest": 238,
+        "exact": 571,
+        "positive": 576,
+        "known_empty": 128,
+        "hallucinated": 19,
+        "missing_all": 2,
+        "predicted": 907,
+        "claims": 896,
+        "claim_exact": 736,
+        "place": 888,
+        "status": 880,
+        "subject": 802,
+        "has_holder": 456,
+        "holder": 419,
+        "has_agent": 315,
+        "agent": 280,
+        "high_confidence": 784,
+        "wrong_high_confidence": 96,
+        "factual_predictions": 311,
+        "wrong_factual_pair": 45,
+        "has_chain": 192,
+        "chain": 188,
+        "chain_and_holder": 188
+      },
+      "noise": {
+        "prior_admitted": true,
+        "total": 32,
+        "hits": [
+          {
+            "prompt": "你能讲一段误会和和解的故事吗？",
+            "status": "compare_missing",
+            "write": false
+          }
+        ]
+      },
+      "arms": {
+        "full": {
+          "totals": {
+            "total": 720,
+            "strict": 677,
+            "missing": 28,
+            "wrong_support": 8,
+            "episodes": 200,
+            "perfect": 175,
+            "pairs": 160,
+            "both": 153,
+            "same_output": 1,
+            "uncertain": 160,
+            "false_known": 0
+          },
+          "by_group": {
+            "speaker": {
+              "total": 160,
+              "strict": 155,
+              "missing": 0,
+              "wrong_support": 0,
+              "episodes": 40,
+              "perfect": 37,
+              "pairs": 60,
+              "both": 57,
+              "same_output": 0
+            },
+            "change": {
+              "total": 160,
+              "strict": 150,
+              "missing": 10,
+              "wrong_support": 0,
+              "uncertain": 40,
+              "episodes": 40,
+              "perfect": 36,
+              "pairs": 20,
+              "both": 19,
+              "same_output": 0
+            },
+            "uncertain": {
+              "total": 120,
+              "strict": 108,
+              "missing": 12,
+              "wrong_support": 0,
+              "uncertain": 80,
+              "episodes": 40,
+              "perfect": 28,
+              "pairs": 20,
+              "both": 20,
+              "same_output": 0
+            },
+            "parallel": {
+              "total": 160,
+              "strict": 150,
+              "missing": 0,
+              "wrong_support": 8,
+              "uncertain": 40,
+              "episodes": 40,
+              "perfect": 36,
+              "pairs": 20,
+              "both": 19,
+              "same_output": 1
+            },
+            "graph": {
+              "total": 120,
+              "strict": 114,
+              "missing": 6,
+              "wrong_support": 0,
+              "episodes": 40,
+              "perfect": 38,
+              "pairs": 40,
+              "both": 38,
+              "same_output": 0
+            }
+          },
+          "first_misses": {
+            "uncertain": {
+              "turn": 5,
+              "expected": {
+                "text": "持这个看法的是谁？",
+                "want": "person",
+                "words": [
+                  "仲芷云"
+                ],
+                "exclude": [
+                  "陈之遥"
+                ],
+                "sources": [
+                  4
+                ],
+                "edge": [],
+                "changes": false
+              },
+              "received": "",
+              "refs": []
+            },
+            "speaker": {
+              "turn": 6,
+              "expected": {
+                "text": "那负责确认的人是谁来着？",
+                "want": "verifier",
+                "words": [
+                  "林蔓心"
+                ],
+                "exclude": [
+                  "梨杉",
+                  "梁稚",
+                  "岑依"
+                ],
+                "sources": [
+                  4
+                ],
+                "edge": [],
+                "changes": false
+              },
+              "received": "给出核查结果的是林蔓。",
+              "refs": [
+                4
+              ]
+            },
+            "change": {
+              "turn": 2,
+              "expected": {
+                "text": "打气筒真实的地点是哪里？",
+                "want": "compare_missing",
+                "words": [
+                  "秋问",
+                  "转播室"
+                ],
+                "exclude": [
+                  "松林",
+                  "小剧场"
+                ],
+                "sources": [
+                  1
+                ],
+                "edge": [],
+                "changes": false
+              },
+              "received": "",
+              "refs": []
+            },
+            "parallel": {
+              "turn": 3,
+              "expected": {
+                "text": "原本是怎么想的？",
+                "want": "many",
+                "words": [
+                  "黎晓玥",
+                  "秋问"
+                ],
+                "exclude": [
+                  "转播室",
+                  "松林"
+                ],
+                "sources": [
+                  1,
+                  2
+                ],
+                "edge": [],
+                "changes": false
+              },
+              "received": "黎晓玥想的是松林。",
+              "refs": [
+                2
+              ]
+            },
+            "graph": {
+              "turn": 4,
+              "expected": {
+                "text": "打气筒真实的地点是哪里？",
+                "want": "present",
+                "words": [
+                  "打气筒",
+                  "售票处"
+                ],
+                "exclude": [
+                  "转播室",
+                  "松林"
+                ],
+                "sources": [
+                  1,
+                  2
+                ],
+                "edge": [],
+                "changes": false
+              },
+              "received": "",
+              "refs": []
+            }
+          }
+        },
+        "memory": {
+          "totals": {
+            "total": 720,
+            "strict": 0,
+            "missing": 720,
+            "wrong_support": 0,
+            "episodes": 200,
+            "perfect": 0,
+            "pairs": 160,
+            "both": 0,
+            "same_output": 0,
+            "uncertain": 160,
+            "false_known": 0
+          },
+          "by_group": {
+            "speaker": {
+              "total": 160,
+              "strict": 0,
+              "missing": 160,
+              "wrong_support": 0,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 60,
+              "both": 0,
+              "same_output": 0
+            },
+            "change": {
+              "total": 160,
+              "strict": 0,
+              "missing": 160,
+              "wrong_support": 0,
+              "uncertain": 40,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 20,
+              "both": 0,
+              "same_output": 0
+            },
+            "uncertain": {
+              "total": 120,
+              "strict": 0,
+              "missing": 120,
+              "wrong_support": 0,
+              "uncertain": 80,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 20,
+              "both": 0,
+              "same_output": 0
+            },
+            "parallel": {
+              "total": 160,
+              "strict": 0,
+              "missing": 160,
+              "wrong_support": 0,
+              "uncertain": 40,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 20,
+              "both": 0,
+              "same_output": 0
+            },
+            "graph": {
+              "total": 120,
+              "strict": 0,
+              "missing": 120,
+              "wrong_support": 0,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 40,
+              "both": 0,
+              "same_output": 0
+            }
+          }
+        },
+        "status": {
+          "totals": {
+            "total": 720,
+            "strict": 445,
+            "missing": 70,
+            "wrong_support": 200,
+            "episodes": 200,
+            "perfect": 36,
+            "pairs": 160,
+            "both": 95,
+            "same_output": 39,
+            "uncertain": 160,
+            "false_known": 0
+          },
+          "by_group": {
+            "speaker": {
+              "total": 160,
+              "strict": 117,
+              "missing": 0,
+              "wrong_support": 40,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 60,
+              "both": 57,
+              "same_output": 0
+            },
+            "change": {
+              "total": 160,
+              "strict": 112,
+              "missing": 10,
+              "wrong_support": 38,
+              "uncertain": 40,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 20,
+              "both": 19,
+              "same_output": 0
+            },
+            "uncertain": {
+              "total": 120,
+              "strict": 66,
+              "missing": 54,
+              "wrong_support": 0,
+              "uncertain": 80,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 20,
+              "both": 0,
+              "same_output": 0
+            },
+            "parallel": {
+              "total": 160,
+              "strict": 150,
+              "missing": 0,
+              "wrong_support": 8,
+              "uncertain": 40,
+              "episodes": 40,
+              "perfect": 36,
+              "pairs": 20,
+              "both": 19,
+              "same_output": 1
+            },
+            "graph": {
+              "total": 120,
+              "strict": 0,
+              "missing": 6,
+              "wrong_support": 114,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 40,
+              "both": 0,
+              "same_output": 38
+            }
+          }
+        },
+        "intent": {
+          "totals": {
+            "total": 720,
+            "strict": 480,
+            "missing": 230,
+            "wrong_support": 8,
+            "episodes": 200,
+            "perfect": 110,
+            "pairs": 160,
+            "both": 76,
+            "same_output": 1,
+            "uncertain": 160,
+            "false_known": 0
+          },
+          "by_group": {
+            "speaker": {
+              "total": 160,
+              "strict": 0,
+              "missing": 160,
+              "wrong_support": 0,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 60,
+              "both": 0,
+              "same_output": 0
+            },
+            "change": {
+              "total": 160,
+              "strict": 150,
+              "missing": 10,
+              "wrong_support": 0,
+              "uncertain": 40,
+              "episodes": 40,
+              "perfect": 36,
+              "pairs": 20,
+              "both": 19,
+              "same_output": 0
+            },
+            "uncertain": {
+              "total": 120,
+              "strict": 66,
+              "missing": 54,
+              "wrong_support": 0,
+              "uncertain": 80,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 20,
+              "both": 0,
+              "same_output": 0
+            },
+            "parallel": {
+              "total": 160,
+              "strict": 150,
+              "missing": 0,
+              "wrong_support": 8,
+              "uncertain": 40,
+              "episodes": 40,
+              "perfect": 36,
+              "pairs": 20,
+              "both": 19,
+              "same_output": 1
+            },
+            "graph": {
+              "total": 120,
+              "strict": 114,
+              "missing": 6,
+              "wrong_support": 0,
+              "episodes": 40,
+              "perfect": 38,
+              "pairs": 40,
+              "both": 38,
+              "same_output": 0
+            }
+          }
+        },
+        "graph": {
+          "totals": {
+            "total": 720,
+            "strict": 563,
+            "missing": 28,
+            "wrong_support": 122,
+            "episodes": 200,
+            "perfect": 137,
+            "pairs": 160,
+            "both": 115,
+            "same_output": 39,
+            "uncertain": 160,
+            "false_known": 0
+          },
+          "by_group": {
+            "speaker": {
+              "total": 160,
+              "strict": 155,
+              "missing": 0,
+              "wrong_support": 0,
+              "episodes": 40,
+              "perfect": 37,
+              "pairs": 60,
+              "both": 57,
+              "same_output": 0
+            },
+            "change": {
+              "total": 160,
+              "strict": 150,
+              "missing": 10,
+              "wrong_support": 0,
+              "uncertain": 40,
+              "episodes": 40,
+              "perfect": 36,
+              "pairs": 20,
+              "both": 19,
+              "same_output": 0
+            },
+            "uncertain": {
+              "total": 120,
+              "strict": 108,
+              "missing": 12,
+              "wrong_support": 0,
+              "uncertain": 80,
+              "episodes": 40,
+              "perfect": 28,
+              "pairs": 20,
+              "both": 20,
+              "same_output": 0
+            },
+            "parallel": {
+              "total": 160,
+              "strict": 150,
+              "missing": 0,
+              "wrong_support": 8,
+              "uncertain": 40,
+              "episodes": 40,
+              "perfect": 36,
+              "pairs": 20,
+              "both": 19,
+              "same_output": 1
+            },
+            "graph": {
+              "total": 120,
+              "strict": 0,
+              "missing": 6,
+              "wrong_support": 114,
+              "episodes": 40,
+              "perfect": 0,
+              "pairs": 40,
+              "both": 0,
+              "same_output": 38
+            }
+          }
+        }
+      }
+    }
+  }
+}

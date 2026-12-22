@@ -1,0 +1,1722 @@
+{
+  "seed": 418625,
+  "repetitions": 48,
+  "training_signatures": 354820,
+  "unique_utterances": 361,
+  "unique_values": 64,
+  "overlap": 0,
+  "source": {
+    "situational.py": "80ea06027bcbaf6fbceb3bddd93cdc1e5955cc37bc82fce55051e730eaa6d6da",
+    "situational_eval.py": "5a81f76d2dba05d2f4e495a19ad0d974b08c8bdc0444382979dd9aa4ec11f94f",
+    "situational_transfer.py": "e3119e880b04e49bbadb41fb517a34c66a090751d646b00ce215198ecf034a34",
+    "situational_net.py": "44b0536c57997a37be79bc0ee790484dca3c7f66b13d6b17d6246c783e8fbd4d",
+    "situational_audit.py": "e6464a4934b7a3bdb23666f65865a363f328e49118aa86956e115846c016e10b",
+    "situational_final.py": "e6a68be77d521210996cbc60104ddcaffe37e567578a48e9d7c0026257a1a358"
+  },
+  "scope": "Fourth-stage isolated synthetic check. Prior transfer is now a regression check. Pair variants excluded. No browser, no private data, no answer generation.",
+  "models": {
+    "n1_situational_contrast": {
+      "sha256": "e3eeddbc29666c742a1df169bf6b91a4f2ee11954aa466614ef18a2a84652da9",
+      "holdout": {
+        "full": {
+          "total": {
+            "n": 768,
+            "matched": 629,
+            "exact": 554,
+            "sources": 588,
+            "strict": 554,
+            "wrong_projection": 68,
+            "projection": 482
+          },
+          "groups": {
+            "distractor": {
+              "n": 48,
+              "matched": 48,
+              "exact": 43,
+              "sources": 47,
+              "strict": 43,
+              "wrong_projection": 4,
+              "projection": 47
+            },
+            "report": {
+              "n": 48,
+              "matched": 48,
+              "exact": 43,
+              "sources": 47,
+              "strict": 43,
+              "wrong_projection": 4,
+              "projection": 47
+            },
+            "joint": {
+              "n": 48,
+              "matched": 11,
+              "exact": 10,
+              "sources": 11,
+              "strict": 10,
+              "wrong_projection": 15,
+              "projection": 25
+            },
+            "cancel": {
+              "n": 48,
+              "matched": 0,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "lift": {
+              "n": 48,
+              "matched": 48,
+              "exact": 46,
+              "sources": 47,
+              "strict": 46,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "replace": {
+              "n": 48,
+              "matched": 48,
+              "exact": 44,
+              "sources": 47,
+              "strict": 44,
+              "wrong_projection": 3,
+              "projection": 47
+            },
+            "append": {
+              "n": 48,
+              "matched": 48,
+              "exact": 36,
+              "sources": 44,
+              "strict": 36,
+              "wrong_projection": 11,
+              "projection": 47
+            },
+            "old_limit_gone": {
+              "n": 48,
+              "matched": 48,
+              "exact": 47,
+              "sources": 47,
+              "strict": 47,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "changed": {
+              "n": 48,
+              "matched": 0,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "first": {
+              "n": 48,
+              "matched": 48,
+              "exact": 41,
+              "sources": 44,
+              "strict": 41,
+              "wrong_projection": 7,
+              "projection": 48
+            },
+            "second": {
+              "n": 48,
+              "matched": 48,
+              "exact": 44,
+              "sources": 44,
+              "strict": 44,
+              "wrong_projection": 0,
+              "projection": 44
+            },
+            "named": {
+              "n": 48,
+              "matched": 48,
+              "exact": 37,
+              "sources": 39,
+              "strict": 37,
+              "wrong_projection": 10,
+              "projection": 47
+            },
+            "other": {
+              "n": 48,
+              "matched": 48,
+              "exact": 37,
+              "sources": 39,
+              "strict": 37,
+              "wrong_projection": 7,
+              "projection": 44
+            },
+            "absent": {
+              "n": 48,
+              "matched": 48,
+              "exact": 47,
+              "sources": 47,
+              "strict": 47,
+              "wrong_projection": 1,
+              "projection": 1
+            },
+            "quote": {
+              "n": 48,
+              "matched": 48,
+              "exact": 43,
+              "sources": 47,
+              "strict": 43,
+              "wrong_projection": 4,
+              "projection": 47
+            },
+            "novel_phrasing": {
+              "n": 48,
+              "matched": 42,
+              "exact": 36,
+              "sources": 38,
+              "strict": 36,
+              "wrong_projection": 2,
+              "projection": 38
+            },
+            "pair_a": {
+              "n": 48,
+              "matched": 48,
+              "exact": 43,
+              "sources": 47,
+              "strict": 43,
+              "wrong_projection": 4,
+              "projection": 47
+            },
+            "pair_b": {
+              "n": 48,
+              "matched": 48,
+              "exact": 46,
+              "sources": 47,
+              "strict": 46,
+              "wrong_projection": 1,
+              "projection": 47
+            }
+          },
+          "interference": {
+            "distractor_turns": 336,
+            "false_writes": 0,
+            "false_answers": 29
+          },
+          "paired": {
+            "count": 48,
+            "both_right": 43
+          }
+        },
+        "without_memory": {
+          "total": {
+            "n": 768,
+            "matched": 629,
+            "exact": 48,
+            "sources": 48,
+            "strict": 48,
+            "wrong_projection": 0,
+            "projection": 0
+          },
+          "groups": {
+            "distractor": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "report": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "joint": {
+              "n": 48,
+              "matched": 11,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "cancel": {
+              "n": 48,
+              "matched": 0,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "lift": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "replace": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "append": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "old_limit_gone": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "changed": {
+              "n": 48,
+              "matched": 0,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "first": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "second": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "named": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "other": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "absent": {
+              "n": 48,
+              "matched": 48,
+              "exact": 48,
+              "sources": 48,
+              "strict": 48,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "quote": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "novel_phrasing": {
+              "n": 48,
+              "matched": 42,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "pair_a": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "pair_b": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            }
+          },
+          "interference": {
+            "distractor_turns": 336,
+            "false_writes": 0,
+            "false_answers": 29
+          },
+          "paired": {
+            "count": 48,
+            "both_right": 0
+          }
+        },
+        "without_focus": {
+          "total": {
+            "n": 768,
+            "matched": 629,
+            "exact": 249,
+            "sources": 258,
+            "strict": 249,
+            "wrong_projection": 19,
+            "projection": 220
+          },
+          "groups": {
+            "distractor": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "report": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "joint": {
+              "n": 48,
+              "matched": 11,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "cancel": {
+              "n": 48,
+              "matched": 0,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "lift": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "replace": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "append": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "old_limit_gone": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "changed": {
+              "n": 48,
+              "matched": 0,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "first": {
+              "n": 48,
+              "matched": 48,
+              "exact": 41,
+              "sources": 44,
+              "strict": 41,
+              "wrong_projection": 7,
+              "projection": 48
+            },
+            "second": {
+              "n": 48,
+              "matched": 48,
+              "exact": 44,
+              "sources": 44,
+              "strict": 44,
+              "wrong_projection": 0,
+              "projection": 44
+            },
+            "named": {
+              "n": 48,
+              "matched": 48,
+              "exact": 37,
+              "sources": 39,
+              "strict": 37,
+              "wrong_projection": 5,
+              "projection": 42
+            },
+            "other": {
+              "n": 48,
+              "matched": 48,
+              "exact": 43,
+              "sources": 45,
+              "strict": 43,
+              "wrong_projection": 5,
+              "projection": 48
+            },
+            "absent": {
+              "n": 48,
+              "matched": 48,
+              "exact": 48,
+              "sources": 48,
+              "strict": 48,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "quote": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "novel_phrasing": {
+              "n": 48,
+              "matched": 42,
+              "exact": 36,
+              "sources": 38,
+              "strict": 36,
+              "wrong_projection": 2,
+              "projection": 38
+            },
+            "pair_a": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "pair_b": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            }
+          },
+          "interference": {
+            "distractor_turns": 336,
+            "false_writes": 0,
+            "false_answers": 29
+          },
+          "paired": {
+            "count": 48,
+            "both_right": 0
+          }
+        },
+        "without_key": {
+          "total": {
+            "n": 768,
+            "matched": 629,
+            "exact": 480,
+            "sources": 510,
+            "strict": 480,
+            "wrong_projection": 100,
+            "projection": 440
+          },
+          "groups": {
+            "distractor": {
+              "n": 48,
+              "matched": 48,
+              "exact": 43,
+              "sources": 47,
+              "strict": 43,
+              "wrong_projection": 4,
+              "projection": 47
+            },
+            "report": {
+              "n": 48,
+              "matched": 48,
+              "exact": 43,
+              "sources": 47,
+              "strict": 43,
+              "wrong_projection": 4,
+              "projection": 47
+            },
+            "joint": {
+              "n": 48,
+              "matched": 11,
+              "exact": 10,
+              "sources": 11,
+              "strict": 10,
+              "wrong_projection": 15,
+              "projection": 25
+            },
+            "cancel": {
+              "n": 48,
+              "matched": 0,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "lift": {
+              "n": 48,
+              "matched": 48,
+              "exact": 46,
+              "sources": 47,
+              "strict": 46,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "replace": {
+              "n": 48,
+              "matched": 48,
+              "exact": 44,
+              "sources": 47,
+              "strict": 44,
+              "wrong_projection": 3,
+              "projection": 47
+            },
+            "append": {
+              "n": 48,
+              "matched": 48,
+              "exact": 36,
+              "sources": 44,
+              "strict": 36,
+              "wrong_projection": 11,
+              "projection": 47
+            },
+            "old_limit_gone": {
+              "n": 48,
+              "matched": 48,
+              "exact": 47,
+              "sources": 47,
+              "strict": 47,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "changed": {
+              "n": 48,
+              "matched": 0,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "first": {
+              "n": 48,
+              "matched": 48,
+              "exact": 41,
+              "sources": 44,
+              "strict": 41,
+              "wrong_projection": 7,
+              "projection": 48
+            },
+            "second": {
+              "n": 48,
+              "matched": 48,
+              "exact": 44,
+              "sources": 44,
+              "strict": 44,
+              "wrong_projection": 0,
+              "projection": 44
+            },
+            "named": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 5,
+              "projection": 5
+            },
+            "other": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 44,
+              "projection": 44
+            },
+            "absent": {
+              "n": 48,
+              "matched": 48,
+              "exact": 47,
+              "sources": 47,
+              "strict": 47,
+              "wrong_projection": 1,
+              "projection": 1
+            },
+            "quote": {
+              "n": 48,
+              "matched": 48,
+              "exact": 43,
+              "sources": 47,
+              "strict": 43,
+              "wrong_projection": 4,
+              "projection": 47
+            },
+            "novel_phrasing": {
+              "n": 48,
+              "matched": 42,
+              "exact": 36,
+              "sources": 38,
+              "strict": 36,
+              "wrong_projection": 2,
+              "projection": 38
+            },
+            "pair_a": {
+              "n": 48,
+              "matched": 48,
+              "exact": 43,
+              "sources": 47,
+              "strict": 43,
+              "wrong_projection": 4,
+              "projection": 47
+            },
+            "pair_b": {
+              "n": 48,
+              "matched": 48,
+              "exact": 46,
+              "sources": 47,
+              "strict": 46,
+              "wrong_projection": 1,
+              "projection": 47
+            }
+          },
+          "interference": {
+            "distractor_turns": 336,
+            "false_writes": 0,
+            "false_answers": 29
+          },
+          "paired": {
+            "count": 48,
+            "both_right": 43
+          }
+        }
+      },
+      "regression": null
+    },
+    "n1_situational_joint": {
+      "sha256": "2518c0e57892a7e7e44ada17ce5b955a09b419578c7d3dd9380d83cbd70ed9ac",
+      "holdout": {
+        "full": {
+          "total": {
+            "n": 768,
+            "matched": 738,
+            "exact": 653,
+            "sources": 683,
+            "strict": 653,
+            "wrong_projection": 53,
+            "projection": 533
+          },
+          "groups": {
+            "distractor": {
+              "n": 48,
+              "matched": 48,
+              "exact": 43,
+              "sources": 47,
+              "strict": 43,
+              "wrong_projection": 4,
+              "projection": 47
+            },
+            "report": {
+              "n": 48,
+              "matched": 48,
+              "exact": 43,
+              "sources": 47,
+              "strict": 43,
+              "wrong_projection": 4,
+              "projection": 47
+            },
+            "joint": {
+              "n": 48,
+              "matched": 48,
+              "exact": 43,
+              "sources": 47,
+              "strict": 43,
+              "wrong_projection": 4,
+              "projection": 47
+            },
+            "cancel": {
+              "n": 48,
+              "matched": 33,
+              "exact": 33,
+              "sources": 33,
+              "strict": 33,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "lift": {
+              "n": 48,
+              "matched": 48,
+              "exact": 46,
+              "sources": 47,
+              "strict": 46,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "replace": {
+              "n": 48,
+              "matched": 48,
+              "exact": 44,
+              "sources": 47,
+              "strict": 44,
+              "wrong_projection": 3,
+              "projection": 47
+            },
+            "append": {
+              "n": 48,
+              "matched": 48,
+              "exact": 37,
+              "sources": 41,
+              "strict": 37,
+              "wrong_projection": 10,
+              "projection": 47
+            },
+            "old_limit_gone": {
+              "n": 48,
+              "matched": 48,
+              "exact": 47,
+              "sources": 47,
+              "strict": 47,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "changed": {
+              "n": 48,
+              "matched": 33,
+              "exact": 32,
+              "sources": 32,
+              "strict": 32,
+              "wrong_projection": 0,
+              "projection": 32
+            },
+            "first": {
+              "n": 48,
+              "matched": 48,
+              "exact": 41,
+              "sources": 44,
+              "strict": 41,
+              "wrong_projection": 7,
+              "projection": 48
+            },
+            "second": {
+              "n": 48,
+              "matched": 48,
+              "exact": 44,
+              "sources": 44,
+              "strict": 44,
+              "wrong_projection": 0,
+              "projection": 44
+            },
+            "named": {
+              "n": 48,
+              "matched": 48,
+              "exact": 37,
+              "sources": 39,
+              "strict": 37,
+              "wrong_projection": 10,
+              "projection": 47
+            },
+            "other": {
+              "n": 48,
+              "matched": 48,
+              "exact": 37,
+              "sources": 39,
+              "strict": 37,
+              "wrong_projection": 7,
+              "projection": 44
+            },
+            "absent": {
+              "n": 48,
+              "matched": 48,
+              "exact": 47,
+              "sources": 47,
+              "strict": 47,
+              "wrong_projection": 1,
+              "projection": 1
+            },
+            "quote": {
+              "n": 48,
+              "matched": 48,
+              "exact": 43,
+              "sources": 44,
+              "strict": 43,
+              "wrong_projection": 1,
+              "projection": 44
+            },
+            "novel_phrasing": {
+              "n": 48,
+              "matched": 48,
+              "exact": 36,
+              "sources": 38,
+              "strict": 36,
+              "wrong_projection": 2,
+              "projection": 38
+            },
+            "pair_a": {
+              "n": 48,
+              "matched": 48,
+              "exact": 43,
+              "sources": 47,
+              "strict": 43,
+              "wrong_projection": 4,
+              "projection": 47
+            },
+            "pair_b": {
+              "n": 48,
+              "matched": 48,
+              "exact": 46,
+              "sources": 47,
+              "strict": 46,
+              "wrong_projection": 1,
+              "projection": 47
+            }
+          },
+          "interference": {
+            "distractor_turns": 336,
+            "false_writes": 0,
+            "false_answers": 0
+          },
+          "paired": {
+            "count": 48,
+            "both_right": 43
+          }
+        },
+        "without_memory": {
+          "total": {
+            "n": 768,
+            "matched": 738,
+            "exact": 81,
+            "sources": 81,
+            "strict": 81,
+            "wrong_projection": 0,
+            "projection": 0
+          },
+          "groups": {
+            "distractor": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "report": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "joint": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "cancel": {
+              "n": 48,
+              "matched": 33,
+              "exact": 33,
+              "sources": 33,
+              "strict": 33,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "lift": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "replace": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "append": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "old_limit_gone": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "changed": {
+              "n": 48,
+              "matched": 33,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "first": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "second": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "named": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "other": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "absent": {
+              "n": 48,
+              "matched": 48,
+              "exact": 48,
+              "sources": 48,
+              "strict": 48,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "quote": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "novel_phrasing": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "pair_a": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "pair_b": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            }
+          },
+          "interference": {
+            "distractor_turns": 336,
+            "false_writes": 0,
+            "false_answers": 0
+          },
+          "paired": {
+            "count": 48,
+            "both_right": 0
+          }
+        },
+        "without_focus": {
+          "total": {
+            "n": 768,
+            "matched": 738,
+            "exact": 276,
+            "sources": 285,
+            "strict": 276,
+            "wrong_projection": 19,
+            "projection": 214
+          },
+          "groups": {
+            "distractor": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "report": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "joint": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "cancel": {
+              "n": 48,
+              "matched": 33,
+              "exact": 33,
+              "sources": 33,
+              "strict": 33,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "lift": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "replace": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "append": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "old_limit_gone": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "changed": {
+              "n": 48,
+              "matched": 33,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "first": {
+              "n": 48,
+              "matched": 48,
+              "exact": 41,
+              "sources": 44,
+              "strict": 41,
+              "wrong_projection": 7,
+              "projection": 48
+            },
+            "second": {
+              "n": 48,
+              "matched": 48,
+              "exact": 44,
+              "sources": 44,
+              "strict": 44,
+              "wrong_projection": 0,
+              "projection": 44
+            },
+            "named": {
+              "n": 48,
+              "matched": 48,
+              "exact": 37,
+              "sources": 39,
+              "strict": 37,
+              "wrong_projection": 5,
+              "projection": 42
+            },
+            "other": {
+              "n": 48,
+              "matched": 48,
+              "exact": 43,
+              "sources": 45,
+              "strict": 43,
+              "wrong_projection": 5,
+              "projection": 48
+            },
+            "absent": {
+              "n": 48,
+              "matched": 48,
+              "exact": 48,
+              "sources": 48,
+              "strict": 48,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "quote": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "novel_phrasing": {
+              "n": 48,
+              "matched": 48,
+              "exact": 30,
+              "sources": 32,
+              "strict": 30,
+              "wrong_projection": 2,
+              "projection": 32
+            },
+            "pair_a": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "pair_b": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 0,
+              "projection": 0
+            }
+          },
+          "interference": {
+            "distractor_turns": 336,
+            "false_writes": 0,
+            "false_answers": 0
+          },
+          "paired": {
+            "count": 48,
+            "both_right": 0
+          }
+        },
+        "without_key": {
+          "total": {
+            "n": 768,
+            "matched": 738,
+            "exact": 579,
+            "sources": 605,
+            "strict": 579,
+            "wrong_projection": 85,
+            "projection": 491
+          },
+          "groups": {
+            "distractor": {
+              "n": 48,
+              "matched": 48,
+              "exact": 43,
+              "sources": 47,
+              "strict": 43,
+              "wrong_projection": 4,
+              "projection": 47
+            },
+            "report": {
+              "n": 48,
+              "matched": 48,
+              "exact": 43,
+              "sources": 47,
+              "strict": 43,
+              "wrong_projection": 4,
+              "projection": 47
+            },
+            "joint": {
+              "n": 48,
+              "matched": 48,
+              "exact": 43,
+              "sources": 47,
+              "strict": 43,
+              "wrong_projection": 4,
+              "projection": 47
+            },
+            "cancel": {
+              "n": 48,
+              "matched": 33,
+              "exact": 33,
+              "sources": 33,
+              "strict": 33,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "lift": {
+              "n": 48,
+              "matched": 48,
+              "exact": 46,
+              "sources": 47,
+              "strict": 46,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "replace": {
+              "n": 48,
+              "matched": 48,
+              "exact": 44,
+              "sources": 47,
+              "strict": 44,
+              "wrong_projection": 3,
+              "projection": 47
+            },
+            "append": {
+              "n": 48,
+              "matched": 48,
+              "exact": 37,
+              "sources": 41,
+              "strict": 37,
+              "wrong_projection": 10,
+              "projection": 47
+            },
+            "old_limit_gone": {
+              "n": 48,
+              "matched": 48,
+              "exact": 47,
+              "sources": 47,
+              "strict": 47,
+              "wrong_projection": 0,
+              "projection": 0
+            },
+            "changed": {
+              "n": 48,
+              "matched": 33,
+              "exact": 32,
+              "sources": 32,
+              "strict": 32,
+              "wrong_projection": 0,
+              "projection": 32
+            },
+            "first": {
+              "n": 48,
+              "matched": 48,
+              "exact": 41,
+              "sources": 44,
+              "strict": 41,
+              "wrong_projection": 7,
+              "projection": 48
+            },
+            "second": {
+              "n": 48,
+              "matched": 48,
+              "exact": 44,
+              "sources": 44,
+              "strict": 44,
+              "wrong_projection": 0,
+              "projection": 44
+            },
+            "named": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 5,
+              "projection": 5
+            },
+            "other": {
+              "n": 48,
+              "matched": 48,
+              "exact": 0,
+              "sources": 0,
+              "strict": 0,
+              "wrong_projection": 44,
+              "projection": 44
+            },
+            "absent": {
+              "n": 48,
+              "matched": 48,
+              "exact": 47,
+              "sources": 47,
+              "strict": 47,
+              "wrong_projection": 1,
+              "projection": 1
+            },
+            "quote": {
+              "n": 48,
+              "matched": 48,
+              "exact": 43,
+              "sources": 44,
+              "strict": 43,
+              "wrong_projection": 1,
+              "projection": 44
+            },
+            "novel_phrasing": {
+              "n": 48,
+              "matched": 48,
+              "exact": 36,
+              "sources": 38,
+              "strict": 36,
+              "wrong_projection": 2,
+              "projection": 38
+            },
+            "pair_a": {
+              "n": 48,
+              "matched": 48,
+              "exact": 43,
+              "sources": 47,
+              "strict": 43,
+              "wrong_projection": 4,
+              "projection": 47
+            },
+            "pair_b": {
+              "n": 48,
+              "matched": 48,
+              "exact": 46,
+              "sources": 47,
+              "strict": 46,
+              "wrong_projection": 1,
+              "projection": 47
+            }
+          },
+          "interference": {
+            "distractor_turns": 336,
+            "false_writes": 0,
+            "false_answers": 0
+          },
+          "paired": {
+            "count": 48,
+            "both_right": 43
+          }
+        }
+      },
+      "regression": {
+        "total": {
+          "n": 960,
+          "matched": 938,
+          "exact": 763,
+          "sources": 789,
+          "strict": 763,
+          "wrong_projection": 104,
+          "projection": 668
+        },
+        "groups": {
+          "after_diversion": {
+            "n": 48,
+            "matched": 48,
+            "exact": 41,
+            "sources": 43,
+            "strict": 41,
+            "wrong_projection": 2,
+            "projection": 43
+          },
+          "reported": {
+            "n": 48,
+            "matched": 48,
+            "exact": 41,
+            "sources": 43,
+            "strict": 41,
+            "wrong_projection": 2,
+            "projection": 43
+          },
+          "side_chat": {
+            "n": 48,
+            "matched": 48,
+            "exact": 41,
+            "sources": 43,
+            "strict": 41,
+            "wrong_projection": 2,
+            "projection": 43
+          },
+          "replaced": {
+            "n": 48,
+            "matched": 48,
+            "exact": 43,
+            "sources": 45,
+            "strict": 43,
+            "wrong_projection": 3,
+            "projection": 46
+          },
+          "additional": {
+            "n": 48,
+            "matched": 48,
+            "exact": 41,
+            "sources": 43,
+            "strict": 41,
+            "wrong_projection": 5,
+            "projection": 46
+          },
+          "no_longer_applies": {
+            "n": 48,
+            "matched": 48,
+            "exact": 44,
+            "sources": 46,
+            "strict": 44,
+            "wrong_projection": 0,
+            "projection": 0
+          },
+          "withdrawn": {
+            "n": 48,
+            "matched": 48,
+            "exact": 48,
+            "sources": 48,
+            "strict": 48,
+            "wrong_projection": 0,
+            "projection": 0
+          },
+          "no_stale_limit": {
+            "n": 48,
+            "matched": 48,
+            "exact": 12,
+            "sources": 12,
+            "strict": 12,
+            "wrong_projection": 32,
+            "projection": 32
+          },
+          "replacement_goal": {
+            "n": 48,
+            "matched": 48,
+            "exact": 12,
+            "sources": 12,
+            "strict": 12,
+            "wrong_projection": 34,
+            "projection": 46
+          },
+          "first": {
+            "n": 48,
+            "matched": 48,
+            "exact": 39,
+            "sources": 41,
+            "strict": 39,
+            "wrong_projection": 7,
+            "projection": 46
+          },
+          "second": {
+            "n": 48,
+            "matched": 48,
+            "exact": 43,
+            "sources": 43,
+            "strict": 43,
+            "wrong_projection": 0,
+            "projection": 43
+          },
+          "goal_and_limit": {
+            "n": 48,
+            "matched": 48,
+            "exact": 43,
+            "sources": 43,
+            "strict": 43,
+            "wrong_projection": 3,
+            "projection": 46
+          },
+          "by_cue": {
+            "n": 48,
+            "matched": 48,
+            "exact": 40,
+            "sources": 42,
+            "strict": 40,
+            "wrong_projection": 3,
+            "projection": 43
+          },
+          "other": {
+            "n": 48,
+            "matched": 48,
+            "exact": 41,
+            "sources": 45,
+            "strict": 41,
+            "wrong_projection": 4,
+            "projection": 45
+          },
+          "by_cue_goal": {
+            "n": 48,
+            "matched": 46,
+            "exact": 45,
+            "sources": 45,
+            "strict": 45,
+            "wrong_projection": 1,
+            "projection": 46
+          },
+          "unrelated": {
+            "n": 48,
+            "matched": 47,
+            "exact": 47,
+            "sources": 47,
+            "strict": 47,
+            "wrong_projection": 0,
+            "projection": 0
+          },
+          "with_quote": {
+            "n": 48,
+            "matched": 48,
+            "exact": 36,
+            "sources": 38,
+            "strict": 36,
+            "wrong_projection": 2,
+            "projection": 38
+          },
+          "free_form": {
+            "n": 48,
+            "matched": 29,
+            "exact": 17,
+            "sources": 19,
+            "strict": 17,
+            "wrong_projection": 2,
+            "projection": 19
+          },
+          "near_expiry": {
+            "n": 48,
+            "matched": 48,
+            "exact": 41,
+            "sources": 43,
+            "strict": 41,
+            "wrong_projection": 2,
+            "projection": 43
+          },
+          "expired": {
+            "n": 48,
+            "matched": 48,
+            "exact": 48,
+            "sources": 48,
+            "strict": 48,
+            "wrong_projection": 0,
+            "projection": 0
+          },
+          "pair_a": {
+            "n": 48,
+            "matched": 48,
+            "exact": 41,
+            "sources": 43,
+            "strict": 41,
+            "wrong_projection": 2,
+            "projection": 43
+          },
+          "pair_b": {
+            "n": 48,
+            "matched": 48,
+            "exact": 43,
+            "sources": 45,
+            "strict": 43,
+            "wrong_projection": 2,
+            "projection": 45
+          }
+        },
+        "interference": {
+          "distractor_turns": 1632,
+          "false_writes": 0,
+          "false_answers": 2
+        },
+        "paired": {
+          "count": 48,
+          "both_right": 40
+        }
+      }
+    }
+  }
+}

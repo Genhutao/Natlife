@@ -46,6 +46,10 @@ class InitiativeSystem:
     verbatim: object = None
     affective: object = None
     resumption: object = None
+    claims: object = None
+    places: object = None
+    situational: object = None
+    situation_voice: object = None
     frames: object = None
     quantities: object = None
     motives: object = None
@@ -122,6 +126,7 @@ class InitiatedConversation(Conversation):
         self.acquired = None
         self.tape = None
         self.frame_state = self.quantity_state = self.motive_state = None
+        self.claim_state = self.place_state = self.situation_state = None
         self.affect_trace = None
         if getattr(system, "verbatim", None) is not None:
             from .verbatim import Tape
@@ -143,6 +148,7 @@ class InitiatedConversation(Conversation):
             self.acquired = self.acquired.clear()
         if new_day:
             self.frame_state = self.quantity_state = self.motive_state = None
+            self.claim_state = self.place_state = self.situation_state = None
             self.affect_trace = None
             if getattr(self, "tape", None) is not None:
                 from .verbatim import Tape
@@ -199,6 +205,9 @@ class InitiatedConversation(Conversation):
             idea is None
             and getattr(self, "tape", None) is None
             and getattr(self.system, "frames", None) is None
+            and getattr(self.system, "claims", None) is None
+            and getattr(self.system, "places", None) is None
+            and getattr(self.system, "situational", None) is None
             and getattr(self.system, "quantities", None) is None
         ):
             return self._converse(text, day, ablate=ablate, variant=variant)
@@ -216,6 +225,15 @@ class InitiatedConversation(Conversation):
         trace = getattr(self, "frame_state", None)
         counts = getattr(self, "quantity_state", None)
         quantity = getattr(self.system, "quantities", None)
+        ledger = getattr(self, "claim_state", None)
+        claims = getattr(self.system, "claims", None)
+        place_trace = getattr(self, "place_state", None)
+        places = getattr(self.system, "places", None)
+        link = None
+        task_trace = getattr(self, "situation_state", None)
+        situation = getattr(self.system, "situational", None)
+        task = None
+        phrasing = self.turn if variant is None else variant
         style = "participants"
         if copy is None and not tape.mode and self.active_role == "none":
             without = "memory" if ablate == "focus" else ""
@@ -224,6 +242,32 @@ class InitiatedConversation(Conversation):
                 reading = reader.answer(text, displayed)
                 if reading is not None:
                     style = "reverie"
+            if reading is None and places is not None:
+                if getattr(self, "acquired", None) is not None:
+                    from .place_bridge import ConceptLink
+
+                    link = ConceptLink(self.system.learning.graph, self.acquired.memory, ablate)
+                place_trace, reading = places.step(
+                    place_trace, text, self.turn + 1, now, without=without, variant=phrasing, link=link
+                )
+                if reading is not None:
+                    style = "place"
+            if reading is None and claims is not None:
+                ledger, reading = claims.step(
+                    ledger,
+                    text,
+                    self.turn + 1,
+                    now,
+                    without=without,
+                    variant=self.turn if variant is None else variant,
+                )
+                if reading is not None:
+                    style = "claim"
+            if reading is None and situation is not None:
+                task_trace, task = situation.step(task_trace, text, self.turn + 1, now, without=without)
+                if task and not task.committed and task.known and task.text:
+                    reading = task
+                    style = "situation"
             if reading is None and frames is not None:
                 trace, reading = frames.step(trace, text, self.turn + 1, now, without=without)
             if reading is None and quantity is not None:
@@ -238,15 +282,41 @@ class InitiatedConversation(Conversation):
                 )
         projection = self._projection(text, single=style == "quantity") if reading is not None else None
         if projection is not None:
+            message = reading.text
+            if style == "situation":
+                pattern = {"ask_goal": "task", "ask_limit": "obstacle", "ask_both": "together"}[
+                    task.action
+                ]
+                message = self.system.situation_voice.utter(
+                    pattern, phrasing, T=task.goal, V=task.constraint
+                )
             result = self._operate(
-                day, reading.text, style, reading.report(), reading.sources, ablate, variant
+                day, message, style, reading.report(), reading.sources, ablate, variant
             )
-            if style == "quantity" and self.system.floor is not None:
-                # A single restricted answer consumes the same recurrent floor state as speech.
+            if style == "place":
+                self.place_state = place_trace
+                if link is not None:
+                    self.acquired = link.commit(self.acquired, place_trace, reading, self.turn, now)
+                    result["growth"] = self.acquired.metrics()
+            if style == "situation":
+                self.situation_state = task_trace
+            if style == "claim":
+                self.claim_state = ledger
+            if self.system.floor is not None:
+                # Each accepted answer consumes the recurrent read exactly once.
                 self.floor_cue, self.floor_action, self.floor_state = projection
                 result.update(floor=self.floor_action, timing_cue=self.floor_cue)
         elif copy is None:
             result = self._converse(text, day, ablate=ablate, variant=variant)
+            # Listening can accept a task without granting permission to speak.
+            if (
+                task
+                and task.committed
+                and self.active_role == "none"
+                and self.floor_action in ("pass", "listen")
+            ):
+                self.situation_state = task_trace
+                result["situation"] = task.report()
         else:
             refs = tuple(
                 dict.fromkeys(i for i in (copy.source, tape.enabled if copy.kind == "echo" else 0) if i)
@@ -268,15 +338,19 @@ class InitiatedConversation(Conversation):
         return self.system.floor
 
     def _projection(self, text, *, single=False):
-        if self.delayed is not None or self.floor_action in ("quiet", "defer", "listen"):
+        if self.delayed is not None or self.floor_action in ("quiet", "defer"):
             return None
         floor = self._floor_model()
         if floor is None:
             return "ordinary", "pass", None
         choice = floor.sense(text, self.floor_state)
         cue, action, _ = choice
-        if (cue == "ordinary" and action == "pass") or (
-            single and cue == "limit" and action == "single"
+        # "release" with no outstanding hold has no pending message to
+        # consume the turn. The recurrent action is authoritative. A prior
+        # listen may end only when this turn actually passes the floor.
+        released = cue == "release" and self.suspended is None
+        if ((cue == "ordinary" or released) and action == "pass") or (
+            single and cue == "limit" and action == "single" and self.floor_action != "listen"
         ):
             return choice
         return None
