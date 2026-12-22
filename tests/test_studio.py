@@ -330,3 +330,31 @@ def test_snapshot_deduplication_conflicts_and_splits(tmp_path, ledger, fake_toke
     assert train.write_snapshot(dest, len(scenes), max_tokens=100) == stats
     with pytest.raises(ValueError):
         train.write_snapshot(dest, len(scenes), max_tokens=1)
+
+
+def test_teacher_override_only_changes_model():
+    assert collect.select_teacher(AUTH, None) == AUTH
+    assert collect.select_teacher(AUTH, "other-version") == (*AUTH[:2], "other-version")
+    for name in ("", AUTH[1], "bad name", "name\nleak"):
+        with pytest.raises(ValueError):
+            collect.select_teacher(AUTH, name)
+
+
+def test_running_totals_migrate_and_track_legacy_writers(tmp_path):
+    path = tmp_path / "usage.sqlite3"
+    with closing(collect.Ledger(path)) as book:
+        t = studio.form_task(91)
+        first = begin(book,t)
+        reserve = book.stats("alpha")["all_batches"]
+        assert reserve>0
+        # A second process opens a prepopulated ledger with one outstanding call.
+        with closing(collect.Ledger(path)) as new:
+            assert new.stats("alpha")["all_batches"]==reserve
+            assert begin(new,studio.form_task(92),global_limit=reserve)=="budget"
+            book.end(first,t,AUTH[2],"format",USAGE,None)
+            settled=USAGE["total_tokens"]
+            assert new.stats("alpha")["all_batches"]==settled
+            assert type(begin(new,t,batch="beta")) is int
+            assert book.stats("beta")["all_batches"]==settled+reserve
+            assert begin(book,studio.form_task(93),global_limit=settled+reserve)=="budget"
+            assert book.db.execute("select sum(charged) from requests").fetchone()[0]==settled+reserve

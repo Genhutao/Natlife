@@ -56,10 +56,19 @@ def credentials(path=None):
     )
 
 
+def select_teacher(auth, teacher):
+    if teacher is None:
+        return auth
+    endpoint, key, _ = auth
+    if key in teacher or not re.fullmatch(r"[a-zA-Z0-9_.:/-]{1,128}", teacher):
+        raise ValueError("invalid teacher model")
+    return endpoint, key, teacher
+
+
 class Ledger:
     def __init__(self, path):
         path.parent.mkdir(exist_ok=True, parents=True)
-        self.db = sqlite3.connect(path, timeout=15, isolation_level=None, check_same_thread=False)
+        self.db = sqlite3.connect(path, timeout=90, isolation_level=None, check_same_thread=False)
         self.lock = threading.Lock()
         self.db.executescript("""
         PRAGMA journal_mode=WAL;
@@ -73,6 +82,33 @@ class Ledger:
             uid TEXT PRIMARY KEY, serial INTEGER, family TEXT, level TEXT, payload TEXT NOT NULL,
             version TEXT, seed INTEGER, model TEXT
         );
+        BEGIN IMMEDIATE;
+        CREATE TABLE IF NOT EXISTS batch_totals (
+            batch TEXT PRIMARY KEY NOT NULL,
+            cost INTEGER NOT NULL CHECK(cost >= 0)
+        );
+        CREATE INDEX IF NOT EXISTS by_batch ON requests(batch);
+        CREATE INDEX IF NOT EXISTS by_group ON accepted(version,seed,serial);
+        -- Reconcile once on startup under the same writer lock as the
+        -- triggers. Legacy workers still inserting into requests are counted.
+        DELETE FROM batch_totals;
+        INSERT INTO batch_totals SELECT batch, SUM(charged) FROM requests GROUP BY batch;
+        CREATE TRIGGER IF NOT EXISTS charge_reservation AFTER INSERT ON requests
+        BEGIN
+            INSERT INTO batch_totals VALUES(NEW.batch, NEW.charged)
+              ON CONFLICT(batch) DO UPDATE SET cost=cost + excluded.cost;
+        END;
+        CREATE TRIGGER IF NOT EXISTS charge_settlement AFTER UPDATE OF charged,batch ON requests
+        BEGIN
+            UPDATE batch_totals SET cost=cost - OLD.charged WHERE batch=OLD.batch;
+            INSERT INTO batch_totals VALUES(NEW.batch, NEW.charged)
+              ON CONFLICT(batch) DO UPDATE SET cost=cost + excluded.cost;
+        END;
+        CREATE TRIGGER IF NOT EXISTS remove_reservation AFTER DELETE ON requests
+        BEGIN
+            UPDATE batch_totals SET cost=cost - OLD.charged WHERE batch=OLD.batch;
+        END;
+        COMMIT;
         """)
 
     def close(self):
@@ -95,7 +131,7 @@ class Ledger:
                 if count >= attempts or active:
                     return "skipped"
                 total, spent = con.execute(
-                    "select coalesce(sum(charged),0),coalesce(sum(case when batch=? then charged else 0 end),0) from requests",
+                    "select coalesce(sum(cost),0),coalesce(sum(case when batch=? then cost else 0 end),0) from batch_totals",
                     (batch,),
                 ).fetchone()
                 if total + reserve > min(MAX_TOKENS, global_limit) or spent + reserve > limit:
@@ -166,7 +202,7 @@ class Ledger:
                     "select status,count(*) from requests where batch=? group by status", (batch,)
                 )
             )
-            used = self.db.execute("select coalesce(sum(charged),0) from requests").fetchone()[0]
+            used = self.db.execute("select coalesce(sum(cost),0) from batch_totals").fetchone()[0]
             return dict(
                 requests=costs[0],
                 input=costs[1],
@@ -327,7 +363,7 @@ def query(auth, t, quiet=True):
 
 
 def run(args):
-    credential = credentials(args.credentials)
+    credential = select_teacher(credentials(args.credentials), getattr(args, "teacher", None))
     model = credential[2]
     ledger = Ledger(HOME / "usage.sqlite3")
     lock = threading.Lock()
@@ -421,6 +457,7 @@ def run(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--credentials", type=Path)
+    ap.add_argument("--teacher", help="use this model ID at the configured teacher endpoint")
     ap.add_argument("--count", type=int, default=20)
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--seed", type=int, default=27138)
