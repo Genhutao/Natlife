@@ -15,7 +15,7 @@ from .outcome_language import SCHEMA, Reader
 from .verbatim import encode
 
 
-def train(name, steps, seed, batch_size, rate):
+def train(name, steps, seed, batch_size, rate, *, base=None, course=sample, extra=()):
     if not name.startswith("n1_outcome") or not name.replace("_", "").isalnum():
         raise ValueError(name)
     out = ROOT / "adapters" / (name + ".pt")
@@ -24,7 +24,7 @@ def train(name, steps, seed, batch_size, rate):
         raise FileExistsError(name)
     torch.set_num_threads(1)
     torch.manual_seed(seed)
-    net = Reader.warm()
+    net = Reader.load(base).train() if base else Reader.warm()
     net.emb.requires_grad_(False)
     params = [p for p in net.parameters() if p.requires_grad]
     stats = dict(
@@ -34,7 +34,7 @@ def train(name, steps, seed, batch_size, rate):
         rate=rate,
         params=sum(p.numel() for p in params),
         total=sum(p.numel() for p in net.parameters()),
-        parent=digest(ROOT / "adapters/n1_sprout_clues.pt"),
+        parent=digest(ROOT / "adapters" / ((base or "n1_sprout_clues") + ".pt")),
         source={
             f: digest(ROOT / f)
             for f in (
@@ -45,6 +45,7 @@ def train(name, steps, seed, batch_size, rate):
                 "studio.py",
                 "quantity_net.py",
                 "verbatim.py",
+                *extra,
             )
         },
         diagnostics=[],
@@ -56,7 +57,7 @@ def train(name, steps, seed, batch_size, rate):
     start = monotonic()
     total = exact = sense = 0
     for step in range(1, steps + 1):
-        rows = [sample(rng) for _ in range(batch_size)]
+        rows = [course(rng) for _ in range(batch_size)]
         labels = [torch.tensor(g) for g in zip(*(r.labels() for r in rows), strict=True)]
         *roles, spans = net(encode([r.text for r in rows]))
         heads = labels[:-1]

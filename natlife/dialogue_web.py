@@ -134,6 +134,7 @@ def create_app(
     places=None,
     place_view="n1_place_view",
     situational=None,
+    outcomes=None,
     resumption=None,
     quantities=None,
     motives=None,
@@ -154,6 +155,8 @@ def create_app(
         raise ValueError("resume encoder needs active turn taking")
     if reinstatement and not attention:
         raise ValueError("recall requires ongoing attention")
+    if outcomes and not growth:
+        raise ValueError("personal outcome weights require concept projections")
     if attention and not growth:
         raise ValueError("ongoing attention needs a concept model")
     if imprint and not retention:
@@ -269,6 +272,10 @@ def create_app(
                 from .growth_session import Learning
 
                 app.state.network.learning = Learning.load(language=components["language"], topic=topic)
+                if outcomes:
+                    from .outcome_runtime import Outcomes
+
+                    app.state.network.outcomes = Outcomes.load(outcomes, app.state.network.learning.graph)
                 if reinstatement:
                     app.state.network.learning.enable_recall(reinstatement)
                 if retention:
@@ -401,6 +408,8 @@ def create_app(
         )
     if situational:
         components["situational"] = situational
+    if outcomes:
+        components.update(outcomes=outcomes, utility="n1_outcome_update_trace", outcome_voice="n1_outcome_voice")
     if places or situational:
         components["place_voice"] = "n1_claims_voice_place"
     if claims:
@@ -505,6 +514,11 @@ def create_app(
 
         async def deliver(payload):
             nonlocal profile
+            if outcomes and payload["type"] in ("ready", "step", "profile", "day", "reset", "undo"):
+                from .outcome_memory import Experience
+                from .outcome_runtime import metrics
+
+                payload["outcomes"] = metrics(getattr(c, "outcome_state", None) or Experience())
             if profile and payload["type"] in ("step", "day", "undo") and not payload.get("tick"):
                 # Only accepted user changes update persistent weights. No speculative or automatic ticks.
                 try:
@@ -996,6 +1010,7 @@ if __name__ == "__main__":
         choices=("statement_source_refined", "statement_source_composed", "statement_source_spans"),
     )
     parser.add_argument("--situational")
+    parser.add_argument("--outcomes")
     parser.add_argument("--frames")
     parser.add_argument("--resumption")
     parser.add_argument("--quantities")
@@ -1069,6 +1084,7 @@ if __name__ == "__main__":
             places=args.places,
             place_view=args.place_view,
             situational=args.situational,
+            outcomes=args.outcomes,
             resumption=args.resumption,
             quantities=args.quantities,
             motives=args.motives,

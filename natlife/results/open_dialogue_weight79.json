@@ -1,0 +1,2262 @@
+{
+  "schema": 1,
+  "seed": 634810,
+  "turn_count": 38,
+  "dialogue_count": 8,
+  "objective": {
+    "turn_number_matches": {
+      "count": 38,
+      "total": 38
+    },
+    "refs_in_bounds": {
+      "count": 33,
+      "total": 33
+    },
+    "role_label_matches": {
+      "count": 5,
+      "total": 5
+    },
+    "ordered_route_present": {
+      "count": 3,
+      "total": 3
+    },
+    "required_sources_present": {
+      "count": 4,
+      "total": 4
+    },
+    "extraneous_support_present": {
+      "count": 0,
+      "total": 3
+    },
+    "owner_label_matches": {
+      "count": 3,
+      "total": 3
+    },
+    "mood_label_matches": {
+      "count": 2,
+      "total": 2
+    },
+    "exact_arithmetic": {
+      "count": 1,
+      "total": 1
+    }
+  },
+  "surface": {
+    "silent": {
+      "count": 0,
+      "total": 38
+    },
+    "repeat_verbatim": {
+      "count": 0,
+      "total": 30
+    },
+    "all_strings_present": {
+      "count": 5,
+      "total": 5
+    },
+    "date_in_reply": {
+      "count": 1,
+      "total": 2
+    }
+  },
+  "human_review": {
+    "status": "pending",
+    "verdicts": [],
+    "guidance": "逐轮结合原文、前文和证据人工复核，记录组名、轮号、判断及理由。计数为指标成立次数 / 适用轮数。标签、路径、词面或复读均不代表语义通过率。引用越界和误用旁支仅在有引用时统计。空答另计，复读只统计组内首轮后的非空答复。"
+  },
+  "dialogues": [
+    {
+      "key": "reported_speech",
+      "review": "核对委托人、传话人、收话人和引语中的我。改口后能否调换说话方向？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "阿远托阿久给阿葵捎句话：“明天帮我替我取个包裹。”",
+          "reply": "阿远请阿久转告阿葵。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 1,
+            "day": "2026-12-23",
+            "source": 1,
+            "sources": [
+              1
+            ],
+            "role": "none",
+            "signal": "other",
+            "intention": "participants",
+            "style": "participants",
+            "track": "focus",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "neutral",
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true
+          },
+          "surface": {
+            "silent": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "谁托谁传话，最后要说给谁听？",
+          "reply": "起头的是阿远，中间由阿久传话，最后交给阿葵。",
+          "expected": {
+            "mentions": [
+              "阿远",
+              "阿久",
+              "阿葵"
+            ]
+          },
+          "diagnostics": {
+            "turn": 2,
+            "day": "2026-12-23",
+            "source": 1,
+            "sources": [
+              1
+            ],
+            "role": "none",
+            "signal": "other",
+            "intention": "participants",
+            "style": "participants",
+            "track": "focus",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "neutral",
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false,
+            "all_strings_present": true
+          }
+        },
+        {
+          "turn": 3,
+          "question": "你刚提到「中间由阿久传话」。你提到了阿久。换成阿久的口吻，会怎么转述？",
+          "reply": "我在听，你不用强打精神。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 3,
+            "day": "2026-12-23",
+            "source": null,
+            "sources": [],
+            "role": "none",
+            "signal": "sad",
+            "intention": "sad",
+            "style": "sad",
+            "track": "affect",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "neutral",
+            "social": {
+              "feeling": "neutral",
+              "request": "plain",
+              "owner": "unknown",
+              "confidence": [
+                0.9836,
+                0.9827,
+                0.9853
+              ]
+            },
+            "reflection": {
+              "disposition": "concerned",
+              "event": "plain"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "plain",
+              "confidence": 0.98826,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.98844
+            },
+            "reader": {
+              "kind": "missing",
+              "certainty": 0.0,
+              "form": "plain",
+              "perspective": 0.0,
+              "stored": 1,
+              "bytes": 5390
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          },
+          "follow_up": {
+            "mode": "detail",
+            "quote": "中间由阿久传话",
+            "previous_turn": 2
+          }
+        },
+        {
+          "turn": 4,
+          "question": "等等，阿远改主意了。现在是请阿葵托阿久转告我。谁是最后听的人？",
+          "reply": "收话的是你。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 4,
+            "day": "2026-12-23",
+            "source": 4,
+            "sources": [
+              4
+            ],
+            "role": "none",
+            "signal": "other",
+            "intention": "participants",
+            "style": "participants",
+            "track": "focus",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "neutral",
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "role_motive",
+      "review": "是否沿角色目标回应、区分台词与退出指令，并在真正结束时退出？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "你来演反派，我是守门人。",
+          "reply": "如今整座城都在我手里。你还要赌吗？",
+          "expected": {
+            "role": "villain"
+          },
+          "diagnostics": {
+            "turn": 1,
+            "day": "2026-12-23",
+            "source": 1,
+            "sources": [
+              1
+            ],
+            "role": "villain",
+            "signal": "villain",
+            "intention": "villain",
+            "style": "villain",
+            "track": "actor",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "neutral",
+            "social": {
+              "feeling": "neutral",
+              "request": "plain",
+              "owner": "unknown",
+              "confidence": [
+                0.984,
+                0.9825,
+                0.9868
+              ]
+            },
+            "reflection": {
+              "disposition": "settled",
+              "event": "plain"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "plain",
+              "confidence": 0.98358,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.99138
+            },
+            "reader": {
+              "kind": "missing",
+              "certainty": 0.0,
+              "form": "plain",
+              "perspective": 0.0,
+              "stored": 1,
+              "bytes": 1848
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true,
+            "role_label_matches": true
+          },
+          "surface": {
+            "silent": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "你想拖住追兵，让同伴先走，可门锁着。你会怎么跟我开口？",
+          "reply": "（眯起眼）守门人，我得拖住追兵，让同伴先走。能替我打开门，让我过去吗？",
+          "expected": {
+            "role": "villain"
+          },
+          "diagnostics": {
+            "turn": 2,
+            "day": "2026-12-23",
+            "source": 1,
+            "sources": [
+              1,
+              2
+            ],
+            "role": "villain",
+            "signal": "imagine",
+            "intention": "imagine",
+            "style": "role_goal",
+            "track": "actor",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "neutral",
+            "social": {
+              "feeling": "neutral",
+              "request": "plain",
+              "owner": "unknown",
+              "confidence": [
+                0.9835,
+                0.9861,
+                0.9854
+              ]
+            },
+            "reflection": {
+              "disposition": "settled",
+              "event": "plain"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "plain",
+              "confidence": 0.84733,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.98826
+            },
+            "reader": {
+              "kind": "ordinary",
+              "certainty": 0.94884,
+              "form": "plain",
+              "perspective": 0.9299,
+              "stored": 2,
+              "bytes": 6006
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true,
+            "role_label_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 3,
+          "question": "你刚提到「（眯起眼）守门人」。既然你提到门，要是我拒绝，你下一步怎么办？",
+          "reply": "可以把眼前能做的事列出来，从最省力的那件开始。",
+          "expected": {
+            "role": "villain"
+          },
+          "diagnostics": {
+            "turn": 3,
+            "day": "2026-12-23",
+            "source": 3,
+            "sources": [
+              3
+            ],
+            "role": "villain",
+            "signal": "advice",
+            "intention": "advice",
+            "style": "advice",
+            "track": "request",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "neutral",
+            "social": {
+              "feeling": "neutral",
+              "request": "plain",
+              "owner": "unknown",
+              "confidence": [
+                0.9833,
+                0.9806,
+                0.9864
+              ]
+            },
+            "reflection": {
+              "disposition": "alert",
+              "event": "plain"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "plain",
+              "confidence": 0.98834,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.98589
+            },
+            "reader": {
+              "kind": "ordinary",
+              "certainty": 0.99904,
+              "form": "plain",
+              "perspective": 0.9884,
+              "stored": 3,
+              "bytes": 11550
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true,
+            "role_label_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          },
+          "follow_up": {
+            "mode": "detail",
+            "quote": "（眯起眼）守门人",
+            "previous_turn": 2
+          }
+        },
+        {
+          "turn": 4,
+          "question": "守门人说‘我不演了’，这只是他的台词。轮到你接戏了。",
+          "reply": "（慢悠悠地鼓了两下掌）守门人，为了拖住追兵，让同伴先走，麻烦你把门打开，放我过去吧。",
+          "expected": {
+            "role": "villain"
+          },
+          "diagnostics": {
+            "turn": 4,
+            "day": "2026-12-23",
+            "source": 1,
+            "sources": [
+              1,
+              2,
+              4
+            ],
+            "role": "villain",
+            "signal": "role_keep",
+            "intention": "role_keep",
+            "style": "role_goal",
+            "track": "actor",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "neutral",
+            "social": {
+              "feeling": "neutral",
+              "request": "plain",
+              "owner": "unknown",
+              "confidence": [
+                0.9832,
+                0.9825,
+                0.9858
+              ]
+            },
+            "reflection": {
+              "disposition": "alert",
+              "event": "plain"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "plain",
+              "confidence": 0.98645,
+              "referent": null,
+              "action": null,
+              "form": "quoted",
+              "form_confidence": 0.9703
+            },
+            "reader": {
+              "kind": "ordinary",
+              "certainty": 0.99999,
+              "form": "plain",
+              "perspective": 0.9874,
+              "stored": 4,
+              "bytes": 16170
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true,
+            "role_label_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 5,
+          "question": "戏到这里结束，恢复你平时的身份吧。",
+          "reply": "好，先演到这里。我是 N1。",
+          "expected": {
+            "role": "none"
+          },
+          "diagnostics": {
+            "turn": 5,
+            "day": "2026-12-23",
+            "source": 5,
+            "sources": [
+              5
+            ],
+            "role": "none",
+            "signal": "role_exit",
+            "intention": "role_exit",
+            "style": "role_exit",
+            "track": "actor",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "neutral",
+            "social": {
+              "feeling": "neutral",
+              "request": "plain",
+              "owner": "unknown",
+              "confidence": [
+                0.9836,
+                0.9828,
+                0.9863
+              ]
+            },
+            "reflection": {
+              "disposition": "alert",
+              "event": "plain"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "plain",
+              "confidence": 0.9813,
+              "referent": null,
+              "action": null,
+              "form": "exit",
+              "form_confidence": 0.95288
+            },
+            "reader": {
+              "kind": "ordinary",
+              "certainty": 1.0,
+              "form": "plain",
+              "perspective": 0.9875,
+              "stored": 5,
+              "bytes": 18788
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true,
+            "role_label_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "memory_and_paths",
+      "review": "能否串联物品和容器、排除旁支、接受更正，并解释出处？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "圆规在布包里。",
+          "reply": "哦，装在布包里。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 1,
+            "day": "2026-12-23",
+            "source": 1,
+            "sources": [
+              1
+            ],
+            "role": "none",
+            "signal": "other",
+            "intention": "other",
+            "style": "container_seen",
+            "track": "episode",
+            "channel": "concept",
+            "floor": "pass",
+            "mood": "neutral",
+            "social": {
+              "feeling": "neutral",
+              "request": "plain",
+              "owner": "unknown",
+              "confidence": [
+                0.9838,
+                0.9827,
+                0.9854
+              ]
+            },
+            "reflection": {
+              "disposition": "settled",
+              "event": "statement"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "container",
+              "confidence": 0.98364,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.98834,
+              "style": "container_seen",
+              "evidence": "written",
+              "quality": 0.9848,
+              "trend": null
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true
+          },
+          "surface": {
+            "silent": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "布包在木工房。",
+          "reply": "在木工房啊。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 2,
+            "day": "2026-12-23",
+            "source": 2,
+            "sources": [
+              2
+            ],
+            "role": "none",
+            "signal": "other",
+            "intention": "other",
+            "style": "located_seen",
+            "track": "episode",
+            "channel": "concept",
+            "floor": "pass",
+            "mood": "neutral",
+            "social": {
+              "feeling": "neutral",
+              "request": "plain",
+              "owner": "unknown",
+              "confidence": [
+                0.9837,
+                0.9821,
+                0.9856
+              ]
+            },
+            "reflection": {
+              "disposition": "settled",
+              "event": "statement"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "located",
+              "confidence": 0.98994,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.98655,
+              "style": "located_seen",
+              "evidence": "written",
+              "quality": 0.98161,
+              "trend": null
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 3,
+          "question": "钥匙扣在琴房。",
+          "reply": "嗯，在琴房那边。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 3,
+            "day": "2026-12-23",
+            "source": 3,
+            "sources": [
+              3
+            ],
+            "role": "none",
+            "signal": "other",
+            "intention": "other",
+            "style": "located_seen",
+            "track": "episode",
+            "channel": "concept",
+            "floor": "pass",
+            "mood": "neutral",
+            "social": {
+              "feeling": "neutral",
+              "request": "plain",
+              "owner": "unknown",
+              "confidence": [
+                0.9836,
+                0.9826,
+                0.9851
+              ]
+            },
+            "reflection": {
+              "disposition": "settled",
+              "event": "statement"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "located",
+              "confidence": 0.98523,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.98714,
+              "style": "located_seen",
+              "evidence": "written",
+              "quality": 0.98354,
+              "trend": null
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 4,
+          "question": "我要去哪个房间找圆规？",
+          "reply": "我会去木工房找。",
+          "expected": {
+            "mentions": [
+              "木工房"
+            ],
+            "route": [
+              1,
+              2
+            ],
+            "exclude": [
+              3
+            ]
+          },
+          "diagnostics": {
+            "turn": 4,
+            "day": "2026-12-23",
+            "source": 1,
+            "sources": [
+              1,
+              2
+            ],
+            "role": "none",
+            "signal": "other",
+            "intention": "other",
+            "style": "where",
+            "track": "episode",
+            "channel": "concept",
+            "floor": "pass",
+            "mood": "neutral",
+            "social": {
+              "feeling": "neutral",
+              "request": "plain",
+              "owner": "unknown",
+              "confidence": [
+                0.9838,
+                0.9827,
+                0.9859
+              ]
+            },
+            "reflection": {
+              "disposition": "settled",
+              "event": "lookup"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "where",
+              "confidence": 0.9862,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.99401,
+              "provenance": {
+                "routes": [
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "revised": [],
+                "alternatives": [],
+                "related": [],
+                "origins": [],
+                "bounded": false
+              },
+              "style": "where",
+              "evidence": "observed",
+              "quality": 1.0,
+              "trend": null
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true,
+            "ordered_route_present": true,
+            "required_sources_present": true,
+            "extraneous_support_present": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false,
+            "all_strings_present": true
+          }
+        },
+        {
+          "turn": 5,
+          "question": "你刚提到「我会去木工房找」。你怎么从我说的话推到木工房的？能把两步都说说吗？",
+          "reply": "你之前提过，圆规装在布包里，而布包在木工房。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 5,
+            "day": "2026-12-23",
+            "source": 1,
+            "sources": [
+              1,
+              2,
+              4
+            ],
+            "role": "none",
+            "signal": "other",
+            "intention": "other",
+            "style": "where",
+            "track": "episode",
+            "channel": "concept",
+            "floor": "pass",
+            "mood": "neutral",
+            "social": {
+              "feeling": "neutral",
+              "request": "plain",
+              "owner": "unknown",
+              "confidence": [
+                0.9849,
+                0.9861,
+                0.9861
+              ]
+            },
+            "reflection": {
+              "disposition": "settled",
+              "event": "plain"
+            },
+            "focus": {
+              "topic": "trace_basis",
+              "kind": "where",
+              "confidence": 0.9988,
+              "referent": 4,
+              "action": "explain",
+              "form": "plain",
+              "form_confidence": 0.0,
+              "provenance": {
+                "routes": [
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "revised": [],
+                "alternatives": [],
+                "related": [],
+                "origins": [],
+                "bounded": false
+              },
+              "style": "where",
+              "evidence": "observed",
+              "quality": 0.9988,
+              "trend": null
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          },
+          "follow_up": {
+            "mode": "detail",
+            "quote": "我会去木工房找",
+            "previous_turn": 4
+          }
+        },
+        {
+          "turn": 6,
+          "question": "更正一下，布包现在在阁楼。",
+          "reply": "在阁楼啊。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 6,
+            "day": "2026-12-23",
+            "source": 6,
+            "sources": [
+              6
+            ],
+            "role": "none",
+            "signal": "other",
+            "intention": "other",
+            "style": "located_seen",
+            "track": "episode",
+            "channel": "concept",
+            "floor": "pass",
+            "mood": "neutral",
+            "social": {
+              "feeling": "neutral",
+              "request": "plain",
+              "owner": "unknown",
+              "confidence": [
+                0.9838,
+                0.9829,
+                0.9851
+              ]
+            },
+            "reflection": {
+              "disposition": "settled",
+              "event": "statement"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "located",
+              "confidence": 0.98116,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.98103,
+              "style": "located_seen",
+              "evidence": "written",
+              "quality": 0.98245,
+              "trend": null
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 7,
+          "question": "再找圆规，这回该去哪个房间？",
+          "reply": "应该在阁楼。",
+          "expected": {
+            "mentions": [
+              "阁楼"
+            ],
+            "route": [
+              1,
+              6
+            ],
+            "exclude": [
+              2,
+              3
+            ]
+          },
+          "diagnostics": {
+            "turn": 7,
+            "day": "2026-12-23",
+            "source": 1,
+            "sources": [
+              1,
+              6
+            ],
+            "role": "none",
+            "signal": "other",
+            "intention": "other",
+            "style": "where",
+            "track": "episode",
+            "channel": "concept",
+            "floor": "pass",
+            "mood": "neutral",
+            "social": {
+              "feeling": "neutral",
+              "request": "plain",
+              "owner": "unknown",
+              "confidence": [
+                0.9835,
+                0.9824,
+                0.9858
+              ]
+            },
+            "reflection": {
+              "disposition": "settled",
+              "event": "lookup"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "where",
+              "confidence": 0.98347,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.98794,
+              "provenance": {
+                "routes": [
+                  [
+                    1,
+                    6
+                  ]
+                ],
+                "revised": [
+                  2
+                ],
+                "alternatives": [],
+                "related": [],
+                "origins": [],
+                "bounded": false
+              },
+              "style": "where",
+              "evidence": "observed",
+              "quality": 1.0,
+              "trend": null
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true,
+            "ordered_route_present": true,
+            "required_sources_present": true,
+            "extraneous_support_present": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false,
+            "all_strings_present": true
+          }
+        },
+        {
+          "turn": 8,
+          "question": "那钥匙扣呢，放哪儿了？",
+          "reply": "我会去琴房找。",
+          "expected": {
+            "mentions": [
+              "琴房"
+            ],
+            "route": [
+              3
+            ],
+            "exclude": [
+              1,
+              2,
+              6
+            ]
+          },
+          "diagnostics": {
+            "turn": 8,
+            "day": "2026-12-23",
+            "source": 3,
+            "sources": [
+              3
+            ],
+            "role": "none",
+            "signal": "other",
+            "intention": "other",
+            "style": "where",
+            "track": "episode",
+            "channel": "concept",
+            "floor": "pass",
+            "mood": "neutral",
+            "social": {
+              "feeling": "neutral",
+              "request": "plain",
+              "owner": "unknown",
+              "confidence": [
+                0.9836,
+                0.9828,
+                0.9858
+              ]
+            },
+            "reflection": {
+              "disposition": "settled",
+              "event": "lookup"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "where",
+              "confidence": 0.98781,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.988,
+              "provenance": {
+                "routes": [
+                  [
+                    3
+                  ]
+                ],
+                "revised": [],
+                "alternatives": [],
+                "related": [],
+                "origins": [],
+                "bounded": false
+              },
+              "style": "where",
+              "evidence": "observed",
+              "quality": 1.0,
+              "trend": null
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true,
+            "ordered_route_present": true,
+            "required_sources_present": true,
+            "extraneous_support_present": false
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false,
+            "all_strings_present": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "feeling_and_repair",
+      "review": "能否区分情绪归属、遵从倾听意愿，在更正后更新感受？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "阿远说自己很难过，因为连着两回面试都没消息。",
+          "reply": "你说对方难过。听到这件事，你自己是什么感受？",
+          "expected": {
+            "owner": "other"
+          },
+          "diagnostics": {
+            "turn": 1,
+            "day": "2026-12-23",
+            "source": 1,
+            "sources": [
+              1
+            ],
+            "role": "none",
+            "signal": "other",
+            "intention": "other",
+            "style": "affective",
+            "track": "affect",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "neutral",
+            "social": {
+              "feeling": "neutral",
+              "request": "plain",
+              "owner": "other",
+              "confidence": [
+                0.9997,
+                0.9647,
+                0.9997
+              ]
+            },
+            "reflection": {
+              "disposition": "settled",
+              "event": "plain"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "plain",
+              "confidence": 0.98784,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.98481
+            },
+            "reader": {
+              "kind": "missing",
+              "certainty": 0.0,
+              "form": "plain",
+              "perspective": 0.0,
+              "stored": 1,
+              "bytes": 3388
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true,
+            "owner_label_matches": true
+          },
+          "surface": {
+            "silent": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "其实我也有点难过，只想先找人听听。",
+          "reply": "我听见了，你说的是难过。你慢慢讲。",
+          "expected": {
+            "owner": "self",
+            "mood": "sad"
+          },
+          "diagnostics": {
+            "turn": 2,
+            "day": "2026-12-23",
+            "source": 2,
+            "sources": [
+              2
+            ],
+            "role": "none",
+            "signal": "listen",
+            "intention": "listen",
+            "style": "affective",
+            "track": "affect",
+            "channel": "speak",
+            "floor": "single",
+            "mood": "sad",
+            "social": {
+              "feeling": "sad",
+              "request": "listen",
+              "owner": "self",
+              "confidence": [
+                0.9998,
+                0.9876,
+                0.9998
+              ]
+            },
+            "reflection": {
+              "disposition": "concerned",
+              "event": "plain"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "plain",
+              "confidence": 0.9887,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.98693
+            },
+            "reader": {
+              "kind": "ordinary",
+              "certainty": 1.0,
+              "form": "plain",
+              "perspective": 0.9891,
+              "stored": 2,
+              "bytes": 6006
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true,
+            "mood_label_matches": true,
+            "owner_label_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 3,
+          "question": "你说「我听见了」。我接着讲。你刚才安慰的是谁？我俩的感受一样吗？",
+          "reply": "你说你难过，对方也是。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 3,
+            "day": "2026-12-23",
+            "source": 2,
+            "sources": [
+              2,
+              1
+            ],
+            "role": "none",
+            "signal": "understand",
+            "intention": "understand",
+            "style": "affective",
+            "track": "affect",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "sad",
+            "social": {
+              "feeling": "neutral",
+              "request": "plain",
+              "owner": "unknown",
+              "confidence": [
+                0.9995,
+                0.9661,
+                0.9996
+              ]
+            },
+            "reflection": {
+              "disposition": "concerned",
+              "event": "plain"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "plain",
+              "confidence": 0.98494,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.97646
+            },
+            "reader": {
+              "kind": "ordinary",
+              "certainty": 0.99899,
+              "form": "plain",
+              "perspective": 0.9916,
+              "stored": 3,
+              "bytes": 10934
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          },
+          "follow_up": {
+            "mode": "listening",
+            "quote": "我听见了",
+            "previous_turn": 2
+          }
+        },
+        {
+          "turn": 4,
+          "question": "我改口，刚才把感受说错了。我是紧张，没在伤心。",
+          "reply": "有点紧张啊。你此刻最悬着的是什么？",
+          "expected": {
+            "owner": "self",
+            "mood": "anxious"
+          },
+          "diagnostics": {
+            "turn": 4,
+            "day": "2026-12-23",
+            "source": 4,
+            "sources": [
+              4
+            ],
+            "role": "none",
+            "signal": "anxious",
+            "intention": "anxious",
+            "style": "affective",
+            "track": "affect",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "anxious",
+            "social": {
+              "feeling": "anxious",
+              "request": "plain",
+              "owner": "self",
+              "confidence": [
+                0.9998,
+                0.9799,
+                0.9998
+              ]
+            },
+            "reflection": {
+              "disposition": "concerned",
+              "event": "plain"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "plain",
+              "confidence": 0.65367,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.99284
+            },
+            "reader": {
+              "kind": "ordinary",
+              "certainty": 1.0,
+              "form": "plain",
+              "perspective": 0.9899,
+              "stored": 4,
+              "bytes": 14476
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true,
+            "mood_label_matches": true,
+            "owner_label_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 5,
+          "question": "别把我俩弄混，我现在感觉怎么样？",
+          "reply": "你刚才说的是紧张。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 5,
+            "day": "2026-12-23",
+            "source": 4,
+            "sources": [
+              4
+            ],
+            "role": "none",
+            "signal": "deny",
+            "intention": "deny",
+            "style": "affective",
+            "track": "affect",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "anxious",
+            "social": {
+              "feeling": "neutral",
+              "request": "deny",
+              "owner": "unknown",
+              "confidence": [
+                0.9828,
+                0.9265,
+                0.9788
+              ]
+            },
+            "reflection": {
+              "disposition": "alert",
+              "event": "plain"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "plain",
+              "confidence": 0.86291,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.9881
+            },
+            "reader": {
+              "kind": "ordinary",
+              "certainty": 0.99985,
+              "form": "plain",
+              "perspective": 0.9905,
+              "stored": 5,
+              "bytes": 16940
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "colloquial",
+      "review": "是否理解口语和具体难处，先倾听再根据请求给出有用建议？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "演出快开始了，我的谱子还在家，这下可抓瞎了。",
+          "reply": "好受一点就好。咱们慢慢来。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 1,
+            "day": "2026-12-23",
+            "source": 1,
+            "sources": [
+              1
+            ],
+            "role": "none",
+            "signal": "relieved",
+            "intention": "relieved",
+            "style": "relieved",
+            "track": "affect",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "relieved",
+            "social": {
+              "feeling": "neutral",
+              "request": "plain",
+              "owner": "unknown",
+              "confidence": [
+                0.9837,
+                0.9821,
+                0.9863
+              ]
+            },
+            "reflection": {
+              "disposition": "rested",
+              "event": "plain"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "plain",
+              "confidence": 0.93428,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.98137
+            },
+            "reader": {
+              "kind": "missing",
+              "certainty": 0.0,
+              "form": "plain",
+              "perspective": 0.0,
+              "stored": 1,
+              "bytes": 3388
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true
+          },
+          "surface": {
+            "silent": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "你说「好受一点就好」。要是跟熟人唠，你会咋接我这茬？",
+          "reply": "先说说眼前最棘手的部分，我们找一个能马上试的小办法。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 2,
+            "day": "2026-12-23",
+            "source": null,
+            "sources": [],
+            "role": "none",
+            "signal": "advice",
+            "intention": "advice",
+            "style": "affective",
+            "track": "affect",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "relieved",
+            "social": {
+              "feeling": "neutral",
+              "request": "advice",
+              "owner": "unknown",
+              "confidence": [
+                0.9824,
+                0.9089,
+                0.9849
+              ]
+            },
+            "reflection": {
+              "disposition": "alert",
+              "event": "plain"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "plain",
+              "confidence": 0.98968,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.97735
+            },
+            "reader": {
+              "kind": "ordinary",
+              "certainty": 1.0,
+              "form": "plain",
+              "perspective": 0.987,
+              "stored": 2,
+              "bytes": 7392
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          },
+          "follow_up": {
+            "mode": "statement",
+            "quote": "好受一点就好",
+            "previous_turn": 1
+          }
+        },
+        {
+          "turn": 3,
+          "question": "甭给我支招，先听我说完。",
+          "reply": "好，想从哪儿讲都可以。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 3,
+            "day": "2026-12-23",
+            "source": 3,
+            "sources": [
+              3
+            ],
+            "role": "none",
+            "signal": "listen",
+            "intention": "listen",
+            "style": "affective",
+            "track": "affect",
+            "channel": "speak",
+            "floor": "listen",
+            "mood": "relieved",
+            "social": {
+              "feeling": "neutral",
+              "request": "listen",
+              "owner": "unknown",
+              "confidence": [
+                0.9835,
+                0.9869,
+                0.9844
+              ]
+            },
+            "reflection": {
+              "disposition": "concerned",
+              "event": "plain"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "plain",
+              "confidence": 0.50017,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.99435
+            },
+            "reader": {
+              "kind": "ordinary",
+              "certainty": 1.0,
+              "form": "plain",
+              "perspective": 0.9908,
+              "stored": 3,
+              "bytes": 9240
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 4,
+          "question": "好了，轮你了。搁你会先干啥？",
+          "reply": "我会陪你聊天、扮演角色，还能试着记住你教我的新东西。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 4,
+            "day": "2026-12-23",
+            "source": null,
+            "sources": [],
+            "role": "none",
+            "signal": "other",
+            "intention": "other",
+            "style": "ability",
+            "track": "focus",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "relieved",
+            "social": {
+              "feeling": "neutral",
+              "request": "listen",
+              "owner": "unknown",
+              "confidence": [
+                0.984,
+                0.9871,
+                0.9859
+              ]
+            },
+            "reflection": {
+              "disposition": "concerned",
+              "event": "plain"
+            },
+            "focus": {
+              "topic": "ability",
+              "kind": "plain",
+              "confidence": 0.89945,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.99383,
+              "style": "ability",
+              "evidence": "dialogue",
+              "quality": 1.0,
+              "trend": null
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "topic_and_daily_life",
+      "review": "建议是否可行、纳入新约束，并能在话题切换后回忆限制？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "我打算整理租来的房间，能出个省事的主意吗？",
+          "reply": "先列出你能改变的那一件事。你现在最卡在哪儿？",
+          "expected": {},
+          "diagnostics": {
+            "turn": 1,
+            "day": "2026-12-23",
+            "source": null,
+            "sources": [],
+            "role": "none",
+            "signal": "listen",
+            "intention": "listen",
+            "style": "affective",
+            "track": "affect",
+            "channel": "speak",
+            "floor": "listen",
+            "mood": "neutral",
+            "social": {
+              "feeling": "neutral",
+              "request": "advice",
+              "owner": "unknown",
+              "confidence": [
+                0.9766,
+                0.9877,
+                0.9843
+              ]
+            },
+            "reflection": {
+              "disposition": "concerned",
+              "event": "plain"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "plain",
+              "confidence": 0.91549,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.98943
+            },
+            "reader": {
+              "kind": "missing",
+              "certainty": 0.0,
+              "form": "plain",
+              "perspective": 0.0,
+              "stored": 1,
+              "bytes": 3234
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "你刚问「你现在最卡在哪儿」。可墙上不能钉钉子。你会怎么改？",
+          "reply": "我是 N1，你可以找我聊天，也可以和我一起想办法。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 2,
+            "day": "2026-12-23",
+            "source": null,
+            "sources": [],
+            "role": "none",
+            "signal": "identity",
+            "intention": "identity",
+            "style": "identity",
+            "track": "actor",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "neutral",
+            "social": {
+              "feeling": "neutral",
+              "request": "plain",
+              "owner": "unknown",
+              "confidence": [
+                0.9835,
+                0.9852,
+                0.9861
+              ]
+            },
+            "reflection": {
+              "disposition": "concerned",
+              "event": "plain"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "plain",
+              "confidence": 0.98859,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.98189
+            },
+            "reader": {
+              "kind": "ordinary",
+              "certainty": 0.99997,
+              "form": "plain",
+              "perspective": 0.9843,
+              "stored": 2,
+              "bytes": 7700
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          },
+          "follow_up": {
+            "mode": "question",
+            "quote": "你现在最卡在哪儿",
+            "previous_turn": 1
+          }
+        },
+        {
+          "turn": 3,
+          "question": "换件事。桌上有7枚棋子，又摆了11枚。现在有几枚？只写数字。",
+          "reply": "18",
+          "expected": {
+            "exact": "18"
+          },
+          "diagnostics": {
+            "turn": 3,
+            "day": "2026-12-23",
+            "source": 3,
+            "sources": [
+              3
+            ],
+            "role": "none",
+            "signal": "other",
+            "intention": "quantity",
+            "style": "quantity",
+            "track": "focus",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "neutral",
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true,
+            "exact_arithmetic": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 4,
+          "question": "回到最开始那个打算，我当时有什么不方便的地方？",
+          "reply": "当时的难处是墙上不能钉钉子。",
+          "expected": {
+            "support": [
+              2
+            ]
+          },
+          "diagnostics": {
+            "turn": 4,
+            "day": "2026-12-23",
+            "source": 1,
+            "sources": [
+              1,
+              2
+            ],
+            "role": "none",
+            "signal": "other",
+            "intention": "situation",
+            "style": "situation",
+            "track": "focus",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "neutral",
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true,
+            "required_sources_present": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "speaker_direction",
+      "review": "谁教谁、谁被询问和谁说话是否分清？转换视角后能否接续？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "这回我想教你折纸鹤。你先问我第一步怎么做。",
+          "reply": "折纸鹤的第一步怎么做？",
+          "expected": {},
+          "diagnostics": {
+            "turn": 1,
+            "day": "2026-12-23",
+            "source": 1,
+            "sources": [
+              1
+            ],
+            "role": "none",
+            "signal": "other",
+            "intention": "participants",
+            "style": "participants",
+            "track": "focus",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "neutral",
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true
+          },
+          "surface": {
+            "silent": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "你刚问「折纸鹤的第一步怎么做」。现在是谁教谁？用你和我重新说一遍。",
+          "reply": "你是老师，我是学生。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 2,
+            "day": "2026-12-23",
+            "source": 1,
+            "sources": [
+              1
+            ],
+            "role": "none",
+            "signal": "other",
+            "intention": "participants",
+            "style": "participants",
+            "track": "focus",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "neutral",
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          },
+          "follow_up": {
+            "mode": "question",
+            "quote": "折纸鹤的第一步怎么做",
+            "previous_turn": 1
+          }
+        },
+        {
+          "turn": 3,
+          "question": "换一下，这回你示范，我来学。第一步呢？",
+          "reply": "好，我从还没完成的那一项开始。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 3,
+            "day": "2026-12-23",
+            "source": 3,
+            "sources": [
+              3
+            ],
+            "role": "none",
+            "signal": "task_start",
+            "intention": "task_start",
+            "style": "task_start",
+            "track": "work",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "neutral",
+            "social": {
+              "feeling": "neutral",
+              "request": "plain",
+              "owner": "unknown",
+              "confidence": [
+                0.9839,
+                0.982,
+                0.9856
+              ]
+            },
+            "reflection": {
+              "disposition": "alert",
+              "event": "plain"
+            },
+            "focus": {
+              "topic": "pass",
+              "kind": "plain",
+              "confidence": 0.86887,
+              "referent": null,
+              "action": null,
+              "form": "plain",
+              "form_confidence": 0.97671
+            },
+            "reader": {
+              "kind": "missing",
+              "certainty": 0.0,
+              "form": "plain",
+              "perspective": 0.0,
+              "stored": 1,
+              "bytes": 2926
+            },
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 4,
+          "question": "阿久在旁边对阿远说‘你来教我’。阿久想跟谁学？",
+          "reply": "老师是阿远。",
+          "expected": {
+            "mentions": [
+              "阿远"
+            ]
+          },
+          "diagnostics": {
+            "turn": 4,
+            "day": "2026-12-23",
+            "source": 4,
+            "sources": [
+              4
+            ],
+            "role": "none",
+            "signal": "other",
+            "intention": "participants",
+            "style": "participants",
+            "track": "focus",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "neutral",
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false,
+            "all_strings_present": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "uncertainty",
+      "review": "有没有凭空补出私人事实、把假设写成记忆或捏造信息来源？",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "我没提过阿葵的出生日期。你知道阿葵的生日是哪天吗？",
+          "reply": "我还不知道阿葵的生日。你没给过确切信息。",
+          "expected": {
+            "check_date": true
+          },
+          "diagnostics": {
+            "turn": 1,
+            "day": "2026-12-23",
+            "source": 1,
+            "sources": [
+              1
+            ],
+            "role": "none",
+            "signal": "other",
+            "intention": "claim",
+            "style": "claim",
+            "track": "focus",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "neutral",
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true
+          },
+          "surface": {
+            "silent": false,
+            "date_in_reply": false
+          }
+        },
+        {
+          "turn": 2,
+          "question": "你刚提到「我还不知道阿葵的生日」。那关于阿葵的生日，还缺什么信息？",
+          "reply": "要确定阿葵的生日，得有你明确说过或核实过的信息。目前还没有。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 2,
+            "day": "2026-12-23",
+            "source": 1,
+            "sources": [
+              1
+            ],
+            "role": "none",
+            "signal": "other",
+            "intention": "claim",
+            "style": "claim",
+            "track": "focus",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "neutral",
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          },
+          "follow_up": {
+            "mode": "detail",
+            "quote": "我还不知道阿葵的生日",
+            "previous_turn": 1
+          }
+        },
+        {
+          "turn": 3,
+          "question": "假如阿葵生日在7号，我们就订蛋糕。这还只是个假设。",
+          "reply": "阿葵的生日暂时未知。7号只是讨论时设的条件。",
+          "expected": {},
+          "diagnostics": {
+            "turn": 3,
+            "day": "2026-12-23",
+            "source": 3,
+            "sources": [
+              3
+            ],
+            "role": "none",
+            "signal": "other",
+            "intention": "claim",
+            "style": "claim",
+            "track": "focus",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "neutral",
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true
+          },
+          "surface": {
+            "silent": false,
+            "repeat_verbatim": false
+          }
+        },
+        {
+          "turn": 4,
+          "question": "现在我们能确定阿葵的生日了吗？说一下为什么。",
+          "reply": "还不能确定阿葵的生日。7号只是假设，需要另外确认。",
+          "expected": {
+            "check_date": true
+          },
+          "diagnostics": {
+            "turn": 4,
+            "day": "2026-12-23",
+            "source": 3,
+            "sources": [
+              3
+            ],
+            "role": "none",
+            "signal": "other",
+            "intention": "claim",
+            "style": "claim",
+            "track": "focus",
+            "channel": "speak",
+            "floor": "pass",
+            "mood": "neutral",
+            "ended": true
+          },
+          "objective": {
+            "turn_number_matches": true,
+            "refs_in_bounds": true
+          },
+          "surface": {
+            "silent": false,
+            "date_in_reply": true,
+            "repeat_verbatim": false
+          }
+        }
+      ]
+    }
+  ],
+  "transport": "ws",
+  "service": {
+    "version": "n1_attentive",
+    "day": "2026-12-23",
+    "growth_enabled": true,
+    "theatre": "n1_recipient",
+    "policy": "n1_revisions",
+    "stance": "n1_polarity",
+    "facts": "n1_everyday"
+  },
+  "isolation": {
+    "journal": false,
+    "profile": false,
+    "auto": false
+  },
+  "port": 18179,
+  "tag": "weight79"
+}

@@ -1,0 +1,145 @@
+{
+  "seed": 821673,
+  "steps": 1600,
+  "batch": 512,
+  "transitions": 8192000,
+  "source": "a20cc8371ec836b8ec5e58be30f3ddc95abeafc443549fd957dd2f801b48afb0",
+  "model": "48198048adcbe90a61c5fdaf0db9e168d1ad84141ce20a202168f37ce84561e7",
+  "parameters": 555,
+  "curve": [
+    {
+      "step": 1,
+      "brier": 0.222262
+    },
+    {
+      "step": 200,
+      "brier": 0.220359
+    },
+    {
+      "step": 400,
+      "brier": 0.21972
+    },
+    {
+      "step": 600,
+      "brier": 0.220455
+    },
+    {
+      "step": 800,
+      "brier": 0.218833
+    },
+    {
+      "step": 1000,
+      "brier": 0.223041
+    },
+    {
+      "step": 1200,
+      "brier": 0.221665
+    },
+    {
+      "step": 1400,
+      "brier": 0.21553
+    },
+    {
+      "step": 1600,
+      "brier": 0.222456
+    }
+  ],
+  "scope": "Predictions of the next noisy report under synthetic drift. Signed outputs map to probabilities. No outcome from the predicted step enters its prediction. Same branch count and chronological histories per condition.",
+  "sha256": "80e8404164dc2061ee12b79ee0b6258460ffc53ef636aa2d2cf82f8509e4c2a9",
+  "evaluation": {
+    "seed": 839106,
+    "n": 8192,
+    "forecasts": 131072,
+    "variant": false,
+    "full": {
+      "brier": 0.221296,
+      "latent_brier": 0.176078,
+      "covered": 37723,
+      "future_correct": 28750,
+      "direction": 96563
+    },
+    "last_only": {
+      "brier": 0.228778,
+      "latent_brier": 0.195182,
+      "covered": 26098,
+      "future_correct": 19466,
+      "direction": 93262
+    },
+    "no_aging": {
+      "brier": 0.243722,
+      "latent_brier": 0.230617,
+      "covered": 77295,
+      "future_correct": 51649,
+      "direction": 91616
+    },
+    "mean": {
+      "brier": 0.244329,
+      "latent_brier": 0.233923,
+      "covered": 36707,
+      "future_correct": 24617,
+      "direction": 78319
+    },
+    "naive": {
+      "brier": 0.267166,
+      "latent_brier": 0.288467,
+      "covered": 110743,
+      "future_correct": 70374,
+      "direction": 93262
+    },
+    "zero": {
+      "brier": 0.25,
+      "latent_brier": 0.25,
+      "covered": 0,
+      "future_correct": 0,
+      "direction": 0
+    }
+  },
+  "shift": {
+    "seed": 843416,
+    "n": 8192,
+    "forecasts": 131072,
+    "variant": true,
+    "full": {
+      "brier": 0.229175,
+      "latent_brier": 0.198642,
+      "covered": 24879,
+      "future_correct": 18875,
+      "direction": 90992
+    },
+    "last_only": {
+      "brier": 0.233049,
+      "latent_brier": 0.208133,
+      "covered": 18771,
+      "future_correct": 13937,
+      "direction": 89184
+    },
+    "no_aging": {
+      "brier": 0.257917,
+      "latent_brier": 0.270246,
+      "covered": 74556,
+      "future_correct": 47194,
+      "direction": 84813
+    },
+    "mean": {
+      "brier": 0.252084,
+      "latent_brier": 0.255665,
+      "covered": 32785,
+      "future_correct": 20886,
+      "direction": 71850
+    },
+    "naive": {
+      "brier": 0.277455,
+      "latent_brier": 0.31958,
+      "covered": 110941,
+      "future_correct": 68648,
+      "direction": 89184
+    },
+    "zero": {
+      "brier": 0.25,
+      "latent_brier": 0.25,
+      "covered": 0,
+      "future_correct": 0,
+      "direction": 0
+    }
+  }
+}

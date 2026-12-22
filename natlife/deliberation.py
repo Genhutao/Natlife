@@ -260,6 +260,25 @@ def describe(before, after, text, day, out):
             checks.append("转述仍有独立来源，重复转述不会变成确认。")
         if op["committed"]:
             checks.append("这次变化保留在当前对话的短期记忆中。")
+    if out.get("style") == "outcome":
+        criterion = op["criterion"]
+        if op["action"] in ("observe", "feedback"):
+            if op["status"] == "duplicate":
+                summary = f"今天已经记录过这个办法对{criterion}的影响，没有重复增加天数。"
+            elif op["status"] == "conflict":
+                summary = f"这次关于{criterion}的反馈和先前有冲突，暂停采用原来的推荐。"
+            else:
+                summary = f"这项体验涉及{criterion}，同一办法在这个方面已有 {op['support'][0]} 天的反馈。"
+            if op["committed"]:
+                checks.append(f"本次更新后，个人选择权重共有 {op['parameters']} 个参数。")
+        elif op["action"] == "basis":
+            summary = f"找回前一次推荐所用的{criterion}反馈及各自的来源。"
+        else:
+            summary = f"根据{criterion}方面的实际体验比较办法。"
+            estimates = "、".join(f"{score:+.2f}" for score in op["utilities"])
+            checks.append(f"本次读取的效果估计为 {estimates}，范围从 −1 到 +1。")
+            if not op["known"]:
+                checks.append("依据还不充分，暂时不作个人推荐。")
     if out.get("style") == "quantity":
         if op["action"] == "recall":
             summary = "我找回了前面提到的条件。"

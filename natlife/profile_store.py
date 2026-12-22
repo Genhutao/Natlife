@@ -28,7 +28,7 @@ LIMIT = 8 * 1024 * 1024
 def signature(config):
     hashes = {
         k: digest(ROOT / "adapters" / (config[k] + ".pt"))
-        for k in ("version", "policy", "language", "cursor", "experience", "stance", "retention")
+        for k in ("version", "policy", "language", "cursor", "experience", "stance", "retention", "outcomes", "utility", "outcome_voice")
         if config.get(k)
     }
     return json.dumps([1, hashes], sort_keys=True)
@@ -57,6 +57,9 @@ def pack(c, day):
         concepts_seen=c.concepts.turn,
         provenance=c.concept_sources,
     )
+    trials = getattr(c, "outcome_state", None)
+    if trials is not None:
+        data["outcomes"] = trials.packed()
     f = io.BytesIO()
     torch.save(data, f)
     if f.tell() > LIMIT:
@@ -87,6 +90,12 @@ def install(c, blob, now):
         b.witnesses[-1].turn > turn or b.witnesses[-1].day > stamp.toordinal() for b in (*memory.bindings, *memory.drafts)
     ):
         raise ValueError("future consolidation")
+    if state.get("outcomes") is not None:
+        from .outcome_memory import Experience
+
+        c.outcome_state = Experience.unpack(state["outcomes"], stamp.toordinal(), turn)
+    elif hasattr(c, "outcome_state"):
+        c.outcome_state = None
     c.acquired = Acquired(memory, tastes=tastes)
     c.turn = turn
     a, b = state["adaptation"]

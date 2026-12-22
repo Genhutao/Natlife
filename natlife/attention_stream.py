@@ -119,6 +119,24 @@ def freeze(c, day, out, previous=None):
         if any(row.key == cue.subject for row in memory.drafts):
             add(replace(item, kind="imprint", salience=0.87))
 
+    if out.get("style") == "outcome" and getattr(c, "outcome_state", None):
+        op = out["operation"]
+        sources = set(op["sources"])
+        rows = tuple(r for r in c.outcome_state.rows if r.turn in sources)
+        if rows and op.get("action") in ("recommend", "compare"):
+            add(
+                Item(
+                    "counterfactual",
+                    query="outcome",
+                    step=int(op["action"] == "compare"),
+                    turn=c.turn,
+                    salience=0.98,
+                    confidence=op["confidence"],
+                    conflict=op["status"] == "conflict",
+                    unresolved=not op["known"],
+                    evidence=rows,
+                )
+            )
     if out.get("style") in ("place", "claim"):
         scope = out["style"]
         state = getattr(c, scope + "_state", None)
@@ -229,6 +247,34 @@ def inspect(item, frame, system):
     """Produce small, externally checkable observations of actual state."""
     graph = system.learning.graph
     memory = frame.acquired.memory
+    if item.kind == "counterfactual" and item.query == "outcome":
+        from .outcome_memory import rank
+        from .outcome_runtime import ASPECT_LABELS
+
+        # Only recompute with the same addressed rows. Neither comparison
+        # mutates the profile or gives the learner extra evidence.
+        learner = system.outcomes.optimizer
+        args = learner, graph, item.evidence, 2 if item.step else 0, frame.turn, frame.day
+        full = rank(*args)
+        removed = rank(*args, without="weights")
+        criterion = ASPECT_LABELS[item.evidence[0].aspect]
+        changed = bool(full.word and not removed.word)
+        days = len({d for v in full.votes for d, _, _ in v.row.history})
+        if changed:
+            line = f"复核了 {days} 天的{criterion}反馈。把选择权重暂时置零后，原先的建议无法得出。"
+        else:
+            line = f"复核了 {days} 天的{criterion}反馈，仍缺少形成明确偏好的依据。"
+        return (
+            line,
+            full.sources(),
+            (),
+            dict(
+                days=days,
+                choice_depends_on_weights=changed,
+                directions=[round(v.value, 4) for v in full.votes],
+                control=[round(v.value, 4) for v in removed.votes],
+            ),
+        )
     if item.kind == "commitment":
         from .claims import FACT
         from .claims_dynamics import judge

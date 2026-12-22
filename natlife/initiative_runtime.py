@@ -53,6 +53,7 @@ class InitiativeSystem:
     frames: object = None
     quantities: object = None
     motives: object = None
+    outcomes: object = None
 
     @classmethod
     def load(cls, base, devices=False, version="n1_timing"):
@@ -127,7 +128,7 @@ class InitiatedConversation(Conversation):
         self.tape = None
         self.frame_state = self.quantity_state = self.motive_state = None
         self.claim_state = self.place_state = self.situation_state = None
-        self.affect_trace = None
+        self.affect_trace = self.outcome_state = None
         if getattr(system, "verbatim", None) is not None:
             from .verbatim import Tape
 
@@ -150,6 +151,8 @@ class InitiatedConversation(Conversation):
             self.frame_state = self.quantity_state = self.motive_state = None
             self.claim_state = self.place_state = self.situation_state = None
             self.affect_trace = None
+            if getattr(self, "outcome_state", None) is not None:
+                self.outcome_state = self.outcome_state.clear()
             if getattr(self, "tape", None) is not None:
                 from .verbatim import Tape
 
@@ -209,6 +212,7 @@ class InitiatedConversation(Conversation):
             and getattr(self.system, "places", None) is None
             and getattr(self.system, "situational", None) is None
             and getattr(self.system, "quantities", None) is None
+            and getattr(self.system, "outcomes", None) is None
         ):
             return self._converse(text, day, ablate=ablate, variant=variant)
         from .verbatim import Tape
@@ -263,6 +267,14 @@ class InitiatedConversation(Conversation):
                 )
                 if reading is not None:
                     style = "claim"
+            trials = getattr(self.system, "outcomes", None)
+            if reading is None and trials is not None:
+                reading = trials.step(
+                    getattr(self, "outcome_state", None), text, self.turn + 1, now,
+                    variant=phrasing, without=without,
+                )
+                if reading is not None:
+                    style = "outcome"
             if reading is None and situation is not None:
                 task_trace, task = situation.step(task_trace, text, self.turn + 1, now, without=without)
                 if task and not task.committed and task.known and task.text:
@@ -293,6 +305,8 @@ class InitiatedConversation(Conversation):
             result = self._operate(
                 day, message, style, reading.report(), reading.sources, ablate, variant
             )
+            if style == "outcome":
+                self.outcome_state = reading.state
             if style == "place":
                 self.place_state = place_trace
                 if link is not None:

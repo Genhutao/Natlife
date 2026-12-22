@@ -160,6 +160,36 @@ def prepare(name):
             tuple,
             all_classes,
         )
+    if name.startswith("n1_outcome_update"):
+        from .outcome_update import Optimizer
+
+        old = torch.rand(512) * 2 - 1
+        gap = torch.randint(0, 90, (512,)).float()
+        load = torch.randint(0, 2400, (512,)).float()
+        outcome = (torch.rand(512) > 0.5).float() * 2 - 1
+        reliability = torch.rand(512) * 0.6 + 0.3
+        return (
+            Optimizer.load(name),
+            (old, gap, load, outcome, reliability),
+            tuple,
+            lambda values: {k: v.gt(0 if k != "2" else 0.5).tolist() for k, v in values.items()},
+        )
+    if name == "n1_outcome_voice":
+        from .outcome_voice import FORM, OutcomeVoice
+
+        args = torch.eye(len(FORM)).repeat_interleave(3, dim=0), torch.eye(3).repeat(len(FORM), 1)
+        return OutcomeVoice.load(name), args, lambda x: (x,), all_classes
+    if name.startswith("n1_outcome"):
+        from .outcome_dev import examples as trials
+        from .outcome_language import Reader
+        from .verbatim import encode as tokens
+
+        return (
+            Reader.load(name),
+            (tokens([e.text for _, e in list(trials())[::13]]),),
+            tuple,
+            all_classes,
+        )
     if name.startswith("n1_situational"):
         from .situational_net import SituationNet, candidates
         from .verbatim import encode as dialogue
@@ -291,7 +321,7 @@ def compare(name, device):
         model.to(dev)
         x = tuple(v.to(dev) for v in args)
         if dev.type == "privateuseone" and name.startswith(
-            ("n1_situational", "statement_source_", "n1_citation")
+            ("n1_situational", "statement_source_", "n1_citation", "n1_outcome")
         ):
             with DeviceOps(dev):
                 out = fmt(model(*x))
@@ -324,6 +354,7 @@ def run(
     place_view="",
     situational="",
     citation="",
+    outcomes="",
 ):
     import torch_directml as dml
 
@@ -353,6 +384,7 @@ def run(
         *((claims, "n1_commitments", "n1_claims_voice") if claims else ()),
         *(s for s in (places, place_view, situational, citation) if s),
         *(("n1_evidence_role", "n1_claims_voice_place") if places or situational else ()),
+        *((outcomes, "n1_outcome_update_trace", "n1_outcome_voice") if outcomes else ()),
     ):
         torch.manual_seed(report["seed"])
         try:
@@ -382,6 +414,7 @@ if __name__ == "__main__":
     p.add_argument("--place-view", default="")
     p.add_argument("--situational", default="")
     p.add_argument("--citation", default="")
+    p.add_argument("--outcomes", default="")
     args = p.parse_args()
     if not all((args.name, args.quantity, args.tag)) or any(
         s and not s.replace("_", "").isalnum() for s in vars(args).values()

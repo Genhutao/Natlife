@@ -322,6 +322,11 @@ textarea{font-size:16px}
   <div class="metric"><span>可变参数</span><b id="weightCount">0 个</b></div>
   <div class="metric" id="draftMetric" hidden><span>积累中 · 独立日期</span><b id="draftCount">0 · 0</b></div>
   <div class="metric" id="durableMetric" hidden><span>跨日固化 · 参数</span><b id="durableCount">0 · 0</b></div>
+  <div id="outcomePanel" hidden>
+   <div class="metric"><span>亲历反馈 · 跨日记录</span><b id="outcomeCount">0 · 0</b></div>
+   <div class="metric"><span>选择权重 · 暂停采用</span><b id="outcomeParameters">0 · 0</b></div>
+   <details><summary>哪些经历影响建议？</summary><p>同一件事分开看效果、用时、体力和心情。同一办法在同一方面一天只计一次，至少三天后才参与个人推荐。时间太久、反馈矛盾或选择差别太小时，会暂缓判断。开启档案后，本机会保存可还原办法名称的权重和来源编号。</p></details>
+  </div>
   <div class="metric"><span>互动习惯</span><b id="tasteCount">0 次</b></div>
   <details><summary>如何形成经验？</summary><p>同一天反复描述同一事实只计一次。启用跨日固化后，对象的类别、特点或用途至少要在三个日期得到一致确认，才可能写进个人权重。新事实可撤销旧结论。同类对象的共同特点会单独用于推测。</p></details>
  </div>
@@ -766,6 +771,12 @@ function journalStatus(j){
 $('journal').onchange=()=>{ $('journal').disabled=true;send('journal',{enabled:$('journal').checked}) };
 $('discardLog').onclick=()=>{if(confirm('删除本次自动日志并停止记录？聊天页面、单独保存的快照和模型档案会保留。'))send('discard_log')};
 function receive(r){
+ if(r.outcomes){
+  const m=r.outcomes;
+  $('outcomePanel').hidden=false;
+  txt('outcomeCount',m.trials+' 次 · '+m.days+' 天');
+  txt('outcomeParameters',m.parameters+' 个 · '+m.disputed+' 项');
+ }
  if(r.type==='awareness'){attentionEvent(r);return}
  if(r.type==='attention'){
   $('intensity').value=r.attention;effort();
