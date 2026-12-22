@@ -1,0 +1,619 @@
+{
+  "protocol": "One precommitted answer per task. No pooling or grading during inference. All previous cases are repeated regression, new_rules is separately authored.",
+  "attempts": 1,
+  "complexity_checked": false,
+  "pyodide": "0.27.7",
+  "metadata": {
+    "training": {
+      "upstream": {
+        "files": {
+          "compositional_trajectory.py": "124bc698dc530abe4d41d909438fd179e9f363aae90f246cb572af2f805aabbd",
+          "compositional_trajectory_run.py": "a936b18092d0d4721cb5c365ddfe8d7a5ea8a6149e5db69e3e243dc285b09836",
+          "compositional_trajectory_verify.py": "c06a31e23f6fd36cf2d8a59b3dcd76e7e5d7976ad9cb1138bfda16208b531630",
+          "compositional_stage_course.py": "f8a070399e4bc03954ccc25bfc4e85c3bbdcd24f234a14dddce0dc8bad41c386",
+          "induction_eval.py": "6c1274cf5a215a1c471ce0706f99fbaf85b86b30204a1170a59ffcb2299e133d",
+          "induction_codec.py": "1ffbfa92e6715f1d69ad10561bce3ebc33e44efed85a4670c30e4c3c6a781f24",
+          "induction_sections.py": "84b09d255f28d4bb89be7989709744c9b2070a397b0f81e3460fff723b5f75c9",
+          "induction_audit.py": "de32b8b442843ad6871097d4a52e16da24b7a2573ea035e5dad74220711e6ed4",
+          "induction_evidence.py": "68a5018d99c08c041d5e240e4d2e03980e01a761f523d73bc345d6b498815a44",
+          "construct_projection.py": "967ea24ee6cc2e822df897013fe2b2d509dace3c0f11f38995ce1eb13c6030e3",
+          "construct_structure.py": "5186c0fe02e3082816eda731e26ff8f1d6b93bbb747a5ee046784b9cb6fe3e7b",
+          "construct_eval.py": "087214b1a1363a45d8c79deabf2577953063a6ec8d7a6439acdcdc5415139b51",
+          "program_provenance.py": "b7240c9a91fe2b77335bb77d9c08b6321ded416f01d1fc436469faf959a3ff65",
+          "wasm_judge.py": "ac77662425622248edf19c78a14b4491aab7bddf50a93a1fbfe6c3bcf65afcef",
+          "transfer_code.py": "b8a6289882fc4c33e53662f2ed7aebca30bfbe4f9eb726fab965f28a35a65bd9",
+          "transfer_code_run.py": "a6126f6c9e703a5ceda31d2847905416f39915b7b3291d97e9af51a7b47dd91c",
+          "compositional_trajectory_transfer.py": "906fe0fceb39f421480f1b8d953ceecd34c6c33a60621e2e78795aac90efb244",
+          "compositional_trajectory_validate.py": "091e755e3af322b9bdbb38293cb37ba87c24bfe1704cde0e06d8ce62166b75ef",
+          "compositional_trajectory_windows.py": "23eafa821f4eb2e09569f34cf9de3a57a960201646e6a0446894dfc7ab1ad226",
+          "sequence_curriculum.py": "f70abd9627d8ae7a7c86531bc132b211dba169b40b34b4ffd3604c6179ded645",
+          "graph_lessons.py": "35eace88a7db4017612ca1961b6770cf1f102db761f20d723c40e7f32214392b",
+          "construct_flow.py": "0ccc2a0329d9129cad58efa71c20e1a33c3910e71a2591c13cffef882b122e56",
+          "induction_interface.py": "c54bdb6ecfb60f4f681fe9eb5ae505bd404f399a9c2d71d60f3a92aeb402663f",
+          "program_actions.py": "badc85f686fb04b2f92461d9be4c9f38cbae96abb654bd42bb6616c8f2934d8e",
+          "program_actions_model.py": "3e69c4250b5a26c6ae7245b57f218ff4dd9371e6234733383e2f0f66baed29ef",
+          "program_actions_run.py": "ed11160cda469b81a20ebe17847df47a47f4592e2702c9dbbbe645787f1d3a23",
+          "program_actions_fresh.py": "8c4f0b0a8d457ca2290a292a8774f5dec37efb989bda5e6a76055d7ee595060d",
+          "program_actions_new_cases.py": "beffaff779f380eab9df18cc745665f9077778c8d74f8144f77d9d9ca5abd2be"
+        },
+        "historical_and_courses": "a6bdef8c7cf2cc8db763397632385f4d8baff023bbcdf85d8c85c9aac58b8990",
+        "dag": "1fbff6ac85bdfce0a18f8bd1f84bf1354b02ea6e3ee74506f88361a41d57dae2",
+        "windows": "227c00c6730b20fcb50ff822262b0021068ff641d4a4c98d74b4651e6953e0d3",
+        "training": "5465bb158c91478a90260f44aefc9f3a3283ab5744a838f005ca85db2aa6bce2",
+        "full_prompts": 7582,
+        "full_programs": 1916,
+        "fit_prompts": 6846,
+        "fit_programs": 1732,
+        "excluded_families": [
+          "graph_schedule",
+          "graph_spread"
+        ],
+        "seeds": {
+          "pilot": 114,
+          "challenge": 1729,
+          "fresh": 81293,
+          "graph": 38293,
+          "window": 9183,
+          "window_cases": 37629,
+          "transfer_wording": 9833,
+          "transfer_cases": 3727
+        },
+        "width": 7
+      },
+      "files": {
+        "typed_actions.py": "186224da63333c755de5a8eaa6947a0a2f9f191a3b6cf4910d1076e403285499",
+        "typed_actions_course.py": "4e64c0b20c2cb55225305b064b8266c1130689a0fbf2f2f226b035b011f4170e",
+        "typed_actions_develop.py": "8f13b9e0e91bac506d26ea12e376b923995c07ddd0d3cb2044cc524da48303ab",
+        "typed_actions_roles.py": "fe3856403d994451a20c49b1c8494518f080c0b9818b2222e46232505cd431cf",
+        "typed_actions_model.py": "7a49f6496a87394b643fe76d3724597a8417946025cc5aa40c31bef28e6ee0b9",
+        "typed_actions_decode.py": "7d9e72d7657fa973ed3be70add3ca29288d8cea6d5a8f4e3e5904fff98e5fa6e",
+        "typed_actions_select.py": "0b9c8c8fed0a2d945ede532260ad26075768db8b80ff942b91bfb915f5c33a3d",
+        "typed_actions_calibrate.py": "c5ad56539269bae86555fd9a457134d4946ca424c360890d559f482cf572d2c2",
+        "typed_actions_fit.py": "87c249d3dc0d07a920f2dbcde9119b10c8def956f9ef0ac7bf30db81bd1d7e2a",
+        "program_actions.py": "badc85f686fb04b2f92461d9be4c9f38cbae96abb654bd42bb6616c8f2934d8e",
+        "program_actions_model.py": "3e69c4250b5a26c6ae7245b57f218ff4dd9371e6234733383e2f0f66baed29ef",
+        "program_actions_run.py": "ed11160cda469b81a20ebe17847df47a47f4592e2702c9dbbbe645787f1d3a23",
+        "program_actions_diagnostics.py": "db4c03b739c89106aaf0758844ec6da8c2d01559b6be68a26bd36a7b8a10bc7b",
+        "induction_interface.py": "c54bdb6ecfb60f4f681fe9eb5ae505bd404f399a9c2d71d60f3a92aeb402663f",
+        "construct_projection.py": "967ea24ee6cc2e822df897013fe2b2d509dace3c0f11f38995ce1eb13c6030e3",
+        "structured_lessons.py": "c6ed9245d976e49626f2b5d2df9ee1a18452e1d6f81590730e62f64af703a4c1"
+      },
+      "interventions": "401b1fc47cc8b66d71ffedff12dd9d460ceb7bfbb25f5e39b05f4258c6644d78",
+      "development": "09e9300e8338a99a894f1f88ca8de8d02c8128b74c968eccc98cea39ae6a2ad0",
+      "formal_dev": "a652c81d2e0c7e892dda7c821fdb8ce8499e6aab0041f44f3230451dfbd38374"
+    },
+    "sources": {
+      "typed_actions_run.py": "6e4052d120535837e9bb75b0a111738194aa67448653782516e56fcd535d0b13",
+      "typed_actions_fresh.py": "cdc257bb56a7b1532df439ae29e796d9528e04cd736abb8d15ae6bf3105ccb27",
+      "typed_actions_reference.py": "d05453fba509436bffc5f0c0cd813be3e5a511620b86aaa4e3900af9eb711120"
+    },
+    "new_rule_seed": 65447,
+    "window_seed": 37629
+  },
+  "architecture": {
+    "rejected": {
+      "illegal expr.rhs": 1,
+      "illegal name.aug": 16,
+      "illegal expr.Tuple": 12,
+      "illegal expr.List": 1
+    },
+    "total_sources": 1732,
+    "alpha_groups": 1699,
+    "programs": 1699,
+    "prompts": 6727,
+    "action_types": 281,
+    "contexts": 38794,
+    "events": 52002,
+    "verified_shape_programs": 680,
+    "shape_types": 8,
+    "subspace": 112,
+    "minimum_support": 2,
+    "lexical_coefficients": 32786432,
+    "semantic_coefficients": 28323840,
+    "interventions": {
+      "pairs": 24,
+      "new_runtime_failures": 14,
+      "flagged_runtime": 12,
+      "flagged_other": 0,
+      "learned": {
+        "indexable": 0.76484,
+        "index": 1.2865
+      }
+    },
+    "role_model": {
+      "examples": 10278,
+      "steps": 1650,
+      "seed": 13603,
+      "log": [
+        {
+          "step": 1,
+          "loss": 3.985676
+        },
+        {
+          "step": 550,
+          "loss": 0.026882
+        },
+        {
+          "step": 1100,
+          "loss": 0.024237
+        },
+        {
+          "step": 1650,
+          "loss": 0.019904
+        }
+      ],
+      "parameters": 813417
+    },
+    "selection": "formal"
+  },
+  "seal": "a5a836bcae0b1a3a9d2a1c06c0f1ee09b62b87e9e89b2cc031f50756deac7fe6",
+  "model": "5d01f04650e74752a87ea52478fb55272b32f6d4421d1c9b9a7e0f1d9cffd331",
+  "prior_report": "fa158b130512808eecfc0db49ac1fb8498113cf7685dacfc62d3fe5579efba0e",
+  "training_layouts": 381,
+  "suites": {
+    "challenge": {
+      "questions": 20,
+      "samples": 1373,
+      "status": {
+        "wrong": 7,
+        "runtime": 13
+      },
+      "passed": 0,
+      "samples_passed": 29,
+      "exact_training_program": 0,
+      "structural_training_match": 2,
+      "exact_training_program_passes": 0,
+      "no_overlap_programs": 18,
+      "no_overlap_samples_passed": 24,
+      "independent_pass_upper_bound": 0,
+      "distinct_nonempty_submissions": 19,
+      "unseen_statement_layout": 17,
+      "independent_passes_unseen_statement_layout": 0,
+      "static_clean_runtime_failures": 13,
+      "first_failure_or_pass": {
+        "wrong": 7,
+        "runtime_same_arity": 11,
+        "missing_formals": 1,
+        "excess_formals": 1
+      },
+      "same_arity_first_error": {
+        "AttributeError": 4,
+        "TypeError": 5,
+        "KeyError": 2
+      },
+      "nonempty": 20,
+      "static_clean": 20,
+      "same_question": 0,
+      "scoped_training_match": 2,
+      "independent_new_shape": 0,
+      "choices": {
+        "semantic": 6,
+        "raw": 3,
+        "formal": 5,
+        "rebind": 2,
+        "coherent": 4
+      },
+      "actual_arity_match": 18,
+      "predicted_arity_match": 18
+    },
+    "fresh": {
+      "questions": 8,
+      "samples": 256,
+      "status": {
+        "runtime": 6,
+        "wrong": 2
+      },
+      "passed": 0,
+      "samples_passed": 7,
+      "exact_training_program": 0,
+      "structural_training_match": 0,
+      "exact_training_program_passes": 0,
+      "no_overlap_programs": 8,
+      "no_overlap_samples_passed": 7,
+      "independent_pass_upper_bound": 0,
+      "distinct_nonempty_submissions": 8,
+      "unseen_statement_layout": 5,
+      "independent_passes_unseen_statement_layout": 0,
+      "static_clean_runtime_failures": 6,
+      "first_failure_or_pass": {
+        "runtime_same_arity": 6,
+        "wrong": 2
+      },
+      "same_arity_first_error": {
+        "TypeError": 3,
+        "IndexError": 3
+      },
+      "nonempty": 8,
+      "static_clean": 8,
+      "same_question": 0,
+      "scoped_training_match": 0,
+      "independent_new_shape": 0,
+      "choices": {
+        "coherent": 1,
+        "raw": 1,
+        "formal": 2,
+        "rebind": 3,
+        "human": 1
+      },
+      "actual_arity_match": 8,
+      "predicted_arity_match": 8
+    },
+    "new_rules": {
+      "questions": 6,
+      "samples": 144,
+      "status": {
+        "runtime": 4,
+        "wrong": 2
+      },
+      "passed": 0,
+      "samples_passed": 1,
+      "exact_training_program": 0,
+      "structural_training_match": 0,
+      "exact_training_program_passes": 0,
+      "no_overlap_programs": 6,
+      "no_overlap_samples_passed": 1,
+      "independent_pass_upper_bound": 0,
+      "distinct_nonempty_submissions": 6,
+      "unseen_statement_layout": 6,
+      "independent_passes_unseen_statement_layout": 0,
+      "static_clean_runtime_failures": 4,
+      "first_failure_or_pass": {
+        "runtime_same_arity": 4,
+        "wrong": 2
+      },
+      "same_arity_first_error": {
+        "IndexError": 1,
+        "TypeError": 2,
+        "wrong return type": 1
+      },
+      "nonempty": 6,
+      "static_clean": 6,
+      "same_question": 0,
+      "scoped_training_match": 0,
+      "independent_new_shape": 0,
+      "choices": {
+        "formal": 3,
+        "coherent": 2,
+        "human": 1
+      },
+      "actual_arity_match": 6,
+      "predicted_arity_match": 6
+    },
+    "whole_family": {
+      "questions": 16,
+      "samples": 416,
+      "status": {
+        "wrong": 6,
+        "runtime": 10
+      },
+      "passed": 0,
+      "samples_passed": 42,
+      "exact_training_program": 0,
+      "structural_training_match": 0,
+      "exact_training_program_passes": 0,
+      "no_overlap_programs": 10,
+      "no_overlap_samples_passed": 10,
+      "independent_pass_upper_bound": 0,
+      "distinct_nonempty_submissions": 9,
+      "unseen_statement_layout": 4,
+      "independent_passes_unseen_statement_layout": 0,
+      "static_clean_runtime_failures": 10,
+      "first_failure_or_pass": {
+        "wrong": 6,
+        "runtime_same_arity": 2,
+        "missing_formals": 8
+      },
+      "same_arity_first_error": {
+        "IndexError": 2
+      },
+      "nonempty": 16,
+      "static_clean": 16,
+      "same_question": 0,
+      "scoped_training_match": 6,
+      "independent_new_shape": 0,
+      "choices": {
+        "formal": 10,
+        "rebind": 1,
+        "typed": 5
+      },
+      "actual_arity_match": 8,
+      "predicted_arity_match": 8,
+      "by_family": {
+        "graph_schedule": {
+          "questions": 8,
+          "samples": 208,
+          "status": {
+            "wrong": 6,
+            "runtime": 2
+          },
+          "passed": 0,
+          "samples_passed": 42,
+          "exact_training_program": 0,
+          "structural_training_match": 0,
+          "exact_training_program_passes": 0,
+          "no_overlap_programs": 2,
+          "no_overlap_samples_passed": 10,
+          "independent_pass_upper_bound": 0
+        },
+        "graph_spread": {
+          "questions": 8,
+          "samples": 208,
+          "status": {
+            "runtime": 8
+          },
+          "passed": 0,
+          "samples_passed": 0,
+          "exact_training_program": 0,
+          "structural_training_match": 0,
+          "exact_training_program_passes": 0,
+          "no_overlap_programs": 8,
+          "no_overlap_samples_passed": 0,
+          "independent_pass_upper_bound": 0
+        }
+      }
+    },
+    "sequence_transfer": {
+      "questions": 32,
+      "samples": 768,
+      "status": {
+        "wrong": 32
+      },
+      "passed": 0,
+      "samples_passed": 464,
+      "exact_training_program": 0,
+      "structural_training_match": 30,
+      "exact_training_program_passes": 0,
+      "no_overlap_programs": 2,
+      "no_overlap_samples_passed": 15,
+      "independent_pass_upper_bound": 0,
+      "distinct_nonempty_submissions": 28,
+      "unseen_statement_layout": 0,
+      "independent_passes_unseen_statement_layout": 0,
+      "static_clean_runtime_failures": 0,
+      "first_failure_or_pass": {
+        "wrong": 32
+      },
+      "same_arity_first_error": {},
+      "nonempty": 32,
+      "static_clean": 32,
+      "same_question": 0,
+      "scoped_training_match": 30,
+      "independent_new_shape": 0,
+      "choices": {
+        "raw": 20,
+        "coherent": 3,
+        "human": 3,
+        "formal": 6
+      },
+      "actual_arity_match": 32,
+      "predicted_arity_match": 32
+    },
+    "graph_transfer": {
+      "questions": 8,
+      "samples": 208,
+      "status": {
+        "wrong": 8
+      },
+      "passed": 0,
+      "samples_passed": 4,
+      "exact_training_program": 0,
+      "structural_training_match": 0,
+      "exact_training_program_passes": 0,
+      "no_overlap_programs": 4,
+      "no_overlap_samples_passed": 4,
+      "independent_pass_upper_bound": 0,
+      "distinct_nonempty_submissions": 6,
+      "unseen_statement_layout": 0,
+      "independent_passes_unseen_statement_layout": 0,
+      "static_clean_runtime_failures": 0,
+      "first_failure_or_pass": {
+        "wrong": 8
+      },
+      "same_arity_first_error": {},
+      "nonempty": 8,
+      "static_clean": 8,
+      "same_question": 0,
+      "scoped_training_match": 4,
+      "independent_new_shape": 0,
+      "choices": {
+        "raw": 4,
+        "human": 3,
+        "formal": 1
+      },
+      "actual_arity_match": 8,
+      "predicted_arity_match": 8
+    },
+    "original_wording": {
+      "questions": 12,
+      "samples": 432,
+      "status": {
+        "small_cases_passed": 7,
+        "wrong": 4,
+        "runtime": 1
+      },
+      "passed": 7,
+      "samples_passed": 357,
+      "exact_training_program": 0,
+      "structural_training_match": 0,
+      "exact_training_program_passes": 0,
+      "no_overlap_programs": 12,
+      "no_overlap_samples_passed": 357,
+      "independent_pass_upper_bound": 7,
+      "distinct_nonempty_submissions": 12,
+      "unseen_statement_layout": 2,
+      "independent_passes_unseen_statement_layout": 0,
+      "static_clean_runtime_failures": 1,
+      "first_failure_or_pass": {
+        "small_cases_passed": 7,
+        "wrong": 4,
+        "runtime_same_arity": 1
+      },
+      "same_arity_first_error": {
+        "KeyError": 1
+      },
+      "nonempty": 12,
+      "static_clean": 12,
+      "same_question": 0,
+      "scoped_training_match": 0,
+      "independent_new_shape": 5,
+      "choices": {
+        "raw": 10,
+        "human": 2
+      },
+      "actual_arity_match": 12,
+      "predicted_arity_match": 12
+    },
+    "rewritten": {
+      "questions": 12,
+      "samples": 432,
+      "status": {
+        "runtime": 5,
+        "wrong": 4,
+        "timeout": 3
+      },
+      "passed": 0,
+      "samples_passed": 9,
+      "exact_training_program": 0,
+      "structural_training_match": 0,
+      "exact_training_program_passes": 0,
+      "no_overlap_programs": 12,
+      "no_overlap_samples_passed": 9,
+      "independent_pass_upper_bound": 0,
+      "distinct_nonempty_submissions": 10,
+      "unseen_statement_layout": 12,
+      "independent_passes_unseen_statement_layout": 0,
+      "static_clean_runtime_failures": 5,
+      "first_failure_or_pass": {
+        "runtime_same_arity": 5,
+        "wrong": 4,
+        "timeout": 3
+      },
+      "same_arity_first_error": {
+        "KeyError": 2,
+        "TypeError": 2,
+        "IndexError": 1
+      },
+      "nonempty": 12,
+      "static_clean": 12,
+      "same_question": 0,
+      "scoped_training_match": 0,
+      "independent_new_shape": 0,
+      "choices": {
+        "formal": 4,
+        "rebind": 4,
+        "human": 3,
+        "coherent": 1
+      },
+      "actual_arity_match": 12,
+      "predicted_arity_match": 12
+    },
+    "renamed": {
+      "questions": 12,
+      "samples": 432,
+      "status": {
+        "wrong": 7,
+        "runtime": 4,
+        "timeout": 1
+      },
+      "passed": 0,
+      "samples_passed": 12,
+      "exact_training_program": 0,
+      "structural_training_match": 0,
+      "exact_training_program_passes": 0,
+      "no_overlap_programs": 12,
+      "no_overlap_samples_passed": 12,
+      "independent_pass_upper_bound": 0,
+      "distinct_nonempty_submissions": 11,
+      "unseen_statement_layout": 12,
+      "independent_passes_unseen_statement_layout": 0,
+      "static_clean_runtime_failures": 4,
+      "first_failure_or_pass": {
+        "wrong": 7,
+        "runtime_same_arity": 4,
+        "timeout": 1
+      },
+      "same_arity_first_error": {
+        "KeyError": 1,
+        "TypeError": 2,
+        "AttributeError": 1
+      },
+      "nonempty": 12,
+      "static_clean": 12,
+      "same_question": 0,
+      "scoped_training_match": 0,
+      "independent_new_shape": 0,
+      "choices": {
+        "formal": 2,
+        "human": 3,
+        "semantic": 2,
+        "coherent": 4,
+        "typed": 1
+      },
+      "actual_arity_match": 12,
+      "predicted_arity_match": 12
+    }
+  },
+  "paired_changes": {
+    "challenge": {
+      "changed": 20,
+      "prior_runtime": 18,
+      "runtime_to_completed": 5,
+      "completed_to_runtime": 0,
+      "won_whole": 0,
+      "lost_whole": 0
+    },
+    "fresh": {
+      "changed": 8,
+      "prior_runtime": 7,
+      "runtime_to_completed": 2,
+      "completed_to_runtime": 1,
+      "won_whole": 0,
+      "lost_whole": 0
+    },
+    "whole_family": {
+      "changed": 16,
+      "prior_runtime": 16,
+      "runtime_to_completed": 6,
+      "completed_to_runtime": 0,
+      "won_whole": 0,
+      "lost_whole": 0
+    },
+    "sequence_transfer": {
+      "changed": 12,
+      "prior_runtime": 0,
+      "runtime_to_completed": 0,
+      "completed_to_runtime": 0,
+      "won_whole": 0,
+      "lost_whole": 2
+    },
+    "graph_transfer": {
+      "changed": 5,
+      "prior_runtime": 0,
+      "runtime_to_completed": 0,
+      "completed_to_runtime": 0,
+      "won_whole": 0,
+      "lost_whole": 0
+    },
+    "original_wording": {
+      "changed": 4,
+      "prior_runtime": 0,
+      "runtime_to_completed": 0,
+      "completed_to_runtime": 1,
+      "won_whole": 0,
+      "lost_whole": 3
+    },
+    "rewritten": {
+      "changed": 12,
+      "prior_runtime": 11,
+      "runtime_to_completed": 3,
+      "completed_to_runtime": 0,
+      "won_whole": 0,
+      "lost_whole": 0
+    }
+  },
+  "wording_triples": {
+    "all_same": 0,
+    "all_independent": 0
+  },
+  "detail": "060a82dd6ca50c3026855b7ab42e1753c72df4f4bf5c7306964bd3f7e585dc51"
+}
