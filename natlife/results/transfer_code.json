@@ -1,0 +1,297 @@
+{
+  "protocol": "One frozen answer per arm. No pooling. Screen against the full pre-exclusion corpus.",
+  "pyodide": "0.27.7",
+  "attempts": 1,
+  "complexity_checked": false,
+  "seal": "fc0da695679d2392d49921f6f3c699eeb174ba86b538aad25bf4702cbfb300d8",
+  "checkpoint": "a801589606930262dec416fd47159237242da90433c25486ea5e33a68ec6f6d7",
+  "training": {
+    "files": {
+      "compositional_trajectory.py": "124bc698dc530abe4d41d909438fd179e9f363aae90f246cb572af2f805aabbd",
+      "compositional_trajectory_run.py": "a936b18092d0d4721cb5c365ddfe8d7a5ea8a6149e5db69e3e243dc285b09836",
+      "compositional_trajectory_verify.py": "c06a31e23f6fd36cf2d8a59b3dcd76e7e5d7976ad9cb1138bfda16208b531630",
+      "compositional_stage_course.py": "f8a070399e4bc03954ccc25bfc4e85c3bbdcd24f234a14dddce0dc8bad41c386",
+      "induction_eval.py": "6c1274cf5a215a1c471ce0706f99fbaf85b86b30204a1170a59ffcb2299e133d",
+      "induction_codec.py": "1ffbfa92e6715f1d69ad10561bce3ebc33e44efed85a4670c30e4c3c6a781f24",
+      "induction_sections.py": "84b09d255f28d4bb89be7989709744c9b2070a397b0f81e3460fff723b5f75c9",
+      "induction_audit.py": "de32b8b442843ad6871097d4a52e16da24b7a2573ea035e5dad74220711e6ed4",
+      "induction_evidence.py": "68a5018d99c08c041d5e240e4d2e03980e01a761f523d73bc345d6b498815a44",
+      "construct_projection.py": "967ea24ee6cc2e822df897013fe2b2d509dace3c0f11f38995ce1eb13c6030e3",
+      "construct_structure.py": "5186c0fe02e3082816eda731e26ff8f1d6b93bbb747a5ee046784b9cb6fe3e7b",
+      "construct_eval.py": "087214b1a1363a45d8c79deabf2577953063a6ec8d7a6439acdcdc5415139b51",
+      "program_provenance.py": "b7240c9a91fe2b77335bb77d9c08b6321ded416f01d1fc436469faf959a3ff65",
+      "wasm_judge.py": "ac77662425622248edf19c78a14b4491aab7bddf50a93a1fbfe6c3bcf65afcef",
+      "transfer_code.py": "b8a6289882fc4c33e53662f2ed7aebca30bfbe4f9eb726fab965f28a35a65bd9",
+      "transfer_code_run.py": "a6126f6c9e703a5ceda31d2847905416f39915b7b3291d97e9af51a7b47dd91c",
+      "compositional_trajectory_transfer.py": "906fe0fceb39f421480f1b8d953ceecd34c6c33a60621e2e78795aac90efb244",
+      "compositional_trajectory_validate.py": "091e755e3af322b9bdbb38293cb37ba87c24bfe1704cde0e06d8ce62166b75ef",
+      "compositional_trajectory_windows.py": "23eafa821f4eb2e09569f34cf9de3a57a960201646e6a0446894dfc7ab1ad226",
+      "sequence_curriculum.py": "f70abd9627d8ae7a7c86531bc132b211dba169b40b34b4ffd3604c6179ded645",
+      "graph_lessons.py": "35eace88a7db4017612ca1961b6770cf1f102db761f20d723c40e7f32214392b",
+      "construct_flow.py": "0ccc2a0329d9129cad58efa71c20e1a33c3910e71a2591c13cffef882b122e56"
+    },
+    "seeds": {
+      "challenge": 1729,
+      "wording": 9833,
+      "examples": 3727,
+      "pilot": 114
+    },
+    "dag": "1fbff6ac85bdfce0a18f8bd1f84bf1354b02ea6e3ee74506f88361a41d57dae2",
+    "windows": "227c00c6730b20fcb50ff822262b0021068ff641d4a4c98d74b4651e6953e0d3",
+    "full_hash": "a6bdef8c7cf2cc8db763397632385f4d8baff023bbcdf85d8c85c9aac58b8990",
+    "fit_hash": "5b6168ef4045c48fed8f67ef1657a43f0bcd79a42c4cd8aa252947347c4e54d4",
+    "fit_statements": 7102,
+    "full_statements": 7582,
+    "fit_programs": 1796,
+    "full_programs": 1916
+  },
+  "architecture": {
+    "graphs": 50,
+    "prompts": 5712,
+    "aligned_sites": 73,
+    "shared_sites": 25,
+    "shared_heads": 8,
+    "alternatives": 34,
+    "contrast_coefficients": 22747
+  },
+  "suites": {
+    "challenge": {
+      "changed": 1,
+      "arms": {
+        "local": {
+          "questions": 20,
+          "samples": 1373,
+          "status": {
+            "wrong": 6,
+            "runtime": 14
+          },
+          "passed": 0,
+          "samples_passed": 81,
+          "exact_training_program": 0,
+          "structural_training_match": 19,
+          "exact_training_program_passes": 0,
+          "no_overlap_programs": 1,
+          "no_overlap_samples_passed": 35,
+          "independent_pass_upper_bound": 0,
+          "question_overlap": 0,
+          "independent_new_shape": 0,
+          "active_graphs": 13,
+          "imported_expressions": 0,
+          "programs_with_import": 0,
+          "imports_passed": 0
+        },
+        "shared": {
+          "questions": 20,
+          "samples": 1373,
+          "status": {
+            "wrong": 6,
+            "runtime": 14
+          },
+          "passed": 0,
+          "samples_passed": 81,
+          "exact_training_program": 0,
+          "structural_training_match": 18,
+          "exact_training_program_passes": 0,
+          "no_overlap_programs": 2,
+          "no_overlap_samples_passed": 39,
+          "independent_pass_upper_bound": 0,
+          "question_overlap": 0,
+          "independent_new_shape": 0,
+          "active_graphs": 13,
+          "imported_expressions": 1,
+          "programs_with_import": 1,
+          "imports_passed": 0
+        }
+      }
+    },
+    "sequence_transfer": {
+      "changed": 32,
+      "arms": {
+        "local": {
+          "questions": 32,
+          "samples": 768,
+          "status": {
+            "wrong": 32
+          },
+          "passed": 0,
+          "samples_passed": 480,
+          "exact_training_program": 0,
+          "structural_training_match": 32,
+          "exact_training_program_passes": 0,
+          "no_overlap_programs": 0,
+          "no_overlap_samples_passed": 0,
+          "independent_pass_upper_bound": 0,
+          "question_overlap": 0,
+          "independent_new_shape": 0,
+          "active_graphs": 4,
+          "imported_expressions": 0,
+          "programs_with_import": 0,
+          "imports_passed": 0
+        },
+        "shared": {
+          "questions": 32,
+          "samples": 768,
+          "status": {
+            "small_cases_passed": 32
+          },
+          "passed": 32,
+          "samples_passed": 768,
+          "exact_training_program": 0,
+          "structural_training_match": 0,
+          "exact_training_program_passes": 0,
+          "no_overlap_programs": 32,
+          "no_overlap_samples_passed": 768,
+          "independent_pass_upper_bound": 32,
+          "question_overlap": 0,
+          "independent_new_shape": 32,
+          "active_graphs": 4,
+          "imported_expressions": 32,
+          "programs_with_import": 32,
+          "imports_passed": 32
+        }
+      }
+    },
+    "graph_transfer": {
+      "changed": 6,
+      "arms": {
+        "local": {
+          "questions": 8,
+          "samples": 208,
+          "status": {
+            "wrong": 8
+          },
+          "passed": 0,
+          "samples_passed": 4,
+          "exact_training_program": 0,
+          "structural_training_match": 8,
+          "exact_training_program_passes": 0,
+          "no_overlap_programs": 0,
+          "no_overlap_samples_passed": 0,
+          "independent_pass_upper_bound": 0,
+          "question_overlap": 0,
+          "independent_new_shape": 0,
+          "active_graphs": 2,
+          "imported_expressions": 0,
+          "programs_with_import": 0,
+          "imports_passed": 0
+        },
+        "shared": {
+          "questions": 8,
+          "samples": 208,
+          "status": {
+            "small_cases_passed": 6,
+            "wrong": 2
+          },
+          "passed": 6,
+          "samples_passed": 156,
+          "exact_training_program": 0,
+          "structural_training_match": 2,
+          "exact_training_program_passes": 0,
+          "no_overlap_programs": 6,
+          "no_overlap_samples_passed": 156,
+          "independent_pass_upper_bound": 6,
+          "question_overlap": 0,
+          "independent_new_shape": 6,
+          "active_graphs": 2,
+          "imported_expressions": 6,
+          "programs_with_import": 6,
+          "imports_passed": 6
+        }
+      }
+    },
+    "sequence_control": {
+      "changed": 0,
+      "arms": {
+        "local": {
+          "questions": 8,
+          "samples": 192,
+          "status": {
+            "small_cases_passed": 8
+          },
+          "passed": 8,
+          "samples_passed": 192,
+          "exact_training_program": 0,
+          "structural_training_match": 0,
+          "exact_training_program_passes": 0,
+          "no_overlap_programs": 8,
+          "no_overlap_samples_passed": 192,
+          "independent_pass_upper_bound": 8,
+          "question_overlap": 0,
+          "independent_new_shape": 8,
+          "active_graphs": 4,
+          "imported_expressions": 0,
+          "programs_with_import": 0,
+          "imports_passed": 0
+        },
+        "shared": {
+          "questions": 8,
+          "samples": 192,
+          "status": {
+            "small_cases_passed": 8
+          },
+          "passed": 8,
+          "samples_passed": 192,
+          "exact_training_program": 0,
+          "structural_training_match": 0,
+          "exact_training_program_passes": 0,
+          "no_overlap_programs": 8,
+          "no_overlap_samples_passed": 192,
+          "independent_pass_upper_bound": 8,
+          "question_overlap": 0,
+          "independent_new_shape": 8,
+          "active_graphs": 4,
+          "imported_expressions": 0,
+          "programs_with_import": 0,
+          "imports_passed": 0
+        }
+      }
+    },
+    "graph_control": {
+      "changed": 0,
+      "arms": {
+        "local": {
+          "questions": 8,
+          "samples": 208,
+          "status": {
+            "small_cases_passed": 8
+          },
+          "passed": 8,
+          "samples_passed": 208,
+          "exact_training_program": 0,
+          "structural_training_match": 0,
+          "exact_training_program_passes": 0,
+          "no_overlap_programs": 8,
+          "no_overlap_samples_passed": 208,
+          "independent_pass_upper_bound": 8,
+          "question_overlap": 0,
+          "independent_new_shape": 8,
+          "active_graphs": 2,
+          "imported_expressions": 0,
+          "programs_with_import": 0,
+          "imports_passed": 0
+        },
+        "shared": {
+          "questions": 8,
+          "samples": 208,
+          "status": {
+            "small_cases_passed": 8
+          },
+          "passed": 8,
+          "samples_passed": 208,
+          "exact_training_program": 0,
+          "structural_training_match": 0,
+          "exact_training_program_passes": 0,
+          "no_overlap_programs": 8,
+          "no_overlap_samples_passed": 208,
+          "independent_pass_upper_bound": 8,
+          "question_overlap": 0,
+          "independent_new_shape": 8,
+          "active_graphs": 2,
+          "imported_expressions": 0,
+          "programs_with_import": 0,
+          "imports_passed": 0
+        }
+      }
+    }
+  }
+}
