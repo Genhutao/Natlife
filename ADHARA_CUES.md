@@ -9,6 +9,7 @@
 |[秩 112](natlife/results/train_studio112.json)|6,178|4,793|66,707,200|59,825,920|[2.8311](natlife/results/free_studio112_studio96.json)|[2.7355](natlife/results/free_studio112.json)|
 |[秩 128](natlife/results/train_studio128.json)|8,056|6,234|76,236,800|68,372,480|[2.8505](natlife/results/free_studio128_studio112.json)|[2.7588](natlife/results/free_studio128.json)|
 |[秩 144](natlife/results/train_studio144.json)|14,870|11,525|85,766,400|76,919,040|[2.6813](natlife/results/free_studio144_studio128.json)|[2.6071](natlife/results/free_studio144.json)|
+|[秩 160](natlife/results/train_studio160.json)|12,266|7,506|95,296,000|85,465,600|[2.3667](natlife/results/free_studio160_studio144.json)|[0.4940](natlife/results/free_studio160.json)|
 
 秩 144 单独生成的 38 轮中，角色仍然对调。它把 9 枚棋子加上 12 枚当成了乘法，还先说不知道生日，接着给出没有依据的年月日。按相同的[保留线索试验](natlife/results/selected_probe_studio144_event_salience_52329_carry.json)评估，96 个场景里有 212/288 轮精确命中，全部有来源，输入合计 23,091 个词元。合成线索任务有进展，自由对话的错误仍需单列。
 
@@ -47,6 +48,27 @@
 
 [秩 144 的 80 组](natlife/results/twin_studio144_369147.json)共精确答对 128/480 轮。应改变的 160 对中仅 9 对两边都答对，83 对给出相同回答。应稳定的 80 对中有 25 对两边都答对。没有一组同时通过全部检查。能把关键片段选进来，离能据此改变判断仍有很大距离。
 
+## 阅读、追问和证据变化
+
+秩 160 使用 3,351 段训练材料生成的 7,574 条阅读样本、2,392 条成对场景和 2,300 条旧任务回放。共 1,940,045 个词元，训练 6,133 步。最初抽取的 120 轮只有 1 轮需要多条证据，104 轮的答案原文就在第一条输入里。为此用[回放工具](natlife/reading_replay.py)在全部留出对话中重新生成，每次追问都保留学生自己的上轮回答。两份报告记录了从秩 64 至 160 的训练集重叠检查。
+
+| 逐轮或整段精确匹配 | [秩 144](natlife/results/reading_replay_studio144_studio160.json) | [秩 160](natlife/results/reading_replay_studio160_studio160.json) |
+|---|---:|---:|
+| 有答案的首问 | 97/476 | 340/476 |
+| 有答案的追问 | 192/633 | 461/633 |
+| 有答案，去掉材料 | 5/1,109 | 0/1,109 |
+| 需要多条证据 | 6/18 | 12/18 |
+| 全部轮次正确的对话 | 26/516 | 239/516 |
+| 材料不足，答出指定短语 | 0/110 | 11/110 |
+
+全部 1,109 个有答案的问题都能从第一条输入摘录答案。分开看，合成场景由 138/324 升至 324/324，另一组阅读材料从 151/895 升至 488/895。对材料不足的 110 个问题，秩 160 有 79 次匹配任一种已知的保留判断说法。这一宽松指标未检查解释是否正确。以上结果主要反映阅读能力，不能验证长期记忆。
+
+同一学生直接读[全部长材料](natlife/results/long_probe_studio160_52329.json)时精确命中 66/288，输入 434,387 个词元，87 轮超出窗口。删除依据后为 0/288，按标签只给相关材料为 191/288。使用[学习到的筛选器，保留上一问线索](natlife/results/selected_probe_studio160_event_salience_52329_carry.json)为 237/288，输入 22,817 个词元，无超长。288 轮含齐依据，只有 136 轮没有多余来源。另一批[改写问题](natlife/results/selected_probe_studio160_event_salience_v2_573217_carry_reword.json)含齐依据 246/300，答对 146/300。
+
+对照上文的 [80 组配对检验](natlife/results/twin_studio160_369147.json)，有依据时精确命中 246/480，应稳定的两边都对 65/80，应变化的两边都对 28/160。仍有 79/160 对回答相同，只有 2/80 组全部通过。[独立生成 38 轮](natlife/results/free_studio176_studio160.json)时仍会抢走用户的角色，更正后继续说旧地点，把 9 加 12 答成 12 枚，先说不知道生日又给出具体日期。该权重保留作实验。
+
+下一轮采用[成对训练](natlife/choice_train.py)。先冻结[训练前对照](natlife/results/choice_replay_studio160_studio176.json)，覆盖 143 组、1,060 轮，逐轮精确 114 轮。应变化的 352 对中 19 对两边都对，其中最后一句完全相同、仅历史不同的 180 对中为 16 对。应稳定的 170 对中 16 对两边都对。另有 8 对无法按两种标准分类。整组通过 0/143。这是同一课程的新场景，需另测未参与训练的问法和自由对话。
+
 ## 复现
 
 需要本地基座及对应权重。输出写入新文件，已有同名试验记录时需要另选种子或隔离工作区。报告只提交合成任务和聚合结果。
@@ -55,6 +77,9 @@
 python -B -m pytest -q tests/test_selected_probe.py tests/test_studio.py tests/test_event_salience.py tests/test_event_salience_v2.py
 python -B -m pytest -q tests/test_twin_probe.py tests/test_training_recovery.py
 python -B -m natlife.twin_probe --name studio144
+python -B -m natlife.reading_replay --name studio160
+python -B -m natlife.choice_probe --name studio160
+python -B -m natlife.twin_probe --name studio160
 python -B -m natlife.long_probe --name studio112 --count 96 --seed 52329
 python -B -m natlife.selected_probe --name studio128 --count 96 --seed 52329
 python -B -m natlife.selected_probe --name studio128 --count 96 --seed 52329 --carry
