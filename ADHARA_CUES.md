@@ -2,14 +2,17 @@
 
 ## 语言训练
 
-使用本地 Adhara2 学生和已经复核的合成语料。两次训练都覆盖 220 个模块。每次从同一份留出集取 120 个目标，对照父模型和新权重。两次的留出集不同，仅作行内比较。
+使用本地 Adhara2 学生和已经复核的合成语料。各次训练都覆盖 220 个模块。每次从同一份留出集取 120 个目标，对照父模型和新权重。各次的留出集不同，仅作行内比较。
 
 |子模型|训练条目|其中多轮|可训练参数|实际有梯度的参数|父模型负对数似然|新权重负对数似然|
 |---|---:|---:|---:|---:|---:|---:|
 |[秩 112](natlife/results/train_studio112.json)|6,178|4,793|66,707,200|59,825,920|[2.8311](natlife/results/free_studio112_studio96.json)|[2.7355](natlife/results/free_studio112.json)|
 |[秩 128](natlife/results/train_studio128.json)|8,056|6,234|76,236,800|68,372,480|[2.8505](natlife/results/free_studio128_studio112.json)|[2.7588](natlife/results/free_studio128.json)|
+|[秩 144](natlife/results/train_studio144.json)|14,870|11,525|85,766,400|76,919,040|[2.6813](natlife/results/free_studio144_studio128.json)|[2.6071](natlife/results/free_studio144.json)|
 
-两版各做了 38 轮不带 N1 控制器的自由问答。能看到改进，也能看到明显的反例。秩 128 在位置变更后答出了琴房和阁楼，但在第一个两步问题上建议去看图纸。它把守门人和自己要扮演的反派弄反，还在不知道生日时捏造了不存在的日期。秩 112 有时更愿意承认缺少日期，却在位置更正后仍答画室。新增权重保留为实验，不能凭训练损失下降宣布对话已经改善。
+秩 144 单独生成的 38 轮中，角色仍然对调。它把 9 枚棋子加上 12 枚当成了乘法，还先说不知道生日，接着给出没有依据的年月日。按相同的[保留线索试验](natlife/results/selected_probe_studio144_event_salience_52329_carry.json)评估，96 个场景里有 212/288 轮精确命中，全部有来源，输入合计 23,091 个词元。合成线索任务有进展，自由对话的错误仍需单列。
+
+秩 112 和 128 各做了 38 轮不带 N1 控制器的自由问答。能看到改进，也能看到明显的反例。秩 128 在位置变更后答出了琴房和阁楼，但在第一个两步问题上建议去看图纸。它把守门人和自己要扮演的反派弄反，还在不知道生日时捏造了不存在的日期。秩 112 有时更愿意承认缺少日期，却在位置更正后仍答画室。新增权重保留为实验，不能凭训练损失下降宣布对话已经改善。
 
 ## 先分清记住与答对
 
@@ -34,12 +37,24 @@
 
 信念题在同一版本的 20 段对话里，只有 1 段答对最内层的信念持有人，2 段精确答对原先相信的地点，20 段都能说出核实后的位置。保留早先的线索没有改变这三项结果。第二版在另一批改写题上对应为 0、1、6 段。改写后的第二问若按包含正确地点且不含冲突选项计，有 12 段符合。宽松计分仍不能判断是否把该地点归给了正确的人。两批题的措辞、种子和筛选器均不同。
 
+## 同一问题只改变一条证据
+
+把全部文本塞给学生时，[秩 128](natlife/results/long_probe_studio128_52329.json) 精确命中 100/288，[秩 144](natlife/results/long_probe_studio144_52329.json) 降至 87/288。两者都超长 87 轮，删去关键事实都降至 0/288。用标签挑出相关材料后，两者分别为 213/288 和 217/288。单纯增大秩并未解决长文本里的注意力分配。
+
+固定问题改写、顺序和学生，秩 128 的[初版筛选器](natlife/results/selected_probe_studio128_event_salience_573217_carry_reword.json)找全 202/300 轮，精确 73 轮，65 轮同时找全且答对。第二版找全 246 轮，两版同时命中 55 轮，另有 26 轮由错转对、18 轮由对转错。继续用第二版固定材料，[秩 144](natlife/results/selected_probe_studio144_event_salience_v2_573217_carry_reword.json) 精确 116/300，115 轮同时找全且答对。信念持有人、相信的地点和核实后地点分别答对 5、1、15 段，第二项没有进步。
+
+[配对检验](natlife/twin_probe.py)另写八类情境，在每组里只换一处决定性线索，第三种条件去掉该线索。每个版本都连续追问，沿用自己上一轮生成的答案。比较应改变的两问和应稳定的一问，分别记录误用对方答案和缺少信息时的命中。
+
+[秩 144 的 80 组](natlife/results/twin_studio144_369147.json)共精确答对 128/480 轮。应改变的 160 对中仅 9 对两边都答对，83 对给出相同回答。应稳定的 80 对中有 25 对两边都答对。没有一组同时通过全部检查。能把关键片段选进来，离能据此改变判断仍有很大距离。
+
 ## 复现
 
 需要本地基座及对应权重。输出写入新文件，已有同名试验记录时需要另选种子或隔离工作区。报告只提交合成任务和聚合结果。
 
 ```powershell
 python -B -m pytest -q tests/test_selected_probe.py tests/test_studio.py tests/test_event_salience.py tests/test_event_salience_v2.py
+python -B -m pytest -q tests/test_twin_probe.py tests/test_training_recovery.py
+python -B -m natlife.twin_probe --name studio144
 python -B -m natlife.long_probe --name studio112 --count 96 --seed 52329
 python -B -m natlife.selected_probe --name studio128 --count 96 --seed 52329
 python -B -m natlife.selected_probe --name studio128 --count 96 --seed 52329 --carry

@@ -74,12 +74,13 @@ def fit(
     threads=6,
     checkpoint=False,
     interrupted=None,
+    recovery_interval=0,
 ):
     from fusion.frozen import FrozenAdhara
 
     torch.manual_seed(seed)
     fw = FrozenAdhara(threads=threads).load()
-    from neural.tokenizer import PAD_ID, EOS_ID
+    from neural.tokenizer import EOS_ID, PAD_ID
 
     params = grow_from(fw.model, parent, rank, 2 * rank)
     rows = [json.loads(s) for s in Path(data).read_text(encoding="utf8").splitlines() if s.strip()]
@@ -114,14 +115,38 @@ def fit(
     )
     print(meta, flush=True)
     steps = 0
+    if recovery_interval and (epochs != 1 or recovery_interval < 1):
+        raise ValueError("step recovery requires one epoch and a positive interval")
+    recovery = Path(out).with_suffix(".recovery.pt")
+    spec = dict(meta)
+    carried = []
+    elapsed = 0.0
+    if recovery_interval and recovery.exists():
+        ck = torch.load(recovery, map_location="cpu", weights_only=True)
+        if ck["spec"] != spec:
+            raise ValueError("incompatible training recovery")
+        carried = ck["losses"]
+        steps = len(carried)
+        if not 0 < steps < (len(pairs) + batch_size - 1) // batch_size:
+            raise ValueError("invalid recovery cursor")
+        with torch.no_grad():
+            for p, saved in zip(params, ck["params"], strict=True):
+                if p.shape != saved.shape or p.dtype != saved.dtype:
+                    raise ValueError("wrong training tensor")
+                p.copy_(saved)
+        opt.load_state_dict(ck["opt"])
+        torch.set_rng_state(ck["rng"])
+        elapsed = ck["elapsed"]
+        del ck
+        print("recovered", steps, flush=True)
     for epoch in range(epochs):
         rng = random.Random(seed + epoch)
         rng.shuffle(pairs)
         pairs.sort(key=lambda pair: (len(pair[0]) + len(pair[1])) // 24)
         batches = [pairs[i : i + batch_size] for i in range(0, len(pairs), batch_size)]
         rng.shuffle(batches)
-        losses = []
-        for batch in batches:
+        losses = list(carried)
+        for batch in batches[len(carried) :]:
             if interrupted is not None and interrupted():
                 raise InterruptedError("training preempted")
             opt.zero_grad(set_to_none=True)
@@ -131,6 +156,20 @@ def fit(
             opt.step()
             losses.append(float(loss.detach()))
             steps += 1
+            if recovery_interval and steps % recovery_interval == 0 and steps < len(batches):
+                temp = recovery.with_suffix(".writing")
+                torch.save(
+                    dict(
+                        spec=spec,
+                        losses=losses,
+                        params=[p.detach() for p in params],
+                        opt=opt.state_dict(),
+                        rng=torch.get_rng_state(),
+                        elapsed=elapsed + time.monotonic() - start,
+                    ),
+                    temp,
+                )
+                temp.replace(recovery)
             if steps % 10 == 0 or steps == 1:
                 print(
                     f"epoch {epoch + 1} step {steps} mean {sum(losses) / len(losses):.4f} "
@@ -142,7 +181,7 @@ def fit(
             epochs=epoch + 1,
             steps=steps,
             mean_batch_losses=history,
-            elapsed=round(time.monotonic() - start, 2),
+            elapsed=round(elapsed + time.monotonic() - start, 2),
             with_gradient=sum(p.numel() for p in params if p.grad is not None),
         )
         if checkpoint or epoch + 1 == epochs:
