@@ -204,6 +204,10 @@ class Frames:
 
     @classmethod
     def load(cls, name="n1_participant_frames"):
+        if name.startswith("n1_participant_frames_mix"):
+            from .participant_mixture import Mixture
+
+            return cls(Mixture.load(name), FrameVoice.load())
         return cls(Reader.load(name), FrameVoice.load())
 
     def step(self, state, text, turn, day, *, without=""):
@@ -211,6 +215,24 @@ class Frames:
             return state, None
         row = parse(self.reader, [text])[0]
         return self.apply(state, row, turn, day, without=without)
+
+    def alongside(self, state, text, turn, day, *, without=""):
+        """A reported fact may also carry a directed message in this event.
+
+        A second observation can bind a complete utterance. It cannot patch
+        another event, query someone else's record or change epistemic status.
+        """
+        candidate, read = self.step(state, text, turn, day, without=without)
+        if (
+            read is None
+            or not read.known
+            or read.family != "relay"
+            or read.edit != "new"
+            or not candidate.entries
+            or not all(candidate.entries[-1].roles)
+        ):
+            return state, None
+        return candidate, read.report()
 
     def apply(self, state, row, turn, day, *, without=""):
         if state is None or state.day != day or without == "memory":

@@ -304,6 +304,50 @@ def prepare(name):
         "带了四个苹果和十枚李子，分别还剩多少？",
         "你还有没有别的办法可以穿过森林？",
     ]
+    if name.startswith("n1_participant_frames"):
+        from .participant_net import Reader as FrameReader
+        from .participant_net import batch
+
+        texts = phrases + [
+            "你先前提过林鹤。以小书的身份给另一方带个信吧。",
+            "你刚说‘是老师’。那我又是教谁的？",
+            "现在由春庭给温露带个口信。",
+            "她说：“这件事你不许告诉别人。”",
+            "说到阿梦，请你作为带话的人示范一次。",
+            "你先别搭话，我接着说。",
+        ]
+        codes = batch(texts)
+        if name.startswith("n1_participant_frames_mix"):
+            from .participant_mixture import Mixture
+
+            class LearnedSwitch(torch.nn.Module):
+                def __init__(self):
+                    super().__init__()
+                    net = Mixture.load(name)
+                    self.reader = net.router
+                    self.table = net.base.emb
+
+                def forward(self, ids):
+                    return self.reader(ids, self.table(ids))
+
+            return (
+                LearnedSwitch().eval(),
+                (codes,),
+                lambda y: (y,),
+                lambda y: {"gate": y["0"].gt(0).tolist()},
+            )
+        return (
+            FrameReader.load(name),
+            (codes,),
+            tuple,
+            lambda y: {key: (v.gt(0).tolist() if key == "5" else indices(v)) for key, v in y.items()},
+        )
+    if name.startswith("role_continuity_"):
+        from .role_continuity import Continuity
+
+        scoped = Continuity.load(name)
+        cues = phrases + ["万一他不答应呢？", "“到此为止”是戏里的台词。", "这次真的收工。"]
+        return scoped.scene, (encode(cues),), tuple, all_classes
     if name == "n1_role_goal_general":
         return Scene.load(name), (encode(phrases),), tuple, all_classes
     if name.startswith("n1_quantity"):
@@ -321,7 +365,7 @@ def compare(name, device):
         model.to(dev)
         x = tuple(v.to(dev) for v in args)
         if dev.type == "privateuseone" and name.startswith(
-            ("n1_situational", "statement_source_", "n1_citation", "n1_outcome")
+            ("n1_situational", "statement_source_", "n1_citation", "n1_outcome", "n1_participant_frames")
         ):
             with DeviceOps(dev):
                 out = fmt(model(*x))
@@ -355,6 +399,8 @@ def run(
     situational="",
     citation="",
     outcomes="",
+    motives="",
+    frames="",
 ):
     import torch_directml as dml
 
@@ -380,7 +426,14 @@ def run(
         "n1_focus_dialogue",
         quantity,
         "n1_role_goal_general",
-        *(s for s in (tempo, reverie) if s),
+        *(s for s in (tempo, reverie, motives) if s),
+        *(
+            (frames, "n1_participant_frames_v3", "n1_participant_frames_footing")
+            if frames.startswith("n1_participant_frames_mix")
+            else (frames,)
+            if frames
+            else ()
+        ),
         *((claims, "n1_commitments", "n1_claims_voice") if claims else ()),
         *(s for s in (places, place_view, situational, citation) if s),
         *(("n1_evidence_role", "n1_claims_voice_place") if places or situational else ()),
@@ -415,6 +468,8 @@ if __name__ == "__main__":
     p.add_argument("--situational", default="")
     p.add_argument("--citation", default="")
     p.add_argument("--outcomes", default="")
+    p.add_argument("--motives", default="")
+    p.add_argument("--frames", default="")
     args = p.parse_args()
     if not all((args.name, args.quantity, args.tag)) or any(
         s and not s.replace("_", "").isalnum() for s in vars(args).values()

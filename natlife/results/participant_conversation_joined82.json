@@ -1,0 +1,616 @@
+{
+  "scope": "Independent browser sessions, synthetic inputs. Manual semantic review required.",
+  "scenes": {
+    "barrier": [
+      {
+        "turn": 1,
+        "input": "来演骑士吧，我扮船夫。",
+        "text": "（俯身行礼）殿下，听候您的差遣。",
+        "role": "knight",
+        "sources": [
+          1
+        ],
+        "signal": "knight",
+        "style": "knight",
+        "operation": null,
+        "floor": "pass"
+      },
+      {
+        "turn": 2,
+        "input": "你要去营救公主，但是吊桥断了，怎么过去？",
+        "text": "（抬起面甲）船夫，我得营救公主。吊桥这边没法过去，能借条船送我到对面吗？",
+        "role": "knight",
+        "sources": [
+          1,
+          2
+        ],
+        "signal": "reason",
+        "style": "role_goal",
+        "operation": {
+          "operation": "role_goal",
+          "event": "scene",
+          "phase": "blocked",
+          "role": "knight",
+          "mood": "none",
+          "action": "cross",
+          "speech": "ask",
+          "pace": "normal",
+          "obstacle": "water",
+          "sources": [
+            1,
+            2
+          ],
+          "goal_source": 2,
+          "partner_source": 1,
+          "object_source": 2,
+          "mood_source": 0,
+          "confidence": 0.9946,
+          "hypothetical": null,
+          "hypothetical_source": 0,
+          "decision_source": 0,
+          "detached": false
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 3,
+        "input": "要是我不同意搭你过河呢？",
+        "text": "（行了个礼）船夫，要是你拒绝了，我还是想营救公主。我先在吊桥附近打听一下，看看还有哪座桥能走。",
+        "role": "knight",
+        "sources": [
+          1,
+          2,
+          3
+        ],
+        "signal": "other",
+        "style": "role_goal",
+        "operation": {
+          "operation": "role_goal",
+          "event": "if_deny",
+          "phase": "blocked",
+          "role": "knight",
+          "mood": "none",
+          "action": "seek_bridge",
+          "speech": "adapt",
+          "pace": "deliberate",
+          "obstacle": "water",
+          "sources": [
+            1,
+            2,
+            3
+          ],
+          "goal_source": 2,
+          "partner_source": 1,
+          "object_source": 2,
+          "mood_source": 0,
+          "confidence": 0.999,
+          "hypothetical": "if_deny",
+          "hypothetical_source": 3,
+          "decision_source": 0,
+          "detached": false
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 4,
+        "input": "你真的被我拒绝了，接着演。",
+        "text": "（收起剑，平静地说）船夫，让我想想。营救公主这件事我还没放弃。我换个方向，去找离吊桥最近的渡口。",
+        "role": "knight",
+        "sources": [
+          1,
+          2,
+          4
+        ],
+        "signal": "role_keep",
+        "style": "role_goal",
+        "operation": {
+          "operation": "role_goal",
+          "event": "deny",
+          "phase": "declined",
+          "role": "knight",
+          "mood": "steady",
+          "action": "seek_bridge",
+          "speech": "adapt",
+          "pace": "deliberate",
+          "obstacle": "water",
+          "sources": [
+            1,
+            2,
+            4
+          ],
+          "goal_source": 2,
+          "partner_source": 1,
+          "object_source": 2,
+          "mood_source": 4,
+          "confidence": 0.9993,
+          "hypothetical": null,
+          "hypothetical_source": 0,
+          "decision_source": 4,
+          "detached": false
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 5,
+        "input": "我刚才说错了，我同意了。",
+        "text": "（长舒一口气）船夫，谢谢！这下我可以营救公主了。",
+        "role": "knight",
+        "sources": [
+          1,
+          2,
+          5
+        ],
+        "signal": "correct",
+        "style": "role_goal",
+        "operation": {
+          "operation": "role_goal",
+          "event": "grant",
+          "phase": "free",
+          "role": "knight",
+          "mood": "relief",
+          "action": "none",
+          "speech": "accept",
+          "pace": "normal",
+          "obstacle": "water",
+          "sources": [
+            1,
+            2,
+            5
+          ],
+          "goal_source": 2,
+          "partner_source": 1,
+          "object_source": 2,
+          "mood_source": 5,
+          "confidence": 0.9901,
+          "hypothetical": null,
+          "hypothetical_source": 0,
+          "decision_source": 5,
+          "detached": false
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 6,
+        "input": "不演了。",
+        "text": "好，回到正常聊天。",
+        "role": "none",
+        "sources": [
+          6
+        ],
+        "signal": "role_exit",
+        "style": "role_exit",
+        "operation": null,
+        "floor": "pass"
+      },
+      {
+        "turn": 7,
+        "input": "现在你叫啥？",
+        "text": "我是 N1，Galaxy 的实验模型。",
+        "role": "none",
+        "sources": [],
+        "signal": "identity",
+        "style": "about",
+        "operation": null,
+        "floor": "pass"
+      }
+    ],
+    "condition": [
+      {
+        "turn": 1,
+        "input": "你扮反派，我来演巡夜人。",
+        "text": "如今整座城都在我手里。你还要赌吗？",
+        "role": "villain",
+        "sources": [
+          1
+        ],
+        "signal": "villain",
+        "style": "villain",
+        "operation": null,
+        "floor": "pass"
+      },
+      {
+        "turn": 2,
+        "input": "你想掩护朋友撤离，但院门上了锁。你会怎么跟我商量？",
+        "text": "（眯起眼）巡夜人，我得掩护朋友撤离。院门这边过不去，能请你帮我开条路吗？",
+        "role": "villain",
+        "sources": [
+          1,
+          2
+        ],
+        "signal": "advice",
+        "style": "role_goal",
+        "operation": {
+          "operation": "role_goal",
+          "event": "scene",
+          "phase": "blocked",
+          "role": "villain",
+          "mood": "none",
+          "action": "open",
+          "speech": "ask",
+          "pace": "normal",
+          "obstacle": "locked",
+          "sources": [
+            1,
+            2
+          ],
+          "goal_source": 2,
+          "partner_source": 1,
+          "object_source": 2,
+          "mood_source": 0,
+          "confidence": 0.9991,
+          "hypothetical": null,
+          "hypothetical_source": 0,
+          "decision_source": 0,
+          "detached": false
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 3,
+        "input": "要是我说不行，你还有其他办法吗？",
+        "text": "（慢悠悠地鼓了两下掌）巡夜人，要是你拒绝了，我还是想掩护朋友撤离。我去院门附近看看有没有别的入口。",
+        "role": "villain",
+        "sources": [
+          1,
+          2,
+          3
+        ],
+        "signal": "advice",
+        "style": "role_goal",
+        "operation": {
+          "operation": "role_goal",
+          "event": "if_deny",
+          "phase": "blocked",
+          "role": "villain",
+          "mood": "none",
+          "action": "other_gate",
+          "speech": "adapt",
+          "pace": "deliberate",
+          "obstacle": "locked",
+          "sources": [
+            1,
+            2,
+            3
+          ],
+          "goal_source": 2,
+          "partner_source": 1,
+          "object_source": 2,
+          "mood_source": 0,
+          "confidence": 0.9986,
+          "hypothetical": "if_deny",
+          "hypothetical_source": 3,
+          "decision_source": 0,
+          "detached": false
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 4,
+        "input": "巡夜人低声说“我不演了”。这是他的台词，请续演。",
+        "text": "（嘴角微微上扬）巡夜人，就算你不同意，我也得掩护朋友撤离。院门这边行不通，我去打听别的路。",
+        "role": "villain",
+        "sources": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "signal": "role_keep",
+        "style": "role_goal",
+        "operation": {
+          "operation": "role_goal",
+          "event": "line",
+          "phase": "blocked",
+          "role": "villain",
+          "mood": "none",
+          "action": "other_gate",
+          "speech": "adapt",
+          "pace": "deliberate",
+          "obstacle": "locked",
+          "sources": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "goal_source": 2,
+          "partner_source": 1,
+          "object_source": 2,
+          "mood_source": 0,
+          "confidence": 0.9987,
+          "hypothetical": "if_deny",
+          "hypothetical_source": 3,
+          "decision_source": 0,
+          "detached": false
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 5,
+        "input": "刚刚那只是如果，我还没表态。",
+        "text": "",
+        "role": "villain",
+        "sources": [],
+        "signal": "task_fail",
+        "style": "quiet",
+        "operation": null,
+        "floor": "quiet"
+      },
+      {
+        "turn": 6,
+        "input": "就演到这里吧。",
+        "text": "好，回到正常聊天。",
+        "role": "none",
+        "sources": [
+          6
+        ],
+        "signal": "role_exit",
+        "style": "role_exit",
+        "operation": null,
+        "floor": "pass"
+      }
+    ],
+    "relay": [
+      {
+        "turn": 1,
+        "input": "齐遥请江木给晚晴带个口信：“我把备用钥匙放在楼梯口了。”",
+        "text": "听说备用钥匙在楼梯口了，这还没得到核实。",
+        "role": "none",
+        "sources": [
+          1
+        ],
+        "signal": "other",
+        "style": "place",
+        "operation": {
+          "action": "assert",
+          "status": "rumour",
+          "views": [
+            "hearsay"
+          ],
+          "known": false,
+          "conflict": false,
+          "committed": true,
+          "confidence": 0.8314650058746338
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 2,
+        "input": "这段话从谁传给谁？中途是哪个人？",
+        "text": "我没找到能确定这一点的线索。",
+        "role": "none",
+        "sources": [],
+        "signal": "other",
+        "style": "participants",
+        "operation": {
+          "operation": "participants",
+          "family": "relay",
+          "view": "missing",
+          "edit": "read",
+          "confidence": 0.999922,
+          "known": false,
+          "sources": []
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 3,
+        "input": "你刚说到江木。换到江木的角度，怎么把这个消息传给对方？",
+        "text": "这点我还没弄清楚，能再补充一下吗？",
+        "role": "none",
+        "sources": [],
+        "signal": "other",
+        "style": "participants",
+        "operation": {
+          "operation": "participants",
+          "family": "relay",
+          "view": "missing",
+          "edit": "read",
+          "confidence": 0.998061,
+          "known": false,
+          "sources": []
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 4,
+        "input": "先等一下，收口信的人其实是陈野。",
+        "text": "我还没弄明白。能具体说说吗？",
+        "role": "none",
+        "sources": [
+          4
+        ],
+        "signal": "other",
+        "style": "sad",
+        "operation": null,
+        "floor": "pass"
+      },
+      {
+        "turn": 5,
+        "input": "让江木亲自开口，会怎么转达？",
+        "text": "我没找到能确定这一点的线索。",
+        "role": "none",
+        "sources": [],
+        "signal": "other",
+        "style": "participants",
+        "operation": {
+          "operation": "participants",
+          "family": "relay",
+          "view": "missing",
+          "edit": "read",
+          "confidence": 0.99976,
+          "known": false,
+          "sources": []
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 6,
+        "input": "刚刚的‘我’是指谁？",
+        "text": "这点我还没弄清楚，能再补充一下吗？",
+        "role": "none",
+        "sources": [],
+        "signal": "other",
+        "style": "participants",
+        "operation": {
+          "operation": "participants",
+          "family": "relay",
+          "view": "missing",
+          "edit": "read",
+          "confidence": 0.999924,
+          "known": false,
+          "sources": []
+        },
+        "floor": "pass"
+      }
+    ],
+    "alias": [
+      {
+        "turn": 1,
+        "input": "你扮演雾遥，我叫洛宁。",
+        "text": "我是雾遥。你想跟我说什么？",
+        "role": "named",
+        "sources": [
+          1
+        ],
+        "signal": "named",
+        "style": "named",
+        "operation": null,
+        "floor": "pass"
+      },
+      {
+        "turn": 2,
+        "input": "你怎么称呼？",
+        "text": "你可以叫我雾遥。",
+        "role": "named",
+        "sources": [
+          1,
+          2
+        ],
+        "signal": "role_talk",
+        "style": "theatre",
+        "operation": null,
+        "floor": "pass"
+      },
+      {
+        "turn": 3,
+        "input": "让我们换个角色，你改演青禾。",
+        "text": "我叫青禾。很高兴见到你。",
+        "role": "named",
+        "sources": [
+          3
+        ],
+        "signal": "named",
+        "style": "named",
+        "operation": null,
+        "floor": "pass"
+      },
+      {
+        "turn": 4,
+        "input": "你还在吗？",
+        "text": "我还在呀，我是青禾。",
+        "role": "named",
+        "sources": [
+          3
+        ],
+        "signal": "role_keep",
+        "style": "role_keep",
+        "operation": null,
+        "floor": "pass"
+      },
+      {
+        "turn": 5,
+        "input": "好啦，到此为止，恢复平时的你。",
+        "text": "好，先演到这里。我是 N1。",
+        "role": "none",
+        "sources": [
+          5
+        ],
+        "signal": "role_exit",
+        "style": "role_exit",
+        "operation": null,
+        "floor": "pass"
+      },
+      {
+        "turn": 6,
+        "input": "我可以问你件事吗？",
+        "text": "青禾",
+        "role": "none",
+        "sources": [
+          3
+        ],
+        "signal": "companion",
+        "style": "recall",
+        "operation": null,
+        "floor": "pass"
+      }
+    ],
+    "change": [
+      {
+        "turn": 1,
+        "input": "周澜说她挺难过的，我倒是很紧张。",
+        "text": "有点紧张啊。你此刻最悬着的是什么？",
+        "role": "none",
+        "sources": [
+          1
+        ],
+        "signal": "anxious",
+        "style": "affective",
+        "operation": null,
+        "floor": "pass"
+      },
+      {
+        "turn": 2,
+        "input": "她和我的感觉分别是什么？",
+        "text": "你提到的是紧张，对方的感受是难过。",
+        "role": "none",
+        "sources": [
+          1
+        ],
+        "signal": "imagine",
+        "style": "affective",
+        "operation": null,
+        "floor": "pass"
+      },
+      {
+        "turn": 3,
+        "input": "说错了。我现在其实挺开心。",
+        "text": "真替你高兴！发生什么好事啦？",
+        "role": "none",
+        "sources": [
+          3
+        ],
+        "signal": "happy",
+        "style": "affective",
+        "operation": null,
+        "floor": "pass"
+      },
+      {
+        "turn": 4,
+        "input": "跟刚才相比，谁的心情变了？",
+        "text": "你可以把委屈说出来，哪怕只说一两句。",
+        "role": "none",
+        "sources": [
+          4
+        ],
+        "signal": "sad",
+        "style": "sad",
+        "operation": null,
+        "floor": "pass"
+      },
+      {
+        "turn": 5,
+        "input": "只说说周澜的感受。",
+        "text": "嗯，我在听。你想从哪儿聊起？",
+        "role": "none",
+        "sources": [
+          5
+        ],
+        "signal": "other",
+        "style": "other",
+        "operation": null,
+        "floor": "pass"
+      }
+    ]
+  }
+}

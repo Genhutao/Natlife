@@ -104,6 +104,27 @@ def test_unknown_and_duplicate_roles_are_not_stored(frames):
         assert not state.entries and read is None
 
 
+def test_parallel_observation_carries_speech_without_editing_prior_message(frames, monkeypatch):
+    import natlife.participant_frame as frame_model
+
+    inputs = {
+        "drop": record("甲", "乙", "丙"),
+        "a": record("甲", "乙", "丙", "甲的留言"),
+        "edit": record(c="丁", edit="patch"),
+        "ask": record(edit="read", act="quote"),
+        "uncertain": replace(record("甲", "乙", "丙", "另一条留言"), anchor=0.06),
+    }
+    monkeypatch.setattr(frame_model, "parse", lambda net, texts: [inputs[x] for x in texts])
+    assert frames.alongside(None, "drop", 1, 500) == (None, None)
+    state, read = frames.alongside(None, "a", 1, 500)
+    assert read["sources"] == [1] and "甲的留言" not in str(read)
+    for key in ("drop", "edit", "ask", "uncertain"):
+        after, projection = frames.alongside(state, key, 2, 500)
+        assert after is state and projection is None
+    _, spoken = frames.apply(state, record(edit="read", act="forward"), 3, 500)
+    assert spoken.sources == (1,) and spoken.text == "丙/甲/甲的留言"
+
+
 def test_bounded_without_focus(frames):
     state = None
     for i in range(MAX_EVENTS + 4):

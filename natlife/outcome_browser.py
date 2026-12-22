@@ -34,12 +34,19 @@ class Visit(Session):
             self.wait(lambda row: row["type"] == "auto" and not row["auto"], n)
         return e
 
+    def counts(self, result):
+        count = result["outcomes"]["parameters"]
+        concepts = result["profile"]["growth"]["parameters"]
+        assert self.page.locator("#weightCount").text_content() == f"{count + concepts} 个"
+        assert self.page.locator("#conceptCount").text_content() == f"{concepts} 个"
+
     def reconnect(self):
         n = len(self.events)
         self.page.reload()
         result = self.connected(n)
         assert result["profile"]["handle"] == self.created
         assert not self.page.locator("article.bubble").count()
+        self.counts(result)
         return result["outcomes"]
 
     def remove(self):
@@ -64,6 +71,7 @@ class Visit(Session):
         assert e.get("style") == "outcome", (q, e["text"], e.get("operation"))
         assert e["profile"]["enabled"] and not (e.get("journal") or {}).get("enabled")
         assert e["outcomes"]["parameters"] > 0
+        self.counts(e)
         return e
 
 

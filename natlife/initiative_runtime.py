@@ -270,8 +270,12 @@ class InitiatedConversation(Conversation):
             trials = getattr(self.system, "outcomes", None)
             if reading is None and trials is not None:
                 reading = trials.step(
-                    getattr(self, "outcome_state", None), text, self.turn + 1, now,
-                    variant=phrasing, without=without,
+                    getattr(self, "outcome_state", None),
+                    text,
+                    self.turn + 1,
+                    now,
+                    variant=phrasing,
+                    without=without,
                 )
                 if reading is not None:
                     style = "outcome"
@@ -305,6 +309,17 @@ class InitiatedConversation(Conversation):
             result = self._operate(
                 day, message, style, reading.report(), reading.sources, ablate, variant
             )
+            if (
+                style in ("place", "claim")
+                and frames is not None
+                and reading.committed
+                and any(v in ("hearsay", "attributed", "belief") for v in reading.views)
+            ):
+                # Both experts describe this one event. Only the selected one
+                # speaks. The second stores participant roles, not world facts.
+                trace, also = frames.alongside(trace, text, self.turn, now, without=without)
+                if also is not None:
+                    result["participant_observation"] = also
             if style == "outcome":
                 self.outcome_state = reading.state
             if style == "place":
@@ -522,6 +537,29 @@ class InitiatedConversation(Conversation):
                 # A question may read a pre-existing cast address. If a different
                 # expert interpreted it as a gift/name assignment, don't write it.
                 reading = name_override = binding = view = signal = None
+            # A line spoken in a scene can mention leaving without ending
+            # the scene. Let a valid, recent scene distinguish the two. A
+            # new cast, recall, exact copy, correction and the floor still win.
+            continuity = getattr(getattr(self.system, "motives", None), "signal", None)
+            if (
+                continuity
+                and self.motive_state is not None
+                and text
+                and ablate != "focus"
+                and self.active_role != "none"
+                and not querying
+                and not seeking
+                and memory_event != "retract"
+                and signal not in ROLES[1:]
+                and not getattr(self.tape, "mode", None)
+                and (change is None or change.form not in ("casting", "repeat"))
+            ):
+                scope = continuity(
+                    self.motive_state, text, self.turn + 1, day.toordinal(), self.active_role
+                )
+                if scope in ("role_keep", "role_exit"):
+                    signal = scope
+                    reading = name_override = binding = view = role_confidence = change = None
             # Yielding the floor affects speech, but a change of role still updates
             # the session. Otherwise a quiet exit can leave an old alias active.
             if floor_takes_turn and (
@@ -714,7 +752,7 @@ class InitiatedConversation(Conversation):
         scene_reply = None
         motives = getattr(self.system, "motives", None)
         if text is not None and motives is not None:
-            self.motive_state, scene_reply = motives.step(
+            candidate, scene_reply = motives.step(
                 None if ablate == "focus" else self.motive_state,
                 text,
                 self.turn,
@@ -722,7 +760,13 @@ class InitiatedConversation(Conversation):
                 output["role"],
             )
             if self.floor_action not in ("pass", "single") or memory_event == "retract":
+                # Yielding the floor is not agreement, refusal or a move in
+                # the scene. Honour genuine changes of cast, including exits.
+                if output["role"] != self.active_role:
+                    self.motive_state = candidate
                 scene_reply = None
+            else:
+                self.motive_state = candidate
         return self.express(
             output,
             act,

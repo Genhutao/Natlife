@@ -54,6 +54,8 @@ def train(name, steps, seed, base, size, rate, curriculum="base"):
     generate = sample
     if curriculum == "compose":
         from .participant_frame_compose import sample as generate
+    if curriculum == "footing":
+        from .participant_frame_footing import sample as generate
     if curriculum == "vary":
         from .participant_frame_vary import sample as generate
     if (
@@ -64,7 +66,7 @@ def train(name, steps, seed, base, size, rate, curriculum="base"):
         raise ValueError(name)
     if (ROOT / "adapters" / (name + ".pt")).exists():
         raise FileExistsError(name)
-    torch.set_num_threads(2)
+    torch.set_num_threads(1 if curriculum == "footing" else 2)
     torch.set_num_interop_threads(1)
     r = Random(seed)
     torch.manual_seed(seed)
@@ -126,5 +128,5 @@ if __name__ == "__main__":
     ap.add_argument("--base", default="")
     ap.add_argument("--size", default=40, type=int)
     ap.add_argument("--rate", default=0.0017, type=float)
-    ap.add_argument("--curriculum", choices=("base", "vary", "compose"), default="base")
+    ap.add_argument("--curriculum", choices=("base", "vary", "compose", "footing"), default="base")
     train(**vars(ap.parse_args()))

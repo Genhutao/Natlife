@@ -95,6 +95,26 @@ def test_same_day_conflict_and_contradiction(net, graph):
         Experience.unpack(amended.packed(), 3, 6)
 
 
+def test_open_request_preserves_conflict_after_reloading(net, graph):
+    ready = practice(net, graph)
+    free = Event("recommend", "time", "none", "读书")
+    amended, _, _ = observe(net, graph, ready, event(reward="bad"), 7, 3)
+    loaded = Experience.unpack(amended.packed(), 3, 7)
+    for m in (amended, loaded):
+        vote = decide(net, graph, m, free, 8, 3)
+        assert vote.status == "conflict" and not vote.word
+        assert vote.sources() == tuple(range(1, 8))
+        assert vote.sources() == decide(net, graph, m, query(), 8, 3).sources()
+    # A dispute about an incidental alternative cannot override the two
+    # established choices, and does not retroactively affect the original.
+    first, _, _ = observe(net, graph, ready, event(method="跟读"), 7, 3)
+    clash, _, _ = observe(net, graph, first, event(method="跟读", reward="bad"), 8, 3)
+    vote = decide(net, graph, clash, free, 9, 3)
+    assert vote.status == "recommend" and vote.word == "出声读"
+    assert vote.sources() == tuple(range(1, 7))
+    assert all(not row.contested for row in ready.rows)
+
+
 def test_feedback_focus_and_serialization(net, graph):
     m = practice(net, graph)
     p = Proposal(address("读书"), address("出声读"), 1, 4, 7, (1, 2, 3, 4, 5, 6))

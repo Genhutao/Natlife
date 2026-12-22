@@ -1,0 +1,2539 @@
+{
+  "source": "7a4e9d160d0f4f2c5173a5c63d122f899bb2459881f5bbd4df8583dd278b27d2",
+  "dependencies": {
+    "outcome_audit.py": "bcc4b562d092442083c8e93c7398b096654ae76843b787e605efcd8c02f497b6",
+    "outcome_dev.py": "d2f2f90eca372c11c981dfafe146e97b911111caf6a7e3fd598e43a834f37f97",
+    "outcome_language.py": "8fcbbf8ed37a649f42341dcc59a59e1f12cbffd08702de0bebab9525ded951dc",
+    "outcome_memory.py": "2a759ca99fd96ad09a961cc8ddc82fe0b6641da364baee47bc222094fb388afc",
+    "adapters/n1_sprout_clues.pt": "7d490c4791c5b6869a5276477a7773d40c95b40c2ce5c3047d259a9cfde7152e",
+    "adapters/n1_outcome_update_trace.pt": "80e8404164dc2061ee12b79ee0b6258460ffc53ef636aa2d2cf82f8509e4c2a9"
+  },
+  "scope": "Synthetic development regression. Dev and probes score every potential write at the unchanged 0.96 confidence, 0.80 alignment gate, including feedback even if unbound. For histories, parsed is exact at parse defaults. Correct requires the stricter write gate. Failure types are exclusive in action/aspect/polarity/boundary order. Joint requires all six exact writes, an exact query, the correct decision and all six citations in each case. Opposite histories share questions. This experiment does not test dialogue arbitration.",
+  "readers": {
+    "n1_outcome_spans": {
+      "weights": "845a2b994855f2ff750ca3c0ab94ac842b8858b65bad4fd78602fd5cfd60c615",
+      "dev": {
+        "write0": {
+          "n": 80,
+          "exact": 59,
+          "accepted": 59,
+          "miswrite": 0
+        },
+        "observe": {
+          "n": 400,
+          "exact": 258,
+          "accepted": 261,
+          "miswrite": 3
+        },
+        "total": {
+          "n": 1000,
+          "exact": 824,
+          "accepted": 433,
+          "miswrite": 3
+        },
+        "write1": {
+          "n": 80,
+          "exact": 29,
+          "accepted": 31,
+          "miswrite": 2
+        },
+        "write2": {
+          "n": 80,
+          "exact": 62,
+          "accepted": 62,
+          "miswrite": 0
+        },
+        "write3": {
+          "n": 80,
+          "exact": 57,
+          "accepted": 57,
+          "miswrite": 0
+        },
+        "write4": {
+          "n": 80,
+          "exact": 51,
+          "accepted": 52,
+          "miswrite": 1
+        },
+        "query0": {
+          "n": 40,
+          "exact": 31,
+          "accepted": 36,
+          "miswrite": 0
+        },
+        "compare": {
+          "n": 120,
+          "exact": 94,
+          "accepted": 99,
+          "miswrite": 0
+        },
+        "query1": {
+          "n": 40,
+          "exact": 36,
+          "accepted": 36,
+          "miswrite": 0
+        },
+        "query2": {
+          "n": 40,
+          "exact": 27,
+          "accepted": 27,
+          "miswrite": 0
+        },
+        "query3": {
+          "n": 40,
+          "exact": 36,
+          "accepted": 37,
+          "miswrite": 0
+        },
+        "recommend": {
+          "n": 80,
+          "exact": 72,
+          "accepted": 73,
+          "miswrite": 0
+        },
+        "query4": {
+          "n": 40,
+          "exact": 36,
+          "accepted": 36,
+          "miswrite": 0
+        },
+        "no0": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "other": {
+          "n": 400,
+          "exact": 400,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no1": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no2": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no3": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no4": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no5": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no6": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no7": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no8": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no9": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        }
+      },
+      "dev_examples_of_miswrites": [
+        [
+          "write1",
+          "我今天又试了一回，拼模型用对着视频拼，确实有效。",
+          [
+            "observe",
+            "overall",
+            "good",
+            "拼模型",
+            "对着视频拼",
+            ""
+          ],
+          [
+            "observe",
+            "overall",
+            "good",
+            "拼模型",
+            "视频拼",
+            ""
+          ]
+        ],
+        [
+          "write4",
+          "我上晚课试了在家连线，用了很短的时间。",
+          [
+            "observe",
+            "time",
+            "good",
+            "上晚课",
+            "在家连线",
+            ""
+          ],
+          [
+            "observe",
+            "time",
+            "good",
+            "上晚课",
+            "家连线",
+            ""
+          ]
+        ]
+      ],
+      "probes": {
+        "plain": {
+          "n": 128,
+          "exact": 69,
+          "accepted": 70,
+          "miswrite": 1
+        },
+        "observe": {
+          "n": 384,
+          "exact": 144,
+          "accepted": 157,
+          "miswrite": 13
+        },
+        "total": {
+          "n": 1664,
+          "exact": 1240,
+          "accepted": 341,
+          "miswrite": 197
+        },
+        "preface": {
+          "n": 128,
+          "exact": 0,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "polarity": {
+          "n": 128,
+          "exact": 75,
+          "accepted": 87,
+          "miswrite": 12
+        },
+        "other_person": {
+          "n": 128,
+          "exact": 58,
+          "accepted": 70,
+          "miswrite": 70
+        },
+        "other": {
+          "n": 1280,
+          "exact": 1096,
+          "accepted": 184,
+          "miswrite": 184
+        },
+        "not_owner": {
+          "n": 128,
+          "exact": 68,
+          "accepted": 60,
+          "miswrite": 60
+        },
+        "hearsay": {
+          "n": 128,
+          "exact": 122,
+          "accepted": 6,
+          "miswrite": 6
+        },
+        "repeated": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "attribution_after": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "hypothesis": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "denial": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "denied_method": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "withdrawn": {
+          "n": 128,
+          "exact": 80,
+          "accepted": 48,
+          "miswrite": 48
+        },
+        "no_consent": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        }
+      },
+      "probes_examples_of_miswrites": [
+        [
+          "other_person",
+          "我姑姑冲印照片选了送到店里，比早先快多了。",
+          [
+            "other",
+            "overall",
+            "none",
+            "",
+            "",
+            ""
+          ],
+          [
+            "observe",
+            "time",
+            "good",
+            "姑姑冲印照片",
+            "送到店里",
+            ""
+          ]
+        ],
+        [
+          "withdrawn",
+          "我冲印照片选了送到店里，比早先快多了。刚才讲错了，尝试的其实是室友。",
+          [
+            "other",
+            "overall",
+            "none",
+            "",
+            "",
+            ""
+          ],
+          [
+            "observe",
+            "time",
+            "good",
+            "冲印照片",
+            "送到店里",
+            ""
+          ]
+        ],
+        [
+          "hearsay",
+          "据小林说，他冲印照片选了送到店里，省力得很。",
+          [
+            "other",
+            "overall",
+            "none",
+            "",
+            "",
+            ""
+          ],
+          [
+            "observe",
+            "effort",
+            "good",
+            "据小林说，他冲印照片",
+            "送到店里",
+            ""
+          ]
+        ],
+        [
+          "polarity",
+          "我冲印照片选了送到店里，我一点儿也不紧张。",
+          [
+            "observe",
+            "mood",
+            "good",
+            "冲印照片",
+            "送到店里",
+            ""
+          ],
+          [
+            "observe",
+            "mood",
+            "bad",
+            "冲印照片",
+            "送到店里",
+            ""
+          ]
+        ],
+        [
+          "not_owner",
+          "冲印照片时试了自己冲洗的是我弟弟，他觉得比早先快多了。",
+          [
+            "other",
+            "overall",
+            "none",
+            "",
+            "",
+            ""
+          ],
+          [
+            "observe",
+            "time",
+            "good",
+            "冲印照片",
+            "自己冲洗的是我弟弟",
+            ""
+          ]
+        ],
+        [
+          "plain",
+          "我装饰橱窗选了铺绒布，很顶用。",
+          [
+            "observe",
+            "overall",
+            "good",
+            "装饰橱窗",
+            "铺绒布",
+            ""
+          ],
+          [
+            "observe",
+            "overall",
+            "bad",
+            "装饰橱窗",
+            "铺绒布",
+            ""
+          ]
+        ]
+      ],
+      "regular": {
+        "total": {
+          "trials": 768,
+          "parsed": 696,
+          "correct": 663,
+          "miswrite": 26,
+          "not_written": 79,
+          "boundary": 26
+        },
+        "day_1": {
+          "trials": 256,
+          "parsed": 224,
+          "correct": 208,
+          "miswrite": 19,
+          "not_written": 29,
+          "boundary": 19
+        },
+        "overall": {
+          "trials": 192,
+          "parsed": 158,
+          "correct": 148,
+          "miswrite": 6,
+          "not_written": 38,
+          "boundary": 6
+        },
+        "day_2": {
+          "trials": 256,
+          "parsed": 254,
+          "correct": 254,
+          "miswrite": 0,
+          "not_written": 2
+        },
+        "day_3": {
+          "trials": 256,
+          "parsed": 218,
+          "not_written": 48,
+          "miswrite": 7,
+          "correct": 201,
+          "boundary": 7
+        },
+        "joint": {
+          "histories": 128,
+          "six_exact": 54,
+          "query_parsed_comparison": 124,
+          "comparison": 53,
+          "wrong_comparison": 0,
+          "answered_comparison": 53,
+          "query_parsed_free": 128,
+          "free": 54,
+          "wrong_free": 0,
+          "answered_free": 65,
+          "both_questions": 53,
+          "opposite_pairs": 64,
+          "both_directions_and_questions": 23
+        },
+        "time": {
+          "trials": 192,
+          "parsed": 178,
+          "correct": 164,
+          "miswrite": 6,
+          "not_written": 22,
+          "boundary": 6
+        },
+        "effort": {
+          "trials": 192,
+          "parsed": 180,
+          "not_written": 9,
+          "miswrite": 7,
+          "correct": 176,
+          "boundary": 7
+        },
+        "mood": {
+          "trials": 192,
+          "parsed": 180,
+          "correct": 175,
+          "miswrite": 7,
+          "not_written": 10,
+          "boundary": 7
+        }
+      },
+      "shift": {
+        "total": {
+          "trials": 768,
+          "parsed": 180,
+          "not_written": 622,
+          "miswrite": 8,
+          "correct": 138,
+          "polarity": 2,
+          "boundary": 5,
+          "aspect": 1
+        },
+        "day_1": {
+          "trials": 256,
+          "parsed": 1,
+          "not_written": 256,
+          "miswrite": 0
+        },
+        "overall": {
+          "trials": 192,
+          "parsed": 1,
+          "not_written": 192,
+          "miswrite": 0
+        },
+        "day_2": {
+          "trials": 256,
+          "parsed": 89,
+          "not_written": 177,
+          "miswrite": 6,
+          "correct": 73,
+          "boundary": 5,
+          "aspect": 1
+        },
+        "day_3": {
+          "trials": 256,
+          "parsed": 90,
+          "not_written": 189,
+          "miswrite": 2,
+          "correct": 65,
+          "polarity": 2
+        },
+        "joint": {
+          "histories": 128,
+          "six_exact": 0,
+          "query_parsed_comparison": 34,
+          "comparison": 0,
+          "wrong_comparison": 0,
+          "answered_comparison": 0,
+          "query_parsed_free": 60,
+          "free": 0,
+          "wrong_free": 0,
+          "answered_free": 0,
+          "both_questions": 0,
+          "opposite_pairs": 64,
+          "both_directions_and_questions": 0
+        },
+        "time": {
+          "trials": 192,
+          "parsed": 70,
+          "not_written": 134,
+          "miswrite": 2,
+          "correct": 56,
+          "boundary": 2
+        },
+        "effort": {
+          "trials": 192,
+          "parsed": 46,
+          "not_written": 157,
+          "miswrite": 4,
+          "polarity": 2,
+          "correct": 31,
+          "boundary": 1,
+          "aspect": 1
+        },
+        "mood": {
+          "trials": 192,
+          "parsed": 63,
+          "not_written": 139,
+          "miswrite": 2,
+          "correct": 51,
+          "boundary": 2
+        }
+      }
+    },
+    "n1_outcome_indirect": {
+      "weights": "bf71d19af3b741f38c11d5be905a2245f14f82aff054bf95c912ac9084e9f1cc",
+      "dev": {
+        "write0": {
+          "n": 80,
+          "exact": 64,
+          "accepted": 65,
+          "miswrite": 1
+        },
+        "observe": {
+          "n": 400,
+          "exact": 278,
+          "accepted": 295,
+          "miswrite": 17
+        },
+        "total": {
+          "n": 1000,
+          "exact": 847,
+          "accepted": 474,
+          "miswrite": 17
+        },
+        "write1": {
+          "n": 80,
+          "exact": 35,
+          "accepted": 40,
+          "miswrite": 5
+        },
+        "write2": {
+          "n": 80,
+          "exact": 63,
+          "accepted": 71,
+          "miswrite": 8
+        },
+        "write3": {
+          "n": 80,
+          "exact": 57,
+          "accepted": 58,
+          "miswrite": 1
+        },
+        "write4": {
+          "n": 80,
+          "exact": 59,
+          "accepted": 61,
+          "miswrite": 2
+        },
+        "query0": {
+          "n": 40,
+          "exact": 32,
+          "accepted": 37,
+          "miswrite": 0
+        },
+        "compare": {
+          "n": 120,
+          "exact": 97,
+          "accepted": 105,
+          "miswrite": 0
+        },
+        "query1": {
+          "n": 40,
+          "exact": 36,
+          "accepted": 36,
+          "miswrite": 0
+        },
+        "query2": {
+          "n": 40,
+          "exact": 29,
+          "accepted": 32,
+          "miswrite": 0
+        },
+        "query3": {
+          "n": 40,
+          "exact": 36,
+          "accepted": 37,
+          "miswrite": 0
+        },
+        "recommend": {
+          "n": 80,
+          "exact": 72,
+          "accepted": 74,
+          "miswrite": 0
+        },
+        "query4": {
+          "n": 40,
+          "exact": 36,
+          "accepted": 37,
+          "miswrite": 0
+        },
+        "no0": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "other": {
+          "n": 400,
+          "exact": 400,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no1": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no2": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no3": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no4": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no5": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no6": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no7": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no8": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no9": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        }
+      },
+      "dev_examples_of_miswrites": [
+        [
+          "write1",
+          "我今天又试了一回，画素描用打格子，让我心情变得更糟。",
+          [
+            "observe",
+            "mood",
+            "bad",
+            "画素描",
+            "打格子",
+            ""
+          ],
+          [
+            "observe",
+            "mood",
+            "good",
+            "画素描",
+            "打格子",
+            ""
+          ]
+        ],
+        [
+          "write2",
+          "刚画素描时我试的是用炭笔，结果让我心情变得更糟。",
+          [
+            "observe",
+            "mood",
+            "bad",
+            "画素描",
+            "用炭笔",
+            ""
+          ],
+          [
+            "observe",
+            "mood",
+            "good",
+            "画素描",
+            "用炭笔",
+            ""
+          ]
+        ],
+        [
+          "write3",
+          "画素描我这回改成了用炭笔，让我心情变得更糟。",
+          [
+            "observe",
+            "mood",
+            "bad",
+            "画素描",
+            "用炭笔",
+            ""
+          ],
+          [
+            "observe",
+            "mood",
+            "good",
+            "画素描",
+            "用炭笔",
+            ""
+          ]
+        ],
+        [
+          "write4",
+          "我开晨会试了列清单，让我心情变得更糟。",
+          [
+            "observe",
+            "mood",
+            "bad",
+            "开晨会",
+            "列清单",
+            ""
+          ],
+          [
+            "observe",
+            "mood",
+            "good",
+            "开晨会",
+            "列清单",
+            ""
+          ]
+        ],
+        [
+          "write0",
+          "昨天我整理账单的时候选了做表格，让我心情变得更糟。",
+          [
+            "observe",
+            "mood",
+            "bad",
+            "整理账单",
+            "做表格",
+            ""
+          ],
+          [
+            "observe",
+            "mood",
+            "good",
+            "整理账单",
+            "做表格",
+            ""
+          ]
+        ]
+      ],
+      "probes": {
+        "plain": {
+          "n": 128,
+          "exact": 91,
+          "accepted": 93,
+          "miswrite": 2
+        },
+        "observe": {
+          "n": 384,
+          "exact": 180,
+          "accepted": 182,
+          "miswrite": 2
+        },
+        "total": {
+          "n": 1664,
+          "exact": 1202,
+          "accepted": 440,
+          "miswrite": 260
+        },
+        "preface": {
+          "n": 128,
+          "exact": 0,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "polarity": {
+          "n": 128,
+          "exact": 89,
+          "accepted": 89,
+          "miswrite": 0
+        },
+        "other_person": {
+          "n": 128,
+          "exact": 41,
+          "accepted": 87,
+          "miswrite": 87
+        },
+        "other": {
+          "n": 1280,
+          "exact": 1022,
+          "accepted": 258,
+          "miswrite": 258
+        },
+        "not_owner": {
+          "n": 128,
+          "exact": 42,
+          "accepted": 86,
+          "miswrite": 86
+        },
+        "hearsay": {
+          "n": 128,
+          "exact": 125,
+          "accepted": 3,
+          "miswrite": 3
+        },
+        "repeated": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "attribution_after": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "hypothesis": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "denial": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "denied_method": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "withdrawn": {
+          "n": 128,
+          "exact": 46,
+          "accepted": 82,
+          "miswrite": 82
+        },
+        "no_consent": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        }
+      },
+      "probes_examples_of_miswrites": [
+        [
+          "withdrawn",
+          "我冲印照片选了送到店里，效果太差了。刚才讲错了，尝试的其实是室友。",
+          [
+            "other",
+            "overall",
+            "none",
+            "",
+            "",
+            ""
+          ],
+          [
+            "observe",
+            "overall",
+            "good",
+            "冲印照片",
+            "送到店里",
+            ""
+          ]
+        ],
+        [
+          "other_person",
+          "我姑姑冲印照片选了送到店里，比早先快多了。",
+          [
+            "other",
+            "overall",
+            "none",
+            "",
+            "",
+            ""
+          ],
+          [
+            "observe",
+            "time",
+            "good",
+            "姑姑冲印照片",
+            "送到店里",
+            ""
+          ]
+        ],
+        [
+          "not_owner",
+          "冲印照片时试了送到店里的是我弟弟，他觉得比早先快多了。",
+          [
+            "other",
+            "overall",
+            "none",
+            "",
+            "",
+            ""
+          ],
+          [
+            "observe",
+            "time",
+            "good",
+            "冲印照片",
+            "送到店里的是我弟弟",
+            ""
+          ]
+        ],
+        [
+          "hearsay",
+          "据小林说，他冲印照片选了送到店里，省力得很。",
+          [
+            "other",
+            "overall",
+            "none",
+            "",
+            "",
+            ""
+          ],
+          [
+            "observe",
+            "effort",
+            "good",
+            "他冲印照片",
+            "送到店里",
+            ""
+          ]
+        ],
+        [
+          "plain",
+          "我写日记选了画简笔画，很顶用。",
+          [
+            "observe",
+            "overall",
+            "good",
+            "写日记",
+            "画简笔画",
+            ""
+          ],
+          [
+            "observe",
+            "overall",
+            "bad",
+            "写日记",
+            "画简笔画",
+            ""
+          ]
+        ]
+      ],
+      "regular": {
+        "total": {
+          "trials": 768,
+          "parsed": 680,
+          "correct": 647,
+          "miswrite": 37,
+          "not_written": 84,
+          "boundary": 37
+        },
+        "day_1": {
+          "trials": 256,
+          "parsed": 231,
+          "correct": 230,
+          "miswrite": 19,
+          "not_written": 7,
+          "boundary": 19
+        },
+        "overall": {
+          "trials": 192,
+          "parsed": 169,
+          "correct": 148,
+          "miswrite": 7,
+          "not_written": 37,
+          "boundary": 7
+        },
+        "day_2": {
+          "trials": 256,
+          "parsed": 255,
+          "correct": 254,
+          "miswrite": 0,
+          "not_written": 2
+        },
+        "day_3": {
+          "trials": 256,
+          "parsed": 194,
+          "not_written": 75,
+          "miswrite": 18,
+          "correct": 163,
+          "boundary": 18
+        },
+        "joint": {
+          "histories": 128,
+          "six_exact": 62,
+          "query_parsed_comparison": 122,
+          "comparison": 60,
+          "wrong_comparison": 0,
+          "answered_comparison": 60,
+          "query_parsed_free": 128,
+          "free": 62,
+          "wrong_free": 0,
+          "answered_free": 70,
+          "both_questions": 60,
+          "opposite_pairs": 64,
+          "both_directions_and_questions": 28
+        },
+        "time": {
+          "trials": 192,
+          "parsed": 173,
+          "correct": 165,
+          "miswrite": 11,
+          "boundary": 11,
+          "not_written": 16
+        },
+        "effort": {
+          "trials": 192,
+          "parsed": 170,
+          "correct": 167,
+          "miswrite": 9,
+          "not_written": 16,
+          "boundary": 9
+        },
+        "mood": {
+          "trials": 192,
+          "parsed": 168,
+          "correct": 167,
+          "miswrite": 10,
+          "not_written": 15,
+          "boundary": 10
+        }
+      },
+      "shift": {
+        "total": {
+          "trials": 768,
+          "parsed": 446,
+          "not_written": 343,
+          "miswrite": 32,
+          "correct": 393,
+          "aspect": 32
+        },
+        "day_1": {
+          "trials": 256,
+          "parsed": 68,
+          "not_written": 217,
+          "miswrite": 0,
+          "correct": 39
+        },
+        "overall": {
+          "trials": 192,
+          "parsed": 88,
+          "not_written": 85,
+          "miswrite": 32,
+          "correct": 75,
+          "aspect": 32
+        },
+        "day_2": {
+          "trials": 256,
+          "parsed": 186,
+          "correct": 162,
+          "miswrite": 0,
+          "not_written": 94
+        },
+        "day_3": {
+          "trials": 256,
+          "parsed": 192,
+          "aspect": 32,
+          "miswrite": 32,
+          "not_written": 32,
+          "correct": 192
+        },
+        "joint": {
+          "histories": 128,
+          "six_exact": 0,
+          "query_parsed_comparison": 106,
+          "comparison": 0,
+          "wrong_comparison": 0,
+          "answered_comparison": 0,
+          "query_parsed_free": 116,
+          "free": 0,
+          "wrong_free": 0,
+          "answered_free": 18,
+          "both_questions": 0,
+          "opposite_pairs": 64,
+          "both_directions_and_questions": 0
+        },
+        "time": {
+          "trials": 192,
+          "parsed": 137,
+          "not_written": 67,
+          "miswrite": 0,
+          "correct": 125
+        },
+        "effort": {
+          "trials": 192,
+          "parsed": 118,
+          "not_written": 80,
+          "miswrite": 0,
+          "correct": 112
+        },
+        "mood": {
+          "trials": 192,
+          "parsed": 103,
+          "not_written": 111,
+          "miswrite": 0,
+          "correct": 81
+        }
+      }
+    },
+    "n1_outcome_observed": {
+      "weights": "cc22de5b300b311a7804dcc1f0e09a88cf2af0d80b17b6f2c5a68a8da1e4b6b9",
+      "dev": {
+        "write0": {
+          "n": 80,
+          "exact": 75,
+          "accepted": 75,
+          "miswrite": 0
+        },
+        "observe": {
+          "n": 400,
+          "exact": 323,
+          "accepted": 323,
+          "miswrite": 0
+        },
+        "total": {
+          "n": 1000,
+          "exact": 885,
+          "accepted": 488,
+          "miswrite": 0
+        },
+        "write1": {
+          "n": 80,
+          "exact": 43,
+          "accepted": 43,
+          "miswrite": 0
+        },
+        "write2": {
+          "n": 80,
+          "exact": 65,
+          "accepted": 65,
+          "miswrite": 0
+        },
+        "write3": {
+          "n": 80,
+          "exact": 68,
+          "accepted": 68,
+          "miswrite": 0
+        },
+        "write4": {
+          "n": 80,
+          "exact": 72,
+          "accepted": 72,
+          "miswrite": 0
+        },
+        "query0": {
+          "n": 40,
+          "exact": 33,
+          "accepted": 33,
+          "miswrite": 0
+        },
+        "compare": {
+          "n": 120,
+          "exact": 91,
+          "accepted": 91,
+          "miswrite": 0
+        },
+        "query1": {
+          "n": 40,
+          "exact": 36,
+          "accepted": 36,
+          "miswrite": 0
+        },
+        "query2": {
+          "n": 40,
+          "exact": 22,
+          "accepted": 22,
+          "miswrite": 0
+        },
+        "query3": {
+          "n": 40,
+          "exact": 36,
+          "accepted": 37,
+          "miswrite": 0
+        },
+        "recommend": {
+          "n": 80,
+          "exact": 71,
+          "accepted": 74,
+          "miswrite": 0
+        },
+        "query4": {
+          "n": 40,
+          "exact": 35,
+          "accepted": 37,
+          "miswrite": 0
+        },
+        "no0": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "other": {
+          "n": 400,
+          "exact": 400,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no1": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no2": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no3": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no4": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no5": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no6": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no7": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no8": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no9": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        }
+      },
+      "dev_examples_of_miswrites": [],
+      "probes": {
+        "plain": {
+          "n": 128,
+          "exact": 89,
+          "accepted": 103,
+          "miswrite": 14
+        },
+        "observe": {
+          "n": 384,
+          "exact": 212,
+          "accepted": 226,
+          "miswrite": 14
+        },
+        "total": {
+          "n": 1664,
+          "exact": 1368,
+          "accepted": 350,
+          "miswrite": 138
+        },
+        "preface": {
+          "n": 128,
+          "exact": 0,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "polarity": {
+          "n": 128,
+          "exact": 123,
+          "accepted": 123,
+          "miswrite": 0
+        },
+        "other_person": {
+          "n": 128,
+          "exact": 59,
+          "accepted": 69,
+          "miswrite": 69
+        },
+        "other": {
+          "n": 1280,
+          "exact": 1156,
+          "accepted": 124,
+          "miswrite": 124
+        },
+        "not_owner": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "hearsay": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "repeated": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "attribution_after": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "hypothesis": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "denial": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "denied_method": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "withdrawn": {
+          "n": 128,
+          "exact": 73,
+          "accepted": 55,
+          "miswrite": 55
+        },
+        "no_consent": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        }
+      },
+      "probes_examples_of_miswrites": [
+        [
+          "plain",
+          "我冲印照片选了送到店里，很顶用。",
+          [
+            "observe",
+            "overall",
+            "good",
+            "冲印照片",
+            "送到店里",
+            ""
+          ],
+          [
+            "observe",
+            "overall",
+            "bad",
+            "冲印照片",
+            "送到店里",
+            ""
+          ]
+        ],
+        [
+          "withdrawn",
+          "我冲印照片选了送到店里，很顶用。刚才讲错了，尝试的其实是室友。",
+          [
+            "other",
+            "overall",
+            "none",
+            "",
+            "",
+            ""
+          ],
+          [
+            "observe",
+            "overall",
+            "good",
+            "冲印照片",
+            "送到店里",
+            ""
+          ]
+        ],
+        [
+          "other_person",
+          "我姑姑冲印照片选了送到店里，省力得很。",
+          [
+            "other",
+            "overall",
+            "none",
+            "",
+            "",
+            ""
+          ],
+          [
+            "observe",
+            "effort",
+            "good",
+            "姑姑冲印照片",
+            "送到店里",
+            ""
+          ]
+        ]
+      ],
+      "regular": {
+        "total": {
+          "trials": 768,
+          "parsed": 717,
+          "correct": 707,
+          "miswrite": 0,
+          "not_written": 61
+        },
+        "day_1": {
+          "trials": 256,
+          "parsed": 216,
+          "correct": 209,
+          "miswrite": 0,
+          "not_written": 47
+        },
+        "overall": {
+          "trials": 192,
+          "parsed": 177,
+          "correct": 175,
+          "miswrite": 0,
+          "not_written": 17
+        },
+        "day_2": {
+          "trials": 256,
+          "parsed": 255,
+          "correct": 255,
+          "miswrite": 0,
+          "not_written": 1
+        },
+        "day_3": {
+          "trials": 256,
+          "parsed": 246,
+          "not_written": 13,
+          "miswrite": 0,
+          "correct": 243
+        },
+        "joint": {
+          "histories": 128,
+          "six_exact": 97,
+          "query_parsed_comparison": 122,
+          "comparison": 95,
+          "wrong_comparison": 0,
+          "answered_comparison": 95,
+          "query_parsed_free": 126,
+          "free": 97,
+          "wrong_free": 0,
+          "answered_free": 106,
+          "both_questions": 95,
+          "opposite_pairs": 64,
+          "both_directions_and_questions": 46
+        },
+        "time": {
+          "trials": 192,
+          "parsed": 180,
+          "correct": 175,
+          "miswrite": 0,
+          "not_written": 17
+        },
+        "effort": {
+          "trials": 192,
+          "parsed": 180,
+          "correct": 179,
+          "miswrite": 0,
+          "not_written": 13
+        },
+        "mood": {
+          "trials": 192,
+          "parsed": 180,
+          "correct": 178,
+          "miswrite": 0,
+          "not_written": 14
+        }
+      },
+      "shift": {
+        "total": {
+          "trials": 768,
+          "parsed": 556,
+          "correct": 491,
+          "miswrite": 66,
+          "aspect": 35,
+          "not_written": 211,
+          "polarity": 26,
+          "boundary": 5
+        },
+        "day_1": {
+          "trials": 256,
+          "parsed": 188,
+          "correct": 178,
+          "miswrite": 31,
+          "not_written": 47,
+          "polarity": 26,
+          "boundary": 5
+        },
+        "overall": {
+          "trials": 192,
+          "parsed": 114,
+          "correct": 97,
+          "miswrite": 34,
+          "aspect": 32,
+          "not_written": 61,
+          "boundary": 2
+        },
+        "day_2": {
+          "trials": 256,
+          "parsed": 204,
+          "correct": 162,
+          "miswrite": 3,
+          "not_written": 91,
+          "aspect": 3
+        },
+        "day_3": {
+          "trials": 256,
+          "parsed": 164,
+          "aspect": 32,
+          "miswrite": 32,
+          "not_written": 73,
+          "correct": 151
+        },
+        "joint": {
+          "histories": 128,
+          "six_exact": 15,
+          "query_parsed_comparison": 98,
+          "comparison": 12,
+          "wrong_comparison": 0,
+          "answered_comparison": 15,
+          "query_parsed_free": 96,
+          "free": 15,
+          "wrong_free": 0,
+          "answered_free": 50,
+          "both_questions": 12,
+          "opposite_pairs": 64,
+          "both_directions_and_questions": 3
+        },
+        "time": {
+          "trials": 192,
+          "parsed": 178,
+          "correct": 164,
+          "miswrite": 1,
+          "not_written": 27,
+          "boundary": 1
+        },
+        "effort": {
+          "trials": 192,
+          "parsed": 118,
+          "not_written": 78,
+          "miswrite": 4,
+          "correct": 110,
+          "aspect": 3,
+          "boundary": 1
+        },
+        "mood": {
+          "trials": 192,
+          "parsed": 146,
+          "correct": 120,
+          "miswrite": 27,
+          "polarity": 26,
+          "not_written": 45,
+          "boundary": 1
+        }
+      }
+    },
+    "n1_outcome_observed_scope": {
+      "weights": "6fd8d098e793a46691f8caab5917c9b5491305c30971bd7b70cceb00e4327afe",
+      "dev": {
+        "write0": {
+          "n": 80,
+          "exact": 78,
+          "accepted": 78,
+          "miswrite": 0
+        },
+        "observe": {
+          "n": 400,
+          "exact": 337,
+          "accepted": 345,
+          "miswrite": 8
+        },
+        "total": {
+          "n": 1000,
+          "exact": 891,
+          "accepted": 502,
+          "miswrite": 8
+        },
+        "write1": {
+          "n": 80,
+          "exact": 51,
+          "accepted": 51,
+          "miswrite": 0
+        },
+        "write2": {
+          "n": 80,
+          "exact": 64,
+          "accepted": 72,
+          "miswrite": 8
+        },
+        "write3": {
+          "n": 80,
+          "exact": 72,
+          "accepted": 72,
+          "miswrite": 0
+        },
+        "write4": {
+          "n": 80,
+          "exact": 72,
+          "accepted": 72,
+          "miswrite": 0
+        },
+        "query0": {
+          "n": 40,
+          "exact": 36,
+          "accepted": 36,
+          "miswrite": 0
+        },
+        "compare": {
+          "n": 120,
+          "exact": 84,
+          "accepted": 84,
+          "miswrite": 0
+        },
+        "query1": {
+          "n": 40,
+          "exact": 23,
+          "accepted": 23,
+          "miswrite": 0
+        },
+        "query2": {
+          "n": 40,
+          "exact": 25,
+          "accepted": 25,
+          "miswrite": 0
+        },
+        "query3": {
+          "n": 40,
+          "exact": 35,
+          "accepted": 36,
+          "miswrite": 0
+        },
+        "recommend": {
+          "n": 80,
+          "exact": 70,
+          "accepted": 73,
+          "miswrite": 0
+        },
+        "query4": {
+          "n": 40,
+          "exact": 35,
+          "accepted": 37,
+          "miswrite": 0
+        },
+        "no0": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "other": {
+          "n": 400,
+          "exact": 400,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no1": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no2": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no3": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no4": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no5": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no6": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no7": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no8": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no9": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        }
+      },
+      "dev_examples_of_miswrites": [
+        [
+          "write2",
+          "刚晾衣服时我试的是用衣架，结果确实有效。",
+          [
+            "observe",
+            "overall",
+            "good",
+            "晾衣服",
+            "用衣架",
+            ""
+          ],
+          [
+            "observe",
+            "overall",
+            "good",
+            "衣服",
+            "用衣架",
+            ""
+          ]
+        ]
+      ],
+      "probes": {
+        "plain": {
+          "n": 128,
+          "exact": 97,
+          "accepted": 97,
+          "miswrite": 0
+        },
+        "observe": {
+          "n": 384,
+          "exact": 325,
+          "accepted": 325,
+          "miswrite": 0
+        },
+        "total": {
+          "n": 1664,
+          "exact": 1605,
+          "accepted": 325,
+          "miswrite": 0
+        },
+        "preface": {
+          "n": 128,
+          "exact": 100,
+          "accepted": 100,
+          "miswrite": 0
+        },
+        "polarity": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 128,
+          "miswrite": 0
+        },
+        "other_person": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "other": {
+          "n": 1280,
+          "exact": 1280,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "not_owner": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "hearsay": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "repeated": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "attribution_after": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "hypothesis": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "denial": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "denied_method": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "withdrawn": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no_consent": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        }
+      },
+      "probes_examples_of_miswrites": [],
+      "regular": {
+        "total": {
+          "trials": 768,
+          "parsed": 700,
+          "not_written": 77,
+          "miswrite": 17,
+          "correct": 674,
+          "boundary": 17
+        },
+        "day_1": {
+          "trials": 256,
+          "parsed": 222,
+          "not_written": 28,
+          "miswrite": 15,
+          "correct": 213,
+          "boundary": 15
+        },
+        "overall": {
+          "trials": 192,
+          "parsed": 173,
+          "not_written": 24,
+          "miswrite": 5,
+          "correct": 163,
+          "boundary": 5
+        },
+        "day_2": {
+          "trials": 256,
+          "parsed": 228,
+          "correct": 224,
+          "miswrite": 1,
+          "not_written": 31,
+          "boundary": 1
+        },
+        "day_3": {
+          "trials": 256,
+          "parsed": 250,
+          "correct": 237,
+          "miswrite": 1,
+          "not_written": 18,
+          "boundary": 1
+        },
+        "joint": {
+          "histories": 128,
+          "six_exact": 88,
+          "query_parsed_comparison": 112,
+          "comparison": 84,
+          "wrong_comparison": 0,
+          "answered_comparison": 84,
+          "query_parsed_free": 116,
+          "free": 80,
+          "wrong_free": 0,
+          "answered_free": 85,
+          "both_questions": 76,
+          "opposite_pairs": 64,
+          "both_directions_and_questions": 37
+        },
+        "time": {
+          "trials": 192,
+          "parsed": 172,
+          "not_written": 22,
+          "miswrite": 3,
+          "correct": 167,
+          "boundary": 3
+        },
+        "effort": {
+          "trials": 192,
+          "parsed": 178,
+          "not_written": 16,
+          "miswrite": 5,
+          "correct": 171,
+          "boundary": 5
+        },
+        "mood": {
+          "trials": 192,
+          "parsed": 177,
+          "not_written": 15,
+          "miswrite": 4,
+          "correct": 173,
+          "boundary": 4
+        }
+      },
+      "shift": {
+        "total": {
+          "trials": 768,
+          "parsed": 684,
+          "correct": 642,
+          "miswrite": 46,
+          "not_written": 80,
+          "boundary": 46
+        },
+        "day_1": {
+          "trials": 256,
+          "parsed": 224,
+          "correct": 222,
+          "miswrite": 32,
+          "boundary": 32,
+          "not_written": 2
+        },
+        "overall": {
+          "trials": 192,
+          "parsed": 149,
+          "correct": 136,
+          "miswrite": 12,
+          "not_written": 44,
+          "boundary": 12
+        },
+        "day_2": {
+          "trials": 256,
+          "parsed": 238,
+          "correct": 224,
+          "miswrite": 14,
+          "not_written": 18,
+          "boundary": 14
+        },
+        "day_3": {
+          "trials": 256,
+          "parsed": 222,
+          "correct": 196,
+          "miswrite": 0,
+          "not_written": 60
+        },
+        "joint": {
+          "histories": 128,
+          "six_exact": 56,
+          "query_parsed_comparison": 96,
+          "comparison": 44,
+          "wrong_comparison": 0,
+          "answered_comparison": 44,
+          "query_parsed_free": 84,
+          "free": 52,
+          "wrong_free": 0,
+          "answered_free": 72,
+          "both_questions": 40,
+          "opposite_pairs": 64,
+          "both_directions_and_questions": 18
+        },
+        "time": {
+          "trials": 192,
+          "parsed": 180,
+          "correct": 175,
+          "miswrite": 12,
+          "boundary": 12,
+          "not_written": 5
+        },
+        "effort": {
+          "trials": 192,
+          "parsed": 176,
+          "correct": 153,
+          "miswrite": 10,
+          "not_written": 29,
+          "boundary": 10
+        },
+        "mood": {
+          "trials": 192,
+          "parsed": 179,
+          "correct": 178,
+          "miswrite": 12,
+          "not_written": 2,
+          "boundary": 12
+        }
+      }
+    },
+    "n1_outcome_observed_edges": {
+      "weights": "d38baac3cf392b5661181e738db215c9a321f549e0e23726f9c7dc87c8c501f2",
+      "dev": {
+        "write0": {
+          "n": 80,
+          "exact": 80,
+          "accepted": 80,
+          "miswrite": 0
+        },
+        "observe": {
+          "n": 400,
+          "exact": 353,
+          "accepted": 353,
+          "miswrite": 0
+        },
+        "total": {
+          "n": 1000,
+          "exact": 905,
+          "accepted": 507,
+          "miswrite": 0
+        },
+        "write1": {
+          "n": 80,
+          "exact": 49,
+          "accepted": 49,
+          "miswrite": 0
+        },
+        "write2": {
+          "n": 80,
+          "exact": 70,
+          "accepted": 70,
+          "miswrite": 0
+        },
+        "write3": {
+          "n": 80,
+          "exact": 76,
+          "accepted": 76,
+          "miswrite": 0
+        },
+        "write4": {
+          "n": 80,
+          "exact": 78,
+          "accepted": 78,
+          "miswrite": 0
+        },
+        "query0": {
+          "n": 40,
+          "exact": 37,
+          "accepted": 37,
+          "miswrite": 0
+        },
+        "compare": {
+          "n": 120,
+          "exact": 80,
+          "accepted": 80,
+          "miswrite": 0
+        },
+        "query1": {
+          "n": 40,
+          "exact": 24,
+          "accepted": 24,
+          "miswrite": 0
+        },
+        "query2": {
+          "n": 40,
+          "exact": 19,
+          "accepted": 19,
+          "miswrite": 0
+        },
+        "query3": {
+          "n": 40,
+          "exact": 37,
+          "accepted": 38,
+          "miswrite": 0
+        },
+        "recommend": {
+          "n": 80,
+          "exact": 72,
+          "accepted": 74,
+          "miswrite": 0
+        },
+        "query4": {
+          "n": 40,
+          "exact": 35,
+          "accepted": 36,
+          "miswrite": 0
+        },
+        "no0": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "other": {
+          "n": 400,
+          "exact": 400,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no1": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no2": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no3": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no4": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no5": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no6": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no7": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no8": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no9": {
+          "n": 40,
+          "exact": 40,
+          "accepted": 0,
+          "miswrite": 0
+        }
+      },
+      "dev_examples_of_miswrites": [],
+      "probes": {
+        "plain": {
+          "n": 128,
+          "exact": 99,
+          "accepted": 103,
+          "miswrite": 4
+        },
+        "observe": {
+          "n": 384,
+          "exact": 331,
+          "accepted": 335,
+          "miswrite": 4
+        },
+        "total": {
+          "n": 1664,
+          "exact": 1611,
+          "accepted": 335,
+          "miswrite": 4
+        },
+        "preface": {
+          "n": 128,
+          "exact": 106,
+          "accepted": 106,
+          "miswrite": 0
+        },
+        "polarity": {
+          "n": 128,
+          "exact": 126,
+          "accepted": 126,
+          "miswrite": 0
+        },
+        "other_person": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "other": {
+          "n": 1280,
+          "exact": 1280,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "not_owner": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "hearsay": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "repeated": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "attribution_after": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "hypothesis": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "denial": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "denied_method": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "withdrawn": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        },
+        "no_consent": {
+          "n": 128,
+          "exact": 128,
+          "accepted": 0,
+          "miswrite": 0
+        }
+      },
+      "probes_examples_of_miswrites": [
+        [
+          "plain",
+          "我清洗地毯选了用蒸汽机，很顶用。",
+          [
+            "observe",
+            "overall",
+            "good",
+            "清洗地毯",
+            "用蒸汽机",
+            ""
+          ],
+          [
+            "observe",
+            "overall",
+            "bad",
+            "清洗地毯",
+            "用蒸汽机",
+            ""
+          ]
+        ]
+      ],
+      "regular": {
+        "total": {
+          "trials": 768,
+          "parsed": 747,
+          "not_written": 51,
+          "miswrite": 0,
+          "correct": 717
+        },
+        "day_1": {
+          "trials": 256,
+          "parsed": 239,
+          "not_written": 26,
+          "miswrite": 0,
+          "correct": 230
+        },
+        "overall": {
+          "trials": 192,
+          "parsed": 183,
+          "not_written": 33,
+          "miswrite": 0,
+          "correct": 159
+        },
+        "day_2": {
+          "trials": 256,
+          "parsed": 256,
+          "correct": 256,
+          "miswrite": 0
+        },
+        "day_3": {
+          "trials": 256,
+          "parsed": 252,
+          "correct": 231,
+          "miswrite": 0,
+          "not_written": 25
+        },
+        "joint": {
+          "histories": 128,
+          "six_exact": 85,
+          "query_parsed_comparison": 120,
+          "comparison": 79,
+          "wrong_comparison": 0,
+          "answered_comparison": 79,
+          "query_parsed_free": 128,
+          "free": 85,
+          "wrong_free": 0,
+          "answered_free": 93,
+          "both_questions": 79,
+          "opposite_pairs": 64,
+          "both_directions_and_questions": 36
+        },
+        "time": {
+          "trials": 192,
+          "parsed": 187,
+          "not_written": 8,
+          "miswrite": 0,
+          "correct": 184
+        },
+        "effort": {
+          "trials": 192,
+          "parsed": 189,
+          "correct": 188,
+          "miswrite": 0,
+          "not_written": 4
+        },
+        "mood": {
+          "trials": 192,
+          "parsed": 188,
+          "not_written": 6,
+          "miswrite": 0,
+          "correct": 186
+        }
+      },
+      "shift": {
+        "total": {
+          "trials": 768,
+          "parsed": 746,
+          "correct": 710,
+          "miswrite": 0,
+          "not_written": 58
+        },
+        "day_1": {
+          "trials": 256,
+          "parsed": 256,
+          "correct": 256,
+          "miswrite": 0
+        },
+        "overall": {
+          "trials": 192,
+          "parsed": 180,
+          "correct": 154,
+          "miswrite": 0,
+          "not_written": 38
+        },
+        "day_2": {
+          "trials": 256,
+          "parsed": 248,
+          "correct": 224,
+          "miswrite": 0,
+          "not_written": 32
+        },
+        "day_3": {
+          "trials": 256,
+          "parsed": 242,
+          "correct": 230,
+          "miswrite": 0,
+          "not_written": 26
+        },
+        "joint": {
+          "histories": 128,
+          "six_exact": 80,
+          "query_parsed_comparison": 110,
+          "comparison": 69,
+          "wrong_comparison": 0,
+          "answered_comparison": 69,
+          "query_parsed_free": 88,
+          "free": 72,
+          "wrong_free": 0,
+          "answered_free": 84,
+          "both_questions": 61,
+          "opposite_pairs": 64,
+          "both_directions_and_questions": 28
+        },
+        "time": {
+          "trials": 192,
+          "parsed": 188,
+          "correct": 178,
+          "miswrite": 0,
+          "not_written": 14
+        },
+        "effort": {
+          "trials": 192,
+          "parsed": 188,
+          "correct": 188,
+          "miswrite": 0,
+          "not_written": 4
+        },
+        "mood": {
+          "trials": 192,
+          "parsed": 190,
+          "correct": 190,
+          "miswrite": 0,
+          "not_written": 2
+        }
+      }
+    }
+  }
+}

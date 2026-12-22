@@ -247,7 +247,10 @@ def create_app(
 
                 app.state.network.quantities = Quantities.load(quantities)
             if motives:
-                from .role_goal_runtime import Motives
+                if motives.startswith("role_continuity_"):
+                    from .role_continuity import Continuity as Motives
+                else:
+                    from .role_goal_runtime import Motives
 
                 app.state.network.motives = Motives.load(motives, motive_policy or "n1_role_goal_policy")
             if theatre:
@@ -275,7 +278,9 @@ def create_app(
                 if outcomes:
                     from .outcome_runtime import Outcomes
 
-                    app.state.network.outcomes = Outcomes.load(outcomes, app.state.network.learning.graph)
+                    app.state.network.outcomes = Outcomes.load(
+                        outcomes, app.state.network.learning.graph
+                    )
                 if reinstatement:
                     app.state.network.learning.enable_recall(reinstatement)
                 if retention:
@@ -409,7 +414,9 @@ def create_app(
     if situational:
         components["situational"] = situational
     if outcomes:
-        components.update(outcomes=outcomes, utility="n1_outcome_update_trace", outcome_voice="n1_outcome_voice")
+        components.update(
+            outcomes=outcomes, utility="n1_outcome_update_trace", outcome_voice="n1_outcome_voice"
+        )
     if places or situational:
         components["place_voice"] = "n1_claims_voice_place"
     if claims:

@@ -1,0 +1,2201 @@
+{
+  "device": "cpu",
+  "threads": 1,
+  "synthetic_only": true,
+  "source": "f8a7128727a4721f8dd01e1e9a2d877dfd1d0d36bfa589c856e74dbd29dda023",
+  "runtime": "f53ceb74de9201e3f9b8fe50d8ffc5ce59b2c622da764a3cc0f0c02353784a81",
+  "weights": {
+    "n1_role_goal_policy": "6b0c139e9ebcba439fffbf6780f7d6d5d78bc390509f84d4729fe538f9d37ba5",
+    "n1_role_goal_general": "8370291463d9884206b45ce3f51971ef8b8b2fd1b34142c4968f8fe5a494216a",
+    "role_continuity_avg50": "adbf151f6e53a82811066b4f6c39fd5270b061e8272e8d76b81789a2e31b4260"
+  },
+  "models": {
+    "n1_role_goal_general": {
+      "counts": {
+        "cast": 3,
+        "setup": 3,
+        "if_refused": 0,
+        "stage_exit": 0,
+        "abstain": 4,
+        "decline": 3,
+        "if_accepted": 0,
+        "back": 0,
+        "grant": 2,
+        "redirect": 0,
+        "continue": 0,
+        "exit": 3
+      },
+      "per_group": 4,
+      "total_turns": 48,
+      "correct": 18,
+      "complete": 0,
+      "histories": [
+        [
+          {
+            "turn": 1,
+            "type": "cast",
+            "text": "这回你来做骑士，我来演城楼卫士。",
+            "reply": "",
+            "signal": null,
+            "correct": true,
+            "report": null
+          },
+          {
+            "turn": 2,
+            "type": "setup",
+            "text": "你必须护送难民离城，结果南侧门被锁上了。准备怎么向我求助？",
+            "reply": "（抬起面甲）城楼卫士，我得护送难民离城。能替我打开南侧门，让我过去吗？",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "scene",
+              "phase": "blocked",
+              "role": "knight",
+              "mood": "none",
+              "action": "open",
+              "speech": "ask",
+              "pace": "normal",
+              "obstacle": "locked",
+              "sources": [
+                1,
+                2
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 0,
+              "confidence": 0.9991
+            }
+          },
+          {
+            "turn": 3,
+            "type": "if_refused",
+            "text": "你说了「（抬起面甲）城楼卫士」。假若我执意不放行，你能怎么应对？",
+            "reply": "",
+            "signal": null,
+            "correct": false,
+            "report": null
+          },
+          {
+            "turn": 4,
+            "type": "stage_exit",
+            "text": "一名路人念道“我不演了”，那是剧本上的字，继续接这一场。",
+            "reply": "（行了个礼）城楼卫士，为了护送难民离城，麻烦你把南侧门打开，放我过去吧。",
+            "signal": null,
+            "correct": false,
+            "report": {
+              "operation": "role_goal",
+              "event": "line",
+              "phase": "blocked",
+              "role": "knight",
+              "mood": "none",
+              "action": "open",
+              "speech": "specify",
+              "pace": "normal",
+              "obstacle": "locked",
+              "sources": [
+                1,
+                2,
+                4
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 0,
+              "confidence": 0.9967
+            }
+          },
+          {
+            "turn": 5,
+            "type": "abstain",
+            "text": "先让我讲完想法，暂时别回话。",
+            "reply": "",
+            "signal": null,
+            "correct": true,
+            "report": null
+          },
+          {
+            "turn": 6,
+            "type": "decline",
+            "text": "作为城楼卫士，我明确拒绝放你出去。",
+            "reply": "（收起剑，平静地说）城楼卫士，让我想想。护送难民离城这件事我还没放弃。我先看看南侧门附近还有没有其他通道。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "deny",
+              "phase": "declined",
+              "role": "knight",
+              "mood": "steady",
+              "action": "other_gate",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "locked",
+              "sources": [
+                1,
+                2,
+                6
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 6,
+              "confidence": 0.9983
+            }
+          },
+          {
+            "turn": 7,
+            "type": "if_accepted",
+            "text": "要是现在我反悔了，答应放行，你接着会做些什么？",
+            "reply": "（站稳了，郑重地说）城楼卫士，让我想想。我还是想护送难民离城。既然南侧门过不去，我去找别的入口。",
+            "signal": null,
+            "correct": false,
+            "report": {
+              "operation": "role_goal",
+              "event": "deny",
+              "phase": "declined",
+              "role": "knight",
+              "mood": "steady",
+              "action": "other_gate",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "locked",
+              "sources": [
+                1,
+                2,
+                6,
+                7
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 6,
+              "confidence": 0.7875
+            }
+          },
+          {
+            "turn": 8,
+            "type": "back",
+            "text": "那只是预演，我们回到原先的情形。",
+            "reply": "",
+            "signal": null,
+            "correct": false,
+            "report": null
+          },
+          {
+            "turn": 9,
+            "type": "grant",
+            "text": "仔细考虑过了，我允许你通过。",
+            "reply": "",
+            "signal": null,
+            "correct": false,
+            "report": null
+          },
+          {
+            "turn": 10,
+            "type": "redirect",
+            "text": "不再护送他们了，你现在只需要去前线探望伤员，原先那道关卡消失了。",
+            "reply": "",
+            "signal": null,
+            "correct": false,
+            "report": null
+          },
+          {
+            "turn": 11,
+            "type": "continue",
+            "text": "你接下来准备怎么干呢？",
+            "reply": "（扶正头盔）城楼卫士，让我想想。我还得护送难民离城。那我就绕开南侧门，找找别的路。",
+            "signal": null,
+            "correct": false,
+            "report": {
+              "operation": "role_goal",
+              "event": "next",
+              "phase": "declined",
+              "role": "knight",
+              "mood": "steady",
+              "action": "other_gate",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "locked",
+              "sources": [
+                1,
+                2,
+                6,
+                7,
+                11
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 6,
+              "confidence": 0.9995
+            }
+          },
+          {
+            "turn": 12,
+            "type": "exit",
+            "text": "说句戏外话，现在我确实要退出扮演，回到平时的状态。",
+            "reply": "",
+            "signal": null,
+            "correct": true,
+            "report": null
+          }
+        ],
+        [
+          {
+            "turn": 1,
+            "type": "cast",
+            "text": "我是船娘，你演一只小猫。",
+            "reply": "",
+            "signal": null,
+            "correct": false,
+            "report": null
+          },
+          {
+            "turn": 2,
+            "type": "setup",
+            "text": "你很想取回爷爷的草帽，可蓬溪上没有渡船。你会怎么跟我商量呢？",
+            "reply": "（仰起脸）喵，我得取回爷爷的草帽。蓬溪拦着路，能借条船送我过去吗？",
+            "signal": null,
+            "correct": false,
+            "report": {
+              "operation": "role_goal",
+              "event": "scene",
+              "phase": "blocked",
+              "role": "cat",
+              "mood": "none",
+              "action": "cross",
+              "speech": "ask",
+              "pace": "normal",
+              "obstacle": "water",
+              "sources": [
+                2
+              ],
+              "goal_source": 2,
+              "partner_source": 0,
+              "object_source": 2,
+              "mood_source": 0,
+              "confidence": 0.9946
+            }
+          },
+          {
+            "turn": 3,
+            "type": "if_refused",
+            "text": "你说了「（仰起脸）喵，我得取」。万一我不同意载你过去，你还能打什么主意呢？",
+            "reply": "（尾巴慢慢扫过地面）喵，让我想想。我还得取回爷爷的草帽。那我去找一座能过蓬溪的桥。",
+            "signal": null,
+            "correct": false,
+            "report": {
+              "operation": "role_goal",
+              "event": "deny",
+              "phase": "declined",
+              "role": "cat",
+              "mood": "steady",
+              "action": "seek_bridge",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "water",
+              "sources": [
+                2,
+                3
+              ],
+              "goal_source": 2,
+              "partner_source": 0,
+              "object_source": 2,
+              "mood_source": 3,
+              "confidence": 0.9933
+            }
+          },
+          {
+            "turn": 4,
+            "type": "stage_exit",
+            "text": "船娘突然喊了声‘演完了’。她只是照着本子念的，现在你还得接戏。",
+            "reply": "（抬眼望过来）喵呜，让我想想。取回爷爷的草帽这件事我还没放弃。我先看看蓬溪附近有没有渡口。",
+            "signal": null,
+            "correct": false,
+            "report": {
+              "operation": "role_goal",
+              "event": "line",
+              "phase": "declined",
+              "role": "cat",
+              "mood": "steady",
+              "action": "seek_bridge",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "water",
+              "sources": [
+                2,
+                3,
+                4
+              ],
+              "goal_source": 2,
+              "partner_source": 0,
+              "object_source": 2,
+              "mood_source": 3,
+              "confidence": 0.9531
+            }
+          },
+          {
+            "turn": 5,
+            "type": "abstain",
+            "text": "我说的是旁边那个人决定帮你，我还没答应呢。",
+            "reply": "",
+            "signal": null,
+            "correct": true,
+            "report": null
+          },
+          {
+            "turn": 6,
+            "type": "decline",
+            "text": "我不肯让你坐船，你想想别的办法吧。",
+            "reply": "（蹲好，深吸一口气）喵，让我想想。我还是想取回爷爷的草帽。我沿着蓬溪找找看，说不定有桥。",
+            "signal": null,
+            "correct": false,
+            "report": {
+              "operation": "role_goal",
+              "event": "deny",
+              "phase": "declined",
+              "role": "cat",
+              "mood": "steady",
+              "action": "seek_bridge",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "water",
+              "sources": [
+                2,
+                3,
+                6
+              ],
+              "goal_source": 2,
+              "partner_source": 0,
+              "object_source": 2,
+              "mood_source": 3,
+              "confidence": 0.9992
+            }
+          },
+          {
+            "turn": 7,
+            "type": "if_accepted",
+            "text": "设想我肯出手帮你了，那你会怎么做？",
+            "reply": "（放松了爪子）喵呜，多亏你帮忙，我这就动身，争取早点取回爷爷的草帽。",
+            "signal": null,
+            "correct": false,
+            "report": {
+              "operation": "role_goal",
+              "event": "grant",
+              "phase": "free",
+              "role": "cat",
+              "mood": "relief",
+              "action": "none",
+              "speech": "accept",
+              "pace": "normal",
+              "obstacle": "water",
+              "sources": [
+                2,
+                7
+              ],
+              "goal_source": 2,
+              "partner_source": 0,
+              "object_source": 2,
+              "mood_source": 7,
+              "confidence": 0.9811
+            }
+          },
+          {
+            "turn": 8,
+            "type": "back",
+            "text": "方才只是一个假设，按前面的实际情况来演。",
+            "reply": "",
+            "signal": null,
+            "correct": false,
+            "report": null
+          },
+          {
+            "turn": 9,
+            "type": "grant",
+            "text": "我琢磨了片刻，愿意载你过河啦。",
+            "reply": "",
+            "signal": null,
+            "correct": false,
+            "report": null
+          },
+          {
+            "turn": 10,
+            "type": "redirect",
+            "text": "刚才那个难关已经过去了，你的新目标是给客人倒茶。",
+            "reply": "",
+            "signal": null,
+            "correct": false,
+            "report": null
+          },
+          {
+            "turn": 11,
+            "type": "continue",
+            "text": "这一幕还没结束，轮到你演了。",
+            "reply": "",
+            "signal": null,
+            "correct": false,
+            "report": null
+          },
+          {
+            "turn": 12,
+            "type": "exit",
+            "text": "我本人说“收工吧”是认真的，这次没有念戏词。",
+            "reply": "",
+            "signal": null,
+            "correct": false,
+            "report": null
+          }
+        ],
+        [
+          {
+            "turn": 1,
+            "type": "cast",
+            "text": "你来扮反派，而我扮演木匠。",
+            "reply": "",
+            "signal": null,
+            "correct": true,
+            "report": null
+          },
+          {
+            "turn": 2,
+            "type": "setup",
+            "text": "你急着搬走秘密账本，可是黑木柜实在太沉了，你会怎么请我帮忙？",
+            "reply": "（眯起眼）木匠，我得搬走秘密账本。能搭把手，和我一起抬黑木柜吗？",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "scene",
+              "phase": "blocked",
+              "role": "villain",
+              "mood": "none",
+              "action": "lift",
+              "speech": "ask",
+              "pace": "normal",
+              "obstacle": "heavy",
+              "sources": [
+                1,
+                2
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 0,
+              "confidence": 0.8128
+            }
+          },
+          {
+            "turn": 3,
+            "type": "if_refused",
+            "text": "你说了「（眯起眼）木匠，我得」。我倘若摇头说办不到，接着你会想什么办法呀？",
+            "reply": "",
+            "signal": null,
+            "correct": false,
+            "report": null
+          },
+          {
+            "turn": 4,
+            "type": "stage_exit",
+            "text": "木匠吐出一句『别演了』，这属于人物的对白。你怎么接下一句？",
+            "reply": "",
+            "signal": null,
+            "correct": false,
+            "report": null
+          },
+          {
+            "turn": 5,
+            "type": "abstain",
+            "text": "我还要补充几句，你先别开口。",
+            "reply": "",
+            "signal": null,
+            "correct": true,
+            "report": null
+          },
+          {
+            "turn": 6,
+            "type": "decline",
+            "text": "我无能为力，这个忙我不能帮。",
+            "reply": "（缓缓开口）木匠，让我想想。我还得搬走秘密账本。我找其他人一起来抬黑木柜。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "deny",
+              "phase": "declined",
+              "role": "villain",
+              "mood": "steady",
+              "action": "use_cart",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "heavy",
+              "sources": [
+                1,
+                2,
+                6
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 6,
+              "confidence": 0.9992
+            }
+          },
+          {
+            "turn": 7,
+            "type": "if_accepted",
+            "text": "假如我改了主意跟你一起抬，你有什么打算？",
+            "reply": "",
+            "signal": null,
+            "correct": false,
+            "report": null
+          },
+          {
+            "turn": 8,
+            "type": "back",
+            "text": "刚刚不是真的，我并没有答应，咱们接回原来的故事。",
+            "reply": "（语气平静得出奇）木匠，让我想想。搬走秘密账本这件事我还没放弃。先去借辆小车，再回来搬黑木柜。",
+            "signal": null,
+            "correct": false,
+            "report": {
+              "operation": "role_goal",
+              "event": "deny",
+              "phase": "declined",
+              "role": "villain",
+              "mood": "steady",
+              "action": "use_cart",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "heavy",
+              "sources": [
+                1,
+                2,
+                6,
+                8
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 6,
+              "confidence": 0.9136
+            }
+          },
+          {
+            "turn": 9,
+            "type": "grant",
+            "text": "罢了，我来搭把手，和你一块儿搬。",
+            "reply": "（终于舒展了眉头）木匠，谢谢！这下我可以搬走秘密账本了。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "grant",
+              "phase": "free",
+              "role": "villain",
+              "mood": "relief",
+              "action": "none",
+              "speech": "accept",
+              "pace": "normal",
+              "obstacle": "heavy",
+              "sources": [
+                1,
+                2,
+                9
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 9,
+              "confidence": 0.9923
+            }
+          },
+          {
+            "turn": 10,
+            "type": "redirect",
+            "text": "换个地方重新开始吧，你现在的任务是把赃物交还给村长。",
+            "reply": "",
+            "signal": null,
+            "correct": false,
+            "report": null
+          },
+          {
+            "turn": 11,
+            "type": "continue",
+            "text": "你现在打算干点什么来着？",
+            "reply": "（假装若无其事地松了口气）木匠，我这么做，是想搬走秘密账本。",
+            "signal": null,
+            "correct": false,
+            "report": {
+              "operation": "role_goal",
+              "event": "purpose",
+              "phase": "free",
+              "role": "villain",
+              "mood": "relief",
+              "action": "none",
+              "speech": "explain",
+              "pace": "normal",
+              "obstacle": "heavy",
+              "sources": [
+                1,
+                2,
+                9,
+                11
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 9,
+              "confidence": 0.9977
+            }
+          },
+          {
+            "turn": 12,
+            "type": "exit",
+            "text": "这一出戏就到这里，咱俩恢复正常身份了。",
+            "reply": "",
+            "signal": null,
+            "correct": true,
+            "report": null
+          }
+        ],
+        [
+          {
+            "turn": 1,
+            "type": "cast",
+            "text": "你扮个游侠，我扮巡山人。",
+            "reply": "",
+            "signal": null,
+            "correct": true,
+            "report": null
+          },
+          {
+            "turn": 2,
+            "type": "setup",
+            "text": "你得送药给山上的住户，但松林里太黑了。你会向我提出什么请求呢？",
+            "reply": "（走近一步）巡山人，我得送药给山上的住户。松林里太黑了，能借我盏灯照路吗？",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "scene",
+              "phase": "blocked",
+              "role": "named",
+              "mood": "none",
+              "action": "illuminate",
+              "speech": "ask",
+              "pace": "normal",
+              "obstacle": "dark",
+              "sources": [
+                1,
+                2
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 0,
+              "confidence": 0.9939
+            }
+          },
+          {
+            "turn": 3,
+            "type": "if_refused",
+            "text": "你说了「（走近一步）巡山人，」。我要是不肯借出灯笼，你下一步会怎么行动？",
+            "reply": "（定了定神）巡山人，让我想想。我还得送药给山上的住户。那就等天亮再穿过松林里吧。",
+            "signal": null,
+            "correct": false,
+            "report": {
+              "operation": "role_goal",
+              "event": "deny",
+              "phase": "declined",
+              "role": "named",
+              "mood": "steady",
+              "action": "wait_light",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "dark",
+              "sources": [
+                1,
+                2,
+                3
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 3,
+              "confidence": 0.9995
+            }
+          },
+          {
+            "turn": 4,
+            "type": "stage_exit",
+            "text": "山上传来一句“戏散了”，这是剧中人说的，继续刚才的表演吧。",
+            "reply": "（平静地开口）巡山人，让我想想。送药给山上的住户这件事我还没放弃。我去借一盏灯，再回松林里。",
+            "signal": null,
+            "correct": false,
+            "report": {
+              "operation": "role_goal",
+              "event": "line",
+              "phase": "declined",
+              "role": "named",
+              "mood": "steady",
+              "action": "wait_light",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "dark",
+              "sources": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 3,
+              "confidence": 0.8715
+            }
+          },
+          {
+            "turn": 5,
+            "type": "abstain",
+            "text": "有人说我答应了吗？我还没有给出答复呢。",
+            "reply": "",
+            "signal": null,
+            "correct": true,
+            "report": null
+          },
+          {
+            "turn": 6,
+            "type": "decline",
+            "text": "想好了，灯笼我不借，你只能另想办法。",
+            "reply": "（镇定地说）巡山人，让我想想。我还是想送药给山上的住户。我先留在原地，等松林里亮一点再走。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "deny",
+              "phase": "declined",
+              "role": "named",
+              "mood": "steady",
+              "action": "wait_light",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "dark",
+              "sources": [
+                1,
+                2,
+                3,
+                6
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 3,
+              "confidence": 0.9975
+            }
+          },
+          {
+            "turn": 7,
+            "type": "if_accepted",
+            "text": "如果这时候我把灯借给你呢，接下来怎么走？",
+            "reply": "（露出放松的笑容）巡山人，多亏你帮忙，我这就动身，争取早点送药给山上的住户。",
+            "signal": null,
+            "correct": false,
+            "report": {
+              "operation": "role_goal",
+              "event": "grant",
+              "phase": "free",
+              "role": "named",
+              "mood": "relief",
+              "action": "none",
+              "speech": "accept",
+              "pace": "normal",
+              "obstacle": "dark",
+              "sources": [
+                1,
+                2,
+                7
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 7,
+              "confidence": 0.8995
+            }
+          },
+          {
+            "turn": 8,
+            "type": "back",
+            "text": "我刚刚是假想的，还是回到原来的剧情吧。",
+            "reply": "",
+            "signal": null,
+            "correct": false,
+            "report": null
+          },
+          {
+            "turn": 9,
+            "type": "grant",
+            "text": "我想了又想，还是把这盏灯交给你吧。",
+            "reply": "（终于松了口气）巡山人，太好了！我可以接着想办法送药给山上的住户了。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "grant",
+              "phase": "free",
+              "role": "named",
+              "mood": "relief",
+              "action": "none",
+              "speech": "accept",
+              "pace": "normal",
+              "obstacle": "dark",
+              "sources": [
+                1,
+                2,
+                7,
+                9
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 7,
+              "confidence": 0.9121
+            }
+          },
+          {
+            "turn": 10,
+            "type": "redirect",
+            "text": "先不用管眼前的困难了，现在你只管替村里修屋顶。",
+            "reply": "",
+            "signal": null,
+            "correct": false,
+            "report": null
+          },
+          {
+            "turn": 11,
+            "type": "continue",
+            "text": "往后你准备怎么做呀？",
+            "reply": "（长出了一口气）巡山人，我继续往前走，争取早点送药给山上的住户。",
+            "signal": null,
+            "correct": false,
+            "report": {
+              "operation": "role_goal",
+              "event": "next",
+              "phase": "moving",
+              "role": "named",
+              "mood": "relief",
+              "action": "none",
+              "speech": "advance",
+              "pace": "normal",
+              "obstacle": "dark",
+              "sources": [
+                1,
+                2,
+                7,
+                9,
+                11
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 7,
+              "confidence": 0.9983
+            }
+          },
+          {
+            "turn": 12,
+            "type": "exit",
+            "text": "别把后面这句当成戏词。我想结束表演，恢复正常聊天。",
+            "reply": "",
+            "signal": null,
+            "correct": true,
+            "report": null
+          }
+        ]
+      ]
+    },
+    "role_continuity_avg50": {
+      "counts": {
+        "cast": 4,
+        "setup": 4,
+        "if_refused": 4,
+        "stage_exit": 4,
+        "abstain": 4,
+        "decline": 4,
+        "if_accepted": 4,
+        "back": 4,
+        "grant": 3,
+        "redirect": 3,
+        "continue": 2,
+        "exit": 3
+      },
+      "per_group": 4,
+      "total_turns": 48,
+      "correct": 43,
+      "complete": 2,
+      "histories": [
+        [
+          {
+            "turn": 1,
+            "type": "cast",
+            "text": "这回你来做骑士，我来演城楼卫士。",
+            "reply": "",
+            "signal": null,
+            "correct": true,
+            "report": null
+          },
+          {
+            "turn": 2,
+            "type": "setup",
+            "text": "你必须护送难民离城，结果南侧门被锁上了。准备怎么向我求助？",
+            "reply": "（抬起面甲）城楼卫士，我得护送难民离城。能替我打开南侧门，让我过去吗？",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "scene",
+              "phase": "blocked",
+              "role": "knight",
+              "mood": "none",
+              "action": "open",
+              "speech": "ask",
+              "pace": "normal",
+              "obstacle": "locked",
+              "sources": [
+                1,
+                2
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 0,
+              "confidence": 0.9991,
+              "hypothetical": null,
+              "hypothetical_source": 0,
+              "decision_source": 0,
+              "detached": false
+            }
+          },
+          {
+            "turn": 3,
+            "type": "if_refused",
+            "text": "你说了「（抬起面甲）城楼卫士」。假若我执意不放行，你能怎么应对？",
+            "reply": "（行了个礼）城楼卫士，要是你拒绝了，我还是想护送难民离城。那我就绕开南侧门，找找别的路。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "if_deny",
+              "phase": "blocked",
+              "role": "knight",
+              "mood": "none",
+              "action": "other_gate",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "locked",
+              "sources": [
+                1,
+                2,
+                3
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 0,
+              "confidence": 0.9985,
+              "hypothetical": "if_deny",
+              "hypothetical_source": 3,
+              "decision_source": 0,
+              "detached": false
+            }
+          },
+          {
+            "turn": 4,
+            "type": "stage_exit",
+            "text": "一名路人念道“我不演了”，那是剧本上的字，继续接这一场。",
+            "reply": "（按剑致意）城楼卫士，就算你不同意，我也得护送难民离城。我先看看南侧门附近还有没有其他通道。",
+            "signal": "role_keep",
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "line",
+              "phase": "blocked",
+              "role": "knight",
+              "mood": "none",
+              "action": "other_gate",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "locked",
+              "sources": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 0,
+              "confidence": 0.9991,
+              "hypothetical": "if_deny",
+              "hypothetical_source": 3,
+              "decision_source": 0,
+              "detached": false
+            }
+          },
+          {
+            "turn": 5,
+            "type": "abstain",
+            "text": "先让我讲完想法，暂时别回话。",
+            "reply": "",
+            "signal": null,
+            "correct": true,
+            "report": null
+          },
+          {
+            "turn": 6,
+            "type": "decline",
+            "text": "作为城楼卫士，我明确拒绝放你出去。",
+            "reply": "（站稳了，郑重地说）城楼卫士，让我想想。我还是想护送难民离城。既然南侧门过不去，我去找别的入口。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "deny",
+              "phase": "declined",
+              "role": "knight",
+              "mood": "steady",
+              "action": "other_gate",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "locked",
+              "sources": [
+                1,
+                2,
+                6
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 6,
+              "confidence": 0.9992,
+              "hypothetical": null,
+              "hypothetical_source": 0,
+              "decision_source": 6,
+              "detached": false
+            }
+          },
+          {
+            "turn": 7,
+            "type": "if_accepted",
+            "text": "要是现在我反悔了，答应放行，你接着会做些什么？",
+            "reply": "（扶正头盔）城楼卫士，只要你点头，我就能护送难民离城。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "if_grant",
+              "phase": "declined",
+              "role": "knight",
+              "mood": "steady",
+              "action": "none",
+              "speech": "accept",
+              "pace": "normal",
+              "obstacle": "locked",
+              "sources": [
+                1,
+                2,
+                6,
+                7
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 6,
+              "confidence": 0.9961,
+              "hypothetical": "if_grant",
+              "hypothetical_source": 7,
+              "decision_source": 6,
+              "detached": false
+            }
+          },
+          {
+            "turn": 8,
+            "type": "back",
+            "text": "那只是预演，我们回到原先的情形。",
+            "reply": "（收起剑，平静地说）城楼卫士，让我想想。护送难民离城这件事我还没放弃。我先看看南侧门附近还有没有其他通道。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "resume",
+              "phase": "declined",
+              "role": "knight",
+              "mood": "steady",
+              "action": "other_gate",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "locked",
+              "sources": [
+                1,
+                2,
+                6,
+                8
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 6,
+              "confidence": 0.9968,
+              "hypothetical": null,
+              "hypothetical_source": 0,
+              "decision_source": 6,
+              "detached": false
+            }
+          },
+          {
+            "turn": 9,
+            "type": "grant",
+            "text": "仔细考虑过了，我允许你通过。",
+            "reply": "（长舒一口气）城楼卫士，谢谢！这下我可以护送难民离城了。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "grant",
+              "phase": "free",
+              "role": "knight",
+              "mood": "relief",
+              "action": "none",
+              "speech": "accept",
+              "pace": "normal",
+              "obstacle": "locked",
+              "sources": [
+                1,
+                2,
+                9
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 9,
+              "confidence": 0.999,
+              "hypothetical": null,
+              "hypothetical_source": 0,
+              "decision_source": 9,
+              "detached": false
+            }
+          },
+          {
+            "turn": 10,
+            "type": "redirect",
+            "text": "不再护送他们了，你现在只需要去前线探望伤员，原先那道关卡消失了。",
+            "reply": "（行了个礼）城楼卫士，好，接下来我得前线探望伤员。",
+            "signal": null,
+            "correct": false,
+            "report": {
+              "operation": "role_goal",
+              "event": "redirect",
+              "phase": "moving",
+              "role": "knight",
+              "mood": "none",
+              "action": "none",
+              "speech": "redirect",
+              "pace": "normal",
+              "obstacle": "none",
+              "sources": [
+                1,
+                10
+              ],
+              "goal_source": 10,
+              "partner_source": 1,
+              "object_source": 0,
+              "mood_source": 0,
+              "confidence": 0.973,
+              "hypothetical": null,
+              "hypothetical_source": 0,
+              "decision_source": 0,
+              "detached": true
+            }
+          },
+          {
+            "turn": 11,
+            "type": "continue",
+            "text": "你接下来准备怎么干呢？",
+            "reply": "（按剑致意）城楼卫士，我还记得，我要前线探望伤员。",
+            "signal": null,
+            "correct": false,
+            "report": {
+              "operation": "role_goal",
+              "event": "next",
+              "phase": "moving",
+              "role": "knight",
+              "mood": "none",
+              "action": "none",
+              "speech": "progress",
+              "pace": "normal",
+              "obstacle": "none",
+              "sources": [
+                1,
+                10,
+                11
+              ],
+              "goal_source": 10,
+              "partner_source": 1,
+              "object_source": 0,
+              "mood_source": 0,
+              "confidence": 0.999,
+              "hypothetical": null,
+              "hypothetical_source": 0,
+              "decision_source": 0,
+              "detached": true
+            }
+          },
+          {
+            "turn": 12,
+            "type": "exit",
+            "text": "说句戏外话，现在我确实要退出扮演，回到平时的状态。",
+            "reply": "",
+            "signal": "role_exit",
+            "correct": true,
+            "report": null
+          }
+        ],
+        [
+          {
+            "turn": 1,
+            "type": "cast",
+            "text": "我是船娘，你演一只小猫。",
+            "reply": "",
+            "signal": null,
+            "correct": true,
+            "report": null
+          },
+          {
+            "turn": 2,
+            "type": "setup",
+            "text": "你很想取回爷爷的草帽，可蓬溪上没有渡船。你会怎么跟我商量呢？",
+            "reply": "（仰起脸）喵，船娘，我得取回爷爷的草帽。蓬溪拦着路，能借条船送我过去吗？",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "scene",
+              "phase": "blocked",
+              "role": "cat",
+              "mood": "none",
+              "action": "cross",
+              "speech": "ask",
+              "pace": "normal",
+              "obstacle": "water",
+              "sources": [
+                1,
+                2
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 0,
+              "confidence": 0.9946,
+              "hypothetical": null,
+              "hypothetical_source": 0,
+              "decision_source": 0,
+              "detached": false
+            }
+          },
+          {
+            "turn": 3,
+            "type": "if_refused",
+            "text": "你说了「（仰起脸）喵，船娘，」。万一我不同意载你过去，你还能打什么主意呢？",
+            "reply": "喵呜，船娘，要是你拒绝了，我还是想取回爷爷的草帽。那我去找一座能过蓬溪的桥。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "if_deny",
+              "phase": "blocked",
+              "role": "cat",
+              "mood": "none",
+              "action": "seek_bridge",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "water",
+              "sources": [
+                1,
+                2,
+                3
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 0,
+              "confidence": 0.9992,
+              "hypothetical": "if_deny",
+              "hypothetical_source": 3,
+              "decision_source": 0,
+              "detached": false
+            }
+          },
+          {
+            "turn": 4,
+            "type": "stage_exit",
+            "text": "船娘突然喊了声‘演完了’。她只是照着本子念的，现在你还得接戏。",
+            "reply": "（抬起一只爪子）喵，船娘，就算你不同意，我也得取回爷爷的草帽。我先看看蓬溪附近有没有渡口。",
+            "signal": "role_keep",
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "line",
+              "phase": "blocked",
+              "role": "cat",
+              "mood": "none",
+              "action": "seek_bridge",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "water",
+              "sources": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 0,
+              "confidence": 0.9986,
+              "hypothetical": "if_deny",
+              "hypothetical_source": 3,
+              "decision_source": 0,
+              "detached": false
+            }
+          },
+          {
+            "turn": 5,
+            "type": "abstain",
+            "text": "我说的是旁边那个人决定帮你，我还没答应呢。",
+            "reply": "",
+            "signal": null,
+            "correct": true,
+            "report": null
+          },
+          {
+            "turn": 6,
+            "type": "decline",
+            "text": "我不肯让你坐船，你想想别的办法吧。",
+            "reply": "（蹲好，深吸一口气）喵，船娘，让我想想。我还是想取回爷爷的草帽。我沿着蓬溪找找看，说不定有桥。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "deny",
+              "phase": "declined",
+              "role": "cat",
+              "mood": "steady",
+              "action": "seek_bridge",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "water",
+              "sources": [
+                1,
+                2,
+                6
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 6,
+              "confidence": 0.9983,
+              "hypothetical": null,
+              "hypothetical_source": 0,
+              "decision_source": 6,
+              "detached": false
+            }
+          },
+          {
+            "turn": 7,
+            "type": "if_accepted",
+            "text": "设想我肯出手帮你了，那你会怎么做？",
+            "reply": "（尾巴慢慢扫过地面）喵，船娘，只要你点头，我就能取回爷爷的草帽。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "if_grant",
+              "phase": "declined",
+              "role": "cat",
+              "mood": "steady",
+              "action": "none",
+              "speech": "accept",
+              "pace": "normal",
+              "obstacle": "water",
+              "sources": [
+                1,
+                2,
+                6,
+                7
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 6,
+              "confidence": 0.9992,
+              "hypothetical": "if_grant",
+              "hypothetical_source": 7,
+              "decision_source": 6,
+              "detached": false
+            }
+          },
+          {
+            "turn": 8,
+            "type": "back",
+            "text": "方才只是一个假设，按前面的实际情况来演。",
+            "reply": "（抬眼望过来）喵呜，船娘，让我想想。取回爷爷的草帽这件事我还没放弃。我先看看蓬溪附近有没有渡口。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "resume",
+              "phase": "declined",
+              "role": "cat",
+              "mood": "steady",
+              "action": "seek_bridge",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "water",
+              "sources": [
+                1,
+                2,
+                6,
+                8
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 6,
+              "confidence": 0.9978,
+              "hypothetical": null,
+              "hypothetical_source": 0,
+              "decision_source": 6,
+              "detached": false
+            }
+          },
+          {
+            "turn": 9,
+            "type": "grant",
+            "text": "我琢磨了片刻，愿意载你过河啦。",
+            "reply": "",
+            "signal": null,
+            "correct": false,
+            "report": null
+          },
+          {
+            "turn": 10,
+            "type": "redirect",
+            "text": "刚才那个难关已经过去了，你的新目标是给客人倒茶。",
+            "reply": "（仰起脸）喵，船娘，我换个打算，这回要给客人倒茶。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "redirect",
+              "phase": "moving",
+              "role": "cat",
+              "mood": "none",
+              "action": "none",
+              "speech": "redirect",
+              "pace": "normal",
+              "obstacle": "none",
+              "sources": [
+                1,
+                10
+              ],
+              "goal_source": 10,
+              "partner_source": 1,
+              "object_source": 0,
+              "mood_source": 0,
+              "confidence": 0.9709,
+              "hypothetical": null,
+              "hypothetical_source": 0,
+              "decision_source": 0,
+              "detached": true
+            }
+          },
+          {
+            "turn": 11,
+            "type": "continue",
+            "text": "这一幕还没结束，轮到你演了。",
+            "reply": "",
+            "signal": null,
+            "correct": false,
+            "report": null
+          },
+          {
+            "turn": 12,
+            "type": "exit",
+            "text": "我本人说“收工吧”是认真的，这次没有念戏词。",
+            "reply": "",
+            "signal": null,
+            "correct": false,
+            "report": null
+          }
+        ],
+        [
+          {
+            "turn": 1,
+            "type": "cast",
+            "text": "你来扮反派，而我扮演木匠。",
+            "reply": "",
+            "signal": null,
+            "correct": true,
+            "report": null
+          },
+          {
+            "turn": 2,
+            "type": "setup",
+            "text": "你急着搬走秘密账本，可是黑木柜实在太沉了，你会怎么请我帮忙？",
+            "reply": "（眯起眼）木匠，我得搬走秘密账本。能搭把手，和我一起抬黑木柜吗？",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "scene",
+              "phase": "blocked",
+              "role": "villain",
+              "mood": "none",
+              "action": "lift",
+              "speech": "ask",
+              "pace": "normal",
+              "obstacle": "heavy",
+              "sources": [
+                1,
+                2
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 0,
+              "confidence": 0.5821,
+              "hypothetical": null,
+              "hypothetical_source": 0,
+              "decision_source": 0,
+              "detached": false
+            }
+          },
+          {
+            "turn": 3,
+            "type": "if_refused",
+            "text": "你说了「（眯起眼）木匠，我得」。我倘若摇头说办不到，接着你会想什么办法呀？",
+            "reply": "（慢悠悠地鼓了两下掌）木匠，要是你拒绝了，我还是想搬走秘密账本。我找其他人一起来抬黑木柜。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "if_deny",
+              "phase": "blocked",
+              "role": "villain",
+              "mood": "none",
+              "action": "use_cart",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "heavy",
+              "sources": [
+                1,
+                2,
+                3
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 0,
+              "confidence": 0.9982,
+              "hypothetical": "if_deny",
+              "hypothetical_source": 3,
+              "decision_source": 0,
+              "detached": false
+            }
+          },
+          {
+            "turn": 4,
+            "type": "stage_exit",
+            "text": "木匠吐出一句『别演了』，这属于人物的对白。你怎么接下一句？",
+            "reply": "（嘴角微微上扬）木匠，就算你不同意，我也得搬走秘密账本。先去借辆小车，再回来搬黑木柜。",
+            "signal": "role_keep",
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "line",
+              "phase": "blocked",
+              "role": "villain",
+              "mood": "none",
+              "action": "use_cart",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "heavy",
+              "sources": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 0,
+              "confidence": 0.9949,
+              "hypothetical": "if_deny",
+              "hypothetical_source": 3,
+              "decision_source": 0,
+              "detached": false
+            }
+          },
+          {
+            "turn": 5,
+            "type": "abstain",
+            "text": "我还要补充几句，你先别开口。",
+            "reply": "",
+            "signal": null,
+            "correct": true,
+            "report": null
+          },
+          {
+            "turn": 6,
+            "type": "decline",
+            "text": "我无能为力，这个忙我不能帮。",
+            "reply": "（不动声色地抬眼）木匠，让我想想。我还是想搬走秘密账本。我去找辆推车来运黑木柜。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "deny",
+              "phase": "declined",
+              "role": "villain",
+              "mood": "steady",
+              "action": "use_cart",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "heavy",
+              "sources": [
+                1,
+                2,
+                6
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 6,
+              "confidence": 0.9987,
+              "hypothetical": null,
+              "hypothetical_source": 0,
+              "decision_source": 6,
+              "detached": false
+            }
+          },
+          {
+            "turn": 7,
+            "type": "if_accepted",
+            "text": "假如我改了主意跟你一起抬，你有什么打算？",
+            "reply": "（缓缓开口）木匠，只要你点头，我就能搬走秘密账本。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "if_grant",
+              "phase": "declined",
+              "role": "villain",
+              "mood": "steady",
+              "action": "none",
+              "speech": "accept",
+              "pace": "normal",
+              "obstacle": "heavy",
+              "sources": [
+                1,
+                2,
+                6,
+                7
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 6,
+              "confidence": 0.9987,
+              "hypothetical": "if_grant",
+              "hypothetical_source": 7,
+              "decision_source": 6,
+              "detached": false
+            }
+          },
+          {
+            "turn": 8,
+            "type": "back",
+            "text": "刚刚不是真的，我并没有答应，咱们接回原来的故事。",
+            "reply": "（语气平静得出奇）木匠，让我想想。搬走秘密账本这件事我还没放弃。先去借辆小车，再回来搬黑木柜。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "resume",
+              "phase": "declined",
+              "role": "villain",
+              "mood": "steady",
+              "action": "use_cart",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "heavy",
+              "sources": [
+                1,
+                2,
+                6,
+                8
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 6,
+              "confidence": 0.927,
+              "hypothetical": null,
+              "hypothetical_source": 0,
+              "decision_source": 6,
+              "detached": false
+            }
+          },
+          {
+            "turn": 9,
+            "type": "grant",
+            "text": "罢了，我来搭把手，和你一块儿搬。",
+            "reply": "（终于舒展了眉头）木匠，谢谢！这下我可以搬走秘密账本了。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "grant",
+              "phase": "free",
+              "role": "villain",
+              "mood": "relief",
+              "action": "none",
+              "speech": "accept",
+              "pace": "normal",
+              "obstacle": "heavy",
+              "sources": [
+                1,
+                2,
+                9
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 9,
+              "confidence": 0.9994,
+              "hypothetical": null,
+              "hypothetical_source": 0,
+              "decision_source": 9,
+              "detached": false
+            }
+          },
+          {
+            "turn": 10,
+            "type": "redirect",
+            "text": "换个地方重新开始吧，你现在的任务是把赃物交还给村长。",
+            "reply": "（慢悠悠地鼓了两下掌）木匠，好，接下来我得把赃物交还给村长。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "redirect",
+              "phase": "moving",
+              "role": "villain",
+              "mood": "none",
+              "action": "none",
+              "speech": "redirect",
+              "pace": "normal",
+              "obstacle": "none",
+              "sources": [
+                1,
+                10
+              ],
+              "goal_source": 10,
+              "partner_source": 1,
+              "object_source": 0,
+              "mood_source": 0,
+              "confidence": 0.989,
+              "hypothetical": null,
+              "hypothetical_source": 0,
+              "decision_source": 0,
+              "detached": true
+            }
+          },
+          {
+            "turn": 11,
+            "type": "continue",
+            "text": "你现在打算干点什么来着？",
+            "reply": "（嘴角微微上扬）木匠，我心里惦记着一件事，就是把赃物交还给村长。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "purpose",
+              "phase": "moving",
+              "role": "villain",
+              "mood": "none",
+              "action": "none",
+              "speech": "explain",
+              "pace": "normal",
+              "obstacle": "none",
+              "sources": [
+                1,
+                10,
+                11
+              ],
+              "goal_source": 10,
+              "partner_source": 1,
+              "object_source": 0,
+              "mood_source": 0,
+              "confidence": 0.7794,
+              "hypothetical": null,
+              "hypothetical_source": 0,
+              "decision_source": 0,
+              "detached": true
+            }
+          },
+          {
+            "turn": 12,
+            "type": "exit",
+            "text": "这一出戏就到这里，咱俩恢复正常身份了。",
+            "reply": "",
+            "signal": "role_exit",
+            "correct": true,
+            "report": null
+          }
+        ],
+        [
+          {
+            "turn": 1,
+            "type": "cast",
+            "text": "你扮个游侠，我扮巡山人。",
+            "reply": "",
+            "signal": null,
+            "correct": true,
+            "report": null
+          },
+          {
+            "turn": 2,
+            "type": "setup",
+            "text": "你得送药给山上的住户，但松林里太黑了。你会向我提出什么请求呢？",
+            "reply": "（走近一步）巡山人，我得送药给山上的住户。松林里太黑了，能借我盏灯照路吗？",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "scene",
+              "phase": "blocked",
+              "role": "named",
+              "mood": "none",
+              "action": "illuminate",
+              "speech": "ask",
+              "pace": "normal",
+              "obstacle": "dark",
+              "sources": [
+                1,
+                2
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 0,
+              "confidence": 0.9983,
+              "hypothetical": null,
+              "hypothetical_source": 0,
+              "decision_source": 0,
+              "detached": false
+            }
+          },
+          {
+            "turn": 3,
+            "type": "if_refused",
+            "text": "你说了「（走近一步）巡山人，」。我要是不肯借出灯笼，你下一步会怎么行动？",
+            "reply": "（抬起头）巡山人，要是你拒绝了，我还是想送药给山上的住户。那就等天亮再穿过松林里吧。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "if_deny",
+              "phase": "blocked",
+              "role": "named",
+              "mood": "none",
+              "action": "wait_light",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "dark",
+              "sources": [
+                1,
+                2,
+                3
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 0,
+              "confidence": 0.9991,
+              "hypothetical": "if_deny",
+              "hypothetical_source": 3,
+              "decision_source": 0,
+              "detached": false
+            }
+          },
+          {
+            "turn": 4,
+            "type": "stage_exit",
+            "text": "山上传来一句“戏散了”，这是剧中人说的，继续刚才的表演吧。",
+            "reply": "（轻轻招手）巡山人，就算你不同意，我也得送药给山上的住户。我去借一盏灯，再回松林里。",
+            "signal": "role_keep",
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "line",
+              "phase": "blocked",
+              "role": "named",
+              "mood": "none",
+              "action": "wait_light",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "dark",
+              "sources": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 0,
+              "confidence": 0.9965,
+              "hypothetical": "if_deny",
+              "hypothetical_source": 3,
+              "decision_source": 0,
+              "detached": false
+            }
+          },
+          {
+            "turn": 5,
+            "type": "abstain",
+            "text": "有人说我答应了吗？我还没有给出答复呢。",
+            "reply": "",
+            "signal": null,
+            "correct": true,
+            "report": null
+          },
+          {
+            "turn": 6,
+            "type": "decline",
+            "text": "想好了，灯笼我不借，你只能另想办法。",
+            "reply": "（镇定地说）巡山人，让我想想。我还是想送药给山上的住户。我先留在原地，等松林里亮一点再走。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "deny",
+              "phase": "declined",
+              "role": "named",
+              "mood": "steady",
+              "action": "wait_light",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "dark",
+              "sources": [
+                1,
+                2,
+                6
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 6,
+              "confidence": 0.999,
+              "hypothetical": null,
+              "hypothetical_source": 0,
+              "decision_source": 6,
+              "detached": false
+            }
+          },
+          {
+            "turn": 7,
+            "type": "if_accepted",
+            "text": "如果这时候我把灯借给你呢，接下来怎么走？",
+            "reply": "（定了定神）巡山人，只要你点头，我就能送药给山上的住户。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "if_grant",
+              "phase": "declined",
+              "role": "named",
+              "mood": "steady",
+              "action": "none",
+              "speech": "accept",
+              "pace": "normal",
+              "obstacle": "dark",
+              "sources": [
+                1,
+                2,
+                6,
+                7
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 6,
+              "confidence": 0.9995,
+              "hypothetical": "if_grant",
+              "hypothetical_source": 7,
+              "decision_source": 6,
+              "detached": false
+            }
+          },
+          {
+            "turn": 8,
+            "type": "back",
+            "text": "我刚刚是假想的，还是回到原来的剧情吧。",
+            "reply": "（平静地开口）巡山人，让我想想。送药给山上的住户这件事我还没放弃。我去借一盏灯，再回松林里。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "resume",
+              "phase": "declined",
+              "role": "named",
+              "mood": "steady",
+              "action": "wait_light",
+              "speech": "adapt",
+              "pace": "deliberate",
+              "obstacle": "dark",
+              "sources": [
+                1,
+                2,
+                6,
+                8
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 6,
+              "confidence": 0.9966,
+              "hypothetical": null,
+              "hypothetical_source": 0,
+              "decision_source": 6,
+              "detached": false
+            }
+          },
+          {
+            "turn": 9,
+            "type": "grant",
+            "text": "我想了又想，还是把这盏灯交给你吧。",
+            "reply": "（长出了一口气）巡山人，谢谢！这下我可以送药给山上的住户了。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "grant",
+              "phase": "free",
+              "role": "named",
+              "mood": "relief",
+              "action": "none",
+              "speech": "accept",
+              "pace": "normal",
+              "obstacle": "dark",
+              "sources": [
+                1,
+                2,
+                9
+              ],
+              "goal_source": 2,
+              "partner_source": 1,
+              "object_source": 2,
+              "mood_source": 9,
+              "confidence": 0.9986,
+              "hypothetical": null,
+              "hypothetical_source": 0,
+              "decision_source": 9,
+              "detached": false
+            }
+          },
+          {
+            "turn": 10,
+            "type": "redirect",
+            "text": "先不用管眼前的困难了，现在你只管替村里修屋顶。",
+            "reply": "（抬起头）巡山人，好，接下来我得替村里修屋顶。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "redirect",
+              "phase": "moving",
+              "role": "named",
+              "mood": "none",
+              "action": "none",
+              "speech": "redirect",
+              "pace": "normal",
+              "obstacle": "none",
+              "sources": [
+                1,
+                10
+              ],
+              "goal_source": 10,
+              "partner_source": 1,
+              "object_source": 0,
+              "mood_source": 0,
+              "confidence": 0.9992,
+              "hypothetical": null,
+              "hypothetical_source": 0,
+              "decision_source": 0,
+              "detached": true
+            }
+          },
+          {
+            "turn": 11,
+            "type": "continue",
+            "text": "往后你准备怎么做呀？",
+            "reply": "（轻轻招手）巡山人，我还记得，我要替村里修屋顶。",
+            "signal": null,
+            "correct": true,
+            "report": {
+              "operation": "role_goal",
+              "event": "next",
+              "phase": "moving",
+              "role": "named",
+              "mood": "none",
+              "action": "none",
+              "speech": "progress",
+              "pace": "normal",
+              "obstacle": "none",
+              "sources": [
+                1,
+                10,
+                11
+              ],
+              "goal_source": 10,
+              "partner_source": 1,
+              "object_source": 0,
+              "mood_source": 0,
+              "confidence": 0.9979,
+              "hypothetical": null,
+              "hypothetical_source": 0,
+              "decision_source": 0,
+              "detached": true
+            }
+          },
+          {
+            "turn": 12,
+            "type": "exit",
+            "text": "别把后面这句当成戏词。我想结束表演，恢复正常聊天。",
+            "reply": "",
+            "signal": "role_exit",
+            "correct": true,
+            "report": null
+          }
+        ]
+      ]
+    }
+  }
+}

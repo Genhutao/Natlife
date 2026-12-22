@@ -1,0 +1,38 @@
+{
+  "scope": "Regenerate newly trained streams without invoking the model. Compare full messages and labeled task-method pairs against the original history and development sets, scope probes and held-out conversations, transfer and proposal replies. Components of earlier training stages and shorter phrases can overlap. Counts include repeated training messages.",
+  "script": "3a6e9970037642ff0729f50a012dd3eee052840043910b1eed227cb20517c26a",
+  "evaluation_inputs": 5009,
+  "evaluation_pairs": 92,
+  "courses": {
+    "n1_outcome_observed": {
+      "parent": "n1_outcome_indirect",
+      "weights": "cc22de5b300b311a7804dcc1f0e09a88cf2af0d80b17b6f2c5a68a8da1e4b6b9",
+      "stream_sha256": "766cd65f3e5936c3dfa1047c5b320bb96e464f6f635f0fab78cde7eed3be39e7",
+      "counts": {
+        "identical_messages": 0,
+        "matching_task_and_method": 0,
+        "messages": 112000
+      }
+    },
+    "n1_outcome_observed_scope": {
+      "parent": "n1_outcome_observed",
+      "weights": "6fd8d098e793a46691f8caab5917c9b5491305c30971bd7b70cceb00e4327afe",
+      "stream_sha256": "4052b9e877e3993e043e75497285e1476f9fdadcab6107ef9a1d6e3c07e5bcc9",
+      "counts": {
+        "identical_messages": 0,
+        "matching_task_and_method": 0,
+        "messages": 116800
+      }
+    },
+    "n1_outcome_observed_edges": {
+      "parent": "n1_outcome_observed_scope",
+      "weights": "d38baac3cf392b5661181e738db215c9a321f549e0e23726f9c7dc87c8c501f2",
+      "stream_sha256": "25fb449afd503a82e719caaa11211448d336b8e6474b5ae316373087d3dc0de2",
+      "counts": {
+        "identical_messages": 0,
+        "matching_task_and_method": 0,
+        "messages": 92800
+      }
+    }
+  }
+}

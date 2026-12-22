@@ -327,10 +327,13 @@ def rank(net, graph, rows, expected, turn, day, *, without=""):
         scores.append(Vote(row, utility))
     scores.sort(key=lambda s: -s.value)
     if not expected:
-        # Do not let an isolated observation displace a well supported choice.
-        reliable = [s for s in scores if len(s.row.history) >= MIN_DAYS and not s.row.contested]
-        if reliable:
-            scores = reliable
+        # A single observation cannot displace established options. Within
+        # established options keep contradictory evidence until adjudication,
+        # just as for an explicit comparison. Otherwise a generic follow-up
+        # could silently endorse the runner-up and lose the contrary source.
+        established = [s for s in scores if len(s.row.history) >= MIN_DAYS]
+        if established:
+            scores = established
     votes = tuple(scores[:2])
     if any(v.row.contested for v in votes):
         return Verdict("conflict", votes)
