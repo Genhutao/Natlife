@@ -89,6 +89,7 @@ class Ledger:
         );
         CREATE INDEX IF NOT EXISTS by_batch ON requests(batch);
         CREATE INDEX IF NOT EXISTS by_group ON accepted(version,seed,serial);
+        CREATE INDEX IF NOT EXISTS by_grade ON accepted(version,level);
         -- Reconcile once on startup under the same writer lock as the
         -- triggers. Legacy workers still inserting into requests are counted.
         DELETE FROM batch_totals;
