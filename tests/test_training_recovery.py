@@ -1,6 +1,7 @@
 """Exact restart across a partial epoch, including optimizer moments and RNG."""
 
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -12,6 +13,11 @@ from natlife import continual
 
 def tiny_environment(monkeypatch):
     from fusion import frozen
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "external" / "Adhara2"))
+    from neural import tokenizer
+
+    monkeypatch.setattr(tokenizer, "EOS_ID", 2)
 
     class Scratch(nn.Module):
         def __init__(self):
@@ -40,9 +46,6 @@ def tiny_environment(monkeypatch):
 
 
 def test_resume_loss_order_and_optimizer(tmp_path, monkeypatch):
-    from neural import tokenizer
-
-    monkeypatch.setattr(tokenizer, "EOS_ID", 2)
     tiny_environment(monkeypatch)
     data = tmp_path / "demo.jsonl"
     data.write_text(
@@ -70,9 +73,6 @@ def test_resume_loss_order_and_optimizer(tmp_path, monkeypatch):
 
 
 def test_recovery_with_paired_batches_and_singles(tmp_path, monkeypatch):
-    from neural import tokenizer
-
-    monkeypatch.setattr(tokenizer, "EOS_ID", 2)
     tiny_environment(monkeypatch)
     data = tmp_path / "twins.jsonl"
     rows = [

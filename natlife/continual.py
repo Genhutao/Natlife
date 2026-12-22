@@ -149,7 +149,9 @@ def fit(
             raise ValueError("incompatible training recovery")
         carried = ck["losses"]
         steps = len(carried)
-        if not 0 < steps < (len(pairs) + batch_size - 1) // batch_size:
+        # Every contrasted pair fills one batch. The remaining examples
+        # can have a partial last batch. Include both in the cursor bound.
+        if not 0 < steps < (len(rows) + batch_size - 1) // batch_size:
             raise ValueError("invalid recovery cursor")
         with torch.no_grad():
             for p, saved in zip(params, ck["params"], strict=True):
