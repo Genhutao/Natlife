@@ -1,0 +1,3920 @@
+{
+  "seed": 183407,
+  "repeat": 40,
+  "notes": "Ten related synthetic groups. Each step must match, including unchanged L1 on distractions. Failure labels use one-based step indices.",
+  "sources": {
+    "quantity_holdout.py": "f4c45f52670ffd1e53281e9ddfb532f63a56940ed705f7c95c34987887f7e6f8",
+    "quantity_digits.py": "1d28331b1290e96236ed498cc3a43ef2ee8be6c3fa5af159c1172464583a2926",
+    "quantity_runtime.py": "3a316544997581da7b47cb0d6b507ae181f37e068a72e89a78f7022078cce911",
+    "quantity_net.py": "4b235da0336f0a25906785bbf5e4eefaf11304760cfb809384c381b6c3326c98",
+    "quantity_machine.py": "92d8670e0dace223f71c729450a8696acd99f1b9159c1efc163ee13fe09df87d",
+    "n1_quantity_machine.pt": "48b33fe3e5828e44cd514216eb547e795cddff825e16f0694210687c20179e89"
+  },
+  "models": {
+    "n1_quantity_rehearse": {
+      "n": 400,
+      "correct": 126,
+      "sha256": "96a74611d98d6454218a5aae11d2d02434ec846c04f74f7f0df5595e208caecf",
+      "groups": {
+        "place_gain": {
+          "n": 40,
+          "correct": 5,
+          "failures": {
+            "1_memory": 35
+          },
+          "examples": [
+            {
+              "turn": 5,
+              "expected": {
+                "text": "栈桥边原本有28只红嘴鸥。不多久又有5只飞回来了，这地方现在有几只？只给数字。",
+                "facts": [
+                  [
+                    "",
+                    "红嘴鸥",
+                    "只",
+                    33,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "value",
+                "sources": [
+                  5
+                ],
+                "answer": "33"
+              },
+              "event": null,
+              "output": null,
+              "report": null,
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "expected": {
+                "text": "石拱门旁原本有八十一辆越野车。不多久又有7辆开过来了，这地方现在有几辆？只给数字。",
+                "facts": [
+                  [
+                    "",
+                    "越野车",
+                    "辆",
+                    88,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "value",
+                "sources": [
+                  5
+                ],
+                "answer": "88"
+              },
+              "event": null,
+              "output": null,
+              "report": null,
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        },
+        "resume_gain": {
+          "n": 40,
+          "correct": 4,
+          "failures": {
+            "1_memory": 35,
+            "3_memory": 1
+          },
+          "examples": [
+            {
+              "turn": 5,
+              "expected": {
+                "text": "栈桥边原本有28只红嘴鸥。",
+                "facts": [
+                  [
+                    "",
+                    "红嘴鸥",
+                    "只",
+                    28,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  5
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "28",
+                  "",
+                  "红嘴鸥",
+                  "栈桥边",
+                  "",
+                  "只",
+                  ""
+                ],
+                0.9955951571464539,
+                0.9755932092666626
+              ],
+              "output": "记下了，28只红嘴鸥。",
+              "report": {
+                "confidence": 0.97559,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  5
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "栈桥边",
+                  "item": "红嘴鸥",
+                  "unit": "只",
+                  "value": 28,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "expected": {
+                "text": "石拱门旁原本有八十一辆越野车。",
+                "facts": [
+                  [
+                    "",
+                    "越野车",
+                    "辆",
+                    81,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  5
+                ],
+                "answer": ""
+              },
+              "event": null,
+              "output": null,
+              "report": null,
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        },
+        "place_loss": {
+          "n": 40,
+          "correct": 1,
+          "failures": {
+            "1_memory": 39
+          },
+          "examples": [
+            {
+              "turn": 5,
+              "expected": {
+                "text": "栈桥边原本有28只红嘴鸥。不多久又有5只飞走了，这地方现在有几只？只给数字。",
+                "facts": [
+                  [
+                    "",
+                    "红嘴鸥",
+                    "只",
+                    23,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "value",
+                "sources": [
+                  5
+                ],
+                "answer": "23"
+              },
+              "event": null,
+              "output": null,
+              "report": null,
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "expected": {
+                "text": "石拱门旁原本有八十一辆越野车。不多久又有7辆开走了，这地方现在有几辆？只给数字。",
+                "facts": [
+                  [
+                    "",
+                    "越野车",
+                    "辆",
+                    74,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "value",
+                "sources": [
+                  5
+                ],
+                "answer": "74"
+              },
+              "event": null,
+              "output": null,
+              "report": null,
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        },
+        "resume_loss": {
+          "n": 40,
+          "correct": 1,
+          "failures": {
+            "1_memory": 35,
+            "3_memory": 4
+          },
+          "examples": [
+            {
+              "turn": 5,
+              "expected": {
+                "text": "栈桥边原本有28只红嘴鸥。",
+                "facts": [
+                  [
+                    "",
+                    "红嘴鸥",
+                    "只",
+                    28,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  5
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "28",
+                  "",
+                  "红嘴鸥",
+                  "栈桥边",
+                  "",
+                  "只",
+                  ""
+                ],
+                0.9955951571464539,
+                0.9755932092666626
+              ],
+              "output": "记下了，28只红嘴鸥。",
+              "report": {
+                "confidence": 0.97559,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  5
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "栈桥边",
+                  "item": "红嘴鸥",
+                  "unit": "只",
+                  "value": 28,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "expected": {
+                "text": "石拱门旁原本有八十一辆越野车。",
+                "facts": [
+                  [
+                    "",
+                    "越野车",
+                    "辆",
+                    81,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  5
+                ],
+                "answer": ""
+              },
+              "event": null,
+              "output": null,
+              "report": null,
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        },
+        "novel_name_item": {
+          "n": 40,
+          "correct": 26,
+          "failures": {
+            "2_action": 4,
+            "1_memory": 10
+          },
+          "examples": [
+            {
+              "turn": 6,
+              "expected": {
+                "text": "卢婉珂手里还有几颗橄榄核？请直接报数字。",
+                "facts": [
+                  [
+                    "卢婉珂",
+                    "橄榄核",
+                    "颗",
+                    76,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "value",
+                "sources": [
+                  5,
+                  6
+                ],
+                "answer": "76"
+              },
+              "event": [
+                "ask",
+                "event",
+                "digits",
+                [
+                  "",
+                  "",
+                  "橄榄",
+                  "卢婉珂",
+                  "",
+                  "颗",
+                  ""
+                ],
+                0.9952850937843323,
+                0.7381051182746887
+              ],
+              "output": "还缺一个数，暂时算不出。",
+              "report": {
+                "confidence": 0.73811,
+                "op": "ask",
+                "mode": "event",
+                "form": "digits",
+                "action": "unknown",
+                "verified": false,
+                "committed": false,
+                "sources": [
+                  6
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "卢婉珂",
+                  "item": "橄榄核",
+                  "unit": "颗",
+                  "value": 76,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "expected": {
+                "text": "茹珺手里还有几颗橄榄核？请直接报数字。",
+                "facts": [
+                  [
+                    "茹珺",
+                    "橄榄核",
+                    "颗",
+                    81,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "value",
+                "sources": [
+                  5,
+                  6
+                ],
+                "answer": "81"
+              },
+              "event": [
+                "ask",
+                "event",
+                "digits",
+                [
+                  "",
+                  "",
+                  "橄榄",
+                  "茹珺",
+                  "",
+                  "颗",
+                  ""
+                ],
+                0.9959985017776489,
+                0.516076385974884
+              ],
+              "output": "还缺一个数，暂时算不出。",
+              "report": {
+                "confidence": 0.51608,
+                "op": "ask",
+                "mode": "event",
+                "form": "digits",
+                "action": "unknown",
+                "verified": false,
+                "committed": false,
+                "sources": [
+                  6
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "茹珺",
+                  "item": "橄榄核",
+                  "unit": "颗",
+                  "value": 81,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        },
+        "two_changes": {
+          "n": 40,
+          "correct": 26,
+          "failures": {
+            "5_action": 4,
+            "1_memory": 10
+          },
+          "examples": [
+            {
+              "turn": 9,
+              "expected": {
+                "text": "卢婉珂手里还有几颗橄榄核？请直接报数字。",
+                "facts": [
+                  [
+                    "卢婉珂",
+                    "橄榄核",
+                    "颗",
+                    77,
+                    [
+                      5,
+                      7,
+                      8
+                    ]
+                  ]
+                ],
+                "action": "value",
+                "sources": [
+                  5,
+                  7,
+                  8,
+                  9
+                ],
+                "answer": "77"
+              },
+              "event": [
+                "ask",
+                "event",
+                "digits",
+                [
+                  "",
+                  "",
+                  "橄榄",
+                  "卢婉珂",
+                  "",
+                  "颗",
+                  ""
+                ],
+                0.9952850937843323,
+                0.7381051182746887
+              ],
+              "output": "还缺一个数，暂时算不出。",
+              "report": {
+                "confidence": 0.73811,
+                "op": "ask",
+                "mode": "event",
+                "form": "digits",
+                "action": "unknown",
+                "verified": false,
+                "committed": false,
+                "sources": [
+                  9
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "卢婉珂",
+                  "item": "橄榄核",
+                  "unit": "颗",
+                  "value": 77,
+                  "origins": [
+                    5,
+                    7,
+                    8
+                  ],
+                  "equation": "80-3=77"
+                }
+              ]
+            },
+            {
+              "turn": 9,
+              "expected": {
+                "text": "茹珺手里还有几颗橄榄核？请直接报数字。",
+                "facts": [
+                  [
+                    "茹珺",
+                    "橄榄核",
+                    "颗",
+                    84,
+                    [
+                      5,
+                      7,
+                      8
+                    ]
+                  ]
+                ],
+                "action": "value",
+                "sources": [
+                  5,
+                  7,
+                  8,
+                  9
+                ],
+                "answer": "84"
+              },
+              "event": [
+                "ask",
+                "event",
+                "digits",
+                [
+                  "",
+                  "",
+                  "橄榄",
+                  "茹珺",
+                  "",
+                  "颗",
+                  ""
+                ],
+                0.9959985017776489,
+                0.516076385974884
+              ],
+              "output": "还缺一个数，暂时算不出。",
+              "report": {
+                "confidence": 0.51608,
+                "op": "ask",
+                "mode": "event",
+                "form": "digits",
+                "action": "unknown",
+                "verified": false,
+                "committed": false,
+                "sources": [
+                  9
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "茹珺",
+                  "item": "橄榄核",
+                  "unit": "颗",
+                  "value": 84,
+                  "origins": [
+                    5,
+                    7,
+                    8
+                  ],
+                  "equation": "87-3=84"
+                }
+              ]
+            }
+          ]
+        },
+        "gift": {
+          "n": 40,
+          "correct": 0,
+          "failures": {
+            "2_memory": 30,
+            "1_memory": 10
+          },
+          "examples": [
+            {
+              "turn": 6,
+              "expected": {
+                "text": "温砚青也有3枚珐琅扣。",
+                "facts": [
+                  [
+                    "禹畅",
+                    "珐琅扣",
+                    "枚",
+                    28,
+                    [
+                      5
+                    ]
+                  ],
+                  [
+                    "温砚青",
+                    "珐琅扣",
+                    "枚",
+                    3,
+                    [
+                      6
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  6
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "3",
+                  "",
+                  "珐琅扣",
+                  "温砚青也",
+                  "",
+                  "枚",
+                  ""
+                ],
+                0.9933429956436157,
+                0.9936016201972961
+              ],
+              "output": "记下了，3枚珐琅扣。",
+              "report": {
+                "confidence": 0.99334,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  6
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "禹畅",
+                  "item": "珐琅扣",
+                  "unit": "枚",
+                  "value": 28,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "温砚青也",
+                  "item": "珐琅扣",
+                  "unit": "枚",
+                  "value": 3,
+                  "origins": [
+                    6
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "expected": {
+                "text": "狄蕴也有7张拓片。",
+                "facts": [
+                  [
+                    "温砚青",
+                    "拓片",
+                    "张",
+                    81,
+                    [
+                      5
+                    ]
+                  ],
+                  [
+                    "狄蕴",
+                    "拓片",
+                    "张",
+                    7,
+                    [
+                      6
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  6
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "7",
+                  "",
+                  "拓片",
+                  "也",
+                  "",
+                  "张",
+                  ""
+                ],
+                0.9848048686981201,
+                0.623676061630249
+              ],
+              "output": "记下了，7张拓片。",
+              "report": {
+                "confidence": 0.62368,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  6
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "温砚青",
+                  "item": "拓片",
+                  "unit": "张",
+                  "value": 81,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "也",
+                  "item": "拓片",
+                  "unit": "张",
+                  "value": 7,
+                  "origins": [
+                    6
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        },
+        "borrow": {
+          "n": 40,
+          "correct": 0,
+          "failures": {
+            "2_memory": 30,
+            "1_memory": 10
+          },
+          "examples": [
+            {
+              "turn": 6,
+              "expected": {
+                "text": "温砚青也有3枚珐琅扣。",
+                "facts": [
+                  [
+                    "禹畅",
+                    "珐琅扣",
+                    "枚",
+                    28,
+                    [
+                      5
+                    ]
+                  ],
+                  [
+                    "温砚青",
+                    "珐琅扣",
+                    "枚",
+                    3,
+                    [
+                      6
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  6
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "3",
+                  "",
+                  "珐琅扣",
+                  "温砚青也",
+                  "",
+                  "枚",
+                  ""
+                ],
+                0.9933429956436157,
+                0.9936016201972961
+              ],
+              "output": "记下了，3枚珐琅扣。",
+              "report": {
+                "confidence": 0.99334,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  6
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "禹畅",
+                  "item": "珐琅扣",
+                  "unit": "枚",
+                  "value": 28,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "温砚青也",
+                  "item": "珐琅扣",
+                  "unit": "枚",
+                  "value": 3,
+                  "origins": [
+                    6
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "expected": {
+                "text": "狄蕴也有7张拓片。",
+                "facts": [
+                  [
+                    "温砚青",
+                    "拓片",
+                    "张",
+                    81,
+                    [
+                      5
+                    ]
+                  ],
+                  [
+                    "狄蕴",
+                    "拓片",
+                    "张",
+                    7,
+                    [
+                      6
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  6
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "7",
+                  "",
+                  "拓片",
+                  "也",
+                  "",
+                  "张",
+                  ""
+                ],
+                0.9848048686981201,
+                0.623676061630249
+              ],
+              "output": "记下了，7张拓片。",
+              "report": {
+                "confidence": 0.62368,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  6
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "温砚青",
+                  "item": "拓片",
+                  "unit": "张",
+                  "value": 81,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "也",
+                  "item": "拓片",
+                  "unit": "张",
+                  "value": 7,
+                  "origins": [
+                    6
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        },
+        "quoted": {
+          "n": 40,
+          "correct": 25,
+          "failures": {
+            "1_memory": 15
+          },
+          "examples": [
+            {
+              "turn": 5,
+              "expected": {
+                "text": "帮忙把「荷叶下面有34条小泥鳅，又有3条游过来」翻译成法语。",
+                "facts": [],
+                "action": "",
+                "sources": [],
+                "answer": ""
+              },
+              "event": [
+                "plus",
+                "event",
+                "normal",
+                [
+                  "34",
+                  "3",
+                  "小泥鳅",
+                  "",
+                  "",
+                  "条",
+                  ""
+                ],
+                0.8691368103027344,
+                0.8993721604347229
+              ],
+              "output": "一共37条。",
+              "report": {
+                "confidence": 0.86914,
+                "op": "plus",
+                "mode": "event",
+                "form": "normal",
+                "action": "total",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  5
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "",
+                  "item": "小泥鳅",
+                  "unit": "条",
+                  "value": 37,
+                  "origins": [
+                    5
+                  ],
+                  "equation": "34+3=37"
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "expected": {
+                "text": "帮忙把「旧车站外有62名登山客，又有9名赶来」翻译成法语。",
+                "facts": [],
+                "action": "",
+                "sources": [],
+                "answer": ""
+              },
+              "event": [
+                "plus",
+                "event",
+                "normal",
+                [
+                  "62",
+                  "9",
+                  "登山客",
+                  "",
+                  "",
+                  "名",
+                  ""
+                ],
+                0.9504932761192322,
+                0.6053852438926697
+              ],
+              "output": "一共71名。",
+              "report": {
+                "confidence": 0.60539,
+                "op": "plus",
+                "mode": "event",
+                "form": "normal",
+                "action": "total",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  5
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "",
+                  "item": "登山客",
+                  "unit": "名",
+                  "value": 71,
+                  "origins": [
+                    5
+                  ],
+                  "equation": "62+9=71"
+                }
+              ]
+            }
+          ]
+        },
+        "non_quantity": {
+          "n": 40,
+          "correct": 38,
+          "failures": {
+            "1_memory": 2
+          },
+          "examples": [
+            {
+              "turn": 5,
+              "expected": {
+                "text": "请扮演一位摊主，说服卢婉珂买10本剪谱。",
+                "facts": [],
+                "action": "",
+                "sources": [],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "10",
+                  "",
+                  "剪谱",
+                  "",
+                  "",
+                  "本",
+                  ""
+                ],
+                0.9415943026542664,
+                0.6856710314750671
+              ],
+              "output": "记下了，10本剪谱。",
+              "report": {
+                "confidence": 0.68567,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  5
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "",
+                  "item": "剪谱",
+                  "unit": "本",
+                  "value": 10,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "expected": {
+                "text": "请扮演一位摊主，说服茹珺买7支描线笔。",
+                "facts": [],
+                "action": "",
+                "sources": [],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "7",
+                  "",
+                  "描线笔",
+                  "",
+                  "",
+                  "支",
+                  ""
+                ],
+                0.944884181022644,
+                0.677776575088501
+              ],
+              "output": "记下了，7支描线笔。",
+              "report": {
+                "confidence": 0.67778,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  5
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "",
+                  "item": "描线笔",
+                  "unit": "支",
+                  "value": 7,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "n1_quantity_motion_mix": {
+      "n": 400,
+      "correct": 172,
+      "sha256": "f9059d9b261a555c4172fc1567247490c86e37ffece5d567089c53543259e5e5",
+      "groups": {
+        "place_gain": {
+          "n": 40,
+          "correct": 18,
+          "failures": {
+            "1_memory": 22
+          },
+          "examples": [
+            {
+              "turn": 5,
+              "expected": {
+                "text": "石拱门旁原本有八十一辆越野车。不多久又有7辆开过来了，这地方现在有几辆？只给数字。",
+                "facts": [
+                  [
+                    "",
+                    "越野车",
+                    "辆",
+                    88,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "value",
+                "sources": [
+                  5
+                ],
+                "answer": "88"
+              },
+              "event": null,
+              "output": null,
+              "report": null,
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "expected": {
+                "text": "荷叶下面原本有34条小泥鳅。不多久又有三条游过来了，这地方现在有几条？只给数字。",
+                "facts": [
+                  [
+                    "",
+                    "小泥鳅",
+                    "条",
+                    37,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "value",
+                "sources": [
+                  5
+                ],
+                "answer": "37"
+              },
+              "event": [
+                "plus",
+                "event",
+                "digits",
+                [
+                  "34",
+                  "三",
+                  "小泥鳅",
+                  "荷叶下面",
+                  "",
+                  "条",
+                  ""
+                ],
+                0.9911401867866516,
+                0.6822062134742737
+              ],
+              "output": "37",
+              "report": {
+                "confidence": 0.68221,
+                "op": "plus",
+                "mode": "event",
+                "form": "digits",
+                "action": "value",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  5
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "荷叶下面",
+                  "item": "小泥鳅",
+                  "unit": "条",
+                  "value": 37,
+                  "origins": [
+                    5
+                  ],
+                  "equation": "34+3=37"
+                }
+              ]
+            }
+          ]
+        },
+        "resume_gain": {
+          "n": 40,
+          "correct": 6,
+          "failures": {
+            "1_memory": 30,
+            "3_memory": 4
+          },
+          "examples": [
+            {
+              "turn": 5,
+              "expected": {
+                "text": "栈桥边原本有28只红嘴鸥。",
+                "facts": [
+                  [
+                    "",
+                    "红嘴鸥",
+                    "只",
+                    28,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  5
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "28",
+                  "",
+                  "红嘴鸥",
+                  "栈桥边",
+                  "",
+                  "只",
+                  ""
+                ],
+                0.9963717460632324,
+                0.5266346335411072
+              ],
+              "output": "记下了，28只红嘴鸥。",
+              "report": {
+                "confidence": 0.52663,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  5
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "栈桥边",
+                  "item": "红嘴鸥",
+                  "unit": "只",
+                  "value": 28,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "expected": {
+                "text": "石拱门旁原本有八十一辆越野车。",
+                "facts": [
+                  [
+                    "",
+                    "越野车",
+                    "辆",
+                    81,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  5
+                ],
+                "answer": ""
+              },
+              "event": null,
+              "output": null,
+              "report": null,
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        },
+        "place_loss": {
+          "n": 40,
+          "correct": 21,
+          "failures": {
+            "1_memory": 19
+          },
+          "examples": [
+            {
+              "turn": 5,
+              "expected": {
+                "text": "荷叶下面原本有34条小泥鳅。不多久又有三条游开了，这地方现在有几条？只给数字。",
+                "facts": [
+                  [
+                    "",
+                    "小泥鳅",
+                    "条",
+                    31,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "value",
+                "sources": [
+                  5
+                ],
+                "answer": "31"
+              },
+              "event": [
+                "minus",
+                "event",
+                "digits",
+                [
+                  "34",
+                  "三",
+                  "小泥鳅",
+                  "荷叶下面",
+                  "",
+                  "条",
+                  ""
+                ],
+                0.9921654462814331,
+                0.501652717590332
+              ],
+              "output": "31",
+              "report": {
+                "confidence": 0.50165,
+                "op": "minus",
+                "mode": "event",
+                "form": "digits",
+                "action": "value",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  5
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "荷叶下面",
+                  "item": "小泥鳅",
+                  "unit": "条",
+                  "value": 31,
+                  "origins": [
+                    5
+                  ],
+                  "equation": "34-3=31"
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "expected": {
+                "text": "紫藤架下原本有49只狸花猫。不多久又有2只跑远了，这地方现在有几只？只给数字。",
+                "facts": [
+                  [
+                    "",
+                    "狸花猫",
+                    "只",
+                    47,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "value",
+                "sources": [
+                  5
+                ],
+                "answer": "47"
+              },
+              "event": null,
+              "output": null,
+              "report": null,
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        },
+        "resume_loss": {
+          "n": 40,
+          "correct": 6,
+          "failures": {
+            "1_memory": 30,
+            "3_memory": 4
+          },
+          "examples": [
+            {
+              "turn": 5,
+              "expected": {
+                "text": "栈桥边原本有28只红嘴鸥。",
+                "facts": [
+                  [
+                    "",
+                    "红嘴鸥",
+                    "只",
+                    28,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  5
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "28",
+                  "",
+                  "红嘴鸥",
+                  "栈桥边",
+                  "",
+                  "只",
+                  ""
+                ],
+                0.9963717460632324,
+                0.5266346335411072
+              ],
+              "output": "记下了，28只红嘴鸥。",
+              "report": {
+                "confidence": 0.52663,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  5
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "栈桥边",
+                  "item": "红嘴鸥",
+                  "unit": "只",
+                  "value": 28,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "expected": {
+                "text": "石拱门旁原本有八十一辆越野车。",
+                "facts": [
+                  [
+                    "",
+                    "越野车",
+                    "辆",
+                    81,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  5
+                ],
+                "answer": ""
+              },
+              "event": null,
+              "output": null,
+              "report": null,
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        },
+        "novel_name_item": {
+          "n": 40,
+          "correct": 37,
+          "failures": {
+            "1_memory": 3
+          },
+          "examples": [
+            {
+              "turn": 5,
+              "expected": {
+                "text": "狄蕴手里有73件护具。",
+                "facts": [
+                  [
+                    "狄蕴",
+                    "护具",
+                    "件",
+                    73,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  5
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "73",
+                  "",
+                  "护具",
+                  "狄蕴",
+                  "",
+                  "件",
+                  ""
+                ],
+                0.9930716156959534,
+                0.4982050955295563
+              ],
+              "output": null,
+              "report": null,
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "expected": {
+                "text": "闻靖之手里有27本剪谱。",
+                "facts": [
+                  [
+                    "闻靖之",
+                    "剪谱",
+                    "本",
+                    27,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  5
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "27",
+                  "",
+                  "剪谱",
+                  "闻靖",
+                  "",
+                  "本",
+                  ""
+                ],
+                0.9962276220321655,
+                0.9264864921569824
+              ],
+              "output": "记下了，27本剪谱。",
+              "report": {
+                "confidence": 0.92649,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  5
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "闻靖",
+                  "item": "剪谱",
+                  "unit": "本",
+                  "value": 27,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        },
+        "two_changes": {
+          "n": 40,
+          "correct": 37,
+          "failures": {
+            "1_memory": 3
+          },
+          "examples": [
+            {
+              "turn": 5,
+              "expected": {
+                "text": "狄蕴手里有73件护具。",
+                "facts": [
+                  [
+                    "狄蕴",
+                    "护具",
+                    "件",
+                    73,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  5
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "73",
+                  "",
+                  "护具",
+                  "狄蕴",
+                  "",
+                  "件",
+                  ""
+                ],
+                0.9930716156959534,
+                0.4982050955295563
+              ],
+              "output": null,
+              "report": null,
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "expected": {
+                "text": "闻靖之手里有27本剪谱。",
+                "facts": [
+                  [
+                    "闻靖之",
+                    "剪谱",
+                    "本",
+                    27,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  5
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "27",
+                  "",
+                  "剪谱",
+                  "闻靖",
+                  "",
+                  "本",
+                  ""
+                ],
+                0.9962276220321655,
+                0.9264864921569824
+              ],
+              "output": "记下了，27本剪谱。",
+              "report": {
+                "confidence": 0.92649,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  5
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "闻靖",
+                  "item": "剪谱",
+                  "unit": "本",
+                  "value": 27,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        },
+        "gift": {
+          "n": 40,
+          "correct": 2,
+          "failures": {
+            "2_memory": 35,
+            "1_memory": 3
+          },
+          "examples": [
+            {
+              "turn": 6,
+              "expected": {
+                "text": "温砚青也有3枚珐琅扣。",
+                "facts": [
+                  [
+                    "禹畅",
+                    "珐琅扣",
+                    "枚",
+                    28,
+                    [
+                      5
+                    ]
+                  ],
+                  [
+                    "温砚青",
+                    "珐琅扣",
+                    "枚",
+                    3,
+                    [
+                      6
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  6
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "3",
+                  "",
+                  "珐琅扣",
+                  "温砚青也",
+                  "",
+                  "枚",
+                  ""
+                ],
+                0.9944256544113159,
+                0.914201021194458
+              ],
+              "output": "记下了，3枚珐琅扣。",
+              "report": {
+                "confidence": 0.9142,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  6
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "禹畅",
+                  "item": "珐琅扣",
+                  "unit": "枚",
+                  "value": 28,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "温砚青也",
+                  "item": "珐琅扣",
+                  "unit": "枚",
+                  "value": 3,
+                  "origins": [
+                    6
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "expected": {
+                "text": "狄蕴也有7张拓片。",
+                "facts": [
+                  [
+                    "温砚青",
+                    "拓片",
+                    "张",
+                    81,
+                    [
+                      5
+                    ]
+                  ],
+                  [
+                    "狄蕴",
+                    "拓片",
+                    "张",
+                    7,
+                    [
+                      6
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  6
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "7",
+                  "",
+                  "拓片",
+                  "狄蕴也",
+                  "",
+                  "张",
+                  ""
+                ],
+                0.9896482825279236,
+                0.9796470403671265
+              ],
+              "output": "记下了，7张拓片。",
+              "report": {
+                "confidence": 0.97965,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  6
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "温砚青",
+                  "item": "拓片",
+                  "unit": "张",
+                  "value": 81,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "狄蕴也",
+                  "item": "拓片",
+                  "unit": "张",
+                  "value": 7,
+                  "origins": [
+                    6
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        },
+        "borrow": {
+          "n": 40,
+          "correct": 0,
+          "failures": {
+            "2_memory": 35,
+            "1_memory": 3,
+            "3_memory": 2
+          },
+          "examples": [
+            {
+              "turn": 6,
+              "expected": {
+                "text": "温砚青也有3枚珐琅扣。",
+                "facts": [
+                  [
+                    "禹畅",
+                    "珐琅扣",
+                    "枚",
+                    28,
+                    [
+                      5
+                    ]
+                  ],
+                  [
+                    "温砚青",
+                    "珐琅扣",
+                    "枚",
+                    3,
+                    [
+                      6
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  6
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "3",
+                  "",
+                  "珐琅扣",
+                  "温砚青也",
+                  "",
+                  "枚",
+                  ""
+                ],
+                0.9944256544113159,
+                0.914201021194458
+              ],
+              "output": "记下了，3枚珐琅扣。",
+              "report": {
+                "confidence": 0.9142,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  6
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "禹畅",
+                  "item": "珐琅扣",
+                  "unit": "枚",
+                  "value": 28,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "温砚青也",
+                  "item": "珐琅扣",
+                  "unit": "枚",
+                  "value": 3,
+                  "origins": [
+                    6
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "expected": {
+                "text": "狄蕴也有7张拓片。",
+                "facts": [
+                  [
+                    "温砚青",
+                    "拓片",
+                    "张",
+                    81,
+                    [
+                      5
+                    ]
+                  ],
+                  [
+                    "狄蕴",
+                    "拓片",
+                    "张",
+                    7,
+                    [
+                      6
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  6
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "7",
+                  "",
+                  "拓片",
+                  "狄蕴也",
+                  "",
+                  "张",
+                  ""
+                ],
+                0.9896482825279236,
+                0.9796470403671265
+              ],
+              "output": "记下了，7张拓片。",
+              "report": {
+                "confidence": 0.97965,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  6
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "温砚青",
+                  "item": "拓片",
+                  "unit": "张",
+                  "value": 81,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "狄蕴也",
+                  "item": "拓片",
+                  "unit": "张",
+                  "value": 7,
+                  "origins": [
+                    6
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        },
+        "quoted": {
+          "n": 40,
+          "correct": 7,
+          "failures": {
+            "1_memory": 33
+          },
+          "examples": [
+            {
+              "turn": 5,
+              "expected": {
+                "text": "帮忙把「栈桥边有28只红嘴鸥，又有5只飞回来」翻译成法语。",
+                "facts": [],
+                "action": "",
+                "sources": [],
+                "answer": ""
+              },
+              "event": [
+                "plus",
+                "event",
+                "normal",
+                [
+                  "28",
+                  "5",
+                  "红嘴鸥",
+                  "",
+                  "",
+                  "只",
+                  ""
+                ],
+                0.8349705338478088,
+                0.9179831147193909
+              ],
+              "output": "一共33只。",
+              "report": {
+                "confidence": 0.83497,
+                "op": "plus",
+                "mode": "event",
+                "form": "normal",
+                "action": "total",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  5
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "",
+                  "item": "红嘴鸥",
+                  "unit": "只",
+                  "value": 33,
+                  "origins": [
+                    5
+                  ],
+                  "equation": "28+5=33"
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "expected": {
+                "text": "帮忙把「石拱门旁有81辆越野车，又有7辆开过来」翻译成法语。",
+                "facts": [],
+                "action": "",
+                "sources": [],
+                "answer": ""
+              },
+              "event": [
+                "plus",
+                "event",
+                "normal",
+                [
+                  "81",
+                  "7",
+                  "越野车",
+                  "",
+                  "",
+                  "辆",
+                  ""
+                ],
+                0.8296213150024414,
+                0.9215456247329712
+              ],
+              "output": "一共88辆。",
+              "report": {
+                "confidence": 0.82962,
+                "op": "plus",
+                "mode": "event",
+                "form": "normal",
+                "action": "total",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  5
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "",
+                  "item": "越野车",
+                  "unit": "辆",
+                  "value": 88,
+                  "origins": [
+                    5
+                  ],
+                  "equation": "81+7=88"
+                }
+              ]
+            }
+          ]
+        },
+        "non_quantity": {
+          "n": 40,
+          "correct": 38,
+          "failures": {
+            "1_memory": 2
+          },
+          "examples": [
+            {
+              "turn": 5,
+              "expected": {
+                "text": "请扮演一位摊主，说服卢婉珂买10本剪谱。",
+                "facts": [],
+                "action": "",
+                "sources": [],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "10",
+                  "",
+                  "剪谱",
+                  "",
+                  "",
+                  "本",
+                  ""
+                ],
+                0.8876367211341858,
+                0.6927415728569031
+              ],
+              "output": "记下了，10本剪谱。",
+              "report": {
+                "confidence": 0.69274,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  5
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "",
+                  "item": "剪谱",
+                  "unit": "本",
+                  "value": 10,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "expected": {
+                "text": "请扮演一位摊主，说服茹珺买7支描线笔。",
+                "facts": [],
+                "action": "",
+                "sources": [],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "7",
+                  "",
+                  "描线笔",
+                  "",
+                  "",
+                  "支",
+                  ""
+                ],
+                0.9565756320953369,
+                0.8236573338508606
+              ],
+              "output": "记下了，7支描线笔。",
+              "report": {
+                "confidence": 0.82366,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  5
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "",
+                  "item": "描线笔",
+                  "unit": "支",
+                  "value": 7,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "n1_quantity_context": {
+      "n": 400,
+      "correct": 258,
+      "sha256": "7c5454f95442e6e264821a3f7ec2caa20de9355b2ecb392a069c8404fc590424",
+      "groups": {
+        "place_gain": {
+          "n": 40,
+          "correct": 28,
+          "failures": {
+            "1_memory": 12
+          },
+          "examples": [
+            {
+              "turn": 5,
+              "expected": {
+                "text": "荷叶下面原本有34条小泥鳅。不多久又有三条游过来了，这地方现在有几条？只给数字。",
+                "facts": [
+                  [
+                    "",
+                    "小泥鳅",
+                    "条",
+                    37,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "value",
+                "sources": [
+                  5
+                ],
+                "answer": "37"
+              },
+              "event": [
+                "plus",
+                "event",
+                "digits",
+                [
+                  "34",
+                  "三",
+                  "小泥鳅",
+                  "荷叶下面",
+                  "",
+                  "条",
+                  ""
+                ],
+                0.9914805889129639,
+                0.40558677911758423
+              ],
+              "output": null,
+              "report": null,
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "expected": {
+                "text": "紫藤架下原本有49只狸花猫。不多久又有2只跑回来了，这地方现在有几只？只给数字。",
+                "facts": [
+                  [
+                    "",
+                    "狸花猫",
+                    "只",
+                    51,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "value",
+                "sources": [
+                  5
+                ],
+                "answer": "51"
+              },
+              "event": null,
+              "output": null,
+              "report": null,
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        },
+        "resume_gain": {
+          "n": 40,
+          "correct": 19,
+          "failures": {
+            "1_memory": 19,
+            "3_memory": 2
+          },
+          "examples": [
+            {
+              "turn": 5,
+              "expected": {
+                "text": "荷叶下面原本有34条小泥鳅。",
+                "facts": [
+                  [
+                    "",
+                    "小泥鳅",
+                    "条",
+                    34,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  5
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "34",
+                  "",
+                  "小泥鳅",
+                  "面",
+                  "",
+                  "条",
+                  ""
+                ],
+                0.9961040019989014,
+                0.4293687343597412
+              ],
+              "output": null,
+              "report": null,
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "expected": {
+                "text": "紫藤架下原本有49只狸花猫。",
+                "facts": [
+                  [
+                    "",
+                    "狸花猫",
+                    "只",
+                    49,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  5
+                ],
+                "answer": ""
+              },
+              "event": null,
+              "output": null,
+              "report": null,
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        },
+        "place_loss": {
+          "n": 40,
+          "correct": 28,
+          "failures": {
+            "1_memory": 12
+          },
+          "examples": [
+            {
+              "turn": 5,
+              "expected": {
+                "text": "荷叶下面原本有34条小泥鳅。不多久又有三条游开了，这地方现在有几条？只给数字。",
+                "facts": [
+                  [
+                    "",
+                    "小泥鳅",
+                    "条",
+                    31,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "value",
+                "sources": [
+                  5
+                ],
+                "answer": "31"
+              },
+              "event": [
+                "minus",
+                "event",
+                "digits",
+                [
+                  "34",
+                  "三",
+                  "小泥鳅",
+                  "荷叶下面",
+                  "",
+                  "条",
+                  ""
+                ],
+                0.992440938949585,
+                0.4273102879524231
+              ],
+              "output": null,
+              "report": null,
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "expected": {
+                "text": "紫藤架下原本有49只狸花猫。不多久又有2只跑远了，这地方现在有几只？只给数字。",
+                "facts": [
+                  [
+                    "",
+                    "狸花猫",
+                    "只",
+                    47,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "value",
+                "sources": [
+                  5
+                ],
+                "answer": "47"
+              },
+              "event": null,
+              "output": null,
+              "report": null,
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        },
+        "resume_loss": {
+          "n": 40,
+          "correct": 21,
+          "failures": {
+            "1_memory": 19
+          },
+          "examples": [
+            {
+              "turn": 5,
+              "expected": {
+                "text": "荷叶下面原本有34条小泥鳅。",
+                "facts": [
+                  [
+                    "",
+                    "小泥鳅",
+                    "条",
+                    34,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  5
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "34",
+                  "",
+                  "小泥鳅",
+                  "面",
+                  "",
+                  "条",
+                  ""
+                ],
+                0.9961040019989014,
+                0.4293687343597412
+              ],
+              "output": null,
+              "report": null,
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "expected": {
+                "text": "紫藤架下原本有49只狸花猫。",
+                "facts": [
+                  [
+                    "",
+                    "狸花猫",
+                    "只",
+                    49,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  5
+                ],
+                "answer": ""
+              },
+              "event": null,
+              "output": null,
+              "report": null,
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        },
+        "novel_name_item": {
+          "n": 40,
+          "correct": 38,
+          "failures": {
+            "1_memory": 2
+          },
+          "examples": [
+            {
+              "turn": 5,
+              "expected": {
+                "text": "闻靖之手里有27本剪谱。",
+                "facts": [
+                  [
+                    "闻靖之",
+                    "剪谱",
+                    "本",
+                    27,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  5
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "27",
+                  "",
+                  "剪谱",
+                  "闻靖",
+                  "",
+                  "本",
+                  ""
+                ],
+                0.996390163898468,
+                0.9099070429801941
+              ],
+              "output": "记下了，27本剪谱。",
+              "report": {
+                "confidence": 0.90991,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  5
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "闻靖",
+                  "item": "剪谱",
+                  "unit": "本",
+                  "value": 27,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "expected": {
+                "text": "闻靖之手里有58颗橄榄核。",
+                "facts": [
+                  [
+                    "闻靖之",
+                    "橄榄核",
+                    "颗",
+                    58,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  5
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "58",
+                  "",
+                  "橄榄核",
+                  "闻靖",
+                  "",
+                  "颗",
+                  ""
+                ],
+                0.9965519905090332,
+                0.9120679497718811
+              ],
+              "output": "记下了，58颗橄榄核。",
+              "report": {
+                "confidence": 0.91207,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  5
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "闻靖",
+                  "item": "橄榄核",
+                  "unit": "颗",
+                  "value": 58,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        },
+        "two_changes": {
+          "n": 40,
+          "correct": 38,
+          "failures": {
+            "1_memory": 2
+          },
+          "examples": [
+            {
+              "turn": 5,
+              "expected": {
+                "text": "闻靖之手里有27本剪谱。",
+                "facts": [
+                  [
+                    "闻靖之",
+                    "剪谱",
+                    "本",
+                    27,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  5
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "27",
+                  "",
+                  "剪谱",
+                  "闻靖",
+                  "",
+                  "本",
+                  ""
+                ],
+                0.996390163898468,
+                0.9099070429801941
+              ],
+              "output": "记下了，27本剪谱。",
+              "report": {
+                "confidence": 0.90991,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  5
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "闻靖",
+                  "item": "剪谱",
+                  "unit": "本",
+                  "value": 27,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "expected": {
+                "text": "闻靖之手里有58颗橄榄核。",
+                "facts": [
+                  [
+                    "闻靖之",
+                    "橄榄核",
+                    "颗",
+                    58,
+                    [
+                      5
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  5
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "58",
+                  "",
+                  "橄榄核",
+                  "闻靖",
+                  "",
+                  "颗",
+                  ""
+                ],
+                0.9965519905090332,
+                0.9120679497718811
+              ],
+              "output": "记下了，58颗橄榄核。",
+              "report": {
+                "confidence": 0.91207,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  5
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "闻靖",
+                  "item": "橄榄核",
+                  "unit": "颗",
+                  "value": 58,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        },
+        "gift": {
+          "n": 40,
+          "correct": 3,
+          "failures": {
+            "2_memory": 35,
+            "1_memory": 2
+          },
+          "examples": [
+            {
+              "turn": 6,
+              "expected": {
+                "text": "温砚青也有3枚珐琅扣。",
+                "facts": [
+                  [
+                    "禹畅",
+                    "珐琅扣",
+                    "枚",
+                    28,
+                    [
+                      5
+                    ]
+                  ],
+                  [
+                    "温砚青",
+                    "珐琅扣",
+                    "枚",
+                    3,
+                    [
+                      6
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  6
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "3",
+                  "",
+                  "珐琅扣",
+                  "温砚青也",
+                  "",
+                  "枚",
+                  ""
+                ],
+                0.9934005737304688,
+                0.8655903935432434
+              ],
+              "output": "记下了，3枚珐琅扣。",
+              "report": {
+                "confidence": 0.86559,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  6
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "禹畅",
+                  "item": "珐琅扣",
+                  "unit": "枚",
+                  "value": 28,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "温砚青也",
+                  "item": "珐琅扣",
+                  "unit": "枚",
+                  "value": 3,
+                  "origins": [
+                    6
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "expected": {
+                "text": "狄蕴也有7张拓片。",
+                "facts": [
+                  [
+                    "温砚青",
+                    "拓片",
+                    "张",
+                    81,
+                    [
+                      5
+                    ]
+                  ],
+                  [
+                    "狄蕴",
+                    "拓片",
+                    "张",
+                    7,
+                    [
+                      6
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  6
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "7",
+                  "",
+                  "拓片",
+                  "狄蕴也",
+                  "",
+                  "张",
+                  ""
+                ],
+                0.9930974841117859,
+                0.9947493672370911
+              ],
+              "output": "记下了，7张拓片。",
+              "report": {
+                "confidence": 0.9931,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  6
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "温砚青",
+                  "item": "拓片",
+                  "unit": "张",
+                  "value": 81,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "狄蕴也",
+                  "item": "拓片",
+                  "unit": "张",
+                  "value": 7,
+                  "origins": [
+                    6
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        },
+        "borrow": {
+          "n": 40,
+          "correct": 3,
+          "failures": {
+            "2_memory": 35,
+            "1_memory": 2
+          },
+          "examples": [
+            {
+              "turn": 6,
+              "expected": {
+                "text": "温砚青也有3枚珐琅扣。",
+                "facts": [
+                  [
+                    "禹畅",
+                    "珐琅扣",
+                    "枚",
+                    28,
+                    [
+                      5
+                    ]
+                  ],
+                  [
+                    "温砚青",
+                    "珐琅扣",
+                    "枚",
+                    3,
+                    [
+                      6
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  6
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "3",
+                  "",
+                  "珐琅扣",
+                  "温砚青也",
+                  "",
+                  "枚",
+                  ""
+                ],
+                0.9934005737304688,
+                0.8655903935432434
+              ],
+              "output": "记下了，3枚珐琅扣。",
+              "report": {
+                "confidence": 0.86559,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  6
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "禹畅",
+                  "item": "珐琅扣",
+                  "unit": "枚",
+                  "value": 28,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "温砚青也",
+                  "item": "珐琅扣",
+                  "unit": "枚",
+                  "value": 3,
+                  "origins": [
+                    6
+                  ],
+                  "equation": ""
+                }
+              ]
+            },
+            {
+              "turn": 6,
+              "expected": {
+                "text": "狄蕴也有7张拓片。",
+                "facts": [
+                  [
+                    "温砚青",
+                    "拓片",
+                    "张",
+                    81,
+                    [
+                      5
+                    ]
+                  ],
+                  [
+                    "狄蕴",
+                    "拓片",
+                    "张",
+                    7,
+                    [
+                      6
+                    ]
+                  ]
+                ],
+                "action": "record",
+                "sources": [
+                  6
+                ],
+                "answer": ""
+              },
+              "event": [
+                "set",
+                "event",
+                "store",
+                [
+                  "7",
+                  "",
+                  "拓片",
+                  "狄蕴也",
+                  "",
+                  "张",
+                  ""
+                ],
+                0.9930974841117859,
+                0.9947493672370911
+              ],
+              "output": "记下了，7张拓片。",
+              "report": {
+                "confidence": 0.9931,
+                "op": "set",
+                "mode": "event",
+                "form": "store",
+                "action": "record",
+                "verified": true,
+                "committed": true,
+                "sources": [
+                  6
+                ]
+              },
+              "facts": [
+                {
+                  "owner": "霍老师",
+                  "item": "铜锁",
+                  "unit": "把",
+                  "value": 7,
+                  "origins": [
+                    2
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "温砚青",
+                  "item": "拓片",
+                  "unit": "张",
+                  "value": 81,
+                  "origins": [
+                    5
+                  ],
+                  "equation": ""
+                },
+                {
+                  "owner": "狄蕴也",
+                  "item": "拓片",
+                  "unit": "张",
+                  "value": 7,
+                  "origins": [
+                    6
+                  ],
+                  "equation": ""
+                }
+              ]
+            }
+          ]
+        },
+        "quoted": {
+          "n": 40,
+          "correct": 40,
+          "failures": {},
+          "examples": []
+        },
+        "non_quantity": {
+          "n": 40,
+          "correct": 40,
+          "failures": {},
+          "examples": []
+        }
+      }
+    }
+  }
+}

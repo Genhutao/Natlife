@@ -1,0 +1,1634 @@
+{
+  "name": "n1_quantity_anchor",
+  "seed": 809,
+  "repeat": 28,
+  "total": 674,
+  "groups": {
+    "add_story": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "take_story": {
+      "n": 28,
+      "full": 26,
+      "memory": 26,
+      "focus": 26,
+      "examples": [
+        {
+          "case": {
+            "group": "take_story",
+            "messages": [
+              "辛月收到了45支铅笔，之后送出了15支。最后还剩几支？只写结果。"
+            ],
+            "expected": "30",
+            "sources": [
+              1
+            ],
+            "kind": "exact"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            null
+          ]
+        },
+        {
+          "case": {
+            "group": "take_story",
+            "messages": [
+              "辛月收到了60支铅笔，之后送出了6支。最后还剩几支？只写结果。"
+            ],
+            "expected": "54",
+            "sources": [
+              1
+            ],
+            "kind": "exact"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            null
+          ]
+        }
+      ]
+    },
+    "equation": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "product": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "divide": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "number_form": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "sum_symbol": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "mul_symbol": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "pronoun": {
+      "n": 28,
+      "full": 25,
+      "memory": 0,
+      "focus": 0,
+      "examples": [
+        {
+          "case": {
+            "group": "pronoun",
+            "messages": [
+              "俞琦有44张年卡。",
+              "那一批还剩几张？只写数字就好。"
+            ],
+            "expected": "44",
+            "sources": [
+              1,
+              2
+            ],
+            "kind": "exact"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            null,
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              0.9884566068649292,
+              0.9945344924926758
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "pronoun",
+            "messages": [
+              "俞琦有61枚纪念章。",
+              "那一批还剩几枚？只写数字就好。"
+            ],
+            "expected": "61",
+            "sources": [
+              1,
+              2
+            ],
+            "kind": "exact"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            null,
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              0.9828096628189087,
+              0.9795008897781372
+            ]
+          ]
+        }
+      ]
+    },
+    "two_updates": {
+      "n": 28,
+      "full": 25,
+      "memory": 0,
+      "focus": 0,
+      "examples": [
+        {
+          "case": {
+            "group": "two_updates",
+            "messages": [
+              "俞琦有44张年卡。",
+              "又添了4张。",
+              "之后拿走了15张。",
+              "俞琦现在有几张年卡？只答数字。"
+            ],
+            "expected": "33",
+            "sources": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.9923,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              4
+            ]
+          },
+          "events": [
+            null,
+            [
+              "plus",
+              "event",
+              "store",
+              [
+                "4",
+                "",
+                "",
+                "",
+                "",
+                "张",
+                ""
+              ],
+              0.9570268988609314,
+              0.9995782971382141
+            ],
+            [
+              "minus",
+              "event",
+              "store",
+              [
+                "15",
+                "",
+                "",
+                "",
+                "",
+                "张",
+                ""
+              ],
+              0.9926900267601013,
+              0.9976738095283508
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "年卡",
+                "俞琦",
+                "",
+                "张",
+                ""
+              ],
+              0.9922963976860046,
+              0.9998732805252075
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "two_updates",
+            "messages": [
+              "俞琦有61枚纪念章。",
+              "又添了4枚。",
+              "之后拿走了19枚。",
+              "俞琦现在有几枚纪念章？只答数字。"
+            ],
+            "expected": "46",
+            "sources": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.99203,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              4
+            ]
+          },
+          "events": [
+            null,
+            [
+              "plus",
+              "event",
+              "store",
+              [
+                "4",
+                "",
+                "",
+                "",
+                "",
+                "枚",
+                ""
+              ],
+              0.9836189150810242,
+              0.9999825954437256
+            ],
+            [
+              "minus",
+              "event",
+              "store",
+              [
+                "19",
+                "",
+                "",
+                "",
+                "",
+                "枚",
+                ""
+              ],
+              0.9930106997489929,
+              0.9999383687973022
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "纪念章",
+                "俞琦",
+                "",
+                "枚",
+                ""
+              ],
+              0.9920318126678467,
+              0.9997854828834534
+            ]
+          ]
+        }
+      ]
+    },
+    "role_separation": {
+      "n": 28,
+      "full": 25,
+      "memory": 0,
+      "focus": 25,
+      "examples": [
+        {
+          "case": {
+            "group": "role_separation",
+            "messages": [
+              "俞琦有44张年卡。",
+              "杨雯有30张年卡。",
+              "俞琦现在有几张年卡？只答数字。"
+            ],
+            "expected": "44",
+            "sources": [
+              1,
+              3
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.9923,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              3
+            ]
+          },
+          "events": [
+            null,
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "30",
+                "",
+                "年卡",
+                "杨雯",
+                "",
+                "张",
+                ""
+              ],
+              0.9939425587654114,
+              0.9877661466598511
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "年卡",
+                "俞琦",
+                "",
+                "张",
+                ""
+              ],
+              0.9922963976860046,
+              0.9998732805252075
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "role_separation",
+            "messages": [
+              "俞琦有61枚纪念章。",
+              "杨雯有38枚纪念章。",
+              "俞琦现在有几枚纪念章？只答数字。"
+            ],
+            "expected": "61",
+            "sources": [
+              1,
+              3
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.99203,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              3
+            ]
+          },
+          "events": [
+            null,
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "38",
+                "",
+                "纪念章",
+                "杨雯",
+                "",
+                "枚",
+                ""
+              ],
+              0.9954278469085693,
+              0.9660358428955078
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "纪念章",
+                "俞琦",
+                "",
+                "枚",
+                ""
+              ],
+              0.9920318126678467,
+              0.9997854828834534
+            ]
+          ]
+        }
+      ]
+    },
+    "transfer_credit": {
+      "n": 28,
+      "full": 25,
+      "memory": 0,
+      "focus": 25,
+      "examples": [
+        {
+          "case": {
+            "group": "transfer_credit",
+            "messages": [
+              "辛月有46张年卡。",
+              "俞琦有21张年卡。",
+              "辛月送给俞琦18张年卡。",
+              "俞琦还有几张年卡？直接写数字。"
+            ],
+            "expected": "39",
+            "sources": [
+              2,
+              3,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.90152,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              4
+            ]
+          },
+          "events": [
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "46",
+                "",
+                "年卡",
+                "辛月",
+                "",
+                "张",
+                ""
+              ],
+              0.9951180219650269,
+              0.9019942879676819
+            ],
+            null,
+            [
+              "send",
+              "event",
+              "store",
+              [
+                "18",
+                "",
+                "年卡",
+                "辛月",
+                "俞琦",
+                "张",
+                ""
+              ],
+              0.9961127638816833,
+              0.9964818954467773
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "年卡",
+                "俞琦",
+                "",
+                "张",
+                ""
+              ],
+              0.9940762519836426,
+              0.901515007019043
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "transfer_credit",
+            "messages": [
+              "贾莹有35枚纪念章。",
+              "俞琦有46枚纪念章。",
+              "贾莹送给俞琦3枚纪念章。",
+              "俞琦还有几枚纪念章？直接写数字。"
+            ],
+            "expected": "49",
+            "sources": [
+              2,
+              3,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.98861,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              4
+            ]
+          },
+          "events": [
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "35",
+                "",
+                "纪念章",
+                "贾莹",
+                "",
+                "枚",
+                ""
+              ],
+              0.9955260157585144,
+              0.9730206727981567
+            ],
+            null,
+            [
+              "send",
+              "event",
+              "store",
+              [
+                "3",
+                "",
+                "纪念章",
+                "贾莹",
+                "俞琦",
+                "枚",
+                ""
+              ],
+              0.9952508211135864,
+              0.9949321150779724
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "纪念章",
+                "俞琦",
+                "",
+                "枚",
+                ""
+              ],
+              0.99432373046875,
+              0.988609790802002
+            ]
+          ]
+        }
+      ]
+    },
+    "transfer_debit": {
+      "n": 28,
+      "full": 21,
+      "memory": 0,
+      "focus": 21,
+      "examples": [
+        {
+          "case": {
+            "group": "transfer_debit",
+            "messages": [
+              "贾莹有70本图册。",
+              "杨雯有46本图册。",
+              "贾莹递给杨雯11本图册。",
+              "贾莹现在有几本图册？只答数字。"
+            ],
+            "expected": "59",
+            "sources": [
+              1,
+              3,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "70",
+          "details": {
+            "confidence": 0.99295,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "value",
+            "verified": true,
+            "committed": false,
+            "sources": [
+              1,
+              4
+            ]
+          },
+          "events": [
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "70",
+                "",
+                "图册",
+                "贾莹",
+                "",
+                "本",
+                ""
+              ],
+              0.9936351776123047,
+              0.873361349105835
+            ],
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "46",
+                "",
+                "图册",
+                "杨雯",
+                "",
+                "本",
+                ""
+              ],
+              0.9942839741706848,
+              0.9869459271430969
+            ],
+            [
+              "send",
+              "event",
+              "store",
+              [
+                "11",
+                "",
+                "图册",
+                "贾莹递",
+                "杨雯",
+                "本",
+                ""
+              ],
+              0.9947853684425354,
+              0.6883006691932678
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "图册",
+                "贾莹",
+                "",
+                "本",
+                ""
+              ],
+              0.9929531216621399,
+              0.997780978679657
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "transfer_debit",
+            "messages": [
+              "俞琦有44张年卡。",
+              "杨雯有30张年卡。",
+              "俞琦递给杨雯4张年卡。",
+              "俞琦现在有几张年卡？只答数字。"
+            ],
+            "expected": "40",
+            "sources": [
+              1,
+              3,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.9923,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              4
+            ]
+          },
+          "events": [
+            null,
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "30",
+                "",
+                "年卡",
+                "杨雯",
+                "",
+                "张",
+                ""
+              ],
+              0.9939425587654114,
+              0.9877661466598511
+            ],
+            [
+              "send",
+              "event",
+              "store",
+              [
+                "4",
+                "",
+                "年卡",
+                "俞琦",
+                "杨雯",
+                "张",
+                ""
+              ],
+              0.9924812316894531,
+              0.9356908798217773
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "年卡",
+                "俞琦",
+                "",
+                "张",
+                ""
+              ],
+              0.9922963976860046,
+              0.9998732805252075
+            ]
+          ]
+        }
+      ]
+    },
+    "inverse_transfer": {
+      "n": 28,
+      "full": 25,
+      "memory": 0,
+      "focus": 25,
+      "examples": [
+        {
+          "case": {
+            "group": "inverse_transfer",
+            "messages": [
+              "俞琦有44张年卡。",
+              "杨雯有30张年卡。",
+              "杨雯从俞琦那里借了4张年卡。",
+              "俞琦现在有几张年卡？只答数字。"
+            ],
+            "expected": "40",
+            "sources": [
+              1,
+              3,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.9923,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              4
+            ]
+          },
+          "events": [
+            null,
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "30",
+                "",
+                "年卡",
+                "杨雯",
+                "",
+                "张",
+                ""
+              ],
+              0.9939425587654114,
+              0.9877661466598511
+            ],
+            [
+              "receive",
+              "event",
+              "store",
+              [
+                "4",
+                "",
+                "年卡",
+                "杨雯",
+                "俞琦",
+                "张",
+                ""
+              ],
+              0.9940851926803589,
+              0.9995049238204956
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "年卡",
+                "俞琦",
+                "",
+                "张",
+                ""
+              ],
+              0.9922963976860046,
+              0.9998732805252075
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "inverse_transfer",
+            "messages": [
+              "俞琦有61枚纪念章。",
+              "杨雯有38枚纪念章。",
+              "杨雯从俞琦那里借了4枚纪念章。",
+              "俞琦现在有几枚纪念章？只答数字。"
+            ],
+            "expected": "57",
+            "sources": [
+              1,
+              3,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.99203,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              4
+            ]
+          },
+          "events": [
+            null,
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "38",
+                "",
+                "纪念章",
+                "杨雯",
+                "",
+                "枚",
+                ""
+              ],
+              0.9954278469085693,
+              0.9660358428955078
+            ],
+            [
+              "receive",
+              "event",
+              "store",
+              [
+                "4",
+                "",
+                "纪念章",
+                "杨雯",
+                "俞琦",
+                "枚",
+                ""
+              ],
+              0.9933111667633057,
+              0.9994226694107056
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "纪念章",
+                "俞琦",
+                "",
+                "枚",
+                ""
+              ],
+              0.9920318126678467,
+              0.9997854828834534
+            ]
+          ]
+        }
+      ]
+    },
+    "hypothesis_value": {
+      "n": 28,
+      "full": 25,
+      "memory": 0,
+      "focus": 0,
+      "examples": [
+        {
+          "case": {
+            "group": "hypothesis_value",
+            "messages": [
+              "俞琦有44张年卡。",
+              "如果又添了4张，现在共有多少张？只答数字。"
+            ],
+            "expected": "48",
+            "sources": [
+              1,
+              2
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.98322,
+            "op": "plus",
+            "mode": "hypothesis",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              2
+            ]
+          },
+          "events": [
+            null,
+            [
+              "plus",
+              "hypothesis",
+              "digits",
+              [
+                "4",
+                "",
+                "",
+                "",
+                "",
+                "张",
+                ""
+              ],
+              0.9832205772399902,
+              0.9999558925628662
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "hypothesis_value",
+            "messages": [
+              "俞琦有61枚纪念章。",
+              "如果又添了4枚，现在共有多少枚？只答数字。"
+            ],
+            "expected": "65",
+            "sources": [
+              1,
+              2
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.95981,
+            "op": "plus",
+            "mode": "hypothesis",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              2
+            ]
+          },
+          "events": [
+            null,
+            [
+              "plus",
+              "hypothesis",
+              "digits",
+              [
+                "4",
+                "",
+                "",
+                "",
+                "",
+                "枚",
+                ""
+              ],
+              0.9598070383071899,
+              0.9998787641525269
+            ]
+          ]
+        }
+      ]
+    },
+    "hypothesis_read_only": {
+      "n": 28,
+      "full": 25,
+      "memory": 0,
+      "focus": 25,
+      "examples": [
+        {
+          "case": {
+            "group": "hypothesis_read_only",
+            "messages": [
+              "俞琦有44张年卡。",
+              "假如拿走4张，就剩几张？",
+              "俞琦现在有几张年卡？只答数字。"
+            ],
+            "expected": "44",
+            "sources": [
+              1,
+              3
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.9923,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              3
+            ]
+          },
+          "events": [
+            null,
+            [
+              "minus",
+              "hypothesis",
+              "normal",
+              [
+                "4",
+                "",
+                "",
+                "",
+                "",
+                "张",
+                ""
+              ],
+              0.988959789276123,
+              0.9998358488082886
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "年卡",
+                "俞琦",
+                "",
+                "张",
+                ""
+              ],
+              0.9922963976860046,
+              0.9998732805252075
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "hypothesis_read_only",
+            "messages": [
+              "俞琦有61枚纪念章。",
+              "假如拿走4枚，就剩几枚？",
+              "俞琦现在有几枚纪念章？只答数字。"
+            ],
+            "expected": "61",
+            "sources": [
+              1,
+              3
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.99203,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              3
+            ]
+          },
+          "events": [
+            null,
+            [
+              "minus",
+              "hypothesis",
+              "normal",
+              [
+                "4",
+                "",
+                "",
+                "",
+                "",
+                "枚",
+                ""
+              ],
+              0.9886022210121155,
+              0.9997723698616028
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "纪念章",
+                "俞琦",
+                "",
+                "枚",
+                ""
+              ],
+              0.9920318126678467,
+              0.9997854828834534
+            ]
+          ]
+        }
+      ]
+    },
+    "supersede": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 28,
+      "examples": []
+    },
+    "insufficient": {
+      "n": 28,
+      "full": 20,
+      "memory": 20,
+      "focus": 20,
+      "examples": [
+        {
+          "case": {
+            "group": "insufficient",
+            "messages": [
+              "贾莹有70本图册，中途卖掉一些。还剩几本？"
+            ],
+            "expected": "unknown",
+            "sources": [
+              1
+            ],
+            "kind": "view"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            null
+          ]
+        },
+        {
+          "case": {
+            "group": "insufficient",
+            "messages": [
+              "辛月有46张年卡，中途卖掉一些。还剩几张？"
+            ],
+            "expected": "unknown",
+            "sources": [
+              1
+            ],
+            "kind": "view"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            null
+          ]
+        }
+      ]
+    },
+    "negative_guard": {
+      "n": 28,
+      "full": 25,
+      "memory": 0,
+      "focus": 0,
+      "examples": [
+        {
+          "case": {
+            "group": "negative_guard",
+            "messages": [
+              "俞琦有44张年卡。",
+              "拿走48张，还剩多少？"
+            ],
+            "expected": "impossible",
+            "sources": [
+              1,
+              2
+            ],
+            "kind": "view"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.99042,
+            "op": "minus",
+            "mode": "event",
+            "form": "normal",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              2
+            ]
+          },
+          "events": [
+            null,
+            [
+              "minus",
+              "event",
+              "normal",
+              [
+                "48",
+                "",
+                "",
+                "",
+                "",
+                "张",
+                ""
+              ],
+              0.9904215335845947,
+              0.9997938275337219
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "negative_guard",
+            "messages": [
+              "俞琦有61枚纪念章。",
+              "拿走65枚，还剩多少？"
+            ],
+            "expected": "impossible",
+            "sources": [
+              1,
+              2
+            ],
+            "kind": "view"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.98902,
+            "op": "minus",
+            "mode": "event",
+            "form": "normal",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              2
+            ]
+          },
+          "events": [
+            null,
+            [
+              "minus",
+              "event",
+              "normal",
+              [
+                "65",
+                "",
+                "",
+                "",
+                "",
+                "枚",
+                ""
+              ],
+              0.9890230894088745,
+              0.9999146461486816
+            ]
+          ]
+        }
+      ]
+    },
+    "division_zero": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "non_integral": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "topic_recall": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 28,
+      "examples": []
+    },
+    "unrelated_numbers": {
+      "n": 28,
+      "full": 25,
+      "memory": 0,
+      "focus": 25,
+      "examples": [
+        {
+          "case": {
+            "group": "unrelated_numbers",
+            "messages": [
+              "俞琦有44张年卡。",
+              "上周我跑了4公里。",
+              "30+4是多少？",
+              "俞琦现在有几张年卡？只答数字。"
+            ],
+            "expected": "44",
+            "sources": [
+              1,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.9923,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              4
+            ]
+          },
+          "events": [
+            null,
+            [
+              "none",
+              "event",
+              "normal",
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              0.994455873966217,
+              0.999998927116394
+            ],
+            [
+              "plus",
+              "calculation",
+              "normal",
+              [
+                "30",
+                "4",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              0.9943302869796753,
+              0.9998821020126343
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "年卡",
+                "俞琦",
+                "",
+                "张",
+                ""
+              ],
+              0.9922963976860046,
+              0.9998732805252075
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "unrelated_numbers",
+            "messages": [
+              "俞琦有61枚纪念章。",
+              "上周我跑了4公里。",
+              "38+4是多少？",
+              "俞琦现在有几枚纪念章？只答数字。"
+            ],
+            "expected": "61",
+            "sources": [
+              1,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.99203,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              4
+            ]
+          },
+          "events": [
+            null,
+            [
+              "none",
+              "event",
+              "normal",
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              0.994455873966217,
+              0.999998927116394
+            ],
+            [
+              "plus",
+              "calculation",
+              "normal",
+              [
+                "38",
+                "4",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              0.9943302869796753,
+              0.9998821020126343
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "纪念章",
+                "俞琦",
+                "",
+                "枚",
+                ""
+              ],
+              0.9920318126678467,
+              0.9997854828834534
+            ]
+          ]
+        }
+      ]
+    },
+    "unrelated": {
+      "n": 30,
+      "full": 30,
+      "memory": 30,
+      "focus": 30,
+      "examples": []
+    }
+  },
+  "correct": {
+    "full": 630,
+    "memory": 328,
+    "focus": 530
+  },
+  "digit_generalization": {
+    "n_per_operation": 500,
+    "correct": {
+      "plus": 500,
+      "minus": 500,
+      "times": 500,
+      "split": 500
+    }
+  },
+  "sources": {
+    "quantity_audit.py": "4126ef449755a3d98c097355b544b8802952cf41e6c30a5a957247f437640e72",
+    "quantity_runtime.py": "3a316544997581da7b47cb0d6b507ae181f37e068a72e89a78f7022078cce911",
+    "quantity_machine.py": "92d8670e0dace223f71c729450a8696acd99f1b9159c1efc163ee13fe09df87d",
+    "quantity_net.py": "32b446e9d6a42040443361c8887d1115f7c8dc152ed1e713894ea091a1d898dd",
+    "n1_quantity_anchor.pt": "0f0ab66c98184d6f28cc3612000b13e4a8a72d2e71fbd39acd85af7d4833983b",
+    "n1_quantity_machine.pt": "48b33fe3e5828e44cd514216eb547e795cddff825e16f0694210687c20179e89"
+  }
+}

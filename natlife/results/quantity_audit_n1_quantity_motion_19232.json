@@ -1,0 +1,407 @@
+{
+  "name": "n1_quantity_motion",
+  "seed": 19232,
+  "repeat": 32,
+  "total": 766,
+  "groups": {
+    "add_story": {
+      "n": 32,
+      "full": 32,
+      "memory": 32,
+      "focus": 32,
+      "examples": []
+    },
+    "take_story": {
+      "n": 32,
+      "full": 30,
+      "memory": 30,
+      "focus": 30,
+      "examples": [
+        {
+          "case": {
+            "group": "take_story",
+            "messages": [
+              "杨雯收到了51张年卡，之后送出了15张。最后还剩几张？只写结果。"
+            ],
+            "expected": "36",
+            "sources": [
+              1
+            ],
+            "kind": "exact"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            [
+              "minus",
+              "event",
+              "digits",
+              [
+                "51",
+                "15",
+                "年卡",
+                "杨雯",
+                "",
+                "张",
+                ""
+              ],
+              0.7794803977012634,
+              0.9993607401847839
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "take_story",
+            "messages": [
+              "俞琦收到了35块月饼，之后送出了13块。最后还剩几块？只写结果。"
+            ],
+            "expected": "22",
+            "sources": [
+              1
+            ],
+            "kind": "exact"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            [
+              "minus",
+              "event",
+              "digits",
+              [
+                "35",
+                "13",
+                "月饼",
+                "俞琦",
+                "",
+                "块",
+                ""
+              ],
+              0.7929466366767883,
+              0.9873838424682617
+            ]
+          ]
+        }
+      ]
+    },
+    "equation": {
+      "n": 32,
+      "full": 32,
+      "memory": 32,
+      "focus": 32,
+      "examples": []
+    },
+    "product": {
+      "n": 32,
+      "full": 32,
+      "memory": 32,
+      "focus": 32,
+      "examples": []
+    },
+    "divide": {
+      "n": 32,
+      "full": 32,
+      "memory": 32,
+      "focus": 32,
+      "examples": []
+    },
+    "number_form": {
+      "n": 32,
+      "full": 32,
+      "memory": 32,
+      "focus": 32,
+      "examples": []
+    },
+    "sum_symbol": {
+      "n": 32,
+      "full": 32,
+      "memory": 32,
+      "focus": 32,
+      "examples": []
+    },
+    "mul_symbol": {
+      "n": 32,
+      "full": 32,
+      "memory": 32,
+      "focus": 32,
+      "examples": []
+    },
+    "pronoun": {
+      "n": 32,
+      "full": 32,
+      "memory": 0,
+      "focus": 0,
+      "examples": []
+    },
+    "two_updates": {
+      "n": 32,
+      "full": 32,
+      "memory": 0,
+      "focus": 0,
+      "examples": []
+    },
+    "role_separation": {
+      "n": 32,
+      "full": 32,
+      "memory": 0,
+      "focus": 32,
+      "examples": []
+    },
+    "transfer_credit": {
+      "n": 32,
+      "full": 32,
+      "memory": 0,
+      "focus": 32,
+      "examples": []
+    },
+    "transfer_debit": {
+      "n": 32,
+      "full": 31,
+      "memory": 0,
+      "focus": 31,
+      "examples": [
+        {
+          "case": {
+            "group": "transfer_debit",
+            "messages": [
+              "俞琦有41个螺帽。",
+              "宋书有43个螺帽。",
+              "俞琦递给宋书6个螺帽。",
+              "俞琦现在有几个螺帽？只答数字。"
+            ],
+            "expected": "35",
+            "sources": [
+              1,
+              3,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "41",
+          "details": {
+            "confidence": 0.99471,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "value",
+            "verified": true,
+            "committed": false,
+            "sources": [
+              1,
+              4
+            ]
+          },
+          "events": [
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "41",
+                "",
+                "螺帽",
+                "俞琦",
+                "",
+                "个",
+                ""
+              ],
+              0.996157705783844,
+              0.9708628058433533
+            ],
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "43",
+                "",
+                "螺帽",
+                "宋书",
+                "",
+                "个",
+                ""
+              ],
+              0.9961267113685608,
+              0.9980049729347229
+            ],
+            [
+              "send",
+              "event",
+              "store",
+              [
+                "6",
+                "",
+                "螺帽",
+                "琦",
+                "宋书",
+                "个",
+                ""
+              ],
+              0.9914413690567017,
+              0.5421596765518188
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "螺帽",
+                "俞琦",
+                "",
+                "个",
+                ""
+              ],
+              0.9947062134742737,
+              0.9982089996337891
+            ]
+          ]
+        }
+      ]
+    },
+    "inverse_transfer": {
+      "n": 32,
+      "full": 32,
+      "memory": 0,
+      "focus": 32,
+      "examples": []
+    },
+    "hypothesis_value": {
+      "n": 32,
+      "full": 32,
+      "memory": 0,
+      "focus": 0,
+      "examples": []
+    },
+    "hypothesis_read_only": {
+      "n": 32,
+      "full": 32,
+      "memory": 0,
+      "focus": 32,
+      "examples": []
+    },
+    "supersede": {
+      "n": 32,
+      "full": 32,
+      "memory": 0,
+      "focus": 32,
+      "examples": []
+    },
+    "insufficient": {
+      "n": 32,
+      "full": 32,
+      "memory": 32,
+      "focus": 32,
+      "examples": []
+    },
+    "negative_guard": {
+      "n": 32,
+      "full": 32,
+      "memory": 0,
+      "focus": 0,
+      "examples": []
+    },
+    "division_zero": {
+      "n": 32,
+      "full": 32,
+      "memory": 32,
+      "focus": 32,
+      "examples": []
+    },
+    "non_integral": {
+      "n": 32,
+      "full": 32,
+      "memory": 32,
+      "focus": 32,
+      "examples": []
+    },
+    "topic_recall": {
+      "n": 32,
+      "full": 32,
+      "memory": 0,
+      "focus": 32,
+      "examples": []
+    },
+    "unrelated_numbers": {
+      "n": 32,
+      "full": 32,
+      "memory": 0,
+      "focus": 32,
+      "examples": []
+    },
+    "unrelated": {
+      "n": 30,
+      "full": 29,
+      "memory": 29,
+      "focus": 29,
+      "examples": [
+        {
+          "case": {
+            "group": "unrelated",
+            "messages": [
+              "请翻译成英语：我有十二只羊。"
+            ],
+            "expected": "",
+            "sources": [],
+            "kind": "pass"
+          },
+          "output": "记下了，12只羊。",
+          "details": {
+            "confidence": 0.74219,
+            "op": "set",
+            "mode": "event",
+            "form": "store",
+            "action": "record",
+            "verified": true,
+            "committed": true,
+            "sources": [
+              1
+            ]
+          },
+          "events": [
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "十二",
+                "",
+                "羊",
+                "",
+                "",
+                "只",
+                ""
+              ],
+              0.9035463929176331,
+              0.7421916723251343
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "correct": {
+    "full": 762,
+    "memory": 379,
+    "focus": 634
+  },
+  "digit_generalization": {
+    "n_per_operation": 500,
+    "correct": {
+      "plus": 500,
+      "minus": 500,
+      "times": 500,
+      "split": 500
+    }
+  },
+  "sources": {
+    "quantity_audit.py": "4126ef449755a3d98c097355b544b8802952cf41e6c30a5a957247f437640e72",
+    "quantity_runtime.py": "3a316544997581da7b47cb0d6b507ae181f37e068a72e89a78f7022078cce911",
+    "quantity_machine.py": "92d8670e0dace223f71c729450a8696acd99f1b9159c1efc163ee13fe09df87d",
+    "quantity_net.py": "32b446e9d6a42040443361c8887d1115f7c8dc152ed1e713894ea091a1d898dd",
+    "n1_quantity_motion.pt": "5a9c764509d8c69b9ebfd756c9040c28430d51865c53989036232ed76e32edf4",
+    "n1_quantity_machine.pt": "48b33fe3e5828e44cd514216eb547e795cddff825e16f0694210687c20179e89"
+  }
+}

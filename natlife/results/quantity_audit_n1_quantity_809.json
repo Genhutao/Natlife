@@ -1,0 +1,694 @@
+{
+  "name": "n1_quantity",
+  "seed": 809,
+  "repeat": 28,
+  "total": 674,
+  "groups": {
+    "add_story": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "take_story": {
+      "n": 28,
+      "full": 19,
+      "memory": 19,
+      "focus": 19,
+      "examples": [
+        {
+          "case": {
+            "group": "take_story",
+            "messages": [
+              "杨雯收到了34枚纪念章，之后送出了15枚。最后还剩几枚？只写结果。"
+            ],
+            "expected": "19",
+            "sources": [
+              1
+            ],
+            "kind": "exact"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            [
+              "minus",
+              "event",
+              "digits",
+              [
+                "34",
+                "15",
+                "纪念章",
+                "杨雯",
+                "",
+                "枚",
+                ""
+              ],
+              0.7986670136451721,
+              0.999916672706604
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "take_story",
+            "messages": [
+              "苏秋收到了41颗玛瑙，之后送出了11颗。最后还剩几颗？只写结果。"
+            ],
+            "expected": "30",
+            "sources": [
+              1
+            ],
+            "kind": "exact"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            [
+              "minus",
+              "event",
+              "digits",
+              [
+                "41",
+                "11",
+                "玛瑙",
+                "苏秋",
+                "",
+                "颗",
+                ""
+              ],
+              0.7823863625526428,
+              0.9996576309204102
+            ]
+          ]
+        }
+      ]
+    },
+    "equation": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "product": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "divide": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "number_form": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "sum_symbol": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "mul_symbol": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "pronoun": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 0,
+      "examples": []
+    },
+    "two_updates": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 0,
+      "examples": []
+    },
+    "role_separation": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 28,
+      "examples": []
+    },
+    "transfer_credit": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 28,
+      "examples": []
+    },
+    "transfer_debit": {
+      "n": 28,
+      "full": 22,
+      "memory": 0,
+      "focus": 22,
+      "examples": [
+        {
+          "case": {
+            "group": "transfer_debit",
+            "messages": [
+              "贾莹有70本图册。",
+              "杨雯有46本图册。",
+              "贾莹递给杨雯11本图册。",
+              "贾莹现在有几本图册？只答数字。"
+            ],
+            "expected": "59",
+            "sources": [
+              1,
+              3,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "70",
+          "details": {
+            "confidence": 0.99279,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "value",
+            "verified": true,
+            "committed": false,
+            "sources": [
+              1,
+              4
+            ]
+          },
+          "events": [
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "70",
+                "",
+                "图册",
+                "贾莹",
+                "",
+                "本",
+                ""
+              ],
+              0.9947291016578674,
+              0.995149552822113
+            ],
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "46",
+                "",
+                "图册",
+                "杨雯",
+                "",
+                "本",
+                ""
+              ],
+              0.9942623972892761,
+              0.9943840503692627
+            ],
+            [
+              "send",
+              "event",
+              "store",
+              [
+                "11",
+                "",
+                "图册",
+                "贾莹递",
+                "杨雯",
+                "本",
+                ""
+              ],
+              0.9928668737411499,
+              0.8977137207984924
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "图册",
+                "贾莹",
+                "",
+                "本",
+                ""
+              ],
+              0.9927883744239807,
+              0.9996956586837769
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "transfer_debit",
+            "messages": [
+              "辛月有46张年卡。",
+              "俞琦有21张年卡。",
+              "辛月递给俞琦18张年卡。",
+              "辛月现在有几张年卡？只答数字。"
+            ],
+            "expected": "28",
+            "sources": [
+              1,
+              3,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "46",
+          "details": {
+            "confidence": 0.99395,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "value",
+            "verified": true,
+            "committed": false,
+            "sources": [
+              1,
+              4
+            ]
+          },
+          "events": [
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "46",
+                "",
+                "年卡",
+                "辛月",
+                "",
+                "张",
+                ""
+              ],
+              0.9942546486854553,
+              0.9905168414115906
+            ],
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "21",
+                "",
+                "年卡",
+                "俞琦",
+                "",
+                "张",
+                ""
+              ],
+              0.9947206974029541,
+              0.8712184429168701
+            ],
+            [
+              "send",
+              "event",
+              "store",
+              [
+                "18",
+                "",
+                "年卡",
+                "辛月递",
+                "俞琦",
+                "张",
+                ""
+              ],
+              0.9939038157463074,
+              0.8755618929862976
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "年卡",
+                "辛月",
+                "",
+                "张",
+                ""
+              ],
+              0.9939470291137695,
+              0.9979478716850281
+            ]
+          ]
+        }
+      ]
+    },
+    "inverse_transfer": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 28,
+      "examples": []
+    },
+    "hypothesis_value": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 0,
+      "examples": []
+    },
+    "hypothesis_read_only": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 28,
+      "examples": []
+    },
+    "supersede": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 28,
+      "examples": []
+    },
+    "insufficient": {
+      "n": 28,
+      "full": 18,
+      "memory": 18,
+      "focus": 18,
+      "examples": [
+        {
+          "case": {
+            "group": "insufficient",
+            "messages": [
+              "杨雯有34枚纪念章，中途卖掉一些。还剩几枚？"
+            ],
+            "expected": "unknown",
+            "sources": [
+              1
+            ],
+            "kind": "view"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            null
+          ]
+        },
+        {
+          "case": {
+            "group": "insufficient",
+            "messages": [
+              "宋书有74张年卡，中途卖掉一些。还剩几张？"
+            ],
+            "expected": "unknown",
+            "sources": [
+              1
+            ],
+            "kind": "view"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            null
+          ]
+        }
+      ]
+    },
+    "negative_guard": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 0,
+      "examples": []
+    },
+    "division_zero": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "non_integral": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "topic_recall": {
+      "n": 28,
+      "full": 22,
+      "memory": 0,
+      "focus": 22,
+      "examples": [
+        {
+          "case": {
+            "group": "topic_recall",
+            "messages": [
+              "我们去野外写生吧，你来帮我想想。",
+              "你前面说「坐地铁去」。不过路很颠，瓶子怕碎。那怎么办？",
+              "74加4是多少？",
+              "说回前面的安排，我当时提了什么困难？"
+            ],
+            "expected": "路很颠，瓶子怕碎",
+            "sources": [
+              2,
+              4
+            ],
+            "kind": "contains"
+          },
+          "output": "你刚才提到的是「瓶子怕碎」。",
+          "details": {
+            "confidence": 0.99288,
+            "op": "recall",
+            "mode": "event",
+            "form": "normal",
+            "action": "recall",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              2,
+              4
+            ]
+          },
+          "events": [
+            [
+              "none",
+              "event",
+              "normal",
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              0.8492127060890198,
+              0.6520655751228333
+            ],
+            [
+              "note",
+              "event",
+              "normal",
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "瓶子怕碎"
+              ],
+              0.9956421852111816,
+              0.528754472732544
+            ],
+            [
+              "plus",
+              "calculation",
+              "normal",
+              [
+                "74",
+                "4",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              0.9937359094619751,
+              0.9932348132133484
+            ],
+            [
+              "recall",
+              "event",
+              "normal",
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              0.9928829669952393,
+              0.9999971389770508
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "topic_recall",
+            "messages": [
+              "我们去野外写生吧，你来帮我想想。",
+              "你前面说「坐地铁去」。不过路很颠，瓶子怕碎。那怎么办？",
+              "41加11是多少？",
+              "说回前面的安排，我当时提了什么困难？"
+            ],
+            "expected": "路很颠，瓶子怕碎",
+            "sources": [
+              2,
+              4
+            ],
+            "kind": "contains"
+          },
+          "output": "你刚才提到的是「瓶子怕碎」。",
+          "details": {
+            "confidence": 0.99288,
+            "op": "recall",
+            "mode": "event",
+            "form": "normal",
+            "action": "recall",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              2,
+              4
+            ]
+          },
+          "events": [
+            [
+              "none",
+              "event",
+              "normal",
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              0.8492127060890198,
+              0.6520655751228333
+            ],
+            [
+              "note",
+              "event",
+              "normal",
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "瓶子怕碎"
+              ],
+              0.9956421852111816,
+              0.528754472732544
+            ],
+            [
+              "plus",
+              "calculation",
+              "normal",
+              [
+                "41",
+                "11",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              0.9946768283843994,
+              0.999961256980896
+            ],
+            [
+              "recall",
+              "event",
+              "normal",
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              0.9928829669952393,
+              0.9999971389770508
+            ]
+          ]
+        }
+      ]
+    },
+    "unrelated_numbers": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 28,
+      "examples": []
+    },
+    "unrelated": {
+      "n": 30,
+      "full": 30,
+      "memory": 30,
+      "focus": 30,
+      "examples": []
+    }
+  },
+  "correct": {
+    "full": 643,
+    "memory": 319,
+    "focus": 531
+  },
+  "digit_generalization": {
+    "n_per_operation": 500,
+    "correct": {
+      "plus": 500,
+      "minus": 500,
+      "times": 500,
+      "split": 500
+    }
+  },
+  "sources": {
+    "quantity_audit.py": "4126ef449755a3d98c097355b544b8802952cf41e6c30a5a957247f437640e72",
+    "quantity_runtime.py": "3a316544997581da7b47cb0d6b507ae181f37e068a72e89a78f7022078cce911",
+    "quantity_machine.py": "92d8670e0dace223f71c729450a8696acd99f1b9159c1efc163ee13fe09df87d",
+    "quantity_net.py": "32b446e9d6a42040443361c8887d1115f7c8dc152ed1e713894ea091a1d898dd",
+    "n1_quantity.pt": "dbfae952a35dfb0127076003b4fac983f83982069e29f18d1f47d0b4c15b8f12",
+    "n1_quantity_machine.pt": "48b33fe3e5828e44cd514216eb547e795cddff825e16f0694210687c20179e89"
+  }
+}

@@ -1,0 +1,469 @@
+{
+  "name": "n1_quantity_rehearse",
+  "seed": 809,
+  "repeat": 28,
+  "total": 674,
+  "groups": {
+    "add_story": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "take_story": {
+      "n": 28,
+      "full": 25,
+      "memory": 25,
+      "focus": 25,
+      "examples": [
+        {
+          "case": {
+            "group": "take_story",
+            "messages": [
+              "辛月收到了46张年卡，之后送出了18张。最后还剩几张？只写结果。"
+            ],
+            "expected": "28",
+            "sources": [
+              1
+            ],
+            "kind": "exact"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            null
+          ]
+        },
+        {
+          "case": {
+            "group": "take_story",
+            "messages": [
+              "辛月收到了45支铅笔，之后送出了15支。最后还剩几支？只写结果。"
+            ],
+            "expected": "30",
+            "sources": [
+              1
+            ],
+            "kind": "exact"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            null
+          ]
+        }
+      ]
+    },
+    "equation": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "product": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "divide": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "number_form": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "sum_symbol": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "mul_symbol": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "pronoun": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 0,
+      "examples": []
+    },
+    "two_updates": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 0,
+      "examples": []
+    },
+    "role_separation": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 28,
+      "examples": []
+    },
+    "transfer_credit": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 28,
+      "examples": []
+    },
+    "transfer_debit": {
+      "n": 28,
+      "full": 23,
+      "memory": 0,
+      "focus": 23,
+      "examples": [
+        {
+          "case": {
+            "group": "transfer_debit",
+            "messages": [
+              "辛月有46张年卡。",
+              "俞琦有21张年卡。",
+              "辛月递给俞琦18张年卡。",
+              "辛月现在有几张年卡？只答数字。"
+            ],
+            "expected": "28",
+            "sources": [
+              1,
+              3,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "46",
+          "details": {
+            "confidence": 0.98406,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "value",
+            "verified": true,
+            "committed": false,
+            "sources": [
+              1,
+              4
+            ]
+          },
+          "events": [
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "46",
+                "",
+                "年卡",
+                "辛月",
+                "",
+                "张",
+                ""
+              ],
+              0.996062695980072,
+              0.9929215312004089
+            ],
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "21",
+                "",
+                "年卡",
+                "俞琦",
+                "",
+                "张",
+                ""
+              ],
+              0.9950292706489563,
+              0.995573878288269
+            ],
+            [
+              "send",
+              "event",
+              "store",
+              [
+                "18",
+                "",
+                "年卡",
+                "月",
+                "俞琦",
+                "张",
+                ""
+              ],
+              0.9943807721138,
+              0.592726469039917
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "年卡",
+                "辛月",
+                "",
+                "张",
+                ""
+              ],
+              0.9955651164054871,
+              0.9840600490570068
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "transfer_debit",
+            "messages": [
+              "辛月有45支铅笔。",
+              "宋书有30支铅笔。",
+              "辛月递给宋书15支铅笔。",
+              "辛月现在有几支铅笔？只答数字。"
+            ],
+            "expected": "30",
+            "sources": [
+              1,
+              3,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "45",
+          "details": {
+            "confidence": 0.99252,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "value",
+            "verified": true,
+            "committed": false,
+            "sources": [
+              1,
+              4
+            ]
+          },
+          "events": [
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "45",
+                "",
+                "铅笔",
+                "辛月",
+                "",
+                "支",
+                ""
+              ],
+              0.9952303171157837,
+              0.9884105920791626
+            ],
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "30",
+                "",
+                "铅笔",
+                "宋书",
+                "",
+                "支",
+                ""
+              ],
+              0.9954954385757446,
+              0.9999840259552002
+            ],
+            [
+              "send",
+              "event",
+              "store",
+              [
+                "15",
+                "",
+                "铅笔",
+                "月",
+                "宋书",
+                "支",
+                ""
+              ],
+              0.9948016405105591,
+              0.6103674173355103
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "铅笔",
+                "辛月",
+                "",
+                "支",
+                ""
+              ],
+              0.9951542615890503,
+              0.9925203323364258
+            ]
+          ]
+        }
+      ]
+    },
+    "inverse_transfer": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 28,
+      "examples": []
+    },
+    "hypothesis_value": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 0,
+      "examples": []
+    },
+    "hypothesis_read_only": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 28,
+      "examples": []
+    },
+    "supersede": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 28,
+      "examples": []
+    },
+    "insufficient": {
+      "n": 28,
+      "full": 21,
+      "memory": 21,
+      "focus": 21,
+      "examples": [
+        {
+          "case": {
+            "group": "insufficient",
+            "messages": [
+              "辛月有46张年卡，中途卖掉一些。还剩几张？"
+            ],
+            "expected": "unknown",
+            "sources": [
+              1
+            ],
+            "kind": "view"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            null
+          ]
+        },
+        {
+          "case": {
+            "group": "insufficient",
+            "messages": [
+              "俞琦有44张年卡，中途卖掉一些。还剩几张？"
+            ],
+            "expected": "unknown",
+            "sources": [
+              1
+            ],
+            "kind": "view"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            null
+          ]
+        }
+      ]
+    },
+    "negative_guard": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 0,
+      "examples": []
+    },
+    "division_zero": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "non_integral": {
+      "n": 28,
+      "full": 28,
+      "memory": 28,
+      "focus": 28,
+      "examples": []
+    },
+    "topic_recall": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 28,
+      "examples": []
+    },
+    "unrelated_numbers": {
+      "n": 28,
+      "full": 28,
+      "memory": 0,
+      "focus": 28,
+      "examples": []
+    },
+    "unrelated": {
+      "n": 30,
+      "full": 30,
+      "memory": 30,
+      "focus": 30,
+      "examples": []
+    }
+  },
+  "correct": {
+    "full": 659,
+    "memory": 328,
+    "focus": 547
+  },
+  "digit_generalization": {
+    "n_per_operation": 500,
+    "correct": {
+      "plus": 500,
+      "minus": 500,
+      "times": 500,
+      "split": 500
+    }
+  },
+  "sources": {
+    "quantity_audit.py": "4126ef449755a3d98c097355b544b8802952cf41e6c30a5a957247f437640e72",
+    "quantity_runtime.py": "3a316544997581da7b47cb0d6b507ae181f37e068a72e89a78f7022078cce911",
+    "quantity_machine.py": "92d8670e0dace223f71c729450a8696acd99f1b9159c1efc163ee13fe09df87d",
+    "quantity_net.py": "32b446e9d6a42040443361c8887d1115f7c8dc152ed1e713894ea091a1d898dd",
+    "n1_quantity_rehearse.pt": "96a74611d98d6454218a5aae11d2d02434ec846c04f74f7f0df5595e208caecf",
+    "n1_quantity_machine.pt": "48b33fe3e5828e44cd514216eb547e795cddff825e16f0694210687c20179e89"
+  }
+}

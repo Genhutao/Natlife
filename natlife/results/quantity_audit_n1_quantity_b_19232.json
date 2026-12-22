@@ -1,0 +1,1688 @@
+{
+  "name": "n1_quantity_b",
+  "seed": 19232,
+  "repeat": 32,
+  "total": 766,
+  "groups": {
+    "add_story": {
+      "n": 32,
+      "full": 32,
+      "memory": 32,
+      "focus": 32,
+      "examples": []
+    },
+    "take_story": {
+      "n": 32,
+      "full": 29,
+      "memory": 29,
+      "focus": 29,
+      "examples": [
+        {
+          "case": {
+            "group": "take_story",
+            "messages": [
+              "辛月收到了40本图册，之后送出了11本。最后还剩几本？只写结果。"
+            ],
+            "expected": "29",
+            "sources": [
+              1
+            ],
+            "kind": "exact"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            null
+          ]
+        },
+        {
+          "case": {
+            "group": "take_story",
+            "messages": [
+              "辛月收到了38张年卡，之后送出了19张。最后还剩几张？只写结果。"
+            ],
+            "expected": "19",
+            "sources": [
+              1
+            ],
+            "kind": "exact"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            null
+          ]
+        }
+      ]
+    },
+    "equation": {
+      "n": 32,
+      "full": 32,
+      "memory": 32,
+      "focus": 32,
+      "examples": []
+    },
+    "product": {
+      "n": 32,
+      "full": 32,
+      "memory": 32,
+      "focus": 32,
+      "examples": []
+    },
+    "divide": {
+      "n": 32,
+      "full": 32,
+      "memory": 32,
+      "focus": 32,
+      "examples": []
+    },
+    "number_form": {
+      "n": 32,
+      "full": 32,
+      "memory": 32,
+      "focus": 32,
+      "examples": []
+    },
+    "sum_symbol": {
+      "n": 32,
+      "full": 32,
+      "memory": 32,
+      "focus": 32,
+      "examples": []
+    },
+    "mul_symbol": {
+      "n": 32,
+      "full": 32,
+      "memory": 32,
+      "focus": 32,
+      "examples": []
+    },
+    "pronoun": {
+      "n": 32,
+      "full": 28,
+      "memory": 0,
+      "focus": 0,
+      "examples": [
+        {
+          "case": {
+            "group": "pronoun",
+            "messages": [
+              "俞琦有43颗玛瑙。",
+              "那一批还剩几颗？只写数字就好。"
+            ],
+            "expected": "43",
+            "sources": [
+              1,
+              2
+            ],
+            "kind": "exact"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            null,
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              0.992647647857666,
+              0.9580145478248596
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "pronoun",
+            "messages": [
+              "俞琦有75颗玛瑙。",
+              "那一批还剩几颗？只写数字就好。"
+            ],
+            "expected": "75",
+            "sources": [
+              1,
+              2
+            ],
+            "kind": "exact"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            null,
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              0.992647647857666,
+              0.9580145478248596
+            ]
+          ]
+        }
+      ]
+    },
+    "two_updates": {
+      "n": 32,
+      "full": 16,
+      "memory": 0,
+      "focus": 0,
+      "examples": [
+        {
+          "case": {
+            "group": "two_updates",
+            "messages": [
+              "俞琦有43颗玛瑙。",
+              "又添了12颗。",
+              "之后拿走了12颗。",
+              "俞琦现在有几颗玛瑙？只答数字。"
+            ],
+            "expected": "43",
+            "sources": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.96572,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              4
+            ]
+          },
+          "events": [
+            null,
+            [
+              "plus",
+              "event",
+              "store",
+              [
+                "12",
+                "",
+                "",
+                "",
+                "",
+                "颗",
+                ""
+              ],
+              0.8810431361198425,
+              0.9999731779098511
+            ],
+            [
+              "minus",
+              "event",
+              "store",
+              [
+                "12",
+                "",
+                "",
+                "",
+                "",
+                "颗",
+                ""
+              ],
+              0.9958943128585815,
+              0.9999920129776001
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "玛瑙",
+                "俞琦",
+                "",
+                "颗",
+                ""
+              ],
+              0.9948286414146423,
+              0.9657164216041565
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "two_updates",
+            "messages": [
+              "俞琦有41个螺帽。",
+              "又添了6个。",
+              "之后拿走了21个。",
+              "俞琦现在有几个螺帽？只答数字。"
+            ],
+            "expected": "26",
+            "sources": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "20",
+          "details": {
+            "confidence": 0.96172,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "value",
+            "verified": true,
+            "committed": false,
+            "sources": [
+              1,
+              3,
+              4
+            ]
+          },
+          "events": [
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "41",
+                "",
+                "螺帽",
+                "俞琦",
+                "",
+                "个",
+                ""
+              ],
+              0.9958459734916687,
+              0.6414892673492432
+            ],
+            [
+              "minus",
+              "event",
+              "store",
+              [
+                "6",
+                "",
+                "",
+                "",
+                "",
+                "个",
+                ""
+              ],
+              0.4587457478046417,
+              0.9998897314071655
+            ],
+            [
+              "minus",
+              "event",
+              "store",
+              [
+                "21",
+                "",
+                "",
+                "",
+                "",
+                "个",
+                ""
+              ],
+              0.9952621459960938,
+              0.9998960494995117
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "螺帽",
+                "俞琦",
+                "",
+                "个",
+                ""
+              ],
+              0.9942452311515808,
+              0.9617182016372681
+            ]
+          ]
+        }
+      ]
+    },
+    "role_separation": {
+      "n": 32,
+      "full": 28,
+      "memory": 0,
+      "focus": 28,
+      "examples": [
+        {
+          "case": {
+            "group": "role_separation",
+            "messages": [
+              "俞琦有43颗玛瑙。",
+              "乔铭有25颗玛瑙。",
+              "俞琦现在有几颗玛瑙？只答数字。"
+            ],
+            "expected": "43",
+            "sources": [
+              1,
+              3
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.96572,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              3
+            ]
+          },
+          "events": [
+            null,
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "25",
+                "",
+                "玛瑙",
+                "乔铭",
+                "",
+                "颗",
+                ""
+              ],
+              0.9957450032234192,
+              0.9973280429840088
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "玛瑙",
+                "俞琦",
+                "",
+                "颗",
+                ""
+              ],
+              0.9948286414146423,
+              0.9657164216041565
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "role_separation",
+            "messages": [
+              "俞琦有75颗玛瑙。",
+              "乔铭有34颗玛瑙。",
+              "俞琦现在有几颗玛瑙？只答数字。"
+            ],
+            "expected": "75",
+            "sources": [
+              1,
+              3
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.96572,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              3
+            ]
+          },
+          "events": [
+            null,
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "34",
+                "",
+                "玛瑙",
+                "乔铭",
+                "",
+                "颗",
+                ""
+              ],
+              0.9957450032234192,
+              0.9973280429840088
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "玛瑙",
+                "俞琦",
+                "",
+                "颗",
+                ""
+              ],
+              0.9948286414146423,
+              0.9657164216041565
+            ]
+          ]
+        }
+      ]
+    },
+    "transfer_credit": {
+      "n": 32,
+      "full": 31,
+      "memory": 0,
+      "focus": 31,
+      "examples": [
+        {
+          "case": {
+            "group": "transfer_credit",
+            "messages": [
+              "苏秋有73颗玛瑙。",
+              "辛月有34颗玛瑙。",
+              "苏秋送给辛月18颗玛瑙。",
+              "辛月还有几颗玛瑙？直接写数字。"
+            ],
+            "expected": "52",
+            "sources": [
+              2,
+              3,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.6249,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              4
+            ]
+          },
+          "events": [
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "73",
+                "",
+                "玛瑙",
+                "苏秋",
+                "",
+                "颗",
+                ""
+              ],
+              0.9959189295768738,
+              0.999913215637207
+            ],
+            null,
+            [
+              "send",
+              "event",
+              "store",
+              [
+                "18",
+                "",
+                "玛瑙",
+                "苏秋",
+                "辛月",
+                "颗",
+                ""
+              ],
+              0.9950581789016724,
+              0.9911518692970276
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "玛瑙",
+                "辛月",
+                "",
+                "颗",
+                ""
+              ],
+              0.9947981834411621,
+              0.6249010562896729
+            ]
+          ]
+        }
+      ]
+    },
+    "transfer_debit": {
+      "n": 32,
+      "full": 28,
+      "memory": 0,
+      "focus": 28,
+      "examples": [
+        {
+          "case": {
+            "group": "transfer_debit",
+            "messages": [
+              "俞琦有43颗玛瑙。",
+              "乔铭有25颗玛瑙。",
+              "俞琦递给乔铭12颗玛瑙。",
+              "俞琦现在有几颗玛瑙？只答数字。"
+            ],
+            "expected": "31",
+            "sources": [
+              1,
+              3,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.96572,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              4
+            ]
+          },
+          "events": [
+            null,
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "25",
+                "",
+                "玛瑙",
+                "乔铭",
+                "",
+                "颗",
+                ""
+              ],
+              0.9957450032234192,
+              0.9973280429840088
+            ],
+            [
+              "send",
+              "event",
+              "store",
+              [
+                "12",
+                "",
+                "玛瑙",
+                "俞琦",
+                "乔铭",
+                "颗",
+                ""
+              ],
+              0.9953823685646057,
+              0.9900996088981628
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "玛瑙",
+                "俞琦",
+                "",
+                "颗",
+                ""
+              ],
+              0.9948286414146423,
+              0.9657164216041565
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "transfer_debit",
+            "messages": [
+              "俞琦有75颗玛瑙。",
+              "乔铭有34颗玛瑙。",
+              "俞琦递给乔铭13颗玛瑙。",
+              "俞琦现在有几颗玛瑙？只答数字。"
+            ],
+            "expected": "62",
+            "sources": [
+              1,
+              3,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.96572,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              4
+            ]
+          },
+          "events": [
+            null,
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "34",
+                "",
+                "玛瑙",
+                "乔铭",
+                "",
+                "颗",
+                ""
+              ],
+              0.9957450032234192,
+              0.9973280429840088
+            ],
+            [
+              "send",
+              "event",
+              "store",
+              [
+                "13",
+                "",
+                "玛瑙",
+                "俞琦",
+                "乔铭",
+                "颗",
+                ""
+              ],
+              0.9953823685646057,
+              0.9900996088981628
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "玛瑙",
+                "俞琦",
+                "",
+                "颗",
+                ""
+              ],
+              0.9948286414146423,
+              0.9657164216041565
+            ]
+          ]
+        }
+      ]
+    },
+    "inverse_transfer": {
+      "n": 32,
+      "full": 26,
+      "memory": 0,
+      "focus": 26,
+      "examples": [
+        {
+          "case": {
+            "group": "inverse_transfer",
+            "messages": [
+              "俞琦有43颗玛瑙。",
+              "乔铭有25颗玛瑙。",
+              "乔铭从俞琦那里借了12颗玛瑙。",
+              "俞琦现在有几颗玛瑙？只答数字。"
+            ],
+            "expected": "31",
+            "sources": [
+              1,
+              3,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.96572,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              4
+            ]
+          },
+          "events": [
+            null,
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "25",
+                "",
+                "玛瑙",
+                "乔铭",
+                "",
+                "颗",
+                ""
+              ],
+              0.9957450032234192,
+              0.9973280429840088
+            ],
+            [
+              "receive",
+              "event",
+              "store",
+              [
+                "12",
+                "",
+                "玛瑙",
+                "乔铭",
+                "俞琦",
+                "颗",
+                ""
+              ],
+              0.9950426816940308,
+              0.9987000226974487
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "玛瑙",
+                "俞琦",
+                "",
+                "颗",
+                ""
+              ],
+              0.9948286414146423,
+              0.9657164216041565
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "inverse_transfer",
+            "messages": [
+              "乔铭有42个螺帽。",
+              "辛月有41个螺帽。",
+              "辛月从乔铭那里借了11个螺帽。",
+              "乔铭现在有几个螺帽？只答数字。"
+            ],
+            "expected": "31",
+            "sources": [
+              1,
+              3,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "42",
+          "details": {
+            "confidence": 0.99375,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "value",
+            "verified": true,
+            "committed": false,
+            "sources": [
+              1,
+              4
+            ]
+          },
+          "events": [
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "42",
+                "",
+                "螺帽",
+                "乔铭",
+                "",
+                "个",
+                ""
+              ],
+              0.994658887386322,
+              0.9984723925590515
+            ],
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "41",
+                "",
+                "螺帽",
+                "辛月",
+                "",
+                "个",
+                ""
+              ],
+              0.993913471698761,
+              0.6315484046936035
+            ],
+            [
+              "receive",
+              "event",
+              "store",
+              [
+                "11",
+                "",
+                "螺帽",
+                "辛月",
+                "乔铭",
+                "个",
+                ""
+              ],
+              0.9894611239433289,
+              0.46371012926101685
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "螺帽",
+                "乔铭",
+                "",
+                "个",
+                ""
+              ],
+              0.9937669038772583,
+              0.9937498569488525
+            ]
+          ]
+        }
+      ]
+    },
+    "hypothesis_value": {
+      "n": 32,
+      "full": 23,
+      "memory": 0,
+      "focus": 0,
+      "examples": [
+        {
+          "case": {
+            "group": "hypothesis_value",
+            "messages": [
+              "俞琦有43颗玛瑙。",
+              "如果又添了12颗，现在共有多少颗？只答数字。"
+            ],
+            "expected": "55",
+            "sources": [
+              1,
+              2
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.97825,
+            "op": "plus",
+            "mode": "hypothesis",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              2
+            ]
+          },
+          "events": [
+            null,
+            [
+              "plus",
+              "hypothesis",
+              "digits",
+              [
+                "12",
+                "",
+                "",
+                "",
+                "",
+                "颗",
+                ""
+              ],
+              0.9782498478889465,
+              0.9998823404312134
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "hypothesis_value",
+            "messages": [
+              "俞琦有41个螺帽。",
+              "如果又添了6个，现在共有多少个？只答数字。"
+            ],
+            "expected": "47",
+            "sources": [
+              1,
+              2
+            ],
+            "kind": "exact"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "41",
+                "",
+                "螺帽",
+                "俞琦",
+                "",
+                "个",
+                ""
+              ],
+              0.9958459734916687,
+              0.6414892673492432
+            ],
+            [
+              "plus",
+              "hypothesis",
+              "digits",
+              [
+                "6",
+                "",
+                "",
+                "",
+                "",
+                "个",
+                ""
+              ],
+              0.5795788168907166,
+              0.9993720650672913
+            ]
+          ]
+        }
+      ]
+    },
+    "hypothesis_read_only": {
+      "n": 32,
+      "full": 28,
+      "memory": 0,
+      "focus": 28,
+      "examples": [
+        {
+          "case": {
+            "group": "hypothesis_read_only",
+            "messages": [
+              "俞琦有43颗玛瑙。",
+              "假如拿走12颗，就剩几颗？",
+              "俞琦现在有几颗玛瑙？只答数字。"
+            ],
+            "expected": "43",
+            "sources": [
+              1,
+              3
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.96572,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              3
+            ]
+          },
+          "events": [
+            null,
+            [
+              "minus",
+              "hypothesis",
+              "normal",
+              [
+                "12",
+                "",
+                "",
+                "",
+                "",
+                "颗",
+                ""
+              ],
+              0.9942810535430908,
+              0.9999735355377197
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "玛瑙",
+                "俞琦",
+                "",
+                "颗",
+                ""
+              ],
+              0.9948286414146423,
+              0.9657164216041565
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "hypothesis_read_only",
+            "messages": [
+              "俞琦有75颗玛瑙。",
+              "假如拿走13颗，就剩几颗？",
+              "俞琦现在有几颗玛瑙？只答数字。"
+            ],
+            "expected": "75",
+            "sources": [
+              1,
+              3
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.96572,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              3
+            ]
+          },
+          "events": [
+            null,
+            [
+              "minus",
+              "hypothesis",
+              "normal",
+              [
+                "13",
+                "",
+                "",
+                "",
+                "",
+                "颗",
+                ""
+              ],
+              0.9942810535430908,
+              0.9999735355377197
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "玛瑙",
+                "俞琦",
+                "",
+                "颗",
+                ""
+              ],
+              0.9948286414146423,
+              0.9657164216041565
+            ]
+          ]
+        }
+      ]
+    },
+    "supersede": {
+      "n": 32,
+      "full": 24,
+      "memory": 0,
+      "focus": 24,
+      "examples": [
+        {
+          "case": {
+            "group": "supersede",
+            "messages": [
+              "俞琦有43颗玛瑙。",
+              "重新数过，俞琦现在有25颗玛瑙。",
+              "俞琦现在有几颗玛瑙？只答数字。"
+            ],
+            "expected": "25",
+            "sources": [
+              2,
+              3
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.96572,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              3
+            ]
+          },
+          "events": [
+            null,
+            null,
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "玛瑙",
+                "俞琦",
+                "",
+                "颗",
+                ""
+              ],
+              0.9948286414146423,
+              0.9657164216041565
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "supersede",
+            "messages": [
+              "俞琦有41个螺帽。",
+              "重新数过，俞琦现在有43个螺帽。",
+              "俞琦现在有几个螺帽？只答数字。"
+            ],
+            "expected": "43",
+            "sources": [
+              2,
+              3
+            ],
+            "kind": "exact"
+          },
+          "output": "41",
+          "details": {
+            "confidence": 0.96172,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "value",
+            "verified": true,
+            "committed": false,
+            "sources": [
+              1,
+              3
+            ]
+          },
+          "events": [
+            [
+              "set",
+              "event",
+              "store",
+              [
+                "41",
+                "",
+                "螺帽",
+                "俞琦",
+                "",
+                "个",
+                ""
+              ],
+              0.9958459734916687,
+              0.6414892673492432
+            ],
+            null,
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "螺帽",
+                "俞琦",
+                "",
+                "个",
+                ""
+              ],
+              0.9942452311515808,
+              0.9617182016372681
+            ]
+          ]
+        }
+      ]
+    },
+    "insufficient": {
+      "n": 32,
+      "full": 23,
+      "memory": 23,
+      "focus": 23,
+      "examples": [
+        {
+          "case": {
+            "group": "insufficient",
+            "messages": [
+              "俞琦有43颗玛瑙，中途卖掉一些。还剩几颗？"
+            ],
+            "expected": "unknown",
+            "sources": [
+              1
+            ],
+            "kind": "view"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            null
+          ]
+        },
+        {
+          "case": {
+            "group": "insufficient",
+            "messages": [
+              "俞琦有41个螺帽，中途卖掉一些。还剩几个？"
+            ],
+            "expected": "unknown",
+            "sources": [
+              1
+            ],
+            "kind": "view"
+          },
+          "output": null,
+          "details": null,
+          "events": [
+            null
+          ]
+        }
+      ]
+    },
+    "negative_guard": {
+      "n": 32,
+      "full": 28,
+      "memory": 0,
+      "focus": 0,
+      "examples": [
+        {
+          "case": {
+            "group": "negative_guard",
+            "messages": [
+              "俞琦有43颗玛瑙。",
+              "拿走55颗，还剩多少？"
+            ],
+            "expected": "impossible",
+            "sources": [
+              1,
+              2
+            ],
+            "kind": "view"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.99516,
+            "op": "minus",
+            "mode": "event",
+            "form": "normal",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              2
+            ]
+          },
+          "events": [
+            null,
+            [
+              "minus",
+              "event",
+              "normal",
+              [
+                "55",
+                "",
+                "",
+                "",
+                "",
+                "颗",
+                ""
+              ],
+              0.9951648712158203,
+              0.9987767338752747
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "negative_guard",
+            "messages": [
+              "俞琦有75颗玛瑙。",
+              "拿走88颗，还剩多少？"
+            ],
+            "expected": "impossible",
+            "sources": [
+              1,
+              2
+            ],
+            "kind": "view"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.99516,
+            "op": "minus",
+            "mode": "event",
+            "form": "normal",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              2
+            ]
+          },
+          "events": [
+            null,
+            [
+              "minus",
+              "event",
+              "normal",
+              [
+                "88",
+                "",
+                "",
+                "",
+                "",
+                "颗",
+                ""
+              ],
+              0.9951648712158203,
+              0.9987767338752747
+            ]
+          ]
+        }
+      ]
+    },
+    "division_zero": {
+      "n": 32,
+      "full": 32,
+      "memory": 32,
+      "focus": 32,
+      "examples": []
+    },
+    "non_integral": {
+      "n": 32,
+      "full": 32,
+      "memory": 32,
+      "focus": 32,
+      "examples": []
+    },
+    "topic_recall": {
+      "n": 32,
+      "full": 32,
+      "memory": 0,
+      "focus": 32,
+      "examples": []
+    },
+    "unrelated_numbers": {
+      "n": 32,
+      "full": 28,
+      "memory": 0,
+      "focus": 28,
+      "examples": [
+        {
+          "case": {
+            "group": "unrelated_numbers",
+            "messages": [
+              "俞琦有43颗玛瑙。",
+              "上周我跑了12公里。",
+              "25+12是多少？",
+              "俞琦现在有几颗玛瑙？只答数字。"
+            ],
+            "expected": "43",
+            "sources": [
+              1,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.96572,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              4
+            ]
+          },
+          "events": [
+            null,
+            [
+              "none",
+              "event",
+              "normal",
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              0.9698041677474976,
+              0.9999033212661743
+            ],
+            [
+              "plus",
+              "calculation",
+              "normal",
+              [
+                "25",
+                "12",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              0.9950491786003113,
+              0.9996474981307983
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "玛瑙",
+                "俞琦",
+                "",
+                "颗",
+                ""
+              ],
+              0.9948286414146423,
+              0.9657164216041565
+            ]
+          ]
+        },
+        {
+          "case": {
+            "group": "unrelated_numbers",
+            "messages": [
+              "俞琦有75颗玛瑙。",
+              "上周我跑了13公里。",
+              "34+13是多少？",
+              "俞琦现在有几颗玛瑙？只答数字。"
+            ],
+            "expected": "75",
+            "sources": [
+              1,
+              4
+            ],
+            "kind": "exact"
+          },
+          "output": "还缺一个数，暂时算不出。",
+          "details": {
+            "confidence": 0.96572,
+            "op": "ask",
+            "mode": "event",
+            "form": "digits",
+            "action": "unknown",
+            "verified": false,
+            "committed": false,
+            "sources": [
+              4
+            ]
+          },
+          "events": [
+            null,
+            [
+              "none",
+              "event",
+              "normal",
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              0.9698041677474976,
+              0.9999033212661743
+            ],
+            [
+              "plus",
+              "calculation",
+              "normal",
+              [
+                "34",
+                "13",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              0.9950491786003113,
+              0.9996474981307983
+            ],
+            [
+              "ask",
+              "event",
+              "digits",
+              [
+                "",
+                "",
+                "玛瑙",
+                "俞琦",
+                "",
+                "颗",
+                ""
+              ],
+              0.9948286414146423,
+              0.9657164216041565
+            ]
+          ]
+        }
+      ]
+    },
+    "unrelated": {
+      "n": 30,
+      "full": 30,
+      "memory": 30,
+      "focus": 30,
+      "examples": []
+    }
+  },
+  "correct": {
+    "full": 690,
+    "memory": 370,
+    "focus": 595
+  },
+  "digit_generalization": {
+    "n_per_operation": 500,
+    "correct": {
+      "plus": 500,
+      "minus": 500,
+      "times": 500,
+      "split": 500
+    }
+  },
+  "sources": {
+    "quantity_audit.py": "4126ef449755a3d98c097355b544b8802952cf41e6c30a5a957247f437640e72",
+    "quantity_runtime.py": "3a316544997581da7b47cb0d6b507ae181f37e068a72e89a78f7022078cce911",
+    "quantity_machine.py": "92d8670e0dace223f71c729450a8696acd99f1b9159c1efc163ee13fe09df87d",
+    "quantity_net.py": "32b446e9d6a42040443361c8887d1115f7c8dc152ed1e713894ea091a1d898dd",
+    "n1_quantity_b.pt": "c0e9388d791ddc91d2592090b4baa2cb2e8407564ee56ff92225add2f0c8947e",
+    "n1_quantity_machine.pt": "48b33fe3e5828e44cd514216eb547e795cddff825e16f0694210687c20179e89"
+  }
+}
