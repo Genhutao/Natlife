@@ -68,6 +68,10 @@ class InitiativeSystem:
     invitation: object = None
     action_cue: object = None
     action_voice: object = None
+    purpose: object = None
+    purpose_voice: object = None
+    joint_voice: object = None
+    gist: object = None
     tasks: object = None
 
     @classmethod
@@ -289,11 +293,28 @@ class InitiatedConversation(Conversation):
         phrasing = self.turn if variant is None else variant
         style = "participants"
         tasks = getattr(self.system, "tasks", None)
+        social = None
+        if (
+            getattr(self.system, "purpose", None) is not None
+            and not tape.mode
+            and copy is None
+            and not ablate
+        ):
+            from .purpose_session import interpret
+
+            social = interpret(self, text, now, phrasing)
         if tasks is not None and not tape.mode and ablate != "tasks":
-            reading = tasks.propose(self, text, now, phrasing, ablate=ablate)
+            reading = tasks.propose(self, text, now, phrasing, ablate=ablate, dialogue=social)
             if reading is not None:
                 style = "request"
                 copy = None
+                if getattr(self.system, "purpose", None) is not None and not ablate:
+                    from .purpose_session import witness
+
+                    witness(self, reading, text)
+        if reading is None and social is not None:
+            reading = social
+            style = reading.report()["event"]
         if reading is None and copy is None and not tape.mode and self.active_role == "none":
             without = "memory" if ablate == "focus" else ""
             if idea and ablate != "focus":
@@ -405,7 +426,7 @@ class InitiatedConversation(Conversation):
                 else:
                     plans = None
             self.practical_state = plans
-        directed = style == "request" or (
+        directed = style in ("request", "purpose", "conversation") or (
             style == "action_follow" and reading is not None and reading.intent == "again"
         )
         projection = (

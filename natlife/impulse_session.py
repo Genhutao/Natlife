@@ -48,6 +48,7 @@ class Flow:
     connection: Thread = Thread()
     overlap: float = 0.0
     actions: tuple = ()
+    notions: tuple = ()
 
     @classmethod
     def start(cls, now):
@@ -100,6 +101,8 @@ def read(c, day, out):
             "unresolved",
             "quiet",
         )
+    if out.get("style") in ("purpose", "conversation"):
+        hold = hold or out["operation"]["invited"]
     if out.get("style") == "action_follow":
         # Prompting for an explanation yields the floor, not attention.
         hold = hold or out["operation"]["intent"] in (
@@ -137,6 +140,9 @@ def read(c, day, out):
         else:
             concern = amplitude
         sources = (turn,)
+    if out.get("style") == "conversation" and out["operation"]["intent"] == "join":
+        company = 0.87
+        sources = tuple(out.get("sources", ()))
     if signal in ("companion", "affection", "lonely", "stories", "imagine", "greet") or out.get(
         "style"
     ) in ("company", "companion"):
@@ -215,6 +221,10 @@ def observe(model, flow, c, day, out, now):
         flow = replace(flow, spoken=(*flow.spoken, reader.trace(out["text"]))[-4:])
     if not out.get("tick"):
         context = read(c, day, out)
+        if getattr(c.system, "joint_voice", None) is not None:
+            from .joint_session import remember
+
+            flow = replace(flow, notions=remember(flow, day, c, out, context, now))
         if getattr(c.system, "continuity", None) is not None:
             from .invite_session import update
 

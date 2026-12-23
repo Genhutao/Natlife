@@ -28,8 +28,12 @@ def pivot():
     return net.eval()
 
 
-def load(capacity=192):
+def load(capacity=192, *, verify=False):
     bank = OccasionBank.load(NAMES["occasions"], capacity=capacity, hint_name=NAMES["occasion_hint"])
     bank.clause = AspectReader.load(NAMES["occasion_clause"])
     bank.pivot = pivot()
+    if verify:
+        from .occasion_verify import attach
+
+        attach(bank)
     return bank.eval()

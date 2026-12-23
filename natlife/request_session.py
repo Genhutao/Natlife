@@ -60,7 +60,7 @@ class Tasks:
             machine,
         )
 
-    def propose(self, c, text, day, variant, *, ablate="", now=None):
+    def propose(self, c, text, day, variant, *, ablate="", now=None, dialogue=None):
         if (
             not text
             or len(text) > LIMIT
@@ -90,7 +90,50 @@ class Tasks:
         silent = attitude == "silent" and confidence >= 0.96 and sem.act in ("compute", "carry", "wait")
         fresh = silent or (sem.act in ("compute", "carry") and sem.confidence >= 0.63)
         current = sem.act == "value" and sem.confidence > 0.97
-        retry = prev is not None and prev.result is None and turn - prev.action_turn <= 3
+        # A reply about the reason for asking is not authorization to
+        # perform a pending task. Arbitrate before any call to execute.
+        if dialogue is not None and not fresh:
+            turn_report = dialogue.report()
+            if turn_report.get("intent") in (
+                "tell",
+                "state",
+                "replace",
+                "deny",
+                "attribute",
+                "suppose",
+                "check",
+                "confirm",
+                "withdraw",
+                "exclude",
+                "doubt",
+                "refute",
+                "stop_guess",
+            ) or (
+                turn_report.get("event") == "conversation"
+                and turn_report.get("intent") not in ("justify", "binary", "read")
+            ):
+                return None
+        active_discussion = False
+        if prev and c.live_flow and not ablate:
+            from .action_follow import recent
+
+            last = next(
+                (a for a in reversed(recent(c.live_flow, day, c.turn, now)) if a.kind != "initiative"),
+                None,
+            )
+            active_discussion = bool(
+                last
+                and last.kind == "math"
+                and last.turn == prev.turn
+                and last.role == role
+                and last.updated == c.turn
+                and last.updated > last.turn
+            )
+        retry = (
+            prev is not None
+            and prev.result is None
+            and (turn - prev.action_turn <= 3 or active_discussion)
+        )
         recall = prev is not None and (
             confidence >= 0.96
             and (attitude == "recall" or (turn - prev.action_turn <= 2 and attitude == "interpret"))

@@ -277,7 +277,7 @@ def create_app(
             if occasions:
                 from .occasion_link import load as load_episodes
 
-                app.state.network.occasions = load_episodes(capacity=72)
+                app.state.network.occasions = load_episodes(capacity=72, verify=True)
             if motives:
                 if motives.startswith("role_continuity_"):
                     from .role_continuity import Continuity as Motives
@@ -394,6 +394,15 @@ def create_app(
             app.state.network.impulse = Impulse.load()
             app.state.network.action_cue = ActionCue.load("n1_action_direction")
             app.state.network.action_voice = ActionVoice.load()
+            from .gist import Gist
+            from .joint_turn import JointTurn
+            from .joint_voice import JointVoice
+            from .purpose_voice import Voice as PurposeVoice
+
+            app.state.network.purpose = JointTurn.load("n1_joint_identity")
+            app.state.network.gist = Gist.load()
+            app.state.network.joint_voice = JointVoice.load()
+            app.state.network.purpose_voice = PurposeVoice.load()
             app.state.network.invitation = Contact.load("n1_contact_transfer_roles")
             app.state.network.continuity = Continuity.load()
             app.state.network.invite_voice = Tell.load()
@@ -506,6 +515,10 @@ def create_app(
             invitation="n1_contact_transfer_roles",
             action_cue="n1_action_direction",
             action_voice="n1_action_voice",
+            purpose="n1_joint_identity",
+            gist="n1_gist",
+            joint_voice="n1_joint_voice",
+            purpose_voice="n1_purpose_voice",
             continuity="n1_social_return",
             invite_voice="n1_invite_contact",
         )
@@ -524,9 +537,11 @@ def create_app(
         components["practical"] = "n1_practical_v2" if practical_v2 else "n1_practical"
     if occasions:
         from .occasion_link import NAMES as occasion_models
+        from .occasion_verify import NAME as verify_name
 
         components.update(
             **occasion_models,
+            occasion_verify=verify_name,
             refocus="n1_refocus",
             checked="n1_refocus_checked",
             occasion_retention="n1_durability",

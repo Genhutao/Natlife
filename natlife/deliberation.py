@@ -222,6 +222,68 @@ def describe(before, after, text, day, out):
             checks.append("未把想象内容写入事实记忆。")
         else:
             summary = "复述本页最近一次展示的线索核验结果，沿用它的原始来源。"
+    if out.get("style") == "conversation":
+        if op["intent"] == "summary":
+            if op["topics"]:
+                summary = "已从近期实际对话中取回" + str(len(op["topics"])) + "个不同话题。"
+                checks.append("这次用到了话题和来源编号，没有重放整段原文。")
+            else:
+                summary = "没有足够的近期话题可以回顾。"
+        elif op["intent"] in ("interest", "peer"):
+            summary = (
+                "对照先前保留的称呼，核对它是否属于你。" if op["bound"] else "我还没找到有把握的称呼。"
+            )
+        elif op["intent"] in ("binary", "justify"):
+            summary = f"这句沿用第{op['origin']}轮的问题，核对的是同一项能力。"
+        elif op["intent"] in ("hear", "vision", "talk_mode"):
+            summary = "本页只接收和发送文字，没有现场音频和画面。"
+        elif op["intent"] == "join":
+            summary = "你想聊一会儿。"
+            if op["angle"] in ("sensitive", "positive", "shared"):
+                checks.append("这次回应也参考了你刚才提到的心情。")
+        elif op["intent"] == "teach":
+            summary = "你想示范给我看，尚未证明我已经学会了。"
+        elif op["intent"] in ("learn", "lasting"):
+            summary = "区分了当前可以参考的反馈和以后还能保留的记忆。"
+        elif op["intent"] in ("aware", "tender"):
+            summary = "能追踪自身状态，不能据此证实主观体验。"
+        elif op["intent"] == "love_concept":
+            summary = "你问的是感情的含义。"
+        else:
+            summary = "这次核对的是我能怎样理解或回复你的文字。"
+    if out.get("style") == "purpose":
+        if op["angle"] in ("speak", "read"):
+            summary = "你在问我能用什么方式跟你交流。"
+        elif op["angle"] in (
+            "suppose",
+            "attribute",
+            "check",
+            "conflict",
+            "maybe",
+            "guess",
+            "speculation",
+        ):
+            summary = "区分了假设、猜测和转述，没把它们记成你确认的理由。"
+        elif op["angle"] in (
+            "replace",
+            "negative",
+            "exclude",
+            "unchanged",
+            "refute",
+            "denied",
+            "withdraw",
+        ):
+            summary = "对照你排除或撤回的说法，更新这次请求的线索。"
+        elif op["angle"] == "provoked":
+            summary = "已核对你说明的用意，接下来想了解你对回应的期待。"
+        elif op["angle"] in ("pending", "done"):
+            summary = "核对了之前听到的题目和实际执行记录。"
+        elif op["why"] != "none":
+            summary = "用这次请求和你亲口说明的理由核对。"
+        else:
+            summary = "你为什么提出请求，还没有足够依据。"
+        if op["kind"] == "math":
+            checks.append("这次只核对之前的请求，没有重新计算。")
     if out.get("style") == "action_follow":
         if op["angle"] == "missing":
             summary = "没有找到你指的那次动作，先请你补充线索。"
@@ -269,6 +331,14 @@ def describe(before, after, text, day, out):
 
         if op["event"] in ("record", "amend", "append"):
             summary = "这轮补充了一段经历。单次记录不会直接变成习惯。"
+        elif op.get("missing_reason") == "field_not_recorded":
+            field = NAMES.get(op.get("missing_field"), "这个细节")
+            summary = f"已找到第{op['episode']}轮的经历，但那次没有记下{field}。"
+            checks.append("找到了相关经历，仍缺少这项细节的依据。")
+        elif op.get("missing_reason") == "no_matching_episode":
+            summary = "还没有找到同时符合这些条件的经历。"
+        elif op.get("missing_reason") == "unverified":
+            summary = "目前的线索还不足以确认这个细节。"
         elif op["habit"]:
             summary = f"正在核对不同日期的记录，共有 {len(refs)} 条支持来源。"
         else:

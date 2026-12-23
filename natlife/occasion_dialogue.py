@@ -38,6 +38,12 @@ def resolve(model, diary, text, day, turn, *, background=False):
     intent, confidence = model.pivot.decide(text)
     current = model.advance(diary, day, turn)
     budget = 1 if background else 12
+    if getattr(model, "verify", None) is not None:
+        from .occasion_verify import resolve as verify_resolve
+
+        checked = verify_resolve(model, current, text, budget)
+        if checked is not None:
+            return checked
     empty = replace(current, focus=None, previous=0)
     if getattr(model, "hint", None) is not None:
         from .occasion_hint_index import associate
@@ -80,6 +86,12 @@ def hear(model, diary, text, day, turn, *, available=True, forget=False, backgro
 
 
 def present(model, state, out):
+    if getattr(model, "verify", None) is not None:
+        from .occasion_verify import present as verify_present
+
+        checked = verify_present(model, state, out)
+        if checked is not None:
+            return checked
     day, turn = state.day, state.turn
     if out is None:
         return None

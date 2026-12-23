@@ -1,5 +1,6 @@
 """Combine the neural speaker/scene heads without concatenating prior user messages."""
 
+import re
 from dataclasses import dataclass, replace
 
 import torch
@@ -25,6 +26,38 @@ def interpret(theatre, text, role, prior, third, day, turn, *, ablate=""):
     scene = theatre.perceive(text)
     binding = theatre.memory.binding
     user, actor, other = person.names
+    # If the heads locate different speakers in one introduction, check
+    # their spans independently. Do not turn quotations, reported names
+    # or ambiguous multi-clause instructions into a new identity.
+    if (
+        person.direction == "plain"
+        and person.wipe == "none"
+        and person.question == "none"
+        and not other.any()
+        and bool(user.any()) != bool(actor.any())
+        and scene.cue == ("your_name" if user.any() else "my_name")
+        and scene.confidence >= 0.8
+        and scene.entity.any()
+    ):
+        clauses = [part.strip() for part in re.split("[，,；;。]", text) if part.strip()]
+        if len(clauses) == 2 and not any(mark in text for mark in '「」“”"：:『』‘’！？!?'):
+            people = [theatre.perspective.perceive(part) for part in clauses]
+            target = (user, scene.entity) if user.any() else (scene.entity, actor)
+            if (
+                not torch.equal(*target)
+                and all(
+                    x.direction == "plain"
+                    and x.wipe == "none"
+                    and x.question == "none"
+                    and not x.names[2].any()
+                    and bool(x.names[0].any()) != bool(x.names[1].any())
+                    for x in people
+                )
+                and all(
+                    any(torch.equal(x.names[i], name) for x in people) for i, name in enumerate(target)
+                )
+            ):
+                user, actor = target
     empty = torch.zeros_like(user)
     transition = person.direction
     steps = []

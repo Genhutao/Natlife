@@ -1,6 +1,7 @@
 """Bounded action memory for a pending or resolved explanation.
 
-A witness names the turn where *delivery* happened. A question about the
+A witness points to a proposal or delivery. Only a nonzero completion on an
+identified request is evidence of its result. A question about the
 sender's intentions is not evidence of an intention. Only a later user report
 can supply an attributed cause. Guesses and free associations cannot supply it.
 """
@@ -22,6 +23,16 @@ class Action:
     told: int = 0
     prompt: int = 0
     proposed: bool = False
+    role: str = "none"
+    decision: str = ""
+    refs: tuple = ()
+    completed: int = 0
+    excluded: tuple = ()
+    candidate: str = "none"
+    origin: str = ""
+    offered: int = 0
+    supporting: tuple = ()
+    updated: int = 0
 
     def state(self, turn):
         if self.prompt and 0 <= turn - self.prompt <= 1:
@@ -46,10 +57,21 @@ def observe_action(flow, day, c, out, now):
     tick = bool(out.get("tick"))
     turn = c.turn
     prior = recent(flow, day, turn if tick else turn - 1, now)
-    if c.active_role != "none" or out.get("corrected"):
+    prior = tuple(a for a in prior if a.role == c.active_role)
+    if out.get("corrected"):
         return ()
     op = out.get("operation") or {}
     style = out.get("style")
+    if (
+        not tick
+        and style in ("purpose", "request")
+        and getattr(getattr(c, "system", None), "purpose", None) is not None
+    ):
+        from .purpose_session import observe
+
+        return observe(prior, c, op, now, style)
+    if c.active_role != "none":
+        return prior if tick else ()
     if not out.get("text"):
         return prior
     if tick:
@@ -69,9 +91,27 @@ def observe_action(flow, day, c, out, now):
             return prior
         item = replace(target, prompt=0, proposed=False)
         if act == "tell":
-            item = replace(item, cause=op["why"], told=turn)
+            item = replace(
+                item,
+                cause=op["why"],
+                told=turn,
+                updated=turn,
+                supporting=(turn,),
+                candidate="none",
+                origin="",
+                offered=0,
+            )
         elif act == "retract":
-            item = replace(item, cause="none", told=0)
+            item = replace(
+                item,
+                cause="none",
+                told=0,
+                updated=turn,
+                supporting=(),
+                candidate="none",
+                origin="",
+                offered=0,
+            )
         elif act in ("curious", "guess", "known", "deny_guess") and not item.told:
             item = replace(item, prompt=turn, proposed=act == "guess")
         return (*(a for a in prior if a is not target), item)
@@ -169,11 +209,19 @@ def follow(c, text, day, flow, variant, now=None):
                 decode(target.operand), (*refs, this), act, "again", tag, witness, "none", min(p, q)
             )
         if act == "self":
+            if target.decision and not target.completed:
+                return None
+            if target.completed:
+                refs.append(target.completed)
             angle = "self_" + tag
         elif act in ("known", "curious", "guess") and target.told:
+            from .action_voice import ANGLES
+
             known = target.cause
             angle = "recall_" + known
-            refs.append(target.told)
+            if angle not in ANGLES:
+                return None
+            refs.extend((*target.supporting, target.told))
         elif act == "curious":
             angle = tag if kind != "recent" or target.turn == c.turn else "curious"
         elif act == "known":
@@ -181,6 +229,10 @@ def follow(c, text, day, flow, variant, now=None):
         elif act == "guess":
             angle = "guess_copy" if tag == "copy" else "guess"
         elif act == "tell":
+            if getattr(c.system, "purpose", None) is not None:
+                # Do not convert a rejected attribution into an affirmative
+                # statement via another reader's narrower training alphabet.
+                return None
             if (
                 r < 0.9
                 or why == "none"
