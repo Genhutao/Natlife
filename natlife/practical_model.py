@@ -14,6 +14,7 @@ from torch.nn import functional as F
 
 ROOT = Path(__file__).parent
 WEIGHTS = ROOT / "adapters" / "n1_practical.pt"
+WEIGHTS_V2 = ROOT / "adapters" / "n1_practical_v2.pt"
 INTENTS = (
     "pass",
     "mention",
@@ -80,6 +81,12 @@ FRAMES = (
     "unsure",
 )
 SCHEMA = (LABELS, FRAMES, 2)
+# The integer assignments in the first course are permanent. This also
+# keeps old states and reports readable if the new course is installed.
+DOMAINS_V2 = DOMAINS + ("water", "grow", "clean", "laundry", "air")
+LIMITS_V2 = LIMITS + ("spill", "damp", "away", "save_water", "delicate")
+LABELS_V2 = (INTENTS, DOMAINS_V2, LIMITS_V2, LIMITS_V2)
+SCHEMA_V2 = (LABELS_V2, FRAMES, 2)
 MAX_TEXT, MAX_AGE, MAX_TOPICS, MAX_LIMITS = 112, 24, 3, 4
 
 
@@ -111,9 +118,10 @@ class Reading:
 
 
 class Reader(nn.Module):
-    def __init__(self, vocab, d=48):
+    def __init__(self, vocab, d=48, labels=LABELS):
         super().__init__()
         self.vocab = vocab
+        self.labels = labels
         self.lookup = nn.Embedding(len(vocab) + 2, d, padding_idx=0)
         self.norm = nn.LayerNorm(d)
         self.offset = nn.Linear(4, d)
@@ -122,7 +130,7 @@ class Reader(nn.Module):
         self.pool = nn.Sequential(
             nn.Linear(6 * d, 144), nn.SiLU(), nn.LayerNorm(144), nn.Dropout(0.06)
         )
-        self.kinds = nn.Linear(144, sum(map(len, LABELS)))
+        self.kinds = nn.Linear(144, sum(map(len, labels)))
         self.null = nn.Linear(144, 4)
         self.query = nn.Linear(144, d)
         self.key = nn.Linear(d, d)
@@ -148,7 +156,7 @@ class Reader(nn.Module):
             x = block(x, valid)
         w = self.attn(x).masked_fill(~valid, -1e4).transpose(1, 2).softmax(-1)
         summary = self.pool((w @ x).flatten(1))
-        cats = self.kinds(summary).split(tuple(map(len, LABELS)), -1)
+        cats = self.kinds(summary).split(tuple(map(len, self.labels)), -1)
         points = self.address(
             F.gelu(self.key(x) + self.query(summary)[:, None])
         ).masked_fill(~valid, -1e4)
@@ -198,7 +206,7 @@ class Reader(nn.Module):
         result = []
         for j, text in enumerate(texts):
             cats = [
-                group[int(p.indices[j])] for group, p in zip(LABELS, preds, strict=True)
+                group[int(p.indices[j])] for group, p in zip(self.labels, preds, strict=True)
             ]
             slots, ptr = [], []
             for t, index in enumerate(best[j].tolist()):
@@ -215,10 +223,12 @@ class Reader(nn.Module):
 class Policy(nn.Module):
     """Learn a joint action from a task and the two most recent constraints."""
 
-    def __init__(self, n_actions):
+    def __init__(self, n_actions, labels=LABELS):
         super().__init__()
+        self.n_domains = len(labels[1])
+        self.n_limits = len(labels[2])
         self.net = nn.Sequential(
-            nn.Linear(len(DOMAINS) + 2 * len(LIMITS), 128),
+            nn.Linear(self.n_domains + 2 * self.n_limits, 128),
             nn.SiLU(),
             nn.Linear(128, n_actions),
         )
@@ -226,9 +236,9 @@ class Policy(nn.Module):
     def forward(self, domains, limits, earlier):
         features = torch.cat(
             (
-                F.one_hot(domains, len(DOMAINS)),
-                F.one_hot(limits, len(LIMITS)),
-                F.one_hot(earlier, len(LIMITS)),
+                F.one_hot(domains, self.n_domains),
+                F.one_hot(limits, self.n_limits),
+                F.one_hot(earlier, self.n_limits),
             ),
             -1,
         )
@@ -318,8 +328,8 @@ class Reply:
             "goal_source": self.goal.turn,
             "goal_span": self.goal.address(),
             "constraint_spans": [c.address() for c in self.limits],
-            "constraints": [LIMITS[c.code] for c in self.limits],
-            "domain": DOMAINS[self.goal.code],
+            "constraints": [LIMITS_V2[c.code] for c in self.limits],
+            "domain": DOMAINS_V2[self.goal.code],
             "revision": self.revision,
         }
 
@@ -346,12 +356,13 @@ class Practical:
     @classmethod
     def load(cls, path=WEIGHTS):
         data = torch.load(path, map_location="cpu", weights_only=True)
-        if data["schema"] != SCHEMA:
+        if data["schema"] not in (SCHEMA, SCHEMA_V2):
             raise ValueError("incompatible practical reader")
-        reader = Reader(data["vocab"])
+        labels = data["schema"][0]
+        reader = Reader(data["vocab"], data["reader"]["lookup.weight"].size(1), labels)
         reader.load_state_dict(data["reader"])
         n = len(data["actions"])
-        policy = Policy(n)
+        policy = Policy(n, labels)
         policy.load_state_dict(data["policy"])
         voice = Voice(n, data["alphabet"], data["width"])
         voice.load_state_dict(data["voice"])
@@ -437,7 +448,7 @@ class Practical:
             domain = (
                 read.domain if task >= 0.58 and read.domain != "none" else "general"
             )
-            pointer = Evidence.copy(text, turn, read.goal, DOMAINS.index(domain))
+            pointer = Evidence.copy(text, turn, read.goal, DOMAINS_V2.index(domain))
             topic = Topic(pointer, updated=turn)
             others = topics
         elif index is not None and index < len(topics):
@@ -461,25 +472,25 @@ class Practical:
             if not old or (read.target == "none" and kind == "drop") or target < 0.60:
                 return paused, None
             if read.target == "none" and any(
-                c.code == LIMITS.index(read.limit) for c in old
+                c.code == LIMITS_V2.index(read.limit) for c in old
             ):
                 # A new budget or duration revises the matching dimension, even
                 # when a different constraint was added more recently.
                 which = max(
-                    i for i, c in enumerate(old) if c.code == LIMITS.index(read.limit)
+                    i for i, c in enumerate(old) if c.code == LIMITS_V2.index(read.limit)
                 )
                 current = old[:which] + old[which + 1 :]
             elif read.target in ("none", "other"):
                 current = old[:-1]
             else:
-                current = tuple(c for c in old if c.code != LIMITS.index(read.target))
+                current = tuple(c for c in old if c.code != LIMITS_V2.index(read.target))
                 if len(current) == len(old):
                     return State(topics, turn, active), None
             revision = turn
             confidence = min(confidence, target)
         if constraint:
             code = read.limit if limit >= 0.56 else "other"
-            fact = Evidence.copy(text, turn, read.constraint, LIMITS.index(code))
+            fact = Evidence.copy(text, turn, read.constraint, LIMITS_V2.index(code))
             # Repetition refreshes the evidence address, without evicting a different fact.
             current = tuple(c for c in current if c.ids != fact.ids) + (fact,)
             current = current[-MAX_LIMITS:]
@@ -522,7 +533,7 @@ class Practical:
             frame = "adapt"
         if (
             current
-            and LIMITS[current[-1].code] == "other"
+            and LIMITS_V2[current[-1].code] == "other"
             and frame not in ("recall", "empty")
         ):
             frame = "unsure"

@@ -1,0 +1,484 @@
+{
+  "protocol": "One sealed submission per question. Compiled and unassisted outputs separated; unseen prompt does not imply unseen procedure.",
+  "attempts": 1,
+  "metadata": {
+    "model": "df9cfe0549f81d9a33d4219ab63efd429ed3bab6aac44d290f23bda9e8c0a194",
+    "prior": "ca531871b6c467ca2eeedc31d5722908890d61543479cd2c90f880249bf1e986",
+    "prior_role": "Hash of training report only. No backup writer.",
+    "inference": "Single recurrent piece decoder, no reference code, no test execution, no repair, no compiler.",
+    "independence": "Original screen plus active training programs, normalized question overlap, AST families after identifier and literal erasure, validation family, static and completion checks. Candidate count is an upper bound before complexity review.",
+    "training": {
+      "upstream": {
+        "files": {
+          "compositional_trajectory.py": "124bc698dc530abe4d41d909438fd179e9f363aae90f246cb572af2f805aabbd",
+          "compositional_trajectory_run.py": "a936b18092d0d4721cb5c365ddfe8d7a5ea8a6149e5db69e3e243dc285b09836",
+          "compositional_trajectory_verify.py": "c06a31e23f6fd36cf2d8a59b3dcd76e7e5d7976ad9cb1138bfda16208b531630",
+          "compositional_stage_course.py": "f8a070399e4bc03954ccc25bfc4e85c3bbdcd24f234a14dddce0dc8bad41c386",
+          "induction_eval.py": "6c1274cf5a215a1c471ce0706f99fbaf85b86b30204a1170a59ffcb2299e133d",
+          "induction_codec.py": "1ffbfa92e6715f1d69ad10561bce3ebc33e44efed85a4670c30e4c3c6a781f24",
+          "induction_sections.py": "84b09d255f28d4bb89be7989709744c9b2070a397b0f81e3460fff723b5f75c9",
+          "induction_audit.py": "de32b8b442843ad6871097d4a52e16da24b7a2573ea035e5dad74220711e6ed4",
+          "induction_evidence.py": "68a5018d99c08c041d5e240e4d2e03980e01a761f523d73bc345d6b498815a44",
+          "construct_projection.py": "967ea24ee6cc2e822df897013fe2b2d509dace3c0f11f38995ce1eb13c6030e3",
+          "construct_structure.py": "5186c0fe02e3082816eda731e26ff8f1d6b93bbb747a5ee046784b9cb6fe3e7b",
+          "construct_eval.py": "087214b1a1363a45d8c79deabf2577953063a6ec8d7a6439acdcdc5415139b51",
+          "program_provenance.py": "b7240c9a91fe2b77335bb77d9c08b6321ded416f01d1fc436469faf959a3ff65",
+          "wasm_judge.py": "ac77662425622248edf19c78a14b4491aab7bddf50a93a1fbfe6c3bcf65afcef",
+          "transfer_code.py": "b8a6289882fc4c33e53662f2ed7aebca30bfbe4f9eb726fab965f28a35a65bd9",
+          "transfer_code_run.py": "a6126f6c9e703a5ceda31d2847905416f39915b7b3291d97e9af51a7b47dd91c",
+          "compositional_trajectory_transfer.py": "906fe0fceb39f421480f1b8d953ceecd34c6c33a60621e2e78795aac90efb244",
+          "compositional_trajectory_validate.py": "091e755e3af322b9bdbb38293cb37ba87c24bfe1704cde0e06d8ce62166b75ef",
+          "compositional_trajectory_windows.py": "23eafa821f4eb2e09569f34cf9de3a57a960201646e6a0446894dfc7ab1ad226",
+          "sequence_curriculum.py": "f70abd9627d8ae7a7c86531bc132b211dba169b40b34b4ffd3604c6179ded645",
+          "graph_lessons.py": "35eace88a7db4017612ca1961b6770cf1f102db761f20d723c40e7f32214392b",
+          "construct_flow.py": "0ccc2a0329d9129cad58efa71c20e1a33c3910e71a2591c13cffef882b122e56",
+          "induction_interface.py": "c54bdb6ecfb60f4f681fe9eb5ae505bd404f399a9c2d71d60f3a92aeb402663f",
+          "program_actions.py": "badc85f686fb04b2f92461d9be4c9f38cbae96abb654bd42bb6616c8f2934d8e",
+          "program_actions_model.py": "3e69c4250b5a26c6ae7245b57f218ff4dd9371e6234733383e2f0f66baed29ef",
+          "program_actions_run.py": "ed11160cda469b81a20ebe17847df47a47f4592e2702c9dbbbe645787f1d3a23",
+          "program_actions_fresh.py": "8c4f0b0a8d457ca2290a292a8774f5dec37efb989bda5e6a76055d7ee595060d",
+          "program_actions_new_cases.py": "beffaff779f380eab9df18cc745665f9077778c8d74f8144f77d9d9ca5abd2be"
+        },
+        "historical_and_courses": "a6bdef8c7cf2cc8db763397632385f4d8baff023bbcdf85d8c85c9aac58b8990",
+        "dag": "1fbff6ac85bdfce0a18f8bd1f84bf1354b02ea6e3ee74506f88361a41d57dae2",
+        "windows": "227c00c6730b20fcb50ff822262b0021068ff641d4a4c98d74b4651e6953e0d3",
+        "training": "5465bb158c91478a90260f44aefc9f3a3283ab5744a838f005ca85db2aa6bce2",
+        "full_prompts": 7582,
+        "full_programs": 1916,
+        "fit_prompts": 6846,
+        "fit_programs": 1732,
+        "excluded_families": [
+          "graph_schedule",
+          "graph_spread"
+        ],
+        "seeds": {
+          "pilot": 114,
+          "challenge": 1729,
+          "fresh": 81293,
+          "graph": 38293,
+          "window": 9183,
+          "window_cases": 37629,
+          "transfer_wording": 9833,
+          "transfer_cases": 3727
+        },
+        "width": 7
+      },
+      "train": "a40bff12d0843e55490daccd39d3f1919114f99c13c1db1c0628774adaab696e",
+      "inputs": 23450,
+      "programs": 2966,
+      "validation": "75147c64bc7affba064a486ec2aae341d6977d00008a401e8fba2c9107fe0f60",
+      "unseen": 179,
+      "files": {
+        "program_recall.py": "b4d166840bfd2db5966e93ec48531b47f56632f04a9b93afd51fe9c5b7e6a73c",
+        "program_recall_fit.py": "71cf2d623696180b6c15f2d06069a61142c5440c690c8701f5fe0ea9e20f7806",
+        "order_course.py": "5c8d18c679e53edcdb54ebcc20210f632cc74f320ee11f12522503fff99f09ba",
+        "order_program.py": "a3dd97f841ff3fe5aeef2d940b1b6cc9a2f2b9b2400fa0a47a690ae47418ce09",
+        "order_reader.py": "9b2c5c4d7b682c0c859b63160e0479a89c2b006c853d66b5d8f6095dcd5c6069",
+        "order_tokens.py": "500a3c19beefad5176b5c329f4bb1b1b430239c7217dadd81e5cc956b574260c",
+        "typed_actions_model.py": "7a49f6496a87394b643fe76d3724597a8417946025cc5aa40c31bef28e6ee0b9"
+      }
+    },
+    "seed": 47521,
+    "sources": {
+      "order_run.py": "125f74f022fc2ec13d5c213a65a17bab70ff0afc0ff09dd5e8cc6a92ac2c2a8e",
+      "order_verify.py": "0737152f06b2a69926f53a791f7c5e1140b01f9a5eabf072fe2ae15c858ef27b",
+      "order_unseen.py": "e48a2f445edf5ff6fa1d7f167b3bda206bc6a4ecc168dd470d45871950234518",
+      "order_unseen_gold.py": "c7f6f4b677f2dc438fff5079f2e67bdcecc64256636889274b0a90b55ee48253",
+      "typed_actions_run.py": "6e4052d120535837e9bb75b0a111738194aa67448653782516e56fcd535d0b13",
+      "typed_actions_fresh.py": "cdc257bb56a7b1532df439ae29e796d9528e04cd736abb8d15ae6bf3105ccb27",
+      "typed_actions_reference.py": "d05453fba509436bffc5f0c0cd813be3e5a511620b86aaa4e3900af9eb711120",
+      "order_varied_run.py": "eeb746fd308bec6ef39e1b9812bc731fc8475c2822e71207c8e5cfbba6d9f836",
+      "order_concepts.py": "0670d7fd8eb32014d70eb20753723665836dafe500aa007e656241af6ea2a47d",
+      "program_recall_run.py": "bd5c3e717b35d7f67e2811aca29860326a3bbdad109df9ed0e03ed2d200f3888"
+    }
+  },
+  "seal": "4a3fc976c7735b098da2d71f088e71ed4a06fa190188ab77f0c51934afa96860",
+  "pyodide": "0.27.7",
+  "complexity_checked": false,
+  "strict_control_programs": 1234,
+  "suites": {
+    "independent_language": {
+      "questions": 24,
+      "samples": 1152,
+      "status": {
+        "syntax": 16,
+        "runtime": 4,
+        "missing": 2,
+        "wrong": 2
+      },
+      "passed": 0,
+      "samples_passed": 27,
+      "exact_training_program": 0,
+      "structural_training_match": 3,
+      "exact_training_program_passes": 0,
+      "no_overlap_programs": 21,
+      "no_overlap_samples_passed": 27,
+      "independent_pass_upper_bound": 0,
+      "attribution": {
+        "compiled": 0,
+        "compiled_pass": 0,
+        "unassisted_nonoverlap": 0,
+        "seen_lowering": 0,
+        "pass_seen_lowering": 0,
+        "new_lowering_nonoverlap": 0,
+        "novel_family_nonoverlap": 0,
+        "static_clean": 4,
+        "recurrent_pass": 0
+      },
+      "semantics": {
+        "pairs": 6,
+        "changed": 5,
+        "paired_pass": 0
+      },
+      "recall": {
+        "finished": 24,
+        "parseable": 6,
+        "same_family": 3,
+        "same_validation_family": 0,
+        "same_family_pass": 0,
+        "prompt_overlap": 0,
+        "canonical_overlap": 0,
+        "novel_family_candidate": 0
+      }
+    },
+    "challenge": {
+      "questions": 20,
+      "samples": 1373,
+      "status": {
+        "syntax": 15,
+        "execution failure": 1,
+        "wrong": 2,
+        "runtime": 2
+      },
+      "passed": 0,
+      "samples_passed": 0,
+      "exact_training_program": 0,
+      "structural_training_match": 2,
+      "exact_training_program_passes": 0,
+      "no_overlap_programs": 18,
+      "no_overlap_samples_passed": 0,
+      "independent_pass_upper_bound": 0,
+      "attribution": {
+        "compiled": 0,
+        "compiled_pass": 0,
+        "unassisted_nonoverlap": 0,
+        "seen_lowering": 0,
+        "pass_seen_lowering": 0,
+        "new_lowering_nonoverlap": 0,
+        "novel_family_nonoverlap": 0,
+        "static_clean": 2,
+        "recurrent_pass": 0
+      },
+      "recall": {
+        "finished": 20,
+        "parseable": 5,
+        "same_family": 2,
+        "same_validation_family": 0,
+        "same_family_pass": 0,
+        "prompt_overlap": 0,
+        "canonical_overlap": 0,
+        "novel_family_candidate": 0
+      }
+    },
+    "fresh": {
+      "questions": 8,
+      "samples": 256,
+      "status": {
+        "syntax": 6,
+        "missing": 1,
+        "wrong": 1
+      },
+      "passed": 0,
+      "samples_passed": 0,
+      "exact_training_program": 0,
+      "structural_training_match": 0,
+      "exact_training_program_passes": 0,
+      "no_overlap_programs": 8,
+      "no_overlap_samples_passed": 0,
+      "independent_pass_upper_bound": 0,
+      "attribution": {
+        "compiled": 0,
+        "compiled_pass": 0,
+        "unassisted_nonoverlap": 0,
+        "seen_lowering": 0,
+        "pass_seen_lowering": 0,
+        "new_lowering_nonoverlap": 0,
+        "novel_family_nonoverlap": 0,
+        "static_clean": 0,
+        "recurrent_pass": 0
+      },
+      "recall": {
+        "finished": 8,
+        "parseable": 1,
+        "same_family": 0,
+        "same_validation_family": 0,
+        "same_family_pass": 0,
+        "prompt_overlap": 0,
+        "canonical_overlap": 0,
+        "novel_family_candidate": 0
+      }
+    },
+    "new_rules": {
+      "questions": 6,
+      "samples": 144,
+      "status": {
+        "syntax": 3,
+        "runtime": 1,
+        "wrong": 2
+      },
+      "passed": 0,
+      "samples_passed": 0,
+      "exact_training_program": 0,
+      "structural_training_match": 1,
+      "exact_training_program_passes": 0,
+      "no_overlap_programs": 5,
+      "no_overlap_samples_passed": 0,
+      "independent_pass_upper_bound": 0,
+      "attribution": {
+        "compiled": 0,
+        "compiled_pass": 0,
+        "unassisted_nonoverlap": 0,
+        "seen_lowering": 0,
+        "pass_seen_lowering": 0,
+        "new_lowering_nonoverlap": 0,
+        "novel_family_nonoverlap": 0,
+        "static_clean": 1,
+        "recurrent_pass": 0
+      },
+      "recall": {
+        "finished": 6,
+        "parseable": 3,
+        "same_family": 1,
+        "same_validation_family": 0,
+        "same_family_pass": 0,
+        "prompt_overlap": 0,
+        "canonical_overlap": 0,
+        "novel_family_candidate": 0
+      }
+    },
+    "whole_family": {
+      "questions": 16,
+      "samples": 416,
+      "status": {
+        "syntax": 11,
+        "missing": 3,
+        "timeout": 1,
+        "runtime": 1
+      },
+      "passed": 0,
+      "samples_passed": 0,
+      "exact_training_program": 0,
+      "structural_training_match": 0,
+      "exact_training_program_passes": 0,
+      "no_overlap_programs": 16,
+      "no_overlap_samples_passed": 0,
+      "independent_pass_upper_bound": 0,
+      "attribution": {
+        "compiled": 0,
+        "compiled_pass": 0,
+        "unassisted_nonoverlap": 0,
+        "seen_lowering": 0,
+        "pass_seen_lowering": 0,
+        "new_lowering_nonoverlap": 0,
+        "novel_family_nonoverlap": 0,
+        "static_clean": 1,
+        "recurrent_pass": 0
+      },
+      "recall": {
+        "finished": 16,
+        "parseable": 2,
+        "same_family": 0,
+        "same_validation_family": 0,
+        "same_family_pass": 0,
+        "prompt_overlap": 0,
+        "canonical_overlap": 0,
+        "novel_family_candidate": 0
+      }
+    },
+    "sequence_transfer": {
+      "questions": 32,
+      "samples": 768,
+      "status": {
+        "wrong": 32
+      },
+      "passed": 0,
+      "samples_passed": 480,
+      "exact_training_program": 0,
+      "structural_training_match": 32,
+      "exact_training_program_passes": 0,
+      "no_overlap_programs": 0,
+      "no_overlap_samples_passed": 0,
+      "independent_pass_upper_bound": 0,
+      "attribution": {
+        "compiled": 0,
+        "compiled_pass": 0,
+        "unassisted_nonoverlap": 0,
+        "seen_lowering": 0,
+        "pass_seen_lowering": 0,
+        "new_lowering_nonoverlap": 0,
+        "novel_family_nonoverlap": 0,
+        "static_clean": 32,
+        "recurrent_pass": 0
+      },
+      "recall": {
+        "finished": 32,
+        "parseable": 32,
+        "same_family": 32,
+        "same_validation_family": 0,
+        "same_family_pass": 0,
+        "prompt_overlap": 0,
+        "canonical_overlap": 0,
+        "novel_family_candidate": 0
+      }
+    },
+    "graph_transfer": {
+      "questions": 8,
+      "samples": 208,
+      "status": {
+        "wrong": 8
+      },
+      "passed": 0,
+      "samples_passed": 22,
+      "exact_training_program": 0,
+      "structural_training_match": 8,
+      "exact_training_program_passes": 0,
+      "no_overlap_programs": 0,
+      "no_overlap_samples_passed": 0,
+      "independent_pass_upper_bound": 0,
+      "attribution": {
+        "compiled": 0,
+        "compiled_pass": 0,
+        "unassisted_nonoverlap": 0,
+        "seen_lowering": 0,
+        "pass_seen_lowering": 0,
+        "new_lowering_nonoverlap": 0,
+        "novel_family_nonoverlap": 0,
+        "static_clean": 8,
+        "recurrent_pass": 0
+      },
+      "recall": {
+        "finished": 8,
+        "parseable": 8,
+        "same_family": 8,
+        "same_validation_family": 0,
+        "same_family_pass": 0,
+        "prompt_overlap": 0,
+        "canonical_overlap": 0,
+        "novel_family_candidate": 0
+      }
+    },
+    "original_wording": {
+      "questions": 12,
+      "samples": 432,
+      "status": {
+        "wrong": 10,
+        "small_cases_passed": 2
+      },
+      "passed": 2,
+      "samples_passed": 211,
+      "exact_training_program": 0,
+      "structural_training_match": 10,
+      "exact_training_program_passes": 0,
+      "no_overlap_programs": 2,
+      "no_overlap_samples_passed": 72,
+      "independent_pass_upper_bound": 2,
+      "attribution": {
+        "compiled": 0,
+        "compiled_pass": 0,
+        "unassisted_nonoverlap": 2,
+        "seen_lowering": 0,
+        "pass_seen_lowering": 0,
+        "new_lowering_nonoverlap": 2,
+        "novel_family_nonoverlap": 2,
+        "static_clean": 12,
+        "recurrent_pass": 2
+      },
+      "recall": {
+        "finished": 12,
+        "parseable": 12,
+        "same_family": 10,
+        "same_validation_family": 0,
+        "same_family_pass": 0,
+        "prompt_overlap": 0,
+        "canonical_overlap": 0,
+        "novel_family_candidate": 2
+      }
+    },
+    "rewritten": {
+      "questions": 12,
+      "samples": 432,
+      "status": {
+        "syntax": 10,
+        "missing": 2
+      },
+      "passed": 0,
+      "samples_passed": 0,
+      "exact_training_program": 0,
+      "structural_training_match": 0,
+      "exact_training_program_passes": 0,
+      "no_overlap_programs": 12,
+      "no_overlap_samples_passed": 0,
+      "independent_pass_upper_bound": 0,
+      "attribution": {
+        "compiled": 0,
+        "compiled_pass": 0,
+        "unassisted_nonoverlap": 0,
+        "seen_lowering": 0,
+        "pass_seen_lowering": 0,
+        "new_lowering_nonoverlap": 0,
+        "novel_family_nonoverlap": 0,
+        "static_clean": 0,
+        "recurrent_pass": 0
+      },
+      "recall": {
+        "finished": 12,
+        "parseable": 0,
+        "same_family": 0,
+        "same_validation_family": 0,
+        "same_family_pass": 0,
+        "prompt_overlap": 0,
+        "canonical_overlap": 0,
+        "novel_family_candidate": 0
+      }
+    },
+    "renamed": {
+      "questions": 12,
+      "samples": 432,
+      "status": {
+        "runtime": 4,
+        "syntax": 6,
+        "missing": 2
+      },
+      "passed": 0,
+      "samples_passed": 0,
+      "exact_training_program": 0,
+      "structural_training_match": 0,
+      "exact_training_program_passes": 0,
+      "no_overlap_programs": 12,
+      "no_overlap_samples_passed": 0,
+      "independent_pass_upper_bound": 0,
+      "attribution": {
+        "compiled": 0,
+        "compiled_pass": 0,
+        "unassisted_nonoverlap": 0,
+        "seen_lowering": 0,
+        "pass_seen_lowering": 0,
+        "new_lowering_nonoverlap": 0,
+        "novel_family_nonoverlap": 0,
+        "static_clean": 0,
+        "recurrent_pass": 0
+      },
+      "recall": {
+        "finished": 12,
+        "parseable": 4,
+        "same_family": 0,
+        "same_validation_family": 0,
+        "same_family_pass": 0,
+        "prompt_overlap": 0,
+        "canonical_overlap": 0,
+        "novel_family_candidate": 0
+      }
+    }
+  },
+  "detail": "dce43f7a14b3eb1f4ea9716700e298912fb24d977ccd965619ffd769f67a66ea"
+}

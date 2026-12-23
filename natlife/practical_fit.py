@@ -1,4 +1,4 @@
-"""CPU-only training. Run python -m natlife.practical_fit to create the optional reader."""
+"""CPU-only training. Use --v2 for the independent household and quoted speech course."""
 
 import argparse
 import hashlib
@@ -16,24 +16,35 @@ from .practical_model import (
     LABELS,
     ROOT,
     SCHEMA,
+    SCHEMA_V2,
     WEIGHTS,
+    WEIGHTS_V2,
     Policy,
     Reader,
     Voice,
 )
 
 
+def fingerprint(text):
+    import unicodedata
+
+    normalized = unicodedata.normalize("NFKC", text).casefold()
+    return hashlib.sha256(
+        "".join(x for x in normalized if x.isalnum()).encode()
+    ).hexdigest()
+
+
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def fit_voice():
-    rows, actions, sentences = voice_course()
+def fit_voice(course=voice_course, labels=LABELS):
+    rows, actions, sentences = course()
     assert tuple(UTTERANCES) == FRAMES and len(set(actions)) == len(actions)
     alphabet = ("", *sorted(set("".join(sentences))))
     width = max(map(len, sentences)) + 1
     decoder = Voice(len(actions), alphabet, width)
-    policy = Policy(len(actions))
+    policy = Policy(len(actions), labels)
     codes = torch.arange(len(sentences))
     targets = torch.tensor(
         [[alphabet.index(c) for c in s] + [0] * (width - len(s)) for s in sentences]
@@ -75,7 +86,7 @@ def loss_and_hits(model, batch, hide):
         ids.masked_fill_(ids.ne(0) & (torch.rand(ids.shape) < hide), 1)
     labels = [
         torch.tensor([group.index(x.labels[i]) for x in batch])
-        for i, group in enumerate(LABELS)
+        for i, group in enumerate(model.labels)
     ]
     labels.append(torch.tensor([x.bounds for x in batch]))
     exact = torch.ones(len(batch), dtype=torch.bool)
@@ -101,10 +112,23 @@ def loss_and_hits(model, batch, hide):
     return sum(losses), int(exact.sum())
 
 
-def train(steps=4900, size=32, seed=281711, rate=0.0018, replace=False):
-    if WEIGHTS.exists() and not replace:
+def train(steps=None, size=32, seed=281711, rate=0.0018, replace=False, v2=False):
+    if v2:
+        from .practical_home import sample as draw
+        from .practical_home import voice_course as speech_course
+
+        destination, schema = WEIGHTS_V2, SCHEMA_V2
+        files = ("fit", "model", "lesson", "home")
+        steps = 8600 if steps is None else steps
+    else:
+        draw, speech_course = sample, voice_course
+        destination, schema = WEIGHTS, SCHEMA
+        files = ("fit", "model", "lesson")
+        steps = 4900 if steps is None else steps
+    report = ROOT / "results" / f"train_{destination.stem}.json"
+    if (destination.exists() or report.exists()) and not replace:
         raise FileExistsError(
-            f"{WEIGHTS} already exists. Use --replace to overwrite this checkpoint."
+            f"{destination} or its report already exists. Use --replace to overwrite this checkpoint."
         )
     if min(steps, size, rate) <= 0:
         raise ValueError("steps, size and learning rate must be positive")
@@ -113,15 +137,25 @@ def train(steps=4900, size=32, seed=281711, rate=0.0018, replace=False):
     torch.manual_seed(seed)
     r = Random(seed)
     start = monotonic()
-    print(f"training n1_practical on CPU, pid={os.getpid()}", flush=True)
+    print(f"training {destination.stem} on CPU, pid={os.getpid()}", flush=True)
+    # Keep a hash of each actual input, including vocabulary sampling.
+    observed = set()
+
+    def example():
+        row = draw(r)
+        if v2:
+            observed.add(fingerprint(row.text))
+        return row
+
     vocabulary = {
         c: i
         for i, c in enumerate(
-            sorted({c for _ in range(18000) for c in sample(r).text}), 2
+            sorted({c for _ in range(34000 if v2 else 18000) for c in example().text}),
+            2,
         )
     }
-    model = Reader(vocabulary)
-    extras, speech = fit_voice()
+    model = Reader(vocabulary, d=64 if v2 else 48, labels=schema[0])
+    extras, speech = fit_voice(speech_course, schema[0])
     opt = torch.optim.AdamW(model.parameters(), lr=rate, weight_decay=0.01)
     sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps, eta_min=0.00014)
     stats = {
@@ -134,13 +168,11 @@ def train(steps=4900, size=32, seed=281711, rate=0.0018, replace=False):
         + sum(v.numel() for k in ("policy", "voice") for v in extras[k].values()),
         "speech_course_exact": speech,
         "log": [],
-        "sources": {
-            k: digest(ROOT / f"practical_{k}.py") for k in ("lesson", "fit", "model")
-        },
+        "sources": {k: digest(ROOT / f"practical_{k}.py") for k in files},
     }
     hits = total = 0
     for i in range(1, steps + 1):
-        rows = [sample(r) for _ in range(size)]
+        rows = [example() for _ in range(size)]
         opt.zero_grad(set_to_none=True)
         loss, exact = loss_and_hits(model, rows, 0.037 if i < 0.87 * steps else 0.016)
         loss.backward()
@@ -160,21 +192,38 @@ def train(steps=4900, size=32, seed=281711, rate=0.0018, replace=False):
             print(status, flush=True)
             stats["log"].append(status)
             hits = total = 0
-    tmp = WEIGHTS.with_name("practical.pending")
+    if v2:
+        stats.update(
+            name=destination.stem,
+            device="cpu",
+            threads=torch.get_num_threads(),
+            seen=len(observed),
+            ledger=hashlib.sha256("".join(sorted(observed)).encode()).hexdigest(),
+        )
+    tmp = destination.with_suffix(".pending")
     torch.save(
-        {"reader": model.state_dict(), "vocab": vocabulary, "schema": SCHEMA, **extras},
+        {
+            "reader": model.state_dict(),
+            "vocab": vocabulary,
+            "schema": schema,
+            **extras,
+            **({"seen": sorted(observed)} if v2 else {}),
+        },
         tmp,
     )
-    tmp.replace(WEIGHTS)
-    stats["sha256"] = digest(WEIGHTS)
-    (ROOT / "results" / "train_n1_practical.json").write_text(
-        json.dumps(stats, indent=2) + "\n", encoding="utf8"
-    )
+    tmp.replace(destination)
+    stats["sha256"] = digest(destination)
+    report.write_text(json.dumps(stats, indent=2) + "\n", encoding="utf8")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--steps", default=4900, type=int)
+    parser.add_argument("--steps", type=int)
+    parser.add_argument(
+        "--v2",
+        action="store_true",
+        help="Use the extended curriculum and save a separate v2 checkpoint.",
+    )
     parser.add_argument("--size", default=32, type=int)
     parser.add_argument("--seed", default=281711, type=int)
     parser.add_argument("--rate", default=0.0018, type=float)
