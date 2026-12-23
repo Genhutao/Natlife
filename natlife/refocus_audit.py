@@ -1,5 +1,6 @@
 """Closed-loop tests of changes of direction, independent of natural-language parsing."""
 
+import argparse
 import json
 from collections import Counter
 from pathlib import Path
@@ -99,11 +100,12 @@ def play(net, data, budget):
     return action, correct, len(actions)
 
 
-def run(seed=175432, each=160):
+def run(seed=175432, each=160, verify=False):
+    name = NAME + "_checked" if verify else NAME
     torch.set_num_threads(1)
-    net = Refocus.load()
+    net = Refocus.load(name)
     r = Random(seed)
-    dst = ROOT / "results" / f"search_{NAME}_{seed}.json"
+    dst = ROOT / "results" / f"search_{name}_{seed}.json"
     result = {}
     for family in FAMILIES:
         m = Counter()
@@ -122,9 +124,10 @@ def run(seed=175432, each=160):
         result[family] = dict(m)
         print(family, dict(m), flush=True)
     report = dict(
+        verify=verify,
         seed=seed,
         scope="Abstract cue access only. No language parsing or retrieval of natural words.",
-        weights=digest(ROOT / "adapters" / (NAME + ".pt")),
+        weights=digest(ROOT / "adapters" / (name + ".pt")),
         audit=digest(Path(__file__)),
         families=result,
     )
@@ -134,4 +137,7 @@ def run(seed=175432, each=160):
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--seed", type=int, default=175432)
+    run(**vars(parser.parse_args()))

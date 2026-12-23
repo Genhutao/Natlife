@@ -4,6 +4,7 @@ No stored sentences, answer values, row ordinals or cue labels enter
 training. The selected row is supervised only from exposed evidence.
 """
 
+import argparse
 import json
 from pathlib import Path
 
@@ -15,7 +16,7 @@ from .continual import digest
 from .refocus import ACTIONS, NAME, Refocus
 
 
-def samples(b, n, c):
+def samples(b, n, c, verify=False):
     rand = torch.rand
     cues = rand(b, c) > 0.27
     cues[:, :2] = True
@@ -43,7 +44,12 @@ def samples(b, n, c):
     more = (cues & ~tried).any(-1)
     action = torch.zeros(b, dtype=torch.long)
     action[(count == 0) & ~more] = 2
-    action[count == 1] = 1
+    # The second policy undertakes a bounded verification pass even
+    # for a plausible first answer. Two matches suffice to clarify.
+    if verify:
+        action[(count == 1) & ~more] = 1
+    else:
+        action[count == 1] = 1
     action[count >= 2] = 3
     # Try a promising *different* address after a dead end. Among unused
     # clues give preference to those that distinguish the visible impostors.
@@ -55,11 +61,12 @@ def samples(b, n, c):
     return (cues, prior, tried, sim, quality, visible), (action, route, target)
 
 
-def train(steps=5600, seed=714283):
+def train(steps=5600, seed=714283, verify=False):
+    name = NAME + "_checked" if verify else NAME
     torch.set_num_threads(1)
     torch.manual_seed(seed)
-    dst = ROOT / "adapters" / (NAME + ".pt")
-    path = ROOT / "results" / ("train_" + NAME + ".json")
+    dst = ROOT / "adapters" / (name + ".pt")
+    path = ROOT / "results" / ("train_" + name + ".json")
     if path.exists() or dst.exists():
         raise FileExistsError(dst)
     model = Refocus()
@@ -68,7 +75,7 @@ def train(steps=5600, seed=714283):
     log = []
     totals = torch.zeros(5, dtype=torch.long)
     for step in range(1, steps + 1):
-        x, (a, r, gold) = samples(128, 5 + step % 16, 2 + step % 5)
+        x, (a, r, gold) = samples(128, 5 + step % 16, 2 + step % 5, verify)
         act, rank, fit = model(*x)
         vis = x[-1]
         k = a == 0
@@ -111,6 +118,7 @@ def train(steps=5600, seed=714283):
             print(log[-1], flush=True)
             totals.zero_()
     meta = dict(
+        verify=verify,
         seed=seed,
         steps=steps,
         batch=128,
@@ -124,4 +132,6 @@ def train(steps=5600, seed=714283):
 
 
 if __name__ == "__main__":
-    train()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--verify", action="store_true")
+    train(**vars(parser.parse_args()))
