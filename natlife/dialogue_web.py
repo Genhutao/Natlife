@@ -82,13 +82,18 @@ class Event(BaseModel):
         return self
 
 
-def infer(c, text, day, *, idea=None, defer_occasion=False):
+def infer(c, text, day, *, idea=None, defer_occasion=False, flow=None, allow_speech=False):
     try:
         started = time.perf_counter_ns()
         branch = c.branch()
         if hasattr(branch, "defer_occasion"):
             branch.defer_occasion = defer_occasion
+        if flow is not None:
+            branch.live_flow = flow
+            branch.allow_speech = allow_speech
         result = branch.step(text, day, idea=idea) if idea else branch.step(text, day)
+        if flow is not None:
+            branch.live_flow = None
         if hasattr(c, "system"):
             from .deliberation import explain
 
@@ -261,17 +266,18 @@ def create_app(
                 from .quantity_runtime import Quantities
 
                 app.state.network.quantities = Quantities.load(quantities)
+                if autonomy:
+                    from .request_session import Tasks
+
+                    app.state.network.tasks = Tasks.load(app.state.network.quantities.machine)
             if practical or practical_v2:
                 from .practical_model import WEIGHTS, WEIGHTS_V2, Practical
 
                 app.state.network.practical = Practical.load(WEIGHTS_V2 if practical_v2 else WEIGHTS)
             if occasions:
-                from .occasion_aspect import ASPECT
-                from .occasion_bank import OccasionBank
-                from .occasion_pivot import Pivot
+                from .occasion_link import load as load_episodes
 
-                app.state.network.occasions = OccasionBank.load(ASPECT, capacity=72)
-                app.state.network.occasions.pivot = Pivot.load()
+                app.state.network.occasions = load_episodes(capacity=72)
             if motives:
                 if motives.startswith("role_continuity_"):
                     from .role_continuity import Continuity as Motives
@@ -374,13 +380,23 @@ def create_app(
 
             app.state.tempo = Tempo.load(autonomy)
             app.state.composer = Reverie.load(reverie)
+            from .action_cue import ActionCue
+            from .action_voice import ActionVoice
+            from .concern_context import Continuity
+            from .contact import Contact
             from .impulse import Impulse
             from .impulse_link import LinkVoice
             from .impulse_novelty import Novelty
             from .impulse_voice import Voice
+            from .invite_voice import Tell
             from .resonance import Resonance
 
             app.state.network.impulse = Impulse.load()
+            app.state.network.action_cue = ActionCue.load("n1_action_direction")
+            app.state.network.action_voice = ActionVoice.load()
+            app.state.network.invitation = Contact.load("n1_contact_transfer_roles")
+            app.state.network.continuity = Continuity.load()
+            app.state.network.invite_voice = Tell.load()
             app.state.network.novelty = Novelty.load()
             app.state.network.resonance = Resonance.load()
             app.state.network.link_voice = LinkVoice.load()
@@ -487,6 +503,11 @@ def create_app(
             novelty="n1_impulse_novelty",
             resonance="n1_impulse_attention",
             link_voice="n1_impulse_link",
+            invitation="n1_contact_transfer_roles",
+            action_cue="n1_action_direction",
+            action_voice="n1_action_voice",
+            continuity="n1_social_return",
+            invite_voice="n1_invite_contact",
         )
     if reinstatement:
         components.update(reinstatement=reinstatement, agenda="n1_focus_dialogue")
@@ -502,9 +523,10 @@ def create_app(
     if practical or practical_v2:
         components["practical"] = "n1_practical_v2" if practical_v2 else "n1_practical"
     if occasions:
+        from .occasion_link import NAMES as occasion_models
+
         components.update(
-            pivot="n1_occasion_pivot",
-            occasions="n1_occasion_aspect",
+            **occasion_models,
             refocus="n1_refocus",
             checked="n1_refocus_checked",
             occasion_retention="n1_durability",
@@ -522,6 +544,13 @@ def create_app(
         components["frames"] = frames
     if quantities:
         components["quantities"] = quantities
+        if autonomy:
+            components.update(
+                expression="n1_expression_ellipsis",
+                response_attitude="n1_response_attitude_tone",
+                willingness="n1_willingness_carry",
+                request_voice="n1_request_voice",
+            )
     if motives:
         components["motives"] = motives
         components["motive_policy"] = motive_policy or "n1_role_goal_policy"
@@ -1009,6 +1038,13 @@ def create_app(
                         ):
                             idea = stream.visible_idea(c.turn, day)
                             compute = partial(infer, idea=(stream.composer, idea))
+                        if (
+                            stream
+                            and stream.flow is not None
+                            and not crossed_day
+                            and stream.flow.context.turn == c.turn
+                        ):
+                            compute = partial(compute, flow=stream.flow, allow_speech=auto)
                         if occasions and stream and auto and stream.level != "off" and item.text:
                             compute = partial(compute, defer_occasion=True)
                         if observe:

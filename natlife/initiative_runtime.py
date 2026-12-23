@@ -63,6 +63,12 @@ class InitiativeSystem:
     novelty: object = None
     resonance: object = None
     link_voice: object = None
+    continuity: object = None
+    invite_voice: object = None
+    invitation: object = None
+    action_cue: object = None
+    action_voice: object = None
+    tasks: object = None
 
     @classmethod
     def load(cls, base, devices=False, version="n1_timing"):
@@ -139,7 +145,10 @@ class InitiatedConversation(Conversation):
         self.claim_state = self.place_state = self.situation_state = None
         self.affect_trace = self.outcome_state = self.last_exchange = None
         self.practical_state = None
+        self.request_record = self.disposition = None
         self.diary = None
+        self.live_flow = None
+        self.allow_speech = False
         self.occasion_ready = None
         self.defer_occasion = False
         self.impulse_offer = None
@@ -170,6 +179,7 @@ class InitiatedConversation(Conversation):
             self.claim_state = self.place_state = self.situation_state = None
             self.affect_trace = self.last_exchange = None
             self.practical_state = None
+            self.request_record = self.disposition = None
             if getattr(self, "outcome_state", None) is not None:
                 self.outcome_state = self.outcome_state.clear()
             if getattr(self, "tape", None) is not None:
@@ -278,13 +288,31 @@ class InitiatedConversation(Conversation):
         plans = None
         phrasing = self.turn if variant is None else variant
         style = "participants"
-        if copy is None and not tape.mode and self.active_role == "none":
+        tasks = getattr(self.system, "tasks", None)
+        if tasks is not None and not tape.mode and ablate != "tasks":
+            reading = tasks.propose(self, text, now, phrasing, ablate=ablate)
+            if reading is not None:
+                style = "request"
+                copy = None
+        if reading is None and copy is None and not tape.mode and self.active_role == "none":
             without = "memory" if ablate == "focus" else ""
             if idea and ablate != "focus":
                 reader, displayed = idea
                 reading = reader.answer(text, displayed)
                 if reading is not None:
                     style = "reverie"
+            if reading is None and getattr(self.system, "action_cue", None) is not None:
+                from .action_follow import follow
+
+                reading = follow(self, text, now, self.live_flow if not ablate else None, phrasing)
+                if reading is not None:
+                    style = "action_follow"
+            if reading is None and getattr(self.system, "invitation", None) is not None:
+                from .invite_session import invitation
+
+                reading = invitation(self, text, now, self.live_flow if not ablate else None, phrasing)
+                if reading is not None:
+                    style = "invitation" if reading.act in ("invite", "new_topic", "take") else "contact"
             if reading is None and places is not None:
                 if getattr(self, "acquired", None) is not None:
                     from .place_bridge import ConceptLink
@@ -377,7 +405,14 @@ class InitiatedConversation(Conversation):
                 else:
                     plans = None
             self.practical_state = plans
-        projection = self._projection(text, single=style == "quantity") if reading is not None else None
+        directed = style == "request" or (
+            style == "action_follow" and reading is not None and reading.intent == "again"
+        )
+        projection = (
+            self._projection(text, single=style == "quantity", directed=directed)
+            if reading is not None
+            else None
+        )
         if projection is not None:
             message = reading.text
             if style == "situation":
@@ -390,6 +425,26 @@ class InitiatedConversation(Conversation):
             result = self._operate(
                 day, message, style, reading.report(), reading.sources, ablate, variant
             )
+            if style == "request":
+                self.request_record, self.disposition = reading.record, reading.disposition
+                if not reading.text:
+                    result.update(
+                        channel="quiet",
+                        intention="silence",
+                        outgoing=False,
+                        delivery=0.0,
+                        activity="wait",
+                        pace="rest",
+                    )
+            if style == "invitation" and reading.act == "take":
+                result.update(intention="listen")
+            if style == "contact":
+                if reading.act in ("withhold", "withdraw"):
+                    result.update(intention="silence")
+                elif reading.act == "solitude":
+                    result.update(intention="lonely", mood="lonely")
+                elif reading.act == "unsure":
+                    result.update(intention="listen")
             if style == "occasion" and self.diary.pending is not None:
                 self.open = True
             if (
@@ -449,7 +504,7 @@ class InitiatedConversation(Conversation):
             return expert
         return self.system.floor
 
-    def _projection(self, text, *, single=False):
+    def _projection(self, text, *, single=False, directed=False):
         if self.delayed is not None or self.floor_action in ("quiet", "defer"):
             return None
         floor = self._floor_model()
@@ -457,6 +512,20 @@ class InitiatedConversation(Conversation):
             return "ordinary", "pass", None
         choice = floor.sense(text, self.floor_state)
         cue, action, _ = choice
+        if (
+            directed
+            and self.floor_action in ("pass", "single")
+            and not self.suspended
+            and not self.delayed
+        ):
+            # The task reader was trained on identical operands in active,
+            # quoted and withheld requests. Feed its current cue to the same
+            # recurrent controller; an existing hold still owns the floor.
+            distribution = floor.choose.weight.new_zeros(1, 1, len(floor.cues))
+            distribution[0, 0, floor.cues.index("ordinary")] = 1.0
+            logits, new = floor(distribution, self.floor_state)
+            choice = ("ordinary", floor.actions[int(logits.argmax())], new)
+            cue, action, _ = choice
         # "release" with no outstanding hold has no pending message to
         # consume the turn. The recurrent action is authoritative. A prior
         # listen may end only when this turn actually passes the floor.
@@ -948,6 +1017,8 @@ class InitiatedConversation(Conversation):
         scene_reply=None,
         addressed=None,
     ):
+        if self.active_role != out["role"]:
+            self.request_record = self.disposition = None
         self.active_role = out["role"]
         work = "none"
         work_mode = "wait"
@@ -1265,6 +1336,7 @@ class InitiatedConversation(Conversation):
             )
         elif (
             finding
+            and act != "role_exit"
             and (
                 reading is None
                 or (
@@ -1369,4 +1441,8 @@ class InitiatedConversation(Conversation):
             pending_focus=self.subject is not None
             or bool(self.acquired is not None and self.acquired.attention.candidate),
         )
+        if act == "idle" and self.live_flow is not None and self.system.continuity is not None:
+            from .invite_session import revisit
+
+            revisit(self.system, self.live_flow, out, variant, entity)
         return out

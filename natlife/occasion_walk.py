@@ -98,7 +98,7 @@ def visit(bank, state, focus, cursor, k, batch, mask):
     for i in selected:
         row = state.rows[i]
         # Compare independently with every original question direction.
-        values = {c.field: c for c in row.cells}
+        values = {c.field: c for c in row.indexed}
         scores = tuple(
             0.0 if a.field not in values else 1.0 if float(a.key @ values[a.field].key) > 0.975 else -1.0
             for a in focus.anchors
@@ -147,6 +147,10 @@ def walk(bank, state, focus, *, cursor=None, mask=(), batch=3, budget=12):
     winner = cursor.seen[decision.row] if decision.action == "answer" else None
     exact = tuple(i for i, s, q, _ in cursor.seen if q > 0.75 and all(v > 0.85 for v in s))
     final = decision.action
+    if winner and any(a.field.endswith("_family") for a in focus.anchors):
+        # A second matching event without the requested detail still competes.
+        if any(q <= 0.75 and all(v > 0.85 for v in s) for i, s, q, _ in cursor.seen):
+            final = "unverified"
     if winner and cursor.remainder:
         # The neural controller cannot certify uniqueness with a live competitor.
         final = "unverified"

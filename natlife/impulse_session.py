@@ -9,6 +9,7 @@ from dataclasses import dataclass, replace
 from math import exp
 
 from .affective_memory import CORE, FEELINGS
+from .concern_context import Thread
 from .impulse import CHANNELS, MOTIVES
 
 LABELS = ("挂念", "喜悦", "陪伴", "好奇", "联想")
@@ -44,6 +45,9 @@ class Flow:
     prior: tuple = ZERO
     reviewed: tuple = ()
     plan: tuple = ()
+    connection: Thread = Thread()
+    overlap: float = 0.0
+    actions: tuple = ()
 
     @classmethod
     def start(cls, now):
@@ -83,6 +87,28 @@ def read(c, day, out):
             )
         )
     )
+    if out.get("style") == "request":
+        hold = hold or out["operation"]["action"] in (
+            "tease",
+            "decline",
+            "offer",
+            "ack",
+            "cancel",
+            "describe",
+            "clarify",
+            "why",
+            "unresolved",
+            "quiet",
+        )
+    if out.get("style") == "action_follow":
+        # Prompting for an explanation yields the floor, not attention.
+        hold = hold or out["operation"]["intent"] in (
+            "release",
+            "curious",
+            "guess",
+            "known",
+            "deny_guess",
+        )
     mood = "neutral"
     concern = delight = 0.0
     company = 0.0
@@ -180,11 +206,19 @@ def step(model, f, now, *, writing=False, feedback=False, busy=False, enabled=Tr
 
 
 def observe(model, flow, c, day, out, now):
+    if getattr(c.system, "action_cue", None) is not None:
+        from .action_follow import observe_action
+
+        flow = replace(flow, actions=observe_action(flow, day, c, out, now))
     reader = getattr(c.system, "novelty", None)
     if reader is not None and out.get("text") and (not out.get("tick") or out.get("voluntary")):
         flow = replace(flow, spoken=(*flow.spoken, reader.trace(out["text"]))[-4:])
     if not out.get("tick"):
         context = read(c, day, out)
+        if getattr(c.system, "continuity", None) is not None:
+            from .invite_session import update
+
+            flow, context = update(c, flow, context, out, now)
         f = replace(
             flow, context=context, heard=now, said=now, sends=0, prior=flow.state, reviewed=(), plan=()
         )

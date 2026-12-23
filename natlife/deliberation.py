@@ -222,6 +222,42 @@ def describe(before, after, text, day, out):
             checks.append("未把想象内容写入事实记忆。")
         else:
             summary = "复述本页最近一次展示的线索核验结果，沿用它的原始来源。"
+    if out.get("style") == "action_follow":
+        if op["angle"] == "missing":
+            summary = "没有找到你指的那次动作，先请你补充线索。"
+        elif op["intent"] in ("meow", "bark", "play", "laugh"):
+            summary = "听到了一声回应，单凭这个声音不能判断你的心情。"
+        elif op["intent"] == "guess":
+            summary = "这次只提出一个猜测，没有把它记作你的理由。"
+        elif op["intent"] == "tell" or op["why"] != "none":
+            summary = "依据你自己说明的原因和对应的动作。"
+        elif op["intent"] in ("retract", "deny_guess", "release"):
+            summary = "不再沿用前面的推测或理由。"
+        elif op["intent"] in ("self", "again"):
+            summary = "核对了本次对话中实际完成的动作。"
+        else:
+            summary = "你的用意还没得到确认，先听你怎么说。"
+    if out.get("style") == "contact":
+        if op["angle"] in ("on", "muted"):
+            summary = "已核对当前页面是否允许主动发言。"
+        elif op["angle"] in ("withdraw", "withhold"):
+            summary = "先停止主动发言，继续保持关注。"
+        elif op["angle"] == "thinking":
+            summary = "你在问持续思考怎样运行。"
+        elif op["angle"] == "solitude":
+            summary = "这次我听到的是孤单的感受。"
+        else:
+            summary = "当前描述还有几种可能，先确认你想说的是哪一种。"
+    if out.get("style") == "invitation":
+        summary = "你把话题交给了我。"
+        if op["angle"] == "listen":
+            summary = "你有话想说，我先听。"
+        elif op["prior"]:
+            summary += f"这次接话还用到了之前的 {op['prior']} 条线索。"
+        elif op["angle"] == "fresh":
+            summary += "这次选了一个新话题。"
+        else:
+            summary += "这次没有引用之前的经历。"
     if out.get("style") == "impulse":
         if op["fiction"]:
             summary = "这一条来自自由联想，没有当成真实经历。"
@@ -310,6 +346,24 @@ def describe(before, after, text, day, out):
             checks.append(f"本次读取的效果估计为 {estimates}，范围从 −1 到 +1。")
             if not op["known"]:
                 checks.append("依据还不充分，暂时不作个人推荐。")
+    if out.get("style") == "request":
+        summary = "这次还没有足够的线索确定题意。"
+        if op["recognized"]:
+            summary = f"识别到算式 {op['expression']}。"
+            if op["verified"]:
+                summary += "已完成运算并核对结果。" if op["executed"] else "沿用之前核对过的结果。"
+            elif op["executed"]:
+                summary += "尝试了计算，没有得到可确认的结果。"
+            elif op["action"] == "quiet":
+                summary += "已记下题意，暂不计算或发言。"
+            elif op["action"] in ("decline", "tease", "why"):
+                summary += "理解了要求，这次选择先不算。"
+            else:
+                summary += "这次没有执行计算。"
+        elif op["action"] in ("play", "serious", "free"):
+            summary = "这一轮调整了接话的方式。"
+        if op["attitude"] == "describe":
+            checks.append("你要求解释题意，未把它当成给出答案的指令。")
     if out.get("style") == "quantity":
         if op["action"] == "recall":
             summary = "我找回了前面提到的条件。"
@@ -446,7 +500,7 @@ def describe(before, after, text, day, out):
 
 @torch.inference_mode()
 def explain(before, after, text, day, out, started):
-    if not out.get("text"):
+    if not out.get("text") and out.get("style") != "request":
         return
     try:
         data = describe(before, after, text, day, out)

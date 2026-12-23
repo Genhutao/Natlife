@@ -1,0 +1,271 @@
+"""Transient task understanding and the decision whether to carry it out.
+
+Only a parsed numeric proposal, its sources, the decision and two changing
+numbers survive a turn. A proposal is not a past action. Its answer, if any,
+is computed only after a decision to attempt it. Branches share no mutable
+operands or state. This memory is intentionally absent from user profiles.
+"""
+
+from dataclasses import dataclass
+from time import monotonic
+
+from .expression import LIMIT, Reader
+from .request_program import Incomplete, compile_program, execute, show
+from .request_voice import SLOTS, Words
+from .response_attitude import Attitude
+from .willingness import Disposition, Willingness
+
+
+@dataclass(frozen=True)
+class Record:
+    day: int
+    turn: int
+    role: str
+    time: float
+    program: object
+    refs: tuple
+    result: object
+    decision: str
+    form: str
+    action_turn: int
+
+
+@dataclass(frozen=True)
+class Proposal:
+    text: str
+    sources: tuple
+    operation: dict
+    record: object
+    disposition: Disposition
+
+    def report(self):
+        return self.operation
+
+
+class Tasks:
+    def __init__(self, reader, attitude, policy, voice, machine):
+        self.reader = reader
+        self.attitude = attitude
+        self.policy = policy
+        self.voice = voice
+        self.machine = machine
+
+    @classmethod
+    def load(cls, machine):
+        return cls(
+            Reader.load("n1_expression_ellipsis"),
+            Attitude.load("n1_response_attitude_tone"),
+            Willingness.load("n1_willingness_carry"),
+            Words.load(),
+            machine,
+        )
+
+    def propose(self, c, text, day, variant, *, ablate="", now=None):
+        if (
+            not text
+            or len(text) > LIMIT
+            or c.simulation is not None
+            or c.delayed
+            or c.suspended
+            or c.floor_action not in ("pass", "single")
+        ):
+            return None
+        if now is None:
+            now = monotonic()
+        turn = c.turn + 1
+        role = c.active_role
+        prev = c.request_record
+        if prev and (
+            prev.role != role
+            or prev.day != day
+            or not (0 < turn - prev.turn <= 6)
+            or not (0 <= now - prev.time < 600)
+            or ablate == "focus"
+        ):
+            prev = None
+        sem = self.reader.interpret([text])[0]
+        attitude, confidence = self.attitude.read(text)
+        if confidence < 0.87:
+            attitude = "plain"
+        silent = attitude == "silent" and confidence >= 0.96 and sem.act in ("compute", "carry", "wait")
+        fresh = silent or (sem.act in ("compute", "carry") and sem.confidence >= 0.63)
+        current = sem.act == "value" and sem.confidence > 0.97
+        retry = prev is not None and prev.result is None and turn - prev.action_turn <= 3
+        recall = prev is not None and (
+            confidence >= 0.96
+            and (attitude == "recall" or (turn - prev.action_turn <= 2 and attitude == "interpret"))
+        )
+        follow = retry and attitude in ("retry", "urgent", "serious", "cancel", "reason", "no_result")
+        social = (
+            attitude in ("play", "serious", "permission")
+            and confidence > 0.97
+            and sem.act == "other"
+            and sem.confidence > 0.94
+            and role != "none"
+        )
+        if not (fresh or recall or follow or current or social) or (
+            not silent
+            and sem.act
+            in (
+                "quote",
+                "wait",
+                "reported",
+            )
+        ):
+            return None
+        if not fresh and (current or recall or follow) and not prev:
+            return None
+        if fresh and attitude in ("unrelated", "cancel", "reason", "retry"):
+            return None
+        program = None
+        refs = []
+        fail = ""
+        form = "plain"
+        if fresh:
+            if sem.form_score > 0.8:
+                form = sem.form
+            if sem.act == "carry" and prev:
+                refs.extend(prev.refs)
+            try:
+                if sem.aligned < 0.48:
+                    raise Incomplete
+                program = compile_program(text, sem, prev.result if prev else None)
+            except Incomplete:
+                if sem.confidence < 0.91 and not silent:
+                    return None
+                fail = "bad"
+            except LookupError:
+                fail = "unresolved" if prev else "missing"
+        elif current or recall or follow:
+            program = prev.program
+            refs.extend(prev.refs)
+            refs.append(prev.action_turn)
+            if current and prev.result is None:
+                fail = "unresolved"
+            if recall:
+                attitude = "recall"
+        elif not social:
+            return None
+        memory = c.disposition
+        if (
+            not memory
+            or memory.role != role
+            or memory.day != day
+            or not (0 < turn - memory.turn <= 6)
+            or not (0 <= now - memory.at < 600)
+            or ablate in ("focus", "disposition")
+        ):
+            memory = Disposition(at=now)
+        signals = (0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+        f = c.live_flow
+        if f and f.context.turn == c.turn and f.context.day == day and ablate != "affect":
+            signals = f.state
+        motive = c.motive_state
+        active = bool(motive and motive.valid(role, day, turn))
+        pressure = active and motive.phase in ("moving", "blocked")
+        serious = active and motive.mood in ("uneasy", "sad", "anger")
+        previous_no = bool(
+            prev and prev.decision in ("tease", "decline") and turn - prev.action_turn <= 2
+        )
+        old_value = bool(prev and prev.result is not None)
+        repeat = bool(prev and program == prev.program)
+        features = dict(
+            strict=form != "plain",
+            missing=bool(fail),
+            pending=retry,
+            concern=max(signals[0], float(serious)),
+            delight=signals[1],
+            curiosity=signals[3],
+            occupation=pressure,
+            repeat=repeat,
+            previous_no=previous_no,
+            previous_yes=old_value,
+            elapsed=min(1.0, (now - memory.at) / 165 + (turn - memory.turn - 1) * 0.18)
+            if memory.turn
+            else 0.0,
+        )
+        decision, probability, state = self.policy.choose(role, attitude, memory.state, **features)
+        source = turn if attitude in ("play", "serious", "urgent", "permission") else memory.source
+        temper = Disposition(state, role, turn, day, now, source)
+        if not (current or follow or fresh or recall):
+            decision = {"permission": "free", "serious": "serious", "play": "play"}[attitude]
+        elif silent:
+            decision = "quiet"
+        elif fail:
+            decision = fail
+        elif current and not fresh:
+            decision = "answer"
+        elif decision == "quiet":
+            return None
+        if not fresh and decision == "why" and prev:
+            if prev.decision in ("describe", "ack", "quiet"):
+                decision = "omitted"
+            if prev.decision == "offer":
+                decision = "not_requested"
+        if (
+            attitude in ("describe", "interpret", "recall", "no_result", "offer")
+            and decision == "answer"
+            and not current
+        ):
+            # A decision to solve is invalid without a request to do so.
+            return None
+        if role != "none":
+            origin = c._origin("actor")
+            if origin:
+                refs.append(origin)
+        if memory.source and turn - memory.source <= 5:
+            refs.append(memory.source)
+        if active and (serious or pressure):
+            refs.append(motive.updated)
+        executed = False
+        value = None
+        if decision == "answer":
+            if current and not fresh:
+                value = prev.result
+            else:
+                executed = True
+                try:
+                    value = execute(self.machine, program)
+                except ZeroDivisionError:
+                    decision = "zero"
+                except ArithmeticError:
+                    decision = "unverified"
+        if decision in ("tease", "decline", "answer") and previous_no:
+            refs.append(prev.action_turn)
+        if decision == "quiet":
+            words = ""
+        elif value is not None:
+            v = show(value, form)
+            if form == "equation":
+                v = program.display() + "=" + v
+            words = v if form != "plain" else self.voice.express(role, decision, variant, V=v)
+        elif SLOTS[decision]:
+            if not program:
+                return None
+            words = self.voice.express(role, decision, variant, E=program.display(), K=program.kind)
+        else:
+            words = self.voice.express(role, decision, variant)
+        refs = tuple(dict.fromkeys([n for n in refs if n and n < turn] + [turn]))
+        record = prev
+        if decision == "cancel" or (fresh and not program):
+            record = None
+        elif program and (fresh or (executed and value is not None)):
+            record = Record(day, turn, role, now, program, refs[-10:], value, decision, form, turn)
+        op = dict(
+            event="request",
+            action=decision,
+            attitude=attitude,
+            kind=program.kind if program else "none",
+            confidence=round(sem.confidence if fresh else confidence, 5),
+            commitment=round(probability, 5),
+            form=form,
+            verified=value is not None,
+            executed=executed,
+            committed=record is not prev,
+            prior=not fresh,
+            recognized=program is not None,
+            expression=program.display() if program else "",
+            stance_turn=memory.source or None,
+            steps=len(program.code) if program else 0,
+        )
+        return Proposal(words, refs, op, record, temper)

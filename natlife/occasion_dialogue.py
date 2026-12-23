@@ -14,6 +14,8 @@ NAMES = dict(
     weather="天气",
     period="时段",
     day="日期",
+    food_family="食物类别",
+    activity_family="活动类别",
 )
 
 
@@ -37,6 +39,12 @@ def resolve(model, diary, text, day, turn, *, background=False):
     current = model.advance(diary, day, turn)
     budget = 1 if background else 12
     empty = replace(current, focus=None, previous=0)
+    if getattr(model, "hint", None) is not None:
+        from .occasion_hint_index import associate
+
+        resolved = associate(model, current, text, intent, confidence, budget)
+        if resolved is not None:
+            return resolved
     if intent == "unrelated" or confidence < 0.7:
         return empty, None
     if intent == "new":

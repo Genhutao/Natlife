@@ -123,7 +123,7 @@ def load(model, packed, saved, turn):
             check(name not in payload)
             proof = witnesses(refs, i)
             old = witnesses(stale, proof[0] - 1, allow_empty=True)
-            payload[name] = Cell(name, param(j), proof, old)
+            payload[name] = model.annotate(Cell(name, param(j), proof, old))
         check("day" in payload and model.decode(payload["day"]) == str(when))
         history.append(Event(when, now, i, tuple(payload.values()), unit(impact), unit(reliability)))
     habits = []

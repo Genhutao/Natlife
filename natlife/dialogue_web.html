@@ -633,9 +633,10 @@ function recordDecision(r){
  else if(thought)outcome='继续考虑，暂不发言';
  else if(r.activity==='wait'||r.move==='wait')outcome='静置，未发言';
  else outcome='未发言';
- const topic=r.focus?.evidence?focusLabel(r.focus):r.linked?'线索回忆':'';
+ const topic=r.style==='request'?(r.operation?.recognized?'题意与回应':'回应方式'):r.focus?.evidence?focusLabel(r.focus):r.linked?'线索回忆':'';
  const head=[r.turn?'第 '+r.turn+' 轮':'',r.corrected?'纠正后':r.tick?trigger||'空闲回顾':'',topic,outcome].filter(Boolean);
  const parts=[];
+ if(!spoken&&r.style==='request'&&r.deliberation?.summary)parts.push(r.deliberation.summary);
  if(r.used_preview)parts.push('采用上一步的预判');
  if(r.overlap_us>0){
   parts.push('生成时预判下一步，重叠 '+overlapTime(r.overlap_us))
@@ -949,6 +950,13 @@ function receive(r){
  if(r.tick&&last&&options)r.signal=last.signal;
  turn=r.turn;last=r;status(true);showState(r);
  if(r.input)push(r.input,'user','#'+r.turn,null,r.turn);
+ // An accepted proposal need not lead to speech. Link only existing turn ids.
+ if(r.input&&attending&&$('intensity').value!=='off'&&r.deliberation?.summary){
+  txt('mindLine',r.deliberation.summary);
+  txt('mindMeta','第 '+r.turn+' 轮 · 本轮依据');
+  const sources=$('mindRefs');sources.replaceChildren();
+  for(const n of (r.deliberation.sources||[]).slice(0,6))sources.append(reference(n));
+ }
  if(r.text)push(r.text,r.voluntary?'extra':r.tick?'idle':'reply',(r.corrected?'已纠正 · ':'')+(r.voluntary?'主动发言 · '+roles[r.role]:r.tick?'空闲回顾 · '+moves[r.move]:roles[r.role])+(r.recorded?' · 已记入日历':'')+(r.ended?'':' · 已截断'),r.sources||r.source);
  activityEvent(r);
  if(r.attention_result)attentionEvent(r.attention_result);

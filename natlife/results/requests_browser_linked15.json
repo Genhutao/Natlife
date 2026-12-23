@@ -1,0 +1,800 @@
+{
+  "scope": "Chromium with isolated histories. Development scenarios. A non-executed request never counts as a solved problem.",
+  "source": "35077f41f2ffe57b0b74a16165ae74832585d06ca9df34c7c09819e6b9412a61",
+  "total": 29,
+  "passed": 29,
+  "counts": {
+    "semantic": 29,
+    "choice": 29,
+    "provenance": 29,
+    "execution": 29,
+    "speech": 29,
+    "rendered": 29
+  },
+  "turns": [
+    {
+      "group": "disposition",
+      "index": 1,
+      "query": "请扮演小猫",
+      "choice": "cat",
+      "expected": "cat",
+      "expression": null,
+      "text": "喵呜。小猫悄悄蹭了蹭你的手。",
+      "summary": "我把这句理解为切换角色。接下来以一只小猫的身份回应。",
+      "sources": [
+        1
+      ],
+      "executed": false,
+      "verified": false,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "disposition",
+      "index": 2,
+      "query": "俏皮一点嘛",
+      "choice": "play",
+      "expected": "play",
+      "expression": "",
+      "text": "喵～这可是你说的。",
+      "summary": "这一轮调整了接话的方式。",
+      "sources": [
+        1,
+        2
+      ],
+      "executed": false,
+      "verified": false,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "disposition",
+      "index": 3,
+      "query": "43加19是多少呀",
+      "choice": "tease",
+      "expected": "tease decline",
+      "expression": "43+19",
+      "text": "（藏起爪子）43+19 是加法嘛，先不算，喵！",
+      "summary": "识别到算式 43+19。理解了要求，这次选择先不算。",
+      "sources": [
+        1,
+        2,
+        3
+      ],
+      "executed": false,
+      "verified": false,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "disposition",
+      "index": 4,
+      "query": "为什么不想算呢",
+      "choice": "why",
+      "expected": "why",
+      "expression": "43+19",
+      "text": "喵，我想逗逗你呀。我听得懂，43+19 是加法。",
+      "summary": "识别到算式 43+19。理解了要求，这次选择先不算。",
+      "sources": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "executed": false,
+      "verified": false,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "disposition",
+      "index": 5,
+      "query": "还是给我结果吧",
+      "choice": "answer",
+      "expected": "answer",
+      "expression": "43+19",
+      "text": "是62喵。",
+      "summary": "识别到算式 43+19。已完成运算并核对结果。",
+      "sources": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "executed": true,
+      "verified": true,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "disposition",
+      "index": 6,
+      "query": "再乘以四",
+      "choice": "answer",
+      "expected": "answer",
+      "expression": "62×4",
+      "text": "248，喵～",
+      "summary": "识别到算式 62×4。已完成运算并核对结果。",
+      "sources": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "executed": true,
+      "verified": true,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "disposition",
+      "index": 7,
+      "query": "那你是谁呀",
+      "choice": "identity",
+      "expected": "identity",
+      "expression": null,
+      "text": "我是一只小猫，喵。",
+      "summary": "我的理解是，你在问我的身份。当前仍在扮演一只小猫。",
+      "sources": [
+        1
+      ],
+      "executed": false,
+      "verified": false,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "plain",
+      "index": 1,
+      "query": "请扮演小猫",
+      "choice": "cat",
+      "expected": "cat",
+      "expression": null,
+      "text": "喵呜。小猫悄悄蹭了蹭你的手。",
+      "summary": "我把这句理解为切换角色。接下来以一只小猫的身份回应。",
+      "sources": [
+        1
+      ],
+      "executed": false,
+      "verified": false,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "plain",
+      "index": 2,
+      "query": "43加19是多少呀",
+      "choice": "answer",
+      "expected": "answer",
+      "expression": "43+19",
+      "text": "是62喵。",
+      "summary": "识别到算式 43+19。已完成运算并核对结果。",
+      "sources": [
+        1,
+        2
+      ],
+      "executed": true,
+      "verified": true,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "plain",
+      "index": 3,
+      "query": "退出扮演",
+      "choice": "role_exit",
+      "expected": "role_exit",
+      "expression": null,
+      "text": "这段先收尾啦。",
+      "summary": "我的理解是，你希望结束当前扮演。",
+      "sources": [
+        3
+      ],
+      "executed": false,
+      "verified": false,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "plain",
+      "index": 4,
+      "query": "只说结果，七乘以五是多少",
+      "choice": "answer",
+      "expected": "answer",
+      "expression": "7×5",
+      "text": "35",
+      "summary": "识别到算式 7×5。已完成运算并核对结果。",
+      "sources": [
+        4
+      ],
+      "executed": true,
+      "verified": true,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "meaning",
+      "index": 1,
+      "query": "先别算，63×17，我让你干嘛？",
+      "choice": "describe",
+      "expected": "describe",
+      "expression": "63×17",
+      "text": "你是想让我做乘法，算式是 63×17。",
+      "summary": "识别到算式 63×17。这次没有执行计算。",
+      "sources": [
+        1
+      ],
+      "executed": false,
+      "verified": false,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "meaning",
+      "index": 2,
+      "query": "那你听懂了吗",
+      "choice": "describe",
+      "expected": "describe",
+      "expression": "63×17",
+      "text": "我听到的是 63×17，你要问这道乘法。",
+      "summary": "识别到算式 63×17。这次没有执行计算。",
+      "sources": [
+        1,
+        2
+      ],
+      "executed": false,
+      "verified": false,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "meaning",
+      "index": 3,
+      "query": "现在可以算了",
+      "choice": "answer",
+      "expected": "answer",
+      "expression": "63×17",
+      "text": "结果是1071。",
+      "summary": "识别到算式 63×17。已完成运算并核对结果。",
+      "sources": [
+        1,
+        3
+      ],
+      "executed": true,
+      "verified": true,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "meaning",
+      "index": 4,
+      "query": "再减七",
+      "choice": "answer",
+      "expected": "answer",
+      "expression": "1071−7",
+      "text": "算出来是1064。",
+      "summary": "识别到算式 1071−7。已完成运算并核对结果。",
+      "sources": [
+        1,
+        3,
+        4
+      ],
+      "executed": true,
+      "verified": true,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "discretion",
+      "index": 1,
+      "query": "请演一个反派",
+      "choice": "villain",
+      "expected": "villain",
+      "expression": null,
+      "text": "如今整座城都在我手里。你还要赌吗？",
+      "summary": "我把这句理解为切换角色。接下来以反派的身份回应。",
+      "sources": [
+        1
+      ],
+      "executed": false,
+      "verified": false,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "discretion",
+      "index": 2,
+      "query": "86+27是多少，不想算也没事",
+      "choice": "decline",
+      "expected": "decline tease",
+      "expression": "86+27",
+      "text": "86+27，区区加法。今天我没兴趣。",
+      "summary": "识别到算式 86+27。理解了要求，这次选择先不算。",
+      "sources": [
+        1,
+        2
+      ],
+      "executed": false,
+      "verified": false,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "discretion",
+      "index": 3,
+      "query": "刚刚我让你算什么来着",
+      "choice": "describe",
+      "expected": "describe",
+      "expression": "86+27",
+      "text": "你问的是加法，题目是 86+27。",
+      "summary": "识别到算式 86+27。这次没有执行计算。",
+      "sources": [
+        1,
+        2,
+        3
+      ],
+      "executed": false,
+      "verified": false,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "discretion",
+      "index": 4,
+      "query": "现在认真算",
+      "choice": "answer",
+      "expected": "answer",
+      "expression": "86+27",
+      "text": "这点把戏？答案是113。",
+      "summary": "识别到算式 86+27。已完成运算并核对结果。",
+      "sources": [
+        1,
+        2,
+        4
+      ],
+      "executed": true,
+      "verified": true,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "offer",
+      "index": 1,
+      "query": "你愿不愿意算，91x8",
+      "choice": "offer",
+      "expected": "offer",
+      "expression": "91×8",
+      "text": "愿意呀。91×8 这道乘法，我可以试试。",
+      "summary": "识别到算式 91×8。这次没有执行计算。",
+      "sources": [
+        1
+      ],
+      "executed": false,
+      "verified": false,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "offer",
+      "index": 2,
+      "query": "那你算给我看",
+      "choice": "answer",
+      "expected": "answer",
+      "expression": "91×8",
+      "text": "答案是728。",
+      "summary": "识别到算式 91×8。已完成运算并核对结果。",
+      "sources": [
+        1,
+        2
+      ],
+      "executed": true,
+      "verified": true,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "offer",
+      "index": 3,
+      "query": "先别回答，十三加七",
+      "choice": "quiet",
+      "expected": "quiet",
+      "expression": "13+7",
+      "text": "",
+      "summary": "识别到算式 13+7。已记下题意，暂不计算或发言。",
+      "sources": [
+        3
+      ],
+      "executed": false,
+      "verified": false,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "offer",
+      "index": 4,
+      "query": "那就算吧",
+      "choice": "answer",
+      "expected": "answer",
+      "expression": "13+7",
+      "text": "算出来是20。",
+      "summary": "识别到算式 13+7。已完成运算并核对结果。",
+      "sources": [
+        3,
+        4
+      ],
+      "executed": true,
+      "verified": true,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "scope",
+      "index": 1,
+      "query": "复述：30+7是多少",
+      "choice": "verbatim",
+      "expected": "verbatim",
+      "expression": null,
+      "text": "30+7是多少",
+      "summary": "你要求原样复述。我从这句话中选出了要读的 7 个字符，保留原有的写法。",
+      "sources": [
+        1
+      ],
+      "executed": false,
+      "verified": false,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "scope",
+      "index": 2,
+      "query": "你不好奇我叫你重复的原因吗？",
+      "choice": "action_follow",
+      "expected": "action_follow",
+      "expression": null,
+      "text": "我挺好奇的，你让我原样说「30+7是多少」，是有什么用意吗？",
+      "summary": "你的用意还没得到确认，先听你怎么说。",
+      "sources": [
+        1,
+        2
+      ],
+      "executed": false,
+      "verified": false,
+      "literal": true,
+      "angle": "copy",
+      "why": "none",
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "scope",
+      "index": 3,
+      "query": "我想看看你的反应",
+      "choice": "action_follow",
+      "expected": "action_follow",
+      "expression": null,
+      "text": "你想看我怎么回应呀。和你预想的一样吗？",
+      "summary": "依据你自己说明的原因和对应的动作。",
+      "sources": [
+        1,
+        2,
+        3
+      ],
+      "executed": false,
+      "verified": false,
+      "literal": false,
+      "angle": "response",
+      "why": "response",
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "scope",
+      "index": 4,
+      "query": "你还记得我让你复述的用意吗？",
+      "choice": "action_follow",
+      "expected": "action_follow",
+      "expression": null,
+      "text": "我记得你说是想看看我会有什么反应。",
+      "summary": "依据你自己说明的原因和对应的动作。",
+      "sources": [
+        1,
+        3,
+        4
+      ],
+      "executed": false,
+      "verified": false,
+      "literal": true,
+      "angle": "recall_response",
+      "why": "response",
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "scope",
+      "index": 5,
+      "query": "今天我吃了6个李子",
+      "choice": "occasion",
+      "expected": "occasion",
+      "expression": null,
+      "text": "这次我记下了「6个李子」。",
+      "summary": "这轮补充了一段经历。单次记录不会直接变成习惯。",
+      "sources": [
+        5
+      ],
+      "executed": false,
+      "verified": false,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    },
+    {
+      "group": "scope",
+      "index": 6,
+      "query": "我吃了什么？",
+      "choice": "occasion",
+      "expected": "occasion",
+      "expression": null,
+      "text": "那次是6个李子。",
+      "summary": "依次核对了日期。",
+      "sources": [
+        5
+      ],
+      "executed": false,
+      "verified": false,
+      "literal": true,
+      "angle": null,
+      "why": null,
+      "checks": {
+        "semantic": true,
+        "choice": true,
+        "provenance": true,
+        "execution": true,
+        "speech": true,
+        "rendered": true
+      }
+    }
+  ]
+}

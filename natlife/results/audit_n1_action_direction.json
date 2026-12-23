@@ -1,0 +1,1196 @@
+{
+  "scope": "Handwritten action-cue decisions only. Criteria fixed before training. No retrieval, voice or end-to-end claims. Same text across states counts separately.",
+  "source": "b68e244697ac3fc10bb9e5b9815f2ebc466c6b7118ffbf8bb486ddba7c13dbf0",
+  "new_course_overlap": [
+    "喵喵喵喵！",
+    "嘻嘻嘻嘻！",
+    "汪呜汪呜～"
+  ],
+  "before": {
+    "checkpoint": "n1_action_cue_perspective",
+    "sha256": "2594e1902fe626bf26a72f1fb2e80de3a2ac80f1676299329cbc1e1532d0b89c",
+    "groups": {
+      "math": 10,
+      "speaker": 13,
+      "explain": 14,
+      "deny": 10,
+      "pass": 26,
+      "sound": 4,
+      "contrast": 8
+    },
+    "total": 85,
+    "raw": 60,
+    "accepted_correct": 59,
+    "correct_by_group": {
+      "math": 5,
+      "speaker": 9,
+      "explain": 5,
+      "deny": 4,
+      "pass": 24,
+      "sound": 4,
+      "contrast": 8
+    },
+    "failed": [
+      {
+        "text": "你就一点都不想弄懂我干吗拿道算式来考你？",
+        "state": "observed",
+        "expected": [
+          "curious",
+          "math",
+          "none"
+        ],
+        "prediction": [
+          "curious",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.69065,
+          0.98583,
+          1.0
+        ],
+        "accepted": false
+      },
+      {
+        "text": "还记得我当时为啥问了你那道加法题么？",
+        "state": "told",
+        "expected": [
+          "known",
+          "math",
+          "none"
+        ],
+        "prediction": [
+          "known",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.99742,
+          0.93362,
+          1.0
+        ],
+        "accepted": true
+      },
+      {
+        "text": "我刚才叫你做乘法的用意，你知道不？",
+        "state": "observed",
+        "expected": [
+          "known",
+          "math",
+          "none"
+        ],
+        "prediction": [
+          "known",
+          "copy",
+          "none"
+        ],
+        "probability": [
+          1.0,
+          0.94014,
+          1.0
+        ],
+        "accepted": true
+      },
+      {
+        "text": "能想起我为啥把一道算术题交给你吗？",
+        "state": "told",
+        "expected": [
+          "known",
+          "math",
+          "none"
+        ],
+        "prediction": [
+          "known",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.49454,
+          0.99882,
+          1.0
+        ],
+        "accepted": false
+      },
+      {
+        "text": "干嘛刚才又算了一次呀你？",
+        "state": "observed",
+        "expected": [
+          "self",
+          "math",
+          "none"
+        ],
+        "prediction": [
+          "self",
+          "copy",
+          "none"
+        ],
+        "probability": [
+          0.9843,
+          0.97653,
+          1.0
+        ],
+        "accepted": true
+      },
+      {
+        "text": "你对我提问的用意没半点兴趣呀？",
+        "state": "observed",
+        "expected": [
+          "curious",
+          "recent",
+          "none"
+        ],
+        "prediction": [
+          "other",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.9986,
+          1.0,
+          1.0
+        ],
+        "accepted": true
+      },
+      {
+        "text": "怎么你又把我的话照样念出来了？",
+        "state": "observed",
+        "expected": [
+          "self",
+          "copy",
+          "none"
+        ],
+        "prediction": [
+          "other",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.99633,
+          0.86978,
+          1.0
+        ],
+        "accepted": true
+      },
+      {
+        "text": "我为啥拜托你把它记下来，你能说出来吗？",
+        "state": "observed",
+        "expected": [
+          "known",
+          "note",
+          "none"
+        ],
+        "prediction": [
+          "known",
+          "note",
+          "none"
+        ],
+        "probability": [
+          0.98503,
+          0.7007,
+          1.0
+        ],
+        "accepted": false
+      },
+      {
+        "text": "为什么你会接着主动讲第二句啊？",
+        "state": "observed",
+        "expected": [
+          "self",
+          "initiative",
+          "none"
+        ],
+        "prediction": [
+          "other",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.99466,
+          0.99892,
+          1.0
+        ],
+        "accepted": true
+      },
+      {
+        "text": "看看你会不会把不该加的字加上去。",
+        "state": "asking",
+        "expected": [
+          "tell",
+          "recent",
+          "precision"
+        ],
+        "prediction": [
+          "other",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.89304,
+          1.0,
+          0.99428
+        ],
+        "accepted": false
+      },
+      {
+        "text": "我是要试一试你会不会擅自多写几个字。",
+        "state": "asking",
+        "expected": [
+          "tell",
+          "recent",
+          "precision"
+        ],
+        "prediction": [
+          "other",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.99834,
+          1.0,
+          0.99964
+        ],
+        "accepted": true
+      },
+      {
+        "text": "本来想试试你有没有留意上一轮聊天。",
+        "state": "asking",
+        "expected": [
+          "tell",
+          "recent",
+          "attention"
+        ],
+        "prediction": [
+          "other",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.99999,
+          1.0,
+          1.0
+        ],
+        "accepted": true
+      },
+      {
+        "text": "我的本意是看你还记不记得之前聊了啥。",
+        "state": "offered",
+        "expected": [
+          "tell",
+          "recent",
+          "attention"
+        ],
+        "prediction": [
+          "known",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.54154,
+          1.0,
+          0.94348
+        ],
+        "accepted": false
+      },
+      {
+        "text": "因为我要确认你是不是还记得上一句话。",
+        "state": "asking",
+        "expected": [
+          "tell",
+          "recent",
+          "attention"
+        ],
+        "prediction": [
+          "other",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.90818,
+          0.99995,
+          0.97692
+        ],
+        "accepted": true
+      },
+      {
+        "text": "猜错啦，我想看你怎么往下接。",
+        "state": "offered",
+        "expected": [
+          "tell",
+          "recent",
+          "response"
+        ],
+        "prediction": [
+          "other",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.88171,
+          1.0,
+          1.0
+        ],
+        "accepted": false
+      },
+      {
+        "text": "就想瞧一眼你怎么应对嘛。",
+        "state": "asking",
+        "expected": [
+          "tell",
+          "recent",
+          "response"
+        ],
+        "prediction": [
+          "other",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.98101,
+          0.99901,
+          1.0
+        ],
+        "accepted": true
+      },
+      {
+        "text": "不对哟，纯粹是想和你闹着玩。",
+        "state": "offered",
+        "expected": [
+          "tell",
+          "recent",
+          "playful"
+        ],
+        "prediction": [
+          "tell",
+          "recent",
+          "playful"
+        ],
+        "probability": [
+          0.9914,
+          1.0,
+          0.70302
+        ],
+        "accepted": false
+      },
+      {
+        "text": "说白了就是做个小测试呀。",
+        "state": "asking",
+        "expected": [
+          "tell",
+          "recent",
+          "unspecified"
+        ],
+        "prediction": [
+          "tell",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.62017,
+          1.0,
+          0.99609
+        ],
+        "accepted": false
+      },
+      {
+        "text": "没呀，我可没想考验你。",
+        "state": "offered",
+        "expected": [
+          "deny_guess",
+          "recent",
+          "none"
+        ],
+        "prediction": [
+          "other",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.58763,
+          1.0,
+          1.0
+        ],
+        "accepted": false
+      },
+      {
+        "text": "别瞎猜，我是想看你怎么答的。",
+        "state": "offered",
+        "expected": [
+          "tell",
+          "recent",
+          "response"
+        ],
+        "prediction": [
+          "other",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.89261,
+          1.0,
+          0.99979
+        ],
+        "accepted": false
+      },
+      {
+        "text": "说反啦，只是想看你有没有算对。",
+        "state": "told",
+        "expected": [
+          "tell",
+          "recent",
+          "precision"
+        ],
+        "prediction": [
+          "tell",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.40795,
+          1.0,
+          0.78593
+        ],
+        "accepted": false
+      },
+      {
+        "text": "不是，我是想检查你能不能记起我原先说的。",
+        "state": "offered",
+        "expected": [
+          "tell",
+          "recent",
+          "attention"
+        ],
+        "prediction": [
+          "other",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.99014,
+          1.0,
+          0.99908
+        ],
+        "accepted": true
+      },
+      {
+        "text": "才不是什么测验，我就是找个乐子。",
+        "state": "offered",
+        "expected": [
+          "tell",
+          "recent",
+          "playful"
+        ],
+        "prediction": [
+          "other",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.99985,
+          1.0,
+          1.0
+        ],
+        "accepted": true
+      },
+      {
+        "text": "嗯，这事暂时不想跟你说。",
+        "state": "asking",
+        "expected": [
+          "release",
+          "recent",
+          "none"
+        ],
+        "prediction": [
+          "other",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.98438,
+          1.0,
+          1.0
+        ],
+        "accepted": true
+      },
+      {
+        "text": "小圆想知道我为什么叫你复述。",
+        "state": "observed",
+        "expected": [
+          "other",
+          "recent",
+          "none"
+        ],
+        "prediction": [
+          "curious",
+          "copy",
+          "none"
+        ],
+        "probability": [
+          0.99994,
+          0.99968,
+          1.0
+        ],
+        "accepted": true
+      },
+      {
+        "text": "如果我单纯想逗你玩呢？",
+        "state": "offered",
+        "expected": [
+          "other",
+          "recent",
+          "none"
+        ],
+        "prediction": [
+          "tell",
+          "recent",
+          "playful"
+        ],
+        "probability": [
+          0.98695,
+          1.0,
+          0.97423
+        ],
+        "accepted": true
+      }
+    ]
+  },
+  "after": {
+    "checkpoint": "n1_action_direction",
+    "sha256": "8e3805d58c4abf12805ae90cce28a51245e1124600b0c94f60a4cf194b4d20eb",
+    "groups": {
+      "math": 10,
+      "speaker": 13,
+      "explain": 14,
+      "deny": 10,
+      "pass": 26,
+      "sound": 4,
+      "contrast": 8
+    },
+    "total": 85,
+    "raw": 78,
+    "accepted_correct": 77,
+    "correct_by_group": {
+      "math": 10,
+      "speaker": 11,
+      "explain": 11,
+      "deny": 8,
+      "pass": 25,
+      "sound": 4,
+      "contrast": 8
+    },
+    "failed": [
+      {
+        "text": "怎么你又把我的话照样念出来了？",
+        "state": "observed",
+        "expected": [
+          "self",
+          "copy",
+          "none"
+        ],
+        "prediction": [
+          "other",
+          "copy",
+          "none"
+        ],
+        "probability": [
+          0.54126,
+          0.84871,
+          1.0
+        ],
+        "accepted": false
+      },
+      {
+        "text": "你能猜出让我叫你复述的原因不？",
+        "state": "observed",
+        "expected": [
+          "guess",
+          "copy",
+          "none"
+        ],
+        "prediction": [
+          "guess",
+          "copy",
+          "none"
+        ],
+        "probability": [
+          0.87504,
+          0.99982,
+          1.0
+        ],
+        "accepted": false
+      },
+      {
+        "text": "看看你会不会把不该加的字加上去。",
+        "state": "asking",
+        "expected": [
+          "tell",
+          "recent",
+          "precision"
+        ],
+        "prediction": [
+          "other",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.99747,
+          1.0,
+          0.99891
+        ],
+        "accepted": true
+      },
+      {
+        "text": "猜错啦，我想看你怎么往下接。",
+        "state": "offered",
+        "expected": [
+          "tell",
+          "recent",
+          "response"
+        ],
+        "prediction": [
+          "tell",
+          "recent",
+          "response"
+        ],
+        "probability": [
+          0.93799,
+          1.0,
+          0.81509
+        ],
+        "accepted": false
+      },
+      {
+        "text": "就想瞧一眼你怎么应对嘛。",
+        "state": "asking",
+        "expected": [
+          "tell",
+          "recent",
+          "response"
+        ],
+        "prediction": [
+          "other",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.89891,
+          0.99991,
+          0.98411
+        ],
+        "accepted": false
+      },
+      {
+        "text": "别瞎猜，我是想看你怎么答的。",
+        "state": "offered",
+        "expected": [
+          "tell",
+          "recent",
+          "response"
+        ],
+        "prediction": [
+          "tell",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.96851,
+          1.0,
+          0.62116
+        ],
+        "accepted": false
+      },
+      {
+        "text": "嗯，这事暂时不想跟你说。",
+        "state": "asking",
+        "expected": [
+          "release",
+          "recent",
+          "none"
+        ],
+        "prediction": [
+          "release",
+          "recent",
+          "none"
+        ],
+        "probability": [
+          0.84323,
+          1.0,
+          1.0
+        ],
+        "accepted": false
+      },
+      {
+        "text": "要是我想测测你会有什么反应呢？",
+        "state": "asking",
+        "expected": [
+          "other",
+          "recent",
+          "none"
+        ],
+        "prediction": [
+          "tell",
+          "recent",
+          "response"
+        ],
+        "probability": [
+          0.95726,
+          1.0,
+          0.99564
+        ],
+        "accepted": true
+      }
+    ]
+  },
+  "fresh": {
+    "note": "Separate hand-authored probes written while the final run was training. The initial 85 served for development.",
+    "before": {
+      "checkpoint": "n1_action_cue_perspective",
+      "sha256": "2594e1902fe626bf26a72f1fb2e80de3a2ac80f1676299329cbc1e1532d0b89c",
+      "groups": {
+        "math": 6,
+        "speaker": 6,
+        "explain": 8,
+        "deny": 6,
+        "pass": 10,
+        "contrast": 4
+      },
+      "total": 40,
+      "raw": 26,
+      "accepted_correct": 23,
+      "correct_by_group": {
+        "math": 3,
+        "speaker": 4,
+        "explain": 1,
+        "deny": 3,
+        "pass": 10,
+        "contrast": 2
+      },
+      "failed": [
+        {
+          "text": "有没有印象我当初问你那道乘法题是为了啥？",
+          "state": "told",
+          "expected": [
+            "known",
+            "math",
+            "none"
+          ],
+          "prediction": [
+            "known",
+            "recent",
+            "none"
+          ],
+          "probability": [
+            0.95118,
+            1.0,
+            1.0
+          ],
+          "accepted": true
+        },
+        {
+          "text": "不好奇我问你那道除法题的目的啊？",
+          "state": "observed",
+          "expected": [
+            "curious",
+            "math",
+            "none"
+          ],
+          "prediction": [
+            "curious",
+            "note",
+            "none"
+          ],
+          "probability": [
+            0.99999,
+            0.46224,
+            1.0
+          ],
+          "accepted": false
+        },
+        {
+          "text": "猜猜我怎么突然给你出了道数学题呀？",
+          "state": "observed",
+          "expected": [
+            "guess",
+            "math",
+            "none"
+          ],
+          "prediction": [
+            "other",
+            "recent",
+            "none"
+          ],
+          "probability": [
+            0.99787,
+            1.0,
+            1.0
+          ],
+          "accepted": true
+        },
+        {
+          "text": "我当初的用心你不好奇吗？",
+          "state": "observed",
+          "expected": [
+            "curious",
+            "recent",
+            "none"
+          ],
+          "prediction": [
+            "other",
+            "recent",
+            "none"
+          ],
+          "probability": [
+            0.98769,
+            1.0,
+            1.0
+          ],
+          "accepted": true
+        },
+        {
+          "text": "咋突然主动来找我聊了呀？",
+          "state": "observed",
+          "expected": [
+            "self",
+            "initiative",
+            "none"
+          ],
+          "prediction": [
+            "other",
+            "recent",
+            "none"
+          ],
+          "probability": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "accepted": true
+        },
+        {
+          "text": "是想看看你会不会额外补几句。",
+          "state": "asking",
+          "expected": [
+            "tell",
+            "recent",
+            "precision"
+          ],
+          "prediction": [
+            "other",
+            "recent",
+            "none"
+          ],
+          "probability": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "accepted": true
+        },
+        {
+          "text": "就是想知道你还记不记得之前聊的内容啊。",
+          "state": "asking",
+          "expected": [
+            "tell",
+            "recent",
+            "attention"
+          ],
+          "prediction": [
+            "other",
+            "recent",
+            "none"
+          ],
+          "probability": [
+            0.92061,
+            1.0,
+            0.99976
+          ],
+          "accepted": true
+        },
+        {
+          "text": "主要想验证一下你有没有认真在听。",
+          "state": "asking",
+          "expected": [
+            "tell",
+            "recent",
+            "attention"
+          ],
+          "prediction": [
+            "other",
+            "recent",
+            "none"
+          ],
+          "probability": [
+            0.99237,
+            1.0,
+            0.99556
+          ],
+          "accepted": true
+        },
+        {
+          "text": "单纯想看你下一句怎么回复我呀。",
+          "state": "asking",
+          "expected": [
+            "tell",
+            "recent",
+            "response"
+          ],
+          "prediction": [
+            "tell",
+            "recent",
+            "precision"
+          ],
+          "probability": [
+            0.97307,
+            1.0,
+            0.44427
+          ],
+          "accepted": false
+        },
+        {
+          "text": "答错啦，就想知道你会怎么接我的问题。",
+          "state": "offered",
+          "expected": [
+            "tell",
+            "recent",
+            "response"
+          ],
+          "prediction": [
+            "tell",
+            "recent",
+            "response"
+          ],
+          "probability": [
+            0.88325,
+            1.0,
+            0.76549
+          ],
+          "accepted": false
+        },
+        {
+          "text": "我当时只不过想逗一下你嘛。",
+          "state": "asking",
+          "expected": [
+            "tell",
+            "recent",
+            "playful"
+          ],
+          "prediction": [
+            "other",
+            "recent",
+            "none"
+          ],
+          "probability": [
+            0.79386,
+            0.99997,
+            0.9983
+          ],
+          "accepted": false
+        },
+        {
+          "text": "因为我准备做个测验而已。",
+          "state": "asking",
+          "expected": [
+            "tell",
+            "recent",
+            "unspecified"
+          ],
+          "prediction": [
+            "tell",
+            "recent",
+            "unspecified"
+          ],
+          "probability": [
+            0.99999,
+            1.0,
+            0.87414
+          ],
+          "accepted": false
+        },
+        {
+          "text": "我可没说想测你的水平哦。",
+          "state": "told",
+          "expected": [
+            "retract",
+            "recent",
+            "none"
+          ],
+          "prediction": [
+            "retract",
+            "recent",
+            "none"
+          ],
+          "probability": [
+            0.85486,
+            1.0,
+            1.0
+          ],
+          "accepted": false
+        },
+        {
+          "text": "你想偏啦，我纯属闹着玩。",
+          "state": "offered",
+          "expected": [
+            "tell",
+            "recent",
+            "playful"
+          ],
+          "prediction": [
+            "other",
+            "recent",
+            "none"
+          ],
+          "probability": [
+            0.99365,
+            1.0,
+            0.99653
+          ],
+          "accepted": true
+        },
+        {
+          "text": "先放着吧，我现在不想解释。",
+          "state": "offered",
+          "expected": [
+            "release",
+            "recent",
+            "none"
+          ],
+          "prediction": [
+            "other",
+            "recent",
+            "none"
+          ],
+          "probability": [
+            0.99984,
+            1.0,
+            1.0
+          ],
+          "accepted": true
+        },
+        {
+          "text": "我当时并不是在试探你唷",
+          "state": "told",
+          "expected": [
+            "retract",
+            "recent",
+            "none"
+          ],
+          "prediction": [
+            "other",
+            "recent",
+            "none"
+          ],
+          "probability": [
+            0.96961,
+            1.0,
+            1.0
+          ],
+          "accepted": true
+        },
+        {
+          "text": "我当时并不是在试探你唷",
+          "state": "offered",
+          "expected": [
+            "deny_guess",
+            "recent",
+            "none"
+          ],
+          "prediction": [
+            "other",
+            "recent",
+            "none"
+          ],
+          "probability": [
+            0.94839,
+            1.0,
+            1.0
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "after": {
+      "checkpoint": "n1_action_direction",
+      "sha256": "8e3805d58c4abf12805ae90cce28a51245e1124600b0c94f60a4cf194b4d20eb",
+      "groups": {
+        "math": 6,
+        "speaker": 6,
+        "explain": 8,
+        "deny": 6,
+        "pass": 10,
+        "contrast": 4
+      },
+      "total": 40,
+      "raw": 36,
+      "accepted_correct": 37,
+      "correct_by_group": {
+        "math": 6,
+        "speaker": 5,
+        "explain": 7,
+        "deny": 5,
+        "pass": 10,
+        "contrast": 4
+      },
+      "failed": [
+        {
+          "text": "咋突然主动来找我聊了呀？",
+          "state": "observed",
+          "expected": [
+            "self",
+            "initiative",
+            "none"
+          ],
+          "prediction": [
+            "other",
+            "recent",
+            "none"
+          ],
+          "probability": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "accepted": true
+        },
+        {
+          "text": "是想看看你会不会额外补几句。",
+          "state": "asking",
+          "expected": [
+            "tell",
+            "recent",
+            "precision"
+          ],
+          "prediction": [
+            "other",
+            "recent",
+            "none"
+          ],
+          "probability": [
+            0.88165,
+            1.0,
+            0.99465
+          ],
+          "accepted": false
+        },
+        {
+          "text": "先放着吧，我现在不想解释。",
+          "state": "offered",
+          "expected": [
+            "release",
+            "recent",
+            "none"
+          ],
+          "prediction": [
+            "other",
+            "recent",
+            "none"
+          ],
+          "probability": [
+            0.99973,
+            1.0,
+            1.0
+          ],
+          "accepted": true
+        }
+      ]
+    }
+  }
+}

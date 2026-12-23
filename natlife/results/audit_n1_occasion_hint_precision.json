@@ -1,0 +1,535 @@
+{
+  "cases": 16,
+  "passed": {
+    "without": 6,
+    "with": 14
+  },
+  "source": "c7e1a40cd9b4f58e5f6e58575a991c6ded95b2416d79c94b28fd828482166c9a",
+  "details": [
+    {
+      "case": "meal",
+      "events": [
+        "昨天我和晓露在杉木街吃了萝卜面。"
+      ],
+      "question": "我跟谁吃的面？",
+      "expected": "晓露",
+      "without": {
+        "events": [
+          "record",
+          "skip"
+        ],
+        "output": "",
+        "refs": [],
+        "correct": false,
+        "probes": []
+      },
+      "with": {
+        "events": [
+          "record",
+          "answer"
+        ],
+        "output": "那次是晓露。",
+        "refs": [
+          1
+        ],
+        "correct": true,
+        "probes": [
+          "food_family"
+        ]
+      }
+    },
+    {
+      "case": "swap",
+      "events": [
+        "昨天我和小江在杉木街吃了萝卜面。"
+      ],
+      "question": "我跟谁吃的面？",
+      "expected": "小江",
+      "without": {
+        "events": [
+          "record",
+          "skip"
+        ],
+        "output": "",
+        "refs": [],
+        "correct": false,
+        "probes": []
+      },
+      "with": {
+        "events": [
+          "record",
+          "answer"
+        ],
+        "output": "那次是小江。",
+        "refs": [
+          1
+        ],
+        "correct": true,
+        "probes": [
+          "food_family"
+        ]
+      }
+    },
+    {
+      "case": "reordered",
+      "events": [
+        "昨天我和小江在杉木街吃了萝卜面。"
+      ],
+      "question": "面是谁跟我一起吃的？",
+      "expected": "小江",
+      "without": {
+        "events": [
+          "record",
+          "skip"
+        ],
+        "output": "",
+        "refs": [],
+        "correct": false,
+        "probes": []
+      },
+      "with": {
+        "events": [
+          "record",
+          "skip"
+        ],
+        "output": "",
+        "refs": [],
+        "correct": false,
+        "probes": []
+      }
+    },
+    {
+      "case": "specific",
+      "events": [
+        "昨天我和小江在杉木街吃了萝卜面。"
+      ],
+      "question": "我跟谁吃的鸡蛋面？",
+      "expected": null,
+      "without": {
+        "events": [
+          "record",
+          "missing"
+        ],
+        "output": "暂时没想起能对上的记录。还能给我一点线索吗？",
+        "refs": [],
+        "correct": true,
+        "probes": [
+          "food"
+        ]
+      },
+      "with": {
+        "events": [
+          "record",
+          "missing"
+        ],
+        "output": "暂时没想起能对上的记录。还能给我一点线索吗？",
+        "refs": [],
+        "correct": true,
+        "probes": [
+          "food"
+        ]
+      }
+    },
+    {
+      "case": "distinct",
+      "events": [
+        "昨天我和小江在杉木街吃了萝卜面。"
+      ],
+      "question": "跟我吃面包的是谁？",
+      "expected": null,
+      "without": {
+        "events": [
+          "record",
+          "skip"
+        ],
+        "output": "",
+        "refs": [],
+        "correct": false,
+        "probes": []
+      },
+      "with": {
+        "events": [
+          "record",
+          "missing"
+        ],
+        "output": "暂时没想起能对上的记录。还能给我一点线索吗？",
+        "refs": [],
+        "correct": true,
+        "probes": [
+          "food_family"
+        ]
+      }
+    },
+    {
+      "case": "conflict",
+      "events": [
+        "昨天我和小江在杉木街吃了萝卜面。",
+        "今天我跟秋秋在新街吃了炒面。"
+      ],
+      "question": "我跟谁吃的面？",
+      "expected": null,
+      "without": {
+        "events": [
+          "record",
+          "record",
+          "skip"
+        ],
+        "output": "",
+        "refs": [],
+        "correct": false,
+        "probes": []
+      },
+      "with": {
+        "events": [
+          "record",
+          "record",
+          "ambiguous"
+        ],
+        "output": "有几次都对得上。还记得当时的日期或吃的东西吗？",
+        "refs": [],
+        "correct": true,
+        "probes": [
+          "food_family"
+        ]
+      }
+    },
+    {
+      "case": "day",
+      "events": [
+        "昨天我和小江在杉木街吃了萝卜面。",
+        "今天我跟秋秋在新街吃了炒面。"
+      ],
+      "question": "昨天我跟谁吃的面？",
+      "expected": "小江",
+      "without": {
+        "events": [
+          "record",
+          "record",
+          "answer"
+        ],
+        "output": "那次是小江。",
+        "refs": [
+          1
+        ],
+        "correct": true,
+        "probes": [
+          "day"
+        ]
+      },
+      "with": {
+        "events": [
+          "record",
+          "record",
+          "answer"
+        ],
+        "output": "那次是小江。",
+        "refs": [
+          1
+        ],
+        "correct": true,
+        "probes": [
+          "day"
+        ]
+      }
+    },
+    {
+      "case": "alternative",
+      "events": [
+        "昨天我和小江在杉木街吃了萝卜面。",
+        "今天我跟秋秋在新街吃了炒面。"
+      ],
+      "question": "我在新街跟谁吃了面？",
+      "expected": "秋秋",
+      "without": {
+        "events": [
+          "record",
+          "record",
+          "answer"
+        ],
+        "output": "那次是秋秋。",
+        "refs": [
+          2
+        ],
+        "correct": true,
+        "probes": [
+          "place"
+        ]
+      },
+      "with": {
+        "events": [
+          "record",
+          "record",
+          "answer"
+        ],
+        "output": "那次是秋秋。",
+        "refs": [
+          2
+        ],
+        "correct": true,
+        "probes": [
+          "place"
+        ]
+      }
+    },
+    {
+      "case": "song",
+      "events": [
+        "我跟阿峰在湖边听了歌。"
+      ],
+      "question": "我在哪儿听的歌？",
+      "expected": "湖边",
+      "without": {
+        "events": [
+          "record",
+          "skip"
+        ],
+        "output": "",
+        "refs": [],
+        "correct": false,
+        "probes": []
+      },
+      "with": {
+        "events": [
+          "record",
+          "answer"
+        ],
+        "output": "那次是湖边。",
+        "refs": [
+          1
+        ],
+        "correct": true,
+        "probes": [
+          "activity_family"
+        ]
+      }
+    },
+    {
+      "case": "melody",
+      "events": [
+        "我跟阿峰在湖边听了歌。"
+      ],
+      "question": "我在哪里听的音乐？",
+      "expected": "湖边",
+      "without": {
+        "events": [
+          "record",
+          "skip"
+        ],
+        "output": "",
+        "refs": [],
+        "correct": false,
+        "probes": []
+      },
+      "with": {
+        "events": [
+          "record",
+          "answer"
+        ],
+        "output": "那次是湖边。",
+        "refs": [
+          1
+        ],
+        "correct": true,
+        "probes": [
+          "activity_family"
+        ]
+      }
+    },
+    {
+      "case": "companion",
+      "events": [
+        "我跟阿峰在湖边听了歌。"
+      ],
+      "question": "我跟谁听的音乐？",
+      "expected": "阿峰",
+      "without": {
+        "events": [
+          "record",
+          "skip"
+        ],
+        "output": "",
+        "refs": [],
+        "correct": false,
+        "probes": []
+      },
+      "with": {
+        "events": [
+          "record",
+          "skip"
+        ],
+        "output": "",
+        "refs": [],
+        "correct": false,
+        "probes": []
+      }
+    },
+    {
+      "case": "verb",
+      "events": [
+        "我跟阿峰在湖边听了歌。"
+      ],
+      "question": "我在哪儿唱歌？",
+      "expected": null,
+      "without": {
+        "events": [
+          "record",
+          "missing"
+        ],
+        "output": "暂时没想起能对上的记录。还能给我一点线索吗？",
+        "refs": [],
+        "correct": true,
+        "probes": [
+          "activity"
+        ]
+      },
+      "with": {
+        "events": [
+          "record",
+          "missing"
+        ],
+        "output": "暂时没想起能对上的记录。还能给我一点线索吗？",
+        "refs": [],
+        "correct": true,
+        "probes": [
+          "activity_family"
+        ]
+      }
+    },
+    {
+      "case": "latte",
+      "events": [
+        "昨天我在安静街喝了拿铁。"
+      ],
+      "question": "我在哪里喝的咖啡啊",
+      "expected": "安静街",
+      "without": {
+        "events": [
+          "record",
+          "missing"
+        ],
+        "output": "暂时没想起能对上的记录。还能给我一点线索吗？",
+        "refs": [],
+        "correct": false,
+        "probes": [
+          "food"
+        ]
+      },
+      "with": {
+        "events": [
+          "record",
+          "answer"
+        ],
+        "output": "那次是安静街。",
+        "refs": [
+          1
+        ],
+        "correct": true,
+        "probes": [
+          "activity_family"
+        ]
+      }
+    },
+    {
+      "case": "coffee",
+      "events": [
+        "昨天我在安静街喝了拿铁。"
+      ],
+      "question": "我在哪喝了拿铁？",
+      "expected": "安静街",
+      "without": {
+        "events": [
+          "record",
+          "answer"
+        ],
+        "output": "那次是安静街。",
+        "refs": [
+          1
+        ],
+        "correct": true,
+        "probes": [
+          "activity"
+        ]
+      },
+      "with": {
+        "events": [
+          "record",
+          "answer"
+        ],
+        "output": "那次是安静街。",
+        "refs": [
+          1
+        ],
+        "correct": true,
+        "probes": [
+          "activity"
+        ]
+      }
+    },
+    {
+      "case": "drink",
+      "events": [
+        "昨天我在安静街喝了拿铁。"
+      ],
+      "question": "我在哪喝了奶茶？",
+      "expected": null,
+      "without": {
+        "events": [
+          "record",
+          "missing"
+        ],
+        "output": "暂时没想起能对上的记录。还能给我一点线索吗？",
+        "refs": [],
+        "correct": true,
+        "probes": [
+          "food"
+        ]
+      },
+      "with": {
+        "events": [
+          "record",
+          "missing"
+        ],
+        "output": "暂时没想起能对上的记录。还能给我一点线索吗？",
+        "refs": [],
+        "correct": true,
+        "probes": [
+          "activity_family"
+        ]
+      }
+    },
+    {
+      "case": "book",
+      "events": [
+        "我在云端书店看了书。"
+      ],
+      "question": "我在哪里读书？",
+      "expected": "云端书店",
+      "without": {
+        "events": [
+          "record",
+          "missing"
+        ],
+        "output": "暂时没想起能对上的记录。还能给我一点线索吗？",
+        "refs": [],
+        "correct": false,
+        "probes": [
+          "activity"
+        ]
+      },
+      "with": {
+        "events": [
+          "record",
+          "answer"
+        ],
+        "output": "那次是云端书店。",
+        "refs": [
+          1
+        ],
+        "correct": true,
+        "probes": [
+          "activity_family"
+        ]
+      }
+    }
+  ]
+}

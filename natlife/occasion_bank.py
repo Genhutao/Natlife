@@ -33,6 +33,8 @@ class Cell:
     factors: torch.Tensor
     witnesses: tuple
     old: tuple = ()
+    # Only an inferred address. It cannot be decoded or consolidated as an observation.
+    concept: int = 0
 
     @property
     def key(self):
@@ -52,8 +54,20 @@ class Event:
     impact: float
     reliability: float
 
+    @property
+    def indexed(self):
+        if not any(c.concept for c in self.cells):
+            return self.cells
+        from .occasion_hint_index import direction
+
+        return (
+            *self.cells,
+            *(direction(c.concept, c.witnesses, c.old) for c in self.cells if c.concept),
+        )
+
     def get(self, name):
-        return next((z for z in self.cells if z.field == name), None)
+        cells = self.cells if name in FIELDS else self.indexed
+        return next((z for z in cells if z.field == name), None)
 
     def values(self):
         return frozenset(z.address for z in self.cells)
@@ -86,7 +100,7 @@ class Diary:
 
             table = {}
             for i, row in enumerate(self.rows):
-                for cell in row.cells:
+                for cell in row.indexed:
                     table.setdefault(cell.address, []).append(i)
             object.__setattr__(
                 self, "postings", MappingProxyType({k: tuple(v) for k, v in table.items()})
@@ -163,6 +177,9 @@ def probe(net, prior, lists, read, *, budget=12, mode="adaptive", batch=6):
         final = "budget"
     chosen = tuple(seen)[vote.row] if final == "answer" else None
     exact = tuple(i for i, (s, q) in seen.items() if q > 0.75 and bool(s.gt(0.85).all()))
+    if final == "answer" and any(k in ("food_family", "activity_family") for k in order):
+        if any(q <= 0.75 and bool(s.gt(0.85).all()) for s, q in seen.values()):
+            final = "unverified"
     return final, chosen, tuple(opened), tuple(sizes), first.get(chosen, 0), exact, vote.certainty
 
 
@@ -172,6 +189,7 @@ class OccasionBank(nn.Module):
         self.reader = reader
         self.basis = basis
         self.identity = None
+        self.hint = None
         self.control = control
         self.quick = quick
         self.imprint = imprint
@@ -181,11 +199,15 @@ class OccasionBank(nn.Module):
         self.capacity = capacity
 
     @classmethod
-    def load(cls, reader_name=None, capacity=192):
+    def load(cls, reader_name=None, capacity=192, *, hint_name=None):
         from .occasion_aspect import ASPECT, AspectReader
         from .spoken_probe import codebook
 
-        cls_reader = AspectReader if reader_name == ASPECT else OccasionReader
+        cls_reader = (
+            AspectReader
+            if reader_name in (ASPECT, "n1_occasion_binding", "n1_occasion_clauses")
+            else OccasionReader
+        )
         reader = cls_reader.load(reader_name) if reader_name else cls_reader.load()
         from .concept_trace import _identity
 
@@ -199,6 +221,10 @@ class OccasionBank(nn.Module):
             Durability.load(),
             capacity,
         ).eval()
+        if hint_name:
+            from .occasion_hint import HintReader
+
+            model.hint = HintReader.load(hint_name)
         model.identity = (_identity(basis), tokenizer)
         return model
 
@@ -208,7 +234,16 @@ class OccasionBank(nn.Module):
             raise ValueError("unrepresentable payload")
         key = self.basis.cue(value)
         buf = torch.cat((key[None], code.view(HORIZON, WIDTH)))
-        return Cell(field, nn.Parameter(buf, requires_grad=False), (turn,))
+        return self.annotate(Cell(field, nn.Parameter(buf, requires_grad=False), (turn,)), value)
+
+    def annotate(self, cell, value=None):
+        if self.hint is None or cell.field not in ("food", "activity"):
+            return cell
+        from .occasion_hint_index import classify
+
+        return replace(
+            cell, concept=classify(self.hint, cell.field, self.decode(cell) if value is None else value)
+        )
 
     def decode(self, cell):
         logits = F.normalize(cell.factors[1:], dim=-1) @ self.basis.symbols.T
@@ -425,7 +460,7 @@ class OccasionBank(nn.Module):
 
         def read(i):
             row = rows[i]
-            vals = {k.field: k for k in row.cells}
+            vals = {k.field: k for k in row.indexed}
             sim = torch.tensor(
                 [
                     0.0

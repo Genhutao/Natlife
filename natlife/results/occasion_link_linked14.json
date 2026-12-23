@@ -1,0 +1,1825 @@
+{
+  "seed": 3472510,
+  "source": "9e5097d889a54545825364c3040556639bc62eff830e6ff36631d42eeba7f68c",
+  "scope": "Public regression plus generated name/weather contrasts. Seen counts normalized inputs for episode readers and pivot with ledgers, not all auxiliary tasks. Structural score uses the literal reader without conversational focus or categories. All probes are development diagnostics.",
+  "models": {
+    "occasions": "8023310ccde9a2666d6fdc596e2497807d0cba439e02eff3f961a68b561e39f3",
+    "occasion_clause": "6cbfa56fc374dadef0f91c7af537ccc10d0d807ac7b3aebfcd9a5b1a7b4208ee",
+    "occasion_hint": "b0717a9b915ce00cd6e298a1dca2822e4580a820a1d6edc7dd2d3c0cad23f11a",
+    "pivot": "e98f5d868025ef6441e297c5d0bcc942d2a00b6efedc1d6532d15a6efcbcb06d"
+  },
+  "concept": {
+    "n": 16,
+    "counts": {
+      "without": 7,
+      "with": 16
+    },
+    "records": [
+      {
+        "case": "meal",
+        "question": "我跟谁吃的面？",
+        "expected": "晓露",
+        "without": {
+          "events": [
+            "record",
+            "skip"
+          ],
+          "output": "",
+          "refs": [],
+          "correct": false,
+          "probes": []
+        },
+        "with": {
+          "events": [
+            "record",
+            "answer"
+          ],
+          "output": "那次是晓露。",
+          "refs": [
+            1
+          ],
+          "correct": true,
+          "probes": [
+            "food_family"
+          ]
+        }
+      },
+      {
+        "case": "swap",
+        "question": "我跟谁吃的面？",
+        "expected": "小江",
+        "without": {
+          "events": [
+            "record",
+            "skip"
+          ],
+          "output": "",
+          "refs": [],
+          "correct": false,
+          "probes": []
+        },
+        "with": {
+          "events": [
+            "record",
+            "answer"
+          ],
+          "output": "那次是小江。",
+          "refs": [
+            1
+          ],
+          "correct": true,
+          "probes": [
+            "food_family"
+          ]
+        }
+      },
+      {
+        "case": "reordered",
+        "question": "面是谁跟我一起吃的？",
+        "expected": "小江",
+        "without": {
+          "events": [
+            "record",
+            "skip"
+          ],
+          "output": "",
+          "refs": [],
+          "correct": false,
+          "probes": []
+        },
+        "with": {
+          "events": [
+            "record",
+            "answer"
+          ],
+          "output": "那次是小江。",
+          "refs": [
+            1
+          ],
+          "correct": true,
+          "probes": [
+            "food_family"
+          ]
+        }
+      },
+      {
+        "case": "specific",
+        "question": "我跟谁吃的鸡蛋面？",
+        "expected": null,
+        "without": {
+          "events": [
+            "record",
+            "missing"
+          ],
+          "output": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "refs": [],
+          "correct": true,
+          "probes": [
+            "food"
+          ]
+        },
+        "with": {
+          "events": [
+            "record",
+            "missing"
+          ],
+          "output": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "refs": [],
+          "correct": true,
+          "probes": [
+            "food"
+          ]
+        }
+      },
+      {
+        "case": "distinct",
+        "question": "跟我吃面包的是谁？",
+        "expected": null,
+        "without": {
+          "events": [
+            "record",
+            "missing"
+          ],
+          "output": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "refs": [],
+          "correct": true,
+          "probes": [
+            "food"
+          ]
+        },
+        "with": {
+          "events": [
+            "record",
+            "missing"
+          ],
+          "output": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "refs": [],
+          "correct": true,
+          "probes": [
+            "food_family"
+          ]
+        }
+      },
+      {
+        "case": "conflict",
+        "question": "我跟谁吃的面？",
+        "expected": null,
+        "without": {
+          "events": [
+            "record",
+            "record",
+            "skip"
+          ],
+          "output": "",
+          "refs": [],
+          "correct": false,
+          "probes": []
+        },
+        "with": {
+          "events": [
+            "record",
+            "record",
+            "ambiguous"
+          ],
+          "output": "有几次都对得上。还记得当时的日期或吃的东西吗？",
+          "refs": [],
+          "correct": true,
+          "probes": [
+            "food_family"
+          ]
+        }
+      },
+      {
+        "case": "day",
+        "question": "昨天我跟谁吃的面？",
+        "expected": "小江",
+        "without": {
+          "events": [
+            "record",
+            "record",
+            "answer"
+          ],
+          "output": "那次是小江。",
+          "refs": [
+            1
+          ],
+          "correct": true,
+          "probes": [
+            "day"
+          ]
+        },
+        "with": {
+          "events": [
+            "record",
+            "record",
+            "answer"
+          ],
+          "output": "那次是小江。",
+          "refs": [
+            1
+          ],
+          "correct": true,
+          "probes": [
+            "day"
+          ]
+        }
+      },
+      {
+        "case": "alternative",
+        "question": "我在新街跟谁吃了面？",
+        "expected": "秋秋",
+        "without": {
+          "events": [
+            "record",
+            "record",
+            "answer"
+          ],
+          "output": "那次是秋秋。",
+          "refs": [
+            2
+          ],
+          "correct": true,
+          "probes": [
+            "place"
+          ]
+        },
+        "with": {
+          "events": [
+            "record",
+            "record",
+            "answer"
+          ],
+          "output": "那次是秋秋。",
+          "refs": [
+            2
+          ],
+          "correct": true,
+          "probes": [
+            "place"
+          ]
+        }
+      },
+      {
+        "case": "song",
+        "question": "我在哪儿听的歌？",
+        "expected": "湖边",
+        "without": {
+          "events": [
+            "record",
+            "skip"
+          ],
+          "output": "",
+          "refs": [],
+          "correct": false,
+          "probes": []
+        },
+        "with": {
+          "events": [
+            "record",
+            "answer"
+          ],
+          "output": "那次是湖边。",
+          "refs": [
+            1
+          ],
+          "correct": true,
+          "probes": [
+            "activity_family"
+          ]
+        }
+      },
+      {
+        "case": "melody",
+        "question": "我在哪里听的音乐？",
+        "expected": "湖边",
+        "without": {
+          "events": [
+            "record",
+            "missing"
+          ],
+          "output": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "refs": [],
+          "correct": false,
+          "probes": [
+            "activity"
+          ]
+        },
+        "with": {
+          "events": [
+            "record",
+            "answer"
+          ],
+          "output": "那次是湖边。",
+          "refs": [
+            1
+          ],
+          "correct": true,
+          "probes": [
+            "activity_family"
+          ]
+        }
+      },
+      {
+        "case": "companion",
+        "question": "我跟谁听的音乐？",
+        "expected": "阿峰",
+        "without": {
+          "events": [
+            "record",
+            "skip"
+          ],
+          "output": "",
+          "refs": [],
+          "correct": false,
+          "probes": []
+        },
+        "with": {
+          "events": [
+            "record",
+            "answer"
+          ],
+          "output": "那次是阿峰。",
+          "refs": [
+            1
+          ],
+          "correct": true,
+          "probes": [
+            "activity_family"
+          ]
+        }
+      },
+      {
+        "case": "verb",
+        "question": "我在哪儿唱歌？",
+        "expected": null,
+        "without": {
+          "events": [
+            "record",
+            "missing"
+          ],
+          "output": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "refs": [],
+          "correct": true,
+          "probes": [
+            "activity"
+          ]
+        },
+        "with": {
+          "events": [
+            "record",
+            "missing"
+          ],
+          "output": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "refs": [],
+          "correct": true,
+          "probes": [
+            "activity_family"
+          ]
+        }
+      },
+      {
+        "case": "latte",
+        "question": "我在哪里喝的咖啡啊",
+        "expected": "安静街",
+        "without": {
+          "events": [
+            "record",
+            "missing"
+          ],
+          "output": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "refs": [],
+          "correct": false,
+          "probes": [
+            "food"
+          ]
+        },
+        "with": {
+          "events": [
+            "record",
+            "answer"
+          ],
+          "output": "那次是安静街。",
+          "refs": [
+            1
+          ],
+          "correct": true,
+          "probes": [
+            "activity_family"
+          ]
+        }
+      },
+      {
+        "case": "coffee",
+        "question": "我在哪喝了拿铁？",
+        "expected": "安静街",
+        "without": {
+          "events": [
+            "record",
+            "answer"
+          ],
+          "output": "那次是安静街。",
+          "refs": [
+            1
+          ],
+          "correct": true,
+          "probes": [
+            "activity"
+          ]
+        },
+        "with": {
+          "events": [
+            "record",
+            "answer"
+          ],
+          "output": "那次是安静街。",
+          "refs": [
+            1
+          ],
+          "correct": true,
+          "probes": [
+            "activity"
+          ]
+        }
+      },
+      {
+        "case": "drink",
+        "question": "我在哪喝了奶茶？",
+        "expected": null,
+        "without": {
+          "events": [
+            "record",
+            "missing"
+          ],
+          "output": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "refs": [],
+          "correct": true,
+          "probes": [
+            "food"
+          ]
+        },
+        "with": {
+          "events": [
+            "record",
+            "missing"
+          ],
+          "output": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "refs": [],
+          "correct": true,
+          "probes": [
+            "activity_family"
+          ]
+        }
+      },
+      {
+        "case": "book",
+        "question": "我在哪里读书？",
+        "expected": "云端书店",
+        "without": {
+          "events": [
+            "record",
+            "missing"
+          ],
+          "output": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "refs": [],
+          "correct": false,
+          "probes": [
+            "activity"
+          ]
+        },
+        "with": {
+          "events": [
+            "record",
+            "answer"
+          ],
+          "output": "那次是云端书店。",
+          "refs": [
+            1
+          ],
+          "correct": true,
+          "probes": [
+            "activity_family"
+          ]
+        }
+      }
+    ]
+  },
+  "names": {
+    "previous": {
+      "n": 48,
+      "counts": {
+        "write": 31,
+        "query": 21,
+        "recall": 30,
+        "both": 21,
+        "seen": 0
+      },
+      "records": [
+        {
+          "story": "昨天我跟冷月在小南门吃了炒年糕。",
+          "ask": "跟冷月在小南门那一次，我吃了啥来着？",
+          "answer": "那次是炒年糕。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟冷月在白鹭洲吃了馄饨。",
+          "ask": "跟冷月在白鹭洲那一次，我吃了啥来着？",
+          "answer": "那次是馄饨。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟冷月在听潮桥吃了红薯面。",
+          "ask": "跟冷月在听潮桥那一次，我吃了啥来着？",
+          "answer": "那次是红薯面。",
+          "write": false,
+          "query": false,
+          "recall": true,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟冷月在古琴台吃了炒年糕。",
+          "ask": "跟冷月在古琴台那一次，我吃了啥来着？",
+          "answer": "那次是炒年糕。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天我跟小雪在白鹭洲吃了烤肉。",
+          "ask": "跟小雪在白鹭洲那一次，我吃了啥来着？",
+          "answer": "那次是烤肉。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟小雪在小南门吃了南瓜粥。",
+          "ask": "跟小雪在小南门那一次，我吃了啥来着？",
+          "answer": "那次是南瓜粥。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟小雪在古琴台吃了炒年糕。",
+          "ask": "跟小雪在古琴台那一次，我吃了啥来着？",
+          "answer": "那次是炒年糕。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟小雪在樱桃巷吃了馄饨。",
+          "ask": "跟小雪在樱桃巷那一次，我吃了啥来着？",
+          "answer": "那次是馄饨。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天我跟晴儿在古琴台吃了南瓜粥。",
+          "ask": "跟晴儿在古琴台那一次，我吃了啥来着？",
+          "answer": "那次是南瓜粥。",
+          "write": true,
+          "query": false,
+          "recall": true,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟晴儿在日光岩吃了南瓜粥。",
+          "ask": "跟晴儿在日光岩那一次，我吃了啥来着？",
+          "answer": "",
+          "write": false,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟晴儿在小南门吃了烤肉。",
+          "ask": "跟晴儿在小南门那一次，我吃了啥来着？",
+          "answer": "那次是烤肉。",
+          "write": false,
+          "query": false,
+          "recall": true,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟晴儿在听潮桥吃了南瓜粥。",
+          "ask": "跟晴儿在听潮桥那一次，我吃了啥来着？",
+          "answer": "",
+          "write": false,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天我跟沐风在樱桃巷吃了香菇饭。",
+          "ask": "跟沐风在樱桃巷那一次，我吃了啥来着？",
+          "answer": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "write": true,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟沐风在听潮桥吃了馄饨。",
+          "ask": "跟沐风在听潮桥那一次，我吃了啥来着？",
+          "answer": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "write": false,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟沐风在小南门吃了烤肉。",
+          "ask": "跟沐风在小南门那一次，我吃了啥来着？",
+          "answer": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "write": true,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟沐风在日光岩吃了红薯面。",
+          "ask": "跟沐风在日光岩那一次，我吃了啥来着？",
+          "answer": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "write": false,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天我跟朝云在日光岩吃了香菇饭。",
+          "ask": "跟朝云在日光岩那一次，我吃了啥来着？",
+          "answer": "那次是香菇饭。",
+          "write": true,
+          "query": false,
+          "recall": true,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟朝云在小南门吃了馄饨。",
+          "ask": "跟朝云在小南门那一次，我吃了啥来着？",
+          "answer": "那次是馄饨。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟朝云在听潮桥吃了南瓜粥。",
+          "ask": "跟朝云在听潮桥那一次，我吃了啥来着？",
+          "answer": "那次是南瓜粥。",
+          "write": false,
+          "query": false,
+          "recall": true,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟朝云在白鹭洲吃了香菇饭。",
+          "ask": "跟朝云在白鹭洲那一次，我吃了啥来着？",
+          "answer": "那次是香菇饭。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天我跟晚晴在小南门吃了烤肉。",
+          "ask": "跟晚晴在小南门那一次，我吃了啥来着？",
+          "answer": "那次是烤肉。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟晚晴在听潮桥吃了香菇饭。",
+          "ask": "跟晚晴在听潮桥那一次，我吃了啥来着？",
+          "answer": "那次是香菇饭。",
+          "write": false,
+          "query": false,
+          "recall": true,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟晚晴在日光岩吃了馄饨。",
+          "ask": "跟晚晴在日光岩那一次，我吃了啥来着？",
+          "answer": "",
+          "write": false,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟晚晴在樱桃巷吃了香菇饭。",
+          "ask": "跟晚晴在樱桃巷那一次，我吃了啥来着？",
+          "answer": "那次是香菇饭。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天我跟霜霜在白鹭洲吃了馄饨。",
+          "ask": "跟霜霜在白鹭洲那一次，我吃了啥来着？",
+          "answer": "",
+          "write": false,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟霜霜在小南门吃了炒年糕。",
+          "ask": "跟霜霜在小南门那一次，我吃了啥来着？",
+          "answer": "那次是炒年糕。",
+          "write": true,
+          "query": false,
+          "recall": true,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟霜霜在小南门吃了南瓜粥。",
+          "ask": "跟霜霜在小南门那一次，我吃了啥来着？",
+          "answer": "那次是南瓜粥。",
+          "write": true,
+          "query": false,
+          "recall": true,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟霜霜在樱桃巷吃了南瓜粥。",
+          "ask": "跟霜霜在樱桃巷那一次，我吃了啥来着？",
+          "answer": "那次是南瓜粥。",
+          "write": true,
+          "query": false,
+          "recall": true,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天我跟夏雨在樱桃巷吃了馄饨。",
+          "ask": "跟夏雨在樱桃巷那一次，我吃了啥来着？",
+          "answer": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "write": true,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟夏雨在古琴台吃了馄饨。",
+          "ask": "跟夏雨在古琴台那一次，我吃了啥来着？",
+          "answer": "",
+          "write": true,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟夏雨在听潮桥吃了红薯面。",
+          "ask": "跟夏雨在听潮桥那一次，我吃了啥来着？",
+          "answer": "",
+          "write": false,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟夏雨在樱桃巷吃了炒年糕。",
+          "ask": "跟夏雨在樱桃巷那一次，我吃了啥来着？",
+          "answer": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "write": true,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天我跟冬梅在古琴台吃了烤肉。",
+          "ask": "跟冬梅在古琴台那一次，我吃了啥来着？",
+          "answer": "那次是烤肉。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟冬梅在白鹭洲吃了香菇饭。",
+          "ask": "跟冬梅在白鹭洲那一次，我吃了啥来着？",
+          "answer": "那次是香菇饭。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟冬梅在小南门吃了馄饨。",
+          "ask": "跟冬梅在小南门那一次，我吃了啥来着？",
+          "answer": "那次是馄饨。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟冬梅在白鹭洲吃了红薯面。",
+          "ask": "跟冬梅在白鹭洲那一次，我吃了啥来着？",
+          "answer": "那次是红薯面。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天我跟白露在小南门吃了南瓜粥。",
+          "ask": "跟白露在小南门那一次，我吃了啥来着？",
+          "answer": "那次是南瓜粥。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟白露在樱桃巷吃了馄饨。",
+          "ask": "跟白露在樱桃巷那一次，我吃了啥来着？",
+          "answer": "那次是馄饨。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟白露在白鹭洲吃了香菇饭。",
+          "ask": "跟白露在白鹭洲那一次，我吃了啥来着？",
+          "answer": "那次是香菇饭。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟白露在古琴台吃了烤肉。",
+          "ask": "跟白露在古琴台那一次，我吃了啥来着？",
+          "answer": "那次是烤肉。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天我跟阿晨在日光岩吃了炒年糕。",
+          "ask": "跟阿晨在日光岩那一次，我吃了啥来着？",
+          "answer": "",
+          "write": false,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟阿晨在樱桃巷吃了炒年糕。",
+          "ask": "跟阿晨在樱桃巷那一次，我吃了啥来着？",
+          "answer": "那次是炒年糕。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟阿晨在白鹭洲吃了炒年糕。",
+          "ask": "跟阿晨在白鹭洲那一次，我吃了啥来着？",
+          "answer": "那次是炒年糕。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟阿晨在日光岩吃了馄饨。",
+          "ask": "跟阿晨在日光岩那一次，我吃了啥来着？",
+          "answer": "",
+          "write": false,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天我跟晓雾在听潮桥吃了红薯面。",
+          "ask": "跟晓雾在听潮桥那一次，我吃了啥来着？",
+          "answer": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "write": false,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟晓雾在日光岩吃了南瓜粥。",
+          "ask": "跟晓雾在日光岩那一次，我吃了啥来着？",
+          "answer": "",
+          "write": false,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟晓雾在日光岩吃了馄饨。",
+          "ask": "跟晓雾在日光岩那一次，我吃了啥来着？",
+          "answer": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "write": false,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟晓雾在听潮桥吃了红薯面。",
+          "ask": "跟晓雾在听潮桥那一次，我吃了啥来着？",
+          "answer": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "write": false,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        }
+      ]
+    },
+    "candidate": {
+      "n": 48,
+      "counts": {
+        "write": 46,
+        "query": 38,
+        "recall": 36,
+        "both": 36,
+        "seen": 0
+      },
+      "records": [
+        {
+          "story": "昨天我跟冷月在小南门吃了炒年糕。",
+          "ask": "跟冷月在小南门那一次，我吃了啥来着？",
+          "answer": "那次是炒年糕。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟冷月在白鹭洲吃了馄饨。",
+          "ask": "跟冷月在白鹭洲那一次，我吃了啥来着？",
+          "answer": "那次是馄饨。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟冷月在听潮桥吃了红薯面。",
+          "ask": "跟冷月在听潮桥那一次，我吃了啥来着？",
+          "answer": "",
+          "write": false,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟冷月在古琴台吃了炒年糕。",
+          "ask": "跟冷月在古琴台那一次，我吃了啥来着？",
+          "answer": "那次是炒年糕。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天我跟小雪在白鹭洲吃了烤肉。",
+          "ask": "跟小雪在白鹭洲那一次，我吃了啥来着？",
+          "answer": "那次是烤肉。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟小雪在小南门吃了南瓜粥。",
+          "ask": "跟小雪在小南门那一次，我吃了啥来着？",
+          "answer": "那次是南瓜粥。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟小雪在古琴台吃了炒年糕。",
+          "ask": "跟小雪在古琴台那一次，我吃了啥来着？",
+          "answer": "那次是炒年糕。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟小雪在樱桃巷吃了馄饨。",
+          "ask": "跟小雪在樱桃巷那一次，我吃了啥来着？",
+          "answer": "那次是馄饨。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天我跟晴儿在古琴台吃了南瓜粥。",
+          "ask": "跟晴儿在古琴台那一次，我吃了啥来着？",
+          "answer": "那次是南瓜粥。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟晴儿在日光岩吃了南瓜粥。",
+          "ask": "跟晴儿在日光岩那一次，我吃了啥来着？",
+          "answer": "那次是南瓜粥。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟晴儿在小南门吃了烤肉。",
+          "ask": "跟晴儿在小南门那一次，我吃了啥来着？",
+          "answer": "那次是烤肉。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟晴儿在听潮桥吃了南瓜粥。",
+          "ask": "跟晴儿在听潮桥那一次，我吃了啥来着？",
+          "answer": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "write": true,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天我跟沐风在樱桃巷吃了香菇饭。",
+          "ask": "跟沐风在樱桃巷那一次，我吃了啥来着？",
+          "answer": "那次是香菇饭。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟沐风在听潮桥吃了馄饨。",
+          "ask": "跟沐风在听潮桥那一次，我吃了啥来着？",
+          "answer": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "write": true,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟沐风在小南门吃了烤肉。",
+          "ask": "跟沐风在小南门那一次，我吃了啥来着？",
+          "answer": "那次是烤肉。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟沐风在日光岩吃了红薯面。",
+          "ask": "跟沐风在日光岩那一次，我吃了啥来着？",
+          "answer": "那次是红薯面。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天我跟朝云在日光岩吃了香菇饭。",
+          "ask": "跟朝云在日光岩那一次，我吃了啥来着？",
+          "answer": "那次是香菇饭。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟朝云在小南门吃了馄饨。",
+          "ask": "跟朝云在小南门那一次，我吃了啥来着？",
+          "answer": "那次是馄饨。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟朝云在听潮桥吃了南瓜粥。",
+          "ask": "跟朝云在听潮桥那一次，我吃了啥来着？",
+          "answer": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "write": true,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟朝云在白鹭洲吃了香菇饭。",
+          "ask": "跟朝云在白鹭洲那一次，我吃了啥来着？",
+          "answer": "那次是香菇饭。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天我跟晚晴在小南门吃了烤肉。",
+          "ask": "跟晚晴在小南门那一次，我吃了啥来着？",
+          "answer": "那次是烤肉。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟晚晴在听潮桥吃了香菇饭。",
+          "ask": "跟晚晴在听潮桥那一次，我吃了啥来着？",
+          "answer": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "write": true,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟晚晴在日光岩吃了馄饨。",
+          "ask": "跟晚晴在日光岩那一次，我吃了啥来着？",
+          "answer": "那次是馄饨。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟晚晴在樱桃巷吃了香菇饭。",
+          "ask": "跟晚晴在樱桃巷那一次，我吃了啥来着？",
+          "answer": "那次是香菇饭。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天我跟霜霜在白鹭洲吃了馄饨。",
+          "ask": "跟霜霜在白鹭洲那一次，我吃了啥来着？",
+          "answer": "那次是馄饨。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟霜霜在小南门吃了炒年糕。",
+          "ask": "跟霜霜在小南门那一次，我吃了啥来着？",
+          "answer": "那次是炒年糕。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟霜霜在小南门吃了南瓜粥。",
+          "ask": "跟霜霜在小南门那一次，我吃了啥来着？",
+          "answer": "那次是南瓜粥。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟霜霜在樱桃巷吃了南瓜粥。",
+          "ask": "跟霜霜在樱桃巷那一次，我吃了啥来着？",
+          "answer": "那次是南瓜粥。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天我跟夏雨在樱桃巷吃了馄饨。",
+          "ask": "跟夏雨在樱桃巷那一次，我吃了啥来着？",
+          "answer": "那次是馄饨。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟夏雨在古琴台吃了馄饨。",
+          "ask": "跟夏雨在古琴台那一次，我吃了啥来着？",
+          "answer": "那次是馄饨。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟夏雨在听潮桥吃了红薯面。",
+          "ask": "跟夏雨在听潮桥那一次，我吃了啥来着？",
+          "answer": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "write": true,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟夏雨在樱桃巷吃了炒年糕。",
+          "ask": "跟夏雨在樱桃巷那一次，我吃了啥来着？",
+          "answer": "那次是炒年糕。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天我跟冬梅在古琴台吃了烤肉。",
+          "ask": "跟冬梅在古琴台那一次，我吃了啥来着？",
+          "answer": "那次是烤肉。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟冬梅在白鹭洲吃了香菇饭。",
+          "ask": "跟冬梅在白鹭洲那一次，我吃了啥来着？",
+          "answer": "那次是香菇饭。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟冬梅在小南门吃了馄饨。",
+          "ask": "跟冬梅在小南门那一次，我吃了啥来着？",
+          "answer": "那次是馄饨。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟冬梅在白鹭洲吃了红薯面。",
+          "ask": "跟冬梅在白鹭洲那一次，我吃了啥来着？",
+          "answer": "那次是红薯面。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天我跟白露在小南门吃了南瓜粥。",
+          "ask": "跟白露在小南门那一次，我吃了啥来着？",
+          "answer": "那次是南瓜粥。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟白露在樱桃巷吃了馄饨。",
+          "ask": "跟白露在樱桃巷那一次，我吃了啥来着？",
+          "answer": "那次是馄饨。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟白露在白鹭洲吃了香菇饭。",
+          "ask": "跟白露在白鹭洲那一次，我吃了啥来着？",
+          "answer": "那次是香菇饭。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟白露在古琴台吃了烤肉。",
+          "ask": "跟白露在古琴台那一次，我吃了啥来着？",
+          "answer": "那次是烤肉。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天我跟阿晨在日光岩吃了炒年糕。",
+          "ask": "跟阿晨在日光岩那一次，我吃了啥来着？",
+          "answer": "",
+          "write": true,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟阿晨在樱桃巷吃了炒年糕。",
+          "ask": "跟阿晨在樱桃巷那一次，我吃了啥来着？",
+          "answer": "那次是炒年糕。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟阿晨在白鹭洲吃了炒年糕。",
+          "ask": "跟阿晨在白鹭洲那一次，我吃了啥来着？",
+          "answer": "那次是炒年糕。",
+          "write": true,
+          "query": true,
+          "recall": true,
+          "both": true,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟阿晨在日光岩吃了馄饨。",
+          "ask": "跟阿晨在日光岩那一次，我吃了啥来着？",
+          "answer": "",
+          "write": true,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天我跟晓雾在听潮桥吃了红薯面。",
+          "ask": "跟晓雾在听潮桥那一次，我吃了啥来着？",
+          "answer": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "write": true,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天下着雨，我跟晓雾在日光岩吃了南瓜粥。",
+          "ask": "跟晓雾在日光岩那一次，我吃了啥来着？",
+          "answer": "",
+          "write": true,
+          "query": true,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天下雪，我跟晓雾在日光岩吃了馄饨。",
+          "ask": "跟晓雾在日光岩那一次，我吃了啥来着？",
+          "answer": "",
+          "write": false,
+          "query": true,
+          "recall": false,
+          "both": false,
+          "seen": false
+        },
+        {
+          "story": "昨天晴天，我跟晓雾在听潮桥吃了红薯面。",
+          "ask": "跟晓雾在听潮桥那一次，我吃了啥来着？",
+          "answer": "暂时没想起能对上的记录。还能给我一点线索吗？",
+          "write": true,
+          "query": false,
+          "recall": false,
+          "both": false,
+          "seen": false
+        }
+      ]
+    }
+  },
+  "structural": {
+    "previous": {
+      "total": {
+        "questions": 71,
+        "answers": 25,
+        "answer_requested": 35,
+        "false_answer": 3,
+        "correct_answer": 22,
+        "correct_status": 49,
+        "strict": 48,
+        "origin_exact": 21,
+        "needed": 42,
+        "cited": 25,
+        "overlap": 22,
+        "second": 23,
+        "second_strict": 13,
+        "after_unclear": 4,
+        "correct_ambiguity": 20,
+        "ambiguity": 27,
+        "probes": 78,
+        "visits": 102,
+        "found_after_change": 0,
+        "scenarios": 48,
+        "all_strict": 27,
+        "mean_ms": 5.3962,
+        "p95_ms": 10.238
+      },
+      "family": {
+        "delayed_recollection": {
+          "n": 2,
+          "strict": 2
+        },
+        "shared_classroom": {
+          "n": 4,
+          "strict": 4
+        },
+        "shared_nickname": {
+          "n": 2,
+          "strict": 2
+        },
+        "nearby_scenes": {
+          "n": 2,
+          "strict": 2
+        },
+        "weather_after_aside": {
+          "n": 2,
+          "strict": 0
+        },
+        "period_by_date": {
+          "n": 4,
+          "strict": 2
+        },
+        "revised_order": {
+          "n": 2,
+          "strict": 1
+        },
+        "weather_by_activity": {
+          "n": 4,
+          "strict": 4
+        },
+        "two_snacks": {
+          "n": 1,
+          "strict": 0
+        },
+        "similar_names": {
+          "n": 2,
+          "strict": 1
+        },
+        "two_dates": {
+          "n": 1,
+          "strict": 0
+        },
+        "corrected_location": {
+          "n": 2,
+          "strict": 0
+        },
+        "similar_errands": {
+          "n": 2,
+          "strict": 2
+        },
+        "two_partners": {
+          "n": 1,
+          "strict": 1
+        },
+        "unspoken_feeling": {
+          "n": 1,
+          "strict": 1
+        },
+        "unrealized_date": {
+          "n": 1,
+          "strict": 0
+        },
+        "conditional_weather": {
+          "n": 1,
+          "strict": 1
+        },
+        "another_diner": {
+          "n": 1,
+          "strict": 0
+        },
+        "added_reaction": {
+          "n": 2,
+          "strict": 0
+        },
+        "successive_visits": {
+          "n": 4,
+          "strict": 4
+        },
+        "unspecified_hour": {
+          "n": 1,
+          "strict": 1
+        },
+        "third_visit_unknown": {
+          "n": 2,
+          "strict": 2
+        },
+        "same_venue": {
+          "n": 4,
+          "strict": 2
+        },
+        "meal_time": {
+          "n": 4,
+          "strict": 4
+        },
+        "repeat_outing": {
+          "n": 4,
+          "strict": 2
+        },
+        "plan_and_visit": {
+          "n": 2,
+          "strict": 2
+        },
+        "other_speaker": {
+          "n": 1,
+          "strict": 1
+        },
+        "shifted_reference": {
+          "n": 2,
+          "strict": 1
+        },
+        "two_stops": {
+          "n": 1,
+          "strict": 1
+        },
+        "added_companion": {
+          "n": 2,
+          "strict": 0
+        },
+        "unspecified_visit": {
+          "n": 1,
+          "strict": 1
+        },
+        "unconfirmed_invitation": {
+          "n": 1,
+          "strict": 1
+        },
+        "reported_afterwards": {
+          "n": 2,
+          "strict": 1
+        },
+        "two_stage_narrowing": {
+          "n": 3,
+          "strict": 2
+        }
+      }
+    },
+    "candidate": {
+      "total": {
+        "questions": 71,
+        "answers": 23,
+        "answer_requested": 35,
+        "false_answer": 2,
+        "correct_answer": 21,
+        "correct_status": 49,
+        "strict": 48,
+        "origin_exact": 20,
+        "needed": 42,
+        "cited": 24,
+        "overlap": 22,
+        "second": 23,
+        "second_strict": 13,
+        "after_unclear": 4,
+        "correct_ambiguity": 20,
+        "ambiguity": 27,
+        "probes": 82,
+        "visits": 105,
+        "found_after_change": 0,
+        "scenarios": 48,
+        "all_strict": 27,
+        "mean_ms": 5.023,
+        "p95_ms": 9.505
+      },
+      "family": {
+        "delayed_recollection": {
+          "n": 2,
+          "strict": 2
+        },
+        "shared_classroom": {
+          "n": 4,
+          "strict": 4
+        },
+        "shared_nickname": {
+          "n": 2,
+          "strict": 0
+        },
+        "nearby_scenes": {
+          "n": 2,
+          "strict": 2
+        },
+        "weather_after_aside": {
+          "n": 2,
+          "strict": 0
+        },
+        "period_by_date": {
+          "n": 4,
+          "strict": 2
+        },
+        "revised_order": {
+          "n": 2,
+          "strict": 1
+        },
+        "weather_by_activity": {
+          "n": 4,
+          "strict": 4
+        },
+        "two_snacks": {
+          "n": 1,
+          "strict": 0
+        },
+        "similar_names": {
+          "n": 2,
+          "strict": 1
+        },
+        "two_dates": {
+          "n": 1,
+          "strict": 0
+        },
+        "corrected_location": {
+          "n": 2,
+          "strict": 0
+        },
+        "similar_errands": {
+          "n": 2,
+          "strict": 2
+        },
+        "two_partners": {
+          "n": 1,
+          "strict": 1
+        },
+        "unspoken_feeling": {
+          "n": 1,
+          "strict": 1
+        },
+        "unrealized_date": {
+          "n": 1,
+          "strict": 1
+        },
+        "conditional_weather": {
+          "n": 1,
+          "strict": 1
+        },
+        "another_diner": {
+          "n": 1,
+          "strict": 0
+        },
+        "added_reaction": {
+          "n": 2,
+          "strict": 0
+        },
+        "successive_visits": {
+          "n": 4,
+          "strict": 4
+        },
+        "unspecified_hour": {
+          "n": 1,
+          "strict": 1
+        },
+        "third_visit_unknown": {
+          "n": 2,
+          "strict": 2
+        },
+        "same_venue": {
+          "n": 4,
+          "strict": 2
+        },
+        "meal_time": {
+          "n": 4,
+          "strict": 4
+        },
+        "repeat_outing": {
+          "n": 4,
+          "strict": 2
+        },
+        "plan_and_visit": {
+          "n": 2,
+          "strict": 2
+        },
+        "other_speaker": {
+          "n": 1,
+          "strict": 1
+        },
+        "shifted_reference": {
+          "n": 2,
+          "strict": 1
+        },
+        "two_stops": {
+          "n": 1,
+          "strict": 1
+        },
+        "added_companion": {
+          "n": 2,
+          "strict": 1
+        },
+        "unspecified_visit": {
+          "n": 1,
+          "strict": 1
+        },
+        "unconfirmed_invitation": {
+          "n": 1,
+          "strict": 1
+        },
+        "reported_afterwards": {
+          "n": 2,
+          "strict": 1
+        },
+        "two_stage_narrowing": {
+          "n": 3,
+          "strict": 2
+        }
+      }
+    }
+  },
+  "structural_overlap": 0
+}
