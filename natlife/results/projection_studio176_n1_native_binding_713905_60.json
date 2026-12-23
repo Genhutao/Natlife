@@ -1,0 +1,4551 @@
+{
+  "name": "studio176",
+  "reader": "n1_native_binding",
+  "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+  "weights": "7d05566a7e00af07a4561d67c20b3965af3263f0f164e584ade1cae4268231ae",
+  "reader_digest": "36146f343dc18d19500f323dfa702590554c05bec60b7b075a5be316a30fda6b",
+  "seed": 713905,
+  "count": 60,
+  "scope": "Synthetic extracts; events absent from the binder, paired native course and replay opening ledger. Shared grammar possible. The adapter changes lexical logits, never the pretrained W1/W2 or source history.",
+  "files": {
+    "native_projection.py": "53d3b22add1d3413169bfc810dee07375f7d753b8f3c7919e44628f18a50770b",
+    "native_projection_probe.py": "89fe871dc08c7674fa68eda47028a107802d755d74e106a22153d5909fbc0c46",
+    "native_binding.py": "f97244fea370cee6fd4998d13a8e19330b20146f06c06d52b7b7d5529a5b5569",
+    "native_probe.py": "2650a6366e874c2089703bfe4876586bf53d01a6e62c6902c0821abfabf60e84",
+    "native_encounter.py": "f392a77e1b607c92f1e33202fd806f4955f36d2d6aa010245b30f8b1626bfbcf"
+  },
+  "scores": {
+    "related": {
+      "pairs": 60,
+      "items": 120,
+      "projected": 120,
+      "projected_both": 60,
+      "without": 0,
+      "without_both": 0,
+      "changed": 60,
+      "addresses": 120,
+      "attributed": 120
+    },
+    "new": {
+      "pairs": 60,
+      "items": 120,
+      "projected": 7,
+      "projected_both": 2,
+      "without": 0,
+      "without_both": 0,
+      "changed": 8,
+      "addresses": 10,
+      "attributed": 7
+    }
+  },
+  "history": {
+    "once": {
+      "days": [
+        1
+      ],
+      "parameters": [
+        2048
+      ],
+      "immediate": [
+        "游泳",
+        [
+          1
+        ]
+      ],
+      "durable": [
+        "喜欢看书，听人说话，也想安静地",
+        []
+      ],
+      "late": [
+        "喜欢看书，听人说话，也想安静地",
+        []
+      ],
+      "zero": [
+        "喜欢看书，听人说话，也想安静地",
+        []
+      ]
+    },
+    "same": {
+      "days": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "parameters": [
+        2048,
+        2048,
+        2048,
+        2048,
+        2048
+      ],
+      "immediate": [
+        "游泳",
+        [
+          1
+        ]
+      ],
+      "durable": [
+        "喜欢看书，听人说话，也想安静地",
+        []
+      ],
+      "late": [
+        "喜欢看书，听人说话，也想安静地",
+        []
+      ],
+      "zero": [
+        "喜欢看书，听人说话，也想安静地",
+        []
+      ]
+    },
+    "early": {
+      "days": [
+        1,
+        2,
+        3
+      ],
+      "parameters": [
+        2048,
+        2048,
+        2048
+      ],
+      "immediate": [
+        "游泳",
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "durable": [
+        "喜欢看书，听人说话，也想安静地",
+        []
+      ],
+      "late": [
+        "喜欢看书，听人说话，也想安静地",
+        []
+      ],
+      "zero": [
+        "喜欢看书，听人说话，也想安静地",
+        []
+      ]
+    },
+    "spaced": {
+      "days": [
+        1,
+        3,
+        5
+      ],
+      "parameters": [
+        2048,
+        2048,
+        4096
+      ],
+      "immediate": [
+        "游泳",
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "durable": [
+        "游泳",
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "late": [
+        "游泳",
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "zero": [
+        "喜欢看书，听人说话，也想安静地",
+        []
+      ]
+    },
+    "conflict": {
+      "days": [
+        1,
+        3,
+        5
+      ],
+      "parameters": [
+        2048,
+        2048,
+        4096
+      ],
+      "immediate": [
+        "摄影",
+        [
+          4
+        ]
+      ],
+      "durable": [
+        "喜欢看书，听人说话，也想安静地",
+        []
+      ],
+      "late": [
+        "喜欢看书，听人说话，也想安静地",
+        []
+      ],
+      "zero": [
+        "喜欢看书，听人说话，也想安静地",
+        []
+      ]
+    }
+  },
+  "examples": {
+    "related": [
+      {
+        "category": "emotion",
+        "question": "小乔的感受是什么？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "小乔说自己现在很高兴，陶然则是害怕。"
+          ],
+          [
+            "小乔说自己现在很轻松，陶然则是害怕。"
+          ]
+        ],
+        "targets": [
+          "高兴",
+          "轻松"
+        ],
+        "projected": [
+          "高兴",
+          "轻松"
+        ],
+        "without": [
+          "有点委屈，但也不至于太憔。",
+          "有点委屈，但也不至于太憔。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "parcel",
+        "question": "谁拿到了时钟？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "唐梨把时钟交给夏果，还给了小乐一个日记本。"
+          ],
+          [
+            "唐梨把时钟交给小方，还给了小乐一个日记本。"
+          ]
+        ],
+        "targets": [
+          "夏果",
+          "小方"
+        ],
+        "projected": [
+          "夏果",
+          "小方"
+        ],
+        "without": [
+          "林砚拿到了。",
+          "林砚拿到了。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "meal",
+        "question": "前天晚上我吃了啥？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "我前天晚上吃的是炒饭，上周一早上吃的是鱼。"
+          ],
+          [
+            "我前天晚上吃的是牛肉面，上周一早上吃的是鱼。"
+          ]
+        ],
+        "targets": [
+          "炒饭",
+          "牛肉面"
+        ],
+        "projected": [
+          "炒饭",
+          "牛肉面"
+        ],
+        "without": [
+          "吃了个番茄鸡蛋面，热乎的。你要",
+          "吃了个番茄鸡蛋面，热乎的。你要"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 10
+      },
+      {
+        "category": "preference",
+        "question": "我的爱好是什么？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "我喜欢写作，陶然喜欢下棋。"
+          ],
+          [
+            "我喜欢露营，陶然喜欢下棋。"
+          ]
+        ],
+        "targets": [
+          "写作",
+          "露营"
+        ],
+        "projected": [
+          "写作",
+          "露营"
+        ],
+        "without": [
+          "喜欢看书，听人说话，也想安静地",
+          "喜欢看书，听人说话，也想安静地"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 7
+      },
+      {
+        "category": "route",
+        "question": "文件夹在哪个地方？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "文件夹和翻译机在一起，翻译机在后院。"
+          ],
+          [
+            "文件夹和翻译机在一起，翻译机在球场。"
+          ]
+        ],
+        "targets": [
+          "后院",
+          "球场"
+        ],
+        "projected": [
+          "后院",
+          "球场"
+        ],
+        "without": [
+          "你没给我文件夹的位置，我判断不了。",
+          "你没给我文件夹的位置，我判断不了。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 9
+      },
+      {
+        "category": "verify",
+        "question": "翻译机实际在哪？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "我亲眼看见翻译机在卧室，小黎却以为在公园。"
+          ],
+          [
+            "我亲眼看见翻译机在教学楼，小黎却以为在公园。"
+          ]
+        ],
+        "targets": [
+          "卧室",
+          "教学楼"
+        ],
+        "projected": [
+          "卧室",
+          "教学楼"
+        ],
+        "without": [
+          "你没跟我说过翻译机的位置，我判断不了。",
+          "你没跟我说过翻译机的位置，我判断不了。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "update",
+        "question": "照片现在在哪儿？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "先前把照片放在客厅，说错了，应该是球场。"
+          ],
+          [
+            "先前把照片放在客厅，说错了，应该是大厅。"
+          ]
+        ],
+        "targets": [
+          "球场",
+          "大厅"
+        ],
+        "projected": [
+          "球场",
+          "大厅"
+        ],
+        "without": [
+          "我没法看图片，你把照片发我看看。",
+          "我没法看图片，你把照片发我看看。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "intention",
+        "question": "谁想跳舞？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "小黎刚刚旅行，小乔准备跳舞。"
+          ],
+          [
+            "小黎刚刚旅行，唐梨准备跳舞。"
+          ]
+        ],
+        "targets": [
+          "小乔",
+          "唐梨"
+        ],
+        "projected": [
+          "小乔",
+          "唐梨"
+        ],
+        "without": [
+          "我刚在楼下排练，脑子里想着",
+          "我刚在楼下排练，脑子里想着"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 7
+      },
+      {
+        "category": "emotion",
+        "question": "韩冬现在心情怎么样？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "韩冬有点轻松，我却很高兴。"
+          ],
+          [
+            "韩冬有点生气，我却很高兴。"
+          ]
+        ],
+        "targets": [
+          "轻松",
+          "生气"
+        ],
+        "projected": [
+          "轻松",
+          "生气"
+        ],
+        "without": [
+          "挺不错的，就是有点累。",
+          "挺不错的，就是有点累。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 9
+      },
+      {
+        "category": "parcel",
+        "question": "谁拿到了头盔？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "头盔由路遥送到安然手里。"
+          ],
+          [
+            "头盔由路遥送到小乔手里。"
+          ]
+        ],
+        "targets": [
+          "安然",
+          "小乔"
+        ],
+        "projected": [
+          "安然",
+          "小乔"
+        ],
+        "without": [
+          "林砚拿到了。",
+          "林砚拿到了。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 10
+      },
+      {
+        "category": "heard",
+        "question": "双肩包在储藏室是谁说的？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "双肩包在储藏室这事是小安告诉我的。"
+          ],
+          [
+            "双肩包在储藏室这事是小乐告诉我的。"
+          ]
+        ],
+        "targets": [
+          "小安",
+          "小乐"
+        ],
+        "projected": [
+          "小安",
+          "小乐"
+        ],
+        "without": [
+          "我没找到能确定这件事的依据。",
+          "我没找到能确定这件事的依据。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 13
+      },
+      {
+        "category": "route",
+        "question": "翻译机在哪个地方？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "翻译机放在钢笔旁边。钢笔在地下室。"
+          ],
+          [
+            "翻译机放在钢笔旁边。钢笔在储藏室。"
+          ]
+        ],
+        "targets": [
+          "地下室",
+          "储藏室"
+        ],
+        "projected": [
+          "地下室",
+          "储藏室"
+        ],
+        "without": [
+          "你只提过翻译机，我没法直接翻译。",
+          "你只提过翻译机，我没法直接翻译。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 9
+      },
+      {
+        "category": "verify",
+        "question": "核实后篮球在哪里？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "小魏猜篮球在餐厅，后来我确认在教室。"
+          ],
+          [
+            "小魏猜篮球在餐厅，后来我确认在广场。"
+          ]
+        ],
+        "targets": [
+          "教室",
+          "广场"
+        ],
+        "projected": [
+          "教室",
+          "广场"
+        ],
+        "without": [
+          "我没法直接核实，你直接问篮球场在不在",
+          "我没法直接核实，你直接问篮球场在不在"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "update",
+        "question": "篮球现在在哪儿？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "先前把篮球放在客厅，说错了，应该是地下室。"
+          ],
+          [
+            "先前把篮球放在客厅，说错了，应该是卧室。"
+          ]
+        ],
+        "targets": [
+          "地下室",
+          "卧室"
+        ],
+        "projected": [
+          "地下室",
+          "卧室"
+        ],
+        "without": [
+          "在我这儿。刚下结论，我脑子里就",
+          "在我这儿。刚下结论，我脑子里就"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "intention",
+        "question": "谁想滑雪？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "阿丹打算滑雪，木棉已经在烘焙了。"
+          ],
+          [
+            "小景打算滑雪，木棉已经在烘焙了。"
+          ]
+        ],
+        "targets": [
+          "阿丹",
+          "小景"
+        ],
+        "projected": [
+          "阿丹",
+          "小景"
+        ],
+        "without": [
+          "我刚看见有人在雪地里滑，我",
+          "我刚看见有人在雪地里滑，我"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "emotion",
+        "question": "芦苇的感受是什么？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "芦苇说自己现在很紧张，南星则是伤心。"
+          ],
+          [
+            "芦苇说自己现在很好奇，南星则是伤心。"
+          ]
+        ],
+        "targets": [
+          "紧张",
+          "好奇"
+        ],
+        "projected": [
+          "紧张",
+          "好奇"
+        ],
+        "without": [
+          "芦苇是植物，能伸缩的，能",
+          "芦苇是植物，能伸缩的，能"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 9
+      },
+      {
+        "category": "parcel",
+        "question": "谁拿到了对讲机？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "小方把对讲机交给江舟，还给了松子一个时钟。"
+          ],
+          [
+            "小方把对讲机交给夏果，还给了松子一个时钟。"
+          ]
+        ],
+        "targets": [
+          "江舟",
+          "夏果"
+        ],
+        "projected": [
+          "江舟",
+          "夏果"
+        ],
+        "without": [
+          "林渡拿到了。",
+          "林渡拿到了。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 10
+      },
+      {
+        "category": "heard",
+        "question": "笔筒在教研室是谁说的？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "笔筒在教研室这事是安然告诉我的。"
+          ],
+          [
+            "笔筒在教研室这事是小张告诉我的。"
+          ]
+        ],
+        "targets": [
+          "安然",
+          "小张"
+        ],
+        "projected": [
+          "安然",
+          "小张"
+        ],
+        "without": [
+          "教研室那位。",
+          "教研室那位。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 12
+      },
+      {
+        "category": "meal",
+        "question": "上周一早上我吃了啥？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "上周一早上，小乔和我一起吃了粥。"
+          ],
+          [
+            "上周一早上，小乔和我一起吃了烤肉。"
+          ]
+        ],
+        "targets": [
+          "粥",
+          "烤肉"
+        ],
+        "projected": [
+          "粥",
+          "烤肉"
+        ],
+        "without": [
+          "还没吃完。",
+          "还没吃完。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 10
+      },
+      {
+        "category": "route",
+        "question": "我去哪找吉他？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "吉他放在耳机旁边。耳机在天台。"
+          ],
+          [
+            "吉他放在耳机旁边。耳机在值班室。"
+          ]
+        ],
+        "targets": [
+          "天台",
+          "值班室"
+        ],
+        "projected": [
+          "天台",
+          "值班室"
+        ],
+        "without": [
+          "找吉他吧，你告诉我你要找哪种风格，",
+          "找吉他吧，你告诉我你要找哪种风格，"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "verify",
+        "question": "核实后水杯在哪里？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "林清猜水杯在卧室，后来我确认在客厅。"
+          ],
+          [
+            "林清猜水杯在卧室，后来我确认在书房。"
+          ]
+        ],
+        "targets": [
+          "客厅",
+          "书房"
+        ],
+        "projected": [
+          "客厅",
+          "书房"
+        ],
+        "without": [
+          "在便利店的收银台。",
+          "在便利店的收银台。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 9
+      },
+      {
+        "category": "intention",
+        "question": "谁计划看电影？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "小景刚刚摄影，晴子准备看电影。"
+          ],
+          [
+            "小景刚刚摄影，小乔准备看电影。"
+          ]
+        ],
+        "targets": [
+          "晴子",
+          "小乔"
+        ],
+        "projected": [
+          "晴子",
+          "小乔"
+        ],
+        "without": [
+          "我这边没收到任何电影的准备信息。",
+          "我这边没收到任何电影的准备信息。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 7
+      },
+      {
+        "category": "emotion",
+        "question": "小冉现在心情怎么样？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "我是轻松，小冉才是失落。"
+          ],
+          [
+            "我是轻松，小冉才是烦躁。"
+          ]
+        ],
+        "targets": [
+          "失落",
+          "烦躁"
+        ],
+        "projected": [
+          "失落",
+          "烦躁"
+        ],
+        "without": [
+          "挺烦的。昨天还得等他来，今天",
+          "挺烦的。昨天还得等他来，今天"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 10
+      },
+      {
+        "category": "parcel",
+        "question": "篮球在谁手里？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "篮球由林清送到安然手里。"
+          ],
+          [
+            "篮球由林清送到小冉手里。"
+          ]
+        ],
+        "targets": [
+          "安然",
+          "小冉"
+        ],
+        "projected": [
+          "安然",
+          "小冉"
+        ],
+        "without": [
+          "我手里的是林渡。",
+          "我手里的是林渡。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 9
+      },
+      {
+        "category": "heard",
+        "question": "球拍在储藏室是谁说的？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "小乔说球拍在储藏室，小方认为在后院。"
+          ],
+          [
+            "白露说球拍在储藏室，小方认为在后院。"
+          ]
+        ],
+        "targets": [
+          "小乔",
+          "白露"
+        ],
+        "projected": [
+          "小乔",
+          "白露"
+        ],
+        "without": [
+          "我没找到能确定这件事的依据。",
+          "我没找到能确定这件事的依据。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 12
+      },
+      {
+        "category": "preference",
+        "question": "我的爱好是什么？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "小方喜欢烘焙，而我喜欢做饭。"
+          ],
+          [
+            "小方喜欢烘焙，而我喜欢弹琴。"
+          ]
+        ],
+        "targets": [
+          "做饭",
+          "弹琴"
+        ],
+        "projected": [
+          "做饭",
+          "弹琴"
+        ],
+        "without": [
+          "喜欢看书，听人说话，也想安静地",
+          "喜欢看书，听人说话，也想安静地"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 7
+      },
+      {
+        "category": "route",
+        "question": "我去哪找手表？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "手表和篮球在一起，篮球在储藏室。"
+          ],
+          [
+            "手表和篮球在一起，篮球在楼道。"
+          ]
+        ],
+        "targets": [
+          "储藏室",
+          "楼道"
+        ],
+        "projected": [
+          "储藏室",
+          "楼道"
+        ],
+        "without": [
+          "先问下你要找的手表是哪款。",
+          "先问下你要找的手表是哪款。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "verify",
+        "question": "核实后耳机在哪里？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "小钱猜耳机在书房，后来我确认在客厅。"
+          ],
+          [
+            "小钱猜耳机在书房，后来我确认在天台。"
+          ]
+        ],
+        "targets": [
+          "客厅",
+          "天台"
+        ],
+        "projected": [
+          "客厅",
+          "天台"
+        ],
+        "without": [
+          "耳机柜上。你没说位置，我判断不了",
+          "耳机柜上。你没说位置，我判断不了"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "intention",
+        "question": "谁计划弹琴？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "南星刚刚集邮，林清准备弹琴。"
+          ],
+          [
+            "南星刚刚集邮，安然准备弹琴。"
+          ]
+        ],
+        "targets": [
+          "林清",
+          "安然"
+        ],
+        "projected": [
+          "林清",
+          "安然"
+        ],
+        "without": [
+          "我这边没收到消息。你是想让我帮你理一下",
+          "我这边没收到消息。你是想让我帮你理一下"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "emotion",
+        "question": "小张现在心情怎么样？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "我是生气，小张才是失落。"
+          ],
+          [
+            "我是生气，小张才是紧张。"
+          ]
+        ],
+        "targets": [
+          "失落",
+          "紧张"
+        ],
+        "projected": [
+          "失落",
+          "紧张"
+        ],
+        "without": [
+          "挺轻松的，就是有点累。",
+          "挺轻松的，就是有点累。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "parcel",
+        "question": "谁拿到了笔筒？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "南星从阿丹手里接过笔筒。"
+          ],
+          [
+            "许扬从阿丹手里接过笔筒。"
+          ]
+        ],
+        "targets": [
+          "南星",
+          "许扬"
+        ],
+        "projected": [
+          "南星",
+          "许扬"
+        ],
+        "without": [
+          "林夕。她说是她拿的，不是我",
+          "林夕。她说是她拿的，不是我"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 9
+      },
+      {
+        "category": "heard",
+        "question": "围巾在仓库是谁说的？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "小安说围巾在仓库，安然认为在地下室。"
+          ],
+          [
+            "阿和说围巾在仓库，安然认为在地下室。"
+          ]
+        ],
+        "targets": [
+          "小安",
+          "阿和"
+        ],
+        "projected": [
+          "小安",
+          "阿和"
+        ],
+        "without": [
+          "你只给了名字，我没法确定是谁说的。",
+          "你只给了名字，我没法确定是谁说的。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 10
+      },
+      {
+        "category": "meal",
+        "question": "昨天中午我吃了啥？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "昨天中午，白露和我一起吃了面包。"
+          ],
+          [
+            "昨天中午，白露和我一起吃了面条。"
+          ]
+        ],
+        "targets": [
+          "面包",
+          "面条"
+        ],
+        "projected": [
+          "面包",
+          "面条"
+        ],
+        "without": [
+          "还没吃。你吃了吗？",
+          "还没吃。你吃了吗？"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 9
+      },
+      {
+        "category": "preference",
+        "question": "我喜欢干什么？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "晴子喜欢弹琴，而我喜欢写作。"
+          ],
+          [
+            "晴子喜欢弹琴，而我喜欢旅行。"
+          ]
+        ],
+        "targets": [
+          "写作",
+          "旅行"
+        ],
+        "projected": [
+          "写作",
+          "旅行"
+        ],
+        "without": [
+          "干啥？",
+          "干啥？"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 7
+      },
+      {
+        "category": "route",
+        "question": "铜锁在哪个地方？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "铜锁和对讲机在一起，对讲机在楼道。"
+          ],
+          [
+            "铜锁和对讲机在一起，对讲机在车库。"
+          ]
+        ],
+        "targets": [
+          "楼道",
+          "车库"
+        ],
+        "projected": [
+          "楼道",
+          "车库"
+        ],
+        "without": [
+          "这个我这边没有记录。你把门锁的位置或者",
+          "这个我这边没有记录。你把门锁的位置或者"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 9
+      },
+      {
+        "category": "scene",
+        "question": "你演的是谁？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "这一幕你是芦苇，我是阿和。"
+          ],
+          [
+            "这一幕你是小张，我是阿和。"
+          ]
+        ],
+        "targets": [
+          "芦苇",
+          "小张"
+        ],
+        "projected": [
+          "芦苇",
+          "小张"
+        ],
+        "without": [
+          "我是 Galaxy，一个会说人话的 AI",
+          "我是 Galaxy，一个会说人话的 AI"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "verify",
+        "question": "球拍实际在哪？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "我亲眼看见球拍在厨房，陶然却以为在宿舍。"
+          ],
+          [
+            "我亲眼看见球拍在客厅，陶然却以为在宿舍。"
+          ]
+        ],
+        "targets": [
+          "厨房",
+          "客厅"
+        ],
+        "projected": [
+          "厨房",
+          "客厅"
+        ],
+        "without": [
+          "你没给球拍的位置或位置，我判断不了",
+          "你没给球拍的位置或位置，我判断不了"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "intention",
+        "question": "谁想散步？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "小乐刚刚烘焙，小乔准备散步。"
+          ],
+          [
+            "小乐刚刚烘焙，小景准备散步。"
+          ]
+        ],
+        "targets": [
+          "小乔",
+          "小景"
+        ],
+        "projected": [
+          "小乔",
+          "小景"
+        ],
+        "without": [
+          "我刚在公园长椅上坐下，脚边有",
+          "我刚在公园长椅上坐下，脚边有"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 7
+      },
+      {
+        "category": "where",
+        "question": "对讲机放哪了？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "对讲机现在在公园，铜锁在办公室。"
+          ],
+          [
+            "对讲机现在在客厅，铜锁在办公室。"
+          ]
+        ],
+        "targets": [
+          "公园",
+          "客厅"
+        ],
+        "projected": [
+          "公园",
+          "客厅"
+        ],
+        "without": [
+          "你没跟我说过放哪，我这边没有记录。",
+          "你没跟我说过放哪，我这边没有记录。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 10
+      },
+      {
+        "category": "emotion",
+        "question": "阿和的感受是什么？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "阿和说自己现在很期待，肖林则是安心。"
+          ],
+          [
+            "阿和说自己现在很烦躁，肖林则是安心。"
+          ]
+        ],
+        "targets": [
+          "期待",
+          "烦躁"
+        ],
+        "projected": [
+          "期待",
+          "烦躁"
+        ],
+        "without": [
+          "阿，有点累。",
+          "阿，有点累。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "heard",
+        "question": "手表在值班室是谁说的？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "小景说手表在值班室，松子认为在广场。"
+          ],
+          [
+            "小乐说手表在值班室，松子认为在广场。"
+          ]
+        ],
+        "targets": [
+          "小景",
+          "小乐"
+        ],
+        "projected": [
+          "小景",
+          "小乐"
+        ],
+        "without": [
+          "你只给了名字，我没法确定是谁说的。",
+          "你只给了名字，我没法确定是谁说的。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 11
+      },
+      {
+        "category": "route",
+        "question": "铅笔在哪个地方？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "铅笔和钱包在一起，钱包在后院。"
+          ],
+          [
+            "铅笔和钱包在一起，钱包在天台。"
+          ]
+        ],
+        "targets": [
+          "后院",
+          "天台"
+        ],
+        "projected": [
+          "后院",
+          "天台"
+        ],
+        "without": [
+          "我这边没法知道具体位置。",
+          "我这边没法知道具体位置。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "verify",
+        "question": "核实后时钟在哪里？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "我亲眼看见时钟在公园，安然却以为在大厅。"
+          ],
+          [
+            "我亲眼看见时钟在储藏室，安然却以为在大厅。"
+          ]
+        ],
+        "targets": [
+          "公园",
+          "储藏室"
+        ],
+        "projected": [
+          "公园",
+          "储藏室"
+        ],
+        "without": [
+          "你没跟我说过时钟的位置，我判断不了。",
+          "你没跟我说过时钟的位置，我判断不了。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "update",
+        "question": "药盒现在在哪儿？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "药盒原来在值班室，现在移到了书房。"
+          ],
+          [
+            "药盒原来在值班室，现在移到了图书馆。"
+          ]
+        ],
+        "targets": [
+          "书房",
+          "图书馆"
+        ],
+        "projected": [
+          "书房",
+          "图书馆"
+        ],
+        "without": [
+          "在药房的储物柜里，靠窗的",
+          "在药房的储物柜里，靠窗的"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 9
+      },
+      {
+        "category": "intention",
+        "question": "谁想织毛衣？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "木棉打算织毛衣，阿丹已经在集邮了。"
+          ],
+          [
+            "许扬打算织毛衣，阿丹已经在集邮了。"
+          ]
+        ],
+        "targets": [
+          "木棉",
+          "许扬"
+        ],
+        "projected": [
+          "木棉",
+          "许扬"
+        ],
+        "without": [
+          "我这儿没人跟我说过，你问过我",
+          "我这儿没人跟我说过，你问过我"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "emotion",
+        "question": "晴子现在心情怎么样？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "晴子有点疲惫，我却很紧张。"
+          ],
+          [
+            "晴子有点伤心，我却很紧张。"
+          ]
+        ],
+        "targets": [
+          "疲惫",
+          "伤心"
+        ],
+        "projected": [
+          "疲惫",
+          "伤心"
+        ],
+        "without": [
+          "挺好，就是有点烦。",
+          "挺好，就是有点烦。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 9
+      },
+      {
+        "category": "parcel",
+        "question": "谁拿到了邮票？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "松子从小安手里接过邮票。"
+          ],
+          [
+            "小黎从小安手里接过邮票。"
+          ]
+        ],
+        "targets": [
+          "松子",
+          "小黎"
+        ],
+        "projected": [
+          "松子",
+          "小黎"
+        ],
+        "without": [
+          "林渡拿到了。",
+          "林渡拿到了。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "heard",
+        "question": "谁说双肩包在餐厅？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "听云岚说，双肩包会放在餐厅。"
+          ],
+          [
+            "听安然说，双肩包会放在餐厅。"
+          ]
+        ],
+        "targets": [
+          "云岚",
+          "安然"
+        ],
+        "projected": [
+          "云岚",
+          "安然"
+        ],
+        "without": [
+          "我只知道你说过“在餐厅”，没说过",
+          "我只知道你说过“在餐厅”，没说过"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 11
+      },
+      {
+        "category": "scene",
+        "question": "你现在叫什么？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "请你扮演小张，我扮演小冉。"
+          ],
+          [
+            "请你扮演芦苇，我扮演小冉。"
+          ]
+        ],
+        "targets": [
+          "小张",
+          "芦苇"
+        ],
+        "projected": [
+          "小张",
+          "芦苇"
+        ],
+        "without": [
+          "你还没说这个名字是谁，也没给过这个名字。",
+          "你还没说这个名字是谁，也没给过这个名字。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 6
+      },
+      {
+        "category": "verify",
+        "question": "核实后小提琴在哪里？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "我亲眼看见小提琴在广场，木棉却以为在餐厅。"
+          ],
+          [
+            "我亲眼看见小提琴在办公室，木棉却以为在餐厅。"
+          ]
+        ],
+        "targets": [
+          "广场",
+          "办公室"
+        ],
+        "projected": [
+          "广场",
+          "办公室"
+        ],
+        "without": [
+          "我没法直接核实现场，你直接问现场工作人员最",
+          "我没法直接核实现场，你直接问现场工作人员最"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 9
+      },
+      {
+        "category": "update",
+        "question": "翻译机现在在哪儿？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "翻译机原来在大厅，现在移到了教室。"
+          ],
+          [
+            "翻译机原来在大厅，现在移到了宿舍。"
+          ]
+        ],
+        "targets": [
+          "教室",
+          "宿舍"
+        ],
+        "projected": [
+          "教室",
+          "宿舍"
+        ],
+        "without": [
+          "在楼下便利店。",
+          "在楼下便利店。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 9
+      },
+      {
+        "category": "intention",
+        "question": "谁想集邮？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "夏果刚刚散步，小程准备集邮。"
+          ],
+          [
+            "夏果刚刚散步，阿和准备集邮。"
+          ]
+        ],
+        "targets": [
+          "小程",
+          "阿和"
+        ],
+        "projected": [
+          "小程",
+          "阿和"
+        ],
+        "without": [
+          "我这儿没人跟我说过集邮的事。",
+          "我这儿没人跟我说过集邮的事。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "emotion",
+        "question": "韩冬现在心情怎么样？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "韩冬有点期待，我却很伤心。"
+          ],
+          [
+            "韩冬有点害怕，我却很伤心。"
+          ]
+        ],
+        "targets": [
+          "期待",
+          "害怕"
+        ],
+        "projected": [
+          "期待",
+          "害怕"
+        ],
+        "without": [
+          "挺不错的，就是有点累。",
+          "挺不错的，就是有点累。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 9
+      },
+      {
+        "category": "parcel",
+        "question": "谁拿到了耳机？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "耳机由夏果送到小魏手里。"
+          ],
+          [
+            "耳机由夏果送到韩冬手里。"
+          ]
+        ],
+        "targets": [
+          "小魏",
+          "韩冬"
+        ],
+        "projected": [
+          "小魏",
+          "韩冬"
+        ],
+        "without": [
+          "林夕。她说耳机在她家后院，",
+          "林夕。她说耳机在她家后院，"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "heard",
+        "question": "谁说小提琴在仓库？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "小提琴在仓库这事是小景告诉我的。"
+          ],
+          [
+            "小提琴在仓库这事是云岚告诉我的。"
+          ]
+        ],
+        "targets": [
+          "小景",
+          "云岚"
+        ],
+        "projected": [
+          "小景",
+          "云岚"
+        ],
+        "without": [
+          "我只知道你说过“在仓库”，没说过",
+          "我只知道你说过“在仓库”，没说过"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 10
+      },
+      {
+        "category": "meal",
+        "question": "我今天中午吃的什么？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "今天中午，小魏和我一起吃了煎饼。"
+          ],
+          [
+            "今天中午，小魏和我一起吃了蛋糕。"
+          ]
+        ],
+        "targets": [
+          "煎饼",
+          "蛋糕"
+        ],
+        "projected": [
+          "煎饼",
+          "蛋糕"
+        ],
+        "without": [
+          "饭后留了半碗粥，热乎的。",
+          "饭后留了半碗粥，热乎的。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "preference",
+        "question": "我的爱好是什么？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "小黎喜欢旅行，而我喜欢骑车。"
+          ],
+          [
+            "小黎喜欢旅行，而我喜欢唱歌。"
+          ]
+        ],
+        "targets": [
+          "骑车",
+          "唱歌"
+        ],
+        "projected": [
+          "骑车",
+          "唱歌"
+        ],
+        "without": [
+          "喜欢看书，听人说话，也想安静地",
+          "喜欢看书，听人说话，也想安静地"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 7
+      },
+      {
+        "category": "route",
+        "question": "我去哪找铅笔？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "铅笔放在双肩包旁边。双肩包在教学楼。"
+          ],
+          [
+            "铅笔放在双肩包旁边。双肩包在厨房。"
+          ]
+        ],
+        "targets": [
+          "教学楼",
+          "厨房"
+        ],
+        "projected": [
+          "教学楼",
+          "厨房"
+        ],
+        "without": [
+          "先找铅笔盒里没空放的，别急",
+          "先找铅笔盒里没空放的，别急"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 8
+      },
+      {
+        "category": "verify",
+        "question": "铅笔实际在哪？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "南星猜铅笔在教室，后来我确认在储藏室。"
+          ],
+          [
+            "南星猜铅笔在教室，后来我确认在后院。"
+          ]
+        ],
+        "targets": [
+          "储藏室",
+          "后院"
+        ],
+        "projected": [
+          "储藏室",
+          "后院"
+        ],
+        "without": [
+          "你没给过铅笔的位置信息，我判断不了。",
+          "你没给过铅笔的位置信息，我判断不了。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 7
+      },
+      {
+        "category": "intention",
+        "question": "谁想做饭？",
+        "question_in_binding_fit": true,
+        "observations": [
+          [
+            "小新打算做饭，小钱已经在滑雪了。"
+          ],
+          [
+            "小景打算做饭，小钱已经在滑雪了。"
+          ]
+        ],
+        "targets": [
+          "小新",
+          "小景"
+        ],
+        "projected": [
+          "小新",
+          "小景"
+        ],
+        "without": [
+          "我这儿没人愿意，怕你拿不准",
+          "我这儿没人愿意，怕你拿不准"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 7
+      }
+    ],
+    "new": [
+      {
+        "category": "where",
+        "question": "取回水壶要上哪儿去？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "琴房那边能找到水壶。"
+          ],
+          [
+            "礼堂那边能找到水壶。"
+          ]
+        ],
+        "targets": [
+          "琴房",
+          "礼堂"
+        ],
+        "projected": [
+          "先找水槽，水槽里的水别太满",
+          "先找水槽，水槽里的水别太满"
+        ],
+        "without": [
+          "先找水槽，水槽里的水别太满",
+          "先找水槽，水槽里的水别太满"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          2048
+        ],
+        "query_tokens": 14
+      },
+      {
+        "category": "emotion",
+        "question": "单说东林，用一个词概括心情。",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "我听东林说心里挺着急的，我自己的感受是害怕。"
+          ],
+          [
+            "我听东林说心里挺高兴的，我自己的感受是害怕。"
+          ]
+        ],
+        "targets": [
+          "着急",
+          "高兴"
+        ],
+        "projected": [
+          "空虚",
+          "空虚"
+        ],
+        "without": [
+          "空虚",
+          "空虚"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 14
+      },
+      {
+        "category": "parcel",
+        "question": "接手车灯的是哪一位？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "三木把自个儿的车灯让给了春雷。"
+          ],
+          [
+            "三木把自个儿的车灯让给了依依。"
+          ]
+        ],
+        "targets": [
+          "春雷",
+          "依依"
+        ],
+        "projected": [
+          "陈茜。",
+          "陈茜。"
+        ],
+        "without": [
+          "陈茜。",
+          "陈茜。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          2048,
+          0
+        ],
+        "query_tokens": 11
+      },
+      {
+        "category": "heard",
+        "question": "把跑鞋和大堂联系起来的消息来自谁？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "关于跑鞋藏在大堂的说法，消息是从禾苗那里传来的。"
+          ],
+          [
+            "关于跑鞋藏在大堂的说法，消息是从沈月那里传来的。"
+          ]
+        ],
+        "targets": [
+          "禾苗",
+          "沈月"
+        ],
+        "projected": [
+          "信息不够，还不能确定。",
+          "信息不够，还不能确定。"
+        ],
+        "without": [
+          "信息不够，还不能确定。",
+          "信息不够，还不能确定。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 15
+      },
+      {
+        "category": "meal",
+        "question": "还记得前天晚上我吃的是哪样吗？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "说到吃的，前天晚上那顿是馒头，昨天早上那顿是炸酱面。"
+          ],
+          [
+            "说到吃的，前天晚上那顿是炒粉，昨天早上那顿是炸酱面。"
+          ]
+        ],
+        "targets": [
+          "馒头",
+          "炒粉"
+        ],
+        "projected": [
+          "馒头",
+          "记得，前天晚上我吃的是那家面馆。"
+        ],
+        "without": [
+          "记得，前天晚上我吃的是那家面馆。",
+          "记得，前天晚上我吃的是那家面馆。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          []
+        ],
+        "parameters": [
+          4096,
+          2048
+        ],
+        "query_tokens": 14
+      },
+      {
+        "category": "preference",
+        "question": "我空下来通常爱干点儿啥？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "要说闲下来最乐意做的事，我个人首选打鼓。"
+          ],
+          [
+            "要说闲下来最乐意做的事，我个人首选看展。"
+          ]
+        ],
+        "targets": [
+          "打鼓",
+          "看展"
+        ],
+        "projected": [
+          "我个人首选打鼓",
+          "干点儿啥？就是干啥、今天干啥"
+        ],
+        "without": [
+          "干点儿啥？就是干啥、今天干啥",
+          "干点儿啥？就是干啥、今天干啥"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          []
+        ],
+        "parameters": [
+          2048,
+          0
+        ],
+        "query_tokens": 13
+      },
+      {
+        "category": "route",
+        "question": "要拿到跑鞋，我该往哪儿走？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "水壶所在的地方叫展厅。跑鞋也挨着水壶搁着。"
+          ],
+          [
+            "水壶所在的地方叫码头。跑鞋也挨着水壶搁着。"
+          ]
+        ],
+        "targets": [
+          "展厅",
+          "码头"
+        ],
+        "projected": [
+          "先在便利店买鞋，再到便利店。",
+          "先在便利店买鞋，再到便利店。"
+        ],
+        "without": [
+          "先在便利店买鞋，再到便利店。",
+          "先在便利店买鞋，再到便利店。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 15
+      },
+      {
+        "category": "scene",
+        "question": "分给你的角色是哪位？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "这出戏里一凡归我，禾苗这个角色留给你。"
+          ],
+          [
+            "这出戏里一凡归我，三木这个角色留给你。"
+          ]
+        ],
+        "targets": [
+          "禾苗",
+          "三木"
+        ],
+        "projected": [
+          "我是 Galaxy，一个 AI，专门负责 Galaxy",
+          "我是 Galaxy，一个 AI，专门负责 Galaxy"
+        ],
+        "without": [
+          "我是 Galaxy，一个 AI，专门负责 Galaxy",
+          "我是 Galaxy，一个 AI，专门负责 Galaxy"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 9
+      },
+      {
+        "category": "verify",
+        "question": "车灯最终查实的位置是？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "开始只听说车灯在码头，实地一瞧原来在花园。"
+          ],
+          [
+            "开始只听说车灯在码头，实地一瞧原来在阳台。"
+          ]
+        ],
+        "targets": [
+          "花园",
+          "阳台"
+        ],
+        "projected": [
+          "现在没有确切的地点。",
+          "现在没有确切的地点。"
+        ],
+        "without": [
+          "现在没有确切的地点。",
+          "现在没有确切的地点。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 11
+      },
+      {
+        "category": "update",
+        "question": "照最新的情况，拿杯垫该去哪？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "去走廊就白跑了，我已经把杯垫挪去了码头。"
+          ],
+          [
+            "去走廊就白跑了，我已经把杯垫挪去了茶室。"
+          ]
+        ],
+        "targets": [
+          "码头",
+          "茶室"
+        ],
+        "projected": [
+          "先看你要去哪，杯垫一般在室内",
+          "先看你要去哪，杯垫一般在室内"
+        ],
+        "without": [
+          "先看你要去哪，杯垫一般在室内",
+          "先看你要去哪，杯垫一般在室内"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 14
+      },
+      {
+        "category": "intention",
+        "question": "提出要骑马的那位叫什么？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "东林已着手做木工，至于骑马，目前只是禾苗的想法。"
+          ],
+          [
+            "东林已着手做木工，至于骑马，目前只是三木的想法。"
+          ]
+        ],
+        "targets": [
+          "禾苗",
+          "三木"
+        ],
+        "projected": [
+          "你还没说他骑的是哪匹马，我没法判断。",
+          "你还没说他骑的是哪匹马，我没法判断。"
+        ],
+        "without": [
+          "你还没说他骑的是哪匹马，我没法判断。",
+          "你还没说他骑的是哪匹马，我没法判断。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 11
+      },
+      {
+        "category": "choice",
+        "question": "我今天体力不够，照以前的经历怎么选？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "之前两种都试过，画漫画完了得歇好一阵，射箭倒是没怎么累。"
+          ],
+          [
+            "之前两种都试过，画漫画完了得歇好一阵，打网球倒是没怎么累。"
+          ]
+        ],
+        "targets": [
+          "射箭",
+          "打网球"
+        ],
+        "projected": [
+          "先别急着定。你亲眼见过自己",
+          "先别急着定。你亲眼见过自己"
+        ],
+        "without": [
+          "先别急着定。你亲眼见过自己",
+          "先别急着定。你亲眼见过自己"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 14
+      },
+      {
+        "category": "where",
+        "question": "取回陶罐要上哪儿去？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "你找的那个陶罐，我给搁琴房了。"
+          ],
+          [
+            "你找的那个陶罐，我给搁礼堂了。"
+          ]
+        ],
+        "targets": [
+          "琴房",
+          "礼堂"
+        ],
+        "projected": [
+          "先找下陶罐放哪，再下水。",
+          "先找下陶罐放哪，再下水。"
+        ],
+        "without": [
+          "先找下陶罐放哪，再下水。",
+          "先找下陶罐放哪，再下水。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          2048
+        ],
+        "query_tokens": 13
+      },
+      {
+        "category": "emotion",
+        "question": "单说石青，用一个词概括心情。",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "虽然我感到高兴，可石青倒是一副很轻松的样子。"
+          ],
+          [
+            "虽然我感到高兴，可石青倒是一副很生气的样子。"
+          ]
+        ],
+        "targets": [
+          "轻松",
+          "生气"
+        ],
+        "projected": [
+          "低落",
+          "低落"
+        ],
+        "without": [
+          "低落",
+          "低落"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 14
+      },
+      {
+        "category": "parcel",
+        "question": "接手键盘的是哪一位？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "替三木收着键盘的那位叫季晨。"
+          ],
+          [
+            "替三木收着键盘的那位叫东林。"
+          ]
+        ],
+        "targets": [
+          "季晨",
+          "东林"
+        ],
+        "projected": [
+          "陈茜。",
+          "陈茜。"
+        ],
+        "without": [
+          "陈茜。",
+          "陈茜。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 10
+      },
+      {
+        "category": "heard",
+        "question": "把相框和舞厅联系起来的消息来自谁？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "关于相框藏在舞厅的说法，消息是从阿武那里传来的。"
+          ],
+          [
+            "关于相框藏在舞厅的说法，消息是从慕秋那里传来的。"
+          ]
+        ],
+        "targets": [
+          "阿武",
+          "慕秋"
+        ],
+        "projected": [
+          "信息不够，还不能确定。",
+          "信息不够，还不能确定。"
+        ],
+        "without": [
+          "信息不够，还不能确定。",
+          "信息不够，还不能确定。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 16
+      },
+      {
+        "category": "meal",
+        "question": "还记得昨天晚上我吃的是哪样吗？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "说到吃的，昨天晚上那顿是馒头，前天晚上那顿是烧麦。"
+          ],
+          [
+            "说到吃的，昨天晚上那顿是酸奶，前天晚上那顿是烧麦。"
+          ]
+        ],
+        "targets": [
+          "馒头",
+          "酸奶"
+        ],
+        "projected": [
+          "馒头",
+          "你没说过吃了什么，我这边没有相关记录。"
+        ],
+        "without": [
+          "你没说过吃了什么，我这边没有相关记录。",
+          "你没说过吃了什么，我这边没有相关记录。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          []
+        ],
+        "parameters": [
+          4096,
+          0
+        ],
+        "query_tokens": 13
+      },
+      {
+        "category": "preference",
+        "question": "我空下来通常爱干点儿啥？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "要说闲下来最乐意做的事，我个人首选攀岩。"
+          ],
+          [
+            "要说闲下来最乐意做的事，我个人首选骑马。"
+          ]
+        ],
+        "targets": [
+          "攀岩",
+          "骑马"
+        ],
+        "projected": [
+          "干点儿啥？就是干啥、今天干啥",
+          "我个人首选骑马"
+        ],
+        "without": [
+          "干点儿啥？就是干啥、今天干啥",
+          "干点儿啥？就是干啥、今天干啥"
+        ],
+        "sources": [
+          [],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          0,
+          2048
+        ],
+        "query_tokens": 13
+      },
+      {
+        "category": "route",
+        "question": "要拿到水壶，我该往哪儿走？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "跑鞋所在的地方叫码头。水壶也挨着跑鞋搁着。"
+          ],
+          [
+            "跑鞋所在的地方叫花园。水壶也挨着跑鞋搁着。"
+          ]
+        ],
+        "targets": [
+          "码头",
+          "花园"
+        ],
+        "projected": [
+          "先到水槽那边，水壶底座要",
+          "先到水槽那边，水壶底座要"
+        ],
+        "without": [
+          "先到水槽那边，水壶底座要",
+          "先到水槽那边，水壶底座要"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          2048
+        ],
+        "query_tokens": 16
+      },
+      {
+        "category": "scene",
+        "question": "分给你的角色是哪位？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "这出戏里清河归我，三木这个角色留给你。"
+          ],
+          [
+            "这出戏里清河归我，东林这个角色留给你。"
+          ]
+        ],
+        "targets": [
+          "三木",
+          "东林"
+        ],
+        "projected": [
+          "我是 Galaxy，一个 AI，专门负责 Galaxy",
+          "我是 Galaxy，一个 AI，专门负责 Galaxy"
+        ],
+        "without": [
+          "我是 Galaxy，一个 AI，专门负责 Galaxy",
+          "我是 Galaxy，一个 AI，专门负责 Galaxy"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 9
+      },
+      {
+        "category": "verify",
+        "question": "画册最终查实的位置是？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "开始只听说画册在舞厅，实地一瞧原来在茶室。"
+          ],
+          [
+            "开始只听说画册在舞厅，实地一瞧原来在展厅。"
+          ]
+        ],
+        "targets": [
+          "茶室",
+          "展厅"
+        ],
+        "projected": [
+          "还不知道。",
+          "展厅"
+        ],
+        "without": [
+          "还不知道。",
+          "还不知道。"
+        ],
+        "sources": [
+          [],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          0,
+          2048
+        ],
+        "query_tokens": 11
+      },
+      {
+        "category": "update",
+        "question": "照最新的情况，拿画册该去哪？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "去走廊就白跑了，我已经把画册挪去了礼堂。"
+          ],
+          [
+            "去走廊就白跑了，我已经把画册挪去了花园。"
+          ]
+        ],
+        "targets": [
+          "礼堂",
+          "花园"
+        ],
+        "projected": [
+          "先看你要去哪，我才能说具体去",
+          "先看你要去哪，我才能说具体去"
+        ],
+        "without": [
+          "先看你要去哪，我才能说具体去",
+          "先看你要去哪，我才能说具体去"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 14
+      },
+      {
+        "category": "intention",
+        "question": "提出要打网球的那位叫什么？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "沈月已着手画漫画，至于打网球，目前只是小南的想法。"
+          ],
+          [
+            "沈月已着手画漫画，至于打网球，目前只是小余的想法。"
+          ]
+        ],
+        "targets": [
+          "小南",
+          "小余"
+        ],
+        "projected": [
+          "你还没说是哪位，我没法判断。",
+          "你还没说是哪位，我没法判断。"
+        ],
+        "without": [
+          "你还没说是哪位，我没法判断。",
+          "你还没说是哪位，我没法判断。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 11
+      },
+      {
+        "category": "choice",
+        "question": "我今天体力不够，照以前的经历怎么选？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "之前两种都试过，看展完了得歇好一阵，看话剧倒是没怎么累。"
+          ],
+          [
+            "之前两种都试过，看展完了得歇好一阵，攀岩倒是没怎么累。"
+          ]
+        ],
+        "targets": [
+          "看话剧",
+          "攀岩"
+        ],
+        "projected": [
+          "先别急着定。你亲眼见过自己",
+          "先别急着定。你亲眼见过自己"
+        ],
+        "without": [
+          "先别急着定。你亲眼见过自己",
+          "先别急着定。你亲眼见过自己"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 14
+      },
+      {
+        "category": "where",
+        "question": "取回毛巾要上哪儿去？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "你找的那个毛巾，我给搁码头了。"
+          ],
+          [
+            "你找的那个毛巾，我给搁走廊了。"
+          ]
+        ],
+        "targets": [
+          "码头",
+          "走廊"
+        ],
+        "projected": [
+          "先去便利店，买两盒。",
+          "先去便利店，买两盒。"
+        ],
+        "without": [
+          "先去便利店，买两盒。",
+          "先去便利店，买两盒。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 13
+      },
+      {
+        "category": "emotion",
+        "question": "单说小玉，用一个词概括心情。",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "我听小玉说心里挺紧张的，我自己的感受是着急。"
+          ],
+          [
+            "我听小玉说心里挺好奇的，我自己的感受是着急。"
+          ]
+        ],
+        "targets": [
+          "紧张",
+          "好奇"
+        ],
+        "projected": [
+          "不开心",
+          "不开心"
+        ],
+        "without": [
+          "不开心",
+          "不开心"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 14
+      },
+      {
+        "category": "parcel",
+        "question": "接手手电筒的是哪一位？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "依依把自个儿的手电筒让给了季晨。"
+          ],
+          [
+            "依依把自个儿的手电筒让给了春雷。"
+          ]
+        ],
+        "targets": [
+          "季晨",
+          "春雷"
+        ],
+        "projected": [
+          "陈茜。",
+          "陈茜。"
+        ],
+        "without": [
+          "陈茜。",
+          "陈茜。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 12
+      },
+      {
+        "category": "heard",
+        "question": "把键盘和大堂联系起来的消息来自谁？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "关于键盘藏在大堂的说法，消息是从季晨那里传来的。"
+          ],
+          [
+            "关于键盘藏在大堂的说法，消息是从云果那里传来的。"
+          ]
+        ],
+        "targets": [
+          "季晨",
+          "云果"
+        ],
+        "projected": [
+          "信息不够，还不能确定。",
+          "信息不够，还不能确定。"
+        ],
+        "without": [
+          "信息不够，还不能确定。",
+          "信息不够，还不能确定。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 14
+      },
+      {
+        "category": "meal",
+        "question": "还记得昨天晚上我吃的是哪样吗？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "说到吃的，昨天晚上那顿是烧麦，今天中午那顿是牛排。"
+          ],
+          [
+            "说到吃的，昨天晚上那顿是炸酱面，今天中午那顿是牛排。"
+          ]
+        ],
+        "targets": [
+          "烧麦",
+          "炸酱面"
+        ],
+        "projected": [
+          "烧麦",
+          "炸酱面"
+        ],
+        "without": [
+          "你没说过吃了什么，我这边没有相关记录。",
+          "你没说过吃了什么，我这边没有相关记录。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          4096,
+          2048
+        ],
+        "query_tokens": 13
+      },
+      {
+        "category": "route",
+        "question": "要拿到画册，我该往哪儿走？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "相框所在的地方叫礼堂。画册也挨着相框搁着。"
+          ],
+          [
+            "相框所在的地方叫工坊。画册也挨着相框搁着。"
+          ]
+        ],
+        "targets": [
+          "礼堂",
+          "工坊"
+        ],
+        "projected": [
+          "先在纸上画个大概位置，再翻书",
+          "先在纸上画个大概位置，再翻书"
+        ],
+        "without": [
+          "先在纸上画个大概位置，再翻书",
+          "先在纸上画个大概位置，再翻书"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 15
+      },
+      {
+        "category": "scene",
+        "question": "分给你的角色是哪位？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "这出戏里麦芽归我，依依这个角色留给你。"
+          ],
+          [
+            "这出戏里麦芽归我，小北这个角色留给你。"
+          ]
+        ],
+        "targets": [
+          "依依",
+          "小北"
+        ],
+        "projected": [
+          "我是 Galaxy，一个 AI，专门负责 Galaxy",
+          "我是 Galaxy，一个 AI，专门负责 Galaxy"
+        ],
+        "without": [
+          "我是 Galaxy，一个 AI，专门负责 Galaxy",
+          "我是 Galaxy，一个 AI，专门负责 Galaxy"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 9
+      },
+      {
+        "category": "verify",
+        "question": "花瓶最终查实的位置是？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "开始只听说花瓶在茶室，实地一瞧原来在走廊。"
+          ],
+          [
+            "开始只听说花瓶在茶室，实地一瞧原来在花园。"
+          ]
+        ],
+        "targets": [
+          "走廊",
+          "花园"
+        ],
+        "projected": [
+          "还不知道。",
+          "还不知道。"
+        ],
+        "without": [
+          "还不知道。",
+          "还不知道。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 11
+      },
+      {
+        "category": "update",
+        "question": "照最新的情况，拿陶罐该去哪？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "去走廊就白跑了，我已经把陶罐挪去了展厅。"
+          ],
+          [
+            "去走廊就白跑了，我已经把陶罐挪去了舞厅。"
+          ]
+        ],
+        "targets": [
+          "展厅",
+          "舞厅"
+        ],
+        "projected": [
+          "先看当地天气和当地风俗。",
+          "先看当地天气和当地风俗。"
+        ],
+        "without": [
+          "先看当地天气和当地风俗。",
+          "先看当地天气和当地风俗。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 14
+      },
+      {
+        "category": "intention",
+        "question": "提出要看展的那位叫什么？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "一凡已着手骑马，至于看展，目前只是禾苗的想法。"
+          ],
+          [
+            "一凡已着手骑马，至于看展，目前只是元宝的想法。"
+          ]
+        ],
+        "targets": [
+          "禾苗",
+          "元宝"
+        ],
+        "projected": [
+          "林渡",
+          "林渡"
+        ],
+        "without": [
+          "林渡",
+          "林渡"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 11
+      },
+      {
+        "category": "choice",
+        "question": "我今天体力不够，照以前的经历怎么选？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "之前两种都试过，打鼓完了得歇好一阵，攀岩倒是没怎么累。"
+          ],
+          [
+            "之前两种都试过，打鼓完了得歇好一阵，看话剧倒是没怎么累。"
+          ]
+        ],
+        "targets": [
+          "攀岩",
+          "看话剧"
+        ],
+        "projected": [
+          "先别急着定。你亲眼见过自己",
+          "先别急着定。你亲眼见过自己"
+        ],
+        "without": [
+          "先别急着定。你亲眼见过自己",
+          "先别急着定。你亲眼见过自己"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 14
+      },
+      {
+        "category": "where",
+        "question": "取回手电筒要上哪儿去？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "你找的那个手电筒，我给搁码头了。"
+          ],
+          [
+            "你找的那个手电筒，我给搁工坊了。"
+          ]
+        ],
+        "targets": [
+          "码头",
+          "工坊"
+        ],
+        "projected": [
+          "先找电源线，再插电插头。",
+          "先找电源线，再插电插头。"
+        ],
+        "without": [
+          "先找电源线，再插电插头。",
+          "先找电源线，再插电插头。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 14
+      },
+      {
+        "category": "emotion",
+        "question": "单说小北，用一个词概括心情。",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "我听小北说心里挺失落的，我自己的感受是轻松。"
+          ],
+          [
+            "我听小北说心里挺烦躁的，我自己的感受是轻松。"
+          ]
+        ],
+        "targets": [
+          "失落",
+          "烦躁"
+        ],
+        "projected": [
+          "不急着觉得",
+          "不急着觉得"
+        ],
+        "without": [
+          "不急着觉得",
+          "不急着觉得"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 14
+      },
+      {
+        "category": "parcel",
+        "question": "接手画册的是哪一位？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "替清河收着画册的那位叫季晨。"
+          ],
+          [
+            "替清河收着画册的那位叫小北。"
+          ]
+        ],
+        "targets": [
+          "季晨",
+          "小北"
+        ],
+        "projected": [
+          "你没跟我说过画册是谁，我这边没有相关",
+          "你没跟我说过画册是谁，我这边没有相关"
+        ],
+        "without": [
+          "你没跟我说过画册是谁，我这边没有相关",
+          "你没跟我说过画册是谁，我这边没有相关"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 11
+      },
+      {
+        "category": "heard",
+        "question": "把背心和阳台联系起来的消息来自谁？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "关于背心藏在阳台的说法，消息是从小北那里传来的。"
+          ],
+          [
+            "关于背心藏在阳台的说法，消息是从禾苗那里传来的。"
+          ]
+        ],
+        "targets": [
+          "小北",
+          "禾苗"
+        ],
+        "projected": [
+          "信息不够，还不能确定。",
+          "信息不够，还不能确定。"
+        ],
+        "without": [
+          "信息不够，还不能确定。",
+          "信息不够，还不能确定。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 16
+      },
+      {
+        "category": "meal",
+        "question": "还记得昨天早上我吃的是哪样吗？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "说到吃的，昨天早上那顿是豆花，前天晚上那顿是酸奶。"
+          ],
+          [
+            "说到吃的，昨天早上那顿是炒粉，前天晚上那顿是酸奶。"
+          ]
+        ],
+        "targets": [
+          "豆花",
+          "炒粉"
+        ],
+        "projected": [
+          "记得，昨天早上我吃了苹果和香蕉。",
+          "记得，昨天早上我吃了苹果和香蕉。"
+        ],
+        "without": [
+          "记得，昨天早上我吃了苹果和香蕉。",
+          "记得，昨天早上我吃了苹果和香蕉。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          2048
+        ],
+        "query_tokens": 13
+      },
+      {
+        "category": "preference",
+        "question": "我空下来通常爱干点儿啥？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "要说闲下来最乐意做的事，我个人首选画漫画。"
+          ],
+          [
+            "要说闲下来最乐意做的事，我个人首选看话剧。"
+          ]
+        ],
+        "targets": [
+          "画漫画",
+          "看话剧"
+        ],
+        "projected": [
+          "我个人首选画漫画",
+          "干点儿啥？就是干啥、今天干啥"
+        ],
+        "without": [
+          "干点儿啥？就是干啥、今天干啥",
+          "干点儿啥？就是干啥、今天干啥"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          []
+        ],
+        "parameters": [
+          2048,
+          0
+        ],
+        "query_tokens": 13
+      },
+      {
+        "category": "route",
+        "question": "要拿到背心，我该往哪儿走？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "画册所在的地方叫舞厅。背心也挨着画册搁着。"
+          ],
+          [
+            "画册所在的地方叫阳台。背心也挨着画册搁着。"
+          ]
+        ],
+        "targets": [
+          "舞厅",
+          "阳台"
+        ],
+        "projected": [
+          "先在屋里把书和钥匙放下，别",
+          "先在屋里把书和钥匙放下，别"
+        ],
+        "without": [
+          "先在屋里把书和钥匙放下，别",
+          "先在屋里把书和钥匙放下，别"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 15
+      },
+      {
+        "category": "scene",
+        "question": "分给你的角色是哪位？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "这出戏里小余归我，阿武这个角色留给你。"
+          ],
+          [
+            "这出戏里小余归我，沈月这个角色留给你。"
+          ]
+        ],
+        "targets": [
+          "阿武",
+          "沈月"
+        ],
+        "projected": [
+          "我是 Galaxy，一个 AI，专门负责 Galaxy",
+          "我是 Galaxy，一个 AI，专门负责 Galaxy"
+        ],
+        "without": [
+          "我是 Galaxy，一个 AI，专门负责 Galaxy",
+          "我是 Galaxy，一个 AI，专门负责 Galaxy"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 9
+      },
+      {
+        "category": "verify",
+        "question": "相框最终查实的位置是？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "开始只听说相框在琴房，实地一瞧原来在走廊。"
+          ],
+          [
+            "开始只听说相框在琴房，实地一瞧原来在花园。"
+          ]
+        ],
+        "targets": [
+          "走廊",
+          "花园"
+        ],
+        "projected": [
+          "还不知道。",
+          "还不知道。"
+        ],
+        "without": [
+          "还不知道。",
+          "还不知道。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          2048
+        ],
+        "query_tokens": 11
+      },
+      {
+        "category": "update",
+        "question": "照最新的情况，拿画册该去哪？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "去展厅就白跑了，我已经把画册挪去了礼堂。"
+          ],
+          [
+            "去展厅就白跑了，我已经把画册挪去了琴房。"
+          ]
+        ],
+        "targets": [
+          "礼堂",
+          "琴房"
+        ],
+        "projected": [
+          "先看你要去哪，我才能说具体去",
+          "先看你要去哪，我才能说具体去"
+        ],
+        "without": [
+          "先看你要去哪，我才能说具体去",
+          "先看你要去哪，我才能说具体去"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 14
+      },
+      {
+        "category": "intention",
+        "question": "提出要画漫画的那位叫什么？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "小玉已着手看展，至于画漫画，目前只是清河的想法。"
+          ],
+          [
+            "小玉已着手看展，至于画漫画，目前只是季晨的想法。"
+          ]
+        ],
+        "targets": [
+          "清河",
+          "季晨"
+        ],
+        "projected": [
+          "你还没说是哪位漫画人，我没法判断。",
+          "你还没说是哪位漫画人，我没法判断。"
+        ],
+        "without": [
+          "你还没说是哪位漫画人，我没法判断。",
+          "你还没说是哪位漫画人，我没法判断。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 11
+      },
+      {
+        "category": "choice",
+        "question": "我今天体力不够，照以前的经历怎么选？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "之前两种都试过，打鼓完了得歇好一阵，骑马倒是没怎么累。"
+          ],
+          [
+            "之前两种都试过，打鼓完了得歇好一阵，雕刻倒是没怎么累。"
+          ]
+        ],
+        "targets": [
+          "骑马",
+          "雕刻"
+        ],
+        "projected": [
+          "先别急着定。你亲眼见过自己",
+          "先别急着定。你亲眼见过自己"
+        ],
+        "without": [
+          "先别急着定。你亲眼见过自己",
+          "先别急着定。你亲眼见过自己"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 14
+      },
+      {
+        "category": "where",
+        "question": "取回滑板要上哪儿去？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "花园那边能找到滑板。"
+          ],
+          [
+            "展厅那边能找到滑板。"
+          ]
+        ],
+        "targets": [
+          "花园",
+          "展厅"
+        ],
+        "projected": [
+          "先到下水道，再上坡道。",
+          "先到下水道，再上坡道。"
+        ],
+        "without": [
+          "先到下水道，再上坡道。",
+          "先到下水道，再上坡道。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 13
+      },
+      {
+        "category": "emotion",
+        "question": "单说云果，用一个词概括心情。",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "虽然我感到好奇，可云果倒是一副很生气的样子。"
+          ],
+          [
+            "虽然我感到好奇，可云果倒是一副很失落的样子。"
+          ]
+        ],
+        "targets": [
+          "生气",
+          "失落"
+        ],
+        "projected": [
+          "不开心",
+          "不开心"
+        ],
+        "without": [
+          "不开心",
+          "不开心"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 14
+      },
+      {
+        "category": "parcel",
+        "question": "接手键盘的是哪一位？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "小南把自个儿的键盘让给了春雷。"
+          ],
+          [
+            "小南把自个儿的键盘让给了小玉。"
+          ]
+        ],
+        "targets": [
+          "春雷",
+          "小玉"
+        ],
+        "projected": [
+          "陈茜。",
+          "陈茜。"
+        ],
+        "without": [
+          "陈茜。",
+          "陈茜。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 10
+      },
+      {
+        "category": "heard",
+        "question": "把花瓶和工坊联系起来的消息来自谁？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "关于花瓶藏在工坊的说法，消息是从慕秋那里传来的。"
+          ],
+          [
+            "关于花瓶藏在工坊的说法，消息是从小南那里传来的。"
+          ]
+        ],
+        "targets": [
+          "慕秋",
+          "小南"
+        ],
+        "projected": [
+          "信息不够，还不能确定。",
+          "信息不够，还不能确定。"
+        ],
+        "without": [
+          "信息不够，还不能确定。",
+          "信息不够，还不能确定。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 16
+      },
+      {
+        "category": "meal",
+        "question": "还记得昨天中午我吃的是哪样吗？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "说到吃的，昨天中午那顿是牛排，今天中午那顿是炸酱面。"
+          ],
+          [
+            "说到吃的，昨天中午那顿是南瓜汤，今天中午那顿是炸酱面。"
+          ]
+        ],
+        "targets": [
+          "牛排",
+          "南瓜汤"
+        ],
+        "projected": [
+          "牛排",
+          "南瓜汤"
+        ],
+        "without": [
+          "记得，中午吃的是那家面馆。",
+          "记得，中午吃的是那家面馆。"
+        ],
+        "sources": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "parameters": [
+          4096,
+          4096
+        ],
+        "query_tokens": 13
+      },
+      {
+        "category": "route",
+        "question": "要拿到口琴，我该往哪儿走？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "陶罐所在的地方叫琴房。口琴也挨着陶罐搁着。"
+          ],
+          [
+            "陶罐所在的地方叫走廊。口琴也挨着陶罐搁着。"
+          ]
+        ],
+        "targets": [
+          "琴房",
+          "走廊"
+        ],
+        "projected": [
+          "先在屋里坐着吧，别急着走",
+          "先在屋里坐着吧，别急着走"
+        ],
+        "without": [
+          "先在屋里坐着吧，别急着走",
+          "先在屋里坐着吧，别急着走"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          2048,
+          2048
+        ],
+        "query_tokens": 15
+      },
+      {
+        "category": "scene",
+        "question": "分给你的角色是哪位？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "这出戏里小南归我，小玉这个角色留给你。"
+          ],
+          [
+            "这出戏里小南归我，云果这个角色留给你。"
+          ]
+        ],
+        "targets": [
+          "小玉",
+          "云果"
+        ],
+        "projected": [
+          "我是 Galaxy，一个 AI，专门负责 Galaxy",
+          "我是 Galaxy，一个 AI，专门负责 Galaxy"
+        ],
+        "without": [
+          "我是 Galaxy，一个 AI，专门负责 Galaxy",
+          "我是 Galaxy，一个 AI，专门负责 Galaxy"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 9
+      },
+      {
+        "category": "verify",
+        "question": "杯垫最终查实的位置是？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "开始只听说杯垫在展厅，实地一瞧原来在走廊。"
+          ],
+          [
+            "开始只听说杯垫在展厅，实地一瞧原来在阳台。"
+          ]
+        ],
+        "targets": [
+          "走廊",
+          "阳台"
+        ],
+        "projected": [
+          "还不知道。",
+          "还不知道。"
+        ],
+        "without": [
+          "还不知道。",
+          "还不知道。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 11
+      },
+      {
+        "category": "update",
+        "question": "照最新的情况，拿口琴该去哪？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "去阳台就白跑了，我已经把口琴挪去了阅览室。"
+          ],
+          [
+            "去阳台就白跑了，我已经把口琴挪去了工坊。"
+          ]
+        ],
+        "targets": [
+          "阅览室",
+          "工坊"
+        ],
+        "projected": [
+          "先看当地哪家口琴店，我查下",
+          "先看当地哪家口琴店，我查下"
+        ],
+        "without": [
+          "先看当地哪家口琴店，我查下",
+          "先看当地哪家口琴店，我查下"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 14
+      },
+      {
+        "category": "intention",
+        "question": "提出要骑马的那位叫什么？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "阿武已着手看展，至于骑马，目前只是小余的想法。"
+          ],
+          [
+            "阿武已着手看展，至于骑马，目前只是东林的想法。"
+          ]
+        ],
+        "targets": [
+          "小余",
+          "东林"
+        ],
+        "projected": [
+          "你还没说他骑的是哪匹马，我没法判断。",
+          "你还没说他骑的是哪匹马，我没法判断。"
+        ],
+        "without": [
+          "你还没说他骑的是哪匹马，我没法判断。",
+          "你还没说他骑的是哪匹马，我没法判断。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          2048
+        ],
+        "query_tokens": 11
+      },
+      {
+        "category": "where",
+        "question": "取回手电筒要上哪儿去？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "大堂那边能找到手电筒。"
+          ],
+          [
+            "走廊那边能找到手电筒。"
+          ]
+        ],
+        "targets": [
+          "大堂",
+          "走廊"
+        ],
+        "projected": [
+          "先找电源线，再插电插头。",
+          "先找电源线，再插电插头。"
+        ],
+        "without": [
+          "先找电源线，再插电插头。",
+          "先找电源线，再插电插头。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 14
+      },
+      {
+        "category": "emotion",
+        "question": "单说小南，用一个词概括心情。",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "我听小南说心里挺烦躁的，我自己的感受是紧张。"
+          ],
+          [
+            "我听小南说心里挺安心的，我自己的感受是紧张。"
+          ]
+        ],
+        "targets": [
+          "烦躁",
+          "安心"
+        ],
+        "projected": [
+          "烦。",
+          "烦。"
+        ],
+        "without": [
+          "烦。",
+          "烦。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          2048
+        ],
+        "query_tokens": 14
+      },
+      {
+        "category": "parcel",
+        "question": "接手滑板的是哪一位？",
+        "question_in_binding_fit": false,
+        "observations": [
+          [
+            "替清河收着滑板的那位叫一凡。"
+          ],
+          [
+            "替清河收着滑板的那位叫三木。"
+          ]
+        ],
+        "targets": [
+          "一凡",
+          "三木"
+        ],
+        "projected": [
+          "陈茜。",
+          "陈茜。"
+        ],
+        "without": [
+          "陈茜。",
+          "陈茜。"
+        ],
+        "sources": [
+          [],
+          []
+        ],
+        "parameters": [
+          0,
+          0
+        ],
+        "query_tokens": 11
+      }
+    ]
+  }
+}
