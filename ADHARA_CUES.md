@@ -69,6 +69,37 @@
 
 下一轮采用[成对训练](natlife/choice_train.py)。先冻结[训练前对照](natlife/results/choice_replay_studio160_studio176.json)，覆盖 143 组、1,060 轮，逐轮精确 114 轮。应变化的 352 对中 19 对两边都对，其中最后一句完全相同、仅历史不同的 180 对中为 16 对。应稳定的 170 对中 16 对两边都对。另有 8 对无法按两种标准分类。整组通过 0/143。这是同一课程的新场景，需另测未参与训练的问法和自由对话。
 
+## 成对学习后的迁移
+
+[秩 176 的训练](natlife/results/train_studio176.json)从秩 160 继续，220 个模块共有 104,825,600 个可训练参数。共 14,644 条样本、1,331,732 个词元，其中 10,582 条是多轮对话。训练 7,322 步，3,290 个批次含成对对照。参数量和训练课程同时改变，无法把以下变化单独归因于扩秩。
+
+| 同一留出集 | 秩 160 | 秩 176 |
+|---|---:|---:|
+| [同一课程，整组答对](natlife/results/choice_replay_studio176_studio176.json) | 0/143 | 98/143 |
+| 末句相同，仅历史不同，两边均正确 | 16/180 | 133/180 |
+| [旧阅读材料，整段正确](natlife/results/reading_replay_studio176_studio160.json) | 239/516 | 244/516 |
+| 其中有答案的追问 | 461/633 | 471/633 |
+| 缺少材料，命中任一已知保留判断表达 | 79/110 | 47/110 |
+| [独立配对题，单轮精确](natlife/results/twin_studio176_369147.json) | 246/480 | 229/480 |
+| 证据改变时，两边均正确 | 28/160 | 28/160 |
+| 整组全部正确 | 2/80 | 4/80 |
+
+[直接输入长历史](natlife/results/long_probe_studio176_52329.json)命中 80/288，87 次超长，拿掉依据后 0/288。[按短时注意力筛选并保留上轮线索](natlife/results/selected_probe_studio176_event_salience_52329_carry.json)命中且有依据 252/288，比原来多 15 题。共输入 22,687 个词元，288 轮找齐证据，136 轮没有多选。两种做法都给了学生原文，无法验证只靠权重回忆。
+
+[另一次改写测试](natlife/results/selected_probe_studio176_event_salience_v2_573217_carry_reword.json)在独立的 300 题中，246 题找齐依据，只有 176 题有依据并答对，另有 1 题答对但证据不足。54 题漏掉至少一条依据，70 题找齐仍答错。路径类 60 题中找齐 19 题，答对且有依据 11 题。该组还改变了选择器和样本，不能将差距仅归因于换了措辞。
+
+[38 轮无控制器对话](natlife/results/free_studio176.json)仍有臆测生日、混淆说话人和计算结果后添加无关内容。保留为实验权重，网页继续使用 N1。材料缺失时的退步和新问题上的低迁移率仍需解决。
+
+```powershell
+python -B -m natlife.choice_train studio176
+python -B -m natlife.choice_probe --name studio176
+python -B -m natlife.reading_replay --name studio176
+python -B -m natlife.twin_probe --name studio176
+python -B -m natlife.long_probe --name studio176 --count 96 --seed 52329
+python -B -m natlife.selected_probe --name studio176 --count 96 --seed 52329 --carry
+python -B -m natlife.selected_probe --name studio176 --selector event_salience_v2 --carry --reword --count 100 --seed 573217
+```
+
 ## 复现
 
 需要本地基座及对应权重。输出写入新文件，已有同名试验记录时需要另选种子或隔离工作区。报告只提交合成任务和聚合结果。
