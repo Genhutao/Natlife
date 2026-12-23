@@ -627,7 +627,7 @@ def assess(model, frame, system, level, busy=False, join_only=False):
 
 
 @torch.inference_mode()
-def reflect(model, frame, system, setting, tempo, composer, state, now, joining=False):
+def reflect(model, frame, system, setting, tempo, composer, state, now, joining=False, *, flow=None):
     """Run the chosen computation off the socket thread. State is immutable
     until its owning stream checks the generation and accepts the result."""
     if tempo is None:
@@ -646,12 +646,18 @@ def reflect(model, frame, system, setting, tempo, composer, state, now, joining=
             kind="quiet", title="休息", summary="", sources=[], turn=frame.turn, details={}, join=False
         )
         if action == "wander":
-            # No chat text, profile, evidence or user identifiers reach the composer.
-            brief = composer.make(frame.mood, state.recent)
-            event.update(kind="wander", title="自由联想", summary=brief, details=dict(fiction=True))
+            from .resonance_review import review
+
+            result = review(system, flow) if flow is not None else None
+            if result:
+                event.update(result)
+            else:
+                # No chat text, profile, evidence or user identifiers reach the composer.
+                brief = composer.make(frame.mood, state.recent)
+                event.update(kind="wander", title="自由联想", summary=brief, details=dict(fiction=True))
     if event is not None:
         event.update(
-            effective=action,
+            effective="normal" if event["kind"] == "resonance" else action,
             next_seconds=round(choice.delay, 2),
             elapsed_ms=round((time.perf_counter() - t0) * 1000, 3),
         )
@@ -666,6 +672,9 @@ class Stream:
             raise ValueError("autonomous attention requires both models")
         self.tempo = tempo
         self.composer = composer
+        self.impulse = getattr(system, "impulse", None)
+        self.flow = None
+        self.allow_speech = True
         now = time.monotonic()
         self.pulse = Pulse(now, now)
         self.latest = self.imagery = None
@@ -682,10 +691,20 @@ class Stream:
         self.ready = False
         self.last_kind = None
 
+    def background_stats(self):
+        """Report only counts from the anonymous, disconnected loop."""
+        if self.allow_speech or self.inbox is not None or not self.frame or self.frame.turn:
+            raise ValueError("private streams cannot publish background stats")
+        return dict(checks=self.checks, images=self.count - self.errors, errors=self.errors)
+
     def clear_ideas(self):
         now = time.monotonic()
         self.pulse = Pulse(now, now)
         self.latest = self.imagery = None
+        if self.impulse is not None:
+            from .impulse_session import Flow
+
+            self.flow = Flow.start(now)
 
     def record_public(self, epoch, event):
         """Only remember useful, actually delivered observations, not worker snapshots."""
@@ -725,6 +744,8 @@ class Stream:
         self.wake.set()
 
     def set_level(self, level):
+        if level == "off" and self.impulse is not None:
+            level = "low"
         self.interrupt()
         if level == "off":
             self.clear_ideas()
@@ -763,6 +784,11 @@ class Stream:
             self.pulse = self.pulse.input(now)
         frame = freeze(c, day, out, self.frame)
         self.frame = frame
+        if self.impulse is not None:
+            from .impulse_session import observe
+
+            self.flow = observe(self.impulse, self.flow, c, day.toordinal(), out, now)
+            out["impulse"] = self.flow.public()
         if self.level != "off" and not out.get("tick") and frame.agenda:
             checked, event, decision = await run_in_threadpool(
                 reflect,
@@ -809,7 +835,19 @@ class Stream:
             frame = self.frame
             _, active, idle = RUNS.get(self.level, RUNS["normal"])
             decision = None
+            flow = None
             try:
+                if self.impulse is not None:
+                    from .impulse_session import hold, step
+
+                    flow = await run_in_threadpool(
+                        step,
+                        self.impulse,
+                        self.flow,
+                        time.monotonic(),
+                        busy=hold(frame),
+                        enabled=self.allow_speech,
+                    )
                 updated, event, decision = await run_in_threadpool(
                     reflect,
                     self.model,
@@ -820,6 +858,7 @@ class Stream:
                     self.composer,
                     self.pulse,
                     time.monotonic(),
+                    flow=flow,
                 )
             except (RuntimeError, ValueError, KeyError, IndexError, TypeError, AttributeError):
                 # Pause the failed check. The user can still chat or reset the session.
@@ -837,6 +876,15 @@ class Stream:
             if epoch != self.epoch or not self.ready:
                 continue
             self.frame = updated
+            if flow is not None:
+                if event["kind"] == "resonance":
+                    from .resonance_review import accept_review
+
+                    flow = accept_review(flow, event)
+                self.flow = flow
+                event["impulse"] = flow.public()
+                if event.get("effective") == "rest":
+                    event.update(effective="continuing", title="维持关注")
             await self.emit(epoch, event)
             if epoch != self.epoch or not self.ready:
                 continue
@@ -844,6 +892,8 @@ class Stream:
                 when = time.monotonic()
                 sketch = event["summary"] if event["kind"] == "wander" else None
                 self.pulse = self.pulse.advance(when, decision.action, event["kind"], sketch)
+                if event["kind"] == "resonance":
+                    self.pulse = replace(self.pulse, wandered=when)
             if (
                 self.inbox is not None
                 and self.ready
@@ -860,7 +910,25 @@ class Stream:
                 and not self.inbox.full()
             ):
                 self.inbox.put_nowait(Proposal(epoch, updated))
+            elif (
+                flow
+                and flow.choice != "stay"
+                and self.allow_speech
+                and event.get("kind") != "error"
+                and self.inbox is not None
+                and not self.inbox.full()
+                and not hold(updated)
+            ):
+                from .impulse_session import Offer
+
+                self.inbox.put_nowait(Offer(epoch, flow))
             if decision and (self.level == "auto" or decision.action in ("wander", "rest")):
                 wait = decision.delay
             else:
                 wait = idle if not event or event["kind"] in ("error", "quiet") else active
+            if flow is not None:
+                # Check cadence is independent from the decision to speak.
+                level = (
+                    flow.depth if self.level == "auto" else ("low", "normal", "deep").index(self.level)
+                )
+                wait = min(wait, (7.5, 4.0, 2.0)[level])

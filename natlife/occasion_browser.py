@@ -78,8 +78,14 @@ def session(browser, port, case, src, seed, meal, peer, venue):
     elif case == "quiet":
         s.say("请先别说话，让我自己静一会儿。")
     elif case == "pause":
-        s.page.select_option("#intensity", "off")
-        s.wait(lambda e: e["type"] == "attention" and e["attention"] == "off", n)
+        if any(e.get("continuous") for e in s.events if e["type"] == "ready"):
+            assert s.page.locator("#intensity option[value=off]").is_disabled()
+            case = "low"
+            s.page.select_option("#intensity", "low")
+            s.wait(lambda e: e["type"] == "attention" and e["attention"] == "low", n)
+        else:
+            s.page.select_option("#intensity", "off")
+            s.wait(lambda e: e["type"] == "attention" and e["attention"] == "off", n)
     elif case == "stop":
         s.page.uncheck("#auto")
         s.wait(lambda e: e["type"] == "auto" and not e["auto"], n)
@@ -91,7 +97,7 @@ def session(browser, port, case, src, seed, meal, peer, venue):
         return e["type"] == "step" and e.get("voluntary") and e.get("style") == "occasion"
 
     elapsed = None
-    if case in ("deep", "auto"):
+    if case in ("deep", "auto", "low"):
         try:
             s.wait(followup, n, timeout=14)
             elapsed = round((time.monotonic() - start) * 1000, 1)
@@ -113,7 +119,7 @@ def session(browser, port, case, src, seed, meal, peer, venue):
     found_in_panel = bool("换线索回忆" in panel and "核对" in panel)
     if case == "sync":
         success = meal in first["text"] and first["sources"] == [src] and not accepted
-    elif case in ("deep", "auto"):
+    elif case in ("deep", "auto", "low"):
         success = same and later and found_in_panel
     else:
         success = same and not accepted

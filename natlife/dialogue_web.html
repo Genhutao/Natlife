@@ -217,6 +217,15 @@ textarea{font-size:16px}
 #intensity{margin-left:auto;padding:3px 6px;border:1px solid #dcd8f3;border-radius:9px;background:white;font-size:12px;max-width:112px}
 #mindLine{font-size:14px;line-height:1.6;color:#373951;max-height:3.2em;min-height:1.6em;overflow:auto;overflow-wrap:anywhere;margin:5px 0 4px}
 #mindFoot{display:flex;align-items:center;gap:7px;min-height:20px;font-size:12px;color:var(--muted)}
+#impulseStrip[hidden]{display:none}
+#impulseStrip{display:flex;align-items:center;gap:9px;padding:5px 0 3px;line-height:1.35;color:#52468b;font-size:12px;font-variant-numeric:tabular-nums}
+#pullName{display:inline-flex;align-items:center;font-weight:600;gap:5px}
+#pullName:before{content:'';width:6px;height:6px;border-radius:50%;background:#7762d9}
+#pullScale{height:5px;border-radius:9px;flex:1;min-width:20px;background:#e9e6f8;overflow:hidden}
+#pullBar{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#7d6bde,#ab73bc);transition:width .6s ease}
+#pullTime{color:var(--muted)}
+@media(max-width:440px){#impulseStrip{font-size:11px;gap:6px}}
+@media(prefers-reduced-motion:reduce){#pullBar{transition:none}}
 #mindHistory{overflow:hidden;position:relative}
 #mindHistory>summary{font-size:12px;list-style:none;color:#5944b5;line-height:22px}
 #mindHistory>summary::-webkit-details-marker{display:none}
@@ -271,6 +280,11 @@ textarea{font-size:16px}
      <option value="auto" hidden disabled>自主调节</option>
      <option value="deep" selected>深入</option><option value="normal">标准</option><option value="low">轻量</option><option value="off">暂停</option>
     </select>
+   </div>
+   <div id="impulseStrip" hidden title="模型根据刚才的线索、时间和已发消息持续更新。数值是开口倾向，并非发送概率。">
+    <span id="pullName">留意</span><span id="pullTime">还没开始对话</span>
+    <span id="pullScale" aria-hidden="true"><span id="pullBar" style="width:0"></span></span>
+    <span id="pullRead">开口意愿 0%</span>
    </div>
    <p id="mindLine">还没有足够的线索。</p>
    <div id="mindFoot"><span id="mindMeta">当前会话</span><span id="mindRefs"></span><span id="mindChecks"></span></div>
@@ -448,12 +462,22 @@ function worldStatus(active,caption){
  $('forget').disabled=!online||active||!Object.keys(calibration).length;
  $('tick').disabled=!online||(!turn&&!active);
 }
-let attending=false,autonomous=false;
-const paceLabel={rest:'休息',wander:'联想',low:'轻量',normal:'标准',deep:'深入'};
+let attending=false,autonomous=false,continuous=false;
+const paceLabel={continuing:'持续感知',rest:'休息',wander:'联想',low:'轻量',normal:'标准',deep:'深入'};
 function effort(mode){
  const el=$('effort');el.dataset.mode=mode||'';el.textContent=paceLabel[mode]||''
 }
+function updateImpulse(f){
+ if(!continuous)return;
+ const p=Math.round(100*(f?.pressure||0));
+ const secs=Math.max(0,Math.floor(f?.since_speech||0));
+ txt('pullTime',!f?.turn?'还没开始对话':secs<60?'安静 '+secs+' 秒':'安静 '+Math.floor(secs/60)+' 分 '+secs%60+' 秒');
+ txt('pullName',f?.dominant||'留意');
+ $('pullBar').style.width=p+'%';
+ txt('pullRead','开口意愿 '+p+'%');
+}
 function resetMind(){
+ updateImpulse(null);
  $('mindLog').replaceChildren();$('mindRefs').replaceChildren();$('mindHistory').open=false;
  effort();$('mind').classList.remove('fiction');
  txt('mindLine',autonomous?'空闲时可以自由联想，有任务时会优先处理当前线索。':'还没有足够的线索。');txt('mindMeta','当前会话');txt('mindChecks','');txt('mindTotal','0');
@@ -463,6 +487,7 @@ function attentionEvent(r){
  if(!attending||r.turn!==turn||$('intensity').value==='off')return;
  txt('mindChecks','检查 '+r.checks+' 次');
  effort(r.effective);
+ if(r.kind==='quiet'&&continuous){txt('mindStatus',$('auto').checked?(r.impulse?.considering?'正在酝酿回应':'安静思考中'):'只思考，不主动发言');return}
  if(r.kind==='quiet'){txt('mindStatus',autonomous?(r.effective==='rest'?'空闲中':'本次未发现新线索'):'静候线索');return}
  const fiction=r.kind==='wander',title=fiction?'自由联想':r.join?'同步核验':'自主回顾';
  $('mind').classList.toggle('fiction',fiction);
@@ -791,6 +816,7 @@ function journalStatus(j){
 $('journal').onchange=()=>{ $('journal').disabled=true;send('journal',{enabled:$('journal').checked}) };
 $('discardLog').onclick=()=>{if(confirm('删除本次自动日志并停止记录？聊天页面、单独保存的快照和模型档案会保留。'))send('discard_log')};
 function receive(r){
+ if(r.impulse)updateImpulse(r.impulse);
  if(r.occasions){
   const m=r.occasions;
   $('occasionPanel').hidden=false;occasionParameters=m.parameters;displayExperience();
@@ -849,7 +875,11 @@ function receive(r){
    initiative=!!r.proactive;
    attending=!!r.attention;$('mind').hidden=!attending;
    document.body.classList.toggle('attending',attending);
-   autonomous=!!r.autonomy;
+   autonomous=!!r.autonomy;continuous=!!r.continuous;
+   $('impulseStrip').hidden=!continuous;
+   const pauseOption=$('intensity').querySelector('option[value="off"]');
+   if(pauseOption)pauseOption.disabled=pauseOption.hidden=continuous;
+   $('intensity').title=continuous?'持续思考，可调节强度。主动发言单独控制。':'选择思考强度';
    const opt=$('intensity').querySelector('option[value="auto"]');opt.hidden=opt.disabled=!autonomous;
    if(attending)$('intensity').value=r.attention;
    if(initiative){
@@ -861,6 +891,10 @@ function receive(r){
    if(attending){
     txt('hint','只控制主动发言和自动执行。关闭后仍可持续回顾。顶部可以单独调整思考强度。');
     txt('note',autonomous?'顶部展示已完成的核验和标明为想象的联想。自主调节会根据当前任务和疲劳选择计算强度。关闭页面后停止。':'本机实验。顶部显示模型核对过的线索与状态摘要。保持连接时可持续回顾，关闭页面后停止。')
+   }
+   if(continuous){
+    txt('hint','模型会持续思考。打开后，它可以自己选择何时接着说。关闭后仍会回应你发来的话。');
+    txt('note','本次连接前，后台已运行 '+(r.ambient?.checks||0)+' 次。关页后结束本次对话，服务仍会独立联想，不读取个人档案。开口意愿反映当前状态，不是倒计时。');
    }
    options=r.options;
    $('intent').replaceChildren(...Object.entries(options||{}).map(([k,v])=>new Option(v,k)));

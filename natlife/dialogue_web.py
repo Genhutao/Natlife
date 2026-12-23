@@ -374,6 +374,18 @@ def create_app(
 
             app.state.tempo = Tempo.load(autonomy)
             app.state.composer = Reverie.load(reverie)
+            from .impulse import Impulse
+            from .impulse_link import LinkVoice
+            from .impulse_novelty import Novelty
+            from .impulse_voice import Voice
+            from .resonance import Resonance
+
+            app.state.network.impulse = Impulse.load()
+            app.state.network.novelty = Novelty.load()
+            app.state.network.resonance = Resonance.load()
+            app.state.network.link_voice = LinkVoice.load()
+            app.state.network.impulse_voice = Voice.load()
+            app.state.network.impulse_composer = app.state.composer
         app.state.lock = asyncio.Lock()
         app.state.connections = 0
         from .chat_journal import HOME, Journal
@@ -385,9 +397,36 @@ def create_app(
             from .profile_store import Profiles, signature
 
             app.state.profiles = Profiles(profile_folder or PROFILE_HOME, signature(components))
+        app.state.ambient = None
+        worker = None
         try:
+            if autonomy:
+                from .attention_stream import Stream
+
+                async def private_activity(event, epoch):
+                    # There is neither an outbox nor a recipient for this stream.
+                    if event["kind"] == "error":
+                        app.state.ambient.errors += 1
+
+                ambient = Stream(
+                    app.state.attention,
+                    app.state.network,
+                    private_activity,
+                    tempo=app.state.tempo,
+                    composer=app.state.composer,
+                )
+                ambient.allow_speech = False
+                ambient.errors = 0
+                ambient.reset(conversation(), date.today())
+                app.state.ambient = ambient
+                worker = asyncio.create_task(ambient.run())
             yield
         finally:
+            if worker is not None:
+                worker.cancel()
+                with suppress(asyncio.CancelledError):
+                    await worker
+                app.state.ambient = None
             if app.state.journal is not None:
                 app.state.journal.close()
             if app.state.profiles is not None:
@@ -440,7 +479,15 @@ def create_app(
     if attention:
         components["attention"] = attention
     if autonomy:
-        components.update(autonomy=autonomy, reverie=reverie)
+        components.update(
+            autonomy=autonomy,
+            reverie=reverie,
+            impulse="n1_impulse",
+            impulse_voice="n1_impulse_voice",
+            novelty="n1_impulse_novelty",
+            resonance="n1_impulse_attention",
+            link_voice="n1_impulse_link",
+        )
     if reinstatement:
         components.update(reinstatement=reinstatement, agenda="n1_focus_dialogue")
     if places:
@@ -569,6 +616,8 @@ def create_app(
         sending = asyncio.Lock()
 
         async def publish(event, epoch=None):
+            if event["type"] == "awareness" and ws.query_params.get("stream") != "1":
+                return
             async with sending:
                 if epoch is None or (stream and stream.epoch == epoch and stream.ready):
                     await ws.send_json(event)
@@ -652,8 +701,9 @@ def create_app(
         auto = True
         day = date.today()
         c = conversation()
-        if attention and ws.query_params.get("stream") == "1":
+        if attention and (autonomy or ws.query_params.get("stream") == "1"):
             from .attention_stream import Proposal, Stream, clear_recall
+            from .impulse_session import Offer
 
             stream = Stream(
                 app.state.attention,
@@ -679,6 +729,8 @@ def create_app(
                     can_save_review=True,
                     attention=stream.level if stream else None,
                     autonomy=bool(autonomy and stream),
+                    continuous=bool(stream and stream.impulse is not None),
+                    ambient=app.state.ambient.background_stats() if app.state.ambient else None,
                     journal_available=journal,
                     growth_enabled=growth,
                     profiles_available=profiles,
@@ -719,7 +771,7 @@ def create_app(
                     background = True
                 if item is False:
                     return
-                if stream and isinstance(item, Proposal):
+                if stream and isinstance(item, (Proposal, Offer)):
                     if item.attach(c, day, stream, auto):
                         # Wake the existing writer for a decision. It can
                         # defer or discard it, and fresh input takes priority.
@@ -742,8 +794,9 @@ def create_app(
                     elif item.intensity == "auto" and not autonomy:
                         await deliver(dict(type="error", message="当前服务没有载入自主调节模型。"))
                     else:
-                        if item.intensity == "off":
+                        if item.intensity == "off" and stream.impulse is None:
                             clear_recall(c, forget=True)
+                        c.impulse_offer = None
                         stream.set_level(item.intensity)
                         await deliver(dict(type="attention", attention=stream.level))
                     continue
@@ -866,6 +919,10 @@ def create_app(
                     continue
                 if item.action == "auto":
                     auto = item.enabled
+                    if stream:
+                        stream.allow_speech = auto
+                        if not auto:
+                            c.impulse_offer = None
                     if stream and not auto:
                         clear_recall(c, forget=False)
                     deadline = (

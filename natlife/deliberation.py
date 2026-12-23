@@ -222,16 +222,23 @@ def describe(before, after, text, day, out):
             checks.append("未把想象内容写入事实记忆。")
         else:
             summary = "复述本页最近一次展示的线索核验结果，沿用它的原始来源。"
+    if out.get("style") == "impulse":
+        if op["fiction"]:
+            summary = "这一条来自自由联想，没有当成真实经历。"
+        else:
+            summary = f"安静了约 {round(op['since_speech'])} 秒后，模型选择主动接话。"
+        checks.append("这次发言会影响下一次主动接话的倾向。")
     if out.get("style") == "occasion":
         from .occasion_dialogue import NAMES
-        if op["event"] in ("record","amend","append"):
-            summary="这轮补充了一段经历。单次记录不会直接变成习惯。"
+
+        if op["event"] in ("record", "amend", "append"):
+            summary = "这轮补充了一段经历。单次记录不会直接变成习惯。"
         elif op["habit"]:
-            summary=f"正在核对不同日期的记录，共有 {len(refs)} 条支持来源。"
+            summary = f"正在核对不同日期的记录，共有 {len(refs)} 条支持来源。"
         else:
-            names=list(dict.fromkeys(NAMES[k] for k in op["probes"]))
-            summary="依次核对了" + "、".join(names) + "。" if names else "缺少能定位那次经历的线索。"
-            if op["discovered"]>1:
+            names = list(dict.fromkeys(NAMES[k] for k in op["probes"]))
+            summary = "依次核对了" + "、".join(names) + "。" if names else "缺少能定位那次经历的线索。"
+            if op["discovered"] > 1:
                 checks.append(f"第 {op['discovered']} 次查找时找到了相符的记录。")
         if op["revised"]:
             checks.append("排除了更正前的旧信息。")

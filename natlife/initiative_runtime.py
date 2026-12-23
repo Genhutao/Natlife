@@ -57,6 +57,12 @@ class InitiativeSystem:
     self_view: object = None
     practical: object = None
     occasions: object = None
+    impulse: object = None
+    impulse_voice: object = None
+    impulse_composer: object = None
+    novelty: object = None
+    resonance: object = None
+    link_voice: object = None
 
     @classmethod
     def load(cls, base, devices=False, version="n1_timing"):
@@ -136,6 +142,7 @@ class InitiatedConversation(Conversation):
         self.diary = None
         self.occasion_ready = None
         self.defer_occasion = False
+        self.impulse_offer = None
         if getattr(system, "verbatim", None) is not None:
             from .verbatim import Tape
 
@@ -156,6 +163,7 @@ class InitiatedConversation(Conversation):
             self.acquired = self.acquired.clear()
         if new_day:
             self.occasion_ready = None
+            self.impulse_offer = None
             if getattr(self, "diary", None) is not None:
                 self.diary = replace(self.diary, focus=None, pending=None, previous=0)
             self.frame_state = self.quantity_state = self.motive_state = None
@@ -219,8 +227,14 @@ class InitiatedConversation(Conversation):
             from .occasion_review import follow
 
             return follow(self, day, self._converse(None, day, ablate=ablate, variant=variant))
+        if text is None and getattr(self, "impulse_offer", None) is not None:
+            from .impulse_session import draft
+
+            return draft(
+                self, day, self._converse(None, day, ablate=ablate, variant=variant), self.impulse_offer
+            )
         if text is not None:
-            self.occasion_ready = None
+            self.occasion_ready = self.impulse_offer = None
         if text is None or (
             idea is None
             and getattr(self, "tape", None) is None
