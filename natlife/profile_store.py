@@ -31,6 +31,10 @@ def signature(config):
         for k in ("version", "policy", "language", "cursor", "experience", "stance", "retention", "outcomes", "utility", "outcome_voice")
         if config.get(k)
     }
+    if config.get("occasions"):
+        for k in ("occasions", "pivot", "checked", "refocus", "occasion_retention", "occasion_imprint"):
+            if config.get(k):
+                hashes[k] = digest(ROOT / "adapters" / (config[k] + ".pt"))
     return json.dumps([1, hashes], sort_keys=True)
 
 
@@ -60,6 +64,11 @@ def pack(c, day):
     trials = getattr(c, "outcome_state", None)
     if trials is not None:
         data["outcomes"] = trials.packed()
+    diary = getattr(c, "diary", None)
+    if diary is not None and (diary.rows or diary.habits):
+        from .occasion_state import dump
+
+        data["diary"] = dump(c.system.occasions, diary)
     f = io.BytesIO()
     torch.save(data, f)
     if f.tell() > LIMIT:
@@ -96,6 +105,15 @@ def install(c, blob, now):
         c.outcome_state = Experience.unpack(state["outcomes"], stamp.toordinal(), turn)
     elif hasattr(c, "outcome_state"):
         c.outcome_state = None
+    if state.get("diary") is not None:
+        from .occasion_state import load
+
+        model = getattr(getattr(c, "system", None), "occasions", None)
+        if model is None:
+            raise ValueError("profile has no matching episode reader")
+        c.diary = load(model, state["diary"], stamp.toordinal(), turn)
+    elif hasattr(c,"diary"):
+        c.diary = None
     c.acquired = Acquired(memory, tastes=tastes)
     c.turn = turn
     a, b = state["adaptation"]

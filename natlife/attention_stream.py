@@ -34,6 +34,7 @@ NAMES = {
     "conflict": "核对变更",
     "quiet": "静候线索",
     "recollect": "深入回忆",
+    "episode": "换线索回忆",
 }
 
 
@@ -70,6 +71,7 @@ class Context:
     seen: tuple = ()
     topic: str = ""
     recall: Recollection | None = None
+    episode: object = None
 
 
 def freeze(c, day, out, previous=None):
@@ -184,6 +186,20 @@ def freeze(c, day, out, previous=None):
     same = bool(
         previous and previous.turn == c.turn and not out.get("corrected") and previous.day == ordinal
     )
+    episode = None
+    if getattr(c, "diary", None) is not None:
+        from .occasion_review import task
+
+        episode = task(c, ordinal, out, previous.episode if same else None)
+        if episode and not episode.complete:
+            latest = (
+                next((x for x in reversed(previous.agenda) if x.kind == "episode"), None)
+                if same
+                else None
+            )
+            attention.insert(
+                0, latest or Item("episode", turn=c.turn, salience=0.99, unresolved=True, step=1)
+            )
     if same:
         attention.extend(
             x
@@ -207,6 +223,7 @@ def freeze(c, day, out, previous=None):
         previous.seen if same else (),
         activity.get("topic", "") or (previous.topic if same else ""),
         a.recall,
+        episode,
     )
 
 
@@ -217,6 +234,7 @@ def fields(x, frame, level, busy):
         "counterfactual": 0.72,
         "association": 0.4,
         "recollect": 0.65 + 0.045 * x.step,
+        "episode": 0.57 + 0.035 * x.step,
         "verification": 0.53,
         "imprint": 0.18,
         "conflict": 0.64,
@@ -327,7 +345,7 @@ def inspect(item, frame, system):
         ]
         line = "下一步倾向于" + result + "。"
         if not frame.opened:
-            line = "当前对话已暂停主动发言。"
+            line = "这轮没有待补充的内容。"
         return (
             line,
             (frame.turn,),
@@ -515,6 +533,15 @@ class Proposal:
         # Called by the sole conversation writer. A queued item is not a
         # permission to speak. It can offer the question to the idle policy.
         f = self.frame
+        if f.episode and f.episode.complete:
+            from .occasion_review import attach
+
+            return bool(
+                stream.ready
+                and self.epoch == stream.epoch
+                and stream.level != "off"
+                and attach(f.episode, c, day, auto)
+            )
         proof = f.recall
         if not (
             stream.ready
@@ -539,6 +566,10 @@ class Proposal:
 
 
 def clear_recall(c, *, forget):
+    if getattr(c, "diary", None) is not None:
+        from .occasion_review import cancel
+
+        cancel(c)
     a = c.acquired.attention
     if a.recall:
         focus = replace(a, candidate=None, recall=None if forget else a.recall)
@@ -553,7 +584,9 @@ def assess(model, frame, system, level, busy=False, join_only=False):
     available = tuple(
         item
         for item in frame.agenda
-        if item not in frame.seen and not (item.kind == "recollect" and (join_only or frame.recall))
+        if item not in frame.seen
+        and not (item.kind == "recollect" and (join_only or frame.recall))
+        and not (item.kind == "episode" and (join_only or not frame.episode or frame.episode.complete))
     )
     rows = [fields(item, frame, level, busy) for item in available]
     if not rows:
@@ -561,7 +594,11 @@ def assess(model, frame, system, level, busy=False, join_only=False):
     i, utility, sync, expert = model.decide(rows)
     if i is not None and available and (not join_only or sync > 0.65):
         item = available[i]
-        if item.kind == "recollect":
+        if item.kind == "episode":
+            from .occasion_review import inspect as review_episode
+
+            frame, (line, refs, extras, details) = review_episode(item, frame, system, level)
+        elif item.kind == "recollect":
             frame, result = recall_one(item, frame, system, level)
             line, refs, extras, details = result
         else:
@@ -691,6 +728,12 @@ class Stream:
         self.interrupt()
         if level == "off":
             self.clear_ideas()
+            if self.frame and self.frame.episode:
+                self.frame = replace(
+                    self.frame,
+                    episode=None,
+                    agenda=tuple(x for x in self.frame.agenda if x.kind != "episode"),
+                )
             if self.frame and self.frame.recall:
                 self.frame = replace(self.frame, recall=None)
         self.level = level
@@ -805,8 +848,15 @@ class Stream:
                 self.inbox is not None
                 and self.ready
                 and epoch == self.epoch
-                and not frame.recall
-                and updated.recall
+                and (
+                    (not frame.recall and updated.recall)
+                    or (
+                        frame.episode
+                        and not frame.episode.complete
+                        and updated.episode
+                        and updated.episode.complete
+                    )
+                )
                 and not self.inbox.full()
             ):
                 self.inbox.put_nowait(Proposal(epoch, updated))

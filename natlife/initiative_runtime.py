@@ -55,6 +55,8 @@ class InitiativeSystem:
     motives: object = None
     outcomes: object = None
     self_view: object = None
+    practical: object = None
+    occasions: object = None
 
     @classmethod
     def load(cls, base, devices=False, version="n1_timing"):
@@ -130,6 +132,10 @@ class InitiatedConversation(Conversation):
         self.frame_state = self.quantity_state = self.motive_state = None
         self.claim_state = self.place_state = self.situation_state = None
         self.affect_trace = self.outcome_state = self.last_exchange = None
+        self.practical_state = None
+        self.diary = None
+        self.occasion_ready = None
+        self.defer_occasion = False
         if getattr(system, "verbatim", None) is not None:
             from .verbatim import Tape
 
@@ -149,9 +155,13 @@ class InitiatedConversation(Conversation):
         if getattr(self, "acquired", None) is not None:
             self.acquired = self.acquired.clear()
         if new_day:
+            self.occasion_ready = None
+            if getattr(self, "diary", None) is not None:
+                self.diary = replace(self.diary, focus=None, pending=None, previous=0)
             self.frame_state = self.quantity_state = self.motive_state = None
             self.claim_state = self.place_state = self.situation_state = None
             self.affect_trace = self.last_exchange = None
+            self.practical_state = None
             if getattr(self, "outcome_state", None) is not None:
                 self.outcome_state = self.outcome_state.clear()
             if getattr(self, "tape", None) is not None:
@@ -205,6 +215,12 @@ class InitiatedConversation(Conversation):
 
     @torch.inference_mode()
     def step(self, text, day, *, ablate="", variant=None, idea=None):
+        if text is None and getattr(self, "occasion_ready", None) is not None:
+            from .occasion_review import follow
+
+            return follow(self, day, self._converse(None, day, ablate=ablate, variant=variant))
+        if text is not None:
+            self.occasion_ready = None
         if text is None or (
             idea is None
             and getattr(self, "tape", None) is None
@@ -214,6 +230,8 @@ class InitiatedConversation(Conversation):
             and getattr(self.system, "situational", None) is None
             and getattr(self.system, "quantities", None) is None
             and getattr(self.system, "outcomes", None) is None
+            and getattr(self.system, "practical", None) is None
+            and getattr(self.system, "occasions", None) is None
         ):
             return self._converse(text, day, ablate=ablate, variant=variant)
         from .verbatim import Tape
@@ -238,6 +256,12 @@ class InitiatedConversation(Conversation):
         task_trace = getattr(self, "situation_state", None)
         situation = getattr(self.system, "situational", None)
         task = None
+        practical = getattr(self.system, "practical", None)
+        # Updated only from utterances. Quoted commands and role-play are
+        # outside this session's real plans. An interruption may discard
+        # the entire branch, including tentative changes of topic.
+        earlier = getattr(self, "practical_state", None)
+        plans = None
         phrasing = self.turn if variant is None else variant
         style = "participants"
         if copy is None and not tape.mode and self.active_role == "none":
@@ -297,6 +321,48 @@ class InitiatedConversation(Conversation):
                     without=without,
                     variant=variant if variant is not None else self.turn % 4,
                 )
+            if practical is not None:
+                plans, option = practical.step(
+                    None if ablate == "focus" else earlier, text, self.turn + 1
+                )
+                if reading is None and option is not None:
+                    reading = option
+                    style = "practical"
+        occasions = getattr(self.system, "occasions", None)
+        if occasions is not None:
+            from .occasion_dialogue import hear
+
+            self.diary, option = hear(
+                occasions,
+                getattr(self, "diary", None),
+                text,
+                now,
+                self.turn + 1,
+                available=reading is None
+                and copy is None
+                and not tape.mode
+                and self.active_role == "none",
+                forget=ablate == "focus",
+                background=getattr(self, "defer_occasion", False) and self.simulation is None,
+            )
+            if option is not None:
+                reading, style = option, "occasion"
+        if practical is not None:
+            # A different expert can suspend the current focus without
+            # turning its utterance into a new planning fact.
+            if (
+                (reading is not None and style != "practical")
+                or copy is not None
+                or tape.mode
+                or self.active_role != "none"
+            ):
+                if earlier is not None and ablate != "focus":
+                    from .practical_model import State
+
+                    plans = State(earlier.topics, self.turn + 1, 0)
+                else:
+                    plans = None
+            self.practical_state = plans
         projection = self._projection(text, single=style == "quantity") if reading is not None else None
         if projection is not None:
             message = reading.text
@@ -310,6 +376,8 @@ class InitiatedConversation(Conversation):
             result = self._operate(
                 day, message, style, reading.report(), reading.sources, ablate, variant
             )
+            if style == "occasion" and self.diary.pending is not None:
+                self.open = True
             if (
                 style in ("place", "claim")
                 and frames is not None

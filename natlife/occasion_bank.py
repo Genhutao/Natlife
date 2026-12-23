@@ -13,6 +13,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+from . import occasion_habits as consolidation
 from .durability import Durability, features
 from .imprint import Imprint
 from .native_projection import HORIZON, WIDTH
@@ -65,6 +66,7 @@ class Focus:
     turn: int
     day: int
     habit: bool = False
+    episode: int = 0
 
 
 @dataclass(frozen=True)
@@ -75,6 +77,20 @@ class Diary:
     turn: int = 0
     day: int = -1
     habits: tuple = ()
+    postings: object = None
+    pending: object = None
+
+    def __post_init__(self):
+        if self.postings is None:
+            from types import MappingProxyType
+
+            table = {}
+            for i, row in enumerate(self.rows):
+                for cell in row.cells:
+                    table.setdefault(cell.address, []).append(i)
+            object.__setattr__(
+                self, "postings", MappingProxyType({k: tuple(v) for k, v in table.items()})
+            )
 
     def count(self):
         return sum(c.factors.numel() for row in self.rows for c in row.cells) + sum(
@@ -96,6 +112,7 @@ class Outcome:
     displaced: tuple = ()
     trust: float = 0.0
     recovered: tuple = ()
+    episode: int = 0
 
 
 @torch.no_grad()
@@ -154,6 +171,7 @@ class OccasionBank(nn.Module):
         super().__init__()
         self.reader = reader
         self.basis = basis
+        self.identity = None
         self.control = control
         self.quick = quick
         self.imprint = imprint
@@ -164,18 +182,25 @@ class OccasionBank(nn.Module):
 
     @classmethod
     def load(cls, reader_name=None, capacity=192):
+        from .occasion_aspect import ASPECT, AspectReader
         from .spoken_probe import codebook
 
-        reader = OccasionReader.load(reader_name) if reader_name else OccasionReader.load()
-        return cls(
+        cls_reader = AspectReader if reader_name == ASPECT else OccasionReader
+        reader = cls_reader.load(reader_name) if reader_name else cls_reader.load()
+        from .concept_trace import _identity
+
+        basis, tokenizer = codebook()
+        model = cls(
             reader,
-            codebook()[0],
+            basis,
             Refocus.load(NAME + "_checked"),
             Refocus.load(),
             Imprint.load(),
             Durability.load(),
             capacity,
         ).eval()
+        model.identity = (_identity(basis), tokenizer)
+        return model
 
     def cell(self, field, value, turn):
         code = self.basis.lexical(value)
@@ -235,7 +260,18 @@ class OccasionBank(nn.Module):
         if focus and (day != focus.day or turn - focus.turn > 3):
             focus = None
         previous = state.previous if state.day == day and turn - state.previous <= 3 else 0
-        return Diary(rows, focus, previous, turn, day, state.habits)
+        patterns = state.habits
+        if day != state.day or turn % 16 == 0:
+            patterns = consolidation.retain(self.duration, patterns, day, turn)
+        return Diary(
+            rows,
+            focus,
+            previous,
+            turn,
+            day,
+            patterns,
+            state.postings if len(rows) == len(state.rows) else None,
+        )
 
     def store(self, state, item, impact):
         day, turn = state.day, state.turn
@@ -245,6 +281,8 @@ class OccasionBank(nn.Module):
         if not cells or not any(k != "day" for k in cells):
             return state, None
         happened = day - max(0, item.days_ago)
+        if happened < 0 or not (0 <= item.confidence <= 1 and 0 <= impact <= 1):
+            return state, None
         match = None
         if fresh:
             address = frozenset(c.address for c in cells.values())
@@ -281,7 +319,8 @@ class OccasionBank(nn.Module):
             rows.pop(evict)
         event = Event(happened, day, turn, tuple(cells.values()), impact, item.confidence)
         rows.append(event)
-        new_state = Diary(tuple(rows), None, turn, turn, day, state.habits)
+        stable = consolidation.learn(self, state, event, prior if match is not None else None)
+        new_state = Diary(tuple(rows), None, turn, turn, day, stable)
         return new_state, event
 
     @staticmethod
@@ -337,27 +376,45 @@ class OccasionBank(nn.Module):
             return clear, None
         if focus is None:
             return clear, None
-        answer = self.retrieve(state, focus, mode=mode, budget=budget, mask=mask, batch=batch)
-        return replace(state, focus=focus, previous=0), answer
+        return self.answer(state, focus, mode=mode, budget=budget, mask=mask, batch=batch)
+
+    def answer(self, state, focus, *, mode="walk", budget=12, mask=(), batch=3):
+        cursor = None
+        if mode == "walk" and not focus.habit:
+            from .occasion_walk import walk
+
+            answer, cursor = walk(self, state, focus, budget=budget, mask=mask, batch=batch)
+        else:
+            answer = self.retrieve(state, focus, mode=mode, budget=budget, mask=mask, batch=batch)
+        return replace(
+            state, focus=replace(focus, episode=answer.episode), previous=0, pending=cursor
+        ), answer
 
     @torch.inference_mode()
     def retrieve(self, state, focus, *, mode="adaptive", budget=12, mask=(), batch=6):
         target = focus.target
         anchors = focus.anchors
-        if not anchors or focus.habit:
+        if focus.habit:
+            return consolidation.recall(self, state, focus)
+        if not anchors:
             return Outcome("missing", target)
-        table = {}
+        if mode == "walk":
+            from .occasion_walk import walk
+
+            return walk(self, state, focus, budget=budget, batch=batch, mask=mask)[0]
         rows = state.rows
-        p = self.retained(rows, state.day, state.turn)
-        order = sorted(
-            range(len(rows)), key=lambda j: (p[j] * rows[j].reliability, rows[j].turn), reverse=True
-        )
-        for i in order:
-            if p[i] < 0.16:
-                continue
-            for c in rows[i].cells:
-                table.setdefault(c.address, []).append(i)
-        lists = {c.field: ([] if c.field in mask else table.get(c.address, [])) for c in anchors}
+        # Identify candidates by posting id, never by decoding all episodes.
+        hits = {c.field: (() if c.field in mask else state.postings.get(c.address, ())) for c in anchors}
+        pool = sorted(set().union(*hits.values()))
+        p = dict(zip(pool, self.retained([rows[i] for i in pool], state.day, state.turn), strict=True))
+        lists = {
+            k: sorted(
+                (i for i in ids if p[i] >= 0.16),
+                key=lambda i: (p[i] * rows[i].reliability, rows[i].turn),
+                reverse=True,
+            )
+            for k, ids in hits.items()
+        }
         # Prefer recent, well-addressed clues with fewer competitors.
         prior = {
             c.field: min(
@@ -385,6 +442,13 @@ class OccasionBank(nn.Module):
         final, i, opened, visits, first, exact, confidence = probe(
             net, prior, lists, read, budget=budget, mode=mode, batch=batch
         )
+        return self.conclude(state, focus, final, i, opened, visits, first, exact, confidence)
+
+    def conclude(self, state, focus, final, i, opened, visits, first, exact, confidence):
+        rows = state.rows
+        target = focus.target
+        anchors = focus.anchors
+        given = {c.field for c in anchors}
         meta = dict(probes=opened, visits=visits, discovered=first, trust=confidence)
         if final == "answer" and exact != (i,):
             final = "unverified"
@@ -395,7 +459,7 @@ class OccasionBank(nn.Module):
                         k
                         for k in FIELDS
                         if k != target
-                        and k not in lists
+                        and k not in given
                         and len({v.address for x in exact if (v := rows[x].get(k))}) >= 2
                     }
                 )
@@ -407,5 +471,12 @@ class OccasionBank(nn.Module):
         sources = tuple(sorted({w for c in facts for w in c.witnesses}))
         stale = tuple(sorted({w for c in facts for w in c.old}))
         return Outcome(
-            final, target, self.decode(facts[-1]), sources, trace=trace, displaced=stale, **meta
+            final,
+            target,
+            self.decode(facts[-1]),
+            sources,
+            trace=trace,
+            displaced=stale,
+            episode=winner.turn,
+            **meta,
         )

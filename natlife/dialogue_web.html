@@ -323,10 +323,15 @@ textarea{font-size:16px}
   <div class="metric" id="conceptMetric" hidden><span>其中概念参数</span><b id="conceptCount">0 个</b></div>
   <div class="metric" id="draftMetric" hidden><span>积累中 · 独立日期</span><b id="draftCount">0 · 0</b></div>
   <div class="metric" id="durableMetric" hidden><span>跨日固化 · 参数</span><b id="durableCount">0 · 0</b></div>
+  <div id="occasionPanel" hidden>
+   <div class="metric"><span>近期经历 · 跨日规律</span><b id="occasionCount">0 条 · 0 项</b></div>
+   <div class="metric"><span>情节参数 · 其中长期</span><b id="occasionWeights">0 · 0</b></div>
+   <details><summary>这次经历和平时习惯有何区别？</summary><p>每次经历可以关联人、地点、时间等线索。重复叙述同一天的事只算一个日期。模型在不同日期的多次经历中学习规律，核对某一次时仍需要那次的证据。显示的数字是当前保存的量，包括已减弱的参数。</p></details>
+  </div>
   <div id="outcomePanel" hidden>
    <div class="metric"><span>亲历反馈 · 不同日期</span><b id="outcomeCount">0 · 0</b></div>
    <div class="metric"><span>选择参数 · 有分歧的记录</span><b id="outcomeParameters">0 · 0</b></div>
-   <details><summary>哪些经历影响建议？</summary><p>合计包含概念参数和选择参数。效果、用时、体力和心情分别积累。同一办法在同一方面一天只计一次，至少三天后才参与个人推荐。时间太久、反馈矛盾或选择差别太小时，会暂缓判断。手动推进日期也会计入天数。开启档案后，本机会保存可还原办法名称的权重和来源编号。</p></details>
+   <details><summary>哪些经历影响建议？</summary><p>合计包括已启用的概念、情节和选择参数。效果、用时、体力和心情分别积累。同一办法在同一方面一天只计一次，至少三天后才参与个人推荐。时间太久、反馈矛盾或选择差别太小时，会暂缓判断。手动推进日期也会计入天数。开启档案后，本机会保存可还原办法名称的权重和来源编号。</p></details>
   </div>
   <div class="metric"><span>互动习惯</span><b id="tasteCount">0 次</b></div>
   <details><summary>如何形成经验？</summary><p>同一天反复描述同一事实只计一次。启用跨日固化后，对象的类别、特点或用途至少要在三个日期得到一致确认，才可能写进个人权重。新事实可撤销旧结论。同类对象的共同特点会单独用于推测。</p></details>
@@ -593,7 +598,7 @@ function recordDecision(r){
  pendingActivity=null;
  const thought=r.activity==='think'||r.continuation==='consider'||r.focus?.action==='consider';
  const spoken=!!r.text;
- const followup=r.voluntary&&consideredTurn===r.turn&&!r.plan_cancelled;
+ const followup=r.voluntary&&(consideredTurn===r.turn||r.style==='occasion')&&!r.plan_cancelled;
  consideredTurn=thought&&!spoken?r.turn:null;
  let outcome;
  if(r.resumed&&spoken)outcome='接着第 '+r.resumed+' 轮回应';
@@ -631,9 +636,9 @@ function activityEvent(r){
   case 'error':if(pendingActivity)recordActivity('cancel',pendingActivity.label+'未完成');pendingActivity=null;break
  }
 }
-let conceptParameters=0,choiceParameters=0;
+let conceptParameters=0,choiceParameters=0,occasionParameters=0;
 function displayExperience(){
- txt('weightCount',(conceptParameters+choiceParameters)+' 个');
+ txt('weightCount',(conceptParameters+choiceParameters+occasionParameters)+' 个');
  txt('conceptCount',conceptParameters+' 个');
  $('conceptMetric').hidden=$('outcomePanel').hidden
 }
@@ -655,6 +660,14 @@ function avatar(){
  return icon
 }
 function nearEnd(){return log.scrollHeight-log.clientHeight-log.scrollTop<36}
+let logHeight=log.clientHeight;
+new ResizeObserver(()=>{
+ const h=log.clientHeight;
+ if(h<logHeight&&log.scrollHeight-logHeight-log.scrollTop<36){
+  log.scrollTo({top:log.scrollHeight,behavior:'instant'})
+ }
+ logHeight=h
+}).observe(log)
 function showPending(r){
  const follow=!r.idle||nearEnd();
  let row=$('pendingThought');
@@ -778,6 +791,12 @@ function journalStatus(j){
 $('journal').onchange=()=>{ $('journal').disabled=true;send('journal',{enabled:$('journal').checked}) };
 $('discardLog').onclick=()=>{if(confirm('删除本次自动日志并停止记录？聊天页面、单独保存的快照和模型档案会保留。'))send('discard_log')};
 function receive(r){
+ if(r.occasions){
+  const m=r.occasions;
+  $('occasionPanel').hidden=false;occasionParameters=m.parameters;displayExperience();
+  txt('occasionCount',m.recent+' 条 · '+m.patterns+' 项');
+  txt('occasionWeights',m.parameters.toLocaleString('zh-CN')+' · '+m.slow.toLocaleString('zh-CN'));
+ }
  if(r.outcomes){
   const m=r.outcomes;
   $('outcomePanel').hidden=false;choiceParameters=m.parameters||0;displayExperience();

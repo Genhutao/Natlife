@@ -82,10 +82,12 @@ class Event(BaseModel):
         return self
 
 
-def infer(c, text, day, *, idea=None):
+def infer(c, text, day, *, idea=None, defer_occasion=False):
     try:
         started = time.perf_counter_ns()
         branch = c.branch()
+        if hasattr(branch, "defer_occasion"):
+            branch.defer_occasion = defer_occasion
         result = branch.step(text, day, idea=idea) if idea else branch.step(text, day)
         if hasattr(c, "system"):
             from .deliberation import explain
@@ -144,6 +146,9 @@ def create_app(
     reinstatement=None,
     autonomy=None,
     reverie="n1_reverie_trace",
+    practical=False,
+    practical_v2=False,
+    occasions=False,
 ):
     if autonomy and not (attention and proactive and reverie):
         raise ValueError("autonomy requires attention, initiative and a composer")
@@ -157,6 +162,10 @@ def create_app(
         raise ValueError("resume encoder needs active turn taking")
     if reinstatement and not attention:
         raise ValueError("recall requires ongoing attention")
+    if (practical or practical_v2 or occasions) and not proactive:
+        raise ValueError("additional readers require initiative")
+    if practical and practical_v2:
+        raise ValueError("choose one practical reader")
     if outcomes and not growth:
         raise ValueError("personal outcome weights require concept projections")
     if attention and not growth:
@@ -252,6 +261,17 @@ def create_app(
                 from .quantity_runtime import Quantities
 
                 app.state.network.quantities = Quantities.load(quantities)
+            if practical or practical_v2:
+                from .practical_model import WEIGHTS, WEIGHTS_V2, Practical
+
+                app.state.network.practical = Practical.load(WEIGHTS_V2 if practical_v2 else WEIGHTS)
+            if occasions:
+                from .occasion_aspect import ASPECT
+                from .occasion_bank import OccasionBank
+                from .occasion_pivot import Pivot
+
+                app.state.network.occasions = OccasionBank.load(ASPECT, capacity=72)
+                app.state.network.occasions.pivot = Pivot.load()
             if motives:
                 if motives.startswith("role_continuity_"):
                     from .role_continuity import Continuity as Motives
@@ -432,6 +452,17 @@ def create_app(
         )
     if situational:
         components["situational"] = situational
+    if practical or practical_v2:
+        components["practical"] = "n1_practical_v2" if practical_v2 else "n1_practical"
+    if occasions:
+        components.update(
+            pivot="n1_occasion_pivot",
+            occasions="n1_occasion_aspect",
+            refocus="n1_refocus",
+            checked="n1_refocus_checked",
+            occasion_retention="n1_durability",
+            occasion_imprint="n1_incremental",
+        )
     if outcomes:
         components.update(
             outcomes=outcomes, utility="n1_outcome_update_trace", outcome_voice="n1_outcome_voice"
@@ -544,6 +575,14 @@ def create_app(
 
         async def deliver(payload):
             nonlocal profile
+            if occasions and payload["type"] in ("ready", "step", "profile", "day", "reset", "undo"):
+                diary = getattr(c, "diary", None)
+                payload["occasions"] = dict(
+                    recent=len(diary.rows) if diary else 0,
+                    patterns=len(diary.habits) if diary else 0,
+                    parameters=diary.count() if diary else 0,
+                    slow=sum(h.size() for h in diary.habits) if diary else 0,
+                )
             if outcomes and payload["type"] in ("ready", "step", "profile", "day", "reset", "undo"):
                 from .outcome_memory import Experience
                 from .outcome_runtime import metrics
@@ -913,6 +952,8 @@ def create_app(
                         ):
                             idea = stream.visible_idea(c.turn, day)
                             compute = partial(infer, idea=(stream.composer, idea))
+                        if occasions and stream and auto and stream.level != "off" and item.text:
+                            compute = partial(compute, defer_occasion=True)
                         if observe:
                             branch, output = await traced(compute, c, item.text or None, day, activity)
                         else:
@@ -1042,6 +1083,9 @@ if __name__ == "__main__":
         choices=("statement_source_refined", "statement_source_composed", "statement_source_spans"),
     )
     parser.add_argument("--situational")
+    parser.add_argument("--practical", action="store_true")
+    parser.add_argument("--practical-v2", action="store_true")
+    parser.add_argument("--occasions", action="store_true")
     parser.add_argument("--outcomes")
     parser.add_argument("--frames")
     parser.add_argument("--resumption")
@@ -1119,6 +1163,9 @@ if __name__ == "__main__":
             place_view=args.place_view,
             situational=args.situational,
             outcomes=args.outcomes,
+            practical=args.practical,
+            practical_v2=args.practical_v2,
+            occasions=args.occasions,
             resumption=args.resumption,
             quantities=args.quantities,
             motives=args.motives,

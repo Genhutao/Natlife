@@ -120,6 +120,10 @@ def evaluate(name, seed=924717, threshold=0.65):
             for f in (
                 "occasion_bank.py",
                 "occasion_model.py",
+                "occasion_habits.py",
+                "occasion_walk.py",
+                "occasion_aspect.py",
+                "adapters/n1_incremental.pt",
                 "occasion_holdout.py",
                 "occasion_audit.py",
                 "refocus.py",
@@ -132,7 +136,7 @@ def evaluate(name, seed=924717, threshold=0.65):
         scope="Numeric episodic state and a single live utterance, without archived text or external inference. Each independent probe uses the same trained reader. Strict counts status, field, value and support ids. Already-reviewed scenarios remain diagnostic only.",
         runs={},
     )
-    for mode in ("single", "fast", "checked", "adaptive"):
+    for mode in ("single", "fast", "checked", "adaptive", "walk"):
         result = metrics(net, data, mode, threshold)
         print(mode, dict(result["total"]), flush=True)
         info["runs"][mode] = result

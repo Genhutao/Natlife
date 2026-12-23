@@ -222,6 +222,28 @@ def describe(before, after, text, day, out):
             checks.append("未把想象内容写入事实记忆。")
         else:
             summary = "复述本页最近一次展示的线索核验结果，沿用它的原始来源。"
+    if out.get("style") == "occasion":
+        from .occasion_dialogue import NAMES
+        if op["event"] in ("record","amend","append"):
+            summary="这轮补充了一段经历。单次记录不会直接变成习惯。"
+        elif op["habit"]:
+            summary=f"正在核对不同日期的记录，共有 {len(refs)} 条支持来源。"
+        else:
+            names=list(dict.fromkeys(NAMES[k] for k in op["probes"]))
+            summary="依次核对了" + "、".join(names) + "。" if names else "缺少能定位那次经历的线索。"
+            if op["discovered"]>1:
+                checks.append(f"第 {op['discovered']} 次查找时找到了相符的记录。")
+        if op["revised"]:
+            checks.append("排除了更正前的旧信息。")
+    if out.get("style") == "practical":
+        count = len(op["constraint_spans"])
+        summary = f"打算来自第 {op['goal_source']} 轮，这次用到了 {count} 条限制。"
+        if op["event"] == "original":
+            checks.append("这次问的是最初的要求。")
+        if op.get("revision"):
+            checks.append(f"第 {op['revision']} 轮对要求做过调整。")
+        if op.get("action") != "none":
+            checks.append("建议和已经发生的事分开记录。")
     if out.get("style") == "situation":
         summary = "我从之前的打算和后来补充的限制中找回了你问的部分。"
         if op.get("cleared"):
