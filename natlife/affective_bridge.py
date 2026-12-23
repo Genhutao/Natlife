@@ -37,6 +37,8 @@ def eligible(d, out, change, act):
         return False
     if change is not None and change.response is not None and change.response.evidence != "dialogue":
         return False
+    if d.action in ("exchange", "affect_history"):
+        return d.confidence >= 0.90 and d.preference != "silence"
     social = out.get("social") or {}
     request = social.get("request", "plain")
     if request not in ("plain", "listen", "advice", "silence"):
@@ -81,6 +83,14 @@ def evidence(data, before, after, text, day, refs, checks):
     )
     if not refs and data["action"] == "clarify":
         summary = "我还没有足够的线索确定当事人的感受，先向你确认。"
+    if data["action"] == "exchange":
+        summary = "这轮是在征求发问或倾诉的许可。"
+    elif data["action"] == "affect_history":
+        summary = (
+            "我对照了前后的情绪记录和各自的来源。"
+            if refs
+            else "现有记录不足以确定是谁或心情怎样变化。"
+        )
     prior = getattr(before, "affect_trace", None)
     if text and prior is not None and any(n < after.turn for n in refs) and not after.turn <= prior.turn:
         _, no_history = before.system.affective.step(None, text, after.turn, day.toordinal())

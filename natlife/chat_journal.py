@@ -10,7 +10,7 @@ from uuid import uuid4
 
 HOME = Path(__file__).resolve().parent / "adapters" / "chat_reviews"
 FIELDS = """input text turn tick mood role style day source sources signal track activity channel voluntary
-recorded confidence intention continuation reader social reflection focus growth pending_focus pending_work operation situation deliberation affective
+recorded confidence intention continuation reader social speaker_view reflection focus growth pending_focus pending_work operation situation deliberation affective
 ended reason floor timing_cue corrected delivery disposition adapted units move match pace thought_step
 days auto case active""".split()
 ACTIONS = ("say", "tick", "advance", "feedback", "undo", "exercise", "stop", "auto", "calibrate")

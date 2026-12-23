@@ -268,7 +268,9 @@ def describe(before, after, text, day, out):
             elif op["status"] == "conflict":
                 summary = f"这次关于{criterion}的反馈和先前有冲突，暂停采用原来的推荐。"
             else:
-                summary = f"这项体验涉及{criterion}，同一办法在这个方面已有 {op['support'][0]} 天的反馈。"
+                summary = (
+                    f"这项体验涉及{criterion}，同一办法在这个方面已有 {op['support'][0]} 天的反馈。"
+                )
             if op["committed"]:
                 checks.append(f"本次更新后，个人选择权重共有 {op['parameters']} 个参数。")
         elif op["action"] == "basis":
@@ -332,6 +334,10 @@ def describe(before, after, text, day, out):
             summary = "这次我沿用了前一个问题的时间或目标，并结合这一轮的提示回忆。"
         else:
             summary = "我在按日期变化的记忆中查找这段经历。"
+    if out.get("style") == "social_subject":
+        from .social_subject import describe_view
+
+        summary = describe_view(before, after, text, day, out["speaker_view"], checks)
     if out.get("style") == "affective":
         from .affective_bridge import evidence
 

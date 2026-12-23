@@ -56,6 +56,135 @@ def all_classes(out):
 
 
 def prepare(name):
+    if name.startswith("n1_native_binding"):
+        from .native_binding import Binder
+        from .timeline import batch_text
+
+        rows = [
+            "我把铅笔落在藏书室了。",
+            "谁拿着我的雨衣？",
+            "这一幕你是阿律，我演小梁。",
+            "书在一楼，花在二楼。",
+            "说过要去游泳的是谁？",
+            "你要喝杯茶吗？",
+        ]
+        return Binder.load(name), (batch_text(rows)[0],), tuple, all_classes
+    if name.startswith("n1_discourse"):
+        from .timeline import batch_text
+        from .viewpoint import PointOfView
+
+        phrases = [
+            "你要扮成一位叫谷琪的画家，这场我叫吴雨。",
+            "我叫阿杜，你饰演那个叫花影的店员。",
+            "你还记得自己的名字是什么吗？",
+            "这回改你来演坏人。",
+            "他只是喊了一句‘出戏’，接着来。",
+            "这回结束表演。",
+        ]
+        return PointOfView.load(name), batch_text(phrases), lambda out: tuple(out[:-1]), all_classes
+    if name.startswith("n1_resumption"):
+        from .timeline import batch_text
+        from .turntaking import load_floor
+
+        class Reading(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.net = load_floor(name)
+
+            def forward(self, ids, lengths):
+                x = self.net.encoder(ids, lengths)[0]
+                p = torch.nn.functional.pad(x.softmax(-1), (0, 1))
+                z, h = self.net(p.view(2, 4, -1))
+                return x, z, h
+
+        phrases = [
+            "我说完之前你别出声。",
+            "她比我早到半小时。",
+            "她后来很担心。",
+            "讲完了，你怎么看？",
+            "先让我发完。",
+            "我想听个建议。",
+            "那是她的原话。",
+            "现在可以回答了。",
+        ]
+        return Reading().eval(), batch_text(phrases), tuple, all_classes
+    if name == "n1_social_subject_voice":
+        from .social_subject_voice import RESPONSES, N, Utterance
+
+        net = Utterance.load()
+        frames = torch.tensor(
+            [[index, variant] for index in range(1, RESPONSES.index("to_user")) for variant in range(N)]
+        )
+        return net, (frames,), lambda y: (y,), all_classes
+    if name.startswith("n1_social_subject"):
+        from .social_subject import ViewNet, features
+        from .timeline import batch_text
+
+        rows = [
+            ("你也觉得累了吗？", "blank", "plain"),
+            ("这是什么意思啊？", "appetite", "engage"),
+            ("这是什么意思啊？", "mood", "engage"),
+            ("我觉得你有点跑题了。", "tired", "engage"),
+            ("你心情还好吗？", "repair", "reflect"),
+            ("他这会儿吃过饭了吗？", "meal", "engage"),
+            ("要不要一起喝点水？", "blank", "plain"),
+            ("刚才她是什么心情？", "blank", "plain"),
+            ("我们俩谁的感受有变化？", "blank", "plain"),
+        ]
+        ids = batch_text([r[0] for r in rows])[0]
+        cue = torch.cat([features(t, a) for _, t, a in rows])
+        return ViewNet.load(name), (ids, cue), tuple, all_classes
+    if name.startswith("n1_affective_temporal"):
+        from .affective_delta import DeltaReader
+        from .neural_dialogue import restore
+        from .timeline import batch_text
+
+        class Boundaries(DeltaReader):
+            def forward(self, ids):
+                return self.features(ids)
+
+        net = Boundaries()
+        net.load_state_dict(restore(name)["model"])
+        rows = [
+            "许辰说自己有些烦躁，我倒挺开心。",
+            "她本来是什么感觉？",
+            "我想再问一件事情，方便吗？",
+            "他和我谁先改变了心情？",
+            "我紧张得手心冒汗了。",
+            "不能给我一点安静的时间吗？",
+            "先别给建议，我想说会儿话。",
+            "对方的心情跟现在一样吗？",
+            "演讲马上开始，文件找不到了，我慌得不行。",
+        ]
+        return net.eval(), (batch_text(rows)[0],), tuple, all_classes
+    if name == "n1_affective_shift_voice":
+        from .affective_shift_fit import rows
+        from .affective_shift_voice import ShiftVoice
+
+        net = ShiftVoice.load(name)
+
+        class Expression(torch.nn.Module):
+            def __init__(self, module):
+                super().__init__()
+                self.module = module
+
+            def forward(self, x):
+                m = self.module
+                hidden = torch.nn.functional.silu(m.project(x)[:, None] + m.embed.weight[None])
+                return m.words(hidden)
+
+        frames = torch.tensor([v for v, _ in rows()])
+        args = []
+        # Construct the one-hot categorical frame on the host. Check that
+        # separating this pure encoding from the projection changes no scores.
+        hook = net.project.register_forward_pre_hook(lambda _, xs: args.append(xs[0]))
+        try:
+            reference = net(frames)
+        finally:
+            hook.remove()
+        wrapper = Expression(net).eval()
+        torch.testing.assert_close(reference, wrapper(*args))
+        return wrapper, tuple(args), lambda y: (y,), all_classes
     if name.startswith("n1_citation"):
         from random import Random
 
@@ -365,7 +494,16 @@ def compare(name, device):
         model.to(dev)
         x = tuple(v.to(dev) for v in args)
         if dev.type == "privateuseone" and name.startswith(
-            ("n1_situational", "statement_source_", "n1_citation", "n1_outcome", "n1_participant_frames")
+            (
+                "n1_situational",
+                "statement_source_",
+                "n1_citation",
+                "n1_outcome",
+                "n1_participant_frames",
+                "n1_affective",
+                "n1_social_subject",
+                "n1_native_binding",
+            )
         ):
             with DeviceOps(dev):
                 out = fmt(model(*x))
@@ -378,7 +516,18 @@ def compare(name, device):
     reference = compute(torch.device("cpu"))
     with warnings.catch_warnings():
         warnings.filterwarnings("error", message=".*will fall back to run on the CPU.*")
-        actual = compute(device)
+        if name.startswith(("n1_discourse", "n1_resumption")):
+            from unittest.mock import patch
+
+            import neural.model as neural
+
+            from .gpu_check import rotation
+
+            encoder = model.net.encoder if name.startswith("n1_resumption") else model
+            with patch.object(neural, "_apply_rope", rotation(encoder.attn_config.head_dim, device)):
+                actual = compute(device)
+        else:
+            actual = compute(device)
     assert before == digest(path)
     return dict(
         sha256=before,
@@ -401,6 +550,11 @@ def run(
     outcomes="",
     motives="",
     frames="",
+    affective="",
+    self_view="",
+    resumption="",
+    binding="",
+    cast_view="",
 ):
     import torch_directml as dml
 
@@ -427,6 +581,9 @@ def run(
         quantity,
         "n1_role_goal_general",
         *(s for s in (tempo, reverie, motives) if s),
+        *((affective, "n1_affective_shift_voice") if affective else ()),
+        *((self_view, "n1_social_subject_voice") if self_view else ()),
+        *(n for n in (resumption, cast_view, binding) if n),
         *(
             (frames, "n1_participant_frames_v3", "n1_participant_frames_footing")
             if frames.startswith("n1_participant_frames_mix")
@@ -470,6 +627,11 @@ if __name__ == "__main__":
     p.add_argument("--outcomes", default="")
     p.add_argument("--motives", default="")
     p.add_argument("--frames", default="")
+    p.add_argument("--affective", default="")
+    p.add_argument("--self-view", default="")
+    p.add_argument("--resumption", default="")
+    p.add_argument("--binding", default="")
+    p.add_argument("--cast-view", default="")
     args = p.parse_args()
     if not all((args.name, args.quantity, args.tag)) or any(
         s and not s.replace("_", "").isalnum() for s in vars(args).values()

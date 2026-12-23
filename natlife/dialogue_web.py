@@ -125,6 +125,8 @@ def create_app(
     citation_name="n1_citation",
     verbatim=None,
     affective=None,
+    self_view=None,
+    cast_view=None,
     retention=None,
     imprint=None,
     reader=None,
@@ -165,6 +167,10 @@ def create_app(
         raise ValueError("a concept reader requires growth")
     if retention and not growth:
         raise ValueError("durable concepts require growth")
+    if cast_view and theatre != "n1_recipient":
+        raise ValueError("joint cast perception requires recipient theatre")
+    if self_view and not (affective or "").startswith("n1_affective_temporal"):
+        raise ValueError("social speaker tracking requires temporal affect")
     if affective and not (proactive and stance):
         raise ValueError("affective memory requires initiative and stance")
     if verbatim and not proactive:
@@ -257,6 +263,10 @@ def create_app(
                 from .theatre_model import Theatre
 
                 app.state.network.theatre = Theatre.load(theatre)
+                if cast_view:
+                    from .viewpoint import PointOfView
+
+                    app.state.network.theatre.perspective = PointOfView.load(cast_view)
                 if afterthought:
                     from .afterthought import Continuation
 
@@ -308,9 +318,18 @@ def create_app(
                             components["attribution"]
                         )
             if affective:
-                from .affective_memory import AffectiveMemory
+                if affective.startswith("n1_affective_temporal"):
+                    from .affective_temporal import TemporalAffect
 
-                app.state.network.affective = AffectiveMemory.load(affective)
+                    app.state.network.affective = TemporalAffect.load(affective)
+                else:
+                    from .affective_memory import AffectiveMemory
+
+                    app.state.network.affective = AffectiveMemory.load(affective)
+            if self_view:
+                from .social_subject import SelfView
+
+                app.state.network.self_view = SelfView.load(app.state.network.affective, self_view)
             if verbatim:
                 from .verbatim import Verbatim
 
@@ -430,6 +449,10 @@ def create_app(
         components["motive_policy"] = motive_policy or "n1_role_goal_policy"
     if resumption:
         components["resumption"] = resumption
+    if self_view:
+        components["self_view"] = self_view
+    if cast_view:
+        components["cast_view"] = cast_view
     if affective:
         components["affective"] = affective
     if verbatim:
@@ -1003,6 +1026,8 @@ if __name__ == "__main__":
     )
     parser.add_argument("--verbatim")
     parser.add_argument("--affective")
+    parser.add_argument("--self-view")
+    parser.add_argument("--cast-view", choices=("n1_discourse_dual",))
     parser.add_argument("--retention")
     parser.add_argument("--imprint")
     parser.add_argument("--reader")
@@ -1079,6 +1104,8 @@ if __name__ == "__main__":
             citation_name=args.citation_name,
             verbatim=args.verbatim,
             affective=args.affective,
+            self_view=args.self_view,
+            cast_view=args.cast_view,
             retention=args.retention,
             imprint=args.imprint,
             reader=args.reader,

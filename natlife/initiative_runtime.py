@@ -54,6 +54,7 @@ class InitiativeSystem:
     quantities: object = None
     motives: object = None
     outcomes: object = None
+    self_view: object = None
 
     @classmethod
     def load(cls, base, devices=False, version="n1_timing"):
@@ -128,7 +129,7 @@ class InitiatedConversation(Conversation):
         self.tape = None
         self.frame_state = self.quantity_state = self.motive_state = None
         self.claim_state = self.place_state = self.situation_state = None
-        self.affect_trace = self.outcome_state = None
+        self.affect_trace = self.outcome_state = self.last_exchange = None
         if getattr(system, "verbatim", None) is not None:
             from .verbatim import Tape
 
@@ -150,7 +151,7 @@ class InitiatedConversation(Conversation):
         if new_day:
             self.frame_state = self.quantity_state = self.motive_state = None
             self.claim_state = self.place_state = self.situation_state = None
-            self.affect_trace = None
+            self.affect_trace = self.last_exchange = None
             if getattr(self, "outcome_state", None) is not None:
                 self.outcome_state = self.outcome_state.clear()
             if getattr(self, "tape", None) is not None:
@@ -453,7 +454,31 @@ class InitiatedConversation(Conversation):
                 text, self.floor_state
             )
         affect = trace = None
-        if text is not None and getattr(self.system, "affective", None) is not None:
+        addressed = None
+        self_view = getattr(self.system, "self_view", None)
+        if (
+            self_view
+            and text
+            and self.active_role == "none"
+            and self.floor_action in ("pass", "single")
+            and not getattr(self.tape, "mode", None)
+            and ablate != "self_view"
+        ):
+            addressed = self_view.observe(
+                text,
+                self.last_exchange,
+                self.affect_trace,
+                self.turn + 1,
+                day.toordinal(),
+                without=ablate,
+            )
+        if addressed is not None:
+            # A question about the assistant or our last response is not a new
+            # report of the user's mood. Leave both dated memories untouched.
+            social_read = None
+            querying = False
+            memory_event = "plain"
+        elif text is not None and getattr(self.system, "affective", None) is not None:
             trace, affect = self.system.affective.step(
                 getattr(self, "affect_trace", None),
                 text,
@@ -610,6 +635,14 @@ class InitiatedConversation(Conversation):
                     change = change.without_speech()
                 else:
                     change = None
+            if addressed is not None:
+                if signal in (*ROLES[1:], "role_exit") or (
+                    change is not None and change.form in ("casting", "quoted", "exit")
+                ):
+                    addressed = None
+                else:
+                    signal = addressed.signal
+                    reading = name_override = binding = view = role_confidence = change = finding = None
             if signal is not None:
                 # Project onto the joint neural state *before* per-session supervised corrections.
                 labels = torch.zeros(1, len(SIGNALS))
@@ -640,6 +673,8 @@ class InitiatedConversation(Conversation):
         if social_read is not None:
             output["social"] = social_read.metrics()
         act = output["signal"]
+        if addressed is not None and act != addressed.signal:
+            addressed = None  # A supervised correction has precedence.
         if self.acquired is not None and text is not None:
             if change is not None and (change.signal is None or change.signal == act):
                 self.acquired = change.state
@@ -767,10 +802,11 @@ class InitiatedConversation(Conversation):
                 scene_reply = None
             else:
                 self.motive_state = candidate
-        return self.express(
+        spoken = self.express(
             output,
             act,
             day,
+            addressed=addressed,
             scene_reply=scene_reply,
             finding=finding,
             reading=reading,
@@ -778,6 +814,15 @@ class InitiatedConversation(Conversation):
             change=change,
             affect=affect,
         )
+        if self_view and text:
+            from .social_subject import Focus as ExchangeFocus
+
+            self.last_exchange = (
+                ExchangeFocus(addressed.topic, self.turn, day.toordinal())
+                if addressed and spoken.get("style") == "social_subject" and spoken.get("text")
+                else None
+            )
+        return spoken
 
     @torch.inference_mode()
     def correct(self, turn, intent):
@@ -819,6 +864,7 @@ class InitiatedConversation(Conversation):
         change=None,
         affect=None,
         scene_reply=None,
+        addressed=None,
     ):
         self.active_role = out["role"]
         work = "none"
@@ -1028,7 +1074,24 @@ class InitiatedConversation(Conversation):
 
             if eligible(affect, out, change, act):
                 vocal = render(lambda: affect.realize(variant))
-        if scene_reply is not None and speech != "quiet":
+        if addressed is not None and speech != "quiet" and not out.get("corrected"):
+            vocal = render(lambda: addressed.realize(variant))
+        if addressed is not None and vocal:
+            refs = list(addressed.sources)
+            self.subject = self.preview = self.story_source = None
+            out.update(
+                text=vocal,
+                ended=True,
+                style="social_subject",
+                channel="speak",
+                track="focus",
+                source=refs[0] if refs else None,
+                sources=refs,
+                linked=bool(refs),
+                match=round(addressed.confidence, 5),
+                speaker_view=addressed.metrics(),
+            )
+        elif scene_reply is not None and speech != "quiet":
             # A scene goal uses the same floor and one send path. Drop the idle
             # continuation of the unrelated generic scene after a goal update.
             self.subject = self.preview = self.story_source = None
