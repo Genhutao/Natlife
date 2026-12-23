@@ -1,0 +1,634 @@
+{
+  "note": "Same prompts, split, and identical WASM vectors. Rows are correlated. A cluster only counts if all its variants passed in both wordings. No pooling.",
+  "manifests": {
+    "dev1": {
+      "seal": "c7e87690dec7abeb47d19e3e7b67a0e567f372e368b3b069a296f375ae15ad06",
+      "report": "7b18aca366915b47639ef78159e5b5b023b075a7e00ad4930ed814720c9cc540"
+    },
+    "dev2": {
+      "seal": "5749352eea677e9f8ba399b1fb21b9fda793f9e0f79ccd4de3415b3b370bfcb4",
+      "report": "f10a32e344a7cb609fe43e4cd0b639dfd4bcbb51c76af53b29033be5ff87a386"
+    },
+    "dev3": {
+      "seal": "2636ad24c200b5d0a2dcd2928a209a4ef6551266e2fc2ed147ad177b277473c9",
+      "report": "6c234ed4bf744e32a31f980e4efefdb4c4d1ac3fb3913c433d092eced825faf6"
+    }
+  },
+  "code": "ae5183d1e74de1273f4cd748281dfadf654081c5b527a95ad739326ae8926f09",
+  "comparisons": {
+    "recall_to_a": {
+      "excluded_families": {
+        "questions": 8,
+        "retained": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 8
+      },
+      "pilot_reworded": {
+        "questions": 16,
+        "retained": 1,
+        "gained": 9,
+        "lost": 2,
+        "neither": 4
+      },
+      "pilot_original": {
+        "questions": 16,
+        "retained": 7,
+        "gained": 5,
+        "lost": 1,
+        "neither": 3
+      },
+      "excluded_extra": {
+        "questions": 16,
+        "retained": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 16
+      },
+      "order_original": {
+        "questions": 179,
+        "retained": 53,
+        "gained": 63,
+        "lost": 12,
+        "neither": 51
+      },
+      "order_rephrased": {
+        "questions": 179,
+        "retained": 65,
+        "gained": 53,
+        "lost": 11,
+        "neither": 50
+      },
+      "historical_pilot": {
+        "questions": 24,
+        "retained": 1,
+        "gained": 9,
+        "lost": 2,
+        "neither": 12
+      },
+      "all_excluded_families": {
+        "questions": 24,
+        "retained": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 24
+      },
+      "raw_ast_family": {
+        "questions": 137,
+        "retained": 23,
+        "gained": 51,
+        "lost": 3,
+        "neither": 60
+      },
+      "predicate_and_reduction": {
+        "questions": 74,
+        "retained": 6,
+        "gained": 28,
+        "lost": 0,
+        "neither": 40
+      },
+      "prompt_pairs": {
+        "questions": 179,
+        "retained": 35,
+        "gained": 68,
+        "lost": 7,
+        "neither": 69
+      }
+    },
+    "recall_to_b": {
+      "excluded_families": {
+        "questions": 8,
+        "retained": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 8
+      },
+      "pilot_reworded": {
+        "questions": 16,
+        "retained": 3,
+        "gained": 4,
+        "lost": 0,
+        "neither": 9
+      },
+      "pilot_original": {
+        "questions": 16,
+        "retained": 8,
+        "gained": 3,
+        "lost": 0,
+        "neither": 5
+      },
+      "excluded_extra": {
+        "questions": 16,
+        "retained": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 16
+      },
+      "order_original": {
+        "questions": 179,
+        "retained": 64,
+        "gained": 107,
+        "lost": 1,
+        "neither": 7
+      },
+      "order_rephrased": {
+        "questions": 179,
+        "retained": 73,
+        "gained": 98,
+        "lost": 3,
+        "neither": 5
+      },
+      "historical_pilot": {
+        "questions": 24,
+        "retained": 3,
+        "gained": 4,
+        "lost": 0,
+        "neither": 17
+      },
+      "all_excluded_families": {
+        "questions": 24,
+        "retained": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 24
+      },
+      "raw_ast_family": {
+        "questions": 137,
+        "retained": 26,
+        "gained": 101,
+        "lost": 0,
+        "neither": 10
+      },
+      "predicate_and_reduction": {
+        "questions": 74,
+        "retained": 6,
+        "gained": 60,
+        "lost": 0,
+        "neither": 8
+      },
+      "prompt_pairs": {
+        "questions": 179,
+        "retained": 41,
+        "gained": 127,
+        "lost": 1,
+        "neither": 10
+      }
+    },
+    "a_to_b": {
+      "excluded_families": {
+        "questions": 8,
+        "retained": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 8
+      },
+      "pilot_reworded": {
+        "questions": 16,
+        "retained": 4,
+        "gained": 3,
+        "lost": 6,
+        "neither": 3
+      },
+      "pilot_original": {
+        "questions": 16,
+        "retained": 9,
+        "gained": 2,
+        "lost": 3,
+        "neither": 2
+      },
+      "excluded_extra": {
+        "questions": 16,
+        "retained": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 16
+      },
+      "order_original": {
+        "questions": 179,
+        "retained": 114,
+        "gained": 57,
+        "lost": 2,
+        "neither": 6
+      },
+      "order_rephrased": {
+        "questions": 179,
+        "retained": 116,
+        "gained": 55,
+        "lost": 2,
+        "neither": 6
+      },
+      "historical_pilot": {
+        "questions": 24,
+        "retained": 4,
+        "gained": 3,
+        "lost": 6,
+        "neither": 11
+      },
+      "all_excluded_families": {
+        "questions": 24,
+        "retained": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 24
+      },
+      "raw_ast_family": {
+        "questions": 137,
+        "retained": 73,
+        "gained": 54,
+        "lost": 1,
+        "neither": 9
+      },
+      "predicate_and_reduction": {
+        "questions": 74,
+        "retained": 34,
+        "gained": 32,
+        "lost": 0,
+        "neither": 8
+      },
+      "prompt_pairs": {
+        "questions": 179,
+        "retained": 100,
+        "gained": 68,
+        "lost": 3,
+        "neither": 8
+      }
+    },
+    "recall_to_c": {
+      "excluded_families": {
+        "questions": 8,
+        "retained": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 8
+      },
+      "pilot_reworded": {
+        "questions": 16,
+        "retained": 3,
+        "gained": 4,
+        "lost": 0,
+        "neither": 9
+      },
+      "pilot_original": {
+        "questions": 16,
+        "retained": 8,
+        "gained": 3,
+        "lost": 0,
+        "neither": 5
+      },
+      "excluded_extra": {
+        "questions": 16,
+        "retained": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 16
+      },
+      "order_original": {
+        "questions": 179,
+        "retained": 64,
+        "gained": 109,
+        "lost": 1,
+        "neither": 5
+      },
+      "order_rephrased": {
+        "questions": 179,
+        "retained": 75,
+        "gained": 97,
+        "lost": 1,
+        "neither": 6
+      },
+      "historical_pilot": {
+        "questions": 24,
+        "retained": 3,
+        "gained": 4,
+        "lost": 0,
+        "neither": 17
+      },
+      "all_excluded_families": {
+        "questions": 24,
+        "retained": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 24
+      },
+      "raw_ast_family": {
+        "questions": 137,
+        "retained": 26,
+        "gained": 103,
+        "lost": 0,
+        "neither": 8
+      },
+      "predicate_and_reduction": {
+        "questions": 74,
+        "retained": 6,
+        "gained": 62,
+        "lost": 0,
+        "neither": 6
+      },
+      "prompt_pairs": {
+        "questions": 179,
+        "retained": 42,
+        "gained": 128,
+        "lost": 0,
+        "neither": 9
+      }
+    },
+    "a_to_c": {
+      "excluded_families": {
+        "questions": 8,
+        "retained": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 8
+      },
+      "pilot_reworded": {
+        "questions": 16,
+        "retained": 4,
+        "gained": 3,
+        "lost": 6,
+        "neither": 3
+      },
+      "pilot_original": {
+        "questions": 16,
+        "retained": 9,
+        "gained": 2,
+        "lost": 3,
+        "neither": 2
+      },
+      "excluded_extra": {
+        "questions": 16,
+        "retained": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 16
+      },
+      "order_original": {
+        "questions": 179,
+        "retained": 114,
+        "gained": 59,
+        "lost": 2,
+        "neither": 4
+      },
+      "order_rephrased": {
+        "questions": 179,
+        "retained": 117,
+        "gained": 55,
+        "lost": 1,
+        "neither": 6
+      },
+      "historical_pilot": {
+        "questions": 24,
+        "retained": 4,
+        "gained": 3,
+        "lost": 6,
+        "neither": 11
+      },
+      "all_excluded_families": {
+        "questions": 24,
+        "retained": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 24
+      },
+      "raw_ast_family": {
+        "questions": 137,
+        "retained": 74,
+        "gained": 55,
+        "lost": 0,
+        "neither": 8
+      },
+      "predicate_and_reduction": {
+        "questions": 74,
+        "retained": 34,
+        "gained": 34,
+        "lost": 0,
+        "neither": 6
+      },
+      "prompt_pairs": {
+        "questions": 179,
+        "retained": 101,
+        "gained": 69,
+        "lost": 2,
+        "neither": 7
+      }
+    },
+    "b_to_c": {
+      "excluded_families": {
+        "questions": 8,
+        "retained": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 8
+      },
+      "pilot_reworded": {
+        "questions": 16,
+        "retained": 7,
+        "gained": 0,
+        "lost": 0,
+        "neither": 9
+      },
+      "pilot_original": {
+        "questions": 16,
+        "retained": 11,
+        "gained": 0,
+        "lost": 0,
+        "neither": 5
+      },
+      "excluded_extra": {
+        "questions": 16,
+        "retained": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 16
+      },
+      "order_original": {
+        "questions": 179,
+        "retained": 171,
+        "gained": 2,
+        "lost": 0,
+        "neither": 6
+      },
+      "order_rephrased": {
+        "questions": 179,
+        "retained": 170,
+        "gained": 2,
+        "lost": 1,
+        "neither": 6
+      },
+      "historical_pilot": {
+        "questions": 24,
+        "retained": 7,
+        "gained": 0,
+        "lost": 0,
+        "neither": 17
+      },
+      "all_excluded_families": {
+        "questions": 24,
+        "retained": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 24
+      },
+      "raw_ast_family": {
+        "questions": 137,
+        "retained": 126,
+        "gained": 3,
+        "lost": 1,
+        "neither": 7
+      },
+      "predicate_and_reduction": {
+        "questions": 74,
+        "retained": 65,
+        "gained": 3,
+        "lost": 1,
+        "neither": 5
+      },
+      "prompt_pairs": {
+        "questions": 179,
+        "retained": 167,
+        "gained": 3,
+        "lost": 1,
+        "neither": 8
+      }
+    }
+  },
+  "cluster_totals": {
+    "recall": {
+      "raw_ast_family": {
+        "groups": 137,
+        "all_passed": 26
+      },
+      "predicate_and_reduction": {
+        "groups": 74,
+        "all_passed": 6
+      },
+      "prompt_pairs": {
+        "groups": 179,
+        "all_passed": 42
+      }
+    },
+    "a": {
+      "raw_ast_family": {
+        "groups": 137,
+        "all_passed": 74
+      },
+      "predicate_and_reduction": {
+        "groups": 74,
+        "all_passed": 34
+      },
+      "prompt_pairs": {
+        "groups": 179,
+        "all_passed": 103
+      }
+    },
+    "b": {
+      "raw_ast_family": {
+        "groups": 137,
+        "all_passed": 127
+      },
+      "predicate_and_reduction": {
+        "groups": 74,
+        "all_passed": 66
+      },
+      "prompt_pairs": {
+        "groups": 179,
+        "all_passed": 168
+      }
+    },
+    "c": {
+      "raw_ast_family": {
+        "groups": 137,
+        "all_passed": 129
+      },
+      "predicate_and_reduction": {
+        "groups": 74,
+        "all_passed": 68
+      },
+      "prompt_pairs": {
+        "groups": 179,
+        "all_passed": 170
+      }
+    }
+  },
+  "failures": {
+    "recall": {
+      "schedule": {
+        "questions": 4,
+        "passed": 1,
+        "runtime": 0,
+        "wrong": 3
+      },
+      "span": {
+        "questions": 38,
+        "passed": 16,
+        "runtime": 0,
+        "wrong": 21
+      },
+      "pair": {
+        "questions": 137,
+        "passed": 48,
+        "runtime": 0,
+        "wrong": 89
+      }
+    },
+    "a": {
+      "schedule": {
+        "questions": 4,
+        "passed": 4,
+        "runtime": 0,
+        "wrong": 0
+      },
+      "span": {
+        "questions": 38,
+        "passed": 16,
+        "runtime": 0,
+        "wrong": 21
+      },
+      "pair": {
+        "questions": 137,
+        "passed": 96,
+        "runtime": 0,
+        "wrong": 41
+      }
+    },
+    "b": {
+      "schedule": {
+        "questions": 4,
+        "passed": 4,
+        "runtime": 0,
+        "wrong": 0
+      },
+      "span": {
+        "questions": 38,
+        "passed": 34,
+        "runtime": 0,
+        "wrong": 3
+      },
+      "pair": {
+        "questions": 137,
+        "passed": 133,
+        "runtime": 0,
+        "wrong": 4
+      }
+    },
+    "c": {
+      "schedule": {
+        "questions": 4,
+        "passed": 4,
+        "runtime": 0,
+        "wrong": 0
+      },
+      "span": {
+        "questions": 38,
+        "passed": 35,
+        "runtime": 0,
+        "wrong": 2
+      },
+      "pair": {
+        "questions": 137,
+        "passed": 134,
+        "runtime": 0,
+        "wrong": 3
+      }
+    }
+  }
+}

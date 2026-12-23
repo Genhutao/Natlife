@@ -1,0 +1,568 @@
+{
+  "note": "Static diagnostics only, no execution. Exact agreement with scoped grammar actions. A different derivation need not be wrong. Inference ablations keep legality rules unchanged.",
+  "seal": "c7e87690dec7abeb47d19e3e7b67a0e567f372e368b3b069a296f375ae15ad06",
+  "code": "b961d99199676aee907d9fba0006b38f072f64ece0bcc3e358073766f0e1dfe2",
+  "ablations": {
+    "without_question": {
+      "text": false
+    },
+    "without_conditional_attention": {
+      "attention": false
+    },
+    "without_relative_binding": {
+      "binding": false
+    },
+    "without_frame_features": {
+      "scope": false,
+      "binding": false
+    }
+  },
+  "models": {
+    "recall": {
+      "full": {
+        "by_group": {
+          "excluded_families": {
+            "questions": 8,
+            "ended": 8,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 0,
+            "prefix_actions": 0,
+            "reference_actions": 1250
+          },
+          "pilot_reworded": {
+            "questions": 16,
+            "ended": 16,
+            "same_actions": 3,
+            "same_structure": 3,
+            "static": 16,
+            "prefix_actions": 1239,
+            "reference_actions": 2241
+          },
+          "pilot_original": {
+            "questions": 16,
+            "ended": 16,
+            "same_actions": 8,
+            "same_structure": 8,
+            "static": 16,
+            "prefix_actions": 1831,
+            "reference_actions": 2241
+          },
+          "excluded_extra": {
+            "questions": 16,
+            "ended": 16,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 0,
+            "prefix_actions": 0,
+            "reference_actions": 2358
+          },
+          "order_original": {
+            "questions": 179,
+            "ended": 179,
+            "same_actions": 61,
+            "same_structure": 61,
+            "static": 178,
+            "prefix_actions": 21075,
+            "reference_actions": 39333
+          },
+          "order_rephrased": {
+            "questions": 179,
+            "ended": 179,
+            "same_actions": 74,
+            "same_structure": 74,
+            "static": 179,
+            "prefix_actions": 22911,
+            "reference_actions": 39333
+          }
+        },
+        "first_error": {
+          "excluded_families": {
+            "invalid_derivation": 8
+          },
+          "pilot_reworded": {
+            "operator": 2,
+            "expr": 9,
+            "arity": 1,
+            "match": 3,
+            "binding": 1
+          },
+          "pilot_original": {
+            "match": 8,
+            "operator": 2,
+            "expr": 5,
+            "binding": 1
+          },
+          "excluded_extra": {
+            "invalid_derivation": 16
+          },
+          "order_original": {
+            "expr": 110,
+            "match": 61,
+            "operator": 2,
+            "statement": 5,
+            "invalid_derivation": 1
+          },
+          "order_rephrased": {
+            "match": 74,
+            "expr": 96,
+            "statement": 5,
+            "literal": 3,
+            "invalid_derivation": 1
+          }
+        },
+        "decisions": "ff9affa6d2b3a08f5fe18885f9a4f512a59d2664122a568bbb4c3f1ca2d3da64"
+      }
+    },
+    "a": {
+      "full": {
+        "by_group": {
+          "excluded_families": {
+            "questions": 8,
+            "ended": 6,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 6,
+            "prefix_actions": 8,
+            "reference_actions": 1250
+          },
+          "pilot_reworded": {
+            "questions": 16,
+            "ended": 16,
+            "same_actions": 9,
+            "same_structure": 6,
+            "static": 16,
+            "prefix_actions": 1886,
+            "reference_actions": 2241
+          },
+          "pilot_original": {
+            "questions": 16,
+            "ended": 16,
+            "same_actions": 12,
+            "same_structure": 9,
+            "static": 16,
+            "prefix_actions": 1997,
+            "reference_actions": 2241
+          },
+          "excluded_extra": {
+            "questions": 16,
+            "ended": 16,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 16,
+            "prefix_actions": 10,
+            "reference_actions": 2358
+          },
+          "order_original": {
+            "questions": 179,
+            "ended": 178,
+            "same_actions": 111,
+            "same_structure": 91,
+            "static": 178,
+            "prefix_actions": 28988,
+            "reference_actions": 39333
+          },
+          "order_rephrased": {
+            "questions": 179,
+            "ended": 179,
+            "same_actions": 117,
+            "same_structure": 92,
+            "static": 179,
+            "prefix_actions": 30082,
+            "reference_actions": 39333
+          }
+        },
+        "first_error": {
+          "excluded_families": {
+            "invalid_derivation": 2,
+            "expr": 4,
+            "arity": 2
+          },
+          "pilot_reworded": {
+            "binding": 1,
+            "expr": 4,
+            "match": 9,
+            "literal": 1,
+            "operator": 1
+          },
+          "pilot_original": {
+            "match": 12,
+            "expr": 3,
+            "operator": 1
+          },
+          "excluded_extra": {
+            "arity": 11,
+            "expr": 5
+          },
+          "order_original": {
+            "match": 111,
+            "expr": 59,
+            "statement": 6,
+            "literal": 2,
+            "invalid_derivation": 1
+          },
+          "order_rephrased": {
+            "match": 117,
+            "operator": 2,
+            "statement": 7,
+            "expr": 53
+          }
+        },
+        "decisions": "7231ab0247419b0b1adc29d6828d07df269e4f63b990897d2fd9bc987fe3daa3"
+      },
+      "without_question": {
+        "by_group": {
+          "excluded_families": {
+            "questions": 8,
+            "ended": 0,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 0,
+            "prefix_actions": 0,
+            "reference_actions": 1250
+          },
+          "pilot_reworded": {
+            "questions": 16,
+            "ended": 0,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 0,
+            "prefix_actions": 0,
+            "reference_actions": 2241
+          },
+          "pilot_original": {
+            "questions": 16,
+            "ended": 0,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 0,
+            "prefix_actions": 0,
+            "reference_actions": 2241
+          },
+          "excluded_extra": {
+            "questions": 16,
+            "ended": 0,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 0,
+            "prefix_actions": 0,
+            "reference_actions": 2358
+          },
+          "order_original": {
+            "questions": 179,
+            "ended": 0,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 0,
+            "prefix_actions": 0,
+            "reference_actions": 39333
+          },
+          "order_rephrased": {
+            "questions": 179,
+            "ended": 0,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 0,
+            "prefix_actions": 0,
+            "reference_actions": 39333
+          }
+        },
+        "first_error": {
+          "excluded_families": {
+            "invalid_derivation": 8
+          },
+          "pilot_reworded": {
+            "invalid_derivation": 16
+          },
+          "pilot_original": {
+            "invalid_derivation": 16
+          },
+          "excluded_extra": {
+            "invalid_derivation": 16
+          },
+          "order_original": {
+            "invalid_derivation": 179
+          },
+          "order_rephrased": {
+            "invalid_derivation": 179
+          }
+        },
+        "decisions": "44e97057e8353060ae8fbdbbe600c9f1cf732a1ac7762929f7771bf835e24f82"
+      },
+      "without_conditional_attention": {
+        "by_group": {
+          "excluded_families": {
+            "questions": 8,
+            "ended": 7,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 7,
+            "prefix_actions": 0,
+            "reference_actions": 1250
+          },
+          "pilot_reworded": {
+            "questions": 16,
+            "ended": 13,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 13,
+            "prefix_actions": 69,
+            "reference_actions": 2241
+          },
+          "pilot_original": {
+            "questions": 16,
+            "ended": 13,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 13,
+            "prefix_actions": 65,
+            "reference_actions": 2241
+          },
+          "excluded_extra": {
+            "questions": 16,
+            "ended": 15,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 15,
+            "prefix_actions": 0,
+            "reference_actions": 2358
+          },
+          "order_original": {
+            "questions": 179,
+            "ended": 161,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 161,
+            "prefix_actions": 1992,
+            "reference_actions": 39333
+          },
+          "order_rephrased": {
+            "questions": 179,
+            "ended": 170,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 170,
+            "prefix_actions": 1750,
+            "reference_actions": 39333
+          }
+        },
+        "first_error": {
+          "excluded_families": {
+            "arity": 7,
+            "invalid_derivation": 1
+          },
+          "pilot_reworded": {
+            "arity": 8,
+            "operator": 1,
+            "invalid_derivation": 3,
+            "binding": 1,
+            "expr": 3
+          },
+          "pilot_original": {
+            "arity": 8,
+            "invalid_derivation": 3,
+            "expr": 4,
+            "binding": 1
+          },
+          "excluded_extra": {
+            "arity": 15,
+            "invalid_derivation": 1
+          },
+          "order_original": {
+            "invalid_derivation": 18,
+            "expr": 28,
+            "literal": 1,
+            "arity": 131,
+            "statement": 1
+          },
+          "order_rephrased": {
+            "invalid_derivation": 9,
+            "expr": 24,
+            "operator": 3,
+            "arity": 139,
+            "statement": 4
+          }
+        },
+        "decisions": "b15dd39c1fed93583ed0701e1131ca983c88e82140bc338004381a12bdac5398"
+      },
+      "without_relative_binding": {
+        "by_group": {
+          "excluded_families": {
+            "questions": 8,
+            "ended": 3,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 3,
+            "prefix_actions": 2,
+            "reference_actions": 1250
+          },
+          "pilot_reworded": {
+            "questions": 16,
+            "ended": 3,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 3,
+            "prefix_actions": 117,
+            "reference_actions": 2241
+          },
+          "pilot_original": {
+            "questions": 16,
+            "ended": 5,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 5,
+            "prefix_actions": 142,
+            "reference_actions": 2241
+          },
+          "excluded_extra": {
+            "questions": 16,
+            "ended": 9,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 9,
+            "prefix_actions": 4,
+            "reference_actions": 2358
+          },
+          "order_original": {
+            "questions": 179,
+            "ended": 33,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 33,
+            "prefix_actions": 600,
+            "reference_actions": 39333
+          },
+          "order_rephrased": {
+            "questions": 179,
+            "ended": 29,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 29,
+            "prefix_actions": 483,
+            "reference_actions": 39333
+          }
+        },
+        "first_error": {
+          "excluded_families": {
+            "arity": 2,
+            "invalid_derivation": 5,
+            "expr": 1
+          },
+          "pilot_reworded": {
+            "expr": 2,
+            "invalid_derivation": 13,
+            "binding": 1
+          },
+          "pilot_original": {
+            "expr": 4,
+            "invalid_derivation": 11,
+            "binding": 1
+          },
+          "excluded_extra": {
+            "invalid_derivation": 7,
+            "expr": 2,
+            "arity": 7
+          },
+          "order_original": {
+            "invalid_derivation": 146,
+            "binding": 4,
+            "expr": 27,
+            "statement": 2
+          },
+          "order_rephrased": {
+            "invalid_derivation": 150,
+            "expr": 25,
+            "statement": 4
+          }
+        },
+        "decisions": "32a25029be14293befa28c983414b4cbc2589f87b9a31478f4d656ec1580e1f6"
+      },
+      "without_frame_features": {
+        "by_group": {
+          "excluded_families": {
+            "questions": 8,
+            "ended": 0,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 0,
+            "prefix_actions": 0,
+            "reference_actions": 1250
+          },
+          "pilot_reworded": {
+            "questions": 16,
+            "ended": 2,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 2,
+            "prefix_actions": 5,
+            "reference_actions": 2241
+          },
+          "pilot_original": {
+            "questions": 16,
+            "ended": 0,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 0,
+            "prefix_actions": 0,
+            "reference_actions": 2241
+          },
+          "excluded_extra": {
+            "questions": 16,
+            "ended": 0,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 0,
+            "prefix_actions": 0,
+            "reference_actions": 2358
+          },
+          "order_original": {
+            "questions": 179,
+            "ended": 23,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 23,
+            "prefix_actions": 177,
+            "reference_actions": 39333
+          },
+          "order_rephrased": {
+            "questions": 179,
+            "ended": 24,
+            "same_actions": 0,
+            "same_structure": 0,
+            "static": 24,
+            "prefix_actions": 163,
+            "reference_actions": 39333
+          }
+        },
+        "first_error": {
+          "excluded_families": {
+            "invalid_derivation": 8
+          },
+          "pilot_reworded": {
+            "expr": 2,
+            "invalid_derivation": 14
+          },
+          "pilot_original": {
+            "invalid_derivation": 16
+          },
+          "excluded_extra": {
+            "invalid_derivation": 16
+          },
+          "order_original": {
+            "invalid_derivation": 156,
+            "expr": 19,
+            "statement": 4
+          },
+          "order_rephrased": {
+            "invalid_derivation": 155,
+            "expr": 21,
+            "statement": 2,
+            "binding": 1
+          }
+        },
+        "decisions": "ddaddeef1d32a86a8516e1f8161c0ef5a8f1bd63ccc5c64bb2c34f1529769a37"
+      }
+    }
+  },
+  "details": "9e195e67de4f67e0ddc542af6a801fc3a56effd9c893344b4fcd5df4a2834d0c"
+}

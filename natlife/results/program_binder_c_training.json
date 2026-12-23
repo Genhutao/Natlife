@@ -1,0 +1,186 @@
+{
+  "tag": "c",
+  "architecture": "factored",
+  "seed": 510731,
+  "epochs": 9,
+  "rate": 0.0024,
+  "batch": 160,
+  "cpu_threads": 1,
+  "torch": "2.15.0+cpu",
+  "manifest": {
+    "historical_split": "5465bb158c91478a90260f44aefc9f3a3283ab5744a838f005ca85db2aa6bce2",
+    "original_manifest": "a6bdef8c7cf2cc8db763397632385f4d8baff023bbcdf85d8c85c9aac58b8990",
+    "historical_training": "95416e1fcea2ca1204c05e505c0927440907451880a1942fd6c1956442d05f61",
+    "pilot": "019c54f90aad2225714bcb0a5d93b7e9c3261a39758d8a38e1111e3b3fd7b8a2",
+    "ordered_training": "290c44ceda10850e7a73105796d518b99fe76127ec6f4f177856b3a228403021",
+    "rows": 23130,
+    "programs": 2886,
+    "training": "c6e80b86f617fc112b91b0b744ce3177440f56e3bd233adf5faab65e18b4728c",
+    "sources": {
+      "program_actions.py": "badc85f686fb04b2f92461d9be4c9f38cbae96abb654bd42bb6616c8f2934d8e",
+      "program_actions_run.py": "ed11160cda469b81a20ebe17847df47a47f4592e2702c9dbbbe645787f1d3a23",
+      "typed_actions_course.py": "4e64c0b20c2cb55225305b064b8266c1130689a0fbf2f2f226b035b011f4170e",
+      "order_concepts.py": "0670d7fd8eb32014d70eb20753723665836dafe500aa007e656241af6ea2a47d",
+      "order_reader.py": "9b2c5c4d7b682c0c859b63160e0479a89c2b006c853d66b5d8f6095dcd5c6069",
+      "order_program.py": "a3dd97f841ff3fe5aeef2d940b1b6cc9a2f2b9b2400fa0a47a690ae47418ce09",
+      "order_course.py": "5c8d18c679e53edcdb54ebcc20210f632cc74f320ee11f12522503fff99f09ba",
+      "typed_actions_model.py": "7a49f6496a87394b643fe76d3724597a8417946025cc5aa40c31bef28e6ee0b9",
+      "program_binder.py": "adccdc076a36cd8772c7eef253b6c35453a41b5c758696fcade7b2794833baa9",
+      "program_binder_fit.py": "0d2c992d79a5dbcc365d05a66cfbbf1a104748f3d6b328c00576deebd6aa6218"
+    }
+  },
+  "training": {
+    "skipped": {
+      "illegal": 30
+    },
+    "programs": 2853,
+    "inputs": 23011,
+    "positions": 476317,
+    "divergences": 27149,
+    "actions": 334,
+    "fields": 237,
+    "words": 18432,
+    "edges": 1536
+  },
+  "parameters": 1634272,
+  "fixed_parameters": 1275908,
+  "gradient_connected": 358364,
+  "changed_tensors": [
+    "reader.letters.weight",
+    "reader.local.weight",
+    "reader.local.bias",
+    "reader.phrase.weight",
+    "reader.phrase.bias",
+    "reader.heads.0.weight",
+    "reader.heads.0.bias",
+    "reader.heads.1.weight",
+    "reader.heads.1.bias",
+    "reader.heads.4.weight",
+    "reader.heads.4.bias"
+  ],
+  "parent": "a386f907e5e4e29258ec89be7b8ec609197cd70949b656017dc45dbda2072e93",
+  "factor_widths": [
+    2,
+    4,
+    17,
+    14,
+    11,
+    2,
+    3,
+    5,
+    6,
+    6,
+    3,
+    3
+  ],
+  "extra_sources": {
+    "program_binder_reader.py": "60e0dffd8fb166bb986e046dbd7860aacbc773d2ef3d304393d45e9c710b2627",
+    "program_binder_factors.py": "79200aa7d09ef89c3fcb556ad9ca19658685d67081273936e168d3e861c29069",
+    "program_binder_surface.py": "367c7e7e1c127fdcb15934672bf357ea2a1126a0a8da647f74b80e30845b260a",
+    "order_variety.py": "310d9d142c91abca0d71a8bef9f1d10fdc96ead575ba5ef7a1b5c7791fa7afc1",
+    "order_concepts_fit.py": "88e9fbfbbeb0c6abe60bf9d8c6d30a2d97b076eb0bd7e833663140d0b77aaeb3",
+    "order_fragments.py": "3557bff61e7be6a0fb1b6ed59f994937c7a800971fc214944dae0fa45e79938d"
+  },
+  "auxiliary": {
+    "stream": "bc1bcd38dacd93595a45fdf4a59bd43ea662590da869a1e135ce7c1c76880607",
+    "sizes": {
+      "positive": 72694,
+      "negative": 18535,
+      "partial": 4499,
+      "plans": 1234
+    },
+    "labels": "169c83397166fac6194b187d7714415ee849470496c830a656568b501deb26d1",
+    "vocabulary_coverage": [
+      9201287,
+      9442666
+    ],
+    "exposure": "05843ea64a75e14bf2bf2f9d28c6dd06b16f75a708f5ca2ac31e9dfc62c36ecf",
+    "training_sources": "Previous public ordered wording and cue curricula"
+  },
+  "steps": [
+    {
+      "epoch": 1,
+      "examples": 95728,
+      "exact": 82664,
+      "loss": 0.907696,
+      "seconds": 37.66,
+      "elapsed": 57.12,
+      "peak_mb": 701.7
+    },
+    {
+      "epoch": 2,
+      "examples": 95728,
+      "exact": 91964,
+      "loss": 0.191074,
+      "seconds": 39.42,
+      "elapsed": 96.56,
+      "peak_mb": 701.7
+    },
+    {
+      "epoch": 3,
+      "examples": 95728,
+      "exact": 92799,
+      "loss": 0.138472,
+      "seconds": 34.7,
+      "elapsed": 131.3,
+      "peak_mb": 701.7
+    },
+    {
+      "epoch": 4,
+      "examples": 95728,
+      "exact": 93258,
+      "loss": 0.112013,
+      "seconds": 33.75,
+      "elapsed": 165.06,
+      "peak_mb": 701.7
+    },
+    {
+      "epoch": 5,
+      "examples": 95728,
+      "exact": 93682,
+      "loss": 0.089208,
+      "seconds": 34.38,
+      "elapsed": 199.75,
+      "peak_mb": 701.7
+    },
+    {
+      "epoch": 6,
+      "examples": 95728,
+      "exact": 93907,
+      "loss": 0.07773,
+      "seconds": 36.22,
+      "elapsed": 236.3,
+      "peak_mb": 701.7
+    },
+    {
+      "epoch": 7,
+      "examples": 95728,
+      "exact": 94151,
+      "loss": 0.065622,
+      "seconds": 35.59,
+      "elapsed": 271.91,
+      "peak_mb": 701.7
+    },
+    {
+      "epoch": 8,
+      "examples": 95728,
+      "exact": 94203,
+      "loss": 0.061585,
+      "seconds": 34.76,
+      "elapsed": 306.67,
+      "peak_mb": 701.7
+    },
+    {
+      "epoch": 9,
+      "examples": 95728,
+      "exact": 94396,
+      "loss": 0.056248,
+      "seconds": 34.84,
+      "elapsed": 341.52,
+      "peak_mb": 701.7
+    }
+  ],
+  "peak_mb": 701.7,
+  "scope": "Freeze B except its reader. Extra fitting paraphrases, matched incompatible requirements and partial labels. No new programs or operation combinations.",
+  "sha256": "c07bed828c9781f81e40af748c30fda4c6600782693ed2b9fc3978d206f56b52"
+}

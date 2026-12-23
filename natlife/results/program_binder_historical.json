@@ -1,0 +1,387 @@
+{
+  "protocol": "Entire historical development subset from sealed runs. No ordered judgments counted. Groups overlap, as original and reworded versions share tests. Only one answer per branch.",
+  "code": "b18370fcbfa6fdaaa1cb9ad7d0193be3e8ab878a4c480a426fdb5fbc00ec8c99",
+  "pyodide": "0.27.7",
+  "complexity_checked": false,
+  "attempts": 1,
+  "sources": {
+    "dev1": {
+      "seal": "c7e87690dec7abeb47d19e3e7b67a0e567f372e368b3b069a296f375ae15ad06",
+      "vectors": "de58ae2acbbb49f3fbdf136b608f701d8514d02947cc011f83d16a5aaef0dd59",
+      "receipts": {
+        "program_binder_dev1_part000.json": "d2754f743a8d79c1ae53cf9f90efd78ce0d25efdaa338ee4e5b25c0bda7386de",
+        "program_binder_dev1_part001.json": "2951478eb5dab986367958e215c2f895e2be99a85d3f727af274e3f426ad673f",
+        "program_binder_dev1_part002.json": "2e88efcbadba57744ec2a9771ce0c57f59bfcbbba4636307beb8410bf79188bc",
+        "program_binder_dev1_part003.json": "5319430ae614235cbd93e308816aa96d59411d218aa1985a881fd50a4dee6be1"
+      },
+      "models": {
+        "recall": {
+          "model": "8670af6cf261bb1cc037188bea1f70f3401ad67a95ab697a32e48845a2178e6a",
+          "training": "62358ff391b3dcfe3a48eb60bb8ba113e0c24f9926ba22c8568a3ad9f6629a7a"
+        },
+        "a": {
+          "model": "350a3a7cf0807bd808bbf5c7890b10fd547ee485b4ec81835b1e7d6fed0d42e0",
+          "training": "e41cb09b0bdfda2724fdc1d5885b32e229219386f1eb5fd8fd6c6e7878f4a5a1"
+        }
+      }
+    },
+    "dev2": {
+      "seal": "5749352eea677e9f8ba399b1fb21b9fda793f9e0f79ccd4de3415b3b370bfcb4",
+      "vectors": "de58ae2acbbb49f3fbdf136b608f701d8514d02947cc011f83d16a5aaef0dd59",
+      "receipts": {
+        "program_binder_dev2_part000.json": "17a4c85eb0f10394d58d7f588f88d716562c526c3cd520397a922d43cdea5188",
+        "program_binder_dev2_part001.json": "073458ce39278ddf0a7ce68de841ae2d1b1eb0ef1e0525b3a87a0701b8296a0d"
+      },
+      "models": {
+        "b": {
+          "model": "a386f907e5e4e29258ec89be7b8ec609197cd70949b656017dc45dbda2072e93",
+          "training": "7a1b09612a81ab9abed8f40dec414713ea40ef264c394f0f94d10b6063334d94"
+        }
+      }
+    }
+  },
+  "models": {
+    "recall": {
+      "groups": {
+        "excluded_families": {
+          "questions": 8,
+          "cases": 232,
+          "passed_cases": 0,
+          "passed": 0,
+          "novel_candidate": 0,
+          "reference_family_overlap": 0,
+          "predicted_overlap": 0,
+          "matched_reference": 0,
+          "static": 0,
+          "ended": 8,
+          "statuses": {
+            "syntax": 6,
+            "missing": 2
+          }
+        },
+        "pilot_reworded": {
+          "questions": 16,
+          "cases": 440,
+          "passed_cases": 219,
+          "passed": 3,
+          "novel_candidate": 3,
+          "reference_family_overlap": 1,
+          "predicted_overlap": 12,
+          "matched_reference": 3,
+          "static": 16,
+          "ended": 16,
+          "statuses": {
+            "wrong": 12,
+            "runtime": 1,
+            "small_cases_passed": 3
+          }
+        },
+        "pilot_original": {
+          "questions": 16,
+          "cases": 440,
+          "passed_cases": 337,
+          "passed": 8,
+          "novel_candidate": 7,
+          "reference_family_overlap": 1,
+          "predicted_overlap": 9,
+          "matched_reference": 8,
+          "static": 16,
+          "ended": 16,
+          "statuses": {
+            "small_cases_passed": 8,
+            "wrong": 8
+          }
+        },
+        "excluded_extra": {
+          "questions": 16,
+          "cases": 464,
+          "passed_cases": 0,
+          "passed": 0,
+          "novel_candidate": 0,
+          "reference_family_overlap": 0,
+          "predicted_overlap": 0,
+          "matched_reference": 0,
+          "static": 0,
+          "ended": 16,
+          "statuses": {
+            "missing": 3,
+            "syntax": 10,
+            "runtime": 3
+          }
+        },
+        "historical_pilot": {
+          "questions": 24,
+          "cases": 672,
+          "passed_cases": 219,
+          "passed": 3,
+          "novel_candidate": 3,
+          "reference_family_overlap": 1,
+          "predicted_overlap": 12,
+          "matched_reference": 3,
+          "static": 16,
+          "ended": 24,
+          "statuses": {
+            "syntax": 6,
+            "missing": 2,
+            "wrong": 12,
+            "runtime": 1,
+            "small_cases_passed": 3
+          }
+        },
+        "all_excluded_families": {
+          "questions": 24,
+          "cases": 696,
+          "passed_cases": 0,
+          "passed": 0,
+          "novel_candidate": 0,
+          "reference_family_overlap": 0,
+          "predicted_overlap": 0,
+          "matched_reference": 0,
+          "static": 0,
+          "ended": 24,
+          "statuses": {
+            "syntax": 16,
+            "missing": 5,
+            "runtime": 3
+          }
+        }
+      },
+      "pairs": {
+        "historical": {
+          "count": 16,
+          "both": 2,
+          "original_only": 6,
+          "rewrite_only": 1,
+          "consistent_code": 4,
+          "both_novel": 2
+        }
+      }
+    },
+    "a": {
+      "groups": {
+        "excluded_families": {
+          "questions": 8,
+          "cases": 232,
+          "passed_cases": 0,
+          "passed": 0,
+          "novel_candidate": 0,
+          "reference_family_overlap": 0,
+          "predicted_overlap": 2,
+          "matched_reference": 0,
+          "static": 6,
+          "ended": 6,
+          "statuses": {
+            "missing": 2,
+            "runtime": 4,
+            "wrong": 2
+          }
+        },
+        "pilot_reworded": {
+          "questions": 16,
+          "cases": 440,
+          "passed_cases": 341,
+          "passed": 10,
+          "novel_candidate": 9,
+          "reference_family_overlap": 1,
+          "predicted_overlap": 5,
+          "matched_reference": 9,
+          "static": 16,
+          "ended": 16,
+          "statuses": {
+            "wrong": 6,
+            "small_cases_passed": 10
+          }
+        },
+        "pilot_original": {
+          "questions": 16,
+          "cases": 440,
+          "passed_cases": 390,
+          "passed": 12,
+          "novel_candidate": 11,
+          "reference_family_overlap": 1,
+          "predicted_overlap": 4,
+          "matched_reference": 12,
+          "static": 16,
+          "ended": 16,
+          "statuses": {
+            "small_cases_passed": 12,
+            "wrong": 4
+          }
+        },
+        "excluded_extra": {
+          "questions": 16,
+          "cases": 464,
+          "passed_cases": 4,
+          "passed": 0,
+          "novel_candidate": 0,
+          "reference_family_overlap": 0,
+          "predicted_overlap": 2,
+          "matched_reference": 0,
+          "static": 16,
+          "ended": 16,
+          "statuses": {
+            "runtime": 14,
+            "wrong": 2
+          }
+        },
+        "historical_pilot": {
+          "questions": 24,
+          "cases": 672,
+          "passed_cases": 341,
+          "passed": 10,
+          "novel_candidate": 9,
+          "reference_family_overlap": 1,
+          "predicted_overlap": 7,
+          "matched_reference": 9,
+          "static": 22,
+          "ended": 22,
+          "statuses": {
+            "missing": 2,
+            "runtime": 4,
+            "wrong": 8,
+            "small_cases_passed": 10
+          }
+        },
+        "all_excluded_families": {
+          "questions": 24,
+          "cases": 696,
+          "passed_cases": 4,
+          "passed": 0,
+          "novel_candidate": 0,
+          "reference_family_overlap": 0,
+          "predicted_overlap": 4,
+          "matched_reference": 0,
+          "static": 22,
+          "ended": 22,
+          "statuses": {
+            "missing": 2,
+            "runtime": 18,
+            "wrong": 4
+          }
+        }
+      },
+      "pairs": {
+        "historical": {
+          "count": 16,
+          "both": 9,
+          "original_only": 3,
+          "rewrite_only": 1,
+          "consistent_code": 11,
+          "both_novel": 8
+        }
+      }
+    },
+    "b": {
+      "groups": {
+        "excluded_families": {
+          "questions": 8,
+          "cases": 232,
+          "passed_cases": 0,
+          "passed": 0,
+          "novel_candidate": 0,
+          "reference_family_overlap": 0,
+          "predicted_overlap": 0,
+          "matched_reference": 0,
+          "static": 8,
+          "ended": 8,
+          "statuses": {
+            "runtime": 8
+          }
+        },
+        "pilot_reworded": {
+          "questions": 16,
+          "cases": 440,
+          "passed_cases": 288,
+          "passed": 7,
+          "novel_candidate": 6,
+          "reference_family_overlap": 1,
+          "predicted_overlap": 9,
+          "matched_reference": 7,
+          "static": 16,
+          "ended": 16,
+          "statuses": {
+            "wrong": 9,
+            "small_cases_passed": 7
+          }
+        },
+        "pilot_original": {
+          "questions": 16,
+          "cases": 440,
+          "passed_cases": 385,
+          "passed": 11,
+          "novel_candidate": 10,
+          "reference_family_overlap": 1,
+          "predicted_overlap": 5,
+          "matched_reference": 11,
+          "static": 16,
+          "ended": 16,
+          "statuses": {
+            "small_cases_passed": 11,
+            "wrong": 5
+          }
+        },
+        "excluded_extra": {
+          "questions": 16,
+          "cases": 464,
+          "passed_cases": 11,
+          "passed": 0,
+          "novel_candidate": 0,
+          "reference_family_overlap": 0,
+          "predicted_overlap": 2,
+          "matched_reference": 0,
+          "static": 15,
+          "ended": 15,
+          "statuses": {
+            "runtime": 12,
+            "wrong": 3,
+            "missing": 1
+          }
+        },
+        "historical_pilot": {
+          "questions": 24,
+          "cases": 672,
+          "passed_cases": 288,
+          "passed": 7,
+          "novel_candidate": 6,
+          "reference_family_overlap": 1,
+          "predicted_overlap": 9,
+          "matched_reference": 7,
+          "static": 24,
+          "ended": 24,
+          "statuses": {
+            "runtime": 8,
+            "wrong": 9,
+            "small_cases_passed": 7
+          }
+        },
+        "all_excluded_families": {
+          "questions": 24,
+          "cases": 696,
+          "passed_cases": 11,
+          "passed": 0,
+          "novel_candidate": 0,
+          "reference_family_overlap": 0,
+          "predicted_overlap": 2,
+          "matched_reference": 0,
+          "static": 23,
+          "ended": 23,
+          "statuses": {
+            "runtime": 20,
+            "wrong": 3,
+            "missing": 1
+          }
+        }
+      },
+      "pairs": {
+        "historical": {
+          "count": 16,
+          "both": 7,
+          "original_only": 4,
+          "rewrite_only": 0,
+          "consistent_code": 11,
+          "both_novel": 6
+        }
+      }
+    }
+  }
+}

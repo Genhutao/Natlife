@@ -1,0 +1,177 @@
+{
+  "tag": "d",
+  "seed": 864139,
+  "architecture": "factored",
+  "epochs": 8,
+  "batch": 144,
+  "repeats": 22,
+  "train_rate": 0.00155,
+  "manifest": {
+    "historical_split": "5465bb158c91478a90260f44aefc9f3a3283ab5744a838f005ca85db2aa6bce2",
+    "original_manifest": "a6bdef8c7cf2cc8db763397632385f4d8baff023bbcdf85d8c85c9aac58b8990",
+    "historical_training": "95416e1fcea2ca1204c05e505c0927440907451880a1942fd6c1956442d05f61",
+    "pilot": "019c54f90aad2225714bcb0a5d93b7e9c3261a39758d8a38e1111e3b3fd7b8a2",
+    "ordered_training": "290c44ceda10850e7a73105796d518b99fe76127ec6f4f177856b3a228403021",
+    "rows": 23130,
+    "programs": 2886,
+    "training": "c6e80b86f617fc112b91b0b744ce3177440f56e3bd233adf5faab65e18b4728c",
+    "sources": {
+      "program_actions.py": "badc85f686fb04b2f92461d9be4c9f38cbae96abb654bd42bb6616c8f2934d8e",
+      "program_actions_run.py": "ed11160cda469b81a20ebe17847df47a47f4592e2702c9dbbbe645787f1d3a23",
+      "typed_actions_course.py": "4e64c0b20c2cb55225305b064b8266c1130689a0fbf2f2f226b035b011f4170e",
+      "order_concepts.py": "0670d7fd8eb32014d70eb20753723665836dafe500aa007e656241af6ea2a47d",
+      "order_reader.py": "9b2c5c4d7b682c0c859b63160e0479a89c2b006c853d66b5d8f6095dcd5c6069",
+      "order_program.py": "a3dd97f841ff3fe5aeef2d940b1b6cc9a2f2b9b2400fa0a47a690ae47418ce09",
+      "order_course.py": "5c8d18c679e53edcdb54ebcc20210f632cc74f320ee11f12522503fff99f09ba",
+      "typed_actions_model.py": "7a49f6496a87394b643fe76d3724597a8417946025cc5aa40c31bef28e6ee0b9",
+      "program_binder.py": "adccdc076a36cd8772c7eef253b6c35453a41b5c758696fcade7b2794833baa9",
+      "program_binder_fit.py": "0d2c992d79a5dbcc365d05a66cfbbf1a104748f3d6b328c00576deebd6aa6218"
+    }
+  },
+  "training": {
+    "skipped": {
+      "illegal": 30
+    },
+    "programs": 2853,
+    "inputs": 23011,
+    "positions": 476317,
+    "divergences": 27149,
+    "actions": 334,
+    "fields": 237,
+    "words": 18432,
+    "edges": 1536
+  },
+  "parameters": 1634272,
+  "gradient_connected": 358364,
+  "changed_tensors": [
+    "reader.letters.weight",
+    "reader.local.weight",
+    "reader.local.bias",
+    "reader.phrase.weight",
+    "reader.phrase.bias",
+    "reader.heads.0.weight",
+    "reader.heads.0.bias",
+    "reader.heads.1.weight",
+    "reader.heads.1.bias",
+    "reader.heads.4.weight",
+    "reader.heads.4.bias"
+  ],
+  "fixed_parameters": 1275908,
+  "parent": "c07bed828c9781f81e40af748c30fda4c6600782693ed2b9fc3978d206f56b52",
+  "factor_widths": [
+    2,
+    4,
+    17,
+    14,
+    11,
+    2,
+    3,
+    5,
+    6,
+    6,
+    3,
+    3
+  ],
+  "extra_sources": {
+    "program_binder_reader.py": "60e0dffd8fb166bb986e046dbd7860aacbc773d2ef3d304393d45e9c710b2627",
+    "program_binder_factors.py": "79200aa7d09ef89c3fcb556ad9ca19658685d67081273936e168d3e861c29069",
+    "program_binder_surface.py": "367c7e7e1c127fdcb15934672bf357ea2a1126a0a8da647f74b80e30845b260a",
+    "order_variety.py": "310d9d142c91abca0d71a8bef9f1d10fdc96ead575ba5ef7a1b5c7791fa7afc1",
+    "order_concepts_fit.py": "88e9fbfbbeb0c6abe60bf9d8c6d30a2d97b076eb0bd7e833663140d0b77aaeb3",
+    "order_fragments.py": "3557bff61e7be6a0fb1b6ed59f994937c7a800971fc214944dae0fa45e79938d",
+    "program_binder_bridge.py": "8b78472d9e86ad5acc560fa7e17c0d96a017fb0c0fdcc9f88718823bda83aaed"
+  },
+  "cpu_threads": 1,
+  "torch": "2.15.0+cpu",
+  "peak_mb": 584.3,
+  "steps": [
+    {
+      "epoch": 1,
+      "examples": 51565,
+      "exact": 49184,
+      "loss": 0.192459,
+      "elapsed": 45.88,
+      "seconds": 28.64,
+      "peak_mb": 583.3
+    },
+    {
+      "epoch": 2,
+      "examples": 51565,
+      "exact": 50736,
+      "loss": 0.065288,
+      "elapsed": 75.56,
+      "seconds": 29.66,
+      "peak_mb": 584.3
+    },
+    {
+      "epoch": 3,
+      "examples": 51565,
+      "exact": 50880,
+      "loss": 0.053672,
+      "elapsed": 105.95,
+      "seconds": 30.38,
+      "peak_mb": 584.3
+    },
+    {
+      "epoch": 4,
+      "examples": 51565,
+      "exact": 50884,
+      "loss": 0.055779,
+      "elapsed": 135.72,
+      "seconds": 29.73,
+      "peak_mb": 584.3
+    },
+    {
+      "epoch": 5,
+      "examples": 51565,
+      "exact": 50974,
+      "loss": 0.048657,
+      "elapsed": 161.94,
+      "seconds": 26.2,
+      "peak_mb": 584.3
+    },
+    {
+      "epoch": 6,
+      "examples": 51565,
+      "exact": 51084,
+      "loss": 0.035834,
+      "elapsed": 188.16,
+      "seconds": 26.22,
+      "peak_mb": 584.3
+    },
+    {
+      "epoch": 7,
+      "examples": 51565,
+      "exact": 51018,
+      "loss": 0.040826,
+      "elapsed": 219.84,
+      "seconds": 31.69,
+      "peak_mb": 584.3
+    },
+    {
+      "epoch": 8,
+      "examples": 51565,
+      "exact": 51047,
+      "loss": 0.040191,
+      "elapsed": 252.69,
+      "seconds": 32.84,
+      "peak_mb": 584.3
+    }
+  ],
+  "auxiliary": {
+    "stream": "8c9093c670fbe4b8c1f245f144e6c4f991bb504c6a0de0c104af2914fc0b67ef",
+    "sizes": {
+      "replay": 26243,
+      "added": 25322,
+      "plans": 1151
+    },
+    "labels": "169c83397166fac6194b187d7714415ee849470496c830a656568b501deb26d1",
+    "exposure": "846539863913302ac5bd5b45bda65ac56c7a588274a33bf1326e34447686c2d2",
+    "vocabulary_coverage": [
+      6305141,
+      6569112
+    ]
+  },
+  "scope": "Additional cross-sentence definition and condition exercise on training plans. Repeated wording development motivated this intervention. No graph or assignment training.",
+  "sha256": "d6e5ce33affc019f026daed3488991f36b7c3e7f090a02ddf70ceaee9710723c"
+}
