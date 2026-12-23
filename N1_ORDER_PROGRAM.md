@@ -65,3 +65,18 @@ python -B -m natlife.order_varied_fit
 python -B -m natlife.order_varied_run all
 python -B -m natlife.order_varied_run audit
 ```
+
+## 逐词生成程序
+
+[新模型](natlife/order_tokens.py)用预测出的语义字段和最近 20 个 Python 词法单元预测下一个单元，直到产生结束符。编译器用于教学和结构比对。实际生成没有调用编译器，也没有输入参考解、候选程序或测例结果。低支持度题目沿用上一轮的动作解码器。两种路径各题只提交一次。
+
+[训练记录](natlife/results/order_tokens_training.json)覆盖 1,101 种教学程序、310,562 个词法预测目标。将常量擦除后，整组语法树家族只能出现在训练或验证的一边。给出正确操作字段时，留出的 427 题有 396 题生成结束且能解析，其中 392 个语法树与教学目标一致。这项验证绕过了自然语言理解。
+
+[完整判题](natlife/results/order_tokens_program.json)使用旧的 150 题，在封存后执行，并从原始提交再次复核。独立中文 24 题中，读取器只选出 5 题交给新模型，通过 2 题，均能在本次训练里找到相同结构。小样例共通过 222 个，上一版为 251。固定高难组只有 1/20 通过，97/1,373 个小样例通过。这个解的具体语法树没有出现在逐词训练集中，但它属于已覆盖的结构家族，依然无法证明模型独立学会新算法。**按新家族统计是 0/20**。已看过的题继续用于查错。此结果与独立完成高难题 90% 的目标仍有较大差距。
+
+```powershell
+python -B -m pytest -q tests/test_order_tokens.py
+python -B -m natlife.order_token_fit
+python -B -m natlife.order_token_run all
+python -B -m natlife.order_token_run audit
+```
