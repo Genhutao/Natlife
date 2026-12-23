@@ -1,0 +1,107 @@
+{
+  "tag": "studio192",
+  "rank": 192,
+  "alpha": 384,
+  "parent": "studio176.pt",
+  "parent_sha256": "7d05566a7e00af07a4561d67c20b3965af3263f0f164e584ade1cae4268231ae",
+  "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+  "threads": 4,
+  "rates": {
+    "write": 0.00048,
+    "read": 3.6e-05,
+    "general": 7.5e-06
+  },
+  "seed": 362471,
+  "steps": {
+    "replay": 1590,
+    "weights": 1392,
+    "text": 1015
+  },
+  "trainable": 114355200,
+  "parameters": {
+    "write": 11796480,
+    "read": 15805440,
+    "general": 86753280
+  },
+  "modules": 220,
+  "data": {
+    "samples": 1392,
+    "replays": 3180,
+    "peer_hash": "324d939450832742f08b0d528cc72c62c75514976e0f11e918a97139638ba279",
+    "families": {
+      "where": 114,
+      "emotion": 125,
+      "parcel": 126,
+      "heard": 126,
+      "meal": 108,
+      "preference": 86,
+      "route": 125,
+      "scene": 116,
+      "verify": 124,
+      "update": 124,
+      "intention": 125,
+      "choice": 93
+    },
+    "prior_held_openings": 1898,
+    "sources": {
+      "studio2": 1515,
+      "prose1+verify1": 705,
+      "world": 254,
+      "trajectory": 706
+    }
+  },
+  "training_source": {
+    "native_train.py": "36d7aecd454efb07519ce31c7e15de8663e5ed530dd0ef73f1bff2c2ec3a71f8",
+    "native_encounter.py": "f392a77e1b607c92f1e33202fd806f4955f36d2d6aa010245b30f8b1626bfbcf",
+    "native_isolation.py": "e4eaf0ab9913100e75462e40f2bf5375d9bbad90e34faf492145a9097726160b",
+    "continual.py": "b1bf2b45952f6cbebd230e616db9bdc6374a53cbfea6ba7df8e531ad460c31af",
+    "adhara_lora.py": "574b8048a42ad53f826588d151d7197366dbe7796a82aa1604947a9541628614",
+    "model.py": "823fa4b5d253e680d4e8b0c08ec8376727ad3bbd225399b7a5aa5650d51fdcb2",
+    "memory_layer.py": "9dff14d4367a0014ede051c148cfcd03788bcb374f2c3c952cc60f607c11843b"
+  },
+  "elapsed": 11980.8,
+  "in_training": {
+    "replay": {
+      "steps": 1590,
+      "mean_loss": 0.9899339001886435,
+      "with_gradient": 102558720,
+      "write_nonzero": 0
+    },
+    "weights": {
+      "steps": 1392,
+      "mean_loss": 2.502779572286868,
+      "with_gradient": 114355200,
+      "write_nonzero": 1392,
+      "first_100": 0,
+      "last_100": 32,
+      "window": 100
+    },
+    "text": {
+      "steps": 1015,
+      "mean_loss": 0.11565869231687963,
+      "with_gradient": 102558720,
+      "write_nonzero": 0
+    }
+  },
+  "audit": {
+    "before": {
+      "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+      "memory": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+      "live_tensors": 100,
+      "base_tensors": 471,
+      "lora_factors": 440
+    },
+    "after": {
+      "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+      "memory": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+      "live_tensors": 100,
+      "base_tensors": 471,
+      "lora_factors": 440
+    },
+    "recovery": {
+      "cursor": 3875,
+      "source": "e2f907d4096e36c52ff0a8e36afa640c877a0a314fedbf9de091c139f1f1da04"
+    }
+  },
+  "sha256": "621cdd055d90c459f1b91bc9fc4ae8394fc48ababe049512faaa07828c73b51a"
+}

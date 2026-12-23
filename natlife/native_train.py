@@ -23,6 +23,7 @@ from .concept_train import ROOT
 from .continual import answer_loss, digest, grow_from
 from .distill import messages_to_prompt_ids
 from .native_encounter import pair
+from .native_isolation import audit_base, compatible
 from .reading_replay import norm
 from .studio_collect import HOME
 
@@ -183,6 +184,7 @@ def train(tag="studio192", count=1392, replay_size=1060, threads=4):
     from neural.tokenizer import PAD_ID
 
     params = grow_from(fw.model, PARENT, RANK, RANK * 2)
+    before = audit_base(fw)
     fw.model.gradient_checkpointing = False
     # Disable dropout on both histories so branch differences measure memory.
     fw.model.eval()
@@ -213,6 +215,7 @@ def train(tag="studio192", count=1392, replay_size=1060, threads=4):
             for p in (
                 Path(__file__),
                 ROOT / "native_encounter.py",
+                ROOT / "native_isolation.py",
                 ROOT / "continual.py",
                 ROOT / "adhara_lora.py",
                 ROOT.parent / "external/Adhara2/neural/model.py",
@@ -223,10 +226,11 @@ def train(tag="studio192", count=1392, replay_size=1060, threads=4):
     print("training", tag, len(sequence), spec, flush=True)
     state = dst.with_suffix(".recovery.pt")
     rows = []
+    resumed = None
     elapsed = 0
     if state.exists():
         ck = torch.load(state, map_location="cpu", weights_only=True)
-        if ck["spec"] != spec:
+        if not compatible(ck["spec"], spec, __file__):
             raise ValueError("incompatible training run")
         with torch.no_grad():
             for p, x in zip(params, ck["params"], strict=True):
@@ -236,6 +240,7 @@ def train(tag="studio192", count=1392, replay_size=1060, threads=4):
         optim.load_state_dict(ck["optim"])
         torch.set_rng_state(ck["rng"])
         rows = ck["rows"]
+        resumed = dict(cursor=len(rows), source=ck["spec"]["training_source"]["native_train.py"])
         elapsed = ck["elapsed"]
         del ck
         if not 0 < len(rows) < len(sequence):
@@ -311,8 +316,10 @@ def train(tag="studio192", count=1392, replay_size=1060, threads=4):
         window=min(100, len(pairs)),
     )
     spec.update(elapsed=round(seconds, 1), in_training=metrics)
-    if fw.live_digest() != fw.live_digest_before:
+    after = audit_base(fw)
+    if before != after:
         raise ValueError("episode leaked into live state")
+    spec["audit"] = dict(before=before, after=after, recovery=resumed)
     tmp = dst.with_suffix(".partial")
     save_lora(fw.model, tmp, r=RANK, alpha=2 * RANK, meta=spec)
     tmp.replace(dst)
