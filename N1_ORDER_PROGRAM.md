@@ -80,3 +80,30 @@ python -B -m natlife.order_token_fit
 python -B -m natlife.order_token_run all
 python -B -m natlife.order_token_run audit
 ```
+## 局部语义线索能否改善选题
+
+[新读取器](natlife/order_concepts.py)以两个尺度读取局部字符序列，额外预测倍数、区间端点和归约条件。它有 74,874 个可训练参数。下游仍使用原逐词模型、0.5 支持度门槛、后备模型及相同的结构重合判断。下游无法执行的范围外问题不应被强行交给该领域的解码器。
+
+[12 轮训练](natlife/results/order_concepts_training.json)使用 72,694 条合成正例、17,485 条范围外提问及 4,499 条局部监督。原语法留出组合从 2,582 提高到 2,670/2,691，加背景从 2,556 提高到 2,672，场景叙述从 2,061 提高到 2,488。但另一批 1,470 条受支持的新表达中，1,469 条语义标签与支持判断都对。加入模型没有学过的额外限制后，只有 71 条被正确拒绝。可见课程内的提升掩盖了支持范围判断的退步。
+
+[同批 150 题单次提交](natlife/results/order_concepts_program.json)全部重新生成并通过封存复核。两次的训练和报告独立保存。以下比较中的题面已用于诊断，后续应重新留题。
+
+|判题项目|原逐词方案|新读取器|
+|---|---:|---:|
+|独立中文交给领域解码器|5/24|11/24|
+|独立中文整题通过|2/24|1/24|
+|独立中文小样例|222/1,152|150/1,152|
+|固定高难整题通过|1/20|2/20|
+|固定高难小样例|97/1,373|166/1,373|
+|排除已覆盖结构后的高难通过|0/20|0/20|
+|全部整题|10/150|10/150|
+|全部小样例|1,215/5,613|1,225/5,613|
+
+两道高难题都在教学结构范围内。提高支持率未能带来可靠迁移，未替换原有解码器。实验需要前面的逐词模型与离线判题资源。
+
+```powershell
+python -B -m pytest -q tests/test_order_concepts.py tests/test_order_tokens.py tests/test_order_variety.py tests/test_order_program.py
+python -B -m natlife.order_concepts_fit
+python -B -m natlife.order_concepts_run all
+python -B -m natlife.order_concepts_run audit
+```
