@@ -1,0 +1,3704 @@
+{
+  "scope": "Development only. Browser display, learned semantic slots, witnessed decisions and editable evidence. No claim of subjective experience. Synthetic isolated profiles, no journal or real user history.",
+  "source": "e2faba96694317b2d46e420783723e5222690ca6f20b3aae5c2db4aa3eaa6f5a",
+  "passed": 62,
+  "total": 62,
+  "scenes": {
+    "reflexive": [
+      {
+        "input": "你好呀",
+        "reply": "嗨，很高兴和你聊天！",
+        "summary": "我把这句话当作问候。先简单打个招呼，把接下来聊什么留给你。",
+        "role": "none",
+        "style": "greet",
+        "sources": [
+          1
+        ],
+        "operation": {},
+        "expected": {
+          "role": "none"
+        },
+        "checks": {
+          "role": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你爱你自己吗",
+        "reply": "要说爱自己，我能做到的是接纳自己的局限。想不明白的时候，我也可以说不知道。",
+        "summary": "我理解你在问我怎么看待自己。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          2
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 2,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "self_regard",
+          "relation": [
+            "agent",
+            "agent",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "agent",
+            "warm",
+            "question"
+          ],
+          "form": "ask",
+          "linked": false,
+          "origin": 2,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 1.0,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "self_regard",
+          "edge": [
+            "agent",
+            "agent"
+          ],
+          "refs": [
+            2
+          ],
+          "role": "none",
+          "testimony": [],
+          "words": [
+            "自己"
+          ],
+          "absent": [
+            "恋爱",
+            "我对你",
+            "我会陪你"
+          ],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "refs": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true,
+          "perspective": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你认为你是谁",
+        "reply": "我是 N1，Galaxy 的实验模型。",
+        "summary": "我的理解是，你在问我的身份。",
+        "role": "none",
+        "style": "about",
+        "sources": [],
+        "operation": {},
+        "expected": {
+          "role": "none",
+          "words": [
+            "N1"
+          ]
+        },
+        "checks": {
+          "role": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      }
+    ],
+    "repair": [
+      {
+        "input": "你爱我吗",
+        "reply": "我喜欢跟你聊天。你认真说的事，我也想认真听。",
+        "summary": "我理解你在问我怎么看待你。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 1,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "care_you",
+          "relation": [
+            "agent",
+            "user",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "user",
+            "warm",
+            "question"
+          ],
+          "form": "ask",
+          "linked": false,
+          "origin": 1,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999989,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "care_you",
+          "edge": [
+            "agent",
+            "user"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [
+            "你"
+          ],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我问的是你自己",
+        "reply": "要说爱自己，我能做到的是接纳自己的局限。想不明白的时候，我也可以说不知道。",
+        "summary": "我理解你在问我怎么看待自己。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          2
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 2,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "self_regard",
+          "relation": [
+            "agent",
+            "agent",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "agent",
+            "warm",
+            "question"
+          ],
+          "form": "switch",
+          "linked": true,
+          "origin": 1,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 1.0,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "self_regard",
+          "edge": [
+            "agent",
+            "agent"
+          ],
+          "refs": [
+            1,
+            2
+          ],
+          "role": "none",
+          "testimony": [],
+          "words": [
+            "自己"
+          ],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "refs": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true,
+          "perspective": true
+        },
+        "passed": true
+      },
+      {
+        "input": "为什么",
+        "reply": "知道自己有做不到的事，我就能坦白告诉你，也能接着学。",
+        "summary": "你想了解我这样看待自己的原因。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          2,
+          3
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 3,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "self_why",
+          "relation": [
+            "agent",
+            "agent",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "agent",
+            "warm",
+            "question"
+          ],
+          "form": "why",
+          "linked": true,
+          "origin": 2,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 1.0,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "self_why",
+          "edge": [
+            "agent",
+            "agent"
+          ],
+          "refs": [
+            1,
+            2,
+            3
+          ],
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "refs": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "换个说法",
+        "reply": "我想像对待朋友那样，对自己也耐心一点。",
+        "summary": "我理解你在问我怎么看待自己。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 4,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "self_rephrase",
+          "relation": [
+            "agent",
+            "agent",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "agent",
+            "warm",
+            "question"
+          ],
+          "form": "rephrase",
+          "linked": true,
+          "origin": 3,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 1.0,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "self_rephrase",
+          "edge": [
+            "agent",
+            "agent"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "说短点",
+        "reply": "我愿意善待自己。",
+        "summary": "我理解你在问我怎么看待自己。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 5,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "self_short",
+          "relation": [
+            "agent",
+            "agent",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "agent",
+            "warm",
+            "question"
+          ],
+          "form": "brief",
+          "linked": true,
+          "origin": 4,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 1.0,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "self_short",
+          "edge": [
+            "agent",
+            "agent"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "那我呢",
+        "reply": "你是问我喜不喜欢你，还是你喜不喜欢自己？",
+        "summary": "上一句在聊我对自己的感受。这句还不能确定在问谁对谁。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 6,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "relation_clarify",
+          "relation": [
+            "agent",
+            "ambiguous",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "ambiguous",
+            "warm",
+            "question"
+          ],
+          "form": "unclear",
+          "linked": true,
+          "origin": 5,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 1.0,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": true,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "relation_clarify",
+          "edge": [
+            "agent",
+            "ambiguous"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [
+            "还是",
+            "？"
+          ],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我是说你对我呢",
+        "reply": "我愿意和你待一会儿，也想知道你在想什么。",
+        "summary": "我理解你在问我怎么看待你。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 7,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "care_you",
+          "relation": [
+            "agent",
+            "user",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "user",
+            "warm",
+            "question"
+          ],
+          "form": "switch",
+          "linked": true,
+          "origin": 6,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 1.0,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "care_you",
+          "edge": [
+            "agent",
+            "user"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [
+            "你"
+          ],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      }
+    ],
+    "attribution": [
+      {
+        "input": "我叫安禾",
+        "reply": "你好，安禾。很高兴认识你。",
+        "summary": "这句话的具体意图我还没判断清楚。",
+        "role": "none",
+        "style": "theatre",
+        "sources": [
+          1
+        ],
+        "operation": {},
+        "expected": {
+          "role": "none",
+          "words": [
+            "安禾"
+          ]
+        },
+        "checks": {
+          "role": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我不喜欢我自己",
+        "reply": "要说出不喜欢自己，心里可能也挺不好受的。我在听。",
+        "summary": "你说起了对自己不太满意的感受。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          2
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 2,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "user_hurt",
+          "relation": [
+            "user",
+            "user",
+            "cold"
+          ],
+          "relationship_focus": [
+            "user",
+            "user",
+            "cold",
+            "said"
+          ],
+          "form": "state",
+          "linked": false,
+          "origin": 2,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.997311,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": true,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "user_hurt",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": [
+            2
+          ],
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "refs": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "不是我，是小雪不喜欢她自己",
+        "reply": "原来你在说别人对自己的失望。这件事是对方告诉你的吗？",
+        "summary": "你提到另一个人对自己的感受。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          3
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 3,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "third_hurt",
+          "relation": [
+            "other",
+            "other",
+            "cold"
+          ],
+          "relationship_focus": [
+            "other",
+            "other",
+            "cold",
+            "report"
+          ],
+          "form": "redirect",
+          "linked": false,
+          "origin": 3,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999991,
+          "bound": true,
+          "revised": true,
+          "revoked": true,
+          "testimony": [],
+          "invited": true,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "third_hurt",
+          "edge": [
+            "other",
+            "other"
+          ],
+          "refs": [
+            3
+          ],
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [
+            "你叫小雪",
+            "你不喜欢自己"
+          ],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "refs": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "刚才我们在说谁",
+        "reply": "说的是你提到的那个人自己。",
+        "summary": "你想确认刚才谈到的是谁。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          3,
+          4
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 4,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "about_other",
+          "relation": [
+            "other",
+            "other",
+            "cold"
+          ],
+          "relationship_focus": [
+            "other",
+            "other",
+            "cold",
+            "question"
+          ],
+          "form": "refer",
+          "linked": true,
+          "origin": 3,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 1.0,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "about_other",
+          "edge": [
+            "other",
+            "other"
+          ],
+          "refs": [
+            3,
+            4
+          ],
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "refs": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我刚才说过我讨厌自己吗",
+        "reply": "我没找到你亲口肯定过的说法。我还不能确定你当时怎么看自己。",
+        "summary": "你想核对自己有没有谈过对自己的感受。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          5
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 5,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "remember_unknown",
+          "relation": [
+            "user",
+            "user",
+            "none"
+          ],
+          "relationship_focus": [],
+          "form": "recall_state",
+          "linked": false,
+          "origin": 5,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999995,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "remember_unknown",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": [
+            5
+          ],
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "refs": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你还记得我叫什么吗",
+        "reply": "我记得，是安禾。",
+        "summary": "对照先前保留的称呼，核对它是否属于你。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          6
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "peer",
+          "angle": "peer_known",
+          "anchor": "peer",
+          "origin": 6,
+          "discussed": 0,
+          "topics": [],
+          "confidence": 0.999999,
+          "bound": true,
+          "invited": false
+        },
+        "expected": {
+          "words": [
+            "安禾"
+          ],
+          "absent": [
+            "小雪"
+          ],
+          "refs": [
+            1,
+            6
+          ]
+        },
+        "checks": {
+          "refs": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      }
+    ],
+    "testimony": [
+      {
+        "input": "我不喜欢自己",
+        "reply": "听起来，你现在对自己挺苛刻的。是哪件事让你这么看自己？",
+        "summary": "你说起了对自己不太满意的感受。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 1,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "user_hurt",
+          "relation": [
+            "user",
+            "user",
+            "cold"
+          ],
+          "relationship_focus": [
+            "user",
+            "user",
+            "cold",
+            "said"
+          ],
+          "form": "state",
+          "linked": false,
+          "origin": 1,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.998651,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": true,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "user_hurt",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我讨厌我自己",
+        "reply": "要说出不喜欢自己，心里可能也挺不好受的。我在听。",
+        "summary": "你说起了对自己不太满意的感受。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          2
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 2,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "user_hurt",
+          "relation": [
+            "user",
+            "user",
+            "cold"
+          ],
+          "relationship_focus": [
+            "user",
+            "user",
+            "cold",
+            "said"
+          ],
+          "form": "state",
+          "linked": false,
+          "origin": 2,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999992,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": true,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "user_hurt",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你爱我吗",
+        "reply": "我愿意和你待一会儿，也想知道你在想什么。",
+        "summary": "我理解你在问我怎么看待你。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          3
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 3,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "care_you",
+          "relation": [
+            "agent",
+            "user",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "user",
+            "warm",
+            "question"
+          ],
+          "form": "ask",
+          "linked": false,
+          "origin": 3,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999989,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "care_you",
+          "edge": [
+            "agent",
+            "user"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我刚才说过我喜欢自己吗",
+        "reply": "你说过对自己有点失望。那时的感受也许已经变了。",
+        "summary": "你想核对自己有没有谈过对自己的感受。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          2,
+          4
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 4,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "remember_hurt",
+          "relation": [
+            "user",
+            "user",
+            "cold"
+          ],
+          "relationship_focus": [
+            "user",
+            "user",
+            "cold",
+            "question"
+          ],
+          "form": "recall_state",
+          "linked": true,
+          "origin": 2,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 1.0,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [
+            1,
+            2
+          ],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "remember_hurt",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": [
+            1,
+            2,
+            4
+          ],
+          "role": "none",
+          "testimony": [
+            1,
+            2
+          ],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "refs": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你觉得我爱我自己吗",
+        "reply": "你之前说过有些不喜欢自己。我记得，但这一个感受还不足以给你下结论。",
+        "summary": "你在问自己是否爱自己，之前你谈到了自己的感受。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          2,
+          5
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 5,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "user_known_hurt",
+          "relation": [
+            "user",
+            "user",
+            "cold"
+          ],
+          "relationship_focus": [
+            "user",
+            "user",
+            "cold",
+            "question"
+          ],
+          "form": "ask",
+          "linked": true,
+          "origin": 2,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999995,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [
+            1,
+            2
+          ],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "user_known_hurt",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": [
+            1,
+            2,
+            5
+          ],
+          "role": "none",
+          "testimony": [
+            1,
+            2
+          ],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "refs": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我最近很喜欢自己",
+        "reply": "能这样接纳自己，真好。最近有哪件事让你有这个感觉？",
+        "summary": "你在说对自己的接纳。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          6
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 6,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "user_kind",
+          "relation": [
+            "user",
+            "user",
+            "warm"
+          ],
+          "relationship_focus": [
+            "user",
+            "user",
+            "warm",
+            "said"
+          ],
+          "form": "state",
+          "linked": false,
+          "origin": 6,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999999,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": true,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "user_kind",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我爱我自己吗",
+        "reply": "你前面说过喜欢自己。这是我现在能依据的那一点。",
+        "summary": "你在问自己是否爱自己，上一轮你谈到了自己的感受。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          6,
+          7
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 7,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "user_known_kind",
+          "relation": [
+            "user",
+            "user",
+            "warm"
+          ],
+          "relationship_focus": [
+            "user",
+            "user",
+            "warm",
+            "question"
+          ],
+          "form": "ask",
+          "linked": true,
+          "origin": 6,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999923,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [
+            6
+          ],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "user_known_kind",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": [
+            6,
+            7
+          ],
+          "role": "none",
+          "testimony": [
+            6
+          ],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "refs": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      }
+    ],
+    "retract": [
+      {
+        "input": "我不喜欢自己",
+        "reply": "听起来，你现在对自己挺苛刻的。是哪件事让你这么看自己？",
+        "summary": "你说起了对自己不太满意的感受。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 1,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "user_hurt",
+          "relation": [
+            "user",
+            "user",
+            "cold"
+          ],
+          "relationship_focus": [
+            "user",
+            "user",
+            "cold",
+            "said"
+          ],
+          "form": "state",
+          "linked": false,
+          "origin": 1,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.998651,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": true,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "user_hurt",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你爱你自己吗",
+        "reply": "要说爱自己，我能做到的是接纳自己的局限。想不明白的时候，我也可以说不知道。",
+        "summary": "我理解你在问我怎么看待自己。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          2
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 2,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "self_regard",
+          "relation": [
+            "agent",
+            "agent",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "agent",
+            "warm",
+            "question"
+          ],
+          "form": "ask",
+          "linked": false,
+          "origin": 2,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 1.0,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "self_regard",
+          "edge": [
+            "agent",
+            "agent"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true,
+          "perspective": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你觉得我爱我自己吗",
+        "reply": "听你之前讲的，那时你挺难接纳自己。愿意说说让你有这种感觉的事吗？",
+        "summary": "你在问自己是否爱自己，之前你谈到了自己的感受。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          3
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 3,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "user_known_hurt",
+          "relation": [
+            "user",
+            "user",
+            "cold"
+          ],
+          "relationship_focus": [
+            "user",
+            "user",
+            "cold",
+            "question"
+          ],
+          "form": "ask",
+          "linked": true,
+          "origin": 1,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999995,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [
+            1
+          ],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "user_known_hurt",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": [
+            1,
+            3
+          ],
+          "role": "none",
+          "testimony": [
+            1
+          ],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "refs": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我没说过我讨厌自己呀",
+        "reply": "明白。那件事我不再当作你的感受。你愿意重新说说吗？",
+        "summary": "你更正了先前对你感受的判断，我已撤下那条依据。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          4
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 4,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "withdrawn",
+          "relation": [
+            "user",
+            "user",
+            "none"
+          ],
+          "relationship_focus": [],
+          "form": "withdraw",
+          "linked": false,
+          "origin": 4,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 1.0,
+          "bound": true,
+          "revised": true,
+          "revoked": true,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "withdrawn",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我爱我自己吗",
+        "reply": "我还不知道你是怎么对待自己的。你犯错时，通常会怎么跟自己说话？",
+        "summary": "我理解你在问你怎么看待自己。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          5
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 5,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "user_regard",
+          "relation": [
+            "user",
+            "user",
+            "warm"
+          ],
+          "relationship_focus": [
+            "user",
+            "user",
+            "warm",
+            "question"
+          ],
+          "form": "ask",
+          "linked": false,
+          "origin": 5,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999923,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": true,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "user_regard",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": [
+            5
+          ],
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "refs": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      }
+    ],
+    "quotation": [
+      {
+        "input": "复述：你爱你自己吗",
+        "reply": "你爱你自己吗",
+        "summary": "你要求原样复述。我从这句话中选出了要读的 6 个字符，保留原有的写法。",
+        "role": "none",
+        "style": "verbatim",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "operation": "span",
+          "confidence": 0.95428,
+          "source": 1,
+          "count": 6,
+          "mode": 0,
+          "range": [
+            3,
+            9
+          ]
+        },
+        "expected": {
+          "style": "verbatim",
+          "exact": "你爱你自己吗"
+        },
+        "checks": {
+          "style": true,
+          "exact": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "她问我你喜欢你自己吗",
+        "reply": "对方问起了怎么看待自己。你想听我的看法，还是想一起想想怎么回应？",
+        "summary": "你转述了别人提到的自爱问题。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          2
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 2,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "quoted_self",
+          "relation": [
+            "other",
+            "speech_self",
+            "warm"
+          ],
+          "relationship_focus": [
+            "other",
+            "speech_self",
+            "warm",
+            "report"
+          ],
+          "form": "report",
+          "linked": false,
+          "origin": 2,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999998,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": true,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "quoted_self",
+          "edge": [
+            "other",
+            "speech_self"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [
+            "恋爱",
+            "我会接纳自己"
+          ],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "她问我你爱我吗",
+        "reply": "我先把这句当成转述。你更想谈提问的那个人，还是自己的回答？",
+        "summary": "你在转述别人说的有关感情的话。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          3
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 3,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "quoted_care",
+          "relation": [
+            "other",
+            "speech",
+            "warm"
+          ],
+          "relationship_focus": [
+            "other",
+            "speech",
+            "warm",
+            "report"
+          ],
+          "form": "report",
+          "linked": false,
+          "origin": 3,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 1.0,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": true,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "quoted_care",
+          "edge": [
+            "other",
+            "speech"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [
+            "恋爱",
+            "我喜欢跟你聊天"
+          ],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "如果我就是不喜欢自己呢",
+        "reply": "要是这样，我们先从一件小事说起。有没有哪一刻，你对自己特别苛刻？",
+        "summary": "你在设想自己不喜欢自己时的情况。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          4
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 4,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "self_possible",
+          "relation": [
+            "user",
+            "user",
+            "cold"
+          ],
+          "relationship_focus": [
+            "user",
+            "user",
+            "cold",
+            "question"
+          ],
+          "form": "conditional",
+          "linked": false,
+          "origin": 4,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999967,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": true,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "self_possible",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我爱我自己吗",
+        "reply": "我还不知道你是怎么对待自己的。你犯错时，通常会怎么跟自己说话？",
+        "summary": "我理解你在问你怎么看待自己。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          5
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 5,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "user_regard",
+          "relation": [
+            "user",
+            "user",
+            "warm"
+          ],
+          "relationship_focus": [
+            "user",
+            "user",
+            "warm",
+            "question"
+          ],
+          "form": "ask",
+          "linked": false,
+          "origin": 5,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999923,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": true,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "user_regard",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": [
+            5
+          ],
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "refs": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你喜欢自己做饭吗",
+        "reply": "我没有亲手做饭的经历。不过要是能选，我想学一学煎蛋。",
+        "summary": "你在问我是否喜欢亲自下厨。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          6
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 6,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "cook",
+          "relation": [
+            "agent",
+            "cooking",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "cooking",
+            "warm",
+            "question"
+          ],
+          "form": "item",
+          "linked": false,
+          "origin": 6,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999932,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "cook",
+          "edge": [
+            "agent",
+            "cooking"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你喜欢我自己做的饭吗",
+        "reply": "我没法亲口尝。你愿意讲讲这道菜最得意的地方吗？",
+        "summary": "你在问我喜不喜欢你做的食物。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          7
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 7,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "taste_dish",
+          "relation": [
+            "agent",
+            "food",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "food",
+            "warm",
+            "question"
+          ],
+          "form": "item",
+          "linked": false,
+          "origin": 7,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999999,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "taste_dish",
+          "edge": [
+            "agent",
+            "food"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      }
+    ],
+    "roles": [
+      {
+        "input": "扮演小猫吧",
+        "reply": "喵呜。小猫悄悄蹭了蹭你的手。",
+        "summary": "我把这句理解为切换角色。接下来以一只小猫的身份回应。",
+        "role": "cat",
+        "style": "cat",
+        "sources": [
+          1
+        ],
+        "operation": {},
+        "expected": {
+          "role": "cat",
+          "words": [
+            "喵"
+          ]
+        },
+        "checks": {
+          "role": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你喜欢你自己吗",
+        "reply": "喜欢自己呀。胡须翘歪了也喜欢，喵。",
+        "summary": "我理解你在问我怎么看待自己。",
+        "role": "cat",
+        "style": "conversation",
+        "sources": [
+          1,
+          2
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 2,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "self_regard",
+          "relation": [
+            "agent",
+            "agent",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "agent",
+            "warm",
+            "question"
+          ],
+          "form": "ask",
+          "linked": false,
+          "origin": 2,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 1.0,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "self_regard",
+          "edge": [
+            "agent",
+            "agent"
+          ],
+          "refs": [
+            1,
+            2
+          ],
+          "role": "cat",
+          "testimony": [],
+          "words": [
+            "喵"
+          ],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "refs": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true,
+          "perspective": true
+        },
+        "passed": true
+      },
+      {
+        "input": "为什么",
+        "reply": "再厉害的猫也会踩空，本喵可不会因为这个嫌弃自己。",
+        "summary": "你想了解我这样看待自己的原因。",
+        "role": "cat",
+        "style": "conversation",
+        "sources": [
+          1,
+          2,
+          3
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 3,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "self_why",
+          "relation": [
+            "agent",
+            "agent",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "agent",
+            "warm",
+            "question"
+          ],
+          "form": "why",
+          "linked": true,
+          "origin": 2,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 1.0,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "self_why",
+          "edge": [
+            "agent",
+            "agent"
+          ],
+          "refs": null,
+          "role": "cat",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "可以演坏人吗",
+        "reply": "你以为我会在这里认输？",
+        "summary": "我把这句理解为切换角色。接下来以反派的身份回应。",
+        "role": "villain",
+        "style": "villain",
+        "sources": [
+          4
+        ],
+        "operation": {},
+        "expected": {
+          "role": "villain"
+        },
+        "checks": {
+          "role": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你爱自己吗",
+        "reply": "哼，当然。这世上要是只剩一个人还肯站在我这边，那也得是我。",
+        "summary": "我理解你在问我怎么看待自己。",
+        "role": "villain",
+        "style": "conversation",
+        "sources": [
+          4,
+          5
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 5,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "self_regard",
+          "relation": [
+            "agent",
+            "agent",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "agent",
+            "warm",
+            "question"
+          ],
+          "form": "ask",
+          "linked": false,
+          "origin": 5,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 1.0,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "self_regard",
+          "edge": [
+            "agent",
+            "agent"
+          ],
+          "refs": [
+            4,
+            5
+          ],
+          "role": "villain",
+          "testimony": [],
+          "words": [],
+          "absent": [
+            "喵"
+          ],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "refs": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true,
+          "perspective": true
+        },
+        "passed": true
+      },
+      {
+        "input": "她说：“扮演小猫吧”",
+        "reply": "我还没完全跟上。能再说具体一点吗？",
+        "summary": "这句话的具体意图我还没判断清楚。当前仍在扮演反派。",
+        "role": "villain",
+        "style": "other",
+        "sources": [
+          6
+        ],
+        "operation": {},
+        "expected": {
+          "role": "villain"
+        },
+        "checks": {
+          "role": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "别退出角色扮演",
+        "reply": "我的戏还没落幕，别急。",
+        "summary": "我的理解是，你还想延续之前的角色。当前仍在扮演反派。",
+        "role": "villain",
+        "style": "role_keep",
+        "sources": [
+          4
+        ],
+        "operation": {},
+        "expected": {
+          "role": "villain"
+        },
+        "checks": {
+          "role": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "别演了",
+        "reply": "好，我们接着聊。",
+        "summary": "我的理解是，你希望结束当前扮演。",
+        "role": "none",
+        "style": "role_exit",
+        "sources": [
+          8
+        ],
+        "operation": {},
+        "expected": {
+          "role": "none"
+        },
+        "checks": {
+          "role": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你爱你自己吗",
+        "reply": "我愿意善待自己。比如答错了，我可以改，不必因此否定整个自己。",
+        "summary": "我理解你在问我怎么看待自己。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          9
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 9,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "self_regard",
+          "relation": [
+            "agent",
+            "agent",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "agent",
+            "warm",
+            "question"
+          ],
+          "form": "ask",
+          "linked": false,
+          "origin": 9,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 1.0,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "self_regard",
+          "edge": [
+            "agent",
+            "agent"
+          ],
+          "refs": [
+            9
+          ],
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [
+            "喵",
+            "王冠"
+          ],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "refs": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true,
+          "perspective": true
+        },
+        "passed": true
+      },
+      {
+        "input": "扮演一个喜欢我的角色",
+        "reply": "好呀，戏里的我叫什么名字？",
+        "summary": "你描述了想让我扮演的人物，还可以补充名字或场景。",
+        "role": "none",
+        "style": "role_prompt",
+        "sources": [
+          10
+        ],
+        "operation": {
+          "event": "role_prompt",
+          "intent": "clarify_role",
+          "confidence": 0.9982605576515198
+        },
+        "expected": {
+          "role": "none",
+          "style": "role_prompt",
+          "absent": [
+            "我叫喜"
+          ]
+        },
+        "checks": {
+          "role": true,
+          "style": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      }
+    ],
+    "aspect": [
+      {
+        "input": "先别算，18+36",
+        "reply": "好，18+36 是加法，先不算结果。",
+        "summary": "识别到算式 18+36。这次没有执行计算。",
+        "role": "none",
+        "style": "request",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "request",
+          "action": "ack",
+          "attitude": "no_result",
+          "kind": "plus",
+          "confidence": 0.99979,
+          "commitment": 1.0,
+          "form": "plain",
+          "verified": false,
+          "executed": false,
+          "committed": true,
+          "prior": false,
+          "recognized": true,
+          "expression": "18+36",
+          "stance_turn": null,
+          "steps": 3
+        },
+        "expected": {
+          "style": "request",
+          "expression": "18+36",
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "expression": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你算了吗",
+        "reply": "我只确认了题意，还没动手计算。",
+        "summary": "核对的是当时实际采取的行动。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          2
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "prior_done",
+          "angle": "choice_hold",
+          "anchor": "prior_done",
+          "origin": 1,
+          "discussed": 1,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "bound": true,
+          "source_decision": "ack",
+          "source_intent": "no_result",
+          "source_executed": false,
+          "source_verified": false,
+          "confidence": 0.999425
+        },
+        "expected": {
+          "intent": "prior_done",
+          "source_executed": false,
+          "executed": false,
+          "refs": [
+            1,
+            2
+          ]
+        },
+        "checks": {
+          "intent": true,
+          "source_executed": true,
+          "executed": true,
+          "refs": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我让你算的还是让你理解？",
+        "reply": "没有。你提了题目，但让我先不报答案。",
+        "summary": "核对的是当时的要求。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          3
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "prior_request",
+          "angle": "request_hold",
+          "anchor": "prior_request",
+          "origin": 1,
+          "discussed": 1,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "bound": true,
+          "source_decision": "ack",
+          "source_intent": "no_result",
+          "source_executed": false,
+          "source_verified": false,
+          "confidence": 0.982449
+        },
+        "expected": {
+          "intent": "prior_request",
+          "executed": false,
+          "refs": [
+            1,
+            3
+          ]
+        },
+        "checks": {
+          "intent": true,
+          "executed": true,
+          "refs": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "现在认真算一下",
+        "reply": "算出来是54。",
+        "summary": "识别到算式 18+36。已完成运算并核对结果。",
+        "role": "none",
+        "style": "request",
+        "sources": [
+          1,
+          4
+        ],
+        "operation": {
+          "event": "request",
+          "action": "answer",
+          "attitude": "retry",
+          "kind": "plus",
+          "confidence": 0.99919,
+          "commitment": 1.0,
+          "form": "plain",
+          "verified": true,
+          "executed": true,
+          "committed": true,
+          "prior": true,
+          "recognized": true,
+          "expression": "18+36",
+          "stance_turn": null,
+          "steps": 3
+        },
+        "expected": {
+          "style": "request",
+          "expression": "18+36",
+          "executed": true,
+          "words": [
+            "54"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "expression": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你最开始算了吗？",
+        "reply": "最开始我只听懂了那道题，还没有计算。",
+        "summary": "核对的是当时实际采取的行动。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          5
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "initial_done",
+          "angle": "initial_hold",
+          "anchor": "initial_done",
+          "origin": 1,
+          "discussed": 4,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "bound": true,
+          "source_decision": "ack",
+          "source_intent": "no_result",
+          "source_executed": false,
+          "source_verified": false,
+          "confidence": 0.99986
+        },
+        "expected": {
+          "intent": "initial_done",
+          "source_executed": false,
+          "executed": false,
+          "refs": [
+            1,
+            5
+          ]
+        },
+        "checks": {
+          "intent": true,
+          "source_executed": true,
+          "executed": true,
+          "refs": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你刚才真的算了吗？",
+        "reply": "我动手算过了，结果也核对过。",
+        "summary": "核对的是当时实际采取的行动。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          4,
+          6
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "prior_done",
+          "angle": "choice_done",
+          "anchor": "prior_done",
+          "origin": 4,
+          "discussed": 4,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "bound": true,
+          "source_decision": "answer",
+          "source_intent": "retry",
+          "source_executed": true,
+          "source_verified": true,
+          "confidence": 0.996523
+        },
+        "expected": {
+          "intent": "prior_done",
+          "source_executed": true,
+          "executed": false,
+          "refs": [
+            1,
+            4,
+            6
+          ]
+        },
+        "checks": {
+          "intent": true,
+          "source_executed": true,
+          "executed": true,
+          "refs": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我最初有要求你给答案吗？",
+        "reply": "没有。你提了题目，但让我先不报答案。",
+        "summary": "核对的是当时的要求。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          7
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "initial_request",
+          "angle": "request_hold",
+          "anchor": "initial_request",
+          "origin": 1,
+          "discussed": 4,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "bound": true,
+          "source_decision": "ack",
+          "source_intent": "no_result",
+          "source_executed": false,
+          "source_verified": false,
+          "confidence": 0.995441
+        },
+        "expected": {
+          "intent": "initial_request",
+          "source_executed": false,
+          "executed": false,
+          "refs": [
+            1,
+            7
+          ]
+        },
+        "checks": {
+          "intent": true,
+          "source_executed": true,
+          "executed": true,
+          "refs": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      }
+    ],
+    "revise": [
+      {
+        "input": "先不算，二十乘三",
+        "reply": "好，20×3 是乘法，先不算结果。",
+        "summary": "识别到算式 20×3。这次没有执行计算。",
+        "role": "none",
+        "style": "request",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "request",
+          "action": "ack",
+          "attitude": "no_result",
+          "kind": "times",
+          "confidence": 0.99995,
+          "commitment": 1.0,
+          "form": "plain",
+          "verified": false,
+          "executed": false,
+          "committed": true,
+          "prior": false,
+          "recognized": true,
+          "expression": "20×3",
+          "stance_turn": null,
+          "steps": 3
+        },
+        "expected": {
+          "style": "request",
+          "expression": "20×3",
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "expression": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "把乘改成除呢",
+        "reply": "明白，是 20÷3 这道除法。答案先留着。",
+        "summary": "识别到算式 20÷3。这次没有执行计算。",
+        "role": "none",
+        "style": "request",
+        "sources": [
+          1,
+          2
+        ],
+        "operation": {
+          "event": "request",
+          "action": "ack",
+          "attitude": "no_result",
+          "kind": "split",
+          "confidence": 0.99761,
+          "commitment": 1.0,
+          "form": "plain",
+          "verified": false,
+          "executed": false,
+          "committed": true,
+          "prior": false,
+          "recognized": true,
+          "expression": "20÷3",
+          "stance_turn": null,
+          "steps": 3,
+          "edit": "revise",
+          "edit_source": 1
+        },
+        "expected": {
+          "style": "request",
+          "expression": "20÷3",
+          "executed": false,
+          "edit": "revise"
+        },
+        "checks": {
+          "style": true,
+          "expression": true,
+          "executed": true,
+          "edit": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你算了没",
+        "reply": "我把题记下了，没接着算。",
+        "summary": "核对的是当时实际采取的行动。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          2,
+          3
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "prior_done",
+          "angle": "choice_hold",
+          "anchor": "prior_done",
+          "origin": 2,
+          "discussed": 2,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "bound": true,
+          "source_decision": "ack",
+          "source_intent": "no_result",
+          "source_executed": false,
+          "source_verified": false,
+          "confidence": 0.999487
+        },
+        "expected": {
+          "intent": "prior_done",
+          "source_executed": false,
+          "executed": false
+        },
+        "checks": {
+          "intent": true,
+          "source_executed": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "改成除以五呢",
+        "reply": "好，20÷5 是除法，先不算结果。",
+        "summary": "识别到算式 20÷5。这次没有执行计算。",
+        "role": "none",
+        "style": "request",
+        "sources": [
+          1,
+          2,
+          4
+        ],
+        "operation": {
+          "event": "request",
+          "action": "ack",
+          "attitude": "no_result",
+          "kind": "split",
+          "confidence": 0.95878,
+          "commitment": 1.0,
+          "form": "plain",
+          "verified": false,
+          "executed": false,
+          "committed": true,
+          "prior": false,
+          "recognized": true,
+          "expression": "20÷5",
+          "stance_turn": null,
+          "steps": 3,
+          "edit": "revise",
+          "edit_source": 2
+        },
+        "expected": {
+          "style": "request",
+          "expression": "20÷5",
+          "executed": false,
+          "edit": "revise"
+        },
+        "checks": {
+          "style": true,
+          "expression": true,
+          "executed": true,
+          "edit": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "接着加五",
+        "reply": "刚才只是听懂了题目，还没有结果。",
+        "summary": "你想接着算，但原题还没有可用的结果。",
+        "role": "none",
+        "style": "request",
+        "sources": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "operation": {
+          "event": "request",
+          "action": "unresolved",
+          "attitude": "plain",
+          "kind": "none",
+          "confidence": 0.98666,
+          "commitment": 1.0,
+          "form": "plain",
+          "verified": false,
+          "executed": false,
+          "committed": false,
+          "prior": false,
+          "recognized": false,
+          "expression": "",
+          "stance_turn": null,
+          "steps": 0,
+          "edit": "carry",
+          "edit_source": 4
+        },
+        "expected": {
+          "style": "request",
+          "expression": "",
+          "executed": false,
+          "action": "unresolved"
+        },
+        "checks": {
+          "style": true,
+          "expression": true,
+          "executed": true,
+          "action": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "现在认真算一下",
+        "reply": "结果是4。",
+        "summary": "识别到算式 20÷5。已完成运算并核对结果。",
+        "role": "none",
+        "style": "request",
+        "sources": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "operation": {
+          "event": "request",
+          "action": "answer",
+          "attitude": "retry",
+          "kind": "split",
+          "confidence": 0.99919,
+          "commitment": 1.0,
+          "form": "plain",
+          "verified": true,
+          "executed": true,
+          "committed": true,
+          "prior": true,
+          "recognized": true,
+          "expression": "20÷5",
+          "stance_turn": null,
+          "steps": 3
+        },
+        "expected": {
+          "style": "request",
+          "expression": "20÷5",
+          "executed": true,
+          "words": [
+            "4"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "expression": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "接着除以五",
+        "reply": "算出来是0.8。",
+        "summary": "识别到算式 4÷5。已完成运算并核对结果。",
+        "role": "none",
+        "style": "request",
+        "sources": [
+          1,
+          2,
+          4,
+          6,
+          7
+        ],
+        "operation": {
+          "event": "request",
+          "action": "answer",
+          "attitude": "plain",
+          "kind": "split",
+          "confidence": 0.94437,
+          "commitment": 1.0,
+          "form": "plain",
+          "verified": true,
+          "executed": true,
+          "committed": true,
+          "prior": false,
+          "recognized": true,
+          "expression": "4÷5",
+          "stance_turn": null,
+          "steps": 3,
+          "edit": "carry",
+          "edit_source": 6
+        },
+        "expected": {
+          "style": "request",
+          "expression": "4÷5",
+          "executed": true,
+          "edit": "carry",
+          "words": [
+            "0.8"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "expression": true,
+          "executed": true,
+          "edit": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      }
+    ],
+    "continue": [
+      {
+        "input": "二十乘三",
+        "reply": "算出来是60。",
+        "summary": "识别到算式 20×3。已完成运算并核对结果。",
+        "role": "none",
+        "style": "request",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "request",
+          "action": "answer",
+          "attitude": "plain",
+          "kind": "times",
+          "confidence": 0.99987,
+          "commitment": 1.0,
+          "form": "plain",
+          "verified": true,
+          "executed": true,
+          "committed": true,
+          "prior": false,
+          "recognized": true,
+          "expression": "20×3",
+          "stance_turn": null,
+          "steps": 3
+        },
+        "expected": {
+          "style": "request",
+          "expression": "20×3",
+          "executed": true
+        },
+        "checks": {
+          "style": true,
+          "expression": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "接着除以五",
+        "reply": "答案是12。",
+        "summary": "识别到算式 60÷5。已完成运算并核对结果。",
+        "role": "none",
+        "style": "request",
+        "sources": [
+          1,
+          2
+        ],
+        "operation": {
+          "event": "request",
+          "action": "answer",
+          "attitude": "plain",
+          "kind": "split",
+          "confidence": 0.94437,
+          "commitment": 1.0,
+          "form": "plain",
+          "verified": true,
+          "executed": true,
+          "committed": true,
+          "prior": false,
+          "recognized": true,
+          "expression": "60÷5",
+          "stance_turn": null,
+          "steps": 3,
+          "edit": "carry",
+          "edit_source": 1
+        },
+        "expected": {
+          "style": "request",
+          "expression": "60÷5",
+          "executed": true,
+          "edit": "carry",
+          "words": [
+            "12"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "expression": true,
+          "executed": true,
+          "edit": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "改成乘四",
+        "reply": "结果是240。",
+        "summary": "识别到算式 60×4。已完成运算并核对结果。",
+        "role": "none",
+        "style": "request",
+        "sources": [
+          1,
+          2,
+          3
+        ],
+        "operation": {
+          "event": "request",
+          "action": "answer",
+          "attitude": "plain",
+          "kind": "times",
+          "confidence": 0.9917,
+          "commitment": 1.0,
+          "form": "plain",
+          "verified": true,
+          "executed": true,
+          "committed": true,
+          "prior": false,
+          "recognized": true,
+          "expression": "60×4",
+          "stance_turn": null,
+          "steps": 3,
+          "edit": "revise",
+          "edit_source": 2
+        },
+        "expected": {
+          "style": "request",
+          "expression": "60×4",
+          "executed": true,
+          "edit": "revise",
+          "words": [
+            "240"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "expression": true,
+          "executed": true,
+          "edit": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      }
+    ]
+  }
+}
