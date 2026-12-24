@@ -181,9 +181,11 @@ def assess(a, need, avoid, prior):
     return reasons
 
 
-async def run(tag):
+async def run(tag, foreground_slots=None):
     with TemporaryDirectory(dir=ADAPTERS, prefix="chain_") as folder:
-        life = await WebLife(Path(folder), client, idle_seconds=900).start()
+        life = await WebLife(
+            Path(folder), client, idle_seconds=900, foreground_slots=foreground_slots
+        ).start()
         report = dict(
             dialogues=[],
             passed=0,
@@ -222,7 +224,10 @@ async def run(tag):
                             continue
                         body = json.loads(frame[6:])
                         if body.get("problem"):
-                            raise RuntimeError(body["problem"])
+                            failure = next(
+                                (x["text"] for x in reversed(life.log) if x["title"] == "对话异常"), ""
+                            )
+                            raise RuntimeError(body["problem"] + " " + failure)
                         if body.get("activity"):
                             activity.append(body["activity"]["title"])
                         lane = body.get("source", lane)
@@ -253,6 +258,8 @@ if __name__ == "__main__":
 
     p = argparse.ArgumentParser()
     p.add_argument("--tag", default="current", choices=["current", "candidate"])
-    report = asyncio.run(run(p.parse_args().tag))
+    p.add_argument("--foreground-slots", type=int, default=None)
+    args = p.parse_args()
+    report = asyncio.run(run(args.tag, args.foreground_slots))
     if report["complete"] != len(CASES):
         raise SystemExit(1)

@@ -124,7 +124,10 @@ def event(data):
 
 
 class WebLife:
-    def __init__(self, folder, api, *, idle_seconds=45, threads=2):
+    def __init__(self, folder, api, *, idle_seconds=45, threads=2, foreground_slots=None):
+        if foreground_slots is not None and foreground_slots < 1:
+            raise ValueError("at least one resident foreground model")
+        self.foreground_slots = foreground_slots
         self.root = Path(folder)
         self.memory = LifeMemory(self.root)
         self.habits = HabitLibrary(self.root / "habits.sqlite3")
@@ -157,7 +160,11 @@ class WebLife:
         self.policy = await asyncio.to_thread(NeuralPolicy, planner)
         self.situated = await asyncio.to_thread(Situated)
         self.work = GalaxyWork(None, planner)
-        self.dialogue = await asyncio.to_thread(client_for, ADAPTERS / "conversation40.pt", self.threads)
+        # A low-memory run shares a bounded cache between dialogue, theatre
+        # and all repair adapters. The concurrent planner keeps its own weights.
+        self.dialogue = None
+        if self.foreground_slots is None:
+            self.dialogue = await asyncio.to_thread(client_for, ADAPTERS / "conversation40.pt", self.threads)
         self.idle = Scheduler(
             None, None, None, self.wander, consolidate=self.consolidate, idle_seconds=self.idle_seconds
         )
@@ -378,8 +385,15 @@ class WebLife:
         if name in self.repair:
             self.repair[name] = self.repair.pop(name)
             return self.repair[name]
-        while len(self.repair) >= 3:
+        evicted = False
+        while len(self.repair) >= (self.foreground_slots or 3):
             self.repair.pop(next(iter(self.repair)))
+            evicted = True
+        if evicted and self.foreground_slots is not None:
+            # Finished async generators can hold the previous model in a cycle.
+            import gc
+
+            await asyncio.to_thread(gc.collect)
         self.repair[name] = await asyncio.to_thread(client_for, ADAPTERS / (name + ".pt"), self.threads)
         return self.repair[name]
 
@@ -656,10 +670,13 @@ class WebLife:
             step("代码草稿", "本机独立生成，尚未运行或验证")
         elif lane == "scenes":
             prepared = scene_messages(msgs)
-            if self.stage is None:
-                step("角色", "正在载入戏剧角色权重")
-                self.stage = await asyncio.to_thread(client_for, ADAPTERS / "scenes44.pt", self.threads)
-            client = self.stage
+            if self.foreground_slots is not None:
+                client = await self.specialist("scenes44")
+            else:
+                if self.stage is None:
+                    step("角色", "正在载入戏剧角色权重")
+                    self.stage = await asyncio.to_thread(client_for, ADAPTERS / "scenes44.pt", self.threads)
+                client = self.stage
         elif lane == "conversation":
             repair, msgs = dialogue_input(msgs)
             if repair:
@@ -673,7 +690,7 @@ class WebLife:
                 client = await self.specialist(weight)
                 step("多轮接续", "使用对话修正与指代分支")
             else:
-                client = self.dialogue
+                client = self.dialogue if self.dialogue is not None else await self.specialist("conversation40")
             prepared = [dict(role="system", content=CONTEXT)] + [
                 m for m in msgs if m["role"] != "system"
             ]
