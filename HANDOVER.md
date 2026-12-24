@@ -1,13 +1,15 @@
 # Galaxy v0.1 交接记录
 
 > **2026-12-24 最新接手入口 · [完整目标、实测差距与分阶段计划](HANDOVER_PLAN.md)**
+> 新版见[引语与角色互动](N1_WORD_EXCHANGE.md)、[原生记忆跨话题读写](ADHARA_NATIVE_TELLING.md)及[程序操作迁移](N1_PROGRAM_FOLD.md)。
+>
 > 最新验证见[称呼、实际动作和省略追问](N1_WORD_USE.md)、[跨日巩固](ADHARA_NATIVE_VISIT.md)、[替代线索](ADHARA_NATIVE_METRIC.md)和[图算法迁移](N1_PROGRAM_SHIFT.md)。
 >
 > 主任务已恢复，尚未整体验收。先看[短时写入、巩固和遗忘](ADHARA_NATIVE_PLASTIC.md)、[事实核验与改口](ADHARA_NATIVE_EVIDENCE.md)、[配对训练与异作者迁移](N1_PROGRAM_PAIRED.md)及[短时线索和感受变化](N1_MOMENTS.md)、[原生记忆 v6](ADHARA_NATIVE_ALIGNMENT.md)和[程序约束跨算法迁移](N1_PROGRAM_GENERAL.md)。新增[自我指代、感受与多条依据](N1_RELATIONSHIPS.md)、[听懂、选择和实际执行](N1_CHOICES.md)、[跨日经验与选择](N1_INTERACTION.md)、[原生权重写入](ADHARA_NATIVE_TRACE.md)、[理解、选择和用意](N1_PURPOSE.md)、[经历核验](N1_OCCASION_VERIFY.md)和[编程迁移诊断](N1_PROGRAM_BINDER.md)。先读[持续关注与主动发言](N1_IMPULSE.md)、[多线索经历回忆](N1_OCCASIONS.md)和计划，再按需查历史记录。本机未提交改动、权重和后台评测请另查 `natlife/adapters/RESUME_ON_HOST.md`，该文件不进公开仓库。
 
 | 接手时先确认 | 当前结论 |
 | --- | --- |
-| [新版 N1 试聊页](http://127.0.0.1:18258/) | 18251、18250、18245、18240、18233、18224、18216、18201、18189 留作对照，18081 是独立的 API 路径 |
+| [新版 N1 试聊页](http://127.0.0.1:18260/) | 18258、18251、18250、18245、18240、18233、18224、18216、18201、18189 留作对照，18081 是独立的 API 路径 |
 | 首要研究问题 | 第一个回忆入口失效后，模型能否自主换线索，找回同一件事，核对其他解释，必要时再主动补答 |
 | 秩 192 | 本机已从恢复点完成导出。只读原生权重时，熟悉问法 9/72、新问法 0/72，两边都答对 0/72 对。未替换现用模型 |
 | 独立编程 | 固定高难排除已教学结构后仍为 0/20，目标至少 18/20 |

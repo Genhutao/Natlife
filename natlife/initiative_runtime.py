@@ -83,6 +83,8 @@ class InitiativeSystem:
     episode: object = None
     episode_voice: object = None
     episode_axis: object = None
+    exchange: object = None
+    acting: object = None
     relationships: object = None
     role_entry: object = None
 

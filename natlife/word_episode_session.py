@@ -13,7 +13,7 @@ from .timeline import decode
 from .word_use_session import Proposal
 
 
-def perform(c, text, day, variant, now, voice):
+def perform(c, text, day, variant, now, voice, *, request=None):
     from .role_goal_plan import VARIANTS
 
     sound, refs, root = voice
@@ -36,9 +36,9 @@ def perform(c, text, day, variant, now, voice):
     if not focus and last_query and last_query.sound:
         focus = "sound"
     inherited = None
-    if reader and focus and sounds:
+    if request is None and reader and focus and sounds:
         inherited = reader.query(text, focus)
-    q = inherited or c.system.episode.read(text, bool(sound), bool(expressions))
+    q = request or inherited or c.system.episode.read(text, bool(sound), bool(expressions))
     if not q:
         return
     turn = c.turn + 1

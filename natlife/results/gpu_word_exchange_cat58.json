@@ -1,0 +1,97 @@
+{
+  "device": "Radeon RX 5500 XT",
+  "torch": "2.4.1+cpu",
+  "directml": "0.2.5.dev240914",
+  "inputs": 3040,
+  "weights": {
+    "n1_word_acting": "9abaa6a2922f0a31f560f0ddf396e3a40fc096e2aa5c06316579c97e499750ec",
+    "n1_word_exchange": "85b06d7da7b07515ceecf2ce0555286f1e82db3b6648d7be9fde90f5e8824f38",
+    "n1_word_sound_units": "84c7e437391ec24803255964c8c15dab0e566096e826c35b6b3d859c0818687c"
+  },
+  "sources": {
+    "word_exchange.py": "9f51491d3bf82ae9894059c84fcffae6a4b28901bfe09743c12db4939675213d",
+    "word_exchange_cases.py": "bd954fbaf69bff5d46b49c0cd5509ff6ea75ea02cf9b714134494c99a34bce7f",
+    "word_acting.py": "ea2eafbd503f66d058c28b2e6814e76902523ec57e4119ad7562fde187d7ee0b",
+    "word_phonation.py": "071cda3151f864c72d5b2449a2453d8db66099d5a3ed6d5392842ff6eee15b1a",
+    "word_sound_units.py": "bcd41a858a89d15c3ce544275648fc51a6122ec583509f7ea149af45f11a178e",
+    "word_acting_fit.py": "9a5c3c0d6534a6ebced4f6c7f77766979259973599b8111bd488bae1138400c3",
+    "word_exchange_gpu.py": "782558115658be492e256ef55f508412d796accfad871a87e994c1ae1dcbe415",
+    "path_gpu.py": "5a3a0fcfe2e706e951b9d9c770f3252b7735f6d524df4c1339e18988f5fdead5"
+  },
+  "scope": "DirectML and CPU numerical and decision parity. Affective values are continuous, actions are discrete. Binding, input normalization, scene evolution and delivery remain on the host.",
+  "results": {
+    "reader": {
+      "parameters": 588805,
+      "max_abs": {
+        "0": 5.340576171875e-05,
+        "1": 4.57763671875e-05,
+        "2": 4.57763671875e-05,
+        "3": 3.0517578125e-05
+      },
+      "decisions": {
+        "0": {
+          "total": 3040,
+          "same": 3040
+        },
+        "1": {
+          "total": 3040,
+          "same": 3040
+        },
+        "2": {
+          "total": 3040,
+          "same": 3040
+        },
+        "3": {
+          "total": 3040,
+          "same": 3040
+        }
+      },
+      "passed": true
+    },
+    "units": {
+      "parameters": 3690,
+      "max_abs": {
+        "0": 1.9073486328125e-05
+      },
+      "decisions": {
+        "0": {
+          "total": 152,
+          "same": 152
+        }
+      },
+      "passed": true
+    },
+    "movement": {
+      "parameters": 13911,
+      "max_abs": {
+        "0": 2.682209014892578e-07,
+        "1": 2.384185791015625e-06
+      },
+      "decisions": {
+        "0": {
+          "total": 1536,
+          "same": 1536
+        },
+        "1": {
+          "total": 1536,
+          "same": 1536
+        }
+      },
+      "passed": true
+    },
+    "voice": {
+      "parameters": 138118,
+      "max_abs": {
+        "0": 9.5367431640625e-06
+      },
+      "decisions": {
+        "0": {
+          "total": 1134,
+          "same": 1134
+        }
+      },
+      "passed": true
+    }
+  },
+  "passed": true
+}

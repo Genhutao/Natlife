@@ -75,6 +75,8 @@ def respond(c, reader, voice, text, day, variant, now=None):
 
 def describe(op, checks):
     subject = dict(meow="猫", bark="狗", quack="鸭子")[op["sound"]]
+    if op.get("example_turn"):
+        checks.append(f"第{op['example_turn']}轮是复述的声音示例，本轮才实际模仿。")
     if op["linked"]:
         checks.append(f"沿用第{op['origin']}轮的叫声。")
     if not op["performed"]:

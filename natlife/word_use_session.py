@@ -195,6 +195,12 @@ def propose(c, text, day, variant, now=None):
         return
     at = monotonic() if now is None else now
     sound, source, root = voice_origin(c, day, at)
+    if getattr(c.system, "exchange", None) is not None:
+        from .word_exchange_session import enact
+
+        proposal = enact(c, text, day, variant, at, (sound, source, root))
+        if proposal:
+            return proposal
     if getattr(c.system, "episode", None) is not None:
         from .word_episode_session import perform
 
@@ -259,6 +265,10 @@ def propose(c, text, day, variant, now=None):
 
 
 def describe(op, checks):
+    if op["intent"] in ("join", "repair"):
+        from .word_exchange_session import describe as report
+
+        return report(op, checks)
     if op["intent"] == "episode":
         from .word_episode_session import describe as account
 

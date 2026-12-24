@@ -159,7 +159,10 @@ def create_app(
     reference=False,
     moments=False,
     word_use=False,
+    exchange=False,
 ):
+    if exchange and not word_use:
+        raise ValueError("exchange requires word_use")
     if word_use and not moments:
         raise ValueError("word_use requires moments")
     if moments and not reference:
@@ -459,6 +462,16 @@ def create_app(
                         app.state.network.episode = Episode.load(components["episode"])
                         app.state.network.episode_axis = Axis.load(components["episode_axis"])
                         app.state.network.episode_voice = EpisodeVoice.load(components["episode"])
+                        if exchange:
+                            from .word_acting import Actor
+                            from .word_exchange import Exchange
+                            from .word_phonation import Reader as ExchangeReader
+                            from .word_sound_units import Units
+
+                            app.state.network.exchange = ExchangeReader(
+                                Exchange.load(components["exchange"]), Units.load(components["phonation"])
+                            )
+                            app.state.network.acting = Actor.load(components["acting"])
                     app.state.network.moment = Moment.load(components["moment"])
                     app.state.network.moment_voice = MomentVoice.load(components["moment_voice"])
                 app.state.network.role_entry = RoleEntry.load(components["role_entry"])
@@ -625,6 +638,8 @@ def create_app(
         components["word_use"] = "n1_word_carry"
         components["episode"] = "n1_word_episode_subject"
         components["episode_axis"] = "n1_word_axis"
+        if exchange:
+            components.update(exchange="n1_word_exchange", phonation="n1_word_sound_units", acting="n1_word_acting")
     if moments:
         components.update(
             moment="n1_moment_scope",
@@ -1298,6 +1313,7 @@ if __name__ == "__main__":
     parser.add_argument("--reference", action="store_true")
     parser.add_argument("--moments", action="store_true")
     parser.add_argument("--word-use", action="store_true")
+    parser.add_argument("--exchange", action="store_true")
     parser.add_argument("--outcomes")
     parser.add_argument("--frames")
     parser.add_argument("--resumption")
@@ -1383,6 +1399,7 @@ if __name__ == "__main__":
             reference=args.reference,
             moments=args.moments,
             word_use=args.word_use,
+            exchange=args.exchange,
             resumption=args.resumption,
             quantities=args.quantities,
             motives=args.motives,
