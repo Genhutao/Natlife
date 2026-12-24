@@ -265,6 +265,10 @@ def propose(c, text, day, variant, now=None):
 
 
 def describe(op, checks):
+    if op["intent"] == "gesture":
+        from .word_gesture_session import describe as summarize
+
+        return summarize(op, checks)
     if op["intent"] in ("join", "repair"):
         from .word_exchange_session import describe as report
 

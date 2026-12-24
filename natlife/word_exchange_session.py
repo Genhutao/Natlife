@@ -70,6 +70,12 @@ def enact(c, text, day, variant, now, voice):
     flow = c.live_flow
     turn = c.turn + 1
     rows = available(flow, day, c.turn, c.active_role, now)
+    if getattr(c.system, "gesture", None):
+        from .word_gesture_session import propose
+
+        scene = propose(c, text, rows, variant, now)
+        if scene:
+            return scene
     cue = examples(rows, turn, now, getattr(flow, "sends", 0))
     cat = c.active_role == "cat"
     m = reader.read(text, cat, cue.kind)

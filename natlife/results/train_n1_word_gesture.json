@@ -1,0 +1,915 @@
+{
+  "seed": 15759,
+  "steps": 2890,
+  "draws": 2040,
+  "training": 209037,
+  "counts": {
+    "act": 61638,
+    "stop": 22412,
+    "read": 25331,
+    "other": 70782,
+    "turn": 28874
+  },
+  "blocked": 1119,
+  "params": 589030,
+  "voice": 126003,
+  "sha256": "403f6a3bf43d0b09249765e28942ad9a5c70bb9c16e6826b3d57aca40531e09f",
+  "parent": "85b06d7da7b07515ceecf2ce0555286f1e82db3b6648d7be9fde90f5e8824f38",
+  "inputs": "0683b0fc13e86250a345d34a5de3cf22dd66c4cde39cc1033a62901daa4a2269",
+  "sources": {
+    "word_use.py": "432bdd6d4e2a30013f3cd25310b34578442ca543ec5fa07177f09e840fab23b8",
+    "word_use_course.py": "bf657a04fdb01412bffda094f63fa089a5fdb9f4fd665f4ed0f893dc4aecd2f9",
+    "word_use_fit.py": "01e772333b250bab737273a5a71fc4bfda59de2a57a38ed5384a1370d8614c14",
+    "imitation.py": "962877e0c3334427aa12c5b3b987b6d9dfbf5205c183fb06ef7f533c49cdf6db",
+    "imitation_course.py": "4e3b06243537f487e718b9c71fb6ad7f6b6c0bb023b128b4600f03f32ffe9f1e",
+    "moment.py": "d14600e99a60ef3598a177f4358512ccbbb8ac6e41812715d43958931af89d6c",
+    "joint_turn_data.py": "7ea084795d0e8738e2e0296adebbfdf912293163e527d78b50f86d2bc7c1b6fd",
+    "role_goal_plan.py": "4d01193692b00d3ac6df6d16f6a8a3aa81fa5009a41fb24337f7ff4ebaecbbb0",
+    "relationship_activity_fit.py": "c02a774b51968e4e7112a1876cab25425e9fbcb40c2a7d2c9ae87a0a0b435342",
+    "role_entry_intent.py": "515563489cd0cb21a4fb3c4d8e025126591980a4ad102cdaa26345442461bfba",
+    "response_attitude_fit.py": "d71c119e67999d1c1cc9656add947b825cb89cfedf068dec285da52d7d3b7f55",
+    "moment_course.py": "29524b29e400943bb430596625c02d7314a87ad6fc48f1ca4c99944809d57c62",
+    "moment_probes.py": "0ccf78300861c465204056c01a18547bf7a8aa41772d0760e10a571545ca08a5",
+    "reference_probes.py": "a774587691ac6b3f1a5992970275c33e8cd1b23b00fdc3e58434dd211f8fc82e",
+    "word_pairs_fit.py": "e2092720b3222a8c755b3fad7af921cf813ae2f6a5174af327b5fa067afc9793",
+    "word_binding_fit.py": "2afcd0424010f1a2f616d6c76366d06a321579a56cf13ffd1c015385087efee8",
+    "word_scope_fit.py": "a516fffdbda748103b0af8ae33a94468fb9eea986edf7277b40ed7d42fec4c0f",
+    "word_scope_cases.py": "5d335a574ee3bea986608a8e4f1b4bd60760ef654a1c30c0d3e6f3d11b540f3d",
+    "word_focus.py": "f7518c8be310996dc53cbce67dc7737edb15cf149d75daa257b800fd842a650b",
+    "word_focus_cases.py": "249cd8073a211e368f9ae9dfb1fa7e5fb7925570fdaed2b27d4550fea1f1ae1f",
+    "word_focus_voice.py": "956c09252c3c1ff1a13cbb41b22d4754393fa10a79035d4fd97d6faff7bfa99b",
+    "word_focus_course.py": "3d2ce4146cd8ebec63bd8208caeff6e7382999dfa9772243baadbff1f6f841ee",
+    "word_focus_fit.py": "9151feacd4154ed8356878d5b170d14145d22ec33b56cb4c3e29a27679bb426e",
+    "word_focus_carry.py": "dc82e7e7ad9f506a308a2f6a16c71d18afbdcdff2faf6264b8420f58bf5d2498",
+    "word_episode_fit.py": "81e60885dd99f59a29ba8551947d0ed5cf61409d365eb3e1b7c476819678cee7",
+    "word_episode.py": "9870df0ddf75e30d623fb92b3ffa5410db699a85440c130c9f4aeecf96f1b033",
+    "word_episode_cases.py": "61053a5178c3e4153587e5068b4621fd31862b1f22090823c1879db4aa2076b9",
+    "word_episode_course.py": "a474ae82f497ef5dad680a1a5fb5b63e3b43b6c70000db9fb9d0e88d02248957",
+    "word_episode_subject.py": "2f0c5e6480f83168c73808c4ee41042cc20dd6bde5ca0205fbdf480c5794e876",
+    "word_exchange.py": "9f51491d3bf82ae9894059c84fcffae6a4b28901bfe09743c12db4939675213d",
+    "word_exchange_course.py": "1835bba16d48ae3de7ee5d0e74795f222c9012b6cc65bb3d314c70d0bc32d845",
+    "word_exchange_cases.py": "bd954fbaf69bff5d46b49c0cd5509ff6ea75ea02cf9b714134494c99a34bce7f",
+    "word_exchange_fit.py": "6811698f8246f831f19870ac3f2e978c87307e7dccaf13ad4e074c1faa6f8bec",
+    "word_axis_cases.py": "16f4b065dbc8b3291b95dfed9920b0b2fbfc7a161f85f5a50046be1d9bcb0352",
+    "word_gesture.py": "24ba9125e1aa462b2852c0e66bd5eaba879eb591c01104be0760f269b0a50e27",
+    "word_gesture_cases.py": "742f056ee60bd79642e52661972d3c95c4dee044090318ada2efd1a2327b77d6",
+    "word_gesture_course.py": "58ad64c8ec8f8643d2ad927daca43d2680e4e7f45e57e67b3eb7d2c9041c3975",
+    "word_gesture_fit.py": "d0838277d9d61d4e1cb6a9478bc7998df861dcb0b4156ea2ff573f723e4ab87b",
+    "word_gesture_lines.py": "3a68fcdab76e366f16e07810579b8c984ddb51054448a9f8a47a3b4e181726ad"
+  },
+  "history": [
+    {
+      "step": 1,
+      "seconds": 0.11,
+      "n": 2008,
+      "right": 41
+    },
+    {
+      "step": 700,
+      "seconds": 27.17,
+      "n": 2008,
+      "right": 2007
+    },
+    {
+      "step": 1400,
+      "seconds": 56.33,
+      "n": 2008,
+      "right": 2008
+    },
+    {
+      "step": 2100,
+      "seconds": 85.53,
+      "n": 2008,
+      "right": 2008
+    },
+    {
+      "step": 2800,
+      "seconds": 115.25,
+      "n": 2008,
+      "right": 2008
+    },
+    {
+      "step": 2890,
+      "seconds": 119.39,
+      "n": 2008,
+      "right": 2008
+    }
+  ],
+  "development": {
+    "right": 1602,
+    "n": 1672,
+    "by": {
+      "actor_touch": {
+        "n": 132,
+        "matched": 122
+      },
+      "user_touch": {
+        "n": 132,
+        "matched": 124
+      },
+      "actor_hug": {
+        "n": 55,
+        "matched": 49
+      },
+      "user_hug": {
+        "n": 55,
+        "matched": 46
+      },
+      "actor_comfort": {
+        "n": 55,
+        "matched": 55
+      },
+      "user_comfort": {
+        "n": 55,
+        "matched": 45
+      },
+      "actor_praise": {
+        "n": 44,
+        "matched": 44
+      },
+      "user_praise": {
+        "n": 44,
+        "matched": 44
+      },
+      "user_toy": {
+        "n": 55,
+        "matched": 55
+      },
+      "stop": {
+        "n": 88,
+        "matched": 88
+      },
+      "recall_touch": {
+        "n": 55,
+        "matched": 55
+      },
+      "recall_hug": {
+        "n": 33,
+        "matched": 33
+      },
+      "recall_comfort": {
+        "n": 33,
+        "matched": 33
+      },
+      "recall_praise": {
+        "n": 33,
+        "matched": 33
+      },
+      "recall_none": {
+        "n": 33,
+        "matched": 33
+      },
+      "reverse": {
+        "n": 55,
+        "matched": 55
+      },
+      "turn_actor": {
+        "n": 66,
+        "matched": 66
+      },
+      "turn_user": {
+        "n": 44,
+        "matched": 44
+      },
+      "none": {
+        "n": 605,
+        "matched": 578
+      }
+    },
+    "errors": [
+      [
+        "把小爪子放到我头上吧",
+        [
+          "none",
+          "none",
+          "cat"
+        ],
+        [
+          "act",
+          "touch",
+          "actor"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "把小爪子放到我头上吧",
+        [
+          "touch",
+          "user",
+          "cat"
+        ],
+        [
+          "act",
+          "touch",
+          "actor"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "把小爪子放到我头上吧",
+        [
+          "touch",
+          "actor",
+          "cat"
+        ],
+        [
+          "act",
+          "touch",
+          "actor"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "把小爪子放到我头上吧",
+        [
+          "hug",
+          "user",
+          "cat"
+        ],
+        [
+          "act",
+          "touch",
+          "actor"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "把小爪子放到我头上吧",
+        [
+          "hug",
+          "actor",
+          "cat"
+        ],
+        [
+          "act",
+          "touch",
+          "actor"
+        ],
+        [
+          "reverse",
+          "hug",
+          "user"
+        ]
+      ],
+      [
+        "把小爪子放到我头上吧",
+        [
+          "comfort",
+          "user",
+          "cat"
+        ],
+        [
+          "act",
+          "touch",
+          "actor"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "把小爪子放到我头上吧",
+        [
+          "comfort",
+          "actor",
+          "cat"
+        ],
+        [
+          "act",
+          "touch",
+          "actor"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "把小爪子放到我头上吧",
+        [
+          "praise",
+          "user",
+          "cat"
+        ],
+        [
+          "act",
+          "touch",
+          "actor"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "把小爪子放到我头上吧",
+        [
+          "praise",
+          "actor",
+          "cat"
+        ],
+        [
+          "act",
+          "touch",
+          "actor"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "把小爪子放到我头上吧",
+        [
+          "toy",
+          "user",
+          "cat"
+        ],
+        [
+          "act",
+          "touch",
+          "actor"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "我把手放到你头上",
+        [
+          "none",
+          "none",
+          "cat"
+        ],
+        [
+          "act",
+          "touch",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "我把手放到你头上",
+        [
+          "hug",
+          "user",
+          "cat"
+        ],
+        [
+          "act",
+          "touch",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "我把手放到你头上",
+        [
+          "hug",
+          "actor",
+          "cat"
+        ],
+        [
+          "act",
+          "touch",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "我把手放到你头上",
+        [
+          "comfort",
+          "user",
+          "cat"
+        ],
+        [
+          "act",
+          "touch",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "我把手放到你头上",
+        [
+          "comfort",
+          "actor",
+          "cat"
+        ],
+        [
+          "act",
+          "touch",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "我把手放到你头上",
+        [
+          "praise",
+          "user",
+          "cat"
+        ],
+        [
+          "act",
+          "touch",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "我把手放到你头上",
+        [
+          "praise",
+          "actor",
+          "cat"
+        ],
+        [
+          "act",
+          "touch",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "我把手放到你头上",
+        [
+          "toy",
+          "user",
+          "cat"
+        ],
+        [
+          "act",
+          "touch",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "猫咪过来抱抱我",
+        [
+          "none",
+          "none",
+          "cat"
+        ],
+        [
+          "act",
+          "hug",
+          "actor"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "猫咪过来抱抱我",
+        [
+          "touch",
+          "actor",
+          "cat"
+        ],
+        [
+          "act",
+          "hug",
+          "actor"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "猫咪过来抱抱我",
+        [
+          "hug",
+          "actor",
+          "cat"
+        ],
+        [
+          "act",
+          "hug",
+          "actor"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "猫咪过来抱抱我",
+        [
+          "comfort",
+          "actor",
+          "cat"
+        ],
+        [
+          "act",
+          "hug",
+          "actor"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "猫咪过来抱抱我",
+        [
+          "praise",
+          "user",
+          "cat"
+        ],
+        [
+          "act",
+          "hug",
+          "actor"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "猫咪过来抱抱我",
+        [
+          "praise",
+          "actor",
+          "cat"
+        ],
+        [
+          "act",
+          "hug",
+          "actor"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "来，让我抱一会儿",
+        [
+          "none",
+          "none",
+          "cat"
+        ],
+        [
+          "act",
+          "hug",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "来，让我抱一会儿",
+        [
+          "touch",
+          "user",
+          "cat"
+        ],
+        [
+          "act",
+          "hug",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "来，让我抱一会儿",
+        [
+          "touch",
+          "actor",
+          "cat"
+        ],
+        [
+          "act",
+          "hug",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "来，让我抱一会儿",
+        [
+          "hug",
+          "user",
+          "cat"
+        ],
+        [
+          "act",
+          "hug",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "来，让我抱一会儿",
+        [
+          "hug",
+          "actor",
+          "cat"
+        ],
+        [
+          "act",
+          "hug",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "来，让我抱一会儿",
+        [
+          "comfort",
+          "user",
+          "cat"
+        ],
+        [
+          "act",
+          "hug",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "来，让我抱一会儿",
+        [
+          "comfort",
+          "actor",
+          "cat"
+        ],
+        [
+          "act",
+          "hug",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "来，让我抱一会儿",
+        [
+          "praise",
+          "user",
+          "cat"
+        ],
+        [
+          "act",
+          "hug",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "来，让我抱一会儿",
+        [
+          "toy",
+          "user",
+          "cat"
+        ],
+        [
+          "act",
+          "hug",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "小猫不哭，我来安慰你",
+        [
+          "none",
+          "none",
+          "cat"
+        ],
+        [
+          "act",
+          "comfort",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "小猫不哭，我来安慰你",
+        [
+          "touch",
+          "user",
+          "cat"
+        ],
+        [
+          "act",
+          "comfort",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "小猫不哭，我来安慰你",
+        [
+          "touch",
+          "actor",
+          "cat"
+        ],
+        [
+          "act",
+          "comfort",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "小猫不哭，我来安慰你",
+        [
+          "hug",
+          "user",
+          "cat"
+        ],
+        [
+          "act",
+          "comfort",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "小猫不哭，我来安慰你",
+        [
+          "hug",
+          "actor",
+          "cat"
+        ],
+        [
+          "act",
+          "comfort",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "小猫不哭，我来安慰你",
+        [
+          "comfort",
+          "user",
+          "cat"
+        ],
+        [
+          "act",
+          "comfort",
+          "user"
+        ],
+        [
+          "stop",
+          "none",
+          "none"
+        ]
+      ],
+      [
+        "小猫不哭，我来安慰你",
+        [
+          "comfort",
+          "actor",
+          "cat"
+        ],
+        [
+          "act",
+          "comfort",
+          "user"
+        ],
+        [
+          "other",
+          "none",
+          "none"
+        ]
+      ]
+    ],
+    "failed": [
+      "再来两下",
+      "嗨",
+      "小猫不哭，我来安慰你",
+      "我不需要你停下来",
+      "我好想你",
+      "我把手放到你头上",
+      "我没让你抱我",
+      "把小爪子放到我头上吧",
+      "来，让我抱一会儿",
+      "猫咪过来抱抱我"
+    ]
+  },
+  "scope": "Role-scene attribution and contextual direction. Multiple contexts per development expression, same-role only. Not a test of open language generation."
+}

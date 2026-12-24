@@ -1,0 +1,59 @@
+{
+  "device": "Radeon RX 5500 XT",
+  "torch": "2.4.1+cpu",
+  "directml": "0.2.5.dev240914",
+  "inputs": 1672,
+  "weights": {
+    "n1_word_gesture_v3": "eb124fa0a6895f2b9de4260e77ab9c934ed7823c2b5c30cce065ae8d1fd26f31"
+  },
+  "sources": {
+    "word_gesture.py": "24ba9125e1aa462b2852c0e66bd5eaba879eb591c01104be0760f269b0a50e27",
+    "word_gesture_fit.py": "d0838277d9d61d4e1cb6a9478bc7998df861dcb0b4156ea2ff573f723e4ab87b",
+    "word_gesture_refine.py": "79be85b6097896ffffcb2282a6ba142e683ec041eec00755d2e1d549c7ddfe10",
+    "word_gesture_brief.py": "7f3b255d6f6950b0fcf7a08c4c540e88c11d3b1aa4fdee0f57313f61543de5b7",
+    "word_gesture_cases.py": "742f056ee60bd79642e52661972d3c95c4dee044090318ada2efd1a2327b77d6",
+    "word_exchange.py": "9f51491d3bf82ae9894059c84fcffae6a4b28901bfe09743c12db4939675213d",
+    "word_gesture_gpu.py": "4c7f9d987452a4ffc1f9e73ec4ff35a76f8f70549314cff2dc99e34349f07e4f",
+    "path_gpu.py": "5a3a0fcfe2e706e951b9d9c770f3252b7735f6d524df4c1339e18988f5fdead5"
+  },
+  "scope": "DirectML and CPU numerical and decision parity. Direction and speech on fixed synthetic inputs. The active event and recent evidence are selected on the host.",
+  "results": {
+    "net": {
+      "parameters": 589030,
+      "max_abs": {
+        "0": 3.814697265625e-05,
+        "1": 1.9073486328125e-05,
+        "2": 1.9073486328125e-05
+      },
+      "decisions": {
+        "0": {
+          "total": 1672,
+          "same": 1672
+        },
+        "1": {
+          "total": 1672,
+          "same": 1672
+        },
+        "2": {
+          "total": 1672,
+          "same": 1672
+        }
+      },
+      "passed": true
+    },
+    "voice": {
+      "parameters": 126003,
+      "max_abs": {
+        "0": 9.5367431640625e-06
+      },
+      "decisions": {
+        "0": {
+          "total": 1512,
+          "same": 1512
+        }
+      },
+      "passed": true
+    }
+  },
+  "passed": true
+}

@@ -190,6 +190,7 @@ class Tasks:
         if dialogue is not None and not fresh:
             turn_report = dialogue.report()
             if turn_report.get("intent") in (
+                "gesture",
                 "tell",
                 "recall",
                 "state",

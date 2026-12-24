@@ -86,6 +86,7 @@ class Notion:
     prototype: str = ""
     vocal_query: bool = False
     gesture: object = None
+    interaction: object = None
 
 
 def available(flow, day, turn, role, now):
@@ -198,13 +199,19 @@ def remember(flow, day, c, out, ctx, now):
             axis = "sound"
         if op["field"] in ("how_many", "same_count"):
             axis = "count"
-    gesture = None
+    gesture = interaction = None
     quoted = ""
     if getattr(getattr(c, "system", None), "exchange", None) is not None:
         from .word_acting import Trace
         from .word_exchange_session import prototype
 
         quoted = prototype(c, out)
+        if getattr(c.system, "gesture", None) and out.get("style") == "word_use":
+            from .word_gesture_session import observed
+
+            interaction = observed(op)
+            if interaction and op.get("affect_state"):
+                gesture = Trace(op["motion"], tuple(op["affect_state"]))
         if out.get("style") == "word_use" and op.get("intent") in ("join", "repair"):
             gesture = Trace(op["motion"], tuple(op["affect_state"]))
     item = Notion(
@@ -230,6 +237,7 @@ def remember(flow, day, c, out, ctx, now):
         quoted,
         op.get("intent") == "episode" and op.get("field") in ("heard", "how_many", "same_count", "same_sound"),
         gesture,
+        interaction,
     )
     return (*prev, item)[-14:]
 
