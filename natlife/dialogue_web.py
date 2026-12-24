@@ -154,7 +154,10 @@ def create_app(
     practical=False,
     practical_v2=False,
     occasions=False,
+    interaction=False,
 ):
+    if interaction and not (quantities and autonomy):
+        raise ValueError("interaction learning requires autonomous tasks")
     if autonomy and not (attention and proactive and reverie):
         raise ValueError("autonomy requires attention, initiative and a composer")
     if (quantities or motives or claims or places or situational) and not proactive:
@@ -270,6 +273,10 @@ def create_app(
                     from .request_session import Tasks
 
                     app.state.network.tasks = Tasks.load(app.state.network.quantities.machine)
+                    if interaction:
+                        from .interaction_session import Feedback
+
+                        app.state.network.interaction = Feedback.load()
             if practical or practical_v2:
                 from .practical_model import WEIGHTS, WEIGHTS_V2, Practical
 
@@ -566,6 +573,13 @@ def create_app(
                 willingness="n1_willingness_carry",
                 request_voice="n1_request_voice",
             )
+    if interaction:
+        from .interaction_session import READER
+
+        components.update(
+            interaction="n1_interaction_synapses", influence="n1_interaction_influence",
+            evaluation=READER, feedback_voice="n1_interaction_voice",
+        )
     if motives:
         components["motives"] = motives
         components["motive_policy"] = motive_policy or "n1_role_goal_policy"
@@ -668,6 +682,14 @@ def create_app(
 
         async def deliver(payload):
             nonlocal profile
+            if interaction and payload["type"] in ("ready", "step", "profile", "day", "reset", "undo"):
+                from .interaction_session import metric
+
+                if c.interaction_memory is not None:
+                    c.interaction_memory = c.interaction_memory.consolidate(
+                        c.system.interaction.synapses, day.toordinal()
+                    )
+                payload["interaction"] = metric(c, day.toordinal())
             if occasions and payload["type"] in ("ready", "step", "profile", "day", "reset", "undo"):
                 diary = getattr(c, "diary", None)
                 payload["occasions"] = dict(
@@ -1194,6 +1216,7 @@ if __name__ == "__main__":
     parser.add_argument("--practical", action="store_true")
     parser.add_argument("--practical-v2", action="store_true")
     parser.add_argument("--occasions", action="store_true")
+    parser.add_argument("--interaction", action="store_true")
     parser.add_argument("--outcomes")
     parser.add_argument("--frames")
     parser.add_argument("--resumption")
@@ -1274,6 +1297,7 @@ if __name__ == "__main__":
             practical=args.practical,
             practical_v2=args.practical_v2,
             occasions=args.occasions,
+            interaction=args.interaction,
             resumption=args.resumption,
             quantities=args.quantities,
             motives=args.motives,

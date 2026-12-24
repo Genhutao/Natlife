@@ -31,6 +31,9 @@ def signature(config):
         for k in ("version", "policy", "language", "cursor", "experience", "stance", "retention", "outcomes", "utility", "outcome_voice")
         if config.get(k)
     }
+    if config.get("interaction"):
+        for k in ("interaction", "influence", "evaluation"):
+            hashes[k] = digest(ROOT / "adapters" / (config[k] + ".pt"))
     if config.get("occasions"):
         for k in ("occasions", "pivot", "checked", "refocus", "occasion_retention", "occasion_imprint"):
             if config.get(k):
@@ -61,6 +64,9 @@ def pack(c, day):
         concepts_seen=c.concepts.turn,
         provenance=c.concept_sources,
     )
+    behavior = getattr(c, "interaction_memory", None)
+    if behavior is not None and behavior.columns:
+        data["interaction"] = behavior.packed()
     trials = getattr(c, "outcome_state", None)
     if trials is not None:
         data["outcomes"] = trials.packed()
@@ -99,6 +105,18 @@ def install(c, blob, now):
         b.witnesses[-1].turn > turn or b.witnesses[-1].day > stamp.toordinal() for b in (*memory.bindings, *memory.drafts)
     ):
         raise ValueError("future consolidation")
+    if state.get("interaction") is not None:
+        from .interaction_memory import Interaction
+
+        engine = getattr(getattr(c, "system", None), "interaction", None)
+        if engine is None:
+            raise ValueError("missing interaction weights")
+        behavior = Interaction.unpack(state["interaction"], stamp.toordinal(), turn)
+        c.interaction_memory = behavior.consolidate(engine.synapses, day.toordinal())
+    elif hasattr(c, "interaction_memory"):
+        c.interaction_memory = None
+    if hasattr(c, "interaction_review"):
+        c.interaction_review = None
     if state.get("outcomes") is not None:
         from .outcome_memory import Experience
 

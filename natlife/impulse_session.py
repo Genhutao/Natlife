@@ -88,6 +88,10 @@ def read(c, day, out):
             )
         )
     )
+    if out.get("style") == "interaction":
+        hold = hold or out["operation"]["angle"] in (
+            "mismatch", "ambiguous", "less_direct", "only_unknown", "unclear", "unsure"
+        )
     if out.get("style") == "request":
         hold = hold or out["operation"]["action"] in (
             "tease",

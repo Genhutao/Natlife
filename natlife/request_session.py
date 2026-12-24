@@ -134,6 +134,20 @@ class Tasks:
             and prev.result is None
             and (turn - prev.action_turn <= 3 or active_discussion)
         )
+        # A request to finish an already verified task can reuse its value.
+        # Do not spend an extra execution, revive an expired proposal or
+        # interpret a general change in tone as a numerical request.
+        if (
+            not fresh
+            and attitude == "retry"
+            and confidence >= 0.98
+            and sem.act == "other"
+            and sem.confidence > 0.94
+            and prev is not None
+            and prev.result is not None
+            and turn - prev.action_turn <= 3
+        ):
+            current = True
         recall = prev is not None and (
             confidence >= 0.96
             and (attitude == "recall" or (turn - prev.action_turn <= 2 and attitude == "interpret"))
@@ -227,7 +241,24 @@ class Tasks:
             if memory.turn
             else 0.0,
         )
-        decision, probability, state = self.policy.choose(role, attitude, memory.state, **features)
+        initial, prior = memory.state, None
+        feedback = getattr(getattr(c, "system", None), "interaction", None)
+        if feedback is not None and not ablate:
+            initial, prior = feedback.adjust(
+                c,
+                day,
+                attitude,
+                memory,
+                features,
+                eligible=bool(fresh and sem.act == "compute" and program and not fail and not silent),
+            )
+        decision, probability, state = self.policy.choose(role, attitude, initial, **features)
+        if prior:
+            # Counterfactual evaluation ends before execution, and is never committed.
+            baseline = self.policy.choose(role, attitude, memory.state, **features)[0]
+            prior.update(baseline=baseline, changed=decision != baseline)
+            if prior["changed"]:
+                refs.extend(prior["sources"])
         source = turn if attitude in ("play", "serious", "urgent", "permission") else memory.source
         temper = Disposition(state, role, turn, day, now, source)
         if not (current or follow or fresh or recall):
@@ -311,4 +342,6 @@ class Tasks:
             stance_turn=memory.source or None,
             steps=len(program.code) if program else 0,
         )
+        if prior:
+            op["experience"] = prior
         return Proposal(words, refs, op, record, temper)

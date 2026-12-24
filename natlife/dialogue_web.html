@@ -347,6 +347,11 @@ textarea{font-size:16px}
    <div class="metric"><span>选择参数 · 有分歧的记录</span><b id="outcomeParameters">0 · 0</b></div>
    <details><summary>哪些经历影响建议？</summary><p>合计包括已启用的概念、情节和选择参数。效果、用时、体力和心情分别积累。同一办法在同一方面一天只计一次，至少三天后才参与个人推荐。时间太久、反馈矛盾或选择差别太小时，会暂缓判断。手动推进日期也会计入天数。开启档案后，本机会保存可还原办法名称的权重和来源编号。</p></details>
   </div>
+  <div id="interactionPanel" hidden>
+   <div class="metric"><span>答题反馈 · 当前角色</span><b id="interactionDates">0 天</b></div>
+   <div class="metric"><span>回应方式 · 全部参数</span><b id="interactionWeights">尚不确定 · 0</b></div>
+   <details><summary>答题方式会怎样变化？</summary><p>回答算术题后，可以告诉我喜欢直接报结果，还是喜欢偶尔逗你一下。当天反馈不重复累计，有分歧时这一天不计入。紧接着说“撤回刚才的评价”可以撤销。不同角色分别学习，过一段时间印象会淡。推进模拟日期也会影响学习。开启档案后，本机保存数值参数、来源轮次和当天待合并的反馈。</p></details>
+  </div>
   <div class="metric"><span>互动习惯</span><b id="tasteCount">0 次</b></div>
   <details><summary>如何形成经验？</summary><p>同一天反复描述同一事实只计一次。启用跨日固化后，对象的类别、特点或用途至少要在三个日期得到一致确认，才可能写进个人权重。新事实可撤销旧结论。同类对象的共同特点会单独用于推测。</p></details>
  </div>
@@ -662,9 +667,9 @@ function activityEvent(r){
   case 'error':if(pendingActivity)recordActivity('cancel',pendingActivity.label+'未完成');pendingActivity=null;break
  }
 }
-let conceptParameters=0,choiceParameters=0,occasionParameters=0;
+let conceptParameters=0,choiceParameters=0,occasionParameters=0,interactionParameters=0;
 function displayExperience(){
- txt('weightCount',(conceptParameters+choiceParameters+occasionParameters)+' 个');
+ txt('weightCount',(conceptParameters+choiceParameters+occasionParameters+interactionParameters)+' 个');
  txt('conceptCount',conceptParameters+' 个');
  $('conceptMetric').hidden=$('outcomePanel').hidden
 }
@@ -818,6 +823,13 @@ $('journal').onchange=()=>{ $('journal').disabled=true;send('journal',{enabled:$
 $('discardLog').onclick=()=>{if(confirm('删除本次自动日志并停止记录？聊天页面、单独保存的快照和模型档案会保留。'))send('discard_log')};
 function receive(r){
  if(r.impulse)updateImpulse(r.impulse);
+ if(r.interaction){
+  const m=r.interaction;
+  $('interactionPanel').hidden=false;interactionParameters=m.parameters;displayExperience();
+  const tone=({play:'偶尔开玩笑',direct:'偏向直接',unknown:'尚不确定'})[m.choice];
+  txt('interactionDates',m.days+' 天'+(m.split?' · 今天有分歧':m.pending?' · 今天待合并':''));
+  txt('interactionWeights',tone+' · '+m.parameters);
+ }
  if(r.occasions){
   const m=r.occasions;
   $('occasionPanel').hidden=false;occasionParameters=m.parameters;displayExperience();

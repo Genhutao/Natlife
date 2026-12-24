@@ -416,6 +416,24 @@ def describe(before, after, text, day, out):
             checks.append(f"本次读取的效果估计为 {estimates}，范围从 −1 到 +1。")
             if not op["known"]:
                 checks.append("依据还不充分，暂时不作个人推荐。")
+    if out.get("style") == "interaction":
+        if op["intent"] == "query":
+            summary = (
+                "根据几天里亲自收到的反馈，回忆这一角色的答题风格。"
+                if op["angle"] != "unclear"
+                else "现有经历不足以确定稳定偏好。"
+            )
+        elif op["angle"] == "rollback":
+            summary = "已经恢复到上一次评价之前的参数状态。"
+        elif op["observed"]:
+            summary = "已关联刚才的回答和你对答题方式的评价。"
+            checks.append("同一天只贡献一次反馈。跨日后才会更新这个角色的长期参数。")
+        elif op["angle"] == "mismatch":
+            summary = "你评价的答法和刚才的实际回应不一致，暂不更新偏好。"
+        elif op["angle"] == "unsure":
+            summary = "答题后我又说过话，暂时无法确认你在评价哪一句。"
+        else:
+            summary = "只参考当下的意愿，未新增长期反馈。"
     if out.get("style") == "request":
         summary = "这次还没有足够的线索确定题意。"
         if op["recognized"]:
@@ -432,6 +450,11 @@ def describe(before, after, text, day, out):
                 summary += "这次没有执行计算。"
         elif op["action"] in ("play", "serious", "free"):
             summary = "这一轮调整了接话的方式。"
+        personal = op.get("experience")
+        if personal and personal["changed"]:
+            checks.append(
+                f"参考了这个角色在 {personal['days']} 个日期的反馈。去掉相关权重，选择会改变。"
+            )
         if op["attitude"] == "describe":
             checks.append("你要求解释题意，未把它当成给出答案的指令。")
     if out.get("style") == "quantity":

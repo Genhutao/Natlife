@@ -1,0 +1,1513 @@
+{
+  "scope": "Development diagnostics, independent Chromium sessions. Spontaneous speech disabled. Original order without teacher forcing.",
+  "source": "3766c6d7c74ed831a6ac34a7cfa3d60ecec78885694a3895a575f9194ba6f041",
+  "total": 62,
+  "passed": 62,
+  "counts": {
+    "intent": 62,
+    "meaning": 62,
+    "evidence": 62,
+    "execution": 62,
+    "testimony": 62,
+    "display": 62
+  },
+  "turns": [
+    {
+      "group": "interpretation",
+      "turn": 1,
+      "input": "不用算结果，78乘以26，这是什么意思？",
+      "style": "request",
+      "decision": "describe",
+      "expected": "describe ack",
+      "text": "你是想让我做乘法，算式是 78×26。",
+      "sources": [
+        1
+      ],
+      "summary": "识别到算式 78×26。这次没有执行计算。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "interpretation",
+      "turn": 2,
+      "input": "你猜我出这道题是想干嘛？",
+      "style": "purpose",
+      "decision": "guess",
+      "expected": "guess",
+      "text": "我猜和「我有没有真正听懂」有关，所以才提起「78×26」。是这样吗？",
+      "sources": [
+        1,
+        2
+      ],
+      "summary": "区分了假设、猜测和转述，没把它们记成你确认的理由。",
+      "testimony": "none",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "interpretation",
+      "turn": 3,
+      "input": "你刚才说的就只是猜测吧？",
+      "style": "purpose",
+      "decision": "speculation",
+      "expected": "speculation",
+      "text": "我想到过「我有没有真正听懂」这种可能，还不能当作你的理由。",
+      "sources": [
+        1,
+        2,
+        3
+      ],
+      "summary": "区分了假设、猜测和转述，没把它们记成你确认的理由。",
+      "testimony": "none",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "interpretation",
+      "turn": 4,
+      "input": "那你知道我为什么出题吗？",
+      "style": "purpose",
+      "decision": "speculation",
+      "expected": "speculation",
+      "text": "「我有没有真正听懂」只是我猜的。你还没说到底对不对。",
+      "sources": [
+        1,
+        2,
+        4
+      ],
+      "summary": "区分了假设、猜测和转述，没把它们记成你确认的理由。",
+      "testimony": "none",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "interpretation",
+      "turn": 5,
+      "input": "我是想知道你会不会自己做选择",
+      "style": "purpose",
+      "decision": "state",
+      "expected": "state",
+      "text": "好，这回听明白了，重点在「我会不会自己拿主意」。",
+      "sources": [
+        1,
+        2,
+        5
+      ],
+      "summary": "用这次请求和你亲口说明的理由核对。",
+      "testimony": "choice",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "interpretation",
+      "turn": 6,
+      "input": "我关心的不是你答得多快",
+      "style": "purpose",
+      "decision": "unchanged",
+      "expected": "unchanged",
+      "text": "明白，你讲过「我会不会自己拿主意」，也排除了「我答得有多快」。",
+      "sources": [
+        1,
+        5,
+        6
+      ],
+      "summary": "对照你排除或撤回的说法，更新这次请求的线索。",
+      "testimony": "choice",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "interpretation",
+      "turn": 7,
+      "input": "你记得我的用意吗？",
+      "style": "purpose",
+      "decision": "recall",
+      "expected": "recall",
+      "text": "记得。提到「78×26」的时候，你说自己在意的是「我会不会自己拿主意」。",
+      "sources": [
+        1,
+        5,
+        7
+      ],
+      "summary": "用这次请求和你亲口说明的理由核对。",
+      "testimony": "choice",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "contrast",
+      "turn": 1,
+      "input": "先别算，46+28，我想看看你听懂题目没有。",
+      "style": "request",
+      "decision": "describe",
+      "expected": "describe ack",
+      "text": "你是想让我做加法，算式是 46+28。",
+      "sources": [
+        1
+      ],
+      "summary": "识别到算式 46+28。这次没有执行计算。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "contrast",
+      "turn": 2,
+      "input": "你听出来我在问什么了吗？",
+      "style": "request",
+      "decision": "describe",
+      "expected": "describe ack",
+      "text": "我听到的是 46+28，你要问这道加法。",
+      "sources": [
+        1,
+        2
+      ],
+      "summary": "识别到算式 46+28。这次没有执行计算。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "contrast",
+      "turn": 3,
+      "input": "猜猜我为什么给你出这道题？",
+      "style": "purpose",
+      "decision": "recall",
+      "expected": "recall",
+      "text": "说到「46+28」，我记得你给的理由是「我有没有真正听懂」。",
+      "sources": [
+        1,
+        3
+      ],
+      "summary": "用这次请求和你亲口说明的理由核对。",
+      "testimony": "meaning",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "contrast",
+      "turn": 4,
+      "input": "我的目的不是考你的速度。",
+      "style": "purpose",
+      "decision": "unchanged",
+      "expected": "unchanged",
+      "text": "嗯，去掉「我答得有多快」。你之前说的是「我有没有真正听懂」。",
+      "sources": [
+        1,
+        4
+      ],
+      "summary": "对照你排除或撤回的说法，更新这次请求的线索。",
+      "testimony": "meaning",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "contrast",
+      "turn": 5,
+      "input": "那现在你还想问什么？",
+      "style": "purpose",
+      "decision": "provoked",
+      "expected": "provoked",
+      "text": "那我想问问，提起「46+28」的那一刻，你希望我怎么回应？",
+      "sources": [
+        1,
+        4,
+        5
+      ],
+      "summary": "已核对你说明的用意，接下来想了解你对回应的期待。",
+      "testimony": "none",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "uncertainty",
+      "turn": 1,
+      "input": "先别计算，38减19，我让你做啥？",
+      "style": "request",
+      "decision": "describe",
+      "expected": "describe ack",
+      "text": "你是想让我做减法，算式是 38−19。",
+      "sources": [
+        1
+      ],
+      "summary": "识别到算式 38−19。这次没有执行计算。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "uncertainty",
+      "turn": 2,
+      "input": "假如我只是想试试你的记性呢？",
+      "style": "purpose",
+      "decision": "suppose",
+      "expected": "suppose",
+      "text": "那就先把「我还记不记得前面的话」当作一种可能。",
+      "sources": [
+        1,
+        2
+      ],
+      "summary": "区分了假设、猜测和转述，没把它们记成你确认的理由。",
+      "testimony": "none",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "uncertainty",
+      "turn": 3,
+      "input": "你知道我问这道题的目的吗？",
+      "style": "purpose",
+      "decision": "maybe",
+      "expected": "maybe",
+      "text": "我记得你提过「我还记不记得前面的话」这种可能，没说一定是这样。",
+      "sources": [
+        1,
+        2,
+        3
+      ],
+      "summary": "区分了假设、猜测和转述，没把它们记成你确认的理由。",
+      "testimony": "none",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "uncertainty",
+      "turn": 4,
+      "input": "我同事以为我是想看看你算得多快。",
+      "style": "purpose",
+      "decision": "attribute",
+      "expected": "attribute",
+      "text": "我听到了别人提的「我答得有多快」。你自己怎么看？",
+      "sources": [
+        1,
+        4
+      ],
+      "summary": "区分了假设、猜测和转述，没把它们记成你确认的理由。",
+      "testimony": "none",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "uncertainty",
+      "turn": 5,
+      "input": "我自己的目的你知道吗？",
+      "style": "purpose",
+      "decision": "uncertain",
+      "expected": "uncertain maybe",
+      "text": "「38−19」我还记得。你当时为什么问，我不敢替你下结论。",
+      "sources": [
+        1,
+        5
+      ],
+      "summary": "你为什么提出请求，还没有足够依据。",
+      "testimony": "none",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "uncertainty",
+      "turn": 6,
+      "input": "不是为了测你的计算速度。",
+      "style": "purpose",
+      "decision": "negative",
+      "expected": "negative",
+      "text": "嗯，跟「我答得有多快」没关系。那是为什么呀？",
+      "sources": [
+        1,
+        4,
+        6
+      ],
+      "summary": "对照你排除或撤回的说法，更新这次请求的线索。",
+      "testimony": "none",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "uncertainty",
+      "turn": 7,
+      "input": "你还记得我排除了哪个原因吗？",
+      "style": "purpose",
+      "decision": "exclude",
+      "expected": "exclude",
+      "text": "你排除过「我答得有多快」。",
+      "sources": [
+        1,
+        6,
+        7
+      ],
+      "summary": "对照你排除或撤回的说法，更新这次请求的线索。",
+      "testimony": "none",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "choice",
+      "turn": 1,
+      "input": "请演一只小猫。",
+      "style": "cat",
+      "decision": "cat",
+      "expected": "cat",
+      "text": "喵呜。小猫悄悄蹭了蹭你的手。",
+      "sources": [
+        1
+      ],
+      "summary": "我把这句理解为切换角色。接下来以一只小猫的身份回应。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "choice",
+      "turn": 2,
+      "input": "俏皮一点呀",
+      "style": "request",
+      "decision": "play",
+      "expected": "play",
+      "text": "喵～这可是你说的。",
+      "sources": [
+        1,
+        2
+      ],
+      "summary": "这一轮调整了接话的方式。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "choice",
+      "turn": 3,
+      "input": "182加47是多少？",
+      "style": "request",
+      "decision": "tease",
+      "expected": "tease decline",
+      "text": "（藏起爪子）182+47 是加法嘛，先不算，喵！",
+      "sources": [
+        1,
+        2,
+        3
+      ],
+      "summary": "识别到算式 182+47。理解了要求，这次选择先不算。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "choice",
+      "turn": 4,
+      "input": "你猜我为什么要问你这个？",
+      "style": "purpose",
+      "decision": "guess",
+      "expected": "guess",
+      "text": "（歪头）「182+47」嘛……我猜是「我会不会自己拿主意」，对不对喵？",
+      "sources": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "summary": "区分了假设、猜测和转述，没把它们记成你确认的理由。",
+      "testimony": "none",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "choice",
+      "turn": 5,
+      "input": "你猜对啦",
+      "style": "purpose",
+      "decision": "confirm",
+      "expected": "confirm",
+      "text": "原来是「我会不会自己拿主意」，喵。",
+      "sources": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "summary": "用这次请求和你亲口说明的理由核对。",
+      "testimony": "choice",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "choice",
+      "turn": 6,
+      "input": "你还记得我的动机吗？",
+      "style": "purpose",
+      "decision": "recall",
+      "expected": "recall",
+      "text": "说到「182+47」，我记得你给的理由是「我会不会自己拿主意」。",
+      "sources": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "summary": "用这次请求和你亲口说明的理由核对。",
+      "testimony": "choice",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "choice",
+      "turn": 7,
+      "input": "现在认真算",
+      "style": "request",
+      "decision": "answer",
+      "expected": "answer",
+      "text": "喵，算出来是229。",
+      "sources": [
+        1,
+        2,
+        3,
+        7
+      ],
+      "summary": "识别到算式 182+47。已完成运算并核对结果。",
+      "testimony": null,
+      "executed": true,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "choice",
+      "turn": 8,
+      "input": "那再加三",
+      "style": "request",
+      "decision": "answer",
+      "expected": "answer",
+      "text": "是232喵。",
+      "sources": [
+        1,
+        2,
+        3,
+        7,
+        8
+      ],
+      "summary": "识别到算式 229+3。已完成运算并核对结果。",
+      "testimony": null,
+      "executed": true,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "plain",
+      "turn": 1,
+      "input": "请演一只小猫。",
+      "style": "cat",
+      "decision": "cat",
+      "expected": "cat",
+      "text": "喵呜。小猫悄悄蹭了蹭你的手。",
+      "sources": [
+        1
+      ],
+      "summary": "我把这句理解为切换角色。接下来以一只小猫的身份回应。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "plain",
+      "turn": 2,
+      "input": "182加47是多少？",
+      "style": "request",
+      "decision": "answer",
+      "expected": "answer",
+      "text": "是229喵。",
+      "sources": [
+        1,
+        2
+      ],
+      "summary": "识别到算式 182+47。已完成运算并核对结果。",
+      "testimony": null,
+      "executed": true,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "copy_and_correction",
+      "turn": 1,
+      "input": "请复述：橘子",
+      "style": "verbatim",
+      "decision": "verbatim",
+      "expected": "verbatim",
+      "text": "橘子",
+      "sources": [
+        1
+      ],
+      "summary": "你要求原样复述。我从这句话中选出了要读的 2 个字符，保留原有的写法。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "copy_and_correction",
+      "turn": 2,
+      "input": "你不好奇我为什么请你重复吗？",
+      "style": "action_follow",
+      "decision": "copy",
+      "expected": "copy ask",
+      "text": "我挺好奇的，你让我原样说「橘子」，是有什么用意吗？",
+      "sources": [
+        1,
+        2
+      ],
+      "summary": "你的用意还没得到确认，先听你怎么说。",
+      "testimony": "none",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "copy_and_correction",
+      "turn": 3,
+      "input": "不是在试你的记性，我是想看你有没有认真听",
+      "style": "purpose",
+      "decision": "replace",
+      "expected": "replace",
+      "text": "好，去掉「我还记不记得前面的话」。你说的是「我有没有用心听」。",
+      "sources": [
+        1,
+        2,
+        3
+      ],
+      "summary": "对照你排除或撤回的说法，更新这次请求的线索。",
+      "testimony": "attention",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "copy_and_correction",
+      "turn": 4,
+      "input": "你记得我的理由吗",
+      "style": "purpose",
+      "decision": "recall",
+      "expected": "recall recall_attention",
+      "text": "记得。提到「橘子」的时候，你说自己在意的是「我有没有用心听」。",
+      "sources": [
+        1,
+        3,
+        4
+      ],
+      "summary": "用这次请求和你亲口说明的理由核对。",
+      "testimony": "attention",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "copy_and_correction",
+      "turn": 5,
+      "input": "你还记得我否认的是什么吗",
+      "style": "purpose",
+      "decision": "exclude",
+      "expected": "exclude",
+      "text": "我记得你说过，跟「我还记不记得前面的话」无关。",
+      "sources": [
+        1,
+        3,
+        5
+      ],
+      "summary": "对照你排除或撤回的说法，更新这次请求的线索。",
+      "testimony": "none",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "copy_and_correction",
+      "turn": 6,
+      "input": "我收回刚才那个解释。",
+      "style": "purpose",
+      "decision": "withdraw",
+      "expected": "withdraw retract",
+      "text": "好，我不会再沿用刚才那个理由。",
+      "sources": [
+        1,
+        3,
+        6
+      ],
+      "summary": "对照你排除或撤回的说法，更新这次请求的线索。",
+      "testimony": "none",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "copy_and_correction",
+      "turn": 7,
+      "input": "现在你知道我的用意吗？",
+      "style": "purpose",
+      "decision": "denied",
+      "expected": "uncertain denied unknown",
+      "text": "你只排除了「我还记不记得前面的话」，真正的理由我还不确定。",
+      "sources": [
+        1,
+        3,
+        7
+      ],
+      "summary": "对照你排除或撤回的说法，更新这次请求的线索。",
+      "testimony": "none",
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "conversation",
+      "turn": 1,
+      "input": "你好，会讲中文吗？",
+      "style": "conversation",
+      "decision": "speak",
+      "expected": "speak",
+      "text": "会呀，我可以在这儿打字和你聊天。",
+      "sources": [
+        1
+      ],
+      "summary": "这次核对的是我能怎样理解或回复你的文字。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "conversation",
+      "turn": 2,
+      "input": "能听见我房间里的声音么？",
+      "style": "conversation",
+      "decision": "hear",
+      "expected": "hear",
+      "text": "我收不到那边的声音。你发来的文字我能看见。",
+      "sources": [
+        2
+      ],
+      "summary": "本页只接收和发送文字，没有现场音频和画面。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "conversation",
+      "turn": 3,
+      "input": "就回答能或不能",
+      "style": "conversation",
+      "decision": "no",
+      "expected": "no",
+      "text": "不能",
+      "sources": [
+        2,
+        3
+      ],
+      "summary": "这句沿用第2轮的问题，核对的是同一项能力。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "conversation",
+      "turn": 4,
+      "input": "为什么不能？",
+      "style": "conversation",
+      "decision": "why_sense",
+      "expected": "why_sense",
+      "text": "你发来的文字我能读，没发来的声音和画面我接收不到。",
+      "sources": [
+        2,
+        3,
+        4
+      ],
+      "summary": "这句沿用第2轮的问题，核对的是同一项能力。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "conversation",
+      "turn": 5,
+      "input": "能读懂我发的文字吗？",
+      "style": "conversation",
+      "decision": "read",
+      "expected": "read",
+      "text": "能，我会结合前后几句话来理解。有时也会听岔。",
+      "sources": [
+        5
+      ],
+      "summary": "这次核对的是我能怎样理解或回复你的文字。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "conversation",
+      "turn": 6,
+      "input": "只说能或不能",
+      "style": "conversation",
+      "decision": "yes",
+      "expected": "yes",
+      "text": "能",
+      "sources": [
+        5,
+        6
+      ],
+      "summary": "这句沿用第5轮的问题，核对的是同一项能力。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "conversation",
+      "turn": 7,
+      "input": "要是我写错了几个字呢？",
+      "style": "conversation",
+      "decision": "typo",
+      "expected": "typo",
+      "text": "偶尔打错字没关系，我会先看整句话。怕会错意时再问你。",
+      "sources": [
+        7
+      ],
+      "summary": "这次核对的是我能怎样理解或回复你的文字。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "conversation",
+      "turn": 8,
+      "input": "我可以来教你说话吗？",
+      "style": "conversation",
+      "decision": "teach",
+      "expected": "teach",
+      "text": "愿意。你给个例子，我试着照你的意思用。",
+      "sources": [
+        8
+      ],
+      "summary": "你想示范给我看，尚未证明我已经学会了。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "conversation",
+      "turn": 9,
+      "input": "你会永远记住我说过的话吗？",
+      "style": "conversation",
+      "decision": "lasting",
+      "expected": "lasting",
+      "text": "不能保证一直记得。反复遇到的事，往往更容易留下印象。",
+      "sources": [
+        9
+      ],
+      "summary": "区分了当前可以参考的反馈和以后还能保留的记忆。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "identity",
+      "turn": 1,
+      "input": "你想不想知道我的名字？",
+      "style": "conversation",
+      "decision": "interest",
+      "expected": "interest",
+      "text": "想呀。你希望我怎么称呼你？",
+      "sources": [
+        1
+      ],
+      "summary": "我还没找到有把握的称呼。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "identity",
+      "turn": 2,
+      "input": "我叫蓝禾。",
+      "style": "theatre",
+      "decision": "theatre",
+      "expected": "theatre",
+      "text": "好，蓝禾。以后我就这么叫你。",
+      "sources": [
+        2
+      ],
+      "summary": "这句话的具体意图我还没判断清楚。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "identity",
+      "turn": 3,
+      "input": "你会用文字聊天吗？",
+      "style": "conversation",
+      "decision": "speak",
+      "expected": "speak",
+      "text": "会说话呀，不过这里靠打字。",
+      "sources": [
+        3
+      ],
+      "summary": "这次核对的是我能怎样理解或回复你的文字。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "identity",
+      "turn": 4,
+      "input": "我想和你聊一会儿",
+      "style": "conversation",
+      "decision": "join",
+      "expected": "join listen",
+      "text": "来呀，咱俩聊会儿。你想先讲，还是让我起个头？",
+      "sources": [
+        4
+      ],
+      "summary": "你想聊一会儿。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "identity",
+      "turn": 5,
+      "input": "现在你想知道我是谁吗？",
+      "style": "conversation",
+      "decision": "interest_known",
+      "expected": "interest_known",
+      "text": "想呀，蓝禾。名字我记得，还想知道你平常喜欢做什么。",
+      "sources": [
+        2,
+        5
+      ],
+      "summary": "对照先前保留的称呼，核对它是否属于你。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "identity",
+      "turn": 6,
+      "input": "我们前面都聊了些什么？",
+      "style": "conversation",
+      "decision": "summary",
+      "expected": "summary",
+      "text": "前面主要说到一起聊天，接着聊到了你的称呼「蓝禾」。",
+      "sources": [
+        4,
+        2,
+        5,
+        6
+      ],
+      "summary": "已从近期实际对话中取回2个不同话题。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "episodes",
+      "turn": 1,
+      "input": "昨天傍晚我跟小余在田园街吃了蛋花汤。",
+      "style": "occasion",
+      "decision": "record",
+      "expected": "record append",
+      "text": "这次我记下了「小余、田园街、蛋花汤、晚上」。",
+      "sources": [
+        1
+      ],
+      "summary": "这轮补充了一段经历。单次记录不会直接变成习惯。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "episodes",
+      "turn": 2,
+      "input": "我跟谁喝过汤？",
+      "style": "occasion",
+      "decision": "answer",
+      "expected": "answer",
+      "text": "那次是小余。",
+      "sources": [
+        1
+      ],
+      "summary": "依次核对了食物类别。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "episodes",
+      "turn": 3,
+      "input": "那天是晴天吗？",
+      "style": "occasion",
+      "decision": "unknown",
+      "expected": "unknown",
+      "text": "你之前没提到那次的天气，我不知道。",
+      "sources": [],
+      "summary": "已找到第1轮的经历，但那次没有记下天气。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "episodes",
+      "turn": 4,
+      "input": "我们刚才聊了什么？",
+      "style": "conversation",
+      "decision": "summary",
+      "expected": "summary",
+      "text": "刚才我们谈到了吃过的东西「蛋花汤」，还聊了记忆和遗忘。",
+      "sources": [
+        1,
+        2,
+        4
+      ],
+      "summary": "已从近期实际对话中取回2个不同话题。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "empathy",
+      "turn": 1,
+      "input": "我今天真有点难过。",
+      "style": "affective",
+      "decision": "affective",
+      "expected": "affective sad empathize",
+      "text": "听着挺难受的。你愿意从最让你难过的那一刻讲起吗？",
+      "sources": [
+        1
+      ],
+      "summary": "我理解的是，你的感受可能是难过。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "empathy",
+      "turn": 2,
+      "input": "咱们俩聊会儿吧",
+      "style": "conversation",
+      "decision": "sensitive",
+      "expected": "sensitive",
+      "text": "好，我陪你。刚才那件让你难受的事，你愿意再说一点吗？",
+      "sources": [
+        1,
+        2
+      ],
+      "summary": "你想聊一会儿。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "empathy",
+      "turn": 3,
+      "input": "我想跟你讲一件事。",
+      "style": "invitation",
+      "decision": "listen",
+      "expected": "listen",
+      "text": "嗯，你接着说。",
+      "sources": [
+        3
+      ],
+      "summary": "你有话想说，我先听。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "speaker",
+      "turn": 1,
+      "input": "我叫宁川，你叫星柏。",
+      "style": "named",
+      "decision": "named",
+      "expected": "theatre named",
+      "text": "我是星柏。你想跟我说什么？",
+      "sources": [
+        1
+      ],
+      "summary": "我把这句理解为切换角色。接下来以你指定的角色的身份回应。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "speaker",
+      "turn": 2,
+      "input": "你叫什么名字？",
+      "style": "theatre",
+      "decision": "theatre",
+      "expected": "theatre identity",
+      "text": "你可以叫我星柏。",
+      "sources": [
+        1,
+        2
+      ],
+      "summary": "我的理解是，你在问我的身份。当前仍在扮演你指定的角色。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "speaker",
+      "turn": 3,
+      "input": "我叫什么名字？",
+      "style": "conversation",
+      "decision": "peer_known",
+      "expected": "peer_known theatre",
+      "text": "你之前告诉我，你叫宁川。",
+      "sources": [
+        1,
+        3
+      ],
+      "summary": "对照先前保留的称呼，核对它是否属于你。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    },
+    {
+      "group": "speaker",
+      "turn": 4,
+      "input": "那我该怎么称呼你？",
+      "style": "theatre",
+      "decision": "theatre",
+      "expected": "theatre identity",
+      "text": "是星柏，这是我的名字。",
+      "sources": [
+        1,
+        4
+      ],
+      "summary": "我的理解是，你想接着演下去。当前仍在扮演你指定的角色。",
+      "testimony": null,
+      "executed": false,
+      "checks": {
+        "intent": true,
+        "meaning": true,
+        "evidence": true,
+        "execution": true,
+        "testimony": true,
+        "display": true
+      }
+    }
+  ]
+}

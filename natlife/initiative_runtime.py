@@ -73,6 +73,7 @@ class InitiativeSystem:
     joint_voice: object = None
     gist: object = None
     tasks: object = None
+    interaction: object = None
 
     @classmethod
     def load(cls, base, devices=False, version="n1_timing"):
@@ -150,6 +151,7 @@ class InitiatedConversation(Conversation):
         self.affect_trace = self.outcome_state = self.last_exchange = None
         self.practical_state = None
         self.request_record = self.disposition = None
+        self.interaction_memory = self.interaction_review = None
         self.diary = None
         self.live_flow = None
         self.allow_speech = False
@@ -184,6 +186,7 @@ class InitiatedConversation(Conversation):
             self.affect_trace = self.last_exchange = None
             self.practical_state = None
             self.request_record = self.disposition = None
+            self.interaction_review = None
             if getattr(self, "outcome_state", None) is not None:
                 self.outcome_state = self.outcome_state.clear()
             if getattr(self, "tape", None) is not None:
@@ -303,7 +306,12 @@ class InitiatedConversation(Conversation):
             from .purpose_session import interpret
 
             social = interpret(self, text, now, phrasing)
-        if tasks is not None and not tape.mode and ablate != "tasks":
+        feedback = getattr(self.system, "interaction", None)
+        if feedback and not ablate and copy is None and not tape.mode:
+            reading = feedback.propose(self, text, now, phrasing)
+            if reading is not None:
+                style = "interaction"
+        if reading is None and tasks is not None and not tape.mode and ablate != "tasks":
             reading = tasks.propose(self, text, now, phrasing, ablate=ablate, dialogue=social)
             if reading is not None:
                 style = "request"
@@ -426,7 +434,7 @@ class InitiatedConversation(Conversation):
                 else:
                     plans = None
             self.practical_state = plans
-        directed = style in ("request", "purpose", "conversation") or (
+        directed = style in ("request", "purpose", "conversation", "interaction") or (
             style == "action_follow" and reading is not None and reading.intent == "again"
         )
         projection = (
@@ -446,6 +454,9 @@ class InitiatedConversation(Conversation):
             result = self._operate(
                 day, message, style, reading.report(), reading.sources, ablate, variant
             )
+            if style == "interaction":
+                self.interaction_memory, self.interaction_review = reading.memory, reading.revision
+                self.disposition = reading.disposition
             if style == "request":
                 self.request_record, self.disposition = reading.record, reading.disposition
                 if not reading.text:
@@ -510,6 +521,8 @@ class InitiatedConversation(Conversation):
                 dict.fromkeys(i for i in (copy.source, tape.enabled if copy.kind == "echo" else 0) if i)
             )
             result = self._operate(day, copy.value, "verbatim", copy.report(), refs, ablate, variant)
+        if result.get("style") != "interaction":
+            self.interaction_review = None
         self.frame_state, self.quantity_state = trace, counts
         if self.tape is not None:
             self.tape = tape.record(text, result.get("text", ""), now, self.turn, copy)
@@ -1040,6 +1053,7 @@ class InitiatedConversation(Conversation):
     ):
         if self.active_role != out["role"]:
             self.request_record = self.disposition = None
+            self.interaction_review = None
         self.active_role = out["role"]
         work = "none"
         work_mode = "wait"
