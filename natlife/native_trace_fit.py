@@ -43,7 +43,7 @@ def write_report(path, report):
         out.write("\n")
 
 
-def base():
+def base(network=Trace):
     from fusion.working_set import REPO_ROOT
 
     sys.path.insert(0, str(REPO_ROOT / "external" / "Adhara2"))
@@ -56,7 +56,7 @@ def base():
     tok = ByteBPETokenizer.load(DEFAULT_SOUL_DIR / "tokenizer.json")
     curves = [{key: spectrum(state[f"blocks.{i}.memory.{key}_init"]) for key in ("W1", "W2")}
               for i in range(20)]
-    net = Trace(state["tok_emb.weight"], state["blocks.19.memory.W1_init"])
+    net = network(state["tok_emb.weight"], state["blocks.19.memory.W1_init"])
     return tok, net, curves
 
 
@@ -150,7 +150,7 @@ def pathway(net, item, out, pairs, tok, r):
     return objective, int(((net.content(y) * expected).sum(-1) > 0.70).sum()), len(indices)
 
 
-def train(tag="v1", steps=3500, seed=SEED):
+def train(tag="v1", steps=3500, seed=SEED, *, curriculum=None):
     if not tag.isalnum() or steps < 1:
         raise ValueError("invalid run")
     file = STORE / f"native_trace_{tag}.pt"
@@ -161,16 +161,21 @@ def train(tag="v1", steps=3500, seed=SEED):
     torch.set_num_interop_threads(1)
     torch.manual_seed(seed)
     r = Random(seed)
-    tok, net, curves = base()
-    optimizer = torch.optim.AdamW(net.parameters(), lr=0.0018, weight_decay=0.009, foreach=False)
-    schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, steps, eta_min=0.00013)
+    tok, net, curves = base(curriculum.network if curriculum else Trace)
     data = load_data()
     ledger = {"event": set(), "query": set()}
     blocked = protect()
+    meta = curriculum.initialize(net, ledger, blocked) if curriculum else {}
+    sources = SOURCES + (curriculum.sources if curriculum else ())
+    lr = curriculum.lr if curriculum else 0.0018
+    optimizer = torch.optim.AdamW(net.parameters(), lr=lr, weight_decay=0.009, foreach=False)
+    schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, steps, eta_min=0.00013)
     log, totals, window = [], Counter(), Counter()
     start = monotonic()
     for i in range(1, steps + 1):
         samples = make_batch(data, r, i, seed, blocked, ledger, totals)
+        if curriculum:
+            curriculum.extend(samples, r, blocked, ledger, totals)
         rows = [part for pair in samples for part in pair]
         item = batch(tok, [row[0] for row in rows])
         target = torch.tensor([labels(row) for row in rows])
@@ -178,6 +183,8 @@ def train(tag="v1", steps=3500, seed=SEED):
         loc = semantic_loss(out, target)
         assoc, hits, n = pathway(net, item, out, samples, tok, r)
         loss = loc + min(2.4, i / 140) * assoc
+        if curriculum:
+            loss = loss + 0.85 * curriculum.contrast(net, out, samples)
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0, error_if_nonfinite=True)
@@ -199,9 +206,9 @@ def train(tag="v1", steps=3500, seed=SEED):
             totals.update(window)
             window.clear()
     manifest = {k: sorted(values) for k, values in ledger.items()}
-    info = dict(seed=seed, steps=steps, torch=str(torch.__version__), threads=torch.get_num_threads(),
+    info = dict(**meta, seed=seed, steps=steps, torch=str(torch.__version__), threads=torch.get_num_threads(),
                 model=digest(DEFAULT_SOUL_DIR / "soul.pt"), tokenizer=digest(DEFAULT_SOUL_DIR / "tokenizer.json"),
-                training_inputs={k: digest(ROOT / k) for k in SOURCES},
+                training_inputs={k: digest(ROOT / k) for k in sources},
                 blocked=digest(REGRESSION), unique={k: len(v) for k, v in ledger.items()},
                 parameters=sum(p.numel() for p in net.parameters()),
                 active_gradients=sum(p.numel() for p in net.parameters() if p.grad is not None and p.grad.norm() > 0),

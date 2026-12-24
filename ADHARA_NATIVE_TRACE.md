@@ -41,3 +41,26 @@ python -B -m natlife.native_trace_probe --tag v1 --cold
 python -B -m natlife.native_trace_probe --tag v1
 python -B -m pytest -p no:cacheprovider -q tests/test_native_trace.py
 ```
+
+## 第二轮对照
+
+第一轮的代码及生成时的摘要对应 Git 提交 `7734e6c`。第二轮从该读写器继续训练，采用[相对位置与相位编码](natlife/native_phase.py)区分相似主体、同一物体的不同属性与词序。训练时对同类的其他记忆提高错配损失的权重，混入带假设、请求、否定和引述的语句。原生矩阵的尺寸、残差强度、激活门槛和生成长度均保持不变。新代码保留了原训练路径。第一轮的失败影响了新课程设计，两轮比较只作为开发证据。
+
+| 同一批输入 | 初版 | 第二轮 |
+|---|---:|---:|
+| 改正后再写入 16 条干扰，两份历史都生成正确 | 4/8 | 8/8 |
+| 在上述条件下询问未写过的同一物品，错误激活 | 16/16 | 0/16 |
+| 跨进程读回改正后的位置 | 7/8 | 8/8 |
+| 把非事实写成事实 | 24/54 | 4/54 |
+| 熟悉问法两侧都答对 | 36/36 | 36/36 |
+| 新词新问法两侧都答对 | 14/36 | 15/36 |
+| 另组口语两侧都答对 | 9/36 | 5/36 |
+
+[训练记录](natlife/results/native_trace_fit_v2.json)和[完整生成](natlife/results/native_trace_probe_v2.json)保留了错误。对缺失物品的 16 次检测都用同一个未出现的名称，不能推断任意物品都安全。口语单问的激活数从 51/72 降至 45/72，正确数从 23/72 降至 17/72。下轮应单独比较语义边界、读写意图和非精确线索对齐，扩大同名和近名压力测试。没有接入正式服务，没有验证日常广泛理解。复现需要先训练初版并保留初版报告。
+
+```powershell
+python -B -m natlife.native_phase_fit --tag v2 --steps 3700
+python -B -m natlife.native_trace_probe --tag v2 --cold
+python -B -m natlife.native_trace_probe --tag v2
+python -B -m pytest -q -p no:cacheprovider tests/test_native_trace.py
+```

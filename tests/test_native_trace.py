@@ -42,8 +42,8 @@ def test_multibyte_soft_write_and_eos(net):
     steps = torch.arange(STEPS)[None].expand(2, -1)
     v = net.values(data, spans, steps)
     goal = tok.encode("桥边", allow_special=False) + [EOS]
-    torch.testing.assert_close(v[0, 0, :len(goal)], net.vectors[goal])
-    assert not v[:, :, len(goal):].count_nonzero()
+    torch.testing.assert_close(v[0, 0, : len(goal)], net.vectors[goal])
+    assert not v[:, :, len(goal) :].count_nonzero()
     # Normalizing across slots instead of features would break this identity.
     z = net(data).cue
     q = net.address(z, steps)
@@ -87,3 +87,44 @@ def test_restore_rejects_strings_and_nonfinite_updates():
     with pytest.raises(ValueError):
         rt.restore(bad)
     torch.testing.assert_close(mem.live_W1, good["live_W1"])
+
+
+def test_phase_distinguishes_order_and_context_invariance(net):
+    from natlife.native_phase import PhaseTrace
+
+    with torch.random.fork_rng():
+        torch.manual_seed(44321)
+        m = PhaseTrace(torch.randn(264, 1024), net.prior).eval()
+    tok = ByteTokenizer()
+    item = batch(tok, ["钥匙在家", "我去找钥匙", "匙钥在哪里", "钥链在家", "钥匙收了"])
+    n = len(item.parts)
+    idx = torch.zeros((n, 2, 3, 2), dtype=torch.long)
+    idx[:, 0, 0] = torch.tensor([[1, 2], [4, 5], [1, 2], [1, 2], [1, 2]])
+    spans = 100 * F.one_hot(idx, item.context.size(1)).float()
+    fields = 100 * F.one_hot(torch.tensor([[1, 0]] * 4 + [[3, 0]]), len(m.relations)).float()
+    keys = m.bind(item, fields, spans)
+    steps = torch.arange(STEPS)[None].expand(n, -1)
+    q = m.phi(keys, steps, m.w1())[:, 0]
+    torch.testing.assert_close(q[0], q[1])
+    for j in (2, 3, 4):
+        assert float((q[0] * q[j]).sum(-1).mean().detach()) < 0.24
+    v = m.pack(torch.zeros(n, 1, STEPS, DIM), steps)
+    weights = fit_delta(q[0], v[0, 0], torch.zeros(q.shape[-1], DIM))
+    read = q @ weights
+    torch.testing.assert_close(read[1], v[1, 0], atol=0.0001, rtol=0.001)
+    assert torch.all((read[2:] * m.markers).sum(-1).mean(-1).abs() < 0.09)
+
+
+def test_phase_curriculum_slot_validity():
+    from random import Random
+
+    from natlife.native_phase_data import additional
+    from natlife.native_trace_fit import labels
+
+    r = Random(31969)
+    for _ in range(130):
+        for e, q in additional(r):
+            assert labels(e)[0] == (2 if e[1] else 0)
+            assert labels(q)[0] == (1 if q[1] else 0)
+            if q[1]:
+                assert q[1][0][:3] in [f[:3] for f in e[1]]

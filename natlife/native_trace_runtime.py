@@ -65,7 +65,12 @@ def load(tag="v1"):
     memory = model.blocks[-1].memory
     if memory.grown_banks or model.tok_emb.weight is not model.lm_head.weight:
         raise ValueError("unexpected base or nonempty memory banks")
-    net = Trace(model.tok_emb.weight, memory.W1_init)
+    network = Trace
+    if blob["info"].get("architecture") == "phase":
+        from .native_phase import PhaseTrace
+
+        network = PhaseTrace
+    net = network(model.tok_emb.weight, memory.W1_init)
     net.load_state_dict(blob["state"], strict=True)
     net.eval().requires_grad_(False)
     info = dict(base=fw.digest_before, studio192=digest(teacher), trace=report["sha256"],

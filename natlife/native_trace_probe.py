@@ -173,7 +173,8 @@ def run(tag="v1", cold=False):
     report = dict(weights=info, scores=scores, reset_verified=True, threshold=THRESHOLD, gain=GAIN,
                   baseline=dict(file=REGRESSION.name, sha256=digest(REGRESSION), scores=old["scores"]),
                   source={name: digest(ROOT / name) for name in ("native_trace.py", "native_trace_fit.py",
-                          "native_trace_runtime.py", "native_trace_probe.py", "spoken_holdout.py")},
+                          "native_trace_runtime.py", "native_trace_probe.py", "spoken_holdout.py",
+                          *getattr(rt.net, "sources", ()))},
                   cold=dict(sha256=digest(state), correct=sum(strict(x["reply"]["text"]) == x["target"]
                             for x in reloads), rows=reloads),
                   negative_writes=dict(count=len(negatives()), accepted=len(rejected), errors=rejected),
