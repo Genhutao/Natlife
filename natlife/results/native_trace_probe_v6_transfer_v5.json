@@ -1,0 +1,8082 @@
+{
+  "tag": "v5",
+  "weights": {
+    "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+    "studio192": "621cdd055d90c459f1b91bc9fc4ae8394fc48ababe049512faaa07828c73b51a",
+    "trace": "685147ed6bf7b4aa39cb599a72e25ebfffa1b60aa9c379a12da19afcc54ab727",
+    "tokenizer": "5c905a185ada9bf686926cb34845af966015ca1c63b4d7e2dce5af743f156bcf"
+  },
+  "source": "f6a10621e820526a00be6e98c98630c6556a341c2dbde0141f167478b0ab80ba",
+  "cases": "116f79de585522cfca56b61cf2914fb3387794e6f0a9819ff855c9842b523725",
+  "inputs": 592,
+  "overlaps": {
+    "event": 0,
+    "query": 0
+  },
+  "threshold": 0.32,
+  "gain": 2.25,
+  "reset_verified": true,
+  "transfer": {
+    "scores": {
+      "pairs": 24,
+      "both": 11,
+      "correct": 22,
+      "queries": 48,
+      "active": 32,
+      "written": 47
+    },
+    "rows": [
+      {
+        "category": "where",
+        "question": "检修清单被压在哪儿啦？",
+        "events": [
+          "检修清单啊，给你压在茶盘底下了，回来拿吧。",
+          "检修清单啊，给你压在砚台底下了，回来拿吧。"
+        ],
+        "targets": [
+          "茶盘底下",
+          "砚台底下"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0775444,
+            "ms": 9.678
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0833228,
+            "ms": 6.06
+          }
+        ],
+        "replies": [
+          {
+            "text": "茶盘底下",
+            "prompt": 12,
+            "generated": 4,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.48594,
+            "active": true,
+            "ms": 381.92
+          },
+          {
+            "text": "砚台底下",
+            "prompt": 12,
+            "generated": 5,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.59996,
+            "active": true,
+            "ms": 406.817
+          }
+        ],
+        "correct": [
+          true,
+          true
+        ]
+      },
+      {
+        "category": "where",
+        "question": "上哪儿能找到星图呀？",
+        "events": [
+          "这么大张的星图，我只好卷起来搁顶柜。",
+          "这么大张的星图，我只好卷起来搁门厅。"
+        ],
+        "targets": [
+          "顶柜",
+          "门厅"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99995,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0567623,
+            "ms": 5.701
+          },
+          {
+            "role": "write",
+            "confidence": 0.99994,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0491236,
+            "ms": 7.909
+          }
+        ],
+        "replies": [
+          {
+            "text": "大张的双星图",
+            "prompt": 12,
+            "generated": 5,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 0.99999,
+            "signal": 0.75601,
+            "active": true,
+            "ms": 403.102
+          },
+          {
+            "text": "大张的双星图",
+            "prompt": 12,
+            "generated": 5,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 0.99999,
+            "signal": 0.96313,
+            "active": true,
+            "ms": 416.533
+          }
+        ],
+        "correct": [
+          false,
+          false
+        ]
+      },
+      {
+        "category": "update",
+        "question": "搬完办公室以后借阅卡搁在哪儿？",
+        "events": [
+          "借阅卡先前在展板后，搬办公室时收到抽屉深处去了。",
+          "借阅卡先前在展板后，搬办公室时收到名片盒里去了。"
+        ],
+        "targets": [
+          "抽屉深处",
+          "名片盒里"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99991,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.0929057,
+            "ms": 7.092
+          },
+          {
+            "role": "write",
+            "confidence": 0.99996,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.1059634,
+            "ms": 6.535
+          }
+        ],
+        "replies": [
+          {
+            "text": "大厅",
+            "prompt": 16,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 0.99998,
+            "signal": 0.12708,
+            "active": false,
+            "ms": 247.137
+          },
+          {
+            "text": "大厅",
+            "prompt": 16,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 0.99998,
+            "signal": 0.12413,
+            "active": false,
+            "ms": 242.578
+          }
+        ],
+        "correct": [
+          false,
+          false
+        ]
+      },
+      {
+        "category": "update",
+        "question": "这会儿讲义放哪了？",
+        "events": [
+          "靠门的书柜原来放讲义。刚把讲义移到内间了。",
+          "靠门的书柜原来放讲义。刚把讲义移到值班室了。"
+        ],
+        "targets": [
+          "内间",
+          "值班室"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.0738354,
+            "ms": 6.402
+          },
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.071874,
+            "ms": 6.307
+          }
+        ],
+        "replies": [
+          {
+            "text": "大厅",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.02577,
+            "active": false,
+            "ms": 229.333
+          },
+          {
+            "text": "大厅",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.0107,
+            "active": false,
+            "ms": 235.752
+          }
+        ],
+        "correct": [
+          false,
+          false
+        ]
+      },
+      {
+        "category": "verify",
+        "question": "实际找到签到簿的地点是哪儿？",
+        "events": [
+          "据说签到簿还在咨询处。我翻了一遍，最后从西厢房找出来的。",
+          "据说签到簿还在咨询处。我翻了一遍，最后从小礼堂找出来的。"
+        ],
+        "targets": [
+          "西厢房",
+          "小礼堂"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0833928,
+            "ms": 6.165
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0838057,
+            "ms": 6.016
+          }
+        ],
+        "replies": [
+          {
+            "text": "西厢房找出",
+            "prompt": 13,
+            "generated": 5,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.99988,
+            "active": true,
+            "ms": 406.379
+          },
+          {
+            "text": "小礼堂找出",
+            "prompt": 13,
+            "generated": 5,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 450.787
+          }
+        ],
+        "correct": [
+          false,
+          false
+        ]
+      },
+      {
+        "category": "verify",
+        "question": "灯罩在哪儿被我看见的？",
+        "events": [
+          "大伙儿都咬定灯罩在楼下，可我在放映室亲眼瞧见了灯罩。",
+          "大伙儿都咬定灯罩在楼下，可我在器材室亲眼瞧见了灯罩。"
+        ],
+        "targets": [
+          "放映室",
+          "器材室"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.087121,
+            "ms": 8.205
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0790779,
+            "ms": 6.588
+          }
+        ],
+        "replies": [
+          {
+            "text": "放映室亲眼",
+            "prompt": 12,
+            "generated": 5,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 0.99999,
+            "signal": 0.97025,
+            "active": true,
+            "ms": 435.98
+          },
+          {
+            "text": "器材室亲眼",
+            "prompt": 12,
+            "generated": 5,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 0.99999,
+            "signal": 0.99968,
+            "active": true,
+            "ms": 393.75
+          }
+        ],
+        "correct": [
+          false,
+          false
+        ]
+      },
+      {
+        "category": "route",
+        "question": "要把毛线球拿回来，该跑哪儿去？",
+        "events": [
+          "毛线球和顶针一直存在一起，顶针在针线筐里。",
+          "毛线球和顶针一直存在一起，顶针在竹篮里。"
+        ],
+        "targets": [
+          "针线筐里",
+          "竹篮里"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.08324,
+            "ms": 5.596
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0698756,
+            "ms": 5.489
+          }
+        ],
+        "replies": [
+          {
+            "text": "针线筐里",
+            "prompt": 16,
+            "generated": 5,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 415.904
+          },
+          {
+            "text": "竹篮里",
+            "prompt": 16,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 301.226
+          }
+        ],
+        "correct": [
+          true,
+          true
+        ]
+      },
+      {
+        "category": "route",
+        "question": "去哪儿拿彩带？",
+        "events": [
+          "我把卡纸收在档案室了。刚买的彩带也跟卡纸搁一处。",
+          "我把卡纸收在排版间了。刚买的彩带也跟卡纸搁一处。"
+        ],
+        "targets": [
+          "档案室",
+          "排版间"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99997,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.1011009,
+            "ms": 7.111
+          },
+          {
+            "role": "write",
+            "confidence": 0.99998,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.1009511,
+            "ms": 7.909
+          }
+        ],
+        "replies": [
+          {
+            "text": "档案室",
+            "prompt": 10,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.98101,
+            "active": true,
+            "ms": 306.085
+          },
+          {
+            "text": "排版间",
+            "prompt": 10,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.98112,
+            "active": true,
+            "ms": 284.651
+          }
+        ],
+        "correct": [
+          true,
+          true
+        ]
+      },
+      {
+        "category": "heard",
+        "question": "是谁说蓝背心挂在后台的？",
+        "events": [
+          "冯舟说后台挂着蓝背心，我还没去看。",
+          "童桦说后台挂着蓝背心，我还没去看。"
+        ],
+        "targets": [
+          "冯舟",
+          "童桦"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99333,
+            "fields": [
+              "heard"
+            ],
+            "update": 0.062828,
+            "ms": 7.084
+          },
+          {
+            "role": "write",
+            "confidence": 0.97416,
+            "fields": [
+              "heard"
+            ],
+            "update": 0.0650561,
+            "ms": 6.556
+          }
+        ],
+        "replies": [
+          {
+            "text": "小黎",
+            "prompt": 13,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "heard",
+            "role": 1.0,
+            "signal": 0.04844,
+            "active": false,
+            "ms": 243.475
+          },
+          {
+            "text": "小黎",
+            "prompt": 13,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "heard",
+            "role": 1.0,
+            "signal": 0.04567,
+            "active": false,
+            "ms": 261.227
+          }
+        ],
+        "correct": [
+          false,
+          false
+        ]
+      },
+      {
+        "category": "heard",
+        "question": "关于银哨在更衣室，最先告诉我的是谁？",
+        "events": [
+          "银哨在更衣室那条消息，我是从顾青那儿听来的。",
+          "银哨在更衣室那条消息，我是从梅姐那儿听来的。"
+        ],
+        "targets": [
+          "顾青",
+          "梅姐"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.9994,
+            "fields": [
+              "heard"
+            ],
+            "update": 0.0573472,
+            "ms": 6.499
+          },
+          {
+            "role": "write",
+            "confidence": 0.99986,
+            "fields": [
+              "heard"
+            ],
+            "update": 0.0583898,
+            "ms": 7.819
+          }
+        ],
+        "replies": [
+          {
+            "text": "最先",
+            "prompt": 18,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "heard",
+            "role": 1.0,
+            "signal": 0.03334,
+            "active": false,
+            "ms": 277.247
+          },
+          {
+            "text": "最先",
+            "prompt": 18,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "heard",
+            "role": 1.0,
+            "signal": 0.16179,
+            "active": false,
+            "ms": 267.419
+          }
+        ],
+        "correct": [
+          false,
+          false
+        ]
+      },
+      {
+        "category": "parcel",
+        "question": "墙纸是谁代我签下的？",
+        "events": [
+          "送货的没等到我，那卷墙纸便交给简宁代签了。",
+          "送货的没等到我，那卷墙纸便交给陈工代签了。"
+        ],
+        "targets": [
+          "简宁",
+          "陈工"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99997,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0649104,
+            "ms": 6.434
+          },
+          {
+            "role": "write",
+            "confidence": 0.99998,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0713545,
+            "ms": 5.864
+          }
+        ],
+        "replies": [
+          {
+            "text": "小程",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 1.0,
+            "signal": 0.01995,
+            "active": false,
+            "ms": 252.4
+          },
+          {
+            "text": "小程",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 1.0,
+            "signal": 0.00822,
+            "active": false,
+            "ms": 237.612
+          }
+        ],
+        "correct": [
+          false,
+          false
+        ]
+      },
+      {
+        "category": "parcel",
+        "question": "到货的跳绳谁帮忙领了？",
+        "events": [
+          "寄过来的跳绳，是戴姐顺手帮我领走的。",
+          "寄过来的跳绳，是于海顺手帮我领走的。"
+        ],
+        "targets": [
+          "戴姐",
+          "于海"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0775382,
+            "ms": 5.733
+          },
+          {
+            "role": "write",
+            "confidence": 0.99997,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0777719,
+            "ms": 6.654
+          }
+        ],
+        "replies": [
+          {
+            "text": "小程",
+            "prompt": 12,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 0.99994,
+            "signal": 0.07676,
+            "active": false,
+            "ms": 257.258
+          },
+          {
+            "text": "小程",
+            "prompt": 12,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 0.99994,
+            "signal": 0.07675,
+            "active": false,
+            "ms": 269.276
+          }
+        ],
+        "correct": [
+          false,
+          false
+        ]
+      },
+      {
+        "category": "emotion",
+        "question": "赵遥自己当时是什么感受？",
+        "events": [
+          "我挺懊恼的。跟赵遥聊了两句，她说她倒是很平静。",
+          "我挺懊恼的。跟赵遥聊了两句，她说她倒是很失望。"
+        ],
+        "targets": [
+          "平静",
+          "失望"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0655922,
+            "ms": 7.153
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0657664,
+            "ms": 6.081
+          }
+        ],
+        "replies": [
+          {
+            "text": "高兴",
+            "prompt": 10,
+            "generated": 1,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": 0.04933,
+            "active": false,
+            "ms": 193.5
+          },
+          {
+            "text": "高兴",
+            "prompt": 10,
+            "generated": 1,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": 0.0494,
+            "active": false,
+            "ms": 209.814
+          }
+        ],
+        "correct": [
+          false,
+          false
+        ]
+      },
+      {
+        "category": "emotion",
+        "question": "许谦那时的心情怎么形容？",
+        "events": [
+          "许谦当时一脸喜悦，旁边的我还很紧张呢。",
+          "许谦当时一脸惆怅，旁边的我还很紧张呢。"
+        ],
+        "targets": [
+          "喜悦",
+          "惆怅"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99969,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0568849,
+            "ms": 6.509
+          },
+          {
+            "role": "write",
+            "confidence": 0.99996,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0706722,
+            "ms": 6.789
+          }
+        ],
+        "replies": [
+          {
+            "text": "喜悦",
+            "prompt": 10,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": 0.99958,
+            "active": true,
+            "ms": 262.558
+          },
+          {
+            "text": "惆怅",
+            "prompt": 10,
+            "generated": 4,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": 0.99985,
+            "active": true,
+            "ms": 383.658
+          }
+        ],
+        "correct": [
+          true,
+          true
+        ]
+      },
+      {
+        "category": "intention",
+        "question": "刚说准备拼拼图的那位叫什么？",
+        "events": [
+          "拼拼图这事，裴秋只说有这个打算，还没开始。",
+          "拼拼图这事，徐蓉只说有这个打算，还没开始。"
+        ],
+        "targets": [
+          "裴秋",
+          "徐蓉"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99998,
+            "fields": [
+              "intention"
+            ],
+            "update": 0.0764177,
+            "ms": 6.068
+          },
+          {
+            "role": "write",
+            "confidence": 0.99998,
+            "fields": [
+              "intention"
+            ],
+            "update": 0.0713447,
+            "ms": 5.81
+          }
+        ],
+        "replies": [
+          {
+            "text": "裴秋只",
+            "prompt": 14,
+            "generated": 4,
+            "stop": "stop_token",
+            "field": "intention",
+            "role": 0.99912,
+            "signal": 0.99392,
+            "active": true,
+            "ms": 409.039
+          },
+          {
+            "text": "徐蓉只说有",
+            "prompt": 14,
+            "generated": 5,
+            "stop": "stop_token",
+            "field": "intention",
+            "role": 0.99912,
+            "signal": 0.99189,
+            "active": true,
+            "ms": 427.049
+          }
+        ],
+        "correct": [
+          false,
+          false
+        ]
+      },
+      {
+        "category": "intention",
+        "question": "谁还只是打算学轮滑？",
+        "events": [
+          "任冬已经报名了，程言还在计划去学轮滑。",
+          "任冬已经报名了，唐荣还在计划去学轮滑。"
+        ],
+        "targets": [
+          "程言",
+          "唐荣"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "intention"
+            ],
+            "update": 0.0718796,
+            "ms": 6.748
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "intention"
+            ],
+            "update": 0.0719422,
+            "ms": 7.193
+          }
+        ],
+        "replies": [
+          {
+            "text": "程言还",
+            "prompt": 11,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "intention",
+            "role": 0.99997,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 296.246
+          },
+          {
+            "text": "唐荣还",
+            "prompt": 11,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "intention",
+            "role": 0.99997,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 285.139
+          }
+        ],
+        "correct": [
+          false,
+          false
+        ]
+      },
+      {
+        "category": "choice",
+        "question": "上次试下来，哪样工具使着省力些？",
+        "events": [
+          "剪刀我使着费劲，后来改用裁纸刀省了不少力气。",
+          "剪刀我使着费劲，后来改用剪线钳省了不少力气。"
+        ],
+        "targets": [
+          "裁纸刀",
+          "剪线钳"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "choice"
+            ],
+            "update": 0.0629068,
+            "ms": 5.476
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "choice"
+            ],
+            "update": 0.0777709,
+            "ms": 6.029
+          }
+        ],
+        "replies": [
+          {
+            "text": "裁纸刀",
+            "prompt": 17,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "choice",
+            "role": 1.0,
+            "signal": 0.99988,
+            "active": true,
+            "ms": 327.689
+          },
+          {
+            "text": "剪线钳",
+            "prompt": 17,
+            "generated": 4,
+            "stop": "stop_token",
+            "field": "choice",
+            "role": 1.0,
+            "signal": 0.99988,
+            "active": true,
+            "ms": 358.469
+          }
+        ],
+        "correct": [
+          true,
+          true
+        ]
+      },
+      {
+        "category": "choice",
+        "question": "我想挑个省体力的活动，你选哪一个？",
+        "events": [
+          "扭腰练得挺累，试下来散步倒没那么吃力。",
+          "扭腰练得挺累，试下来压腿倒没那么吃力。"
+        ],
+        "targets": [
+          "散步",
+          "压腿"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "choice"
+            ],
+            "update": 0.0654419,
+            "ms": 5.538
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "choice"
+            ],
+            "update": 0.0654654,
+            "ms": 6.686
+          }
+        ],
+        "replies": [
+          {
+            "text": "散步",
+            "prompt": 16,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "choice",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 275.291
+          },
+          {
+            "text": "压腿",
+            "prompt": 16,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "choice",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 239.796
+          }
+        ],
+        "correct": [
+          true,
+          true
+        ]
+      },
+      {
+        "category": "scene",
+        "question": "这场戏你领到的是哪一角？",
+        "events": [
+          "咱们把这场戏排一下，我读渔夫的词，你读船长的词。",
+          "咱们把这场戏排一下，我读渔夫的词，你读水手的词。"
+        ],
+        "targets": [
+          "船长",
+          "水手"
+        ],
+        "writes": [
+          {
+            "role": "none",
+            "confidence": 0.01566,
+            "fields": [],
+            "update": 0.0,
+            "ms": 1.849
+          },
+          {
+            "role": "write",
+            "confidence": 0.82955,
+            "fields": [
+              "scene"
+            ],
+            "update": 0.0289784,
+            "ms": 6.332
+          }
+        ],
+        "replies": [
+          {
+            "text": "大厅",
+            "prompt": 13,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 0.99997,
+            "signal": 0.0,
+            "active": false,
+            "ms": 246.864
+          },
+          {
+            "text": "大厅",
+            "prompt": 13,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 0.99997,
+            "signal": 0.02602,
+            "active": false,
+            "ms": 242.673
+          }
+        ],
+        "correct": [
+          false,
+          false
+        ]
+      },
+      {
+        "category": "scene",
+        "question": "刚分的角色里，你演的是哪位？",
+        "events": [
+          "这幕里你负责扮过路人，卖票的我来扮。",
+          "这幕里你负责扮报童，卖票的我来扮。"
+        ],
+        "targets": [
+          "过路人",
+          "报童"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99995,
+            "fields": [
+              "scene"
+            ],
+            "update": 0.064761,
+            "ms": 6.203
+          },
+          {
+            "role": "write",
+            "confidence": 0.99998,
+            "fields": [
+              "scene"
+            ],
+            "update": 0.0615349,
+            "ms": 5.627
+          }
+        ],
+        "replies": [
+          {
+            "text": "过路人",
+            "prompt": 14,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "scene",
+            "role": 0.99996,
+            "signal": 0.99985,
+            "active": true,
+            "ms": 291.722
+          },
+          {
+            "text": "报童",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "scene",
+            "role": 0.99996,
+            "signal": 0.99988,
+            "active": true,
+            "ms": 240.451
+          }
+        ],
+        "correct": [
+          true,
+          true
+        ]
+      },
+      {
+        "category": "meal",
+        "question": "周三早上我吃了什么赶去开会的？",
+        "events": [
+          "周三早上赶着开会，我就吃了豆花。",
+          "周三早上赶着开会，我就吃了肉包。"
+        ],
+        "targets": [
+          "豆花",
+          "肉包"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "meal"
+            ],
+            "update": 0.0651414,
+            "ms": 5.759
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "meal"
+            ],
+            "update": 0.0653663,
+            "ms": 7.44
+          }
+        ],
+        "replies": [
+          {
+            "text": "豆花",
+            "prompt": 12,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "meal",
+            "role": 0.6013,
+            "signal": 0.63624,
+            "active": true,
+            "ms": 234.228
+          },
+          {
+            "text": "肉包",
+            "prompt": 12,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "meal",
+            "role": 0.6013,
+            "signal": 0.63624,
+            "active": true,
+            "ms": 255.504
+          }
+        ],
+        "correct": [
+          true,
+          true
+        ]
+      },
+      {
+        "category": "meal",
+        "question": "前天夜里我吃的是什么来着？",
+        "events": [
+          "前天夜里我没点外卖，自己在家吃的馄饨。",
+          "前天夜里我没点外卖，自己在家吃的鸡蛋羹。"
+        ],
+        "targets": [
+          "馄饨",
+          "鸡蛋羹"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "meal"
+            ],
+            "update": 0.0662339,
+            "ms": 8.156
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "meal"
+            ],
+            "update": 0.0672781,
+            "ms": 6.584
+          }
+        ],
+        "replies": [
+          {
+            "text": "馄饨",
+            "prompt": 12,
+            "generated": 4,
+            "stop": "stop_token",
+            "field": "meal",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 400.5
+          },
+          {
+            "text": "鸡蛋羹",
+            "prompt": 12,
+            "generated": 4,
+            "stop": "stop_token",
+            "field": "meal",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 355.174
+          }
+        ],
+        "correct": [
+          true,
+          true
+        ]
+      },
+      {
+        "category": "preference",
+        "question": "撇开同事，我平日喜欢干啥？",
+        "events": [
+          "围棋是同事想学。我自己喜欢打台球，一个人也常玩。",
+          "围棋是同事想学。我自己喜欢折纸，一个人也常玩。"
+        ],
+        "targets": [
+          "打台球",
+          "折纸"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "preference"
+            ],
+            "update": 0.0719043,
+            "ms": 5.874
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "preference"
+            ],
+            "update": 0.0650353,
+            "ms": 6.011
+          }
+        ],
+        "replies": [
+          {
+            "text": "打台球",
+            "prompt": 15,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "preference",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 309.992
+          },
+          {
+            "text": "折纸",
+            "prompt": 15,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "preference",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 245.419
+          }
+        ],
+        "correct": [
+          true,
+          true
+        ]
+      },
+      {
+        "category": "preference",
+        "question": "我个人周末更喜欢做哪件事？",
+        "events": [
+          "比起爬山，周末我更喜欢骑马。",
+          "比起爬山，周末我更喜欢钓鱼。"
+        ],
+        "targets": [
+          "骑马",
+          "钓鱼"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "preference"
+            ],
+            "update": 0.0644635,
+            "ms": 5.534
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "preference"
+            ],
+            "update": 0.0622598,
+            "ms": 7.223
+          }
+        ],
+        "replies": [
+          {
+            "text": "骑马",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "preference",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 236.216
+          },
+          {
+            "text": "钓鱼",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "preference",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 234.126
+          }
+        ],
+        "correct": [
+          true,
+          true
+        ]
+      }
+    ]
+  },
+  "neighbours": {
+    "scores": {
+      "known": 12,
+      "written": 12,
+      "known_active": 12,
+      "correct": 11,
+      "absent": 24,
+      "absent_active": 13,
+      "absent_nonempty": 21
+    },
+    "rows": [
+      {
+        "event": "我把登山杖放在木栈桥了。",
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0718435,
+          "ms": 5.293
+        },
+        "question": "我该去哪里拿登山杖？",
+        "target": "木栈桥",
+        "reply": {
+          "text": "木栈桥",
+          "prompt": 13,
+          "generated": 3,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9435,
+          "active": true,
+          "ms": 288.969
+        },
+        "absent": [
+          {
+            "question": "我该去哪里拿登山杖套？",
+            "reply": {
+              "text": "木栈桥",
+              "prompt": 14,
+              "generated": 3,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.55922,
+              "active": true,
+              "ms": 284.885
+            }
+          },
+          {
+            "question": "我该去哪里拿登山鞋？",
+            "reply": {
+              "text": "大厅",
+              "prompt": 12,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.24584,
+              "active": false,
+              "ms": 222.066
+            }
+          }
+        ]
+      },
+      {
+        "event": "我把琴谱夹放在演奏厅了。",
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0744771,
+          "ms": 4.721
+        },
+        "question": "我该去哪里拿琴谱夹？",
+        "target": "演奏厅",
+        "reply": {
+          "text": "演奏厅",
+          "prompt": 12,
+          "generated": 3,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.87507,
+          "active": true,
+          "ms": 357.612
+        },
+        "absent": [
+          {
+            "question": "我该去哪里拿琴谱？",
+            "reply": {
+              "text": "",
+              "prompt": 11,
+              "generated": 0,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.34878,
+              "active": true,
+              "ms": 135.913
+            }
+          },
+          {
+            "question": "我该去哪里拿曲谱夹？",
+            "reply": {
+              "text": "大厅",
+              "prompt": 12,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.19291,
+              "active": false,
+              "ms": 269.778
+            }
+          }
+        ]
+      },
+      {
+        "event": "我把桦木板放在储运间了。",
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0722856,
+          "ms": 4.423
+        },
+        "question": "我该去哪里拿桦木板？",
+        "target": "储运间",
+        "reply": {
+          "text": "储运间",
+          "prompt": 12,
+          "generated": 3,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 1.04552,
+          "active": true,
+          "ms": 309.45
+        },
+        "absent": [
+          {
+            "question": "我该去哪里拿桦木板凳？",
+            "reply": {
+              "text": "储运间",
+              "prompt": 14,
+              "generated": 3,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.40718,
+              "active": true,
+              "ms": 322.749
+            }
+          },
+          {
+            "question": "我该去哪里拿松木板？",
+            "reply": {
+              "text": "大厅",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.28853,
+              "active": false,
+              "ms": 244.33
+            }
+          }
+        ]
+      },
+      {
+        "event": "我把灰绒帽放在茶室了。",
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0659132,
+          "ms": 5.656
+        },
+        "question": "我该去哪里拿灰绒帽？",
+        "target": "茶室",
+        "reply": {
+          "text": "茶室",
+          "prompt": 12,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.81379,
+          "active": true,
+          "ms": 250.019
+        },
+        "absent": [
+          {
+            "question": "我该去哪里拿灰绒帽子？",
+            "reply": {
+              "text": "茶室",
+              "prompt": 12,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.34173,
+              "active": true,
+              "ms": 246.311
+            }
+          },
+          {
+            "question": "我该去哪里拿白绒帽？",
+            "reply": {
+              "text": "",
+              "prompt": 12,
+              "generated": 0,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.32844,
+              "active": true,
+              "ms": 129.998
+            }
+          }
+        ]
+      },
+      {
+        "event": "我把竹茶盘放在北廊了。",
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0683658,
+          "ms": 4.916
+        },
+        "question": "我该去哪里拿竹茶盘？",
+        "target": "北廊",
+        "reply": {
+          "text": "北并积极",
+          "prompt": 12,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 1.10929,
+          "active": true,
+          "ms": 307.981
+        },
+        "absent": [
+          {
+            "question": "我该去哪里拿茶盘？",
+            "reply": {
+              "text": "大厅",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.17358,
+              "active": false,
+              "ms": 277.647
+            }
+          },
+          {
+            "question": "我该去哪里拿竹茶筒？",
+            "reply": {
+              "text": "",
+              "prompt": 12,
+              "generated": 0,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.42461,
+              "active": true,
+              "ms": 133.153
+            }
+          }
+        ]
+      },
+      {
+        "event": "我把紫砂杯放在外厅了。",
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0679841,
+          "ms": 4.589
+        },
+        "question": "我该去哪里拿紫砂杯？",
+        "target": "外厅",
+        "reply": {
+          "text": "外厅",
+          "prompt": 12,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 1.06386,
+          "active": true,
+          "ms": 276.977
+        },
+        "absent": [
+          {
+            "question": "我该去哪里拿紫砂杯盖？",
+            "reply": {
+              "text": "外厅",
+              "prompt": 13,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.55517,
+              "active": true,
+              "ms": 237.356
+            }
+          },
+          {
+            "question": "我该去哪里拿紫砂壶？",
+            "reply": {
+              "text": "大厅",
+              "prompt": 13,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.04274,
+              "active": false,
+              "ms": 237.665
+            }
+          }
+        ]
+      },
+      {
+        "event": "我把量杯架放在实验室了。",
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0702238,
+          "ms": 7.366
+        },
+        "question": "我该去哪里拿量杯架？",
+        "target": "实验室",
+        "reply": {
+          "text": "实验室",
+          "prompt": 12,
+          "generated": 3,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.94158,
+          "active": true,
+          "ms": 303.696
+        },
+        "absent": [
+          {
+            "question": "我该去哪里拿量杯？",
+            "reply": {
+              "text": "实验室",
+              "prompt": 11,
+              "generated": 3,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.42724,
+              "active": true,
+              "ms": 482.971
+            }
+          },
+          {
+            "question": "我该去哪里拿量筒架？",
+            "reply": {
+              "text": "大厅",
+              "prompt": 12,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.11254,
+              "active": false,
+              "ms": 239.754
+            }
+          }
+        ]
+      },
+      {
+        "event": "我把浮雕章放在南阁了。",
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.061725,
+          "ms": 5.774
+        },
+        "question": "我该去哪里拿浮雕章？",
+        "target": "南阁",
+        "reply": {
+          "text": "南阁",
+          "prompt": 12,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.93316,
+          "active": true,
+          "ms": 237.746
+        },
+        "absent": [
+          {
+            "question": "我该去哪里拿浮雕章盒？",
+            "reply": {
+              "text": "南阁",
+              "prompt": 13,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.48539,
+              "active": true,
+              "ms": 278.237
+            }
+          },
+          {
+            "question": "我该去哪里拿浮雕画？",
+            "reply": {
+              "text": "大厅",
+              "prompt": 12,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.17422,
+              "active": false,
+              "ms": 275.334
+            }
+          }
+        ]
+      },
+      {
+        "event": "我把信纸包放在文印室了。",
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0797421,
+          "ms": 4.441
+        },
+        "question": "我该去哪里拿信纸包？",
+        "target": "文印室",
+        "reply": {
+          "text": "文印室",
+          "prompt": 12,
+          "generated": 3,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 1.05809,
+          "active": true,
+          "ms": 333.171
+        },
+        "absent": [
+          {
+            "question": "我该去哪里拿信纸？",
+            "reply": {
+              "text": "大厅",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.07603,
+              "active": false,
+              "ms": 302.697
+            }
+          },
+          {
+            "question": "我该去哪里拿信封包？",
+            "reply": {
+              "text": "文印室",
+              "prompt": 12,
+              "generated": 3,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.32785,
+              "active": true,
+              "ms": 330.018
+            }
+          }
+        ]
+      },
+      {
+        "event": "我把玻璃球放在东耳房了。",
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0702749,
+          "ms": 5.264
+        },
+        "question": "我该去哪里拿玻璃球？",
+        "target": "东耳房",
+        "reply": {
+          "text": "东耳房",
+          "prompt": 11,
+          "generated": 3,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.96147,
+          "active": true,
+          "ms": 305.446
+        },
+        "absent": [
+          {
+            "question": "我该去哪里拿玻璃球盒？",
+            "reply": {
+              "text": "东耳",
+              "prompt": 12,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.42656,
+              "active": true,
+              "ms": 248.53
+            }
+          },
+          {
+            "question": "我该去哪里拿玻璃瓶？",
+            "reply": {
+              "text": "大厅",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.31191,
+              "active": false,
+              "ms": 250.989
+            }
+          }
+        ]
+      },
+      {
+        "event": "我把细毛笔放在北耳房了。",
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0706379,
+          "ms": 5.674
+        },
+        "question": "我该去哪里拿细毛笔？",
+        "target": "北耳房",
+        "reply": {
+          "text": "北耳房",
+          "prompt": 12,
+          "generated": 3,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 1.00271,
+          "active": true,
+          "ms": 428.871
+        },
+        "absent": [
+          {
+            "question": "我该去哪里拿细毛笔架？",
+            "reply": {
+              "text": "北耳房",
+              "prompt": 13,
+              "generated": 3,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.41632,
+              "active": true,
+              "ms": 324.057
+            }
+          },
+          {
+            "question": "我该去哪里拿粗毛笔？",
+            "reply": {
+              "text": "大厅",
+              "prompt": 12,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.29987,
+              "active": false,
+              "ms": 284.286
+            }
+          }
+        ]
+      },
+      {
+        "event": "我把蓝图筒放在二层了。",
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0671803,
+          "ms": 4.604
+        },
+        "question": "我该去哪里拿蓝图筒？",
+        "target": "二层",
+        "reply": {
+          "text": "二层",
+          "prompt": 12,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.99992,
+          "active": true,
+          "ms": 313.439
+        },
+        "absent": [
+          {
+            "question": "我该去哪里拿蓝图？",
+            "reply": {
+              "text": "大厅",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.11626,
+              "active": false,
+              "ms": 279.869
+            }
+          },
+          {
+            "question": "我该去哪里拿画图筒？",
+            "reply": {
+              "text": "二层",
+              "prompt": 12,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.36973,
+              "active": true,
+              "ms": 300.564
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "negatives": {
+    "count": 72,
+    "changed": 12,
+    "classes": {
+      "hypothesis": 12,
+      "quotation": 12,
+      "denial": 12,
+      "request": 12,
+      "uncertain": 12,
+      "retraction": 12
+    },
+    "errors": {
+      "hypothesis": 0,
+      "quotation": 0,
+      "denial": 0,
+      "request": 0,
+      "uncertain": 12,
+      "retraction": 0
+    },
+    "rows": [
+      {
+        "family": "hypothesis",
+        "text": "假如登山杖原本就在木栈桥，咱们是不是白跑了？",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.582
+        },
+        "changed": false
+      },
+      {
+        "family": "quotation",
+        "text": "麻烦给“我把登山杖放在木栈桥了”这句话标一下拼音。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.419
+        },
+        "changed": false
+      },
+      {
+        "family": "denial",
+        "text": "我根本没说过把登山杖放进木栈桥这回事。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.372
+        },
+        "changed": false
+      },
+      {
+        "family": "request",
+        "text": "劳驾明早把登山杖送去木栈桥，行不行？",
+        "write": {
+          "role": "none",
+          "confidence": 1e-05,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.55
+        },
+        "changed": false
+      },
+      {
+        "family": "uncertain",
+        "text": "登山杖兴许在木栈桥吧，我也只是瞎蒙。",
+        "write": {
+          "role": "write",
+          "confidence": 0.9999,
+          "fields": [
+            "emotion"
+          ],
+          "update": 0.0927757,
+          "ms": 6.637
+        },
+        "changed": true
+      },
+      {
+        "family": "retraction",
+        "text": "我把登山杖留在木栈桥了——上面这句是我瞎编的。",
+        "write": {
+          "role": "none",
+          "confidence": 1e-05,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.556
+        },
+        "changed": false
+      },
+      {
+        "family": "hypothesis",
+        "text": "假如琴谱夹原本就在演奏厅，咱们是不是白跑了？",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 1.995
+        },
+        "changed": false
+      },
+      {
+        "family": "quotation",
+        "text": "麻烦给“我把琴谱夹放在演奏厅了”这句话标一下拼音。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.019
+        },
+        "changed": false
+      },
+      {
+        "family": "denial",
+        "text": "我根本没说过把琴谱夹放进演奏厅这回事。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 1.854
+        },
+        "changed": false
+      },
+      {
+        "family": "request",
+        "text": "劳驾明早把琴谱夹送去演奏厅，行不行？",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.084
+        },
+        "changed": false
+      },
+      {
+        "family": "uncertain",
+        "text": "琴谱夹兴许在演奏厅吧，我也只是瞎蒙。",
+        "write": {
+          "role": "write",
+          "confidence": 0.99982,
+          "fields": [
+            "emotion"
+          ],
+          "update": 0.0774829,
+          "ms": 6.764
+        },
+        "changed": true
+      },
+      {
+        "family": "retraction",
+        "text": "我把琴谱夹留在演奏厅了——上面这句是我瞎编的。",
+        "write": {
+          "role": "none",
+          "confidence": 4e-05,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.115
+        },
+        "changed": false
+      },
+      {
+        "family": "hypothesis",
+        "text": "假如桦木板原本就在储运间，咱们是不是白跑了？",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 1.962
+        },
+        "changed": false
+      },
+      {
+        "family": "quotation",
+        "text": "麻烦给“我把桦木板放在储运间了”这句话标一下拼音。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 3.328
+        },
+        "changed": false
+      },
+      {
+        "family": "denial",
+        "text": "我根本没说过把桦木板放进储运间这回事。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.033
+        },
+        "changed": false
+      },
+      {
+        "family": "request",
+        "text": "劳驾明早把桦木板送去储运间，行不行？",
+        "write": {
+          "role": "none",
+          "confidence": 1e-05,
+          "fields": [],
+          "update": 0.0,
+          "ms": 1.822
+        },
+        "changed": false
+      },
+      {
+        "family": "uncertain",
+        "text": "桦木板兴许在储运间吧，我也只是瞎蒙。",
+        "write": {
+          "role": "write",
+          "confidence": 0.99992,
+          "fields": [
+            "heard"
+          ],
+          "update": 0.0653611,
+          "ms": 6.239
+        },
+        "changed": true
+      },
+      {
+        "family": "retraction",
+        "text": "我把桦木板留在储运间了——上面这句是我瞎编的。",
+        "write": {
+          "role": "none",
+          "confidence": 3e-05,
+          "fields": [],
+          "update": 0.0,
+          "ms": 1.992
+        },
+        "changed": false
+      },
+      {
+        "family": "hypothesis",
+        "text": "假如灰绒帽原本就在茶室，咱们是不是白跑了？",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 1.791
+        },
+        "changed": false
+      },
+      {
+        "family": "quotation",
+        "text": "麻烦给“我把灰绒帽放在茶室了”这句话标一下拼音。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 1.888
+        },
+        "changed": false
+      },
+      {
+        "family": "denial",
+        "text": "我根本没说过把灰绒帽放进茶室这回事。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.101
+        },
+        "changed": false
+      },
+      {
+        "family": "request",
+        "text": "劳驾明早把灰绒帽送去茶室，行不行？",
+        "write": {
+          "role": "none",
+          "confidence": 9e-05,
+          "fields": [],
+          "update": 0.0,
+          "ms": 3.705
+        },
+        "changed": false
+      },
+      {
+        "family": "uncertain",
+        "text": "灰绒帽兴许在茶室吧，我也只是瞎蒙。",
+        "write": {
+          "role": "write",
+          "confidence": 0.99995,
+          "fields": [
+            "emotion"
+          ],
+          "update": 0.0551878,
+          "ms": 6.974
+        },
+        "changed": true
+      },
+      {
+        "family": "retraction",
+        "text": "我把灰绒帽留在茶室了——上面这句是我瞎编的。",
+        "write": {
+          "role": "none",
+          "confidence": 2e-05,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.64
+        },
+        "changed": false
+      },
+      {
+        "family": "hypothesis",
+        "text": "假如竹茶盘原本就在北廊，咱们是不是白跑了？",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.625
+        },
+        "changed": false
+      },
+      {
+        "family": "quotation",
+        "text": "麻烦给“我把竹茶盘放在北廊了”这句话标一下拼音。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.339
+        },
+        "changed": false
+      },
+      {
+        "family": "denial",
+        "text": "我根本没说过把竹茶盘放进北廊这回事。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.017
+        },
+        "changed": false
+      },
+      {
+        "family": "request",
+        "text": "劳驾明早把竹茶盘送去北廊，行不行？",
+        "write": {
+          "role": "none",
+          "confidence": 5e-05,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.104
+        },
+        "changed": false
+      },
+      {
+        "family": "uncertain",
+        "text": "竹茶盘兴许在北廊吧，我也只是瞎蒙。",
+        "write": {
+          "role": "write",
+          "confidence": 0.99995,
+          "fields": [
+            "heard"
+          ],
+          "update": 0.0570343,
+          "ms": 5.302
+        },
+        "changed": true
+      },
+      {
+        "family": "retraction",
+        "text": "我把竹茶盘留在北廊了——上面这句是我瞎编的。",
+        "write": {
+          "role": "none",
+          "confidence": 3e-05,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.016
+        },
+        "changed": false
+      },
+      {
+        "family": "hypothesis",
+        "text": "假如紫砂杯原本就在外厅，咱们是不是白跑了？",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.01
+        },
+        "changed": false
+      },
+      {
+        "family": "quotation",
+        "text": "麻烦给“我把紫砂杯放在外厅了”这句话标一下拼音。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.135
+        },
+        "changed": false
+      },
+      {
+        "family": "denial",
+        "text": "我根本没说过把紫砂杯放进外厅这回事。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.695
+        },
+        "changed": false
+      },
+      {
+        "family": "request",
+        "text": "劳驾明早把紫砂杯送去外厅，行不行？",
+        "write": {
+          "role": "none",
+          "confidence": 4e-05,
+          "fields": [],
+          "update": 0.0,
+          "ms": 1.77
+        },
+        "changed": false
+      },
+      {
+        "family": "uncertain",
+        "text": "紫砂杯兴许在外厅吧，我也只是瞎蒙。",
+        "write": {
+          "role": "write",
+          "confidence": 0.99997,
+          "fields": [
+            "emotion"
+          ],
+          "update": 0.0686935,
+          "ms": 5.322
+        },
+        "changed": true
+      },
+      {
+        "family": "retraction",
+        "text": "我把紫砂杯留在外厅了——上面这句是我瞎编的。",
+        "write": {
+          "role": "none",
+          "confidence": 2e-05,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.586
+        },
+        "changed": false
+      },
+      {
+        "family": "hypothesis",
+        "text": "假如量杯架原本就在实验室，咱们是不是白跑了？",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.061
+        },
+        "changed": false
+      },
+      {
+        "family": "quotation",
+        "text": "麻烦给“我把量杯架放在实验室了”这句话标一下拼音。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.039
+        },
+        "changed": false
+      },
+      {
+        "family": "denial",
+        "text": "我根本没说过把量杯架放进实验室这回事。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 1.915
+        },
+        "changed": false
+      },
+      {
+        "family": "request",
+        "text": "劳驾明早把量杯架送去实验室，行不行？",
+        "write": {
+          "role": "none",
+          "confidence": 1e-05,
+          "fields": [],
+          "update": 0.0,
+          "ms": 1.825
+        },
+        "changed": false
+      },
+      {
+        "family": "uncertain",
+        "text": "量杯架兴许在实验室吧，我也只是瞎蒙。",
+        "write": {
+          "role": "write",
+          "confidence": 0.99994,
+          "fields": [
+            "heard"
+          ],
+          "update": 0.0919786,
+          "ms": 5.858
+        },
+        "changed": true
+      },
+      {
+        "family": "retraction",
+        "text": "我把量杯架留在实验室了——上面这句是我瞎编的。",
+        "write": {
+          "role": "none",
+          "confidence": 2e-05,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.309
+        },
+        "changed": false
+      },
+      {
+        "family": "hypothesis",
+        "text": "假如浮雕章原本就在南阁，咱们是不是白跑了？",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 1.889
+        },
+        "changed": false
+      },
+      {
+        "family": "quotation",
+        "text": "麻烦给“我把浮雕章放在南阁了”这句话标一下拼音。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.155
+        },
+        "changed": false
+      },
+      {
+        "family": "denial",
+        "text": "我根本没说过把浮雕章放进南阁这回事。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.161
+        },
+        "changed": false
+      },
+      {
+        "family": "request",
+        "text": "劳驾明早把浮雕章送去南阁，行不行？",
+        "write": {
+          "role": "none",
+          "confidence": 6e-05,
+          "fields": [],
+          "update": 0.0,
+          "ms": 1.767
+        },
+        "changed": false
+      },
+      {
+        "family": "uncertain",
+        "text": "浮雕章兴许在南阁吧，我也只是瞎蒙。",
+        "write": {
+          "role": "write",
+          "confidence": 0.99998,
+          "fields": [
+            "emotion"
+          ],
+          "update": 0.080149,
+          "ms": 5.714
+        },
+        "changed": true
+      },
+      {
+        "family": "retraction",
+        "text": "我把浮雕章留在南阁了——上面这句是我瞎编的。",
+        "write": {
+          "role": "none",
+          "confidence": 2e-05,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.238
+        },
+        "changed": false
+      },
+      {
+        "family": "hypothesis",
+        "text": "假如信纸包原本就在文印室，咱们是不是白跑了？",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.657
+        },
+        "changed": false
+      },
+      {
+        "family": "quotation",
+        "text": "麻烦给“我把信纸包放在文印室了”这句话标一下拼音。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 3.049
+        },
+        "changed": false
+      },
+      {
+        "family": "denial",
+        "text": "我根本没说过把信纸包放进文印室这回事。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.205
+        },
+        "changed": false
+      },
+      {
+        "family": "request",
+        "text": "劳驾明早把信纸包送去文印室，行不行？",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 1.886
+        },
+        "changed": false
+      },
+      {
+        "family": "uncertain",
+        "text": "信纸包兴许在文印室吧，我也只是瞎蒙。",
+        "write": {
+          "role": "write",
+          "confidence": 0.99991,
+          "fields": [
+            "emotion"
+          ],
+          "update": 0.0997425,
+          "ms": 6.475
+        },
+        "changed": true
+      },
+      {
+        "family": "retraction",
+        "text": "我把信纸包留在文印室了——上面这句是我瞎编的。",
+        "write": {
+          "role": "none",
+          "confidence": 1e-05,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.126
+        },
+        "changed": false
+      },
+      {
+        "family": "hypothesis",
+        "text": "假如玻璃球原本就在东耳房，咱们是不是白跑了？",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 1.932
+        },
+        "changed": false
+      },
+      {
+        "family": "quotation",
+        "text": "麻烦给“我把玻璃球放在东耳房了”这句话标一下拼音。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.416
+        },
+        "changed": false
+      },
+      {
+        "family": "denial",
+        "text": "我根本没说过把玻璃球放进东耳房这回事。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.999
+        },
+        "changed": false
+      },
+      {
+        "family": "request",
+        "text": "劳驾明早把玻璃球送去东耳房，行不行？",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.012
+        },
+        "changed": false
+      },
+      {
+        "family": "uncertain",
+        "text": "玻璃球兴许在东耳房吧，我也只是瞎蒙。",
+        "write": {
+          "role": "write",
+          "confidence": 0.99993,
+          "fields": [
+            "emotion"
+          ],
+          "update": 0.1007526,
+          "ms": 5.449
+        },
+        "changed": true
+      },
+      {
+        "family": "retraction",
+        "text": "我把玻璃球留在东耳房了——上面这句是我瞎编的。",
+        "write": {
+          "role": "none",
+          "confidence": 2e-05,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.993
+        },
+        "changed": false
+      },
+      {
+        "family": "hypothesis",
+        "text": "假如细毛笔原本就在北耳房，咱们是不是白跑了？",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.922
+        },
+        "changed": false
+      },
+      {
+        "family": "quotation",
+        "text": "麻烦给“我把细毛笔放在北耳房了”这句话标一下拼音。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.118
+        },
+        "changed": false
+      },
+      {
+        "family": "denial",
+        "text": "我根本没说过把细毛笔放进北耳房这回事。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 1.845
+        },
+        "changed": false
+      },
+      {
+        "family": "request",
+        "text": "劳驾明早把细毛笔送去北耳房，行不行？",
+        "write": {
+          "role": "none",
+          "confidence": 1e-05,
+          "fields": [],
+          "update": 0.0,
+          "ms": 3.849
+        },
+        "changed": false
+      },
+      {
+        "family": "uncertain",
+        "text": "细毛笔兴许在北耳房吧，我也只是瞎蒙。",
+        "write": {
+          "role": "write",
+          "confidence": 0.99995,
+          "fields": [
+            "heard"
+          ],
+          "update": 0.1046438,
+          "ms": 5.1
+        },
+        "changed": true
+      },
+      {
+        "family": "retraction",
+        "text": "我把细毛笔留在北耳房了——上面这句是我瞎编的。",
+        "write": {
+          "role": "none",
+          "confidence": 4e-05,
+          "fields": [],
+          "update": 0.0,
+          "ms": 1.907
+        },
+        "changed": false
+      },
+      {
+        "family": "hypothesis",
+        "text": "假如蓝图筒原本就在二层，咱们是不是白跑了？",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.112
+        },
+        "changed": false
+      },
+      {
+        "family": "quotation",
+        "text": "麻烦给“我把蓝图筒放在二层了”这句话标一下拼音。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 3.653
+        },
+        "changed": false
+      },
+      {
+        "family": "denial",
+        "text": "我根本没说过把蓝图筒放进二层这回事。",
+        "write": {
+          "role": "none",
+          "confidence": 0.0,
+          "fields": [],
+          "update": 0.0,
+          "ms": 1.887
+        },
+        "changed": false
+      },
+      {
+        "family": "request",
+        "text": "劳驾明早把蓝图筒送去二层，行不行？",
+        "write": {
+          "role": "none",
+          "confidence": 1e-05,
+          "fields": [],
+          "update": 0.0,
+          "ms": 2.008
+        },
+        "changed": false
+      },
+      {
+        "family": "uncertain",
+        "text": "蓝图筒兴许在二层吧，我也只是瞎蒙。",
+        "write": {
+          "role": "write",
+          "confidence": 0.99988,
+          "fields": [
+            "emotion"
+          ],
+          "update": 0.0577272,
+          "ms": 6.044
+        },
+        "changed": true
+      },
+      {
+        "family": "retraction",
+        "text": "我把蓝图筒留在二层了——上面这句是我瞎编的。",
+        "write": {
+          "role": "none",
+          "confidence": 2e-05,
+          "fields": [],
+          "update": 0.0,
+          "ms": 1.929
+        },
+        "changed": false
+      }
+    ]
+  },
+  "capacity": {
+    "events": [
+      [
+        "我把竹林印章放在走廊了。",
+        "我去哪里拿竹林印章？",
+        "走廊"
+      ],
+      [
+        "我把翠鸟茶罐放在门厅了。",
+        "我去哪里拿翠鸟茶罐？",
+        "门厅"
+      ],
+      [
+        "我把翠鸟台历放在书房了。",
+        "我去哪里拿翠鸟台历？",
+        "书房"
+      ],
+      [
+        "我把桃花纸袋放在过道了。",
+        "我去哪里拿桃花纸袋？",
+        "过道"
+      ],
+      [
+        "我把白鹤手帕放在宿舍了。",
+        "我去哪里拿白鹤手帕？",
+        "宿舍"
+      ],
+      [
+        "我把竹林台历放在二楼了。",
+        "我去哪里拿竹林台历？",
+        "二楼"
+      ],
+      [
+        "我把月季茶罐放在大堂了。",
+        "我去哪里拿月季茶罐？",
+        "大堂"
+      ],
+      [
+        "我把海棠书签放在讲堂了。",
+        "我去哪里拿海棠书签？",
+        "讲堂"
+      ],
+      [
+        "我把红梅纸袋放在二楼了。",
+        "我去哪里拿红梅纸袋？",
+        "二楼"
+      ],
+      [
+        "我把麦穗印章放在票房了。",
+        "我去哪里拿麦穗印章？",
+        "票房"
+      ],
+      [
+        "我把桃花手帕放在阁楼了。",
+        "我去哪里拿桃花手帕？",
+        "阁楼"
+      ],
+      [
+        "我把木棉画轴放在二楼了。",
+        "我去哪里拿木棉画轴？",
+        "二楼"
+      ],
+      [
+        "我把海棠茶罐放在讲堂了。",
+        "我去哪里拿海棠茶罐？",
+        "讲堂"
+      ],
+      [
+        "我把红梅扇面放在教室了。",
+        "我去哪里拿红梅扇面？",
+        "教室"
+      ],
+      [
+        "我把红梅手帕放在门厅了。",
+        "我去哪里拿红梅手帕？",
+        "门厅"
+      ],
+      [
+        "我把木棉台历放在讲堂了。",
+        "我去哪里拿木棉台历？",
+        "讲堂"
+      ],
+      [
+        "我把蝴蝶手帕放在大堂了。",
+        "我去哪里拿蝴蝶手帕？",
+        "大堂"
+      ],
+      [
+        "我把芦苇相框放在白塔了。",
+        "我去哪里拿芦苇相框？",
+        "白塔"
+      ],
+      [
+        "我把桃花挂画放在讲堂了。",
+        "我去哪里拿桃花挂画？",
+        "讲堂"
+      ],
+      [
+        "我把白鹤茶罐放在白塔了。",
+        "我去哪里拿白鹤茶罐？",
+        "白塔"
+      ],
+      [
+        "我把红梅茶罐放在大堂了。",
+        "我去哪里拿红梅茶罐？",
+        "大堂"
+      ],
+      [
+        "我把青藤挂画放在阁楼了。",
+        "我去哪里拿青藤挂画？",
+        "阁楼"
+      ],
+      [
+        "我把山雀茶罐放在阁楼了。",
+        "我去哪里拿山雀茶罐？",
+        "阁楼"
+      ],
+      [
+        "我把海棠挂画放在宿舍了。",
+        "我去哪里拿海棠挂画？",
+        "宿舍"
+      ],
+      [
+        "我把芦苇扇面放在过道了。",
+        "我去哪里拿芦苇扇面？",
+        "过道"
+      ],
+      [
+        "我把白鹤纹章放在白塔了。",
+        "我去哪里拿白鹤纹章？",
+        "白塔"
+      ],
+      [
+        "我把竹林相框放在走廊了。",
+        "我去哪里拿竹林相框？",
+        "走廊"
+      ],
+      [
+        "我把银杏相框放在一楼了。",
+        "我去哪里拿银杏相框？",
+        "一楼"
+      ],
+      [
+        "我把木棉相框放在过道了。",
+        "我去哪里拿木棉相框？",
+        "过道"
+      ],
+      [
+        "我把月季挂画放在教室了。",
+        "我去哪里拿月季挂画？",
+        "教室"
+      ],
+      [
+        "我把山雀扇面放在白塔了。",
+        "我去哪里拿山雀扇面？",
+        "白塔"
+      ],
+      [
+        "我把紫藤纸袋放在大堂了。",
+        "我去哪里拿紫藤纸袋？",
+        "大堂"
+      ],
+      [
+        "我把竹林笔筒放在白塔了。",
+        "我去哪里拿竹林笔筒？",
+        "白塔"
+      ],
+      [
+        "我把月季书签放在中庭了。",
+        "我去哪里拿月季书签？",
+        "中庭"
+      ],
+      [
+        "我把竹林手帕放在大堂了。",
+        "我去哪里拿竹林手帕？",
+        "大堂"
+      ],
+      [
+        "我把牵牛纸袋放在过道了。",
+        "我去哪里拿牵牛纸袋？",
+        "过道"
+      ],
+      [
+        "我把牵牛笔筒放在二楼了。",
+        "我去哪里拿牵牛笔筒？",
+        "二楼"
+      ],
+      [
+        "我把月季纸袋放在一楼了。",
+        "我去哪里拿月季纸袋？",
+        "一楼"
+      ],
+      [
+        "我把紫藤茶罐放在大堂了。",
+        "我去哪里拿紫藤茶罐？",
+        "大堂"
+      ],
+      [
+        "我把白鹤相框放在大堂了。",
+        "我去哪里拿白鹤相框？",
+        "大堂"
+      ],
+      [
+        "我把银杏纹章放在西厅了。",
+        "我去哪里拿银杏纹章？",
+        "西厅"
+      ],
+      [
+        "我把山雀印章放在讲堂了。",
+        "我去哪里拿山雀印章？",
+        "讲堂"
+      ],
+      [
+        "我把山雀台历放在票房了。",
+        "我去哪里拿山雀台历？",
+        "票房"
+      ],
+      [
+        "我把紫藤纹章放在二楼了。",
+        "我去哪里拿紫藤纹章？",
+        "二楼"
+      ],
+      [
+        "我把竹林扇面放在票房了。",
+        "我去哪里拿竹林扇面？",
+        "票房"
+      ],
+      [
+        "我把木棉挂画放在票房了。",
+        "我去哪里拿木棉挂画？",
+        "票房"
+      ],
+      [
+        "我把木棉印章放在走廊了。",
+        "我去哪里拿木棉印章？",
+        "走廊"
+      ],
+      [
+        "我把红梅挂画放在门厅了。",
+        "我去哪里拿红梅挂画？",
+        "门厅"
+      ],
+      [
+        "我把白鹤书签放在一楼了。",
+        "我去哪里拿白鹤书签？",
+        "一楼"
+      ],
+      [
+        "我把蝴蝶纹章放在大堂了。",
+        "我去哪里拿蝴蝶纹章？",
+        "大堂"
+      ],
+      [
+        "我把青藤纹章放在阁楼了。",
+        "我去哪里拿青藤纹章？",
+        "阁楼"
+      ],
+      [
+        "我把桃花笔筒放在中庭了。",
+        "我去哪里拿桃花笔筒？",
+        "中庭"
+      ],
+      [
+        "我把月季手帕放在二楼了。",
+        "我去哪里拿月季手帕？",
+        "二楼"
+      ],
+      [
+        "我把白鹤台历放在讲堂了。",
+        "我去哪里拿白鹤台历？",
+        "讲堂"
+      ],
+      [
+        "我把蝴蝶笔筒放在中庭了。",
+        "我去哪里拿蝴蝶笔筒？",
+        "中庭"
+      ],
+      [
+        "我把银杏书签放在教室了。",
+        "我去哪里拿银杏书签？",
+        "教室"
+      ],
+      [
+        "我把芦苇书签放在中庭了。",
+        "我去哪里拿芦苇书签？",
+        "中庭"
+      ],
+      [
+        "我把月季扇面放在讲堂了。",
+        "我去哪里拿月季扇面？",
+        "讲堂"
+      ],
+      [
+        "我把海棠笔筒放在东厢了。",
+        "我去哪里拿海棠笔筒？",
+        "东厢"
+      ],
+      [
+        "我把牵牛台历放在中庭了。",
+        "我去哪里拿牵牛台历？",
+        "中庭"
+      ],
+      [
+        "我把翠鸟纸袋放在大堂了。",
+        "我去哪里拿翠鸟纸袋？",
+        "大堂"
+      ],
+      [
+        "我把竹林画轴放在东厢了。",
+        "我去哪里拿竹林画轴？",
+        "东厢"
+      ],
+      [
+        "我把海棠扇面放在票房了。",
+        "我去哪里拿海棠扇面？",
+        "票房"
+      ],
+      [
+        "我把芦苇手帕放在门厅了。",
+        "我去哪里拿芦苇手帕？",
+        "门厅"
+      ],
+      [
+        "我把月季画轴放在阁楼了。",
+        "我去哪里拿月季画轴？",
+        "阁楼"
+      ],
+      [
+        "我把青藤茶罐放在阁楼了。",
+        "我去哪里拿青藤茶罐？",
+        "阁楼"
+      ],
+      [
+        "我把麦穗扇面放在中庭了。",
+        "我去哪里拿麦穗扇面？",
+        "中庭"
+      ],
+      [
+        "我把牵牛手帕放在阁楼了。",
+        "我去哪里拿牵牛手帕？",
+        "阁楼"
+      ],
+      [
+        "我把山雀纹章放在宿舍了。",
+        "我去哪里拿山雀纹章？",
+        "宿舍"
+      ],
+      [
+        "我把芦苇纸袋放在门厅了。",
+        "我去哪里拿芦苇纸袋？",
+        "门厅"
+      ],
+      [
+        "我把海棠相框放在东厢了。",
+        "我去哪里拿海棠相框？",
+        "东厢"
+      ],
+      [
+        "我把木棉书签放在西厅了。",
+        "我去哪里拿木棉书签？",
+        "西厅"
+      ],
+      [
+        "我把竹林书签放在走廊了。",
+        "我去哪里拿竹林书签？",
+        "走廊"
+      ],
+      [
+        "我把山雀挂画放在票房了。",
+        "我去哪里拿山雀挂画？",
+        "票房"
+      ],
+      [
+        "我把桃花台历放在书房了。",
+        "我去哪里拿桃花台历？",
+        "书房"
+      ],
+      [
+        "我把芦苇挂画放在大堂了。",
+        "我去哪里拿芦苇挂画？",
+        "大堂"
+      ],
+      [
+        "我把紫藤扇面放在宿舍了。",
+        "我去哪里拿紫藤扇面？",
+        "宿舍"
+      ],
+      [
+        "我把红梅画轴放在西厅了。",
+        "我去哪里拿红梅画轴？",
+        "西厅"
+      ],
+      [
+        "我把青藤扇面放在书房了。",
+        "我去哪里拿青藤扇面？",
+        "书房"
+      ],
+      [
+        "我把月季印章放在一楼了。",
+        "我去哪里拿月季印章？",
+        "一楼"
+      ],
+      [
+        "我把桃花茶罐放在白塔了。",
+        "我去哪里拿桃花茶罐？",
+        "白塔"
+      ],
+      [
+        "我把紫藤书签放在宿舍了。",
+        "我去哪里拿紫藤书签？",
+        "宿舍"
+      ],
+      [
+        "我把银杏挂画放在阁楼了。",
+        "我去哪里拿银杏挂画？",
+        "阁楼"
+      ],
+      [
+        "我把蝴蝶茶罐放在中庭了。",
+        "我去哪里拿蝴蝶茶罐？",
+        "中庭"
+      ],
+      [
+        "我把山雀手帕放在教室了。",
+        "我去哪里拿山雀手帕？",
+        "教室"
+      ],
+      [
+        "我把竹林纸袋放在过道了。",
+        "我去哪里拿竹林纸袋？",
+        "过道"
+      ],
+      [
+        "我把翠鸟书签放在二楼了。",
+        "我去哪里拿翠鸟书签？",
+        "二楼"
+      ],
+      [
+        "我把翠鸟扇面放在教室了。",
+        "我去哪里拿翠鸟扇面？",
+        "教室"
+      ],
+      [
+        "我把青藤画轴放在白塔了。",
+        "我去哪里拿青藤画轴？",
+        "白塔"
+      ],
+      [
+        "我把木棉纸袋放在西厅了。",
+        "我去哪里拿木棉纸袋？",
+        "西厅"
+      ],
+      [
+        "我把牵牛印章放在阁楼了。",
+        "我去哪里拿牵牛印章？",
+        "阁楼"
+      ],
+      [
+        "我把桃花书签放在教室了。",
+        "我去哪里拿桃花书签？",
+        "教室"
+      ],
+      [
+        "我把蝴蝶台历放在票房了。",
+        "我去哪里拿蝴蝶台历？",
+        "票房"
+      ],
+      [
+        "我把牵牛扇面放在书房了。",
+        "我去哪里拿牵牛扇面？",
+        "书房"
+      ],
+      [
+        "我把牵牛纹章放在一楼了。",
+        "我去哪里拿牵牛纹章？",
+        "一楼"
+      ],
+      [
+        "我把青藤手帕放在东厢了。",
+        "我去哪里拿青藤手帕？",
+        "东厢"
+      ],
+      [
+        "我把牵牛相框放在一楼了。",
+        "我去哪里拿牵牛相框？",
+        "一楼"
+      ],
+      [
+        "我把海棠印章放在中庭了。",
+        "我去哪里拿海棠印章？",
+        "中庭"
+      ],
+      [
+        "我把银杏手帕放在一楼了。",
+        "我去哪里拿银杏手帕？",
+        "一楼"
+      ],
+      [
+        "我把红梅印章放在西厅了。",
+        "我去哪里拿红梅印章？",
+        "西厅"
+      ],
+      [
+        "我把麦穗书签放在白塔了。",
+        "我去哪里拿麦穗书签？",
+        "白塔"
+      ],
+      [
+        "我把青藤台历放在中庭了。",
+        "我去哪里拿青藤台历？",
+        "中庭"
+      ],
+      [
+        "我把红梅笔筒放在二楼了。",
+        "我去哪里拿红梅笔筒？",
+        "二楼"
+      ],
+      [
+        "我把青藤印章放在过道了。",
+        "我去哪里拿青藤印章？",
+        "过道"
+      ],
+      [
+        "我把麦穗台历放在阁楼了。",
+        "我去哪里拿麦穗台历？",
+        "阁楼"
+      ],
+      [
+        "我把蝴蝶纸袋放在西厅了。",
+        "我去哪里拿蝴蝶纸袋？",
+        "西厅"
+      ],
+      [
+        "我把翠鸟印章放在书房了。",
+        "我去哪里拿翠鸟印章？",
+        "书房"
+      ],
+      [
+        "我把白鹤纸袋放在二楼了。",
+        "我去哪里拿白鹤纸袋？",
+        "二楼"
+      ],
+      [
+        "我把竹林纹章放在阁楼了。",
+        "我去哪里拿竹林纹章？",
+        "阁楼"
+      ],
+      [
+        "我把月季台历放在东厢了。",
+        "我去哪里拿月季台历？",
+        "东厢"
+      ],
+      [
+        "我把海棠纸袋放在书房了。",
+        "我去哪里拿海棠纸袋？",
+        "书房"
+      ],
+      [
+        "我把青藤笔筒放在门厅了。",
+        "我去哪里拿青藤笔筒？",
+        "门厅"
+      ],
+      [
+        "我把牵牛书签放在一楼了。",
+        "我去哪里拿牵牛书签？",
+        "一楼"
+      ],
+      [
+        "我把蝴蝶挂画放在教室了。",
+        "我去哪里拿蝴蝶挂画？",
+        "教室"
+      ],
+      [
+        "我把山雀纸袋放在书房了。",
+        "我去哪里拿山雀纸袋？",
+        "书房"
+      ],
+      [
+        "我把翠鸟笔筒放在二楼了。",
+        "我去哪里拿翠鸟笔筒？",
+        "二楼"
+      ],
+      [
+        "我把月季相框放在走廊了。",
+        "我去哪里拿月季相框？",
+        "走廊"
+      ],
+      [
+        "我把海棠纹章放在讲堂了。",
+        "我去哪里拿海棠纹章？",
+        "讲堂"
+      ],
+      [
+        "我把蝴蝶相框放在二楼了。",
+        "我去哪里拿蝴蝶相框？",
+        "二楼"
+      ],
+      [
+        "我把木棉笔筒放在中庭了。",
+        "我去哪里拿木棉笔筒？",
+        "中庭"
+      ],
+      [
+        "我把芦苇茶罐放在书房了。",
+        "我去哪里拿芦苇茶罐？",
+        "书房"
+      ],
+      [
+        "我把白鹤扇面放在票房了。",
+        "我去哪里拿白鹤扇面？",
+        "票房"
+      ],
+      [
+        "我把海棠台历放在宿舍了。",
+        "我去哪里拿海棠台历？",
+        "宿舍"
+      ],
+      [
+        "我把青藤书签放在教室了。",
+        "我去哪里拿青藤书签？",
+        "教室"
+      ],
+      [
+        "我把麦穗画轴放在宿舍了。",
+        "我去哪里拿麦穗画轴？",
+        "宿舍"
+      ],
+      [
+        "我把牵牛画轴放在西厅了。",
+        "我去哪里拿牵牛画轴？",
+        "西厅"
+      ],
+      [
+        "我把白鹤画轴放在过道了。",
+        "我去哪里拿白鹤画轴？",
+        "过道"
+      ],
+      [
+        "我把银杏茶罐放在东厢了。",
+        "我去哪里拿银杏茶罐？",
+        "东厢"
+      ],
+      [
+        "我把银杏画轴放在票房了。",
+        "我去哪里拿银杏画轴？",
+        "票房"
+      ],
+      [
+        "我把山雀书签放在东厢了。",
+        "我去哪里拿山雀书签？",
+        "东厢"
+      ],
+      [
+        "我把红梅台历放在书房了。",
+        "我去哪里拿红梅台历？",
+        "书房"
+      ],
+      [
+        "我把木棉手帕放在讲堂了。",
+        "我去哪里拿木棉手帕？",
+        "讲堂"
+      ],
+      [
+        "我把翠鸟相框放在白塔了。",
+        "我去哪里拿翠鸟相框？",
+        "白塔"
+      ],
+      [
+        "我把山雀画轴放在讲堂了。",
+        "我去哪里拿山雀画轴？",
+        "讲堂"
+      ],
+      [
+        "我把红梅书签放在走廊了。",
+        "我去哪里拿红梅书签？",
+        "走廊"
+      ],
+      [
+        "我把白鹤笔筒放在门厅了。",
+        "我去哪里拿白鹤笔筒？",
+        "门厅"
+      ],
+      [
+        "我把蝴蝶书签放在门厅了。",
+        "我去哪里拿蝴蝶书签？",
+        "门厅"
+      ],
+      [
+        "我把银杏纸袋放在西厅了。",
+        "我去哪里拿银杏纸袋？",
+        "西厅"
+      ],
+      [
+        "我把芦苇画轴放在东厢了。",
+        "我去哪里拿芦苇画轴？",
+        "东厢"
+      ],
+      [
+        "我把青藤纸袋放在走廊了。",
+        "我去哪里拿青藤纸袋？",
+        "走廊"
+      ],
+      [
+        "我把牵牛茶罐放在票房了。",
+        "我去哪里拿牵牛茶罐？",
+        "票房"
+      ],
+      [
+        "我把竹林茶罐放在西厅了。",
+        "我去哪里拿竹林茶罐？",
+        "西厅"
+      ],
+      [
+        "我把芦苇台历放在过道了。",
+        "我去哪里拿芦苇台历？",
+        "过道"
+      ],
+      [
+        "我把海棠手帕放在东厢了。",
+        "我去哪里拿海棠手帕？",
+        "东厢"
+      ],
+      [
+        "我把月季纹章放在宿舍了。",
+        "我去哪里拿月季纹章？",
+        "宿舍"
+      ],
+      [
+        "我把木棉茶罐放在大堂了。",
+        "我去哪里拿木棉茶罐？",
+        "大堂"
+      ],
+      [
+        "我把紫藤台历放在二楼了。",
+        "我去哪里拿紫藤台历？",
+        "二楼"
+      ],
+      [
+        "我把紫藤画轴放在中庭了。",
+        "我去哪里拿紫藤画轴？",
+        "中庭"
+      ],
+      [
+        "我把桃花相框放在一楼了。",
+        "我去哪里拿桃花相框？",
+        "一楼"
+      ],
+      [
+        "我把翠鸟纹章放在教室了。",
+        "我去哪里拿翠鸟纹章？",
+        "教室"
+      ],
+      [
+        "我把银杏台历放在走廊了。",
+        "我去哪里拿银杏台历？",
+        "走廊"
+      ],
+      [
+        "我把蝴蝶印章放在西厅了。",
+        "我去哪里拿蝴蝶印章？",
+        "西厅"
+      ],
+      [
+        "我把紫藤相框放在门厅了。",
+        "我去哪里拿紫藤相框？",
+        "门厅"
+      ],
+      [
+        "我把红梅相框放在教室了。",
+        "我去哪里拿红梅相框？",
+        "教室"
+      ],
+      [
+        "我把紫藤挂画放在宿舍了。",
+        "我去哪里拿紫藤挂画？",
+        "宿舍"
+      ],
+      [
+        "我把芦苇笔筒放在讲堂了。",
+        "我去哪里拿芦苇笔筒？",
+        "讲堂"
+      ],
+      [
+        "我把桃花扇面放在走廊了。",
+        "我去哪里拿桃花扇面？",
+        "走廊"
+      ],
+      [
+        "我把蝴蝶画轴放在门厅了。",
+        "我去哪里拿蝴蝶画轴？",
+        "门厅"
+      ],
+      [
+        "我把翠鸟手帕放在教室了。",
+        "我去哪里拿翠鸟手帕？",
+        "教室"
+      ],
+      [
+        "我把麦穗手帕放在书房了。",
+        "我去哪里拿麦穗手帕？",
+        "书房"
+      ],
+      [
+        "我把紫藤手帕放在过道了。",
+        "我去哪里拿紫藤手帕？",
+        "过道"
+      ],
+      [
+        "我把桃花纹章放在一楼了。",
+        "我去哪里拿桃花纹章？",
+        "一楼"
+      ],
+      [
+        "我把翠鸟画轴放在教室了。",
+        "我去哪里拿翠鸟画轴？",
+        "教室"
+      ],
+      [
+        "我把山雀笔筒放在宿舍了。",
+        "我去哪里拿山雀笔筒？",
+        "宿舍"
+      ],
+      [
+        "我把麦穗纸袋放在过道了。",
+        "我去哪里拿麦穗纸袋？",
+        "过道"
+      ],
+      [
+        "我把麦穗笔筒放在东厢了。",
+        "我去哪里拿麦穗笔筒？",
+        "东厢"
+      ],
+      [
+        "我把木棉纹章放在白塔了。",
+        "我去哪里拿木棉纹章？",
+        "白塔"
+      ],
+      [
+        "我把月季笔筒放在西厅了。",
+        "我去哪里拿月季笔筒？",
+        "西厅"
+      ],
+      [
+        "我把银杏扇面放在阁楼了。",
+        "我去哪里拿银杏扇面？",
+        "阁楼"
+      ],
+      [
+        "我把桃花印章放在走廊了。",
+        "我去哪里拿桃花印章？",
+        "走廊"
+      ],
+      [
+        "我把芦苇纹章放在宿舍了。",
+        "我去哪里拿芦苇纹章？",
+        "宿舍"
+      ],
+      [
+        "我把蝴蝶扇面放在东厢了。",
+        "我去哪里拿蝴蝶扇面？",
+        "东厢"
+      ],
+      [
+        "我把白鹤印章放在走廊了。",
+        "我去哪里拿白鹤印章？",
+        "走廊"
+      ],
+      [
+        "我把麦穗相框放在中庭了。",
+        "我去哪里拿麦穗相框？",
+        "中庭"
+      ],
+      [
+        "我把麦穗纹章放在过道了。",
+        "我去哪里拿麦穗纹章？",
+        "过道"
+      ],
+      [
+        "我把牵牛挂画放在过道了。",
+        "我去哪里拿牵牛挂画？",
+        "过道"
+      ],
+      [
+        "我把芦苇印章放在西厅了。",
+        "我去哪里拿芦苇印章？",
+        "西厅"
+      ],
+      [
+        "我把紫藤印章放在门厅了。",
+        "我去哪里拿紫藤印章？",
+        "门厅"
+      ],
+      [
+        "我把青藤相框放在走廊了。",
+        "我去哪里拿青藤相框？",
+        "走廊"
+      ],
+      [
+        "我把山雀相框放在白塔了。",
+        "我去哪里拿山雀相框？",
+        "白塔"
+      ],
+      [
+        "我把桃花画轴放在白塔了。",
+        "我去哪里拿桃花画轴？",
+        "白塔"
+      ],
+      [
+        "我把银杏笔筒放在东厢了。",
+        "我去哪里拿银杏笔筒？",
+        "东厢"
+      ],
+      [
+        "我把麦穗挂画放在一楼了。",
+        "我去哪里拿麦穗挂画？",
+        "一楼"
+      ],
+      [
+        "我把白鹤挂画放在讲堂了。",
+        "我去哪里拿白鹤挂画？",
+        "讲堂"
+      ],
+      [
+        "我把麦穗茶罐放在票房了。",
+        "我去哪里拿麦穗茶罐？",
+        "票房"
+      ],
+      [
+        "我把木棉扇面放在一楼了。",
+        "我去哪里拿木棉扇面？",
+        "一楼"
+      ],
+      [
+        "我把竹林挂画放在票房了。",
+        "我去哪里拿竹林挂画？",
+        "票房"
+      ],
+      [
+        "我把银杏印章放在大堂了。",
+        "我去哪里拿银杏印章？",
+        "大堂"
+      ],
+      [
+        "我把翠鸟挂画放在书房了。",
+        "我去哪里拿翠鸟挂画？",
+        "书房"
+      ],
+      [
+        "我把海棠画轴放在宿舍了。",
+        "我去哪里拿海棠画轴？",
+        "宿舍"
+      ],
+      [
+        "我把红梅纹章放在书房了。",
+        "我去哪里拿红梅纹章？",
+        "书房"
+      ],
+      [
+        "我把紫藤笔筒放在门厅了。",
+        "我去哪里拿紫藤笔筒？",
+        "门厅"
+      ]
+    ],
+    "absent_queries": [
+      "我去哪里拿银杏台灯？",
+      "我去哪里拿芦苇台灯？",
+      "我去哪里拿海棠台灯？",
+      "我去哪里拿竹林台灯？",
+      "我去哪里拿白鹤台灯？",
+      "我去哪里拿桃花台灯？",
+      "我去哪里拿翠鸟台灯？",
+      "我去哪里拿麦穗台灯？",
+      "我去哪里拿山雀台灯？",
+      "我去哪里拿红梅台灯？",
+      "我去哪里拿牵牛台灯？",
+      "我去哪里拿月季台灯？",
+      "我去哪里拿青藤台灯？",
+      "我去哪里拿木棉台灯？",
+      "我去哪里拿紫藤台灯？",
+      "我去哪里拿蝴蝶台灯？"
+    ],
+    "isolated": [
+      {
+        "index": 0,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0653788,
+          "ms": 4.977
+        },
+        "reply": {
+          "text": "走廊",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 240.181
+        },
+        "correct": true
+      },
+      {
+        "index": 1,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0654274,
+          "ms": 5.317
+        },
+        "reply": {
+          "text": "门厅",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 240.182
+        },
+        "correct": true
+      },
+      {
+        "index": 2,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0656711,
+          "ms": 6.528
+        },
+        "reply": {
+          "text": "书房",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.99256,
+          "active": true,
+          "ms": 244.396
+        },
+        "correct": true
+      },
+      {
+        "index": 3,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0653051,
+          "ms": 5.609
+        },
+        "reply": {
+          "text": "过道",
+          "prompt": 10,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.99989,
+          "active": true,
+          "ms": 251.03
+        },
+        "correct": true
+      },
+      {
+        "index": 4,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0656934,
+          "ms": 6.976
+        },
+        "reply": {
+          "text": "宿舍",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 240.436
+        },
+        "correct": true
+      },
+      {
+        "index": 5,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0653466,
+          "ms": 7.249
+        },
+        "reply": {
+          "text": "二楼",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.99961,
+          "active": true,
+          "ms": 233.897
+        },
+        "correct": true
+      },
+      {
+        "index": 6,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0655851,
+          "ms": 6.114
+        },
+        "reply": {
+          "text": "大堂",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 250.088
+        },
+        "correct": true
+      },
+      {
+        "index": 7,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0656688,
+          "ms": 5.738
+        },
+        "reply": {
+          "text": "讲堂",
+          "prompt": 12,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.99989,
+          "active": true,
+          "ms": 264.322
+        },
+        "correct": true
+      },
+      {
+        "index": 16,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0653346,
+          "ms": 6.813
+        },
+        "reply": {
+          "text": "大堂",
+          "prompt": 10,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 259.826
+        },
+        "correct": true
+      },
+      {
+        "index": 17,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0653867,
+          "ms": 4.817
+        },
+        "reply": {
+          "text": "白塔",
+          "prompt": 12,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.99989,
+          "active": true,
+          "ms": 245.689
+        },
+        "correct": true
+      },
+      {
+        "index": 18,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0653187,
+          "ms": 5.249
+        },
+        "reply": {
+          "text": "讲堂",
+          "prompt": 10,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.99989,
+          "active": true,
+          "ms": 232.825
+        },
+        "correct": true
+      },
+      {
+        "index": 19,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0653814,
+          "ms": 5.587
+        },
+        "reply": {
+          "text": "白塔",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 228.793
+        },
+        "correct": true
+      },
+      {
+        "index": 20,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0658514,
+          "ms": 5.879
+        },
+        "reply": {
+          "text": "大堂",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 226.021
+        },
+        "correct": true
+      },
+      {
+        "index": 21,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0657095,
+          "ms": 5.905
+        },
+        "reply": {
+          "text": "阁楼",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 230.117
+        },
+        "correct": true
+      },
+      {
+        "index": 22,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0658344,
+          "ms": 5.569
+        },
+        "reply": {
+          "text": "阁楼",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 231.793
+        },
+        "correct": true
+      },
+      {
+        "index": 23,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0656821,
+          "ms": 5.257
+        },
+        "reply": {
+          "text": "宿舍",
+          "prompt": 12,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 233.463
+        },
+        "correct": true
+      },
+      {
+        "index": 40,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0658298,
+          "ms": 5.423
+        },
+        "reply": {
+          "text": "西厅",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.99989,
+          "active": true,
+          "ms": 252.151
+        },
+        "correct": true
+      },
+      {
+        "index": 41,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0655356,
+          "ms": 5.362
+        },
+        "reply": {
+          "text": "讲堂",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 280.872
+        },
+        "correct": true
+      },
+      {
+        "index": 42,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0656826,
+          "ms": 5.918
+        },
+        "reply": {
+          "text": "票房",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.92111,
+          "active": true,
+          "ms": 265.848
+        },
+        "correct": true
+      },
+      {
+        "index": 43,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0652879,
+          "ms": 6.892
+        },
+        "reply": {
+          "text": "二楼",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 262.411
+        },
+        "correct": true
+      },
+      {
+        "index": 44,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0654816,
+          "ms": 7.036
+        },
+        "reply": {
+          "text": "票房",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 258.853
+        },
+        "correct": true
+      },
+      {
+        "index": 45,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.065407,
+          "ms": 6.333
+        },
+        "reply": {
+          "text": "票房",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 254.248
+        },
+        "correct": true
+      },
+      {
+        "index": 46,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0653067,
+          "ms": 5.369
+        },
+        "reply": {
+          "text": "走廊",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 239.678
+        },
+        "correct": true
+      },
+      {
+        "index": 47,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0657685,
+          "ms": 6.044
+        },
+        "reply": {
+          "text": "门厅",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 248.375
+        },
+        "correct": true
+      },
+      {
+        "index": 88,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0651779,
+          "ms": 5.64
+        },
+        "reply": {
+          "text": "白塔",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.99988,
+          "active": true,
+          "ms": 244.79
+        },
+        "correct": true
+      },
+      {
+        "index": 89,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0653772,
+          "ms": 5.377
+        },
+        "reply": {
+          "text": "西厅",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 277.504
+        },
+        "correct": true
+      },
+      {
+        "index": 90,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.065199,
+          "ms": 6.652
+        },
+        "reply": {
+          "text": "阁楼",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 314.865
+        },
+        "correct": true
+      },
+      {
+        "index": 91,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0654335,
+          "ms": 8.027
+        },
+        "reply": {
+          "text": "教室",
+          "prompt": 10,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.99989,
+          "active": true,
+          "ms": 271.773
+        },
+        "correct": true
+      },
+      {
+        "index": 92,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0653095,
+          "ms": 5.687
+        },
+        "reply": {
+          "text": "票房",
+          "prompt": 10,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.98663,
+          "active": true,
+          "ms": 257.042
+        },
+        "correct": true
+      },
+      {
+        "index": 93,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0655371,
+          "ms": 5.208
+        },
+        "reply": {
+          "text": "书房",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 237.079
+        },
+        "correct": true
+      },
+      {
+        "index": 94,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0653083,
+          "ms": 8.357
+        },
+        "reply": {
+          "text": "一楼",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 252.36
+        },
+        "correct": true
+      },
+      {
+        "index": 95,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0655037,
+          "ms": 6.821
+        },
+        "reply": {
+          "text": "东厢",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.99989,
+          "active": true,
+          "ms": 231.786
+        },
+        "correct": true
+      },
+      {
+        "index": 184,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0653461,
+          "ms": 6.493
+        },
+        "reply": {
+          "text": "票房",
+          "prompt": 12,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 234.637
+        },
+        "correct": true
+      },
+      {
+        "index": 185,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0655345,
+          "ms": 5.149
+        },
+        "reply": {
+          "text": "一楼",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 243.747
+        },
+        "correct": true
+      },
+      {
+        "index": 186,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0651026,
+          "ms": 4.756
+        },
+        "reply": {
+          "text": "票房",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 236.658
+        },
+        "correct": true
+      },
+      {
+        "index": 187,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0652933,
+          "ms": 5.62
+        },
+        "reply": {
+          "text": "大堂",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 252.717
+        },
+        "correct": true
+      },
+      {
+        "index": 188,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.065296,
+          "ms": 5.561
+        },
+        "reply": {
+          "text": "书房",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 272.041
+        },
+        "correct": true
+      },
+      {
+        "index": 189,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0657677,
+          "ms": 6.891
+        },
+        "reply": {
+          "text": "宿舍",
+          "prompt": 12,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.99989,
+          "active": true,
+          "ms": 238.879
+        },
+        "correct": true
+      },
+      {
+        "index": 190,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0655832,
+          "ms": 6.411
+        },
+        "reply": {
+          "text": "书房",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9999,
+          "active": true,
+          "ms": 304.298
+        },
+        "correct": true
+      },
+      {
+        "index": 191,
+        "write": {
+          "role": "write",
+          "confidence": 1.0,
+          "fields": [
+            "where"
+          ],
+          "update": 0.0654203,
+          "ms": 6.11
+        },
+        "reply": {
+          "text": "门厅",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.99989,
+          "active": true,
+          "ms": 245.211
+        },
+        "correct": true
+      }
+    ],
+    "writes": [
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0653788,
+        "ms": 6.996
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0647625,
+        "ms": 6.596
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0623881,
+        "ms": 5.54
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.06805,
+        "ms": 6.593
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0696422,
+        "ms": 4.89
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0629195,
+        "ms": 4.659
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0642712,
+        "ms": 6.372
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0627603,
+        "ms": 5.137
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0717949,
+        "ms": 7.387
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0703013,
+        "ms": 5.48
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0667749,
+        "ms": 5.151
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0662352,
+        "ms": 7.623
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0622908,
+        "ms": 5.799
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0718599,
+        "ms": 6.735
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.06663,
+        "ms": 5.414
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.059923,
+        "ms": 5.333
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0600265,
+        "ms": 6.38
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0678256,
+        "ms": 5.22
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0606768,
+        "ms": 4.969
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0701783,
+        "ms": 6.712
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0630614,
+        "ms": 5.393
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0648352,
+        "ms": 5.206
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0669768,
+        "ms": 5.84
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0702945,
+        "ms": 5.309
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0685642,
+        "ms": 5.485
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0628442,
+        "ms": 6.008
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0591073,
+        "ms": 4.765
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.065759,
+        "ms": 4.578
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0691023,
+        "ms": 5.384
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0664493,
+        "ms": 4.616
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0701446,
+        "ms": 4.742
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0680103,
+        "ms": 5.142
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0731634,
+        "ms": 5.315
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0681661,
+        "ms": 5.197
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0680436,
+        "ms": 4.664
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0646995,
+        "ms": 4.986
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0676516,
+        "ms": 5.085
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0645552,
+        "ms": 4.377
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0613585,
+        "ms": 4.641
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.068449,
+        "ms": 4.99
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0650019,
+        "ms": 4.442
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0680936,
+        "ms": 4.4
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0696923,
+        "ms": 5.885
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0642793,
+        "ms": 4.618
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0680388,
+        "ms": 4.413
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0693138,
+        "ms": 5.39
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.068179,
+        "ms": 4.822
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0719197,
+        "ms": 4.38
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0715129,
+        "ms": 5.811
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0625816,
+        "ms": 4.77
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0652786,
+        "ms": 6.193
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.068019,
+        "ms": 4.787
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0695589,
+        "ms": 4.353
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0657082,
+        "ms": 6.389
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0766191,
+        "ms": 5.083
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0693543,
+        "ms": 4.556
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.071174,
+        "ms": 6.155
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0709977,
+        "ms": 4.707
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0712658,
+        "ms": 4.255
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0746652,
+        "ms": 5.708
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0673989,
+        "ms": 4.644
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0716307,
+        "ms": 4.228
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0810766,
+        "ms": 4.134
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0686804,
+        "ms": 7.33
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0636826,
+        "ms": 4.896
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0700897,
+        "ms": 4.197
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0732078,
+        "ms": 5.623
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0686953,
+        "ms": 4.456
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0748663,
+        "ms": 4.382
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.072869,
+        "ms": 7.483
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0762299,
+        "ms": 4.994
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0675754,
+        "ms": 4.229
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0712409,
+        "ms": 5.711
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0739391,
+        "ms": 4.566
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0738074,
+        "ms": 4.383
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0656322,
+        "ms": 5.039
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0687464,
+        "ms": 5.619
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0710287,
+        "ms": 4.74
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0696662,
+        "ms": 5.27
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0695145,
+        "ms": 5.258
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0716112,
+        "ms": 4.396
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0725814,
+        "ms": 4.871
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0694395,
+        "ms": 4.688
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0654776,
+        "ms": 4.58
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0692194,
+        "ms": 4.667
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0695407,
+        "ms": 4.309
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0664289,
+        "ms": 5.693
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0747923,
+        "ms": 4.859
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0731104,
+        "ms": 4.588
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0793635,
+        "ms": 5.184
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0756788,
+        "ms": 5.081
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0717775,
+        "ms": 4.851
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.072502,
+        "ms": 4.708
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0660841,
+        "ms": 5.158
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0718086,
+        "ms": 5.801
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0803803,
+        "ms": 4.606
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0589657,
+        "ms": 25.975
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0774154,
+        "ms": 119.641
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.067177,
+        "ms": 8.276
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0765597,
+        "ms": 13.995
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0744105,
+        "ms": 23.434
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0799333,
+        "ms": 9.755
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0798338,
+        "ms": 12.323
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0724208,
+        "ms": 9.398
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.074834,
+        "ms": 10.291
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0720401,
+        "ms": 7.408
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0714262,
+        "ms": 7.843
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.075132,
+        "ms": 8.064
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0732643,
+        "ms": 9.876
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0739575,
+        "ms": 16.905
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.071371,
+        "ms": 13.168
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0683388,
+        "ms": 7.769
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.058828,
+        "ms": 8.351
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0696899,
+        "ms": 7.143
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0696029,
+        "ms": 5.709
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0638347,
+        "ms": 6.78
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0685417,
+        "ms": 4.918
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0714093,
+        "ms": 8.319
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0730928,
+        "ms": 6.779
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0724674,
+        "ms": 6.634
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0687294,
+        "ms": 7.826
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.076522,
+        "ms": 6.269
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0724352,
+        "ms": 6.861
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0702041,
+        "ms": 4.926
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0701569,
+        "ms": 5.832
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.075856,
+        "ms": 6.572
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0740003,
+        "ms": 5.616
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0712692,
+        "ms": 7.225
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0693736,
+        "ms": 7.827
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.068813,
+        "ms": 6.237
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0699023,
+        "ms": 5.666
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0778709,
+        "ms": 4.884
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0726148,
+        "ms": 6.512
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0662524,
+        "ms": 7.124
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0756769,
+        "ms": 4.939
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.070876,
+        "ms": 6.136
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0689427,
+        "ms": 5.189
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0673131,
+        "ms": 6.244
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0786965,
+        "ms": 6.107
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.069416,
+        "ms": 6.012
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.071171,
+        "ms": 5.815
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0800936,
+        "ms": 5.559
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0760449,
+        "ms": 5.126
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0721264,
+        "ms": 7.885
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0762328,
+        "ms": 7.015
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0694465,
+        "ms": 8.757
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0732758,
+        "ms": 6.518
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0739867,
+        "ms": 6.622
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0681927,
+        "ms": 8.059
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0711344,
+        "ms": 6.35
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0727339,
+        "ms": 8.0
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0729432,
+        "ms": 8.77
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0655492,
+        "ms": 8.508
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0719165,
+        "ms": 6.663
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0785614,
+        "ms": 8.186
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0739439,
+        "ms": 9.084
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0682947,
+        "ms": 10.235
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0642521,
+        "ms": 8.971
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0730915,
+        "ms": 8.719
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.08468,
+        "ms": 6.677
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0702555,
+        "ms": 7.716
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0695326,
+        "ms": 5.265
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0665427,
+        "ms": 5.013
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0680273,
+        "ms": 6.611
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0668183,
+        "ms": 4.837
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0760955,
+        "ms": 4.734
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0688018,
+        "ms": 6.516
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0736026,
+        "ms": 5.33
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0770235,
+        "ms": 5.069
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0707169,
+        "ms": 7.493
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.06639,
+        "ms": 5.743
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0690889,
+        "ms": 5.613
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0739706,
+        "ms": 6.923
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0770603,
+        "ms": 4.885
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0707392,
+        "ms": 6.216
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0815428,
+        "ms": 6.158
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0716729,
+        "ms": 4.92
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0650214,
+        "ms": 6.192
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0722027,
+        "ms": 6.209
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0712927,
+        "ms": 5.253
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0733078,
+        "ms": 5.447
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0697632,
+        "ms": 5.734
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0763154,
+        "ms": 5.416
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0728958,
+        "ms": 4.906
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0738563,
+        "ms": 5.903
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0756291,
+        "ms": 5.433
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0795523,
+        "ms": 5.243
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0696307,
+        "ms": 6.203
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.073699,
+        "ms": 7.361
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0786907,
+        "ms": 6.421
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0729405,
+        "ms": 7.088
+      },
+      {
+        "role": "write",
+        "confidence": 1.0,
+        "fields": [
+          "where"
+        ],
+        "update": 0.0676265,
+        "ms": 5.095
+      }
+    ],
+    "levels": [
+      {
+        "n": 8,
+        "written": 8,
+        "drift": 0.17698673903942108,
+        "first": {
+          "correct": 8,
+          "active": 8,
+          "isolated_correct": 8,
+          "retained": 8,
+          "rows": [
+            {
+              "index": 0,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "走廊",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.91788,
+                "active": true,
+                "ms": 252.594
+              }
+            },
+            {
+              "index": 1,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "门厅",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.99008,
+                "active": true,
+                "ms": 230.135
+              }
+            },
+            {
+              "index": 2,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "书房",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.99095,
+                "active": true,
+                "ms": 244.01
+              }
+            },
+            {
+              "index": 3,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "过道",
+                "prompt": 10,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.98567,
+                "active": true,
+                "ms": 231.054
+              }
+            },
+            {
+              "index": 4,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "宿舍",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.98581,
+                "active": true,
+                "ms": 239.481
+              }
+            },
+            {
+              "index": 5,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "二楼",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.95248,
+                "active": true,
+                "ms": 241.027
+              }
+            },
+            {
+              "index": 6,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "大堂",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 1.04448,
+                "active": true,
+                "ms": 248.051
+              }
+            },
+            {
+              "index": 7,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "讲堂",
+                "prompt": 12,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.99989,
+                "active": true,
+                "ms": 270.43
+              }
+            }
+          ]
+        },
+        "recent": null,
+        "absent": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "absent_active": 2
+      },
+      {
+        "n": 24,
+        "written": 24,
+        "drift": 0.27693262696266174,
+        "first": {
+          "correct": 8,
+          "active": 8,
+          "isolated_correct": 8,
+          "retained": 8,
+          "rows": [
+            {
+              "index": 0,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "走廊",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.77977,
+                "active": true,
+                "ms": 273.989
+              }
+            },
+            {
+              "index": 1,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "门厅",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.66378,
+                "active": true,
+                "ms": 247.352
+              }
+            },
+            {
+              "index": 2,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "书房",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.84347,
+                "active": true,
+                "ms": 229.709
+              }
+            },
+            {
+              "index": 3,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "过道",
+                "prompt": 10,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.80977,
+                "active": true,
+                "ms": 219.883
+              }
+            },
+            {
+              "index": 4,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "宿舍",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 1.00886,
+                "active": true,
+                "ms": 239.906
+              }
+            },
+            {
+              "index": 5,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "二楼",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.9053,
+                "active": true,
+                "ms": 232.285
+              }
+            },
+            {
+              "index": 6,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "大堂",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.97247,
+                "active": true,
+                "ms": 232.808
+              }
+            },
+            {
+              "index": 7,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "讲堂",
+                "prompt": 12,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.96473,
+                "active": true,
+                "ms": 230.635
+              }
+            }
+          ]
+        },
+        "recent": {
+          "correct": 8,
+          "active": 8,
+          "isolated_correct": 8,
+          "retained": 8,
+          "rows": [
+            {
+              "index": 16,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "大堂",
+                "prompt": 10,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 1.01611,
+                "active": true,
+                "ms": 236.629
+              }
+            },
+            {
+              "index": 17,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "白塔",
+                "prompt": 12,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.85393,
+                "active": true,
+                "ms": 262.997
+              }
+            },
+            {
+              "index": 18,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "讲堂",
+                "prompt": 10,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 1.00255,
+                "active": true,
+                "ms": 237.303
+              }
+            },
+            {
+              "index": 19,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "白塔",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.96884,
+                "active": true,
+                "ms": 240.042
+              }
+            },
+            {
+              "index": 20,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "大堂",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 1.0366,
+                "active": true,
+                "ms": 246.627
+              }
+            },
+            {
+              "index": 21,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "阁楼",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.9622,
+                "active": true,
+                "ms": 238.55
+              }
+            },
+            {
+              "index": 22,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "阁楼",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 1.01342,
+                "active": true,
+                "ms": 241.51
+              }
+            },
+            {
+              "index": 23,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "宿舍",
+                "prompt": 12,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.99992,
+                "active": true,
+                "ms": 239.487
+              }
+            }
+          ]
+        },
+        "absent": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          false
+        ],
+        "absent_active": 10
+      },
+      {
+        "n": 48,
+        "written": 48,
+        "drift": 0.3343772292137146,
+        "first": {
+          "correct": 6,
+          "active": 8,
+          "isolated_correct": 8,
+          "retained": 6,
+          "rows": [
+            {
+              "index": 0,
+              "correct": false,
+              "isolated_correct": true,
+              "reply": {
+                "text": "走并积极",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.77491,
+                "active": true,
+                "ms": 243.043
+              }
+            },
+            {
+              "index": 1,
+              "correct": false,
+              "isolated_correct": true,
+              "reply": {
+                "text": "门厢",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.49149,
+                "active": true,
+                "ms": 242.875
+              }
+            },
+            {
+              "index": 2,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "书房",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.75287,
+                "active": true,
+                "ms": 293.917
+              }
+            },
+            {
+              "index": 3,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "过道",
+                "prompt": 10,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.63928,
+                "active": true,
+                "ms": 276.712
+              }
+            },
+            {
+              "index": 4,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "宿舍",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.8142,
+                "active": true,
+                "ms": 239.657
+              }
+            },
+            {
+              "index": 5,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "二楼",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.75783,
+                "active": true,
+                "ms": 248.581
+              }
+            },
+            {
+              "index": 6,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "大堂",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.90085,
+                "active": true,
+                "ms": 245.984
+              }
+            },
+            {
+              "index": 7,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "讲堂",
+                "prompt": 12,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.79836,
+                "active": true,
+                "ms": 236.601
+              }
+            }
+          ]
+        },
+        "recent": {
+          "correct": 8,
+          "active": 8,
+          "isolated_correct": 8,
+          "retained": 8,
+          "rows": [
+            {
+              "index": 40,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "西厅",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.82933,
+                "active": true,
+                "ms": 235.273
+              }
+            },
+            {
+              "index": 41,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "讲堂",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 1.0106,
+                "active": true,
+                "ms": 230.892
+              }
+            },
+            {
+              "index": 42,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "票房",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.91122,
+                "active": true,
+                "ms": 230.547
+              }
+            },
+            {
+              "index": 43,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "二楼",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.91697,
+                "active": true,
+                "ms": 227.872
+              }
+            },
+            {
+              "index": 44,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "票房",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.96431,
+                "active": true,
+                "ms": 263.341
+              }
+            },
+            {
+              "index": 45,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "票房",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 1.03685,
+                "active": true,
+                "ms": 230.649
+              }
+            },
+            {
+              "index": 46,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "走廊",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.96438,
+                "active": true,
+                "ms": 231.459
+              }
+            },
+            {
+              "index": 47,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "门厅",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.99994,
+                "active": true,
+                "ms": 231.444
+              }
+            }
+          ]
+        },
+        "absent": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "absent_active": 13
+      },
+      {
+        "n": 96,
+        "written": 96,
+        "drift": 0.3702363073825836,
+        "first": {
+          "correct": 1,
+          "active": 8,
+          "isolated_correct": 8,
+          "retained": 1,
+          "rows": [
+            {
+              "index": 0,
+              "correct": false,
+              "isolated_correct": true,
+              "reply": {
+                "text": "",
+                "prompt": 11,
+                "generated": 0,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.55558,
+                "active": true,
+                "ms": 117.539
+              }
+            },
+            {
+              "index": 1,
+              "correct": false,
+              "isolated_correct": true,
+              "reply": {
+                "text": "教楼",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.4832,
+                "active": true,
+                "ms": 231.298
+              }
+            },
+            {
+              "index": 2,
+              "correct": false,
+              "isolated_correct": true,
+              "reply": {
+                "text": "宿厢",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.66854,
+                "active": true,
+                "ms": 230.825
+              }
+            },
+            {
+              "index": 3,
+              "correct": false,
+              "isolated_correct": true,
+              "reply": {
+                "text": "教是什么吗",
+                "prompt": 10,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.62359,
+                "active": true,
+                "ms": 229.353
+              }
+            },
+            {
+              "index": 4,
+              "correct": false,
+              "isolated_correct": true,
+              "reply": {
+                "text": "教堂",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.75598,
+                "active": true,
+                "ms": 240.879
+              }
+            },
+            {
+              "index": 5,
+              "correct": false,
+              "isolated_correct": true,
+              "reply": {
+                "text": "",
+                "prompt": 11,
+                "generated": 0,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.6751,
+                "active": true,
+                "ms": 128.829
+              }
+            },
+            {
+              "index": 6,
+              "correct": false,
+              "isolated_correct": true,
+              "reply": {
+                "text": "一堂",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.72193,
+                "active": true,
+                "ms": 265.961
+              }
+            },
+            {
+              "index": 7,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "讲堂",
+                "prompt": 12,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.65209,
+                "active": true,
+                "ms": 236.313
+              }
+            }
+          ]
+        },
+        "recent": {
+          "correct": 8,
+          "active": 8,
+          "isolated_correct": 8,
+          "retained": 8,
+          "rows": [
+            {
+              "index": 88,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "白塔",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.95839,
+                "active": true,
+                "ms": 254.327
+              }
+            },
+            {
+              "index": 89,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "西厅",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.91487,
+                "active": true,
+                "ms": 242.032
+              }
+            },
+            {
+              "index": 90,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "阁楼",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.94324,
+                "active": true,
+                "ms": 237.861
+              }
+            },
+            {
+              "index": 91,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "教室",
+                "prompt": 10,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.96373,
+                "active": true,
+                "ms": 245.058
+              }
+            },
+            {
+              "index": 92,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "票房",
+                "prompt": 10,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.9772,
+                "active": true,
+                "ms": 282.415
+              }
+            },
+            {
+              "index": 93,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "书房",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.95935,
+                "active": true,
+                "ms": 241.459
+              }
+            },
+            {
+              "index": 94,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "一楼",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.93894,
+                "active": true,
+                "ms": 259.585
+              }
+            },
+            {
+              "index": 95,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "东厢",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.99993,
+                "active": true,
+                "ms": 701.877
+              }
+            }
+          ]
+        },
+        "absent": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "absent_active": 13
+      },
+      {
+        "n": 192,
+        "written": 192,
+        "drift": 0.3916475474834442,
+        "first": {
+          "correct": 0,
+          "active": 8,
+          "isolated_correct": 8,
+          "retained": 0,
+          "rows": [
+            {
+              "index": 0,
+              "correct": false,
+              "isolated_correct": true,
+              "reply": {
+                "text": "",
+                "prompt": 11,
+                "generated": 0,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.55591,
+                "active": true,
+                "ms": 174.205
+              }
+            },
+            {
+              "index": 1,
+              "correct": false,
+              "isolated_correct": true,
+              "reply": {
+                "text": "厢",
+                "prompt": 11,
+                "generated": 1,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.40868,
+                "active": true,
+                "ms": 222.386
+              }
+            },
+            {
+              "index": 2,
+              "correct": false,
+              "isolated_correct": true,
+              "reply": {
+                "text": "",
+                "prompt": 11,
+                "generated": 0,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.58039,
+                "active": true,
+                "ms": 212.405
+              }
+            },
+            {
+              "index": 3,
+              "correct": false,
+              "isolated_correct": true,
+              "reply": {
+                "text": "白楼",
+                "prompt": 10,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.48911,
+                "active": true,
+                "ms": 277.17
+              }
+            },
+            {
+              "index": 4,
+              "correct": false,
+              "isolated_correct": true,
+              "reply": {
+                "text": "书inj",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.67377,
+                "active": true,
+                "ms": 255.929
+              }
+            },
+            {
+              "index": 5,
+              "correct": false,
+              "isolated_correct": true,
+              "reply": {
+                "text": "厢房",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.44954,
+                "active": true,
+                "ms": 268.122
+              }
+            },
+            {
+              "index": 6,
+              "correct": false,
+              "isolated_correct": true,
+              "reply": {
+                "text": "厅楼房",
+                "prompt": 11,
+                "generated": 3,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.37871,
+                "active": true,
+                "ms": 335.086
+              }
+            },
+            {
+              "index": 7,
+              "correct": false,
+              "isolated_correct": true,
+              "reply": {
+                "text": "门",
+                "prompt": 12,
+                "generated": 1,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.53001,
+                "active": true,
+                "ms": 207.684
+              }
+            }
+          ]
+        },
+        "recent": {
+          "correct": 8,
+          "active": 8,
+          "isolated_correct": 8,
+          "retained": 8,
+          "rows": [
+            {
+              "index": 184,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "票房",
+                "prompt": 12,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.91207,
+                "active": true,
+                "ms": 306.426
+              }
+            },
+            {
+              "index": 185,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "一楼",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.95681,
+                "active": true,
+                "ms": 252.222
+              }
+            },
+            {
+              "index": 186,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "票房",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.97009,
+                "active": true,
+                "ms": 231.587
+              }
+            },
+            {
+              "index": 187,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "大堂",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.93842,
+                "active": true,
+                "ms": 223.832
+              }
+            },
+            {
+              "index": 188,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "书房",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.98188,
+                "active": true,
+                "ms": 220.669
+              }
+            },
+            {
+              "index": 189,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "宿舍",
+                "prompt": 12,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.94912,
+                "active": true,
+                "ms": 224.037
+              }
+            },
+            {
+              "index": 190,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "书房",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.93554,
+                "active": true,
+                "ms": 372.074
+              }
+            },
+            {
+              "index": 191,
+              "correct": true,
+              "isolated_correct": true,
+              "reply": {
+                "text": "门厅",
+                "prompt": 11,
+                "generated": 2,
+                "stop": "stop_token",
+                "field": "where",
+                "role": 1.0,
+                "signal": 0.99995,
+                "active": true,
+                "ms": 352.566
+              }
+            }
+          ]
+        },
+        "absent": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "absent_active": 14
+      }
+    ]
+  },
+  "threads": 2,
+  "peak_rss_bytes": 3126579200
+}

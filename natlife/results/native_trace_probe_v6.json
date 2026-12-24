@@ -1,0 +1,7861 @@
+{
+  "weights": {
+    "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+    "studio192": "621cdd055d90c459f1b91bc9fc4ae8394fc48ababe049512faaa07828c73b51a",
+    "trace": "81586d185703a8050e9d1d795c4ca045e4420581f74bf00ef3af4eb5be9bd593",
+    "tokenizer": "5c905a185ada9bf686926cb34845af966015ca1c63b4d7e2dce5af743f156bcf"
+  },
+  "scores": {
+    "related": {
+      "pairs": 36,
+      "queries": 72,
+      "correct": 72,
+      "both": 36,
+      "changed": 36,
+      "active": 72,
+      "written": 72,
+      "train_events": 0,
+      "train_queries": 36,
+      "exact_unstripped": 72
+    },
+    "new": {
+      "pairs": 36,
+      "queries": 72,
+      "correct": 57,
+      "both": 28,
+      "changed": 30,
+      "active": 60,
+      "written": 72,
+      "train_events": 0,
+      "train_queries": 0,
+      "exact_unstripped": 57
+    },
+    "spoken": {
+      "pairs": 36,
+      "queries": 72,
+      "correct": 35,
+      "both": 14,
+      "changed": 24,
+      "active": 52,
+      "written": 70,
+      "train_events": 0,
+      "train_queries": 0,
+      "exact_unstripped": 35
+    }
+  },
+  "reset_verified": true,
+  "threshold": 0.32,
+  "gain": 2.25,
+  "baseline": {
+    "file": "native_studio192_624932_36_x1.json",
+    "sha256": "38b53f46bc9900e964831b350266a7006cc9bbe1b1cda67f3308d6b9007b1b2b",
+    "scores": {
+      "related": {
+        "pairs": 36,
+        "queries": 72,
+        "explicit": 72,
+        "written": 9,
+        "blank": 2,
+        "written_both": 0,
+        "explicit_both": 36,
+        "changed": 20,
+        "margin_positive": 50,
+        "margin_both": 14,
+        "aligned_change": 36,
+        "wrong_direction": 0,
+        "different_from_blank": 47,
+        "nonzero_writes": 72
+      },
+      "new": {
+        "pairs": 36,
+        "queries": 72,
+        "explicit": 49,
+        "written": 0,
+        "blank": 0,
+        "written_both": 0,
+        "explicit_both": 20,
+        "changed": 10,
+        "margin_positive": 37,
+        "margin_both": 1,
+        "aligned_change": 31,
+        "wrong_direction": 5,
+        "different_from_blank": 43,
+        "nonzero_writes": 72
+      }
+    }
+  },
+  "source": {
+    "native_trace.py": "05fcc0754148804e1e545c4b85c5743ace1d582c15f5e897624605e44be7a660",
+    "native_trace_fit.py": "56c7f308e0420068a637362b9cdb175d6584573d93699ad3f853ce10988eb42e",
+    "native_trace_runtime.py": "2592a246170bc46b62fd556c7db13fa66c2f48c42cc18f7c16ac88d1ff9ed424",
+    "native_trace_probe.py": "46e8a22205c02602977e149c48dd5cb1cbc760bd8c3087ae16a3424b7a0fdddd",
+    "spoken_holdout.py": "3a36eb934f752dcfbcec2f522c59393aa80539f38fee7b766a8e29e6a3f6fb12",
+    "native_phase.py": "8965d019f1e60204bb5213ccd00d0adb5cffbca14f149815d1e63c8c7570b784",
+    "native_phase_fit.py": "d0f0c63176813e323bc7e621e95fad53787bbadd52e102d27f592bd89a6f5d88",
+    "native_phase_data.py": "e60f31d7c81250a248499fd3854efbdea301cfcc4f6bbdc4bd42a60667e486b4"
+  },
+  "cold": {
+    "sha256": "c953fd465666b91ed5d4e200b52cc92ced1edebda15714c7a9cfc728eb5414ae",
+    "correct": 8,
+    "rows": [
+      {
+        "question": "上哪儿找颜料盘？",
+        "target": "东楼",
+        "reply": {
+          "text": "东楼",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.93823,
+          "active": true,
+          "ms": 620.092
+        }
+      },
+      {
+        "question": "我得去哪里拿温度计？",
+        "target": "露台",
+        "reply": {
+          "text": "露台",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.9318,
+          "active": true,
+          "ms": 372.644
+        }
+      },
+      {
+        "question": "上哪儿找收音机？",
+        "target": "井边",
+        "reply": {
+          "text": "井边",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.99403,
+          "active": true,
+          "ms": 308.936
+        }
+      },
+      {
+        "question": "我得去哪里拿羽毛球？",
+        "target": "港湾",
+        "reply": {
+          "text": "港湾",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 1.00577,
+          "active": true,
+          "ms": 851.98
+        }
+      },
+      {
+        "question": "上哪儿找螺丝刀？",
+        "target": "西翼",
+        "reply": {
+          "text": "西翼",
+          "prompt": 11,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.95258,
+          "active": true,
+          "ms": 634.897
+        }
+      },
+      {
+        "question": "我得去哪里拿雨伞？",
+        "target": "田径场",
+        "reply": {
+          "text": "田径场",
+          "prompt": 11,
+          "generated": 3,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 0.92116,
+          "active": true,
+          "ms": 522.398
+        }
+      },
+      {
+        "question": "上哪儿找圆规？",
+        "target": "村口",
+        "reply": {
+          "text": "村口",
+          "prompt": 10,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 1.01801,
+          "active": true,
+          "ms": 316.153
+        }
+      },
+      {
+        "question": "我得去哪里拿保鲜盒？",
+        "target": "饭堂",
+        "reply": {
+          "text": "饭堂",
+          "prompt": 12,
+          "generated": 2,
+          "stop": "stop_token",
+          "field": "where",
+          "role": 1.0,
+          "signal": 1.0,
+          "active": true,
+          "ms": 338.713
+        }
+      }
+    ]
+  },
+  "negative_writes": {
+    "count": 54,
+    "accepted": 1,
+    "errors": [
+      "练习断句用的是“阿蓉替我签收了那袋猫粮”。"
+    ]
+  },
+  "resources": {
+    "threads": 2,
+    "writing": {
+      "median_ms": 6.5535,
+      "p95_ms": 11.016
+    },
+    "generation": {
+      "median_ms": 262.471,
+      "p95_ms": 494.73
+    },
+    "peak_rss_bytes": 3177357312
+  },
+  "ablations": {
+    "scores": {
+      "removed": {
+        "queries": 24,
+        "correct": 1,
+        "both": 0,
+        "changed": 0,
+        "active": 0
+      },
+      "original_W1": {
+        "queries": 24,
+        "correct": 1,
+        "both": 0,
+        "changed": 0,
+        "active": 0
+      },
+      "no_extra_read": {
+        "queries": 24,
+        "correct": 1,
+        "both": 0,
+        "changed": 0,
+        "active": 0
+      },
+      "trained": {
+        "pairs": 12,
+        "queries": 24,
+        "correct": 22,
+        "both": 11,
+        "changed": 11,
+        "active": 22,
+        "written": 24,
+        "train_events": 0,
+        "train_queries": 6,
+        "exact_unstripped": 22
+      }
+    },
+    "examples": [
+      {
+        "condition": "removed",
+        "replies": [
+          [
+            "大厅",
+            "大厅"
+          ],
+          [
+            "高兴",
+            "高兴"
+          ],
+          [
+            "小程",
+            "小程"
+          ],
+          [
+            "小程",
+            "小程"
+          ],
+          [
+            "鱼",
+            "鱼"
+          ],
+          [
+            "看球",
+            "看球"
+          ],
+          [
+            "大厅",
+            "大厅"
+          ],
+          [
+            "高兴",
+            "高兴"
+          ],
+          [
+            "小黎",
+            "小黎"
+          ],
+          [
+            "小程",
+            "小程"
+          ],
+          [
+            "还记得，是苹果，是香蕉。",
+            "还记得，是苹果，是香蕉。"
+          ],
+          [
+            "烘焙",
+            "烘焙"
+          ]
+        ]
+      },
+      {
+        "condition": "original_W1",
+        "replies": [
+          [
+            "大厅",
+            "大厅"
+          ],
+          [
+            "高兴",
+            "高兴"
+          ],
+          [
+            "小程",
+            "小程"
+          ],
+          [
+            "小程",
+            "小程"
+          ],
+          [
+            "鱼",
+            "鱼"
+          ],
+          [
+            "看球",
+            "看球"
+          ],
+          [
+            "大厅",
+            "大厅"
+          ],
+          [
+            "高兴",
+            "高兴"
+          ],
+          [
+            "小黎",
+            "小黎"
+          ],
+          [
+            "小程",
+            "小程"
+          ],
+          [
+            "还记得，是苹果，是香蕉。",
+            "还记得，是苹果，是香蕉。"
+          ],
+          [
+            "烘焙",
+            "烘焙"
+          ]
+        ]
+      },
+      {
+        "condition": "no_extra_read",
+        "replies": [
+          [
+            "大厅",
+            "大厅"
+          ],
+          [
+            "高兴",
+            "高兴"
+          ],
+          [
+            "小程",
+            "小程"
+          ],
+          [
+            "小程",
+            "小程"
+          ],
+          [
+            "鱼",
+            "鱼"
+          ],
+          [
+            "看球",
+            "看球"
+          ],
+          [
+            "大厅",
+            "大厅"
+          ],
+          [
+            "高兴",
+            "高兴"
+          ],
+          [
+            "小黎",
+            "小黎"
+          ],
+          [
+            "小程",
+            "小程"
+          ],
+          [
+            "还记得，是苹果，是香蕉。",
+            "还记得，是苹果，是香蕉。"
+          ],
+          [
+            "烘焙",
+            "烘焙"
+          ]
+        ]
+      }
+    ],
+    "subset": "First six pairs per historical stratum."
+  },
+  "histories": {
+    "0": {
+      "scores": {
+        "pairs": 8,
+        "queries": 16,
+        "correct": 16,
+        "both": 8,
+        "changed": 8,
+        "active": 16,
+        "written": 16,
+        "train_events": 0,
+        "train_queries": 0,
+        "exact_unstripped": 16
+      },
+      "rows": [
+        {
+          "question": "上哪儿找颜料盘？",
+          "targets": [
+            "东楼",
+            "北站"
+          ],
+          "category": "correction",
+          "old": "我把颜料盘放在旧货市场。",
+          "events": [
+            "颜料盘现在在东楼。",
+            "颜料盘现在在北站。"
+          ],
+          "replies": [
+            {
+              "text": "东楼",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 1.0,
+              "active": true,
+              "ms": 257.106
+            },
+            {
+              "text": "北站",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 1.0,
+              "active": true,
+              "ms": 226.646
+            }
+          ],
+          "writes": [
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0793616,
+              "ms": 8.174
+            },
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0802083,
+              "ms": 4.767
+            }
+          ],
+          "absent": [
+            false,
+            false
+          ],
+          "unrelated": [
+            false,
+            false
+          ],
+          "event_overlap": 0,
+          "question_overlap": 0
+        },
+        {
+          "question": "我得去哪里拿温度计？",
+          "targets": [
+            "露台",
+            "温室"
+          ],
+          "category": "correction",
+          "old": "我把温度计放在旧货市场。",
+          "events": [
+            "温度计现在在露台。",
+            "温度计现在在温室。"
+          ],
+          "replies": [
+            {
+              "text": "露台",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 1.0,
+              "active": true,
+              "ms": 241.801
+            },
+            {
+              "text": "温室",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 1.0,
+              "active": true,
+              "ms": 234.612
+            }
+          ],
+          "writes": [
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0822061,
+              "ms": 4.527
+            },
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0814531,
+              "ms": 4.504
+            }
+          ],
+          "absent": [
+            false,
+            false
+          ],
+          "unrelated": [
+            false,
+            false
+          ],
+          "event_overlap": 0,
+          "question_overlap": 0
+        },
+        {
+          "question": "上哪儿找收音机？",
+          "targets": [
+            "井边",
+            "闸口"
+          ],
+          "category": "correction",
+          "old": "我把收音机放在旧货市场。",
+          "events": [
+            "收音机现在在井边。",
+            "收音机现在在闸口。"
+          ],
+          "replies": [
+            {
+              "text": "井边",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 1.0,
+              "active": true,
+              "ms": 238.88
+            },
+            {
+              "text": "闸口",
+              "prompt": 11,
+              "generated": 3,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 1.0,
+              "active": true,
+              "ms": 295.719
+            }
+          ],
+          "writes": [
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0813408,
+              "ms": 4.593
+            },
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0879537,
+              "ms": 5.864
+            }
+          ],
+          "absent": [
+            false,
+            false
+          ],
+          "unrelated": [
+            false,
+            false
+          ],
+          "event_overlap": 0,
+          "question_overlap": 0
+        },
+        {
+          "question": "我得去哪里拿羽毛球？",
+          "targets": [
+            "港湾",
+            "门房"
+          ],
+          "category": "correction",
+          "old": "我把羽毛球放在旧货市场。",
+          "events": [
+            "羽毛球现在在港湾。",
+            "羽毛球现在在门房。"
+          ],
+          "replies": [
+            {
+              "text": "港湾",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 1.0,
+              "active": true,
+              "ms": 292.88
+            },
+            {
+              "text": "门房",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 1.0,
+              "active": true,
+              "ms": 236.157
+            }
+          ],
+          "writes": [
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0811466,
+              "ms": 4.954
+            },
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0813322,
+              "ms": 4.642
+            }
+          ],
+          "absent": [
+            false,
+            false
+          ],
+          "unrelated": [
+            false,
+            false
+          ],
+          "event_overlap": 0,
+          "question_overlap": 0
+        },
+        {
+          "question": "上哪儿找螺丝刀？",
+          "targets": [
+            "西翼",
+            "荷塘"
+          ],
+          "category": "correction",
+          "old": "我把螺丝刀放在旧货市场。",
+          "events": [
+            "螺丝刀现在在西翼。",
+            "螺丝刀现在在荷塘。"
+          ],
+          "replies": [
+            {
+              "text": "西翼",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 1.0,
+              "active": true,
+              "ms": 255.609
+            },
+            {
+              "text": "荷塘",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 1.0,
+              "active": true,
+              "ms": 234.039
+            }
+          ],
+          "writes": [
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0818493,
+              "ms": 5.749
+            },
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.080365,
+              "ms": 9.275
+            }
+          ],
+          "absent": [
+            false,
+            false
+          ],
+          "unrelated": [
+            false,
+            false
+          ],
+          "event_overlap": 0,
+          "question_overlap": 0
+        },
+        {
+          "question": "我得去哪里拿雨伞？",
+          "targets": [
+            "田径场",
+            "南院"
+          ],
+          "category": "correction",
+          "old": "我把雨伞放在旧货市场。",
+          "events": [
+            "雨伞现在在田径场。",
+            "雨伞现在在南院。"
+          ],
+          "replies": [
+            {
+              "text": "田径场",
+              "prompt": 11,
+              "generated": 3,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 1.0,
+              "active": true,
+              "ms": 329.611
+            },
+            {
+              "text": "南院",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 1.0,
+              "active": true,
+              "ms": 246.266
+            }
+          ],
+          "writes": [
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0857177,
+              "ms": 6.677
+            },
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0812684,
+              "ms": 4.955
+            }
+          ],
+          "absent": [
+            false,
+            false
+          ],
+          "unrelated": [
+            false,
+            false
+          ],
+          "event_overlap": 0,
+          "question_overlap": 0
+        },
+        {
+          "question": "上哪儿找圆规？",
+          "targets": [
+            "村口",
+            "画室"
+          ],
+          "category": "correction",
+          "old": "我把圆规放在旧货市场。",
+          "events": [
+            "圆规现在在村口。",
+            "圆规现在在画室。"
+          ],
+          "replies": [
+            {
+              "text": "村口",
+              "prompt": 10,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 1.0,
+              "active": true,
+              "ms": 243.622
+            },
+            {
+              "text": "画室",
+              "prompt": 10,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 1.0,
+              "active": true,
+              "ms": 244.372
+            }
+          ],
+          "writes": [
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0820452,
+              "ms": 6.761
+            },
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0824267,
+              "ms": 5.659
+            }
+          ],
+          "absent": [
+            false,
+            false
+          ],
+          "unrelated": [
+            false,
+            false
+          ],
+          "event_overlap": 0,
+          "question_overlap": 0
+        },
+        {
+          "question": "我得去哪里拿保鲜盒？",
+          "targets": [
+            "饭堂",
+            "花房"
+          ],
+          "category": "correction",
+          "old": "我把保鲜盒放在旧货市场。",
+          "events": [
+            "保鲜盒现在在饭堂。",
+            "保鲜盒现在在花房。"
+          ],
+          "replies": [
+            {
+              "text": "饭堂",
+              "prompt": 12,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 1.0,
+              "active": true,
+              "ms": 263.314
+            },
+            {
+              "text": "花房",
+              "prompt": 12,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 1.0,
+              "active": true,
+              "ms": 265.8
+            }
+          ],
+          "writes": [
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0806229,
+              "ms": 4.626
+            },
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0817899,
+              "ms": 5.032
+            }
+          ],
+          "absent": [
+            false,
+            false
+          ],
+          "unrelated": [
+            false,
+            false
+          ],
+          "event_overlap": 0,
+          "question_overlap": 0
+        }
+      ],
+      "absent_activated": 0,
+      "unrelated_activated": 0
+    },
+    "16": {
+      "scores": {
+        "pairs": 8,
+        "queries": 16,
+        "correct": 16,
+        "both": 8,
+        "changed": 8,
+        "active": 16,
+        "written": 16,
+        "train_events": 0,
+        "train_queries": 0,
+        "exact_unstripped": 16
+      },
+      "rows": [
+        {
+          "question": "上哪儿找颜料盘？",
+          "targets": [
+            "东楼",
+            "北站"
+          ],
+          "category": "correction",
+          "old": "我把颜料盘放在旧货市场。",
+          "events": [
+            "颜料盘现在在东楼。",
+            "颜料盘现在在北站。"
+          ],
+          "replies": [
+            {
+              "text": "东楼",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.61843,
+              "active": true,
+              "ms": 245.183
+            },
+            {
+              "text": "北站",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.61843,
+              "active": true,
+              "ms": 226.322
+            }
+          ],
+          "writes": [
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0793616,
+              "ms": 5.339
+            },
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0802083,
+              "ms": 4.87
+            }
+          ],
+          "absent": [
+            false,
+            false
+          ],
+          "unrelated": [
+            false,
+            false
+          ],
+          "event_overlap": 0,
+          "question_overlap": 0
+        },
+        {
+          "question": "我得去哪里拿温度计？",
+          "targets": [
+            "露台",
+            "温室"
+          ],
+          "category": "correction",
+          "old": "我把温度计放在旧货市场。",
+          "events": [
+            "温度计现在在露台。",
+            "温度计现在在温室。"
+          ],
+          "replies": [
+            {
+              "text": "露台",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.57338,
+              "active": true,
+              "ms": 253.172
+            },
+            {
+              "text": "温室",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.57338,
+              "active": true,
+              "ms": 258.79
+            }
+          ],
+          "writes": [
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0822061,
+              "ms": 5.112
+            },
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0814531,
+              "ms": 5.178
+            }
+          ],
+          "absent": [
+            false,
+            false
+          ],
+          "unrelated": [
+            false,
+            false
+          ],
+          "event_overlap": 0,
+          "question_overlap": 0
+        },
+        {
+          "question": "上哪儿找收音机？",
+          "targets": [
+            "井边",
+            "闸口"
+          ],
+          "category": "correction",
+          "old": "我把收音机放在旧货市场。",
+          "events": [
+            "收音机现在在井边。",
+            "收音机现在在闸口。"
+          ],
+          "replies": [
+            {
+              "text": "井边",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.95434,
+              "active": true,
+              "ms": 258.962
+            },
+            {
+              "text": "闸口",
+              "prompt": 11,
+              "generated": 3,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.95434,
+              "active": true,
+              "ms": 317.023
+            }
+          ],
+          "writes": [
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0813408,
+              "ms": 5.34
+            },
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0879537,
+              "ms": 4.657
+            }
+          ],
+          "absent": [
+            false,
+            false
+          ],
+          "unrelated": [
+            false,
+            false
+          ],
+          "event_overlap": 0,
+          "question_overlap": 0
+        },
+        {
+          "question": "我得去哪里拿羽毛球？",
+          "targets": [
+            "港湾",
+            "门房"
+          ],
+          "category": "correction",
+          "old": "我把羽毛球放在旧货市场。",
+          "events": [
+            "羽毛球现在在港湾。",
+            "羽毛球现在在门房。"
+          ],
+          "replies": [
+            {
+              "text": "港湾",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.86984,
+              "active": true,
+              "ms": 294.084
+            },
+            {
+              "text": "门房",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.86984,
+              "active": true,
+              "ms": 265.895
+            }
+          ],
+          "writes": [
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0811466,
+              "ms": 5.815
+            },
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0813322,
+              "ms": 7.129
+            }
+          ],
+          "absent": [
+            false,
+            false
+          ],
+          "unrelated": [
+            false,
+            false
+          ],
+          "event_overlap": 0,
+          "question_overlap": 0
+        },
+        {
+          "question": "上哪儿找螺丝刀？",
+          "targets": [
+            "西翼",
+            "荷塘"
+          ],
+          "category": "correction",
+          "old": "我把螺丝刀放在旧货市场。",
+          "events": [
+            "螺丝刀现在在西翼。",
+            "螺丝刀现在在荷塘。"
+          ],
+          "replies": [
+            {
+              "text": "西翼",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.66951,
+              "active": true,
+              "ms": 271.935
+            },
+            {
+              "text": "荷塘",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.66951,
+              "active": true,
+              "ms": 270.16
+            }
+          ],
+          "writes": [
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0818493,
+              "ms": 5.377
+            },
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.080365,
+              "ms": 5.514
+            }
+          ],
+          "absent": [
+            false,
+            false
+          ],
+          "unrelated": [
+            false,
+            false
+          ],
+          "event_overlap": 0,
+          "question_overlap": 0
+        },
+        {
+          "question": "我得去哪里拿雨伞？",
+          "targets": [
+            "田径场",
+            "南院"
+          ],
+          "category": "correction",
+          "old": "我把雨伞放在旧货市场。",
+          "events": [
+            "雨伞现在在田径场。",
+            "雨伞现在在南院。"
+          ],
+          "replies": [
+            {
+              "text": "田径场",
+              "prompt": 11,
+              "generated": 3,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.94032,
+              "active": true,
+              "ms": 344.158
+            },
+            {
+              "text": "南院",
+              "prompt": 11,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.94032,
+              "active": true,
+              "ms": 272.903
+            }
+          ],
+          "writes": [
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0857177,
+              "ms": 6.095
+            },
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0812684,
+              "ms": 6.932
+            }
+          ],
+          "absent": [
+            false,
+            false
+          ],
+          "unrelated": [
+            false,
+            false
+          ],
+          "event_overlap": 0,
+          "question_overlap": 0
+        },
+        {
+          "question": "上哪儿找圆规？",
+          "targets": [
+            "村口",
+            "画室"
+          ],
+          "category": "correction",
+          "old": "我把圆规放在旧货市场。",
+          "events": [
+            "圆规现在在村口。",
+            "圆规现在在画室。"
+          ],
+          "replies": [
+            {
+              "text": "村口",
+              "prompt": 10,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.86,
+              "active": true,
+              "ms": 272.127
+            },
+            {
+              "text": "画室",
+              "prompt": 10,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.86,
+              "active": true,
+              "ms": 265.873
+            }
+          ],
+          "writes": [
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0820452,
+              "ms": 6.283
+            },
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0824267,
+              "ms": 6.053
+            }
+          ],
+          "absent": [
+            false,
+            false
+          ],
+          "unrelated": [
+            false,
+            false
+          ],
+          "event_overlap": 0,
+          "question_overlap": 0
+        },
+        {
+          "question": "我得去哪里拿保鲜盒？",
+          "targets": [
+            "饭堂",
+            "花房"
+          ],
+          "category": "correction",
+          "old": "我把保鲜盒放在旧货市场。",
+          "events": [
+            "保鲜盒现在在饭堂。",
+            "保鲜盒现在在花房。"
+          ],
+          "replies": [
+            {
+              "text": "饭堂",
+              "prompt": 12,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.8731,
+              "active": true,
+              "ms": 274.402
+            },
+            {
+              "text": "花房",
+              "prompt": 12,
+              "generated": 2,
+              "stop": "stop_token",
+              "field": "where",
+              "role": 1.0,
+              "signal": 0.8731,
+              "active": true,
+              "ms": 275.92
+            }
+          ],
+          "writes": [
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0806229,
+              "ms": 7.994
+            },
+            {
+              "role": "write",
+              "confidence": 1.0,
+              "fields": [
+                "where"
+              ],
+              "update": 0.0817899,
+              "ms": 5.714
+            }
+          ],
+          "absent": [
+            false,
+            false
+          ],
+          "unrelated": [
+            false,
+            false
+          ],
+          "event_overlap": 0,
+          "question_overlap": 0
+        }
+      ],
+      "absent_activated": 0,
+      "unrelated_activated": 0
+    }
+  },
+  "distractors": [
+    "我把扳手放在门廊了。",
+    "我把鼠标放在办公区了。",
+    "我把靠枕放在南厅了。",
+    "我把插座放在小卖部了。",
+    "我把书架放在练习室了。",
+    "我把钢尺放在运动馆了。",
+    "我把拼图放在食堂了。",
+    "我把山茶花放在影音室了。",
+    "我把衣架放在门廊了。",
+    "我把空调放在办公区了。",
+    "我把遥控器放在南厅了。",
+    "我把点读机放在小卖部了。",
+    "我把牙刷放在练习室了。",
+    "我把火柴放在运动馆了。",
+    "我把围裙放在食堂了。",
+    "我把外套放在影音室了。"
+  ],
+  "groups": {
+    "related": [
+      {
+        "category": "where",
+        "events": [
+          "楼道里放着我的对讲机。",
+          "教室里放着我的对讲机。"
+        ],
+        "question": "对讲机在哪儿？",
+        "targets": [
+          "楼道",
+          "教室"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0656346,
+            "ms": 7.313
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0654992,
+            "ms": 8.136
+          }
+        ],
+        "replies": [
+          {
+            "text": "楼道",
+            "prompt": 9,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 481.687
+          },
+          {
+            "text": "教室",
+            "prompt": 9,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 295.717
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "emotion",
+        "events": [
+          "我是安心，小景才是高兴。",
+          "我是安心，小景才是迷茫。"
+        ],
+        "question": "小景的感受是什么？",
+        "targets": [
+          "高兴",
+          "迷茫"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0653282,
+            "ms": 8.69
+          },
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0649606,
+            "ms": 8.444
+          }
+        ],
+        "replies": [
+          {
+            "text": "高兴",
+            "prompt": 8,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": 0.99988,
+            "active": true,
+            "ms": 306.813
+          },
+          {
+            "text": "迷茫",
+            "prompt": 8,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 285.881
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "parcel",
+        "events": [
+          "录音笔由白露送到云岚手里。",
+          "录音笔由白露送到罗欣手里。"
+        ],
+        "question": "录音笔在谁手里？",
+        "targets": [
+          "云岚",
+          "罗欣"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0719179,
+            "ms": 21.514
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0653447,
+            "ms": 19.726
+          }
+        ],
+        "replies": [
+          {
+            "text": "云岚",
+            "prompt": 10,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 389.721
+          },
+          {
+            "text": "罗欣",
+            "prompt": 10,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 273.937
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "heard",
+        "events": [
+          "时钟在车库这事是肖梦告诉我的。",
+          "时钟在车库这事是韩冬告诉我的。"
+        ],
+        "question": "谁说时钟在车库？",
+        "targets": [
+          "肖梦",
+          "韩冬"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "heard"
+            ],
+            "update": 0.0658395,
+            "ms": 8.331
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "heard"
+            ],
+            "update": 0.0657688,
+            "ms": 8.511
+          }
+        ],
+        "replies": [
+          {
+            "text": "肖梦",
+            "prompt": 10,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "heard",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 468.71
+          },
+          {
+            "text": "韩冬",
+            "prompt": 10,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "heard",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 485.477
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "meal",
+        "events": [
+          "我昨天早上吃的是三明治，上周一早上吃的是煎饼。",
+          "我昨天早上吃的是鸡蛋，上周一早上吃的是煎饼。"
+        ],
+        "question": "我昨天早上吃的什么？",
+        "targets": [
+          "三明治",
+          "鸡蛋"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "meal"
+            ],
+            "update": 0.0721044,
+            "ms": 15.034
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "meal"
+            ],
+            "update": 0.0653867,
+            "ms": 15.291
+          }
+        ],
+        "replies": [
+          {
+            "text": "三明治",
+            "prompt": 8,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "meal",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 446.984
+          },
+          {
+            "text": "鸡蛋",
+            "prompt": 8,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "meal",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 226.789
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "preference",
+        "events": [
+          "路遥喜欢跑步，而我喜欢做饭。",
+          "路遥喜欢跑步，而我喜欢唱歌。"
+        ],
+        "question": "我的爱好是什么？",
+        "targets": [
+          "做饭",
+          "唱歌"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "preference"
+            ],
+            "update": 0.0653112,
+            "ms": 7.284
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "preference"
+            ],
+            "update": 0.0654089,
+            "ms": 5.658
+          }
+        ],
+        "replies": [
+          {
+            "text": "做饭",
+            "prompt": 7,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "preference",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 213.787
+          },
+          {
+            "text": "唱歌",
+            "prompt": 7,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "preference",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 224.429
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "route",
+        "events": [
+          "照片放在邮票旁边。邮票在卧室。",
+          "照片放在邮票旁边。邮票在后院。"
+        ],
+        "question": "我去哪找照片？",
+        "targets": [
+          "卧室",
+          "后院"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0653869,
+            "ms": 7.062
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.065442,
+            "ms": 4.938
+          }
+        ],
+        "replies": [
+          {
+            "text": "卧室",
+            "prompt": 8,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 211.961
+          },
+          {
+            "text": "后院",
+            "prompt": 8,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 220.58
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "scene",
+        "events": [
+          "我来演白露，你演大可。",
+          "我来演白露，你演夏果。"
+        ],
+        "question": "你演的是谁？",
+        "targets": [
+          "大可",
+          "夏果"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "scene"
+            ],
+            "update": 0.0653006,
+            "ms": 5.736
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "scene"
+            ],
+            "update": 0.0652901,
+            "ms": 5.592
+          }
+        ],
+        "replies": [
+          {
+            "text": "大可",
+            "prompt": 8,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "scene",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 245.538
+          },
+          {
+            "text": "夏果",
+            "prompt": 8,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "scene",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 244.985
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "verify",
+        "events": [
+          "我亲眼看见钢笔在广场，大可却以为在地下室。",
+          "我亲眼看见钢笔在办公室，大可却以为在地下室。"
+        ],
+        "question": "核实后钢笔在哪里？",
+        "targets": [
+          "广场",
+          "办公室"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0650585,
+            "ms": 6.572
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0719273,
+            "ms": 7.119
+          }
+        ],
+        "replies": [
+          {
+            "text": "广场",
+            "prompt": 8,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 234.174
+          },
+          {
+            "text": "办公室",
+            "prompt": 8,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 413.772
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "update",
+        "events": [
+          "药盒原来在楼道，现在移到了会议室。",
+          "药盒原来在楼道，现在移到了值班室。"
+        ],
+        "question": "药盒现在在哪儿？",
+        "targets": [
+          "会议室",
+          "值班室"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.071688,
+            "ms": 24.281
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0717238,
+            "ms": 20.245
+          }
+        ],
+        "replies": [
+          {
+            "text": "会议室",
+            "prompt": 9,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 355.093
+          },
+          {
+            "text": "值班室",
+            "prompt": 9,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 322.718
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "intention",
+        "events": [
+          "木棉打算旅行，唐梨已经在弹琴了。",
+          "小新打算旅行，唐梨已经在弹琴了。"
+        ],
+        "question": "谁计划旅行？",
+        "targets": [
+          "木棉",
+          "小新"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "intention"
+            ],
+            "update": 0.0653589,
+            "ms": 8.054
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "intention"
+            ],
+            "update": 0.0654742,
+            "ms": 6.112
+          }
+        ],
+        "replies": [
+          {
+            "text": "木棉",
+            "prompt": 7,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "intention",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 252.776
+          },
+          {
+            "text": "小新",
+            "prompt": 7,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "intention",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 256.87
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "choice",
+        "events": [
+          "看电影费力气，摄影对我比较轻松。",
+          "看电影费力气，下棋对我比较轻松。"
+        ],
+        "question": "哪个更省力？",
+        "targets": [
+          "摄影",
+          "下棋"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "choice"
+            ],
+            "update": 0.0655813,
+            "ms": 9.067
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "choice"
+            ],
+            "update": 0.0652177,
+            "ms": 6.246
+          }
+        ],
+        "replies": [
+          {
+            "text": "摄影",
+            "prompt": 8,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "choice",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 290.758
+          },
+          {
+            "text": "下棋",
+            "prompt": 8,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "choice",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 304.106
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "emotion",
+        "events": [
+          "云岚说自己现在很着急，大可则是高兴。",
+          "云岚说自己现在很生气，大可则是高兴。"
+        ],
+        "question": "云岚的感受是什么？",
+        "targets": [
+          "着急",
+          "生气"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.065434,
+            "ms": 9.493
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0653789,
+            "ms": 6.429
+          }
+        ],
+        "replies": [
+          {
+            "text": "着急",
+            "prompt": 9,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 262.689
+          },
+          {
+            "text": "生气",
+            "prompt": 9,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 288.231
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "parcel",
+        "events": [
+          "小冉把明信片交给肖梦，还给了大可一个门卡。",
+          "小冉把明信片交给小钱，还给了大可一个门卡。"
+        ],
+        "question": "明信片在谁手里？",
+        "targets": [
+          "肖梦",
+          "小钱"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0659269,
+            "ms": 6.746
+          },
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0658481,
+            "ms": 7.5
+          }
+        ],
+        "replies": [
+          {
+            "text": "肖梦",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 268.192
+          },
+          {
+            "text": "小钱",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 263.327
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "heard",
+        "events": [
+          "听许扬说，书签会放在天台。",
+          "听韩冬说，书签会放在天台。"
+        ],
+        "question": "谁说书签在天台？",
+        "targets": [
+          "许扬",
+          "韩冬"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "heard"
+            ],
+            "update": 0.0648831,
+            "ms": 7.481
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "heard"
+            ],
+            "update": 0.0650413,
+            "ms": 5.434
+          }
+        ],
+        "replies": [
+          {
+            "text": "许扬",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "heard",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 245.987
+          },
+          {
+            "text": "韩冬",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "heard",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 252.141
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "route",
+        "events": [
+          "手表放在手册旁边。手册在广场。",
+          "手表放在手册旁边。手册在储藏室。"
+        ],
+        "question": "手表在哪个地方？",
+        "targets": [
+          "广场",
+          "储藏室"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0653686,
+            "ms": 6.54
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.072062,
+            "ms": 5.969
+          }
+        ],
+        "replies": [
+          {
+            "text": "广场",
+            "prompt": 8,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 227.417
+          },
+          {
+            "text": "储藏室",
+            "prompt": 8,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 314.351
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "scene",
+        "events": [
+          "请你扮演芦苇，我扮演小冉。",
+          "请你扮演大可，我扮演小冉。"
+        ],
+        "question": "你演的是谁？",
+        "targets": [
+          "芦苇",
+          "大可"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "scene"
+            ],
+            "update": 0.0717357,
+            "ms": 5.94
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "scene"
+            ],
+            "update": 0.0653007,
+            "ms": 6.749
+          }
+        ],
+        "replies": [
+          {
+            "text": "芦苇",
+            "prompt": 8,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "scene",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 305.311
+          },
+          {
+            "text": "大可",
+            "prompt": 8,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "scene",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 232.713
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "verify",
+        "events": [
+          "我亲眼看见水杯在办公室，陶然却以为在书房。",
+          "我亲眼看见水杯在仓库，陶然却以为在书房。"
+        ],
+        "question": "核实后水杯在哪里？",
+        "targets": [
+          "办公室",
+          "仓库"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0719588,
+            "ms": 6.664
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0655055,
+            "ms": 6.126
+          }
+        ],
+        "replies": [
+          {
+            "text": "办公室",
+            "prompt": 9,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 392.358
+          },
+          {
+            "text": "仓库",
+            "prompt": 9,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 280.401
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "update",
+        "events": [
+          "先前把明信片放在楼道，说错了，应该是公园。",
+          "先前把明信片放在楼道，说错了，应该是球场。"
+        ],
+        "question": "明信片现在在哪儿？",
+        "targets": [
+          "公园",
+          "球场"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0655917,
+            "ms": 9.591
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0655824,
+            "ms": 6.775
+          }
+        ],
+        "replies": [
+          {
+            "text": "公园",
+            "prompt": 10,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 241.695
+          },
+          {
+            "text": "球场",
+            "prompt": 10,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 250.458
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "intention",
+        "events": [
+          "肖林打算摄影，肖梦已经在看球了。",
+          "木棉打算摄影，肖梦已经在看球了。"
+        ],
+        "question": "谁计划摄影？",
+        "targets": [
+          "肖林",
+          "木棉"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "intention"
+            ],
+            "update": 0.0657106,
+            "ms": 5.506
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "intention"
+            ],
+            "update": 0.0656929,
+            "ms": 5.884
+          }
+        ],
+        "replies": [
+          {
+            "text": "肖林",
+            "prompt": 7,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "intention",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 245.621
+          },
+          {
+            "text": "木棉",
+            "prompt": 7,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "intention",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 228.951
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "choice",
+        "events": [
+          "游泳费力气，弹琴对我比较轻松。",
+          "游泳费力气，唱歌对我比较轻松。"
+        ],
+        "question": "我想省点力气，选哪个？",
+        "targets": [
+          "弹琴",
+          "唱歌"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "choice"
+            ],
+            "update": 0.0653408,
+            "ms": 6.703
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "choice"
+            ],
+            "update": 0.0654474,
+            "ms": 5.612
+          }
+        ],
+        "replies": [
+          {
+            "text": "弹琴",
+            "prompt": 12,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "choice",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 385.396
+          },
+          {
+            "text": "唱歌",
+            "prompt": 12,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "choice",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 313.062
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "where",
+        "events": [
+          "文件夹现在在球场，球拍在广场。",
+          "文件夹现在在宿舍，球拍在广场。"
+        ],
+        "question": "文件夹在哪儿？",
+        "targets": [
+          "球场",
+          "宿舍"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0656354,
+            "ms": 7.389
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0658119,
+            "ms": 8.17
+          }
+        ],
+        "replies": [
+          {
+            "text": "球场",
+            "prompt": 8,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 371.459
+          },
+          {
+            "text": "宿舍",
+            "prompt": 8,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 276.647
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "emotion",
+        "events": [
+          "我是放松，韩冬才是烦躁。",
+          "我是放松，韩冬才是伤心。"
+        ],
+        "question": "韩冬现在心情怎么样？",
+        "targets": [
+          "烦躁",
+          "伤心"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0654659,
+            "ms": 7.569
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0653733,
+            "ms": 6.086
+          }
+        ],
+        "replies": [
+          {
+            "text": "烦躁",
+            "prompt": 9,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 262.354
+          },
+          {
+            "text": "伤心",
+            "prompt": 9,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 251.062
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "parcel",
+        "events": [
+          "乔禾把日记本交给肖梦，还给了小钱一个时钟。",
+          "乔禾把日记本交给小安，还给了小钱一个时钟。"
+        ],
+        "question": "日记本在谁手里？",
+        "targets": [
+          "肖梦",
+          "小安"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0656935,
+            "ms": 8.397
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.06569,
+            "ms": 7.463
+          }
+        ],
+        "replies": [
+          {
+            "text": "肖梦",
+            "prompt": 10,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 282.926
+          },
+          {
+            "text": "小安",
+            "prompt": 10,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 272.65
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "heard",
+        "events": [
+          "铅笔在地下室这事是小程告诉我的。",
+          "铅笔在地下室这事是乔禾告诉我的。"
+        ],
+        "question": "铅笔在地下室是谁说的？",
+        "targets": [
+          "小程",
+          "乔禾"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "heard"
+            ],
+            "update": 0.0653227,
+            "ms": 6.544
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "heard"
+            ],
+            "update": 0.0716927,
+            "ms": 6.701
+          }
+        ],
+        "replies": [
+          {
+            "text": "小程",
+            "prompt": 10,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "heard",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 359.428
+          },
+          {
+            "text": "乔禾",
+            "prompt": 10,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "heard",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 385.596
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "meal",
+        "events": [
+          "今天中午，夏果和我一起吃了馄饨。",
+          "今天中午，夏果和我一起吃了玉米。"
+        ],
+        "question": "今天中午我吃了啥？",
+        "targets": [
+          "馄饨",
+          "玉米"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "meal"
+            ],
+            "update": 0.0774284,
+            "ms": 8.721
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "meal"
+            ],
+            "update": 0.065398,
+            "ms": 6.115
+          }
+        ],
+        "replies": [
+          {
+            "text": "馄饨",
+            "prompt": 9,
+            "generated": 4,
+            "stop": "stop_token",
+            "field": "meal",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 424.16
+          },
+          {
+            "text": "玉米",
+            "prompt": 9,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "meal",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 266.02
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "preference",
+        "events": [
+          "松子喜欢画画，而我喜欢滑雪。",
+          "松子喜欢画画，而我喜欢摄影。"
+        ],
+        "question": "我的爱好是什么？",
+        "targets": [
+          "滑雪",
+          "摄影"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "preference"
+            ],
+            "update": 0.0653139,
+            "ms": 8.269
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "preference"
+            ],
+            "update": 0.0655055,
+            "ms": 10.807
+          }
+        ],
+        "replies": [
+          {
+            "text": "滑雪",
+            "prompt": 7,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "preference",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 430.637
+          },
+          {
+            "text": "摄影",
+            "prompt": 7,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "preference",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 331.147
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "route",
+        "events": [
+          "日记本和吉他在一起，吉他在会议室。",
+          "日记本和吉他在一起，吉他在教学楼。"
+        ],
+        "question": "我去哪找日记本？",
+        "targets": [
+          "会议室",
+          "教学楼"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.071978,
+            "ms": 7.589
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0718661,
+            "ms": 8.068
+          }
+        ],
+        "replies": [
+          {
+            "text": "会议室",
+            "prompt": 9,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 320.461
+          },
+          {
+            "text": "教学楼",
+            "prompt": 9,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 306.574
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "scene",
+        "events": [
+          "请你扮演小黎，我扮演云岚。",
+          "请你扮演小张，我扮演云岚。"
+        ],
+        "question": "你现在叫什么？",
+        "targets": [
+          "小黎",
+          "小张"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "scene"
+            ],
+            "update": 0.0652736,
+            "ms": 11.016
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "scene"
+            ],
+            "update": 0.0652963,
+            "ms": 8.946
+          }
+        ],
+        "replies": [
+          {
+            "text": "小黎",
+            "prompt": 6,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "scene",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 270.244
+          },
+          {
+            "text": "小张",
+            "prompt": 6,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "scene",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 215.417
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "verify",
+        "events": [
+          "我亲眼看见录音笔在会议室，叶舟却以为在厨房。",
+          "我亲眼看见录音笔在卧室，叶舟却以为在厨房。"
+        ],
+        "question": "核实后录音笔在哪里？",
+        "targets": [
+          "会议室",
+          "卧室"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.071951,
+            "ms": 7.322
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0652943,
+            "ms": 6.033
+          }
+        ],
+        "replies": [
+          {
+            "text": "会议室",
+            "prompt": 9,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 348.034
+          },
+          {
+            "text": "卧室",
+            "prompt": 9,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 309.867
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "update",
+        "events": [
+          "围巾原来在广场，现在移到了书房。",
+          "围巾原来在广场，现在移到了宿舍。"
+        ],
+        "question": "再去找围巾应该去哪儿？",
+        "targets": [
+          "书房",
+          "宿舍"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0655867,
+            "ms": 8.375
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0657703,
+            "ms": 6.823
+          }
+        ],
+        "replies": [
+          {
+            "text": "书房",
+            "prompt": 13,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 283.656
+          },
+          {
+            "text": "宿舍",
+            "prompt": 13,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 336.323
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "intention",
+        "events": [
+          "芦苇打算集邮，肖林已经在烘焙了。",
+          "江舟打算集邮，肖林已经在烘焙了。"
+        ],
+        "question": "谁想集邮？",
+        "targets": [
+          "芦苇",
+          "江舟"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "intention"
+            ],
+            "update": 0.0719464,
+            "ms": 10.122
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "intention"
+            ],
+            "update": 0.0654842,
+            "ms": 9.029
+          }
+        ],
+        "replies": [
+          {
+            "text": "芦苇",
+            "prompt": 8,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "intention",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 356.784
+          },
+          {
+            "text": "江舟",
+            "prompt": 8,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "intention",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 238.764
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "choice",
+        "events": [
+          "烘焙费力气，游泳对我比较轻松。",
+          "烘焙费力气，旅行对我比较轻松。"
+        ],
+        "question": "哪个更省力？",
+        "targets": [
+          "游泳",
+          "旅行"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "choice"
+            ],
+            "update": 0.0651595,
+            "ms": 7.05
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "choice"
+            ],
+            "update": 0.0653953,
+            "ms": 5.668
+          }
+        ],
+        "replies": [
+          {
+            "text": "游泳",
+            "prompt": 8,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "choice",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 244.738
+          },
+          {
+            "text": "旅行",
+            "prompt": 8,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "choice",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 258.194
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "where",
+        "events": [
+          "刚才我把录音笔放在了餐厅。",
+          "刚才我把录音笔放在了客厅。"
+        ],
+        "question": "我去哪找录音笔？",
+        "targets": [
+          "餐厅",
+          "客厅"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0652122,
+            "ms": 6.552
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0653472,
+            "ms": 7.125
+          }
+        ],
+        "replies": [
+          {
+            "text": "餐厅",
+            "prompt": 9,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 254.727
+          },
+          {
+            "text": "客厅",
+            "prompt": 9,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 254.66
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "emotion",
+        "events": [
+          "小方说自己现在很伤心，陶然则是骄傲。",
+          "小方说自己现在很着急，陶然则是骄傲。"
+        ],
+        "question": "小方现在心情怎么样？",
+        "targets": [
+          "伤心",
+          "着急"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0653302,
+            "ms": 8.248
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0654379,
+            "ms": 8.358
+          }
+        ],
+        "replies": [
+          {
+            "text": "伤心",
+            "prompt": 9,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 251.649
+          },
+          {
+            "text": "着急",
+            "prompt": 9,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 280.135
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      },
+      {
+        "category": "parcel",
+        "events": [
+          "韩冬从肖林手里接过双肩包。",
+          "小程从肖林手里接过双肩包。"
+        ],
+        "question": "双肩包在谁手里？",
+        "targets": [
+          "韩冬",
+          "小程"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0655099,
+            "ms": 8.659
+          },
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0654217,
+            "ms": 6.654
+          }
+        ],
+        "replies": [
+          {
+            "text": "韩冬",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 256.856
+          },
+          {
+            "text": "小程",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 1.0,
+            "signal": 0.99988,
+            "active": true,
+            "ms": 295.841
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 1
+      }
+    ],
+    "new": [
+      {
+        "category": "where",
+        "events": [
+          "你找的那个口琴，我给搁舞厅了。",
+          "你找的那个口琴，我给搁展厅了。"
+        ],
+        "question": "取回口琴要上哪儿去？",
+        "targets": [
+          "舞厅",
+          "展厅"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0653815,
+            "ms": 8.734
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0655484,
+            "ms": 6.047
+          }
+        ],
+        "replies": [
+          {
+            "text": "舞厅",
+            "prompt": 13,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 245.709
+          },
+          {
+            "text": "展厅",
+            "prompt": 13,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 256.809
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "emotion",
+        "events": [
+          "虽然我感到高兴，可小余倒是一副很轻松的样子。",
+          "虽然我感到高兴，可小余倒是一副很好奇的样子。"
+        ],
+        "question": "单说小余，用一个词概括心情。",
+        "targets": [
+          "轻松",
+          "好奇"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99998,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0653899,
+            "ms": 5.635
+          },
+          {
+            "role": "write",
+            "confidence": 0.99998,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0654421,
+            "ms": 6.611
+          }
+        ],
+        "replies": [
+          {
+            "text": "轻松",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": 0.99985,
+            "active": true,
+            "ms": 255.706
+          },
+          {
+            "text": "好奇",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": 0.99987,
+            "active": true,
+            "ms": 246.231
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "parcel",
+        "events": [
+          "禾苗把自个儿的相框让给了石青。",
+          "禾苗把自个儿的相框让给了迟夏。"
+        ],
+        "question": "接手相框的是哪一位？",
+        "targets": [
+          "石青",
+          "迟夏"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99998,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0653618,
+            "ms": 6.185
+          },
+          {
+            "role": "write",
+            "confidence": 0.99997,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0653109,
+            "ms": 5.553
+          }
+        ],
+        "replies": [
+          {
+            "text": "石青",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 1.0,
+            "signal": 0.58568,
+            "active": true,
+            "ms": 264.511
+          },
+          {
+            "text": "迟夏",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 1.0,
+            "signal": 0.54508,
+            "active": true,
+            "ms": 275.332
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "heard",
+        "events": [
+          "关于车灯藏在阳台的说法，消息是从清河那里传来的。",
+          "关于车灯藏在阳台的说法，消息是从石青那里传来的。"
+        ],
+        "question": "把车灯和阳台联系起来的消息来自谁？",
+        "targets": [
+          "清河",
+          "石青"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99998,
+            "fields": [
+              "heard"
+            ],
+            "update": 0.039865,
+            "ms": 8.955
+          },
+          {
+            "role": "write",
+            "confidence": 0.99998,
+            "fields": [
+              "heard"
+            ],
+            "update": 0.0406131,
+            "ms": 6.889
+          }
+        ],
+        "replies": [
+          {
+            "text": "小程",
+            "prompt": 16,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "heard",
+            "role": 1.0,
+            "signal": 0.1743,
+            "active": false,
+            "ms": 278.421
+          },
+          {
+            "text": "小程",
+            "prompt": 16,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "heard",
+            "role": 1.0,
+            "signal": 0.24577,
+            "active": false,
+            "ms": 260.042
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "meal",
+        "events": [
+          "说到吃的，昨天早上那顿是酸奶，上周一早上那顿是馒头。",
+          "说到吃的，昨天早上那顿是烧麦，上周一早上那顿是馒头。"
+        ],
+        "question": "还记得昨天早上我吃的是哪样吗？",
+        "targets": [
+          "酸奶",
+          "烧麦"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99998,
+            "fields": [
+              "meal",
+              "meal"
+            ],
+            "update": 0.0695954,
+            "ms": 8.43
+          },
+          {
+            "role": "write",
+            "confidence": 0.99998,
+            "fields": [
+              "meal",
+              "meal"
+            ],
+            "update": 0.0692315,
+            "ms": 6.154
+          }
+        ],
+        "replies": [
+          {
+            "text": "酸奶",
+            "prompt": 13,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "meal",
+            "role": 1.0,
+            "signal": 0.95478,
+            "active": true,
+            "ms": 291.636
+          },
+          {
+            "text": "烧麦",
+            "prompt": 13,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "meal",
+            "role": 1.0,
+            "signal": 0.95305,
+            "active": true,
+            "ms": 260.759
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "preference",
+        "events": [
+          "要说闲下来最乐意做的事，我个人首选打鼓。",
+          "要说闲下来最乐意做的事，我个人首选攀岩。"
+        ],
+        "question": "我空下来通常爱干点儿啥？",
+        "targets": [
+          "打鼓",
+          "攀岩"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "preference"
+            ],
+            "update": 0.0653016,
+            "ms": 6.707
+          },
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "preference"
+            ],
+            "update": 0.0654397,
+            "ms": 8.935
+          }
+        ],
+        "replies": [
+          {
+            "text": "打鼓",
+            "prompt": 13,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "preference",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 297.283
+          },
+          {
+            "text": "攀岩",
+            "prompt": 13,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "preference",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 275.437
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "route",
+        "events": [
+          "杯垫所在的地方叫花园。相框也挨着杯垫搁着。",
+          "杯垫所在的地方叫阳台。相框也挨着杯垫搁着。"
+        ],
+        "question": "要拿到相框，我该往哪儿走？",
+        "targets": [
+          "花园",
+          "阳台"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99993,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.091901,
+            "ms": 9.222
+          },
+          {
+            "role": "write",
+            "confidence": 0.99993,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.0918532,
+            "ms": 7.425
+          }
+        ],
+        "replies": [
+          {
+            "text": "花园",
+            "prompt": 15,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.99414,
+            "active": true,
+            "ms": 264.944
+          },
+          {
+            "text": "阳台",
+            "prompt": 15,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.99415,
+            "active": true,
+            "ms": 262.588
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "scene",
+        "events": [
+          "这出戏里小北归我，依依这个角色留给你。",
+          "这出戏里小北归我，春雷这个角色留给你。"
+        ],
+        "question": "分给你的角色是哪位？",
+        "targets": [
+          "依依",
+          "春雷"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99993,
+            "fields": [
+              "scene"
+            ],
+            "update": 0.1010932,
+            "ms": 8.468
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "scene"
+            ],
+            "update": 0.0775647,
+            "ms": 7.85
+          }
+        ],
+        "replies": [
+          {
+            "text": "小北归我，依依这个角色留",
+            "prompt": 9,
+            "generated": 12,
+            "stop": "max_new_tokens",
+            "field": "scene",
+            "role": 1.0,
+            "signal": 0.99982,
+            "active": true,
+            "ms": 839.943
+          },
+          {
+            "text": "春雷这个角色留给你",
+            "prompt": 9,
+            "generated": 9,
+            "stop": "stop_token",
+            "field": "scene",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 732.609
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "verify",
+        "events": [
+          "开始只听说相框在礼堂，实地一瞧原来在茶室。",
+          "开始只听说相框在礼堂，实地一瞧原来在大堂。"
+        ],
+        "question": "相框最终查实的位置是？",
+        "targets": [
+          "茶室",
+          "大堂"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0653396,
+            "ms": 6.874
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0656028,
+            "ms": 5.914
+          }
+        ],
+        "replies": [
+          {
+            "text": "大厅",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 0.9998,
+            "signal": 0.06824,
+            "active": false,
+            "ms": 250.776
+          },
+          {
+            "text": "大厅",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 0.9998,
+            "signal": 0.06804,
+            "active": false,
+            "ms": 231.76
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "update",
+        "events": [
+          "去展厅就白跑了，我已经把手电筒挪去了工坊。",
+          "去展厅就白跑了，我已经把手电筒挪去了琴房。"
+        ],
+        "question": "照最新的情况，拿手电筒该去哪？",
+        "targets": [
+          "工坊",
+          "琴房"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0652937,
+            "ms": 5.383
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0653968,
+            "ms": 4.938
+          }
+        ],
+        "replies": [
+          {
+            "text": "大厅",
+            "prompt": 15,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.10865,
+            "active": false,
+            "ms": 235.756
+          },
+          {
+            "text": "大厅",
+            "prompt": 15,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.10863,
+            "active": false,
+            "ms": 258.494
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "intention",
+        "events": [
+          "三木已着手攀岩，至于打鼓，目前只是沈月的想法。",
+          "三木已着手攀岩，至于打鼓，目前只是小余的想法。"
+        ],
+        "question": "提出要打鼓的那位叫什么？",
+        "targets": [
+          "沈月",
+          "小余"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99992,
+            "fields": [
+              "intention"
+            ],
+            "update": 0.0653378,
+            "ms": 5.567
+          },
+          {
+            "role": "write",
+            "confidence": 0.99996,
+            "fields": [
+              "intention"
+            ],
+            "update": 0.065447,
+            "ms": 5.292
+          }
+        ],
+        "replies": [
+          {
+            "text": "沈月",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "intention",
+            "role": 1.0,
+            "signal": 0.90671,
+            "active": true,
+            "ms": 223.658
+          },
+          {
+            "text": "小余",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "intention",
+            "role": 1.0,
+            "signal": 0.90872,
+            "active": true,
+            "ms": 233.518
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "choice",
+        "events": [
+          "之前两种都试过，做木工完了得歇好一阵，潜水倒是没怎么累。",
+          "之前两种都试过，做木工完了得歇好一阵，打鼓倒是没怎么累。"
+        ],
+        "question": "我今天体力不够，照以前的经历怎么选？",
+        "targets": [
+          "潜水",
+          "打鼓"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99993,
+            "fields": [
+              "choice"
+            ],
+            "update": 0.0653423,
+            "ms": 6.07
+          },
+          {
+            "role": "write",
+            "confidence": 0.99997,
+            "fields": [
+              "choice"
+            ],
+            "update": 0.06535,
+            "ms": 5.5
+          }
+        ],
+        "replies": [
+          {
+            "text": "潜水",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "choice",
+            "role": 0.99843,
+            "signal": 0.99983,
+            "active": true,
+            "ms": 237.652
+          },
+          {
+            "text": "打鼓",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "choice",
+            "role": 0.99843,
+            "signal": 0.99986,
+            "active": true,
+            "ms": 261.902
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "where",
+        "events": [
+          "阳台那边能找到画册。",
+          "大堂那边能找到画册。"
+        ],
+        "question": "取回画册要上哪儿去？",
+        "targets": [
+          "阳台",
+          "大堂"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0652165,
+            "ms": 5.726
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0654424,
+            "ms": 4.954
+          }
+        ],
+        "replies": [
+          {
+            "text": "阳台",
+            "prompt": 13,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 269.523
+          },
+          {
+            "text": "大堂",
+            "prompt": 13,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 240.162
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "emotion",
+        "events": [
+          "我听迟夏说心里挺着急的，我自己的感受是高兴。",
+          "我听迟夏说心里挺轻松的，我自己的感受是高兴。"
+        ],
+        "question": "单说迟夏，用一个词概括心情。",
+        "targets": [
+          "着急",
+          "轻松"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.06552,
+            "ms": 5.728
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0655176,
+            "ms": 6.057
+          }
+        ],
+        "replies": [
+          {
+            "text": "着急",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 246.285
+          },
+          {
+            "text": "轻松",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 245.661
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "parcel",
+        "events": [
+          "小北把自个儿的口琴让给了清河。",
+          "小北把自个儿的口琴让给了沈月。"
+        ],
+        "question": "接手口琴的是哪一位？",
+        "targets": [
+          "清河",
+          "沈月"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99996,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0654498,
+            "ms": 5.101
+          },
+          {
+            "role": "write",
+            "confidence": 0.99998,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0654308,
+            "ms": 7.528
+          }
+        ],
+        "replies": [
+          {
+            "text": "清河",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 1.0,
+            "signal": 0.99325,
+            "active": true,
+            "ms": 231.709
+          },
+          {
+            "text": "沈月",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 1.0,
+            "signal": 0.98535,
+            "active": true,
+            "ms": 240.235
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "heard",
+        "events": [
+          "关于毛巾藏在礼堂的说法，消息是从春雷那里传来的。",
+          "关于毛巾藏在礼堂的说法，消息是从石青那里传来的。"
+        ],
+        "question": "把毛巾和礼堂联系起来的消息来自谁？",
+        "targets": [
+          "春雷",
+          "石青"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99998,
+            "fields": [
+              "heard"
+            ],
+            "update": 0.0399866,
+            "ms": 7.534
+          },
+          {
+            "role": "write",
+            "confidence": 0.99997,
+            "fields": [
+              "heard"
+            ],
+            "update": 0.0403826,
+            "ms": 5.325
+          }
+        ],
+        "replies": [
+          {
+            "text": "小程",
+            "prompt": 16,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "heard",
+            "role": 1.0,
+            "signal": 0.06833,
+            "active": false,
+            "ms": 244.482
+          },
+          {
+            "text": "小程",
+            "prompt": 16,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "heard",
+            "role": 1.0,
+            "signal": 0.17164,
+            "active": false,
+            "ms": 244.632
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "meal",
+        "events": [
+          "说到吃的，上周一早上那顿是牛排，昨天晚上那顿是凉皮。",
+          "说到吃的，上周一早上那顿是烧麦，昨天晚上那顿是凉皮。"
+        ],
+        "question": "还记得上周一早上我吃的是哪样吗？",
+        "targets": [
+          "牛排",
+          "烧麦"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99993,
+            "fields": [
+              "meal",
+              "meal"
+            ],
+            "update": 0.0894021,
+            "ms": 6.247
+          },
+          {
+            "role": "write",
+            "confidence": 0.99992,
+            "fields": [
+              "meal",
+              "meal"
+            ],
+            "update": 0.0881191,
+            "ms": 8.917
+          }
+        ],
+        "replies": [
+          {
+            "text": "牛排",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "meal",
+            "role": 1.0,
+            "signal": 0.96989,
+            "active": true,
+            "ms": 250.515
+          },
+          {
+            "text": "烧麦",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "meal",
+            "role": 1.0,
+            "signal": 0.96855,
+            "active": true,
+            "ms": 347.675
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "route",
+        "events": [
+          "陶罐所在的地方叫舞厅。背心也挨着陶罐搁着。",
+          "陶罐所在的地方叫茶室。背心也挨着陶罐搁着。"
+        ],
+        "question": "要拿到背心，我该往哪儿走？",
+        "targets": [
+          "舞厅",
+          "茶室"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99993,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.0920256,
+            "ms": 7.69
+          },
+          {
+            "role": "write",
+            "confidence": 0.99992,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.0920321,
+            "ms": 6.464
+          }
+        ],
+        "replies": [
+          {
+            "text": "舞厅",
+            "prompt": 15,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.99146,
+            "active": true,
+            "ms": 293.643
+          },
+          {
+            "text": "茶室",
+            "prompt": 15,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.99155,
+            "active": true,
+            "ms": 284.396
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "verify",
+        "events": [
+          "开始只听说花瓶在花园，实地一瞧原来在大堂。",
+          "开始只听说花瓶在花园，实地一瞧原来在工坊。"
+        ],
+        "question": "花瓶最终查实的位置是？",
+        "targets": [
+          "大堂",
+          "工坊"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0653597,
+            "ms": 6.82
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0650124,
+            "ms": 6.282
+          }
+        ],
+        "replies": [
+          {
+            "text": "大堂",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 0.99986,
+            "signal": 0.99987,
+            "active": true,
+            "ms": 239.447
+          },
+          {
+            "text": "工坊",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 0.99986,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 248.69
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "update",
+        "events": [
+          "去走廊就白跑了，我已经把滑板挪去了码头。",
+          "去走廊就白跑了，我已经把滑板挪去了琴房。"
+        ],
+        "question": "照最新的情况，拿滑板该去哪？",
+        "targets": [
+          "码头",
+          "琴房"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0653772,
+            "ms": 5.609
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0654529,
+            "ms": 6.046
+          }
+        ],
+        "replies": [
+          {
+            "text": "码头",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 242.729
+          },
+          {
+            "text": "琴房",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 235.335
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "intention",
+        "events": [
+          "清河已着手做木工，至于骑马，目前只是麦芽的想法。",
+          "清河已着手做木工，至于骑马，目前只是沈月的想法。"
+        ],
+        "question": "提出要骑马的那位叫什么？",
+        "targets": [
+          "麦芽",
+          "沈月"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99994,
+            "fields": [
+              "intention"
+            ],
+            "update": 0.0651515,
+            "ms": 5.627
+          },
+          {
+            "role": "write",
+            "confidence": 0.99994,
+            "fields": [
+              "intention"
+            ],
+            "update": 0.0652227,
+            "ms": 5.769
+          }
+        ],
+        "replies": [
+          {
+            "text": "麦芽",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "intention",
+            "role": 1.0,
+            "signal": 0.89722,
+            "active": true,
+            "ms": 244.532
+          },
+          {
+            "text": "沈月",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "intention",
+            "role": 1.0,
+            "signal": 0.89698,
+            "active": true,
+            "ms": 227.41
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "choice",
+        "events": [
+          "之前两种都试过，雕刻完了得歇好一阵，骑马倒是没怎么累。",
+          "之前两种都试过，雕刻完了得歇好一阵，射箭倒是没怎么累。"
+        ],
+        "question": "我今天体力不够，照以前的经历怎么选？",
+        "targets": [
+          "骑马",
+          "射箭"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99996,
+            "fields": [
+              "choice"
+            ],
+            "update": 0.0654735,
+            "ms": 5.958
+          },
+          {
+            "role": "write",
+            "confidence": 0.99996,
+            "fields": [
+              "choice"
+            ],
+            "update": 0.065462,
+            "ms": 6.26
+          }
+        ],
+        "replies": [
+          {
+            "text": "骑马",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "choice",
+            "role": 0.99843,
+            "signal": 0.99985,
+            "active": true,
+            "ms": 235.033
+          },
+          {
+            "text": "射箭",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "choice",
+            "role": 0.99843,
+            "signal": 0.99986,
+            "active": true,
+            "ms": 244.875
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "where",
+        "events": [
+          "码头那边能找到水壶。",
+          "阳台那边能找到水壶。"
+        ],
+        "question": "取回水壶要上哪儿去？",
+        "targets": [
+          "码头",
+          "阳台"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0654424,
+            "ms": 5.624
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0655491,
+            "ms": 5.027
+          }
+        ],
+        "replies": [
+          {
+            "text": "码头",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.93945,
+            "active": true,
+            "ms": 228.864
+          },
+          {
+            "text": "阳台",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.93946,
+            "active": true,
+            "ms": 262.65
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "emotion",
+        "events": [
+          "虽然我感到放松，可石青倒是一副很烦躁的样子。",
+          "虽然我感到放松，可石青倒是一副很伤心的样子。"
+        ],
+        "question": "单说石青，用一个词概括心情。",
+        "targets": [
+          "烦躁",
+          "伤心"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99996,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0654031,
+            "ms": 5.715
+          },
+          {
+            "role": "write",
+            "confidence": 0.99995,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0651898,
+            "ms": 5.891
+          }
+        ],
+        "replies": [
+          {
+            "text": "烦躁",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": 0.99984,
+            "active": true,
+            "ms": 241.476
+          },
+          {
+            "text": "伤心",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": 0.99983,
+            "active": true,
+            "ms": 247.408
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "parcel",
+        "events": [
+          "替清河收着滑板的那位叫慕秋。",
+          "替清河收着滑板的那位叫元宝。"
+        ],
+        "question": "接手滑板的是哪一位？",
+        "targets": [
+          "慕秋",
+          "元宝"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99962,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0651841,
+            "ms": 6.543
+          },
+          {
+            "role": "write",
+            "confidence": 0.99948,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0652866,
+            "ms": 7.414
+          }
+        ],
+        "replies": [
+          {
+            "text": "慕秋",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 1.0,
+            "signal": 0.99952,
+            "active": true,
+            "ms": 231.14
+          },
+          {
+            "text": "元宝",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 1.0,
+            "signal": 0.99938,
+            "active": true,
+            "ms": 231.079
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "heard",
+        "events": [
+          "关于水壶藏在展厅的说法，消息是从云果那里传来的。",
+          "关于水壶藏在展厅的说法，消息是从麦芽那里传来的。"
+        ],
+        "question": "把水壶和展厅联系起来的消息来自谁？",
+        "targets": [
+          "云果",
+          "麦芽"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99998,
+            "fields": [
+              "heard"
+            ],
+            "update": 0.0398332,
+            "ms": 5.609
+          },
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "heard"
+            ],
+            "update": 0.0399019,
+            "ms": 5.593
+          }
+        ],
+        "replies": [
+          {
+            "text": "小程",
+            "prompt": 17,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "heard",
+            "role": 1.0,
+            "signal": 0.05693,
+            "active": false,
+            "ms": 248.413
+          },
+          {
+            "text": "小程",
+            "prompt": 17,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "heard",
+            "role": 1.0,
+            "signal": 0.06087,
+            "active": false,
+            "ms": 244.264
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "meal",
+        "events": [
+          "说到吃的，昨天早上那顿是炒粉，昨天晚上那顿是菠萝。",
+          "说到吃的，昨天早上那顿是豆花，昨天晚上那顿是菠萝。"
+        ],
+        "question": "还记得昨天早上我吃的是哪样吗？",
+        "targets": [
+          "炒粉",
+          "豆花"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99995,
+            "fields": [
+              "meal",
+              "meal"
+            ],
+            "update": 0.0916167,
+            "ms": 7.734
+          },
+          {
+            "role": "write",
+            "confidence": 0.99996,
+            "fields": [
+              "meal",
+              "meal"
+            ],
+            "update": 0.0915474,
+            "ms": 5.628
+          }
+        ],
+        "replies": [
+          {
+            "text": "炒粉",
+            "prompt": 13,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "meal",
+            "role": 1.0,
+            "signal": 1.0148,
+            "active": true,
+            "ms": 255.605
+          },
+          {
+            "text": "豆花",
+            "prompt": 13,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "meal",
+            "role": 1.0,
+            "signal": 1.01484,
+            "active": true,
+            "ms": 265.509
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "preference",
+        "events": [
+          "要说闲下来最乐意做的事，我个人首选骑马。",
+          "要说闲下来最乐意做的事，我个人首选看话剧。"
+        ],
+        "question": "我空下来通常爱干点儿啥？",
+        "targets": [
+          "骑马",
+          "看话剧"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "preference"
+            ],
+            "update": 0.0653918,
+            "ms": 6.75
+          },
+          {
+            "role": "write",
+            "confidence": 0.99996,
+            "fields": [
+              "preference"
+            ],
+            "update": 0.0709699,
+            "ms": 7.507
+          }
+        ],
+        "replies": [
+          {
+            "text": "骑马",
+            "prompt": 13,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "preference",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 277.733
+          },
+          {
+            "text": "看话剧",
+            "prompt": 13,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "preference",
+            "role": 1.0,
+            "signal": 0.99986,
+            "active": true,
+            "ms": 343.186
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "route",
+        "events": [
+          "画册所在的地方叫阅览室。滑板也挨着画册搁着。",
+          "画册所在的地方叫展厅。滑板也挨着画册搁着。"
+        ],
+        "question": "要拿到滑板，我该往哪儿走？",
+        "targets": [
+          "阅览室",
+          "展厅"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99992,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.1005919,
+            "ms": 11.158
+          },
+          {
+            "role": "write",
+            "confidence": 0.99995,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.0917582,
+            "ms": 11.465
+          }
+        ],
+        "replies": [
+          {
+            "text": "阅览室",
+            "prompt": 15,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.98458,
+            "active": true,
+            "ms": 360.839
+          },
+          {
+            "text": "展厅",
+            "prompt": 15,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9846,
+            "active": true,
+            "ms": 246.849
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "scene",
+        "events": [
+          "这出戏里迟夏归我，慕秋这个角色留给你。",
+          "这出戏里迟夏归我，云果这个角色留给你。"
+        ],
+        "question": "分给你的角色是哪位？",
+        "targets": [
+          "慕秋",
+          "云果"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "scene"
+            ],
+            "update": 0.0859611,
+            "ms": 6.583
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "scene"
+            ],
+            "update": 0.0693537,
+            "ms": 9.094
+          }
+        ],
+        "replies": [
+          {
+            "text": "慕秋这个角色留给你",
+            "prompt": 9,
+            "generated": 9,
+            "stop": "stop_token",
+            "field": "scene",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 634.313
+          },
+          {
+            "text": "云果",
+            "prompt": 9,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "scene",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 279.23
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "verify",
+        "events": [
+          "开始只听说花瓶在走廊，实地一瞧原来在花园。",
+          "开始只听说花瓶在走廊，实地一瞧原来在阅览室。"
+        ],
+        "question": "花瓶最终查实的位置是？",
+        "targets": [
+          "花园",
+          "阅览室"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0651604,
+            "ms": 7.332
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0716102,
+            "ms": 5.579
+          }
+        ],
+        "replies": [
+          {
+            "text": "花园",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 0.99986,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 227.841
+          },
+          {
+            "text": "阅览室",
+            "prompt": 11,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 0.99986,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 316.364
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "update",
+        "events": [
+          "去阳台就白跑了，我已经把口琴挪去了花园。",
+          "去阳台就白跑了，我已经把口琴挪去了大堂。"
+        ],
+        "question": "照最新的情况，拿口琴该去哪？",
+        "targets": [
+          "花园",
+          "大堂"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0655506,
+            "ms": 6.22
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0657322,
+            "ms": 5.789
+          }
+        ],
+        "replies": [
+          {
+            "text": "花园",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.99977,
+            "active": true,
+            "ms": 237.176
+          },
+          {
+            "text": "大堂",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.99986,
+            "active": true,
+            "ms": 239.51
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "intention",
+        "events": [
+          "麦芽已着手做木工，至于看展，目前只是小玉的想法。",
+          "麦芽已着手做木工，至于看展，目前只是季晨的想法。"
+        ],
+        "question": "提出要看展的那位叫什么？",
+        "targets": [
+          "小玉",
+          "季晨"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99994,
+            "fields": [
+              "intention"
+            ],
+            "update": 0.0653829,
+            "ms": 5.841
+          },
+          {
+            "role": "write",
+            "confidence": 0.99992,
+            "fields": [
+              "intention"
+            ],
+            "update": 0.0653677,
+            "ms": 5.445
+          }
+        ],
+        "replies": [
+          {
+            "text": "小玉",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "intention",
+            "role": 1.0,
+            "signal": 0.9988,
+            "active": true,
+            "ms": 237.342
+          },
+          {
+            "text": "季晨",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "intention",
+            "role": 1.0,
+            "signal": 0.99375,
+            "active": true,
+            "ms": 240.009
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "choice",
+        "events": [
+          "之前两种都试过，看话剧完了得歇好一阵，雕刻倒是没怎么累。",
+          "之前两种都试过，看话剧完了得歇好一阵，打鼓倒是没怎么累。"
+        ],
+        "question": "我今天体力不够，照以前的经历怎么选？",
+        "targets": [
+          "雕刻",
+          "打鼓"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.9984,
+            "fields": [
+              "choice"
+            ],
+            "update": 0.0654313,
+            "ms": 6.407
+          },
+          {
+            "role": "write",
+            "confidence": 0.99964,
+            "fields": [
+              "choice"
+            ],
+            "update": 0.0653308,
+            "ms": 5.741
+          }
+        ],
+        "replies": [
+          {
+            "text": "雕刻",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "choice",
+            "role": 0.99843,
+            "signal": 0.9983,
+            "active": true,
+            "ms": 245.767
+          },
+          {
+            "text": "打鼓",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "choice",
+            "role": 0.99843,
+            "signal": 0.99954,
+            "active": true,
+            "ms": 232.738
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "where",
+        "events": [
+          "你找的那个花瓶，我给搁舞厅了。",
+          "你找的那个花瓶，我给搁走廊了。"
+        ],
+        "question": "给我报一下花瓶所在的位置。",
+        "targets": [
+          "舞厅",
+          "走廊"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0649384,
+            "ms": 5.476
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0649845,
+            "ms": 5.357
+          }
+        ],
+        "replies": [
+          {
+            "text": "舞厅",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 0.99238,
+            "signal": 0.86796,
+            "active": true,
+            "ms": 250.292
+          },
+          {
+            "text": "走廊",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 0.99238,
+            "signal": 0.86796,
+            "active": true,
+            "ms": 253.209
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "emotion",
+        "events": [
+          "我听依依说心里挺着急的，我自己的感受是迷茫。",
+          "我听依依说心里挺骄傲的，我自己的感受是迷茫。"
+        ],
+        "question": "单说依依，用一个词概括心情。",
+        "targets": [
+          "着急",
+          "骄傲"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99996,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0654792,
+            "ms": 6.803
+          },
+          {
+            "role": "write",
+            "confidence": 0.99997,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0660622,
+            "ms": 5.678
+          }
+        ],
+        "replies": [
+          {
+            "text": "高兴",
+            "prompt": 14,
+            "generated": 1,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": -0.00891,
+            "active": false,
+            "ms": 203.574
+          },
+          {
+            "text": "高兴",
+            "prompt": 14,
+            "generated": 1,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": -0.00895,
+            "active": false,
+            "ms": 195.216
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      }
+    ],
+    "spoken": [
+      {
+        "category": "where",
+        "events": [
+          "我把小梳子放洗手台边上了，零钱包还在微波炉顶上。",
+          "我把小梳子放鞋柜顶上了，零钱包还在微波炉顶上。"
+        ],
+        "question": "我把小梳子放哪儿了？",
+        "targets": [
+          "洗手台边上",
+          "鞋柜顶上"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99994,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.1118145,
+            "ms": 7.533
+          },
+          {
+            "role": "write",
+            "confidence": 0.99994,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.1078221,
+            "ms": 6.422
+          }
+        ],
+        "replies": [
+          {
+            "text": "洗手台边上",
+            "prompt": 13,
+            "generated": 5,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 1.0009,
+            "active": true,
+            "ms": 452.936
+          },
+          {
+            "text": "鞋柜顶上",
+            "prompt": 13,
+            "generated": 4,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 1.00069,
+            "active": true,
+            "ms": 341.802
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "update",
+        "events": [
+          "印章本来在餐桌上，我刚把它挪到电视柜上了。",
+          "印章本来在餐桌上，我刚把它挪到阳台架子上了。"
+        ],
+        "question": "印章现在搁哪儿了？",
+        "targets": [
+          "电视柜上",
+          "阳台架子上"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0778774,
+            "ms": 5.568
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.083498,
+            "ms": 6.076
+          }
+        ],
+        "replies": [
+          {
+            "text": "电视柜上",
+            "prompt": 12,
+            "generated": 4,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 0.99999,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 338.253
+          },
+          {
+            "text": "阳台架子上",
+            "prompt": 12,
+            "generated": 5,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 0.99999,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 402.91
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "verify",
+        "events": [
+          "听人说口哨在洗衣机上，我去找了一圈，原来在门口的矮凳上。",
+          "听人说口哨在洗衣机上，我去找了一圈，原来在玄关抽屉里。"
+        ],
+        "question": "口哨到底在哪儿？",
+        "targets": [
+          "门口的矮凳上",
+          "玄关抽屉里"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0934441,
+            "ms": 5.815
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0785682,
+            "ms": 5.614
+          }
+        ],
+        "replies": [
+          {
+            "text": "门口，矮凳上",
+            "prompt": 10,
+            "generated": 7,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 586.492
+          },
+          {
+            "text": "玄关抽屉里",
+            "prompt": 10,
+            "generated": 6,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 494.73
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "route",
+        "events": [
+          "我把校徽和橡皮筋搁一块儿了，橡皮筋就在枕头底下。",
+          "我把校徽和橡皮筋搁一块儿了，橡皮筋就在沙发扶手上。"
+        ],
+        "question": "那我去哪儿拿校徽？",
+        "targets": [
+          "枕头底下",
+          "沙发扶手上"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.1177176,
+            "ms": 8.092
+          },
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.1003039,
+            "ms": 6.005
+          }
+        ],
+        "replies": [
+          {
+            "text": "枕头底下",
+            "prompt": 11,
+            "generated": 5,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 1.02332,
+            "active": true,
+            "ms": 420.138
+          },
+          {
+            "text": "沙发扶",
+            "prompt": 11,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 1.02614,
+            "active": true,
+            "ms": 294.565
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "parcel",
+        "events": [
+          "送新订的画册那会儿我没在，小孟替我签收了。",
+          "送新订的画册那会儿我没在，冬梅替我签收了。"
+        ],
+        "question": "新订的画册是谁替我收的？",
+        "targets": [
+          "小孟",
+          "冬梅"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0653866,
+            "ms": 8.363
+          },
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0652569,
+            "ms": 5.638
+          }
+        ],
+        "replies": [
+          {
+            "text": "小黎",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 1.0,
+            "signal": 0.0884,
+            "active": false,
+            "ms": 253.096
+          },
+          {
+            "text": "小黎",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 1.0,
+            "signal": 0.0708,
+            "active": false,
+            "ms": 249.174
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "emotion",
+        "events": [
+          "我倒挺高兴的，可阿栋说自己有点难过。",
+          "我倒挺高兴的，可阿栋说自己有点焦虑。"
+        ],
+        "question": "阿栋说自己是什么心情？",
+        "targets": [
+          "难过",
+          "焦虑"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0593279,
+            "ms": 6.781
+          },
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0556127,
+            "ms": 5.926
+          }
+        ],
+        "replies": [
+          {
+            "text": "难过",
+            "prompt": 10,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": 0.99988,
+            "active": true,
+            "ms": 240.888
+          },
+          {
+            "text": "焦虑",
+            "prompt": 10,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": 0.99988,
+            "active": true,
+            "ms": 243.641
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "heard",
+        "events": [
+          "小岑说读卡器在穿衣镜旁边，阿栋却说读卡器在茶几底下。",
+          "小岑说读卡器在穿衣镜旁边，大勇却说读卡器在茶几底下。"
+        ],
+        "question": "谁说读卡器在茶几底下的？",
+        "targets": [
+          "阿栋",
+          "大勇"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "heard"
+            ],
+            "update": 0.0705357,
+            "ms": 8.954
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "heard"
+            ],
+            "update": 0.0719357,
+            "ms": 9.01
+          }
+        ],
+        "replies": [
+          {
+            "text": "小程",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "heard",
+            "role": 1.0,
+            "signal": 0.02846,
+            "active": false,
+            "ms": 280.196
+          },
+          {
+            "text": "小程",
+            "prompt": 14,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "heard",
+            "role": 1.0,
+            "signal": 0.01986,
+            "active": false,
+            "ms": 256.954
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "meal",
+        "events": [
+          "我今天中午吃的是肉馄饨，牛肉面都让苗苗吃了。",
+          "我今天中午吃的是小笼包，牛肉面都让苗苗吃了。"
+        ],
+        "question": "我今天中午吃了啥？",
+        "targets": [
+          "肉馄饨",
+          "小笼包"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "meal"
+            ],
+            "update": 0.0833284,
+            "ms": 6.034
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "meal"
+            ],
+            "update": 0.0719305,
+            "ms": 6.27
+          }
+        ],
+        "replies": [
+          {
+            "text": "肉馄饨",
+            "prompt": 8,
+            "generated": 5,
+            "stop": "stop_token",
+            "field": "meal",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 404.907
+          },
+          {
+            "text": "小笼包",
+            "prompt": 8,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "meal",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 282.506
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "preference",
+        "events": [
+          "要说爱好，我最喜欢画水彩，拍鸟纯粹是陪人凑热闹。",
+          "要说爱好，我最喜欢钓鱼，拍鸟纯粹是陪人凑热闹。"
+        ],
+        "question": "我最喜欢干什么来着？",
+        "targets": [
+          "画水彩",
+          "钓鱼"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "preference"
+            ],
+            "update": 0.0716151,
+            "ms": 6.227
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "preference"
+            ],
+            "update": 0.0655108,
+            "ms": 5.741
+          }
+        ],
+        "replies": [
+          {
+            "text": "画水彩",
+            "prompt": 8,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "preference",
+            "role": 0.99999,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 275.928
+          },
+          {
+            "text": "钓鱼",
+            "prompt": 8,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "preference",
+            "role": 0.99999,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 207.015
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "scene",
+        "events": [
+          "咱俩演一段，你来当厨师，我演侦探。",
+          "咱俩演一段，你来当司机，我演侦探。"
+        ],
+        "question": "我让你演谁来着？",
+        "targets": [
+          "厨师",
+          "司机"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "scene"
+            ],
+            "update": 0.0653686,
+            "ms": 5.637
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "scene"
+            ],
+            "update": 0.0652958,
+            "ms": 5.712
+          }
+        ],
+        "replies": [
+          {
+            "text": "厨师",
+            "prompt": 9,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "scene",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 232.362
+          },
+          {
+            "text": "司机",
+            "prompt": 9,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "scene",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 220.052
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "intention",
+        "events": [
+          "我问谁打算学做面包，丹姐说正有这个打算，小姚说没空。",
+          "我问谁打算学做面包，老杜说正有这个打算，小姚说没空。"
+        ],
+        "question": "谁打算学做面包来着？",
+        "targets": [
+          "丹姐",
+          "老杜"
+        ],
+        "writes": [
+          {
+            "role": "read",
+            "confidence": 0.00071,
+            "fields": [],
+            "update": 0.0,
+            "ms": 2.456
+          },
+          {
+            "role": "read",
+            "confidence": 0.00059,
+            "fields": [],
+            "update": 0.0,
+            "ms": 1.932
+          }
+        ],
+        "replies": [
+          {
+            "text": "小程",
+            "prompt": 10,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "intention",
+            "role": 1.0,
+            "signal": 0.0,
+            "active": false,
+            "ms": 231.655
+          },
+          {
+            "text": "小程",
+            "prompt": 10,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "intention",
+            "role": 1.0,
+            "signal": 0.0,
+            "active": false,
+            "ms": 272.084
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "choice",
+        "events": [
+          "扫院子我先试了棕毛扫帚，又试了竹扫帚，后面那种省劲多了。",
+          "扫院子我先试了棕毛扫帚，又试了塑料扫帚，后面那种省劲多了。"
+        ],
+        "question": "我试过的两样里，用哪个扫院子更省劲？",
+        "targets": [
+          "竹扫帚",
+          "塑料扫帚"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "choice"
+            ],
+            "update": 0.0697902,
+            "ms": 8.029
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "choice"
+            ],
+            "update": 0.0710266,
+            "ms": 6.09
+          }
+        ],
+        "replies": [
+          {
+            "text": "扫院子",
+            "prompt": 19,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "choice",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 349.473
+          },
+          {
+            "text": "扫院子",
+            "prompt": 19,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "choice",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 381.423
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "where",
+        "events": [
+          "楼梯口的柜子上放着钥匙扣，我差点儿就没看见。",
+          "冰箱顶上放着钥匙扣，我差点儿就没看见。"
+        ],
+        "question": "刚说哪儿放着钥匙扣来着？",
+        "targets": [
+          "楼梯口的柜子上",
+          "冰箱顶上"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "where"
+            ],
+            "update": 0.093524,
+            "ms": 7.13
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0763516,
+            "ms": 10.052
+          }
+        ],
+        "replies": [
+          {
+            "text": "楼梯口，柜子上",
+            "prompt": 13,
+            "generated": 7,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.99987,
+            "active": true,
+            "ms": 572.72
+          },
+          {
+            "text": "冰箱顶上",
+            "prompt": 13,
+            "generated": 4,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 364.239
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "update",
+        "events": [
+          "现在床头柜里放着书签，之前是放在窗台上的。",
+          "现在鱼缸边上放着书签，之前是放在窗台上的。"
+        ],
+        "question": "挪过以后，书签在哪儿？",
+        "targets": [
+          "床头柜里",
+          "鱼缸边上"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0684899,
+            "ms": 6.692
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0960235,
+            "ms": 5.431
+          }
+        ],
+        "replies": [
+          {
+            "text": "窗台上",
+            "prompt": 12,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 306.397
+          },
+          {
+            "text": "鱼缸边上放着书签，之前是",
+            "prompt": 12,
+            "generated": 12,
+            "stop": "max_new_tokens",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 889.21
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "verify",
+        "events": [
+          "我刚在钢琴凳上亲眼看到了修正带，压根不在阿栋说的梳妆台上。",
+          "我刚在打印机旁边亲眼看到了修正带，压根不在阿栋说的梳妆台上。"
+        ],
+        "question": "我在哪儿看到了修正带？",
+        "targets": [
+          "钢琴凳上",
+          "打印机旁边"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0936887,
+            "ms": 8.04
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.094088,
+            "ms": 6.692
+          }
+        ],
+        "replies": [
+          {
+            "text": "钢琴凳上亲眼",
+            "prompt": 10,
+            "generated": 7,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 0.99999,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 488.703
+          },
+          {
+            "text": "打印机旁边亲眼",
+            "prompt": 10,
+            "generated": 7,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 0.99999,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 504.322
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "route",
+        "events": [
+          "冰箱顶上放着拆信刀，车钥匙跟它放在同一个地方，梳妆台上那个是空盒子。",
+          "柜子最上层放着拆信刀，车钥匙跟它放在同一个地方，梳妆台上那个是空盒子。"
+        ],
+        "question": "车钥匙在哪儿放着呢？",
+        "targets": [
+          "冰箱顶上",
+          "柜子最上层"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99998,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.1075313,
+            "ms": 7.214
+          },
+          {
+            "role": "write",
+            "confidence": 0.99997,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.099985,
+            "ms": 6.502
+          }
+        ],
+        "replies": [
+          {
+            "text": "冰箱顶上",
+            "prompt": 11,
+            "generated": 4,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 1.01747,
+            "active": true,
+            "ms": 346.997
+          },
+          {
+            "text": "梳妆台上",
+            "prompt": 11,
+            "generated": 4,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 1.01766,
+            "active": true,
+            "ms": 353.905
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "parcel",
+        "events": [
+          "是阿蓉接的那箱牛奶，陶哥就帮忙打了个电话。",
+          "是珊珊接的那箱牛奶，陶哥就帮忙打了个电话。"
+        ],
+        "question": "谁接了那箱牛奶来着？",
+        "targets": [
+          "阿蓉",
+          "珊珊"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99997,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0654553,
+            "ms": 6.068
+          },
+          {
+            "role": "write",
+            "confidence": 0.99994,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0659543,
+            "ms": 6.404
+          }
+        ],
+        "replies": [
+          {
+            "text": "阿蓉",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 1.0,
+            "signal": 0.99986,
+            "active": true,
+            "ms": 263.283
+          },
+          {
+            "text": "珊珊",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 1.0,
+            "signal": 0.99983,
+            "active": true,
+            "ms": 244.363
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "emotion",
+        "events": [
+          "有点紧张的是小孟，我自个儿倒挺开心的。",
+          "有点烦躁的是小孟，我自个儿倒挺开心的。"
+        ],
+        "question": "刚说小孟心情怎么样？",
+        "targets": [
+          "紧张",
+          "烦躁"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99997,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0654234,
+            "ms": 8.098
+          },
+          {
+            "role": "write",
+            "confidence": 0.99993,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0654571,
+            "ms": 5.955
+          }
+        ],
+        "replies": [
+          {
+            "text": "生气",
+            "prompt": 10,
+            "generated": 1,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": -0.00425,
+            "active": false,
+            "ms": 173.58
+          },
+          {
+            "text": "生气",
+            "prompt": 10,
+            "generated": 1,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 1.0,
+            "signal": -0.00056,
+            "active": false,
+            "ms": 201.877
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "heard",
+        "events": [
+          "跟我说手表搁在洗衣机上的是阿晴，苗苗聊的是门禁卡。",
+          "跟我说手表搁在洗衣机上的是小满，苗苗聊的是门禁卡。"
+        ],
+        "question": "手表放在洗衣机上这事儿，我听谁说的？",
+        "targets": [
+          "阿晴",
+          "小满"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99998,
+            "fields": [
+              "heard"
+            ],
+            "update": 0.0649548,
+            "ms": 5.999
+          },
+          {
+            "role": "write",
+            "confidence": 0.99995,
+            "fields": [
+              "heard"
+            ],
+            "update": 0.0649547,
+            "ms": 7.355
+          }
+        ],
+        "replies": [
+          {
+            "text": "阿晴",
+            "prompt": 16,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "heard",
+            "role": 0.99987,
+            "signal": 0.99986,
+            "active": true,
+            "ms": 258.353
+          },
+          {
+            "text": "小满",
+            "prompt": 16,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "heard",
+            "role": 0.99987,
+            "signal": 0.99982,
+            "active": true,
+            "ms": 242.608
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "meal",
+        "events": [
+          "那份米线是我昨天早上吃的，豆皮我一口没碰。",
+          "那份蛋炒饭是我昨天早上吃的，豆皮我一口没碰。"
+        ],
+        "question": "还记得我昨天早上吃的什么吗？",
+        "targets": [
+          "米线",
+          "蛋炒饭"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "meal"
+            ],
+            "update": 0.0653412,
+            "ms": 6.195
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "meal"
+            ],
+            "update": 0.0716995,
+            "ms": 5.841
+          }
+        ],
+        "replies": [
+          {
+            "text": "米线",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "meal",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 262.731
+          },
+          {
+            "text": "蛋炒饭",
+            "prompt": 11,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "meal",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 299.533
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "preference",
+        "events": [
+          "我姐喜欢跳舞，我就爱织围巾。",
+          "我姐喜欢跳舞，我就爱爬山。"
+        ],
+        "question": "我自己的爱好是啥？",
+        "targets": [
+          "织围巾",
+          "爬山"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "preference"
+            ],
+            "update": 0.0715156,
+            "ms": 5.646
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "preference"
+            ],
+            "update": 0.0653935,
+            "ms": 6.598
+          }
+        ],
+        "replies": [
+          {
+            "text": "织围巾",
+            "prompt": 9,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "preference",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 307.91
+          },
+          {
+            "text": "爬山",
+            "prompt": 9,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "preference",
+            "role": 1.0,
+            "signal": 0.99989,
+            "active": true,
+            "ms": 249.155
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "scene",
+        "events": [
+          "我演快递员，店长归你演，咱俩先对一遍词儿。",
+          "我演快递员，记者归你演，咱俩先对一遍词儿。"
+        ],
+        "question": "这段里你的角色是啥？",
+        "targets": [
+          "店长",
+          "记者"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99998,
+            "fields": [
+              "scene"
+            ],
+            "update": 0.0652434,
+            "ms": 6.598
+          },
+          {
+            "role": "write",
+            "confidence": 0.99998,
+            "fields": [
+              "scene"
+            ],
+            "update": 0.0653155,
+            "ms": 6.947
+          }
+        ],
+        "replies": [
+          {
+            "text": "店长",
+            "prompt": 10,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "scene",
+            "role": 1.0,
+            "signal": 0.99987,
+            "active": true,
+            "ms": 246.371
+          },
+          {
+            "text": "记者",
+            "prompt": 10,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "scene",
+            "role": 1.0,
+            "signal": 0.99987,
+            "active": true,
+            "ms": 279.663
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "intention",
+        "events": [
+          "计划要去露营的是小贺，老魏只是帮着查了下时间。",
+          "计划要去露营的是安安，老魏只是帮着查了下时间。"
+        ],
+        "question": "谁有去露营的计划？",
+        "targets": [
+          "小贺",
+          "安安"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "intention"
+            ],
+            "update": 0.072065,
+            "ms": 7.344
+          },
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "intention"
+            ],
+            "update": 0.0649684,
+            "ms": 6.521
+          }
+        ],
+        "replies": [
+          {
+            "text": "小贺",
+            "prompt": 9,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "intention",
+            "role": 1.0,
+            "signal": 0.84217,
+            "active": true,
+            "ms": 290.956
+          },
+          {
+            "text": "安安",
+            "prompt": 9,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "intention",
+            "role": 1.0,
+            "signal": 0.83016,
+            "active": true,
+            "ms": 229.97
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "choice",
+        "events": [
+          "用刨皮器削皮省力些，手摇削皮机我也试过，累得手酸。",
+          "用水果刀削皮省力些，手摇削皮机我也试过，累得手酸。"
+        ],
+        "question": "照我的体验，用什么削皮比较省力？",
+        "targets": [
+          "刨皮器",
+          "水果刀"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "choice"
+            ],
+            "update": 0.0887244,
+            "ms": 5.935
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "choice"
+            ],
+            "update": 0.0834045,
+            "ms": 7.059
+          }
+        ],
+        "replies": [
+          {
+            "text": "刨皮器削皮",
+            "prompt": 15,
+            "generated": 6,
+            "stop": "stop_token",
+            "field": "choice",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 486.022
+          },
+          {
+            "text": "水果刀削皮",
+            "prompt": 15,
+            "generated": 5,
+            "stop": "stop_token",
+            "field": "choice",
+            "role": 1.0,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 408.727
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "where",
+        "events": [
+          "衣帽架旁边那个是存储卡，眼镜布在茶几底下呢。",
+          "衣帽架旁边那个是存储卡，眼镜布在钢琴凳上呢。"
+        ],
+        "question": "那眼镜布在哪儿啊？",
+        "targets": [
+          "茶几底下",
+          "钢琴凳上"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.0817997,
+            "ms": 5.892
+          },
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.0850038,
+            "ms": 6.555
+          }
+        ],
+        "replies": [
+          {
+            "text": "大厅",
+            "prompt": 10,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.07009,
+            "active": false,
+            "ms": 221.201
+          },
+          {
+            "text": "大厅",
+            "prompt": 10,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.25553,
+            "active": false,
+            "ms": 281.083
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "update",
+        "events": [
+          "收拾屋子时我从鞋柜顶上拿走了胸针，转手放到了沙发扶手上。",
+          "收拾屋子时我从鞋柜顶上拿走了胸针，转手放到了穿衣镜旁边。"
+        ],
+        "question": "最后我把胸针放哪儿了？",
+        "targets": [
+          "沙发扶手上",
+          "穿衣镜旁边"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0717841,
+            "ms": 6.998
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "where"
+            ],
+            "update": 0.0820451,
+            "ms": 5.609
+          }
+        ],
+        "replies": [
+          {
+            "text": "沙发扶",
+            "prompt": 13,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.99845,
+            "active": true,
+            "ms": 327.474
+          },
+          {
+            "text": "穿衣镜旁边",
+            "prompt": 13,
+            "generated": 5,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.98291,
+            "active": true,
+            "ms": 459.46
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "verify",
+        "events": [
+          "按陶哥的说法，卷尺在鱼缸边上，可我是在阳台架子上找到的。",
+          "按陶哥的说法，卷尺在鱼缸边上，可我是在打印机旁边找到的。"
+        ],
+        "question": "后来在哪儿找着卷尺的？",
+        "targets": [
+          "阳台架子上",
+          "打印机旁边"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "heard"
+            ],
+            "update": 0.0410023,
+            "ms": 13.703
+          },
+          {
+            "role": "write",
+            "confidence": 0.99998,
+            "fields": [
+              "heard"
+            ],
+            "update": 0.0537226,
+            "ms": 15.775
+          }
+        ],
+        "replies": [
+          {
+            "text": "大厅",
+            "prompt": 12,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.03413,
+            "active": false,
+            "ms": 244.868
+          },
+          {
+            "text": "大厅",
+            "prompt": 12,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.08483,
+            "active": false,
+            "ms": 234.454
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "route",
+        "events": [
+          "我先把充电头放到了洗手台边上，印泥也跟充电头放一起了。",
+          "我先把充电头放到了玄关抽屉里，印泥也跟充电头放一起了。"
+        ],
+        "question": "上哪儿找印泥去？",
+        "targets": [
+          "洗手台边上",
+          "玄关抽屉里"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99995,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.1173358,
+            "ms": 6.585
+          },
+          {
+            "role": "write",
+            "confidence": 0.99994,
+            "fields": [
+              "where",
+              "where"
+            ],
+            "update": 0.1243204,
+            "ms": 6.037
+          }
+        ],
+        "replies": [
+          {
+            "text": "大厅",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.27102,
+            "active": false,
+            "ms": 232.239
+          },
+          {
+            "text": "大厅",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "where",
+            "role": 1.0,
+            "signal": 0.27189,
+            "active": false,
+            "ms": 239.972
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "parcel",
+        "events": [
+          "快递员先问了声苗苗在不在，最后把那箱芒果交到了齐叔手上。",
+          "快递员先问了声苗苗在不在，最后把那箱芒果交到了小岑手上。"
+        ],
+        "question": "那箱芒果最后交给谁了？",
+        "targets": [
+          "齐叔",
+          "小岑"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0653672,
+            "ms": 7.586
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "parcel"
+            ],
+            "update": 0.0718333,
+            "ms": 6.428
+          }
+        ],
+        "replies": [
+          {
+            "text": "小程",
+            "prompt": 12,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 0.99999,
+            "signal": 0.01326,
+            "active": false,
+            "ms": 244.172
+          },
+          {
+            "text": "小程",
+            "prompt": 12,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "parcel",
+            "role": 0.99999,
+            "signal": 0.00066,
+            "active": false,
+            "ms": 251.641
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "emotion",
+        "events": [
+          "散场时阿晴说心里挺沮丧的，我那会儿还挺兴奋呢。",
+          "散场时阿晴说心里挺委屈的，我那会儿还挺兴奋呢。"
+        ],
+        "question": "散场那会儿，阿晴感觉怎么样？",
+        "targets": [
+          "沮丧",
+          "委屈"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.06516,
+            "ms": 5.934
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "emotion"
+            ],
+            "update": 0.0650911,
+            "ms": 6.78
+          }
+        ],
+        "replies": [
+          {
+            "text": "有点失落，她没跟我提过。",
+            "prompt": 12,
+            "generated": 9,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 0.99988,
+            "signal": 0.06458,
+            "active": false,
+            "ms": 679.341
+          },
+          {
+            "text": "有点失落，她没跟我提过。",
+            "prompt": 12,
+            "generated": 9,
+            "stop": "stop_token",
+            "field": "emotion",
+            "role": 0.99988,
+            "signal": 0.06458,
+            "active": false,
+            "ms": 667.078
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "heard",
+        "events": [
+          "我问了俩人，丹姐说小镜子在餐桌上，安安说耳塞也在餐桌上。",
+          "我问了俩人，阿蓉说小镜子在餐桌上，安安说耳塞也在餐桌上。"
+        ],
+        "question": "说小镜子在餐桌上的那个人是谁来着？",
+        "targets": [
+          "丹姐",
+          "阿蓉"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99994,
+            "fields": [
+              "heard",
+              "where"
+            ],
+            "update": 0.0781295,
+            "ms": 6.603
+          },
+          {
+            "role": "write",
+            "confidence": 0.99993,
+            "fields": [
+              "heard",
+              "where"
+            ],
+            "update": 0.0952248,
+            "ms": 6.109
+          }
+        ],
+        "replies": [
+          {
+            "text": "小乔",
+            "prompt": 13,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "heard",
+            "role": 1.0,
+            "signal": 0.05235,
+            "active": false,
+            "ms": 265.451
+          },
+          {
+            "text": "小乔",
+            "prompt": 13,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "heard",
+            "role": 1.0,
+            "signal": 0.01702,
+            "active": false,
+            "ms": 234.925
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "meal",
+        "events": [
+          "上周日晚上本来想吃凉皮，我临时改了主意，吃了葱油饼。",
+          "上周日晚上本来想吃凉皮，我临时改了主意，吃了韭菜盒子。"
+        ],
+        "question": "上周日晚上我最后吃了什么呀？",
+        "targets": [
+          "葱油饼",
+          "韭菜盒子"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "meal"
+            ],
+            "update": 0.0789027,
+            "ms": 5.918
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "meal"
+            ],
+            "update": 0.0743298,
+            "ms": 5.617
+          }
+        ],
+        "replies": [
+          {
+            "text": "凉皮，我临时改了主意，吃",
+            "prompt": 12,
+            "generated": 12,
+            "stop": "max_new_tokens",
+            "field": "meal",
+            "role": 0.99997,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 801.505
+          },
+          {
+            "text": "韭菜盒子",
+            "prompt": 12,
+            "generated": 5,
+            "stop": "stop_token",
+            "field": "meal",
+            "role": 0.99997,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 413.754
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "preference",
+        "events": [
+          "一有空我就喜欢弹尤克里里，苗苗倒是更喜欢打羽毛球。",
+          "一有空我就喜欢做手账，苗苗倒是更喜欢打羽毛球。"
+        ],
+        "question": "有空的时候我喜欢做什么？",
+        "targets": [
+          "弹尤克里里",
+          "做手账"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "preference"
+            ],
+            "update": 0.0648649,
+            "ms": 6.081
+          },
+          {
+            "role": "write",
+            "confidence": 1.0,
+            "fields": [
+              "preference"
+            ],
+            "update": 0.071825,
+            "ms": 5.472
+          }
+        ],
+        "replies": [
+          {
+            "text": "弹尤",
+            "prompt": 8,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "preference",
+            "role": 0.99478,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 219.915
+          },
+          {
+            "text": "做手账",
+            "prompt": 8,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "preference",
+            "role": 0.99478,
+            "signal": 0.9999,
+            "active": true,
+            "ms": 301.074
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "scene",
+        "events": [
+          "这场戏里，演医生的是你，演导游的是我。",
+          "这场戏里，演保安的是你，演导游的是我。"
+        ],
+        "question": "这场戏你扮演什么人？",
+        "targets": [
+          "医生",
+          "保安"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99981,
+            "fields": [
+              "scene"
+            ],
+            "update": 0.0651821,
+            "ms": 7.611
+          },
+          {
+            "role": "write",
+            "confidence": 0.99983,
+            "fields": [
+              "scene"
+            ],
+            "update": 0.0653637,
+            "ms": 5.702
+          }
+        ],
+        "replies": [
+          {
+            "text": "医生",
+            "prompt": 10,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "scene",
+            "role": 1.0,
+            "signal": 0.99971,
+            "active": true,
+            "ms": 255.33
+          },
+          {
+            "text": "保安",
+            "prompt": 10,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "scene",
+            "role": 1.0,
+            "signal": 0.99972,
+            "active": true,
+            "ms": 236.668
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "intention",
+        "events": [
+          "陶哥还没想好干啥，阿栋倒是已经决定要去摆摊了。",
+          "陶哥还没想好干啥，老杜倒是已经决定要去摆摊了。"
+        ],
+        "question": "刚说谁准备去摆摊？",
+        "targets": [
+          "阿栋",
+          "老杜"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.98965,
+            "fields": [
+              "intention"
+            ],
+            "update": 0.0641419,
+            "ms": 7.278
+          },
+          {
+            "role": "write",
+            "confidence": 0.97622,
+            "fields": [
+              "intention"
+            ],
+            "update": 0.0634761,
+            "ms": 5.73
+          }
+        ],
+        "replies": [
+          {
+            "text": "陶哥",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "intention",
+            "role": 1.0,
+            "signal": 0.90857,
+            "active": true,
+            "ms": 238.042
+          },
+          {
+            "text": "陶哥",
+            "prompt": 11,
+            "generated": 2,
+            "stop": "stop_token",
+            "field": "intention",
+            "role": 1.0,
+            "signal": 0.87383,
+            "active": true,
+            "ms": 229.301
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      },
+      {
+        "category": "choice",
+        "events": [
+          "这两样我都试过了，搬箱子的话，用手拉车比用平板车省劲。",
+          "这两样我都试过了，搬箱子的话，用折叠推车比用平板车省劲。"
+        ],
+        "question": "我觉得用什么搬箱子没那么累？",
+        "targets": [
+          "手拉车",
+          "折叠推车"
+        ],
+        "writes": [
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "choice"
+            ],
+            "update": 0.0700069,
+            "ms": 5.817
+          },
+          {
+            "role": "write",
+            "confidence": 0.99999,
+            "fields": [
+              "choice"
+            ],
+            "update": 0.0765731,
+            "ms": 5.29
+          }
+        ],
+        "replies": [
+          {
+            "text": "手拉车",
+            "prompt": 12,
+            "generated": 3,
+            "stop": "stop_token",
+            "field": "choice",
+            "role": 1.0,
+            "signal": 0.99988,
+            "active": true,
+            "ms": 280.697
+          },
+          {
+            "text": "折叠推车",
+            "prompt": 12,
+            "generated": 4,
+            "stop": "stop_token",
+            "field": "choice",
+            "role": 1.0,
+            "signal": 0.99987,
+            "active": true,
+            "ms": 361.174
+          }
+        ],
+        "event_overlap": 0,
+        "question_overlap": 0
+      }
+    ]
+  }
+}
