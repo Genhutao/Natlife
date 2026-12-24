@@ -75,7 +75,17 @@ def observe_action(flow, day, c, out, now):
         and style == "conversation"
         and op.get("discussed")
         and op.get("anchor")
-        in ("obliged", "discretion", "prior_done", "prior_request", "inverse_request")
+        in (
+            "obliged",
+            "discretion",
+            "prior_done",
+            "prior_request",
+            "inverse_request",
+            "initial_done",
+            "initial_request",
+            "request_owner",
+            "prior_formula",
+        )
     ):
         # Carry focus, without creating a new request, answer, or motive.
         return tuple(

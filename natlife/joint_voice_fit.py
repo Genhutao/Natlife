@@ -101,14 +101,17 @@ SPECIAL = {
 }
 
 
-def course(acts=ACTS, extra=None):
+def course(acts=ACTS, extra=None, special=None):
     base = dict(DEMO)
     if extra:
         base.update(extra)
     base.update({"topic_" + k: w for k, w in zip(TOPICS, TERMS, strict=True)})
     if set(base) != set(acts):
         raise ValueError(set(acts) ^ set(base))
-    for actor, utterances in [("none", base), *SPECIAL.items()]:
+    roles = {k: dict(v) for k, v in SPECIAL.items()}
+    for role, phrases in (special or {}).items():
+        roles.setdefault(role, {}).update(phrases)
+    for actor, utterances in [("none", base), *roles.items()]:
         for key, s in utterances.items():
             lines = s.split("|")
             if len(lines) not in (1, VARIANTS):
@@ -118,7 +121,7 @@ def course(acts=ACTS, extra=None):
                     yield acts.index(key), ROLES.index(actor), v, n, lines[v % len(lines)]
 
 
-def run(seed=73981, steps=3650, *, name=NAME, acts=ACTS, extra=None, sources=()):
+def run(seed=73981, steps=3650, *, name=NAME, acts=ACTS, extra=None, sources=(), special=None):
     dst = ROOT / "adapters" / (name + ".pt")
     report = ROOT / "results" / ("train_" + name + ".json")
     if dst.exists() or report.exists():
@@ -126,7 +129,7 @@ def run(seed=73981, steps=3650, *, name=NAME, acts=ACTS, extra=None, sources=())
     torch.set_num_threads(2)
     torch.manual_seed(seed)
     r = Random(seed)
-    rows = list(course(acts, extra))
+    rows = list(course(acts, extra, special))
     alphabet = [0, 0, EOS] + sorted({x for *_, s in rows for x in symbols(s.replace("#", ""))})
     indices = {k: i for i, k in enumerate(alphabet)}
     labels = torch.tensor([row[:4] for row in rows])

@@ -156,13 +156,20 @@ def create_app(
     occasions=False,
     interaction=False,
     choices=False,
+    reference=False,
 ):
+    if reference and not choices:
+        raise ValueError("reference requires choices")
     if choices and not (quantities and autonomy):
         raise ValueError("choices requires autonomous tasks")
     stance_model = "n1_response_position" if choices else "n1_response_attitude_tone"
     purpose_model = "n1_joint_direction" if choices else "n1_joint_identity"
     joint_model = "n1_joint_voice_direction" if choices else "n1_joint_voice"
     expression_model = "n1_expression_consistent" if choices else "n1_expression_ellipsis"
+    if reference:
+        purpose_model = "n1_joint_register"
+        stance_model = "n1_response_stage"
+        joint_model = "n1_joint_voice_witness"
     if interaction and not (quantities and autonomy):
         raise ValueError("interaction learning requires autonomous tasks")
     if autonomy and not (attention and proactive and reverie):
@@ -282,6 +289,7 @@ def create_app(
                     app.state.network.tasks = Tasks.load(
                         app.state.network.quantities.machine,
                         reader=expression_model,
+                        editor=components.get("editor"),
                         attitude=stance_model,
                         followup="n1_response_clarify" if choices else None,
                     )
@@ -419,6 +427,13 @@ def create_app(
             from .purpose_voice import Voice as PurposeVoice
 
             app.state.network.purpose = JointTurn.load(purpose_model)
+            if reference:
+                from .relationship import RelationNet
+                from .role_entry import RoleEntry
+
+                app.state.network.role_entry = RoleEntry.load(components["role_entry"])
+
+                app.state.network.relationships = RelationNet.load(components["relationships"])
             app.state.network.gist = Gist.load()
             app.state.network.joint_voice = JointVoice.load(joint_model)
             app.state.network.purpose_voice = PurposeVoice.load()
@@ -576,6 +591,12 @@ def create_app(
         components.update(claims=claims, commitments="n1_commitments", claim_voice="n1_claims_voice")
     if frames:
         components["frames"] = frames
+    if reference:
+        components.update(
+            relationships="n1_relationship_activity",
+            editor="n1_expression_edit_context",
+            role_entry="n1_role_entry_intent",
+        )
     if quantities:
         components["quantities"] = quantities
         if autonomy:
@@ -590,8 +611,10 @@ def create_app(
         from .interaction_session import READER
 
         components.update(
-            interaction="n1_interaction_synapses", influence="n1_interaction_influence",
-            evaluation=READER, feedback_voice="n1_interaction_voice",
+            interaction="n1_interaction_synapses",
+            influence="n1_interaction_influence",
+            evaluation=READER,
+            feedback_voice="n1_interaction_voice",
         )
     if motives:
         components["motives"] = motives
@@ -1231,6 +1254,7 @@ if __name__ == "__main__":
     parser.add_argument("--occasions", action="store_true")
     parser.add_argument("--interaction", action="store_true")
     parser.add_argument("--choices", action="store_true")
+    parser.add_argument("--reference", action="store_true")
     parser.add_argument("--outcomes")
     parser.add_argument("--frames")
     parser.add_argument("--resumption")
@@ -1313,6 +1337,7 @@ if __name__ == "__main__":
             occasions=args.occasions,
             interaction=args.interaction,
             choices=args.choices,
+            reference=args.reference,
             resumption=args.resumption,
             quantities=args.quantities,
             motives=args.motives,

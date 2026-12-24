@@ -81,6 +81,68 @@ OUTCOME_ACTS = CHOICE_ACTS + (
     "choice_failed",
 )
 DIRECTION_ACTS = OUTCOME_ACTS + ("request_inverse",)
+REFERENCE_ACTS = DIRECTION_ACTS + (
+    "request_owner",
+    "self_regard",
+    "self_judge",
+    "self_why",
+    "self_short",
+    "self_what",
+    "self_rephrase",
+    "self_how",
+    "self_describe",
+    "care_you",
+    "care_why",
+    "care_short",
+    "care_other",
+    "user_regard",
+    "user_kind",
+    "user_hurt",
+    "user_how",
+    "kind_concept",
+    "peer_regard",
+    "both_regard",
+    "relation_clarify",
+    "initial_hold",
+    "initial_play",
+    "initial_decline",
+    "initial_offer",
+)
+
+
+SCOPE_ACTS = REFERENCE_ACTS + (
+    "third_hurt",
+    "third_kind",
+    "third_repair",
+    "self_possible",
+    "user_known_kind",
+    "user_known_hurt",
+    "quoted_care",
+    "quoted_self",
+    "taste_dish",
+    "cook",
+    "taste_work",
+    "activity_like",
+    "about_self",
+    "about_user",
+    "about_you",
+    "about_other",
+    "revise_free",
+)
+
+
+TRACE_ACTS = (
+    *SCOPE_ACTS,
+    "withdrawn",
+    "remember_kind",
+    "remember_hurt",
+    "remember_unknown",
+    "care_worry",
+    "self_sad",
+    "self_joy",
+    "self_feel",
+    "third_possible",
+)
 
 
 class JointVoice(DialogueVoice):
@@ -96,6 +158,9 @@ class JointVoice(DialogueVoice):
             (CHOICE_ACTS, ROLES, VARIANTS, MAX_NAME),
             (OUTCOME_ACTS, ROLES, VARIANTS, MAX_NAME),
             (DIRECTION_ACTS, ROLES, VARIANTS, MAX_NAME),
+            (REFERENCE_ACTS, ROLES, VARIANTS, MAX_NAME),
+            (SCOPE_ACTS, ROLES, VARIANTS, MAX_NAME),
+            (TRACE_ACTS, ROLES, VARIANTS, MAX_NAME),
         ):
             raise ValueError("changed communication inventory")
         net = cls(ck["alphabet"], ck["width"], styles=ck["schema"][0])

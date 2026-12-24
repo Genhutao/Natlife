@@ -90,7 +90,12 @@ def read(c, day, out):
     )
     if out.get("style") == "interaction":
         hold = hold or out["operation"]["angle"] in (
-            "mismatch", "ambiguous", "less_direct", "only_unknown", "unclear", "unsure"
+            "mismatch",
+            "ambiguous",
+            "less_direct",
+            "only_unknown",
+            "unclear",
+            "unsure",
         )
     if out.get("style") == "request":
         hold = hold or out["operation"]["action"] in (
@@ -144,6 +149,16 @@ def read(c, day, out):
         else:
             concern = amplitude
         sources = (turn,)
+    if out.get("style") == "conversation" and out["operation"]["intent"] == "relationship":
+        op = out["operation"]
+        sources = tuple(out.get("sources", ()))
+        # Only a user statement about themselves signals affect. Asking about
+        # the agent's own feelings must never change the user's mood.
+        if op["form"] == "state" and tuple(op["relation"][:2]) == ("user", "user"):
+            if op["relation"][2] == "cold":
+                concern = op["confidence"]
+            else:
+                delight = op["confidence"]
     if out.get("style") == "conversation" and out["operation"]["intent"] == "join":
         company = 0.87
         sources = tuple(out.get("sources", ()))

@@ -50,12 +50,17 @@ DOMAINS = {
     "aware": "persona",
     "tender": "persona",
     "love_concept": "affection",
+    "relationship": "affection",
     "obliged": "persona",
     "discretion": "persona",
     "physical": "senses",
     "prior_request": "request",
     "prior_done": "request",
     "inverse_request": "request",
+    "initial_request": "request",
+    "initial_done": "request",
+    "request_owner": "request",
+    "prior_formula": "request",
 }
 
 
@@ -71,6 +76,8 @@ class Notion:
     strength: float = 0.0
     amended: bool = False
     witnesses: tuple = ()
+    relation: tuple = ()
+    revoked: bool = False
 
 
 def available(flow, day, turn, role, now):
@@ -166,7 +173,20 @@ def remember(flow, day, c, out, ctx, now):
     )
     strength = 1.0 if direct else (0.0 if topic in ("talk", "companion") else 0.5)
     item = Notion(
-        c.turn, now, c.active_role, topic, cap, op.get("origin", 0), ctx.mood, strength, changed, refs
+        c.turn,
+        now,
+        c.active_role,
+        topic,
+        cap,
+        op.get("origin", 0),
+        ctx.mood,
+        strength,
+        changed,
+        refs,
+        tuple(op.get("relationship_focus", op["relation"]))
+        if op.get("intent") == "relationship"
+        else (),
+        op.get("revoked", False) if op.get("intent") == "relationship" else False,
     )
     return (*prev, item)[-14:]
 

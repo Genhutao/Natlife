@@ -235,13 +235,20 @@ def describe(before, after, text, day, out):
             )
         elif op["intent"] in ("binary", "justify"):
             summary = f"这句沿用第{op['origin']}轮的问题，核对的是同一项能力。"
-        elif op["intent"] == "inverse_request":
+        elif op["intent"] == "relationship":
+            from .relationship_session import describe_relation
+
+            summary = describe_relation(op, checks, role)
+        elif op["intent"] in ("inverse_request", "request_owner"):
             summary = "核对的是谁向谁提出了任务。"
             checks.append(f"第{op['origin']}轮的题目来自你，本轮没有重新计算。")
-        elif op["intent"] in ("prior_request", "prior_done"):
+        elif op["intent"] == "prior_formula":
+            summary = "你在问前面那道题的题目。"
+            checks.append(f"沿用了第{op['origin']}轮的算式，没有重新执行。")
+        elif op["intent"] in ("prior_request", "prior_done", "initial_request", "initial_done"):
             summary = (
                 "核对的是当时的要求。"
-                if op["intent"] == "prior_request"
+                if op["intent"] in ("prior_request", "initial_request")
                 else "核对的是当时实际采取的行动。"
             )
             checks.append(f"来源是第{op['origin']}轮的任务记录，本轮没有重新计算。")
@@ -464,6 +471,18 @@ def describe(before, after, text, day, out):
                 summary += "这次没有执行计算。"
         elif op["action"] in ("play", "serious", "free"):
             summary = "这一轮调整了接话的方式。"
+        if op.get("edit"):
+            src = op["edit_source"]
+            if op["recognized"]:
+                checks.append(
+                    f"沿用第{src}轮的题目，替换其中一部分。"
+                    if op["edit"] == "revise"
+                    else f"从第{src}轮的已核对结果继续。"
+                )
+            elif op["action"] == "unresolved":
+                summary = "你想接着算，但原题还没有可用的结果。"
+            elif op["action"] == "clarify":
+                summary = "这次没有明确定位到要改的部分，原题保持不变。"
         personal = op.get("experience")
         if personal and personal["changed"]:
             checks.append(
@@ -480,6 +499,8 @@ def describe(before, after, text, day, out):
             summary = "目前的数量或归属信息还不够明确。"
         if op["committed"]:
             checks.append("本轮数量已写入短时记忆。")
+    if out.get("style") == "role_prompt":
+        summary = "你描述了想让我扮演的人物，还可以补充名字或场景。"
     if out.get("style") == "role_goal":
         summary = "这句回应沿用当前角色的目标和眼前的阻碍。"
         if op.get("mood_source"):

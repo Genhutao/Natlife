@@ -74,6 +74,8 @@ class InitiativeSystem:
     gist: object = None
     tasks: object = None
     interaction: object = None
+    relationships: object = None
+    role_entry: object = None
 
     @classmethod
     def load(cls, base, devices=False, version="n1_timing"):
@@ -323,7 +325,41 @@ class InitiatedConversation(Conversation):
         if reading is None and social is not None:
             reading = social
             style = reading.report()["event"]
-        if reading is None and copy is None and not tape.mode and self.active_role == "none":
+        actor = getattr(self.system, "role_entry", None)
+        entry = None
+        if (
+            actor
+            and reading is None
+            and not copy
+            and not tape.mode
+            and not ablate
+            and self.simulation is None
+        ):
+            entry = actor.perceive(text)
+            if self.active_role == "none" and entry.kind in ("exit", "stay"):
+                # Without a current performance there is no role to renew or end.
+                entry = None
+            if (
+                entry
+                and entry.kind == "describe"
+                and not self.suspended
+                and self.floor_action in ("pass", "single")
+            ):
+                from .occasion_dialogue import Recall
+
+                style = "role_prompt"
+                reading = Recall(
+                    actor.describe(phrasing),
+                    (self.turn + 1,),
+                    dict(event=style, intent="clarify_role", confidence=entry.confidence),
+                )
+        if (
+            reading is None
+            and copy is None
+            and not tape.mode
+            and self.active_role == "none"
+            and (not entry or entry.kind in ("pass", "block"))
+        ):
             without = "memory" if ablate == "focus" else ""
             if idea and ablate != "focus":
                 reader, displayed = idea
@@ -434,7 +470,7 @@ class InitiatedConversation(Conversation):
                 else:
                     plans = None
             self.practical_state = plans
-        directed = style in ("request", "purpose", "conversation", "interaction") or (
+        directed = style in ("request", "purpose", "conversation", "interaction", "role_prompt") or (
             style == "action_follow" and reading is not None and reading.intent == "again"
         )
         projection = (
@@ -506,7 +542,7 @@ class InitiatedConversation(Conversation):
                 self.floor_cue, self.floor_action, self.floor_state = projection
                 result.update(floor=self.floor_action, timing_cue=self.floor_cue)
         elif copy is None:
-            result = self._converse(text, day, ablate=ablate, variant=variant)
+            result = self._converse(text, day, ablate=ablate, variant=variant, entry=entry)
             # Listening can accept a task without granting permission to speak.
             if (
                 task
@@ -620,7 +656,7 @@ class InitiatedConversation(Conversation):
             row["growth"] = self.acquired.metrics()
         return row
 
-    def _converse(self, text, day, *, ablate="", variant=None):
+    def _converse(self, text, day, *, ablate="", variant=None, entry=None):
         from .impression_model import REGISTERS
 
         special = "plain"
@@ -628,6 +664,10 @@ class InitiatedConversation(Conversation):
         if self.system.reflection is not None:
             memory_event, confidence = self.system.reflection.inspect(text)
         querying = memory_event in REGISTERS
+        staging = entry is not None and entry.kind != "pass"
+        if staging and entry.kind in ("cat", "knight", "villain", "exit", "stay"):
+            memory_event = "plain"
+            querying = False
         contribution = None
         social_read = None
         if text is not None and self.system.stance is not None:
@@ -720,9 +760,23 @@ class InitiatedConversation(Conversation):
                         self.turn + 1,
                         ablate=ablate,
                     )
+                    if staging:
+                        view = self.system.role_entry.revise(
+                            entry,
+                            view,
+                            self.system.theatre,
+                            self.active_role,
+                            self.cast_weights,
+                            self.third_party,
+                            day,
+                            self.turn + 1,
+                            ablate=ablate,
+                        )
                     binding = view.proposal
                     role_confidence = view.confidence
                     signal = binding.signal
+                    if staging and signal is None:
+                        signal = "other"
                     name_override = view.name
                     if binding.route != "inherit":
                         reading = (view.reading, binding)
@@ -753,6 +807,7 @@ class InitiatedConversation(Conversation):
             continuity = getattr(getattr(self.system, "motives", None), "signal", None)
             if (
                 continuity
+                and not staging
                 and self.motive_state is not None
                 and text
                 and ablate != "focus"
@@ -785,6 +840,12 @@ class InitiatedConversation(Conversation):
                 signal = "deny"
             elif memory_event == "hypothetical" and signal is None:
                 signal = "other"
+            if (
+                staging
+                and change is not None
+                and (entry.kind != "block" or change.performance or change.form in ("casting", "exit"))
+            ):
+                change = None
             if change is not None and change.response is not None:
                 if (
                     not floor_takes_turn
@@ -999,6 +1060,8 @@ class InitiatedConversation(Conversation):
             change=change,
             affect=affect,
         )
+        if staging:
+            spoken["stage"] = dict(kind=entry.kind, confidence=round(entry.confidence, 6))
         if self_view and text:
             from .social_subject import Focus as ExchangeFocus
 

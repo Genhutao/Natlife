@@ -166,6 +166,13 @@ def interpret(c, text, day, variant, now=None):
     if c.simulation is not None or c.delayed or c.suspended or c.floor_action not in ("pass", "single"):
         return
     now = monotonic() if now is None else now
+    relationships = getattr(c.system, "relationships", None)
+    if relationships is not None:
+        from .relationship_session import relate
+
+        relation = relate(c, relationships, text, day, variant, now)
+        if relation is not None:
+            return relation
     trail = recent(c.live_flow, day, c.turn, now)
     acts = [a for a in reversed(trail) if a.role == c.active_role and a.kind in ("copy", "math", "note")]
     a = acts[0] if acts else None

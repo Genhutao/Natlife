@@ -13,11 +13,11 @@ from natlife.theatre_model import Theatre
 ROOT = Path(__file__).resolve().parents[1] / "natlife" / "adapters"
 
 
-@pytest.fixture(scope="module")
-def reader():
-    if not (ROOT / "n1_role_entry.pt").exists():
+@pytest.fixture(scope="module", params=["n1_role_entry", "n1_role_entry_intent"])
+def reader(request):
+    if not (ROOT / (request.param + ".pt")).exists():
         pytest.skip("local role reader unavailable")
-    return RoleEntry.load()
+    return RoleEntry.load(request.param)
 
 
 @pytest.mark.parametrize("text, label", [

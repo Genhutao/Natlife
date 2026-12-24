@@ -30,7 +30,7 @@ class Speech(Decoder):
         self.reader = JointVoice.load(name)
 
 
-def jobs():
+def jobs(reference=False):
     cases = [
         "要是我问你一个问题你非得答么？",
         "一定要给结果吗",
@@ -61,8 +61,72 @@ def jobs():
         "493-35，要不要算你自己决定",
         "最后真的做完那道题了么",
     ] * len(PHASES)
+    acts = DIRECTION_ACTS
+    if reference:
+        from .joint_voice import TRACE_ACTS
+        from .reference_probes import SOCIAL_DEV, TASK_DEV
+        from .relationship import RelationNet, indicators, parts
+
+        acts = TRACE_ACTS
+        text = SOCIAL_DEV + TASK_DEV
+        cases.extend(text * len(PHASES))
+        from .expression_edit import Editor
+        from .role_entry import RoleEntry
+        from .role_entry import encode as cast_encode
+
+        class EditViews(Editor):
+            def forward(self, x):
+                a, s, t = super().forward(x)
+                return a, s, t.transpose(1, 2).contiguous()
+
+        name = "n1_expression_edit_context"
+        edit = EditViews.load(name)
+        yield (
+            name,
+            edit,
+            (
+                edit.encode(
+                    text + ["换成加三呢", "把除法改成乘法", "改成周五", "接着用它加三", "把14换成52"]
+                ),
+            ),
+        )
+        name = "n1_role_entry_intent"
+        yield (
+            name,
+            RoleEntry.load(name),
+            (
+                cast_encode(
+                    text
+                    + [
+                        "扮演小猫吧",
+                        "请你演个骑士",
+                        "你来演反派",
+                        "不要退出",
+                        "她叫你扮演小猫",
+                        "能扮演一个喜欢我的角色吗",
+                        "别演了",
+                    ]
+                ),
+            ),
+        )
+        name = "n1_relationship_activity"
+        net = RelationNet.load(name)
+        contexts = [
+            ("none", "none", "none", "none"),
+            ("agent", "agent", "warm", "question"),
+            ("agent", "user", "warm", "question"),
+            ("user", "user", "cold", "question"),
+            ("user", "user", "cold", "said"),
+            ("user", "user", "warm", "said"),
+            ("other", "other", "cold", "report"),
+            ("other", "speech_self", "warm", "report"),
+            ("agent", "food", "warm", "question"),
+        ]
+        h = indicators(parts([ctx for ctx in contexts for _ in text], net.focus), net.focus)
+        yield name, net, (encode(text * len(contexts)), h)
+
     xx = encode(cases)
-    name = "n1_joint_direction"
+    name = "n1_joint_register" if reference else "n1_joint_direction"
     yield (
         name,
         JointTurn.load(name),
@@ -70,19 +134,19 @@ def jobs():
     )
     for name, cls in (
         ("n1_expression_consistent", Aligned),
-        ("n1_response_position", Attitude),
+        ("n1_response_stage" if reference else "n1_response_position", Attitude),
         ("n1_response_clarify", Attitude),
     ):
         yield name, cls.load(name), (xx,)
-    name = "n1_joint_voice_direction"
+    name = "n1_joint_voice_witness" if reference else "n1_joint_voice_direction"
     net = Speech(name)
-    n = len(DIRECTION_ACTS) * len(ROLES)
+    n = len(acts) * len(ROLES)
     one = lambda k: F.one_hot(torch.arange(n) % k, k).float()
     yield (
         name,
         net,
         (
-            F.one_hot(torch.arange(n) // len(ROLES), len(DIRECTION_ACTS)).float(),
+            F.one_hot(torch.arange(n) // len(ROLES), len(acts)).float(),
             one(len(ROLES)),
             one(len(MOODS)),
             one(VARIANTS),
@@ -92,7 +156,7 @@ def jobs():
     )
 
 
-def run(tag):
+def run(tag, reference=False):
     if not tag.isalnum():
         raise ValueError("tag")
     dst = ROOT / "results" / ("gpu_choices_" + tag + ".json")
@@ -106,7 +170,7 @@ def run(tag):
     if dev.type != "privateuseone":
         raise RuntimeError("no hardware device")
     results = {}
-    for name, net, inputs in jobs():
+    for name, net, inputs in jobs(reference):
         path = ROOT / "adapters" / (name + ".pt")
         h = digest(path)
         row = compare(net, inputs, dev)
@@ -115,6 +179,7 @@ def run(tag):
         results[name] = dict(sha256=h, parameters=sum(p.numel() for p in net.parameters()), **row)
         print(name, row, flush=True)
     report = dict(
+        reference=reference,
         source=digest(Path(__file__)),
         compare=digest(ROOT / "path_gpu.py"),
         torch=str(torch.__version__),
@@ -132,4 +197,5 @@ def run(tag):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--tag", required=True)
-    run(parser.parse_args().tag)
+    parser.add_argument("--reference", action="store_true")
+    run(**vars(parser.parse_args()))

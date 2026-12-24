@@ -4,7 +4,9 @@
 def speech_record(c, act, day, variant, now):
     from .occasion_dialogue import Recall
 
-    record = getattr(c, "request_record", None)
+    latest = getattr(c, "request_record", None)
+    initial = act in ("initial_request", "initial_done")
+    record = latest.initial if latest and initial and latest.initial else latest
     if (
         not record
         or record.day != day
@@ -15,7 +17,9 @@ def speech_record(c, act, day, variant, now):
         return
     if act == "inverse_request":
         angle = "request_inverse"
-    elif act == "prior_request":
+    elif act in ("prior_formula", "request_owner"):
+        angle = act
+    elif act in ("prior_request", "initial_request"):
         angle = {
             "describe": "request_meaning",
             "interpret": "request_meaning",
@@ -24,7 +28,7 @@ def speech_record(c, act, day, variant, now):
             "no_result": "request_hold",
             "silent": "request_hold",
         }.get(record.instruction, "request_positive")
-    elif act == "prior_done":
+    elif act in ("prior_done", "initial_done"):
         if record.result is not None:
             angle = "choice_done"
         else:
@@ -37,7 +41,21 @@ def speech_record(c, act, day, variant, now):
             }.get(record.decision, "choice_hold")
     else:
         return
-    line = c.system.joint_voice.say(angle, variant, c.active_role)
+    if act == "initial_done" and angle in (
+        "choice_play",
+        "choice_hold",
+        "choice_declined",
+        "choice_offer",
+    ):
+        angle = "initial_" + angle.removeprefix("choice_")
+    if act == "prior_formula":
+        if not record.program:
+            return
+        line = c.system.tasks.voice.express(
+            c.active_role, "describe", variant, E=record.program.display(), K=record.program.kind
+        )
+    else:
+        line = c.system.joint_voice.say(angle, variant, c.active_role)
     if not line:
         return
     t = c.turn + 1
@@ -48,7 +66,7 @@ def speech_record(c, act, day, variant, now):
         angle=angle,
         anchor=act,
         origin=record.turn,
-        discussed=record.turn,
+        discussed=latest.turn,
         topics=("request",),
         invited=False,
         executed=False,

@@ -19,7 +19,7 @@ from .continual import digest
 from .reactivation_browser import Session, sync_playwright
 
 
-def run_service(sock, folder, stop, ready, choices):
+def run_service(sock, folder, stop, ready, choices, reference=False):
     import asyncio
 
     import uvicorn
@@ -71,6 +71,7 @@ def run_service(sock, folder, stop, ready, choices):
                 occasions=True,
                 interaction=True,
                 choices=choices,
+                reference=reference,
                 outcomes="n1_outcome_observed_edges",
             ),
             log_level="warning",
@@ -91,10 +92,10 @@ def run_service(sock, folder, stop, ready, choices):
 
 
 @contextmanager
-def service(sock, folder, choices=False):
+def service(sock, folder, choices=False, reference=False):
     ctx = mp.get_context("spawn")
     stop, ready = ctx.Event(), ctx.Event()
-    p = ctx.Process(target=run_service, args=(sock, folder, stop, ready, choices))
+    p = ctx.Process(target=run_service, args=(sock, folder, stop, ready, choices, reference))
     p.start()
     try:
         end = monotonic() + 185
@@ -192,11 +193,11 @@ def change(db, source, sign):
         assert cn.execute("update profiles set payload=?", (out.getvalue(),)).rowcount == 1
 
 
-def exercise(folder, sock, b, choices=False):
+def exercise(folder, sock, b, choices=False, reference=False):
     db = folder / "weights.sqlite3"
     port = sock.getsockname()[1]
     trials = {}
-    with service(sock, folder, choices):
+    with service(sock, folder, choices, reference):
         s = ProfileSession(b, port)
         assert s.entered["profile"]["turn"] == 0
         s.action("演一只小猫")
@@ -219,7 +220,7 @@ def exercise(folder, sock, b, choices=False):
     frozen = fetch(db)
     # A different process sees only the profile. Each variant starts with identical
     # concept parameters, turn numbers, record provenance and calendar.
-    with service(sock, folder, choices):
+    with service(sock, folder, choices, reference):
         for key, sign, preference in [
             ("cold", 1, "play"),
             ("erased_weights", 0, "unknown"),
@@ -271,7 +272,7 @@ def exercise(folder, sock, b, choices=False):
     return trials
 
 
-def run(tag, choices=False):
+def run(tag, choices=False, reference=False):
     if not tag.isalnum():
         raise ValueError("bad run tag")
     out = ROOT / "results" / ("interaction_browser_" + tag + ".json")
@@ -283,7 +284,7 @@ def run(tag, choices=False):
         with sync_playwright() as pw:
             b = pw.chromium.launch()
             try:
-                results = exercise(Path(folder), sock, b, choices)
+                results = exercise(Path(folder), sock, b, choices, reference)
             finally:
                 b.close()
     report = dict(
@@ -291,6 +292,7 @@ def run(tag, choices=False):
         source=digest(Path(__file__)),
         trials=results,
         choices=choices,
+        reference=reference,
         passed=True,
     )
     with out.open("x", encoding="utf8") as f:
@@ -303,4 +305,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--tag", required=True)
     parser.add_argument("--choices", action="store_true")
+    parser.add_argument("--reference", action="store_true")
     run(**vars(parser.parse_args()))

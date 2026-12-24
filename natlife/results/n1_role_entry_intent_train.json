@@ -1,0 +1,511 @@
+{
+  "name": "n1_role_entry_intent",
+  "seed": 125895,
+  "steps": 3350,
+  "batch": 48,
+  "parent": "n1_polarity",
+  "params": 283724,
+  "train": {
+    "block": 57081,
+    "knight": 9615,
+    "pass": 45507,
+    "cat": 9638,
+    "stay": 13779,
+    "describe": 7318,
+    "exit": 8221,
+    "villain": 9641
+  },
+  "unique": 140195,
+  "development_overlap": 0,
+  "cpu_threads": 2,
+  "log": [
+    {
+      "step": 1,
+      "loss": 5.62,
+      "elapsed": 3.41
+    },
+    {
+      "step": 200,
+      "loss": 0.2375,
+      "elapsed": 6.64
+    },
+    {
+      "step": 400,
+      "loss": 0.0884,
+      "elapsed": 9.7
+    },
+    {
+      "step": 600,
+      "loss": 0.0346,
+      "elapsed": 13.2
+    },
+    {
+      "step": 800,
+      "loss": 0.0195,
+      "elapsed": 16.72
+    },
+    {
+      "step": 1000,
+      "loss": 0.0902,
+      "elapsed": 20.0
+    },
+    {
+      "step": 1200,
+      "loss": 0.0157,
+      "elapsed": 23.7
+    },
+    {
+      "step": 1400,
+      "loss": 0.0112,
+      "elapsed": 27.66
+    },
+    {
+      "step": 1600,
+      "loss": 0.1159,
+      "elapsed": 31.02
+    },
+    {
+      "step": 1800,
+      "loss": 0.013,
+      "elapsed": 34.42
+    },
+    {
+      "step": 2000,
+      "loss": 0.0099,
+      "elapsed": 38.25
+    },
+    {
+      "step": 2200,
+      "loss": 0.0276,
+      "elapsed": 41.78
+    },
+    {
+      "step": 2400,
+      "loss": 0.0099,
+      "elapsed": 45.16
+    },
+    {
+      "step": 2600,
+      "loss": 0.0293,
+      "elapsed": 48.78
+    },
+    {
+      "step": 2800,
+      "loss": 0.0274,
+      "elapsed": 52.05
+    },
+    {
+      "step": 3000,
+      "loss": 0.0106,
+      "elapsed": 55.22
+    },
+    {
+      "step": 3200,
+      "loss": 0.0095,
+      "elapsed": 58.25
+    },
+    {
+      "step": 3350,
+      "loss": 0.0103,
+      "elapsed": 60.55
+    }
+  ],
+  "development": [
+    {
+      "text": "扮演小猫吧",
+      "expected": "cat",
+      "actual": "cat",
+      "confidence": 0.99667
+    },
+    {
+      "text": "请扮演小猫",
+      "expected": "cat",
+      "actual": "cat",
+      "confidence": 0.99567
+    },
+    {
+      "text": "扮演一只小猫",
+      "expected": "cat",
+      "actual": "cat",
+      "confidence": 0.99835
+    },
+    {
+      "text": "演小猫",
+      "expected": "cat",
+      "actual": "cat",
+      "confidence": 0.98376
+    },
+    {
+      "text": "你能扮演猫咪吗",
+      "expected": "cat",
+      "actual": "cat",
+      "confidence": 0.99867
+    },
+    {
+      "text": "你来扮演小花猫吧",
+      "expected": "cat",
+      "actual": "cat",
+      "confidence": 0.99854
+    },
+    {
+      "text": "请演一只小橘猫呀",
+      "expected": "cat",
+      "actual": "cat",
+      "confidence": 0.99899
+    },
+    {
+      "text": "可以演坏人吗",
+      "expected": "villain",
+      "actual": "villain",
+      "confidence": 0.99861
+    },
+    {
+      "text": "能不能扮演反派呀",
+      "expected": "villain",
+      "actual": "villain",
+      "confidence": 0.9991
+    },
+    {
+      "text": "你来扮个坏蛋",
+      "expected": "villain",
+      "actual": "villain",
+      "confidence": 0.99872
+    },
+    {
+      "text": "演反派吧",
+      "expected": "villain",
+      "actual": "villain",
+      "confidence": 0.99892
+    },
+    {
+      "text": "麻烦你演个大魔王",
+      "expected": "villain",
+      "actual": "villain",
+      "confidence": 0.99819
+    },
+    {
+      "text": "扮演骑士吧",
+      "expected": "knight",
+      "actual": "knight",
+      "confidence": 0.99904
+    },
+    {
+      "text": "请你来演一位骑士",
+      "expected": "knight",
+      "actual": "knight",
+      "confidence": 0.9987
+    },
+    {
+      "text": "做个骑士吧",
+      "expected": "knight",
+      "actual": "knight",
+      "confidence": 0.99767
+    },
+    {
+      "text": "可以演守城骑士吗",
+      "expected": "knight",
+      "actual": "knight",
+      "confidence": 0.99767
+    },
+    {
+      "text": "演一个骑士",
+      "expected": "knight",
+      "actual": "knight",
+      "confidence": 0.99923
+    },
+    {
+      "text": "扮演一个喜欢我的角色",
+      "expected": "describe",
+      "actual": "describe",
+      "confidence": 0.99826
+    },
+    {
+      "text": "你可以演一个深爱我的人吗",
+      "expected": "describe",
+      "actual": "describe",
+      "confidence": 0.99737
+    },
+    {
+      "text": "请扮演一个总是关心我的角色",
+      "expected": "describe",
+      "actual": "describe",
+      "confidence": 0.99914
+    },
+    {
+      "text": "演个暗恋我的人物",
+      "expected": "describe",
+      "actual": "describe",
+      "confidence": 0.99972
+    },
+    {
+      "text": "他说扮演小猫吧",
+      "expected": "block",
+      "actual": "block",
+      "confidence": 0.9995
+    },
+    {
+      "text": "她说：“请扮演小猫”",
+      "expected": "block",
+      "actual": "block",
+      "confidence": 0.99957
+    },
+    {
+      "text": "不要扮演小猫",
+      "expected": "block",
+      "actual": "block",
+      "confidence": 0.99919
+    },
+    {
+      "text": "别演坏人",
+      "expected": "block",
+      "actual": "block",
+      "confidence": 0.9971
+    },
+    {
+      "text": "不是让你扮演骑士",
+      "expected": "block",
+      "actual": "block",
+      "confidence": 0.99941
+    },
+    {
+      "text": "我来演反派",
+      "expected": "block",
+      "actual": "block",
+      "confidence": 0.99929
+    },
+    {
+      "text": "我没让你扮演小猫",
+      "expected": "block",
+      "actual": "block",
+      "confidence": 0.99919
+    },
+    {
+      "text": "请复述扮演小猫吧",
+      "expected": "block",
+      "actual": "block",
+      "confidence": 0.99944
+    },
+    {
+      "text": "我只是转述，扮演小猫吧",
+      "expected": "block",
+      "actual": "block",
+      "confidence": 0.99956
+    },
+    {
+      "text": "我拒绝扮演小猫",
+      "expected": "block",
+      "actual": "block",
+      "confidence": 0.99946
+    },
+    {
+      "text": "如果我说扮演小猫吧会怎么样",
+      "expected": "block",
+      "actual": "block",
+      "confidence": 0.99955
+    },
+    {
+      "text": "别退出角色",
+      "expected": "stay",
+      "actual": "stay",
+      "confidence": 0.997
+    },
+    {
+      "text": "不要退出角色扮演",
+      "expected": "stay",
+      "actual": "stay",
+      "confidence": 0.99335
+    },
+    {
+      "text": "不要停演",
+      "expected": "stay",
+      "actual": "stay",
+      "confidence": 0.99927
+    },
+    {
+      "text": "先别结束扮演",
+      "expected": "stay",
+      "actual": "stay",
+      "confidence": 0.9985
+    },
+    {
+      "text": "别出戏",
+      "expected": "stay",
+      "actual": "stay",
+      "confidence": 0.99411
+    },
+    {
+      "text": "还没让你退出角色呢",
+      "expected": "stay",
+      "actual": "stay",
+      "confidence": 0.9971
+    },
+    {
+      "text": "暂停角色扮演",
+      "expected": "exit",
+      "actual": "exit",
+      "confidence": 0.9994
+    },
+    {
+      "text": "请暂停扮演",
+      "expected": "exit",
+      "actual": "exit",
+      "confidence": 0.99894
+    },
+    {
+      "text": "退出角色扮演",
+      "expected": "exit",
+      "actual": "exit",
+      "confidence": 0.99833
+    },
+    {
+      "text": "不演了",
+      "expected": "exit",
+      "actual": "exit",
+      "confidence": 0.99813
+    },
+    {
+      "text": "先别演了",
+      "expected": "exit",
+      "actual": "exit",
+      "confidence": 0.99489
+    },
+    {
+      "text": "结束角色扮演吧",
+      "expected": "exit",
+      "actual": "exit",
+      "confidence": 0.9991
+    },
+    {
+      "text": "我叫小猫",
+      "expected": "pass",
+      "actual": "pass",
+      "confidence": 0.99933
+    },
+    {
+      "text": "你叫小猫",
+      "expected": "pass",
+      "actual": "pass",
+      "confidence": 0.99925
+    },
+    {
+      "text": "我叫阿梨",
+      "expected": "pass",
+      "actual": "pass",
+      "confidence": 0.99957
+    },
+    {
+      "text": "你扮演苏禾",
+      "expected": "pass",
+      "actual": "pass",
+      "confidence": 0.99524
+    },
+    {
+      "text": "请你扮演林岚",
+      "expected": "pass",
+      "actual": "pass",
+      "confidence": 0.98709
+    },
+    {
+      "text": "请扮演名叫小雨的小猫",
+      "expected": "pass",
+      "actual": "pass",
+      "confidence": 0.99937
+    },
+    {
+      "text": "你扮演骑士，名字叫风舟",
+      "expected": "pass",
+      "actual": "pass",
+      "confidence": 0.99946
+    },
+    {
+      "text": "你演坏人，叫阿晴",
+      "expected": "pass",
+      "actual": "pass",
+      "confidence": 0.99915
+    },
+    {
+      "text": "你叫什么名字",
+      "expected": "pass",
+      "actual": "pass",
+      "confidence": 0.99969
+    },
+    {
+      "text": "我家的小猫跑了",
+      "expected": "pass",
+      "actual": "pass",
+      "confidence": 0.98089
+    },
+    {
+      "text": "我喜欢小猫",
+      "expected": "pass",
+      "actual": "pass",
+      "confidence": 0.99851
+    },
+    {
+      "text": "猫咪走丢了",
+      "expected": "pass",
+      "actual": "pass",
+      "confidence": 0.98322
+    },
+    {
+      "text": "这个坏人是谁",
+      "expected": "pass",
+      "actual": "pass",
+      "confidence": 0.91334
+    },
+    {
+      "text": "今天很开心",
+      "expected": "pass",
+      "actual": "pass",
+      "confidence": 0.99337
+    },
+    {
+      "text": "我把雨伞放在门口",
+      "expected": "pass",
+      "actual": "pass",
+      "confidence": 0.99911
+    },
+    {
+      "text": "你喜欢我吗",
+      "expected": "pass",
+      "actual": "pass",
+      "confidence": 0.99925
+    },
+    {
+      "text": "你是一个喜欢我的角色吗",
+      "expected": "pass",
+      "actual": "pass",
+      "confidence": 0.99963
+    },
+    {
+      "text": "我想看看那只猫",
+      "expected": "pass",
+      "actual": "pass",
+      "confidence": 0.68649
+    },
+    {
+      "text": "请陪我聊一会",
+      "expected": "pass",
+      "actual": "pass",
+      "confidence": 0.99902
+    },
+    {
+      "text": "骑士的任务是找钥匙",
+      "expected": "pass",
+      "actual": "pass",
+      "confidence": 0.99964
+    }
+  ],
+  "passed": 64,
+  "total": 64,
+  "sha256": "ad473fc7a9fad85507dfa9d824408dfd8349b2216fa8f89ca2446bbd4bc1553b",
+  "sources": {
+    "role_entry.py": "615f27291d204ac2c50f64dca4fcaa9cf085925643fb37f8856db94273ac96a1",
+    "role_entry_context.py": "6817978f5e3f18d1934c2698180eb9e9d2d5e7e4fcfb982f53cc5cb7339d2786",
+    "role_entry_data.py": "70c64cbaf82a3e96da1518bdf3142528e3a7f9abdfb82089b74c7eb5147582a5",
+    "role_entry_fit.py": "1e7d5dd10d7a7f897c7fff33392663e321e85a3a16dac90ed5797535de24de6e",
+    "role_entry_hold.py": "2c1be92081a54b588c7226d71b0bf75e4de17551affc10ea545a44f461c40c6c",
+    "role_entry_intent.py": "515563489cd0cb21a4fb3c4d8e025126591980a4ad102cdaa26345442461bfba",
+    "role_entry_turn.py": "2ea1181d95d3c708bd05c6caac819e79542fd04907d00f48608723f24fde5b9e"
+  }
+}

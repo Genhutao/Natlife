@@ -37,7 +37,7 @@ DEV = {
 CASES = {text: kind for kind, items in DEV.items() for text in items.split("|")}
 
 
-def train(name, seed, steps, size):
+def train(name, seed, steps, size, *, draw=sample, excluded=()):
     if not name.startswith("n1_role_entry") or not name.replace("_", "").isalnum():
         raise ValueError("invalid checkpoint name")
     path = ROOT / "adapters" / (name + ".pt")
@@ -50,8 +50,8 @@ def train(name, seed, steps, size):
     start = monotonic()
     rows = []
     while len(rows) < steps * size:
-        row = sample(rng)
-        if row[0] not in CASES:
+        row = draw(rng)
+        if row[0] not in CASES and row[0] not in excluded:
             rows.append(row)
     vocab = sorted({int(v) for text in set(x for x, _ in rows) for v in encode([text])[0].tolist()})
     letters = ("", *sorted(set("".join(QUESTIONS))))
@@ -66,12 +66,21 @@ def train(name, seed, steps, size):
     opt = torch.optim.AdamW(model.parameters(), lr=0.002, weight_decay=0.009)
     sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps, eta_min=0.00012)
     answer = torch.tensor([[letters.index(x) for x in q] + [0] * (width - len(q)) for q in QUESTIONS])
-    stats = dict(name=name, seed=seed, steps=steps, batch=size, parent="n1_polarity",
-                 params=sum(x.numel() for x in model.parameters()), train=Counter(k for _, k in rows),
-                 unique=len(set(t for t, _ in rows)), development_overlap=len(set(t for t, _ in rows) & CASES.keys()),
-                 cpu_threads=2, log=[])
+    stats = dict(
+        name=name,
+        seed=seed,
+        steps=steps,
+        batch=size,
+        parent="n1_polarity",
+        params=sum(x.numel() for x in model.parameters()),
+        train=Counter(k for _, k in rows),
+        unique=len(set(t for t, _ in rows)),
+        development_overlap=len(set(t for t, _ in rows) & CASES.keys()),
+        cpu_threads=2,
+        log=[],
+    )
     for step in range(steps):
-        batch = rows[step * size:(step + 1) * size]
+        batch = rows[step * size : (step + 1) * size]
         ids = encode([x for x, _ in batch])
         mask = (torch.rand(ids.shape) < 0.018) & ids.ne(0)
         ids[mask] = 1
@@ -86,22 +95,36 @@ def train(name, seed, steps, size):
         opt.step()
         sch.step()
         if step == 0 or (step + 1) % 200 == 0 or step + 1 == steps:
-            point = dict(step=step + 1, loss=round(loss.item(), 4), elapsed=round(monotonic() - start, 2))
+            point = dict(
+                step=step + 1, loss=round(loss.item(), 4), elapsed=round(monotonic() - start, 2)
+            )
             stats["log"].append(point)
             print(point, flush=True)
     model.eval()
     assert tuple(model.describe(i) for i in range(len(VARIANTS))) == QUESTIONS
     tmp = path.with_suffix(".pending")
-    torch.save(dict(schema=(LABELS, VARIANTS), model=model.state_dict(), dictionary=dictionary, vocabulary=vocab), tmp)
+    torch.save(
+        dict(
+            schema=(LABELS, VARIANTS), model=model.state_dict(), dictionary=dictionary, vocabulary=vocab
+        ),
+        tmp,
+    )
     tmp.replace(path)
     restored = RoleEntry.load(name)
     results = []
     for text, kind in CASES.items():
         pred = restored.perceive(text)
-        results.append(dict(text=text, expected=kind, actual=pred.kind, confidence=round(pred.confidence, 5)))
+        results.append(
+            dict(text=text, expected=kind, actual=pred.kind, confidence=round(pred.confidence, 5))
+        )
     errors = [x for x in results if x["actual"] != x["expected"]]
-    stats.update(development=results, passed=len(results) - len(errors), total=len(results), sha256=digest(path),
-                 sources={p.name: digest(p) for p in ROOT.glob("role_entry*.py")})
+    stats.update(
+        development=results,
+        passed=len(results) - len(errors),
+        total=len(results),
+        sha256=digest(path),
+        sources={p.name: digest(p) for p in ROOT.glob("role_entry*.py")},
+    )
     (ROOT / "results" / (name + "_train.json")).write_text(
         json.dumps(stats, indent=2, ensure_ascii=False) + "\n", encoding="utf8"
     )

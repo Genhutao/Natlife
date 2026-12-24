@@ -43,6 +43,8 @@ OUTCOMES = ("prior_request", "prior_done")
 RETROSPECT = (EXTENDED[0] + OUTCOMES, *EXTENDED[1:])
 OUTCOMES = OUTCOMES + ("inverse_request",)
 DIRECTION = (EXTENDED[0] + OUTCOMES, *EXTENDED[1:])
+OUTCOMES += ("initial_request", "initial_done", "request_owner", "prior_formula")
+CHRONOLOGY = (EXTENDED[0] + OUTCOMES, *EXTENDED[1:])
 
 
 def room(act):
@@ -117,6 +119,7 @@ class JointTurn(Purpose):
             (EXTENDED, PHASES),
             (RETROSPECT, PHASES),
             (DIRECTION, PHASES),
+            (CHRONOLOGY, PHASES),
         ):
             raise ValueError("orientation inventory")
         m = cls(ck["schema"][0])

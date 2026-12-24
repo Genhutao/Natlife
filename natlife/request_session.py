@@ -29,6 +29,7 @@ class Record:
     form: str
     action_turn: int
     instruction: str = "plain"
+    initial: object = None
 
 
 @dataclass(frozen=True)
@@ -44,7 +45,8 @@ class Proposal:
 
 
 class Tasks:
-    def __init__(self, reader, attitude, policy, voice, machine, followup=None):
+    def __init__(self, reader, attitude, policy, voice, machine, followup=None, editor=None):
+        self.editor = editor
         self.followup = followup
         self.reader = reader
         self.attitude = attitude
@@ -60,7 +62,12 @@ class Tasks:
         reader="n1_expression_ellipsis",
         attitude="n1_response_attitude_tone",
         followup=None,
+        editor=None,
     ):
+        if editor:
+            from .expression_edit import Editor
+
+            editor = Editor.load(editor)
         return cls(
             Reader.load(reader),
             Attitude.load(attitude),
@@ -68,6 +75,7 @@ class Tasks:
             Words.load(),
             machine,
             Attitude.load(followup) if followup else None,
+            editor,
         )
 
     def propose(self, c, text, day, variant, *, ablate="", now=None, dialogue=None):
@@ -95,6 +103,25 @@ class Tasks:
             prev = None
         sem = self.reader.interpret([text])[0]
         attitude, confidence = self.attitude.read(text)
+        edit = None
+        if self.editor is not None and prev and ablate != "editor":
+            edit = self.editor.read(text, prev.program, prev.result)
+            if (
+                edit
+                and edit.action == "carry"
+                and sem.act == "carry"
+                and edit.fail == "clarify"
+                and sem.aligned >= 0.95
+                and sem.confidence >= 0.95
+            ):
+                # The independent reader can see a longer, uniquely bound
+                # continuation than a single replacement span can express.
+                try:
+                    compile_program(text, sem, prev.result)
+                except (Incomplete, LookupError):
+                    pass
+                else:
+                    edit = None
         # While referring to an earlier proposal, let a second learned
         # view corroborate an uncertain reading. No new intent may be
         # introduced by this view, especially an execution command.
@@ -116,6 +143,31 @@ class Tasks:
         )
         fresh = silent or withheld or (sem.act in ("compute", "carry") and sem.confidence >= 0.63)
         current = sem.act == "value" and sem.confidence > 0.97
+        if edit:
+            fresh = True
+            current = False
+            withheld = False
+            confidence = edit.confidence
+            attitude = edit.attitude
+            if attitude == "inherit":
+                if prev.instruction in (
+                    "permission",
+                    "offer",
+                    "no_result",
+                    "describe",
+                    "interpret",
+                    "silent",
+                ):
+                    attitude = prev.instruction
+                else:
+                    attitude = "plain" if prev.result is not None else "describe"
+            silent = attitude == "silent"
+        # Both readers may recognize an operand query. It is the same
+        # describe action, including the normal no-execution receipt.
+        if dialogue and dialogue.report().get("anchor") == "prior_formula" and prev and not fresh:
+            attitude = "recall"
+            confidence = dialogue.report()["confidence"]
+            dialogue = None
         # A reply about the reason for asking is not authorization to
         # perform a pending task. Arbitrate before any call to execute.
         if dialogue and dialogue.report().get("anchor") in (
@@ -125,6 +177,11 @@ class Tasks:
             "prior_request",
             "prior_done",
             "inverse_request",
+            "initial_request",
+            "initial_done",
+            "request_owner",
+            "prior_formula",
+            "relationship",
         ):
             return None
         if dialogue is not None and not fresh:
@@ -228,6 +285,7 @@ class Tasks:
         )
         if not (fresh or recall or follow or current or social) or (
             not silent
+            and not edit
             and not withheld
             and sem.act
             in (
@@ -245,7 +303,12 @@ class Tasks:
         refs = []
         fail = ""
         form = "plain"
-        if fresh:
+        if edit:
+            refs.extend(prev.refs)
+            refs.append(prev.turn)
+            program = edit.program
+            fail = edit.fail
+        elif fresh:
             if sem.form_score > 0.8:
                 form = sem.form
             if sem.act == "carry" and prev:
@@ -317,7 +380,9 @@ class Tasks:
                 attitude,
                 memory,
                 features,
-                eligible=bool(fresh and sem.act == "compute" and program and not fail and not silent),
+                eligible=bool(
+                    fresh and not edit and sem.act == "compute" and program and not fail and not silent
+                ),
             )
         decision, probability, state = self.policy.choose(role, attitude, initial, **features)
         if prior:
@@ -390,18 +455,21 @@ class Tasks:
             words = self.voice.express(role, decision, variant)
         refs = tuple(dict.fromkeys([n for n in refs if n and n < turn] + [turn]))
         record = prev
-        if decision == "cancel" or (fresh and not program):
+        if decision == "cancel" or (fresh and not program and not edit):
             record = None
-        elif program and (fresh or (executed and value is not None)):
+        elif program and (fresh or executed):
+            # Keep just one earlier observation on a resumed request. No
+            # repeated chain and no propagation through a new expression.
+            initial = None if fresh else (prev.initial or prev)
             record = Record(
-                day, turn, role, now, program, refs[-10:], value, decision, form, turn, attitude
+                day, turn, role, now, program, refs[-10:], value, decision, form, turn, attitude, initial
             )
         op = dict(
             event="request",
             action=decision,
             attitude=attitude,
             kind=program.kind if program else "none",
-            confidence=round(sem.confidence if fresh else confidence, 5),
+            confidence=round(sem.confidence if fresh and not edit else confidence, 5),
             commitment=round(probability, 5),
             form=form,
             verified=value is not None,
@@ -413,6 +481,8 @@ class Tasks:
             stance_turn=memory.source or None,
             steps=len(program.code) if program else 0,
         )
+        if edit:
+            op.update(edit=edit.action, edit_source=prev.turn)
         if prior:
             op["experience"] = prior
         return Proposal(words, refs, op, record, temper)

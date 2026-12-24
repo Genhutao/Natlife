@@ -129,6 +129,13 @@ def event(c, context, out):
         return "event"
     if context.mood != "neutral" and context.refs and max(context.signals[:2]) > 0.0:
         return "affect"
+    op = out.get("operation") or {}
+    if (
+        style == "conversation"
+        and op.get("intent") == "relationship"
+        and tuple(op.get("relation", ())) == ("agent", "user", "warm")
+    ):
+        return "bond"
     if style in ("affection", "affinity_why", "mutual", "companion") or active in (
         "affection",
         "companion",
