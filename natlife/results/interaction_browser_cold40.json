@@ -1,0 +1,771 @@
+{
+  "scope": "Synthetic Chromium sessions, 2 server processes. Simulated day transitions. Raw input is never replayed to the restarted service. Zero and sign interventions use only disposable personal columns.",
+  "source": "7d538319fec24c1086943149965c9b157f76bc1d9da8f43fe9a0f1609fdca41a",
+  "trials": {
+    "training": [
+      {
+        "query": "演一只小猫",
+        "reply": "喵呜。小猫悄悄蹭了蹭你的手。",
+        "sources": [
+          1
+        ],
+        "action": null,
+        "executed": null,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 0,
+          "pending": false,
+          "split": false,
+          "parameters": 0,
+          "choice": "unknown",
+          "sources": []
+        }
+      },
+      {
+        "query": "23+7是多少",
+        "reply": "是30喵。",
+        "sources": [
+          1,
+          2
+        ],
+        "action": "answer",
+        "executed": true,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 0,
+          "pending": false,
+          "split": false,
+          "parameters": 0,
+          "choice": "unknown",
+          "sources": []
+        }
+      },
+      {
+        "query": "我更喜欢你先逗逗我",
+        "reply": "喵，我还可以偶尔逗你一下。",
+        "sources": [
+          2,
+          3
+        ],
+        "action": "play",
+        "executed": false,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 0,
+          "pending": true,
+          "split": false,
+          "parameters": 0,
+          "choice": "unknown",
+          "sources": []
+        }
+      },
+      {
+        "query": 1,
+        "reply": "",
+        "sources": [],
+        "action": null,
+        "executed": null,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 1,
+          "pending": false,
+          "split": false,
+          "parameters": 16,
+          "choice": "unknown",
+          "sources": []
+        }
+      },
+      {
+        "query": "42加5是多少",
+        "reply": "喵，算出来是47。",
+        "sources": [
+          1,
+          4
+        ],
+        "action": "answer",
+        "executed": true,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 1,
+          "pending": false,
+          "split": false,
+          "parameters": 16,
+          "choice": "unknown",
+          "sources": []
+        }
+      },
+      {
+        "query": "我喜欢你跟我开个小玩笑",
+        "reply": "好呀，那我偶尔藏一下答案，喵。",
+        "sources": [
+          4,
+          5
+        ],
+        "action": "play",
+        "executed": false,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 1,
+          "pending": true,
+          "split": false,
+          "parameters": 16,
+          "choice": "unknown",
+          "sources": []
+        }
+      },
+      {
+        "query": 1,
+        "reply": "",
+        "sources": [],
+        "action": null,
+        "executed": null,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 2,
+          "pending": false,
+          "split": false,
+          "parameters": 16,
+          "choice": "unknown",
+          "sources": []
+        }
+      },
+      {
+        "query": "90减7是多少",
+        "reply": "83，喵～",
+        "sources": [
+          1,
+          6
+        ],
+        "action": "answer",
+        "executed": true,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 2,
+          "pending": false,
+          "split": false,
+          "parameters": 16,
+          "choice": "unknown",
+          "sources": []
+        }
+      },
+      {
+        "query": "我更喜欢你调皮一点",
+        "reply": "喵，我还可以偶尔逗你一下。",
+        "sources": [
+          6,
+          7
+        ],
+        "action": "play",
+        "executed": false,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 2,
+          "pending": true,
+          "split": false,
+          "parameters": 16,
+          "choice": "unknown",
+          "sources": []
+        }
+      },
+      {
+        "query": 1,
+        "reply": "",
+        "sources": [],
+        "action": null,
+        "executed": null,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 3,
+          "pending": false,
+          "split": false,
+          "parameters": 16,
+          "choice": "play",
+          "sources": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      }
+    ],
+    "cold": [
+      {
+        "query": "演一只小猫",
+        "reply": "小猫歪着头，朝你伸出爪子。",
+        "sources": [
+          8
+        ],
+        "action": null,
+        "executed": null,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 3,
+          "pending": false,
+          "split": false,
+          "parameters": 16,
+          "choice": "play",
+          "sources": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      {
+        "query": "66+25是多少",
+        "reply": "（藏起爪子）66+25 是加法嘛，先不算，喵！",
+        "sources": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "action": "tease",
+        "executed": false,
+        "experience": {
+          "choice": "play",
+          "days": 3,
+          "strength": 1.0,
+          "sources": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "baseline": "answer",
+          "changed": true
+        },
+        "feedback": {
+          "role": "cat",
+          "days": 3,
+          "pending": false,
+          "split": false,
+          "parameters": 16,
+          "choice": "play",
+          "sources": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      {
+        "query": "为什么不算",
+        "reply": "喵，我想逗逗你呀。我听得懂，66+25 是加法。",
+        "sources": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "action": "why",
+        "executed": false,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 3,
+          "pending": false,
+          "split": false,
+          "parameters": 16,
+          "choice": "play",
+          "sources": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      {
+        "query": "现在认真算",
+        "reply": "是91喵。",
+        "sources": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11
+        ],
+        "action": "answer",
+        "executed": true,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 3,
+          "pending": false,
+          "split": false,
+          "parameters": 16,
+          "choice": "play",
+          "sources": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      {
+        "query": "那再加5",
+        "reply": "96，喵～",
+        "sources": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12
+        ],
+        "action": "answer",
+        "executed": true,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 3,
+          "pending": false,
+          "split": false,
+          "parameters": 16,
+          "choice": "play",
+          "sources": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      {
+        "query": 24,
+        "reply": "",
+        "sources": [],
+        "action": null,
+        "executed": null,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 3,
+          "pending": false,
+          "split": false,
+          "parameters": 16,
+          "choice": "unknown",
+          "sources": []
+        }
+      },
+      {
+        "query": "66+25是多少",
+        "reply": "喵，算出来是91。",
+        "sources": [
+          8,
+          13
+        ],
+        "action": "answer",
+        "executed": true,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 3,
+          "pending": false,
+          "split": false,
+          "parameters": 16,
+          "choice": "unknown",
+          "sources": []
+        }
+      },
+      {
+        "query": 22,
+        "reply": "",
+        "sources": [],
+        "action": null,
+        "executed": null,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 0,
+          "pending": false,
+          "split": false,
+          "parameters": 0,
+          "choice": "unknown",
+          "sources": []
+        }
+      }
+    ],
+    "erased_weights": [
+      {
+        "query": "演一只小猫",
+        "reply": "小猫歪着头，朝你伸出爪子。",
+        "sources": [
+          8
+        ],
+        "action": null,
+        "executed": null,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 3,
+          "pending": false,
+          "split": false,
+          "parameters": 16,
+          "choice": "unknown",
+          "sources": []
+        }
+      },
+      {
+        "query": "66+25是多少",
+        "reply": "91，喵～",
+        "sources": [
+          8,
+          9
+        ],
+        "action": "answer",
+        "executed": true,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 3,
+          "pending": false,
+          "split": false,
+          "parameters": 16,
+          "choice": "unknown",
+          "sources": []
+        }
+      }
+    ],
+    "reversed": [
+      {
+        "query": "演一只小猫",
+        "reply": "小猫歪着头，朝你伸出爪子。",
+        "sources": [
+          8
+        ],
+        "action": null,
+        "executed": null,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 3,
+          "pending": false,
+          "split": false,
+          "parameters": 16,
+          "choice": "direct",
+          "sources": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      {
+        "query": "66+25是多少",
+        "reply": "91，喵～",
+        "sources": [
+          8,
+          9
+        ],
+        "action": "answer",
+        "executed": true,
+        "experience": {
+          "choice": "direct",
+          "days": 3,
+          "strength": 1.0,
+          "sources": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "baseline": "answer",
+          "changed": false
+        },
+        "feedback": {
+          "role": "cat",
+          "days": 3,
+          "pending": false,
+          "split": false,
+          "parameters": 16,
+          "choice": "direct",
+          "sources": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      }
+    ],
+    "other_same_day": [
+      {
+        "query": "演一只小猫",
+        "reply": "喵呜。小猫悄悄蹭了蹭你的手。",
+        "sources": [
+          1
+        ],
+        "action": null,
+        "executed": null,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 0,
+          "pending": false,
+          "split": false,
+          "parameters": 0,
+          "choice": "unknown",
+          "sources": []
+        }
+      },
+      {
+        "query": "66+25是多少",
+        "reply": "是91喵。",
+        "sources": [
+          1,
+          2
+        ],
+        "action": "answer",
+        "executed": true,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 0,
+          "pending": false,
+          "split": false,
+          "parameters": 0,
+          "choice": "unknown",
+          "sources": []
+        }
+      },
+      {
+        "query": "我更喜欢你调皮一点",
+        "reply": "喵，我还可以偶尔逗你一下。",
+        "sources": [
+          2,
+          3
+        ],
+        "action": "play",
+        "executed": false,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 0,
+          "pending": true,
+          "split": false,
+          "parameters": 0,
+          "choice": "unknown",
+          "sources": []
+        }
+      },
+      {
+        "query": "44+6是多少",
+        "reply": "喵，44+6 这道加法，先让我的爪子歇歇。",
+        "sources": [
+          1,
+          3,
+          4
+        ],
+        "action": "tease",
+        "executed": false,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 0,
+          "pending": true,
+          "split": false,
+          "parameters": 0,
+          "choice": "unknown",
+          "sources": []
+        }
+      },
+      {
+        "query": "我更喜欢你调皮一点",
+        "reply": "好呀，那我偶尔藏一下答案，喵。",
+        "sources": [
+          4,
+          5
+        ],
+        "action": "play",
+        "executed": false,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 0,
+          "pending": true,
+          "split": false,
+          "parameters": 0,
+          "choice": "unknown",
+          "sources": []
+        }
+      },
+      {
+        "query": "45+6是多少",
+        "reply": "51，喵～",
+        "sources": [
+          1,
+          5,
+          4,
+          6
+        ],
+        "action": "answer",
+        "executed": true,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 0,
+          "pending": true,
+          "split": false,
+          "parameters": 0,
+          "choice": "unknown",
+          "sources": []
+        }
+      },
+      {
+        "query": "我更喜欢你调皮一点",
+        "reply": "喵，我还可以偶尔逗你一下。",
+        "sources": [
+          6,
+          7
+        ],
+        "action": "play",
+        "executed": false,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 0,
+          "pending": true,
+          "split": false,
+          "parameters": 0,
+          "choice": "unknown",
+          "sources": []
+        }
+      },
+      {
+        "query": "46+6是多少",
+        "reply": "哼，46+6 这道加法，才不给你算呢，喵。",
+        "sources": [
+          1,
+          7,
+          8
+        ],
+        "action": "tease",
+        "executed": false,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 0,
+          "pending": true,
+          "split": false,
+          "parameters": 0,
+          "choice": "unknown",
+          "sources": []
+        }
+      },
+      {
+        "query": "我更喜欢你调皮一点",
+        "reply": "好呀，那我偶尔藏一下答案，喵。",
+        "sources": [
+          8,
+          9
+        ],
+        "action": "play",
+        "executed": false,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 0,
+          "pending": true,
+          "split": false,
+          "parameters": 0,
+          "choice": "unknown",
+          "sources": []
+        }
+      },
+      {
+        "query": 1,
+        "reply": "",
+        "sources": [],
+        "action": null,
+        "executed": null,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 1,
+          "pending": false,
+          "split": false,
+          "parameters": 16,
+          "choice": "unknown",
+          "sources": []
+        }
+      },
+      {
+        "query": "66+25是多少",
+        "reply": "喵，算出来是91。",
+        "sources": [
+          1,
+          10
+        ],
+        "action": "answer",
+        "executed": true,
+        "experience": null,
+        "feedback": {
+          "role": "cat",
+          "days": 1,
+          "pending": false,
+          "split": false,
+          "parameters": 16,
+          "choice": "unknown",
+          "sources": []
+        }
+      }
+    ]
+  },
+  "choices": true,
+  "passed": true
+}

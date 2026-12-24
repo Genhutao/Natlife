@@ -1,0 +1,111 @@
+{
+  "source": "fdc0ece8fedad4525e2361a25a05e25be80f30d4d982c51289db3558d97fd3b7",
+  "compare": "5a3a0fcfe2e706e951b9d9c770f3252b7735f6d524df4c1339e18988f5fdead5",
+  "torch": "2.4.1+cpu",
+  "directml": "0.2.5.dev240914",
+  "device": "Radeon RX 5500 XT",
+  "scope": "Trained forward tensors on DirectML vs CPU. Joint intent, modality of the request, per-character labels, and 16 recurrent speech steps. Input encoding, history and final selection on host. CPU fallback warnings fail.",
+  "results": {
+    "n1_joint_direction": {
+      "sha256": "dd60069ac89661bb36db84b1b135aae4a5ac346c061eae8fe73e5644074eb828",
+      "parameters": 578005,
+      "max_abs": {
+        "0": 2.288818359375e-05,
+        "1": 2.6702880859375e-05,
+        "2": 3.0517578125e-05,
+        "3": 7.62939453125e-06
+      },
+      "decisions": {
+        "0": {
+          "total": 196,
+          "same": 196
+        },
+        "1": {
+          "total": 196,
+          "same": 196
+        },
+        "2": {
+          "total": 196,
+          "same": 196
+        },
+        "3": {
+          "total": 196,
+          "same": 196
+        }
+      },
+      "passed": true
+    },
+    "n1_expression_consistent": {
+      "sha256": "5437fcd16762fd318826f16f536be17ea4313d196d5c1f8e9d6403401df9b2ed",
+      "parameters": 593117,
+      "max_abs": {
+        "0": 1.9073486328125e-05,
+        "1": 1.52587890625e-05,
+        "2": 1.9073486328125e-05
+      },
+      "decisions": {
+        "0": {
+          "total": 196,
+          "same": 196
+        },
+        "1": {
+          "total": 196,
+          "same": 196
+        },
+        "2": {
+          "total": 3528,
+          "same": 3528
+        }
+      },
+      "passed": true
+    },
+    "n1_response_position": {
+      "sha256": "aeab104e75e7c7348e107dab2f4460df7bddf5174b4012cadd11f3c61dcf6b37",
+      "parameters": 592335,
+      "max_abs": {
+        "0": 1.52587890625e-05
+      },
+      "decisions": {
+        "0": {
+          "total": 196,
+          "same": 196
+        }
+      },
+      "passed": true
+    },
+    "n1_response_clarify": {
+      "sha256": "97601439852e2ffa7839366d081258d4bb4423b08452883288dae15f69d4cb68",
+      "parameters": 592335,
+      "max_abs": {
+        "0": 1.9073486328125e-05
+      },
+      "decisions": {
+        "0": {
+          "total": 196,
+          "same": 196
+        }
+      },
+      "passed": true
+    },
+    "n1_joint_voice_direction": {
+      "sha256": "a2a0fd363ce6679d0382b9ec8372b73796e7fda74ea712f6726b3904b3093a28",
+      "parameters": 367410,
+      "max_abs": {
+        "0": 1.33514404296875e-05,
+        "1": 1.7285346984863281e-06
+      },
+      "decisions": {
+        "0": {
+          "total": 6320,
+          "same": 6320
+        },
+        "1": {
+          "total": 395,
+          "same": 395
+        }
+      },
+      "passed": true
+    }
+  },
+  "passed": true
+}

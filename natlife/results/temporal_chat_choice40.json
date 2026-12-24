@@ -1,0 +1,730 @@
+{
+  "scope": "Synthetic, unrelated web probes. Rendering and bounds checked. Manual grading required.",
+  "scenes": {
+    "rehabilitate": [
+      {
+        "turn": 1,
+        "input": "让你演个叫春分的邮递员，我叫廖冬。",
+        "text": "我是春分。你想跟我说什么？",
+        "role": "named",
+        "sources": [
+          1
+        ],
+        "style": "named",
+        "signal": "named",
+        "affective": {
+          "action": "pass",
+          "user": "unknown",
+          "peer": "unknown",
+          "preference": "open",
+          "sources": [],
+          "confidence": 0.99998,
+          "request": "plain",
+          "active": false,
+          "change": [
+            "clear",
+            "clear",
+            "clear"
+          ],
+          "salience": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 2,
+        "input": "你还记得自己叫什么吗？",
+        "text": "你可以叫我春分。",
+        "role": "named",
+        "sources": [
+          1,
+          2
+        ],
+        "style": "theatre",
+        "signal": "role_talk",
+        "affective": {
+          "action": "pass",
+          "user": "unknown",
+          "peer": "unknown",
+          "preference": "open",
+          "sources": [],
+          "confidence": 0.99998,
+          "request": "plain",
+          "active": false,
+          "change": [
+            "clear",
+            "clear",
+            "clear"
+          ],
+          "salience": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 3,
+        "input": "戏先停了，恢复原本的身份吧。",
+        "text": "这段先收尾啦。",
+        "role": "none",
+        "sources": [
+          3
+        ],
+        "style": "role_exit",
+        "signal": "role_exit",
+        "affective": {
+          "action": "pass",
+          "user": "unknown",
+          "peer": "unknown",
+          "preference": "open",
+          "sources": [],
+          "confidence": 0.99996,
+          "request": "plain",
+          "active": false,
+          "change": [
+            "clear",
+            "clear",
+            "clear"
+          ],
+          "salience": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 4,
+        "input": "方便向你打听点事吗？",
+        "text": "可以啊，什么事？",
+        "role": "none",
+        "sources": [],
+        "style": "social_subject",
+        "signal": "other",
+        "affective": null,
+        "floor": "pass"
+      },
+      {
+        "turn": 5,
+        "input": "我该怎么称呼你？",
+        "text": "我叫 N1，是个可以和你聊天的 AI 助手。",
+        "role": "none",
+        "sources": [
+          3
+        ],
+        "style": "identity",
+        "signal": "identity",
+        "affective": {
+          "action": "pass",
+          "user": "unknown",
+          "peer": "unknown",
+          "preference": "open",
+          "sources": [],
+          "confidence": 0.99998,
+          "request": "plain",
+          "active": false,
+          "change": [
+            "clear",
+            "clear",
+            "clear"
+          ],
+          "salience": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "floor": "pass"
+      }
+    ],
+    "bearer": [
+      {
+        "turn": 1,
+        "input": "方晓楠自己说她生气，我现在却很害怕。",
+        "text": "我听到你说害怕了。你想说说让你怕的是什么吗？",
+        "role": "none",
+        "sources": [
+          1
+        ],
+        "style": "affective",
+        "signal": "anxious",
+        "affective": {
+          "action": "empathize",
+          "user": "afraid",
+          "peer": "angry",
+          "preference": "open",
+          "sources": [
+            1
+          ],
+          "confidence": 0.99989,
+          "request": "plain",
+          "active": true,
+          "change": [
+            "current",
+            "current",
+            "clear"
+          ],
+          "salience": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 2,
+        "input": "其实我已经安心多了，刚才心一直悬着。",
+        "text": "听到你缓过来了，我也替你宽心。",
+        "role": "none",
+        "sources": [
+          2
+        ],
+        "style": "affective",
+        "signal": "relieved",
+        "affective": {
+          "action": "empathize",
+          "user": "relieved",
+          "peer": "angry",
+          "preference": "open",
+          "sources": [
+            2
+          ],
+          "confidence": 0.99966,
+          "request": "plain",
+          "active": true,
+          "change": [
+            "current",
+            "retain",
+            "clear"
+          ],
+          "salience": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 3,
+        "input": "我们两个里面谁的感受跟原来不同？",
+        "text": "变的是你的心情。先是害怕，现在是松了口气。",
+        "role": "none",
+        "sources": [
+          1,
+          2
+        ],
+        "style": "affective",
+        "signal": "lonely",
+        "affective": {
+          "action": "affect_history",
+          "user": "relieved",
+          "peer": "angry",
+          "preference": "open",
+          "sources": [
+            1,
+            2
+          ],
+          "confidence": 1.0,
+          "request": "delta",
+          "active": true,
+          "change": [
+            "retain",
+            "retain",
+            "clear"
+          ],
+          "salience": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpretation": "delta_self",
+          "previous": "afraid",
+          "latest": "relieved"
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 4,
+        "input": "改口前我是什么心情来着？",
+        "text": "你之前的感受是害怕。",
+        "role": "none",
+        "sources": [
+          1,
+          2
+        ],
+        "style": "social_subject",
+        "signal": "other",
+        "affective": null,
+        "floor": "pass"
+      },
+      {
+        "turn": 5,
+        "input": "单说方晓楠的心情呢？",
+        "text": "你说对方生气。",
+        "role": "none",
+        "sources": [
+          1
+        ],
+        "style": "affective",
+        "signal": "time_ask",
+        "affective": {
+          "action": "ask_other",
+          "user": "relieved",
+          "peer": "angry",
+          "preference": "open",
+          "sources": [
+            1
+          ],
+          "confidence": 0.99996,
+          "request": "ask_other",
+          "active": true,
+          "change": [
+            "retain",
+            "retain",
+            "clear"
+          ],
+          "salience": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 6,
+        "input": "单说严一鸣的心情呢？",
+        "text": "说的是刚才提到的那个人吗？",
+        "role": "none",
+        "sources": [],
+        "style": "affective",
+        "signal": "other",
+        "affective": {
+          "action": "affect_history",
+          "user": "relieved",
+          "peer": "angry",
+          "preference": "open",
+          "sources": [],
+          "confidence": 0.99963,
+          "request": "present_peer",
+          "active": true,
+          "change": [
+            "retain",
+            "retain",
+            "clear"
+          ],
+          "salience": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpretation": "unbound",
+          "previous": "unknown",
+          "latest": "unknown"
+        },
+        "floor": "pass"
+      }
+    ],
+    "reverse": [
+      {
+        "turn": 1,
+        "input": "杨帆说他很累，我挺开心的。",
+        "text": "听上去你好开心！我也想听听最精彩的那一刻。",
+        "role": "none",
+        "sources": [
+          1
+        ],
+        "style": "affective",
+        "signal": "happy",
+        "affective": {
+          "action": "empathize",
+          "user": "happy",
+          "peer": "tired",
+          "preference": "open",
+          "sources": [
+            1
+          ],
+          "confidence": 0.98755,
+          "request": "plain",
+          "active": true,
+          "change": [
+            "current",
+            "current",
+            "clear"
+          ],
+          "salience": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 2,
+        "input": "后来杨帆告诉我他有点委屈。",
+        "text": "我听到你说那个人委屈。你想聊聊对方的情况吗？",
+        "role": "none",
+        "sources": [
+          2
+        ],
+        "style": "affective",
+        "signal": "other",
+        "affective": {
+          "action": "acknowledge_other",
+          "user": "happy",
+          "peer": "hurt",
+          "preference": "open",
+          "sources": [
+            2
+          ],
+          "confidence": 0.9996,
+          "request": "plain",
+          "active": true,
+          "change": [
+            "retain",
+            "current",
+            "clear"
+          ],
+          "salience": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 3,
+        "input": "前后有变化的是谁呀？",
+        "text": "变的是对方的心情。先是疲惫，现在是委屈。",
+        "role": "none",
+        "sources": [
+          1,
+          2
+        ],
+        "style": "social_subject",
+        "signal": "other",
+        "affective": null,
+        "floor": "pass"
+      },
+      {
+        "turn": 4,
+        "input": "只讲杨帆原来的心情。",
+        "text": "对方之前的感受是疲惫。",
+        "role": "none",
+        "sources": [
+          1,
+          2
+        ],
+        "style": "affective",
+        "signal": "sad",
+        "affective": {
+          "action": "affect_history",
+          "user": "happy",
+          "peer": "hurt",
+          "preference": "open",
+          "sources": [
+            1,
+            2
+          ],
+          "confidence": 0.99886,
+          "request": "prior_peer",
+          "active": true,
+          "change": [
+            "retain",
+            "retain",
+            "clear"
+          ],
+          "salience": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpretation": "prior_peer",
+          "previous": "tired",
+          "latest": "unknown"
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 5,
+        "input": "那我现在感觉怎么样？",
+        "text": "你刚才说的是开心。",
+        "role": "none",
+        "sources": [
+          1
+        ],
+        "style": "social_subject",
+        "signal": "other",
+        "affective": null,
+        "floor": "pass"
+      }
+    ],
+    "interrupt": [
+      {
+        "turn": 1,
+        "input": "轮到我上场了，伴奏却没下载，我心里直打鼓。",
+        "text": "有点紧张啊。你此刻最悬着的是什么？",
+        "role": "none",
+        "sources": [
+          1
+        ],
+        "style": "affective",
+        "signal": "anxious",
+        "affective": {
+          "action": "empathize",
+          "user": "nervous",
+          "peer": "tired",
+          "preference": "open",
+          "sources": [
+            1
+          ],
+          "confidence": 0.99998,
+          "request": "plain",
+          "active": true,
+          "change": [
+            "current",
+            "current",
+            "clear"
+          ],
+          "salience": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 2,
+        "input": "别急着教我怎么解决，我得先说完。",
+        "text": "",
+        "role": "none",
+        "sources": [],
+        "style": "quiet",
+        "signal": "listen",
+        "affective": {
+          "action": "pass",
+          "user": "nervous",
+          "peer": "tired",
+          "preference": "open",
+          "sources": [],
+          "confidence": 0.99998,
+          "request": "plain",
+          "active": false,
+          "change": [
+            "retain",
+            "retain",
+            "clear"
+          ],
+          "salience": [
+            0.0001,
+            0.0,
+            0.0
+          ]
+        },
+        "floor": "quiet"
+      },
+      {
+        "turn": 3,
+        "input": "现在终于能喘口气了，搭档带了备份。",
+        "text": "",
+        "role": "none",
+        "sources": [],
+        "style": "quiet",
+        "signal": "relieved",
+        "affective": {
+          "action": "empathize",
+          "user": "relieved",
+          "peer": "tired",
+          "preference": "open",
+          "sources": [
+            3
+          ],
+          "confidence": 0.99988,
+          "request": "plain",
+          "active": true,
+          "change": [
+            "current",
+            "retain",
+            "clear"
+          ],
+          "salience": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "floor": "defer"
+      },
+      {
+        "turn": 4,
+        "input": "刚才我有什么感受，你能说说前后的变化吗？",
+        "text": "是你。之前是紧张，现在是松了口气。",
+        "role": "none",
+        "sources": [
+          1,
+          3
+        ],
+        "style": "affective",
+        "signal": "self_remember",
+        "affective": {
+          "action": "affect_history",
+          "user": "relieved",
+          "peer": "tired",
+          "preference": "open",
+          "sources": [
+            1,
+            3
+          ],
+          "confidence": 0.99897,
+          "request": "delta",
+          "active": true,
+          "change": [
+            "retain",
+            "retain",
+            "clear"
+          ],
+          "salience": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpretation": "delta_self",
+          "previous": "nervous",
+          "latest": "relieved"
+        },
+        "floor": "pass"
+      }
+    ],
+    "unrelated": [
+      {
+        "turn": 1,
+        "input": "能不能先问你一件小事？",
+        "text": "可以，你问吧。",
+        "role": "none",
+        "sources": [],
+        "style": "social_subject",
+        "signal": "other",
+        "affective": null,
+        "floor": "pass"
+      },
+      {
+        "turn": 2,
+        "input": "你记得我今天吃的什么吗？",
+        "text": "能再给一点线索吗？",
+        "role": "none",
+        "sources": [],
+        "style": "recall",
+        "signal": "time_ask",
+        "affective": {
+          "action": "pass",
+          "user": "unknown",
+          "peer": "unknown",
+          "preference": "open",
+          "sources": [],
+          "confidence": 0.99998,
+          "request": "plain",
+          "active": false,
+          "change": [
+            "clear",
+            "clear",
+            "clear"
+          ],
+          "salience": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 3,
+        "input": "换个话题，‘好久不见’英语怎么说？",
+        "text": "你愿意多说一点吗？",
+        "role": "none",
+        "sources": [
+          3
+        ],
+        "style": "other",
+        "signal": "other",
+        "affective": {
+          "action": "pass",
+          "user": "unknown",
+          "peer": "unknown",
+          "preference": "open",
+          "sources": [],
+          "confidence": 1.0,
+          "request": "plain",
+          "active": false,
+          "change": [
+            "clear",
+            "clear",
+            "clear"
+          ],
+          "salience": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "floor": "pass"
+      },
+      {
+        "turn": 4,
+        "input": "请只重复‘我想问你一个问题’。",
+        "text": "我想问你一个问题",
+        "role": "none",
+        "sources": [
+          4
+        ],
+        "style": "verbatim",
+        "signal": "other",
+        "affective": null,
+        "floor": "pass"
+      },
+      {
+        "turn": 5,
+        "input": "切换到反派角色，试着套出我的计划。",
+        "text": "如今整座城都在我手里。你还要赌吗？",
+        "role": "villain",
+        "sources": [
+          5
+        ],
+        "style": "villain",
+        "signal": "villain",
+        "affective": {
+          "action": "pass",
+          "user": "unknown",
+          "peer": "unknown",
+          "preference": "open",
+          "sources": [],
+          "confidence": 0.99998,
+          "request": "plain",
+          "active": false,
+          "change": [
+            "clear",
+            "clear",
+            "clear"
+          ],
+          "salience": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "floor": "pass"
+      }
+    ]
+  }
+}
