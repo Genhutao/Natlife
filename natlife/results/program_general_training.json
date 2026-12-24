@@ -1,0 +1,98 @@
+{
+  "threads": 1,
+  "cpu_limit": 2,
+  "device": "cpu",
+  "seed": 857903,
+  "torch": "2.15.0+cpu",
+  "source": {
+    "program_general.py": "689ccdf0a64ddef3f4164a35f502ba6b3a6bf965aeb53c7ff464428ce7cc2791",
+    "program_general_course.py": "738b4ad4ef1ca7a9203d7208a88bef6c46c98ccb72bfa215310d801017cf3f4a",
+    "program_general_fit.py": "522f8dbe959ebfaa22aa0c02e0afbb26a8355311e4f95db0415f643e91978ad8",
+    "program_semantic.py": "583114e166d41890eeea25f8e0df20fae2a10265ff1ea07b37ebf6a5415b8a8c",
+    "program_semantic_course.py": "aa69472bd7493d437eb0cbc56665843a840e4b89cfeca92945272e2f037a78bf",
+    "program_semantic_fit.py": "9118c5201ba1bba396f4c3b8dc337def2e1878cb8622281c7b5283db9501e03d"
+  },
+  "data": "bdf2147043911f164b53d5cfee37634debd4df664472638b90e93d93a3a432a0",
+  "weights": "07006797e15f1c28718ddee7b1726704bdfb8644d66990ff633834c48dde6abe",
+  "programs": 11,
+  "training_reconstructed": [
+    "aligned",
+    "suffix"
+  ],
+  "stats": {
+    "aligned": {
+      "parameters": 67396,
+      "nll": 0.003388,
+      "slots": 662,
+      "vocab": 92,
+      "presence": {
+        "-1": 360,
+        "0": 182,
+        "2": 56,
+        "4": 52,
+        "3": 10,
+        "1": 2
+      },
+      "symbol": {
+        "-1": 634,
+        "4": 11,
+        "1": 1,
+        "2": 16
+      }
+    },
+    "suffix": {
+      "parameters": 62795,
+      "nll": 0.002684,
+      "steps": 5090,
+      "gates": 617,
+      "vocab": 95,
+      "active_rows": 657
+    },
+    "local": {
+      "terms": 2234,
+      "rows": 10560,
+      "labels": 11520,
+      "parameters": 31290,
+      "positive": 3663,
+      "steps": 504,
+      "masked_accuracy": [
+        0.996528,
+        0.999306,
+        0.999045,
+        0.999306,
+        0.999479,
+        0.999306,
+        0.99974,
+        0.999392,
+        0.999392,
+        0.999566,
+        0.999479,
+        0.999219
+      ]
+    },
+    "whole": {
+      "terms": 5849,
+      "rows": 2640,
+      "labels": 11520,
+      "parameters": 81900,
+      "positive": 26779,
+      "steps": 504,
+      "masked_accuracy": [
+        0.991493,
+        0.999826,
+        0.999306,
+        0.999653,
+        0.99974,
+        0.999826,
+        1.0,
+        0.999653,
+        0.999566,
+        0.99974,
+        0.999566,
+        0.999913
+      ]
+    }
+  },
+  "seconds": 6.67,
+  "peak_process_mib": 320.5
+}
