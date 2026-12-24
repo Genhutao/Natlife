@@ -111,3 +111,27 @@ python -B -m natlife.native_trace_probe --tag v4 --cold
 python -B -m natlife.native_trace_probe --tag v4
 python -B -m pytest -q -p no:cacheprovider tests/test_native_discourse.py
 ```
+
+## 同一对象在写入和查询中能否对齐
+
+[v5 训练](natlife/results/native_trace_fit_v5.json)从 v4 继续，成组改变事件与问题中同一对象的名字和字形组合，增加相邻成分与分句的混淆。没有在查询时提供答案、原始历史或词表外的对象字典。[逐条生成结果](natlife/results/native_trace_probe_v5.json)仍是开发回归。
+
+| 指标 | v4 | v5 |
+| --- | ---: | ---: |
+| 熟悉问法，两边都对 | 36/36 | 36/36 |
+| 新表达，两边都对 | 17/36 | 23/36 |
+| 口语，两边都对 | 16/36 | 16/36 |
+| 非事实误写 | 2/54 | 0/54 |
+| 更正后加 16 项干扰，两边都对 | 7/8 | 8/8 |
+| 进程重启后正确 | 7/8 | 8/8 |
+
+在新表达和口语中，72 次单侧回答分别正确 50 和 38 次。两侧都正确要求相同问题在两种不同经历下都生成对应的内容。新表达、口语的原事件与原问题均未命中训练指纹，但这些题用于迭代选择，仍需独立盲测。
+
+在固定的十二对经历上，完整读写为 10/12，移除写入、还原原始 W1、关闭附加读取各 0/12。完整读写在 v3 此项为 11/12。干扰后查询不存在的对象，误激活 0/16。重置后权重与起始值一致。双线程 CPU 写入中位数为 6.35 毫秒，生成中位数为 262 毫秒。口语和独立迁移仍有明显缺口，网页继续使用原通路。
+
+```powershell
+python -B -m natlife.native_boundary_fit --tag v5
+python -B -m natlife.native_trace_probe --tag v5 --cold
+python -B -m natlife.native_trace_probe --tag v5
+python -B -m pytest -q -p no:cacheprovider tests/test_native_boundaries.py
+```
