@@ -161,7 +161,10 @@ def create_app(
     word_use=False,
     exchange=False,
     gesture=False,
+    contrast=False,
 ):
+    if contrast and not gesture:
+        raise ValueError("contrast requires gesture")
     if gesture and not exchange:
         raise ValueError("gesture requires exchange")
     if exchange and not word_use:
@@ -476,9 +479,16 @@ def create_app(
                             )
                             app.state.network.acting = Actor.load(components["acting"])
                             if gesture:
-                                from .word_gesture import Gesture
+                                if contrast:
+                                    from .word_contrast import (
+                                        Contrast as InteractionModel,
+                                    )
+                                else:
+                                    from .word_gesture import (
+                                        Gesture as InteractionModel,
+                                    )
 
-                                app.state.network.gesture = Gesture.load(components["gesture"])
+                                app.state.network.gesture = InteractionModel.load(components["gesture"])
                     app.state.network.moment = Moment.load(components["moment"])
                     app.state.network.moment_voice = MomentVoice.load(components["moment_voice"])
                 app.state.network.role_entry = RoleEntry.load(components["role_entry"])
@@ -648,7 +658,7 @@ def create_app(
         if exchange:
             components.update(exchange="n1_word_exchange", phonation="n1_word_sound_units", acting="n1_word_acting")
             if gesture:
-                components["gesture"] = "n1_word_gesture_v3"
+                components["gesture"] = "n1_word_contrast_request" if contrast else "n1_word_gesture_v3"
     if moments:
         components.update(
             moment="n1_moment_scope",
@@ -1324,6 +1334,7 @@ if __name__ == "__main__":
     parser.add_argument("--word-use", action="store_true")
     parser.add_argument("--exchange", action="store_true")
     parser.add_argument("--gesture", action="store_true")
+    parser.add_argument("--contrast", action="store_true")
     parser.add_argument("--outcomes")
     parser.add_argument("--frames")
     parser.add_argument("--resumption")
@@ -1411,6 +1422,7 @@ if __name__ == "__main__":
             word_use=args.word_use,
             exchange=args.exchange,
             gesture=args.gesture,
+            contrast=args.contrast,
             resumption=args.resumption,
             quantities=args.quantities,
             motives=args.motives,

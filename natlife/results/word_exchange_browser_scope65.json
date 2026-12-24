@@ -1,0 +1,1136 @@
+{
+  "scope": "Scripted isolated web conversations. Checks movement and wording in the preceding four turns; does not measure unlimited novelty.",
+  "scenes": {
+    "repair": [
+      {
+        "question": "请扮演一只小猫",
+        "reply": "喵呜。小猫悄悄蹭了蹭你的手。",
+        "sources": [
+          1
+        ],
+        "expected": {
+          "role": "cat"
+        },
+        "intent": null,
+        "motion": null,
+        "state": null,
+        "checks": {
+          "role": true,
+          "visible": true
+        },
+        "passed": true
+      },
+      {
+        "question": "喵喵喵",
+        "reply": "喵～听见啦，两只耳朵都朝着你呢。",
+        "sources": [
+          1,
+          2
+        ],
+        "expected": {
+          "role": "cat",
+          "intent": "join",
+          "cue": "play",
+          "refs": [
+            1,
+            2
+          ]
+        },
+        "intent": "join",
+        "motion": "answer",
+        "state": [
+          0.04011,
+          0.08153,
+          0.00126
+        ],
+        "checks": {
+          "role": true,
+          "intent": true,
+          "cue": true,
+          "refs": true,
+          "visible": true,
+          "different": true,
+          "evidence": true
+        },
+        "passed": true
+      },
+      {
+        "question": "喵！",
+        "reply": "（小爪子悄悄搭上来）抓到你了！",
+        "sources": [
+          1,
+          2,
+          3
+        ],
+        "expected": {
+          "role": "cat",
+          "intent": "join",
+          "cue": "play",
+          "refs": [
+            1,
+            2,
+            3
+          ]
+        },
+        "intent": "join",
+        "motion": "tap",
+        "state": [
+          0.07166,
+          0.138,
+          0.00268
+        ],
+        "checks": {
+          "role": true,
+          "intent": true,
+          "cue": true,
+          "refs": true,
+          "visible": true,
+          "different": true,
+          "evidence": true
+        },
+        "passed": true
+      },
+      {
+        "question": "不要一直重复一句话嘛",
+        "reply": "好嘛，换我来逗你。（把爪子藏在身后）猜猜我先伸哪只？",
+        "sources": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "expected": {
+          "role": "cat",
+          "intent": "repair",
+          "cue": "repair",
+          "refs": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "intent": "repair",
+        "motion": "adjust",
+        "state": [
+          -0.07646,
+          0.04212,
+          0.85174
+        ],
+        "checks": {
+          "role": true,
+          "intent": true,
+          "cue": true,
+          "refs": true,
+          "visible": true
+        },
+        "passed": true
+      },
+      {
+        "question": "喵！",
+        "reply": "来呀。（往后挪了两步，等着你跟上）",
+        "sources": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "expected": {
+          "role": "cat",
+          "intent": "join",
+          "cue": "play",
+          "refs": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "intent": "join",
+        "motion": "invite",
+        "state": [
+          -0.01903,
+          0.10225,
+          0.50377
+        ],
+        "checks": {
+          "role": true,
+          "intent": true,
+          "cue": true,
+          "refs": true,
+          "visible": true,
+          "different": true,
+          "evidence": true
+        },
+        "passed": true
+      },
+      {
+        "question": "不演了",
+        "reply": "好，回到正常聊天。",
+        "sources": [
+          6
+        ],
+        "expected": {
+          "role": "none"
+        },
+        "intent": null,
+        "motion": null,
+        "state": null,
+        "checks": {
+          "role": true,
+          "visible": true
+        },
+        "passed": true
+      }
+    ],
+    "sustained": [
+      {
+        "question": "先扮演小猫",
+        "reply": "喵呜。小猫悄悄蹭了蹭你的手。",
+        "sources": [
+          1
+        ],
+        "expected": {
+          "role": "cat"
+        },
+        "intent": null,
+        "motion": null,
+        "state": null,
+        "checks": {
+          "role": true,
+          "visible": true
+        },
+        "passed": true
+      },
+      {
+        "question": "喵！",
+        "reply": "喵～听见啦，两只耳朵都朝着你呢。",
+        "sources": [
+          1,
+          2
+        ],
+        "expected": {
+          "role": "cat",
+          "intent": "join",
+          "cue": "play"
+        },
+        "intent": "join",
+        "motion": "answer",
+        "state": [
+          0.04011,
+          0.08153,
+          0.00126
+        ],
+        "checks": {
+          "role": true,
+          "intent": true,
+          "cue": true,
+          "visible": true,
+          "different": true,
+          "evidence": true
+        },
+        "passed": true
+      },
+      {
+        "question": "喵！",
+        "reply": "（小爪子悄悄搭上来）抓到你了！",
+        "sources": [
+          1,
+          2,
+          3
+        ],
+        "expected": {
+          "role": "cat",
+          "intent": "join",
+          "cue": "play"
+        },
+        "intent": "join",
+        "motion": "tap",
+        "state": [
+          0.07168,
+          0.13804,
+          0.00268
+        ],
+        "checks": {
+          "role": true,
+          "intent": true,
+          "cue": true,
+          "visible": true,
+          "different": true,
+          "evidence": true
+        },
+        "passed": true
+      },
+      {
+        "question": "喵！",
+        "reply": "（尾巴弯成小钩子）要跟我玩一会儿吗？",
+        "sources": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "expected": {
+          "role": "cat",
+          "intent": "join",
+          "cue": "play"
+        },
+        "intent": "join",
+        "motion": "invite",
+        "state": [
+          0.09653,
+          0.17667,
+          0.00396
+        ],
+        "checks": {
+          "role": true,
+          "intent": true,
+          "cue": true,
+          "visible": true,
+          "different": true,
+          "evidence": true
+        },
+        "passed": true
+      },
+      {
+        "question": "喵！",
+        "reply": "你也会猫语呀？（鼻尖好奇地往前探）",
+        "sources": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "expected": {
+          "role": "cat",
+          "intent": "join",
+          "cue": "play"
+        },
+        "intent": "join",
+        "motion": "inspect",
+        "state": [
+          0.11602,
+          0.20277,
+          0.00498
+        ],
+        "checks": {
+          "role": true,
+          "intent": true,
+          "cue": true,
+          "visible": true,
+          "different": true,
+          "evidence": true
+        },
+        "passed": true
+      },
+      {
+        "question": "喵！",
+        "reply": "（蹲好，瞄准，猛地一扑）喵！",
+        "sources": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "expected": {
+          "role": "cat",
+          "intent": "join",
+          "cue": "play"
+        },
+        "intent": "join",
+        "motion": "pounce",
+        "state": [
+          0.13112,
+          0.22008,
+          0.00574
+        ],
+        "checks": {
+          "role": true,
+          "intent": true,
+          "cue": true,
+          "visible": true,
+          "different": true,
+          "evidence": true
+        },
+        "passed": true
+      },
+      {
+        "question": "喵！",
+        "reply": "（耳朵一竖，踩着小碎步追了上去）",
+        "sources": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "expected": {
+          "role": "cat",
+          "intent": "join",
+          "cue": "play"
+        },
+        "intent": "join",
+        "motion": "chase",
+        "state": [
+          0.14286,
+          0.23161,
+          0.00628
+        ],
+        "checks": {
+          "role": true,
+          "intent": true,
+          "cue": true,
+          "visible": true,
+          "different": true,
+          "evidence": true
+        },
+        "passed": true
+      },
+      {
+        "question": "喵！",
+        "reply": "喵～听见啦，两只耳朵都朝着你呢。",
+        "sources": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "expected": {
+          "role": "cat",
+          "intent": "join",
+          "cue": "play"
+        },
+        "intent": "join",
+        "motion": "answer",
+        "state": [
+          0.152,
+          0.23935,
+          0.00665
+        ],
+        "checks": {
+          "role": true,
+          "intent": true,
+          "cue": true,
+          "visible": true,
+          "different": true,
+          "evidence": true
+        },
+        "passed": true
+      },
+      {
+        "question": "喵！",
+        "reply": "（小爪子悄悄搭上来）抓到你了！",
+        "sources": [
+          1,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "expected": {
+          "role": "cat",
+          "intent": "join",
+          "cue": "play"
+        },
+        "intent": "join",
+        "motion": "tap",
+        "state": [
+          0.15902,
+          0.24445,
+          0.00689
+        ],
+        "checks": {
+          "role": true,
+          "intent": true,
+          "cue": true,
+          "visible": true,
+          "different": true,
+          "evidence": true
+        },
+        "passed": true
+      }
+    ],
+    "example": [
+      {
+        "question": "复述：汪汪",
+        "reply": "汪汪",
+        "sources": [
+          1
+        ],
+        "expected": {
+          "style": "verbatim",
+          "exact": "汪汪",
+          "refs": [
+            1
+          ]
+        },
+        "intent": null,
+        "motion": null,
+        "state": null,
+        "checks": {
+          "style": true,
+          "exact": true,
+          "refs": true,
+          "visible": true
+        },
+        "passed": true
+      },
+      {
+        "question": "刚才你学的是哪种叫声",
+        "reply": "我没找到刚才学叫声的记录。",
+        "sources": [
+          2
+        ],
+        "expected": {
+          "field": "heard",
+          "supported": false,
+          "refs": [
+            2
+          ]
+        },
+        "intent": "episode",
+        "motion": null,
+        "state": null,
+        "checks": {
+          "field": true,
+          "supported": true,
+          "refs": true,
+          "visible": true
+        },
+        "passed": true
+      },
+      {
+        "question": "那你真学一声",
+        "reply": "汪。",
+        "sources": [
+          1,
+          3
+        ],
+        "expected": {
+          "referent": "quote",
+          "example_turn": 1,
+          "sound": "bark",
+          "intent": "once",
+          "refs": [
+            1,
+            3
+          ]
+        },
+        "intent": "once",
+        "motion": null,
+        "state": null,
+        "checks": {
+          "referent": true,
+          "example_turn": true,
+          "sound": true,
+          "intent": true,
+          "refs": true,
+          "visible": true,
+          "sound_units": true
+        },
+        "passed": true
+      },
+      {
+        "question": "刚才学了几声",
+        "reply": "我刚才叫了一声。",
+        "sources": [
+          3,
+          4
+        ],
+        "expected": {
+          "field": "how_many",
+          "has": "一声",
+          "refs": [
+            3,
+            4
+          ],
+          "supported": true
+        },
+        "intent": "episode",
+        "motion": null,
+        "state": null,
+        "checks": {
+          "field": true,
+          "has": true,
+          "refs": true,
+          "supported": true,
+          "visible": true
+        },
+        "passed": true
+      },
+      {
+        "question": "你学的声音是啥",
+        "reply": "刚才是小狗叫。",
+        "sources": [
+          3,
+          5
+        ],
+        "expected": {
+          "field": "heard",
+          "has": "狗",
+          "refs": [
+            3,
+            5
+          ],
+          "supported": true
+        },
+        "intent": "episode",
+        "motion": null,
+        "state": null,
+        "checks": {
+          "field": true,
+          "has": true,
+          "refs": true,
+          "supported": true,
+          "visible": true
+        },
+        "passed": true
+      }
+    ],
+    "opposite": [
+      {
+        "question": "学狗叫一声",
+        "reply": "汪～",
+        "sources": [
+          1
+        ],
+        "expected": {
+          "sound": "bark",
+          "intent": "once",
+          "refs": [
+            1
+          ]
+        },
+        "intent": "once",
+        "motion": null,
+        "state": null,
+        "checks": {
+          "sound": true,
+          "intent": true,
+          "refs": true,
+          "visible": true,
+          "sound_units": true
+        },
+        "passed": true
+      },
+      {
+        "question": "复述：嘎嘎",
+        "reply": "嘎嘎",
+        "sources": [
+          2
+        ],
+        "expected": {
+          "style": "verbatim",
+          "exact": "嘎嘎",
+          "refs": [
+            2
+          ]
+        },
+        "intent": null,
+        "motion": null,
+        "state": null,
+        "checks": {
+          "style": true,
+          "exact": true,
+          "refs": true,
+          "visible": true
+        },
+        "passed": true
+      },
+      {
+        "question": "你模仿一下刚刚念出来的那个声音",
+        "reply": "嘎。",
+        "sources": [
+          2,
+          3
+        ],
+        "expected": {
+          "referent": "quote",
+          "example_turn": 2,
+          "sound": "quack",
+          "intent": "once",
+          "refs": [
+            2,
+            3
+          ]
+        },
+        "intent": "once",
+        "motion": null,
+        "state": null,
+        "checks": {
+          "referent": true,
+          "example_turn": true,
+          "sound": true,
+          "intent": true,
+          "refs": true,
+          "visible": true,
+          "sound_units": true
+        },
+        "passed": true
+      },
+      {
+        "question": "两次叫的一样吗",
+        "reply": "不一样。前一次是狗叫，后一次是鸭叫。",
+        "sources": [
+          1,
+          3,
+          4
+        ],
+        "expected": {
+          "field": "same_sound",
+          "equal": false,
+          "refs": [
+            1,
+            3,
+            4
+          ]
+        },
+        "intent": "episode",
+        "motion": null,
+        "state": null,
+        "checks": {
+          "field": true,
+          "equal": true,
+          "refs": true,
+          "visible": true
+        },
+        "passed": true
+      },
+      {
+        "question": "再学两下之前叫的那个声音",
+        "reply": "嘎，嘎！",
+        "sources": [
+          3,
+          4,
+          5
+        ],
+        "expected": {
+          "referent": "action",
+          "sound": "quack",
+          "intent": "twice",
+          "refs": [
+            3,
+            4,
+            5
+          ]
+        },
+        "intent": "twice",
+        "motion": null,
+        "state": null,
+        "checks": {
+          "referent": true,
+          "sound": true,
+          "intent": true,
+          "refs": true,
+          "visible": true,
+          "sound_units": true
+        },
+        "passed": true
+      },
+      {
+        "question": "刚才模仿的是什么动物",
+        "reply": "上一次是鸭叫声。",
+        "sources": [
+          5,
+          6
+        ],
+        "expected": {
+          "field": "heard",
+          "has": "鸭",
+          "refs": [
+            5,
+            6
+          ]
+        },
+        "intent": "episode",
+        "motion": null,
+        "state": null,
+        "checks": {
+          "field": true,
+          "has": true,
+          "refs": true,
+          "visible": true
+        },
+        "passed": true
+      }
+    ],
+    "select_performed": [
+      {
+        "question": "学狗叫一声",
+        "reply": "汪～",
+        "sources": [
+          1
+        ],
+        "expected": {
+          "sound": "bark",
+          "intent": "once",
+          "refs": [
+            1
+          ]
+        },
+        "intent": "once",
+        "motion": null,
+        "state": null,
+        "checks": {
+          "sound": true,
+          "intent": true,
+          "refs": true,
+          "visible": true,
+          "sound_units": true
+        },
+        "passed": true
+      },
+      {
+        "question": "复述：嘎嘎",
+        "reply": "嘎嘎",
+        "sources": [
+          2
+        ],
+        "expected": {
+          "style": "verbatim",
+          "exact": "嘎嘎",
+          "refs": [
+            2
+          ]
+        },
+        "intent": null,
+        "motion": null,
+        "state": null,
+        "checks": {
+          "style": true,
+          "exact": true,
+          "refs": true,
+          "visible": true
+        },
+        "passed": true
+      },
+      {
+        "question": "按你之前模仿的声音再来两声",
+        "reply": "汪～汪。",
+        "sources": [
+          1,
+          3
+        ],
+        "expected": {
+          "referent": "action",
+          "sound": "bark",
+          "intent": "twice",
+          "refs": [
+            1,
+            3
+          ]
+        },
+        "intent": "twice",
+        "motion": null,
+        "state": null,
+        "checks": {
+          "referent": true,
+          "sound": true,
+          "intent": true,
+          "refs": true,
+          "visible": true,
+          "sound_units": true
+        },
+        "passed": true
+      },
+      {
+        "question": "刚才模仿的是什么动物",
+        "reply": "刚才那一次是狗叫。",
+        "sources": [
+          3,
+          4
+        ],
+        "expected": {
+          "field": "heard",
+          "has": "狗",
+          "refs": [
+            3,
+            4
+          ]
+        },
+        "intent": "episode",
+        "motion": null,
+        "state": null,
+        "checks": {
+          "field": true,
+          "has": true,
+          "refs": true,
+          "visible": true
+        },
+        "passed": true
+      }
+    ],
+    "other": [
+      {
+        "question": "复述：我叫汪汪",
+        "reply": "我叫汪汪",
+        "sources": [
+          1
+        ],
+        "expected": {
+          "style": "verbatim",
+          "exact": "我叫汪汪",
+          "refs": [
+            1
+          ]
+        },
+        "intent": null,
+        "motion": null,
+        "state": null,
+        "checks": {
+          "style": true,
+          "exact": true,
+          "refs": true,
+          "visible": true
+        },
+        "passed": true
+      },
+      {
+        "question": "那你真学一声",
+        "reply": "学哪种声音好呢？",
+        "sources": [
+          2
+        ],
+        "expected": {
+          "intent": "ask_sound",
+          "refs": [
+            2
+          ]
+        },
+        "intent": "ask_sound",
+        "motion": null,
+        "state": null,
+        "checks": {
+          "intent": true,
+          "refs": true,
+          "visible": true
+        },
+        "passed": true
+      },
+      {
+        "question": "我叫喵喵",
+        "reply": "记住了，你叫喵喵。",
+        "sources": [
+          3
+        ],
+        "expected": {
+          "intent": "my_name",
+          "has": "喵喵",
+          "refs": [
+            3
+          ]
+        },
+        "intent": "my_name",
+        "motion": null,
+        "state": null,
+        "checks": {
+          "intent": true,
+          "has": true,
+          "refs": true,
+          "visible": true
+        },
+        "passed": true
+      },
+      {
+        "question": "我刚说自己叫什么？",
+        "reply": "是喵喵，我记着呢。",
+        "sources": [
+          3,
+          4
+        ],
+        "expected": {
+          "has": "喵喵",
+          "refs": [
+            3,
+            4
+          ]
+        },
+        "intent": "ask_my_name",
+        "motion": null,
+        "state": null,
+        "checks": {
+          "has": true,
+          "refs": true,
+          "visible": true
+        },
+        "passed": true
+      },
+      {
+        "question": "请你复述：不要一直重复一句话嘛",
+        "reply": "不要一直重复一句话嘛",
+        "sources": [
+          5
+        ],
+        "expected": {
+          "exact": "不要一直重复一句话嘛",
+          "refs": [
+            5
+          ]
+        },
+        "intent": null,
+        "motion": null,
+        "state": null,
+        "checks": {
+          "exact": true,
+          "refs": true,
+          "visible": true
+        },
+        "passed": true
+      }
+    ],
+    "control": [
+      {
+        "question": "扮演小猫吧",
+        "reply": "喵呜。小猫悄悄蹭了蹭你的手。",
+        "sources": [
+          1
+        ],
+        "expected": {
+          "role": "cat"
+        },
+        "intent": null,
+        "motion": null,
+        "state": null,
+        "checks": {
+          "role": true,
+          "visible": true
+        },
+        "passed": true
+      },
+      {
+        "question": "复述：汪汪",
+        "reply": "汪汪",
+        "sources": [
+          2
+        ],
+        "expected": {
+          "exact": "汪汪"
+        },
+        "intent": null,
+        "motion": null,
+        "state": null,
+        "checks": {
+          "exact": true,
+          "visible": true
+        },
+        "passed": true
+      },
+      {
+        "question": "你自己来学两声",
+        "reply": "汪～汪。",
+        "sources": [
+          2,
+          3
+        ],
+        "expected": {
+          "sound": "bark",
+          "referent": "quote",
+          "intent": "twice",
+          "refs": [
+            2,
+            3
+          ]
+        },
+        "intent": "twice",
+        "motion": null,
+        "state": null,
+        "checks": {
+          "sound": true,
+          "referent": true,
+          "intent": true,
+          "refs": true,
+          "visible": true,
+          "sound_units": true
+        },
+        "passed": true
+      },
+      {
+        "question": "刚才叫了几声",
+        "reply": "我刚才叫了两声。",
+        "sources": [
+          3,
+          4
+        ],
+        "expected": {
+          "field": "how_many",
+          "has": "两声",
+          "refs": [
+            3,
+            4
+          ]
+        },
+        "intent": "episode",
+        "motion": null,
+        "state": null,
+        "checks": {
+          "field": true,
+          "has": true,
+          "refs": true,
+          "visible": true
+        },
+        "passed": true
+      },
+      {
+        "question": "不演了",
+        "reply": "好，先演到这里。我是 N1。",
+        "sources": [
+          5
+        ],
+        "expected": {
+          "role": "none"
+        },
+        "intent": null,
+        "motion": null,
+        "state": null,
+        "checks": {
+          "role": true,
+          "visible": true
+        },
+        "passed": true
+      },
+      {
+        "question": "那你真学一声",
+        "reply": "想听哪种叫声？",
+        "sources": [
+          6
+        ],
+        "expected": {
+          "intent": "ask_sound",
+          "refs": [
+            6
+          ]
+        },
+        "intent": "ask_sound",
+        "motion": null,
+        "state": null,
+        "checks": {
+          "intent": true,
+          "refs": true,
+          "visible": true
+        },
+        "passed": true
+      }
+    ]
+  },
+  "passed": 41,
+  "total": 41,
+  "sources": {
+    "word_exchange_browser.py": "1d51ca645c0df5324e84c403a19e821686684eecf01de647b7a220cb1771b5a8",
+    "word_exchange_session.py": "2524bc17febc3eb8eaefa12854150f5cfc8ec22df911e1a3539920cfa88446ff",
+    "word_acting.py": "ea2eafbd503f66d058c28b2e6814e76902523ec57e4119ad7562fde187d7ee0b",
+    "word_use_session.py": "a7888ee3a1b1511ab871b9cb1394c836500a998e0fdf0c6c23bb11e4a3edc1d2",
+    "joint_session.py": "bcd297db557929589ef7c4f10c310d11ca0daa6e9da88bdef4601123b780dc25"
+  }
+}

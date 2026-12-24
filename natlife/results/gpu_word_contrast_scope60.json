@@ -1,0 +1,67 @@
+{
+  "device": "Radeon RX 5500 XT",
+  "torch": "2.4.1+cpu",
+  "directml": "0.2.5.dev240914",
+  "inputs": 2497,
+  "weights": {
+    "n1_word_contrast_request": "5eca0c37cb1340fdbb364bc23b3882d4b4aa6aa0cc909d8a9ab527f3ae0fe7ab"
+  },
+  "sources": {
+    "word_contrast.py": "eb4294f253fe97934274bb7657191330f19f2b2d9e679d233ee5846165e7500f",
+    "word_contrast_request.py": "884f6e23ee6b20b8541614553b91393f9c89cbd617016ee4abfde6b722f5e12d",
+    "word_contrast_cases.py": "3c550cd3c4699c365fd7648747afd245daa2f2f875e6d5594dcd9f90dbd5ac5c",
+    "word_gesture.py": "24ba9125e1aa462b2852c0e66bd5eaba879eb591c01104be0760f269b0a50e27",
+    "word_gesture_fit.py": "d0838277d9d61d4e1cb6a9478bc7998df861dcb0b4156ea2ff573f723e4ab87b",
+    "word_gesture_refine.py": "79be85b6097896ffffcb2282a6ba142e683ec041eec00755d2e1d549c7ddfe10",
+    "word_gesture_brief.py": "7f3b255d6f6950b0fcf7a08c4c540e88c11d3b1aa4fdee0f57313f61543de5b7",
+    "word_gesture_cases.py": "742f056ee60bd79642e52661972d3c95c4dee044090318ada2efd1a2327b77d6",
+    "word_exchange.py": "9f51491d3bf82ae9894059c84fcffae6a4b28901bfe09743c12db4939675213d",
+    "word_contrast_gpu.py": "db61fba2b9183df57ff33a89cb59a18d200ee796850d9cfb7d5764ff5ff08257",
+    "path_gpu.py": "5a3a0fcfe2e706e951b9d9c770f3252b7735f6d524df4c1339e18988f5fdead5"
+  },
+  "scope": "DirectML and CPU numerical and decision parity. Clause tagger, direction and speech on fixed synthetic inputs. Tagger includes padding positions. The active event and recent evidence are selected on the host.",
+  "results": {
+    "net": {
+      "parameters": 605084,
+      "max_abs": {
+        "0": 4.57763671875e-05,
+        "1": 4.57763671875e-05,
+        "2": 3.0517578125e-05,
+        "3": 3.814697265625e-05
+      },
+      "decisions": {
+        "0": {
+          "total": 2497,
+          "same": 2497
+        },
+        "1": {
+          "total": 2497,
+          "same": 2497
+        },
+        "2": {
+          "total": 2497,
+          "same": 2497
+        },
+        "3": {
+          "total": 47443,
+          "same": 47443
+        }
+      },
+      "passed": true
+    },
+    "voice": {
+      "parameters": 126197,
+      "max_abs": {
+        "0": 1.33514404296875e-05
+      },
+      "decisions": {
+        "0": {
+          "total": 1584,
+          "same": 1584
+        }
+      },
+      "passed": true
+    }
+  },
+  "passed": true
+}

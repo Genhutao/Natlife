@@ -84,7 +84,9 @@ def propose(c, text, rows, variant, now):
         reply = "stop"
         if prev:
             refs.append(prev.turn)
-    elif action == "recall":
+    elif action == "listen":
+        reply = "listen"
+    elif action in ("recall", "refocus"):
         prior = next(
             (
                 r
@@ -112,7 +114,7 @@ def propose(c, text, rows, variant, now):
         reply = f"do_{topic}_{owner}"
         frame = features("lively" if topic == "toy" else "gentle", attend(rows, now, turn), now, turn)
         state = c.system.acting.policy.choose(frame).state
-    if reply not in SPEECH[0]:
+    if reply not in getattr(g.voice, "schema", SPEECH)[0]:
         return
     line = g.voice.spell((reply, VARIANTS[variant % len(VARIANTS)]))
     if not line:
@@ -128,6 +130,13 @@ def propose(c, text, rows, variant, now):
         scene_only=True,
         confidence=round(cue.confidence, 6),
     )
+    # Labels describe the current utterance only. They are not used as another
+    # row of memory and never replayed as fresh requests.
+    focus = getattr(cue, "focus", ())
+    if focus:
+        kept = [i for i, y in enumerate(focus) if y == 1]
+        if kept and kept == list(range(kept[0], kept[-1] + 1)):
+            op["retained_span"] = [kept[0], kept[-1] + 1]
     if state:
         op.update(affect_state=list(state), motion=topic)
     return Proposal(line, tuple(dict.fromkeys(x for x in (*refs, turn) if x)), op)
@@ -136,7 +145,9 @@ def propose(c, text, rows, variant, now):
 def describe(op, checks):
     if op["move"] == "stop":
         return "这次互动到这里停下。"
-    if op["move"] == "recall":
+    if op["move"] == "listen":
+        return "你希望我先安静陪着，听你说完。"
+    if op["move"] in ("recall", "refocus"):
         if not op["origin"]:
             return "近期没有找到这个场景动作的依据。"
         checks.append("只回查已经回应的互动，不重做动作。")
