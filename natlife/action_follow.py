@@ -85,6 +85,7 @@ def observe_action(flow, day, c, out, now):
             "initial_request",
             "request_owner",
             "prior_formula",
+            "moment",
         )
     ):
         # Carry focus, without creating a new request, answer, or motive.
@@ -92,6 +93,16 @@ def observe_action(flow, day, c, out, now):
             replace(a, updated=turn) if a.turn == op["discussed"] and a.kind in ("math", "copy") else a
             for a in prior
         )
+    if (
+        not tick
+        and style == "conversation"
+        and op.get("anchor") == "moment"
+        and op.get("field") in ("formula", "value")
+        and not op.get("discussed")
+    ):
+        # A failed lookup is not a topic switch or positive confirmation.
+        # Keep the matching proposal without renewing or authorizing it.
+        return tuple(a for a in prior if a.kind == "math") if c.active_role != "none" else prior
     if c.active_role != "none":
         return prior if tick else ()
     if not out.get("text"):

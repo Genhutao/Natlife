@@ -235,6 +235,10 @@ def describe(before, after, text, day, out):
             )
         elif op["intent"] in ("binary", "justify"):
             summary = f"这句沿用第{op['origin']}轮的问题，核对的是同一项能力。"
+        elif op["intent"] == "moment":
+            from .moment_session import describe
+
+            summary = describe(op, checks)
         elif op["intent"] == "relationship":
             from .relationship_session import describe_relation
 
@@ -305,6 +309,10 @@ def describe(before, after, text, day, out):
             summary = "你为什么提出请求，还没有足够依据。"
         if op["kind"] == "math":
             checks.append("这次只核对之前的请求，没有重新计算。")
+    if out.get("style") == "imitation":
+        from .imitation_session import describe
+
+        summary = describe(op, checks)
     if out.get("style") == "action_follow":
         if op["angle"] == "missing":
             summary = "没有找到你指的那次动作，先请你补充线索。"

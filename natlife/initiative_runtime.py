@@ -74,6 +74,10 @@ class InitiativeSystem:
     gist: object = None
     tasks: object = None
     interaction: object = None
+    moment: object = None
+    moment_voice: object = None
+    imitation: object = None
+    imitation_voice: object = None
     relationships: object = None
     role_entry: object = None
 
@@ -307,7 +311,13 @@ class InitiatedConversation(Conversation):
         ):
             from .purpose_session import interpret
 
-            social = interpret(self, text, now, phrasing)
+            imitation = getattr(self.system, "imitation", None)
+            if imitation:
+                from .imitation_session import respond
+
+                social = respond(self, imitation, self.system.imitation_voice, text, now, phrasing)
+            if social is None:
+                social = interpret(self, text, now, phrasing)
         feedback = getattr(self.system, "interaction", None)
         if feedback and not ablate and copy is None and not tape.mode:
             reading = feedback.propose(self, text, now, phrasing)
@@ -470,9 +480,14 @@ class InitiatedConversation(Conversation):
                 else:
                     plans = None
             self.practical_state = plans
-        directed = style in ("request", "purpose", "conversation", "interaction", "role_prompt") or (
-            style == "action_follow" and reading is not None and reading.intent == "again"
-        )
+        directed = style in (
+            "request",
+            "purpose",
+            "conversation",
+            "interaction",
+            "role_prompt",
+            "imitation",
+        ) or (style == "action_follow" and reading is not None and reading.intent == "again")
         projection = (
             self._projection(text, single=style == "quantity", directed=directed)
             if reading is not None

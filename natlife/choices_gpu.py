@@ -30,7 +30,9 @@ class Speech(Decoder):
         self.reader = JointVoice.load(name)
 
 
-def jobs(reference=False):
+def jobs(reference=False, moments=False):
+    if moments and not reference:
+        raise ValueError("moments requires reference")
     cases = [
         "要是我问你一个问题你非得答么？",
         "一定要给结果吗",
@@ -63,10 +65,30 @@ def jobs(reference=False):
     ] * len(PHASES)
     acts = DIRECTION_ACTS
     if reference:
+        from itertools import product
+
         from .joint_voice import TRACE_ACTS
+        from .moment import Moment, inputs
+        from .moment_probes import DEV as MOMENTS
+        from .moment_voice import SCHEMA as TIME_VOICE
+        from .moment_voice import MomentVoice
         from .reference_probes import SOCIAL_DEV, TASK_DEV
         from .relationship import RelationNet, indicators, parts
+        from .role_goal_plan import vector
 
+        if moments:
+            from .imitation import Imitation
+            from .imitation_course import DEV as SOUND
+            from .imitation_session import SCHEMA as SOUND_VOICE
+            from .imitation_session import Voice
+
+            prompts = [t for lines in SOUND.values() for t in lines.split("|")]
+            yield "n1_imitation_scope", Imitation.load(), inputs(prompts + TASK_DEV + SOCIAL_DEV)
+            yield "n1_imitation_voice", Voice.load(), (vector(product(*SOUND_VOICE), SOUND_VOICE),)
+            history = [t for lines in MOMENTS.values() for t in lines.split("|")]
+            name = "n1_moment_scope"
+            yield name, Moment.load(name), inputs(history + TASK_DEV + SOCIAL_DEV)
+            yield "n1_moment_voice_path", MomentVoice.load(), (vector(product(*TIME_VOICE), TIME_VOICE),)
         acts = TRACE_ACTS
         text = SOCIAL_DEV + TASK_DEV
         cases.extend(text * len(PHASES))
@@ -109,7 +131,11 @@ def jobs(reference=False):
                 ),
             ),
         )
-        name = "n1_relationship_activity"
+        name = "n1_relationship_appraisal" if moments else "n1_relationship_activity"
+        if moments:
+            from .relationship_appraisal_fit import DEV as APPRAISAL
+
+            text = text + sorted(APPRAISAL)
         net = RelationNet.load(name)
         contexts = [
             ("none", "none", "none", "none"),
@@ -156,7 +182,7 @@ def jobs(reference=False):
     )
 
 
-def run(tag, reference=False):
+def run(tag, reference=False, moments=False):
     if not tag.isalnum():
         raise ValueError("tag")
     dst = ROOT / "results" / ("gpu_choices_" + tag + ".json")
@@ -170,7 +196,7 @@ def run(tag, reference=False):
     if dev.type != "privateuseone":
         raise RuntimeError("no hardware device")
     results = {}
-    for name, net, inputs in jobs(reference):
+    for name, net, inputs in jobs(reference, moments):
         path = ROOT / "adapters" / (name + ".pt")
         h = digest(path)
         row = compare(net, inputs, dev)
@@ -180,6 +206,7 @@ def run(tag, reference=False):
         print(name, row, flush=True)
     report = dict(
         reference=reference,
+        moments=moments,
         source=digest(Path(__file__)),
         compare=digest(ROOT / "path_gpu.py"),
         torch=str(torch.__version__),
@@ -198,4 +225,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--tag", required=True)
     parser.add_argument("--reference", action="store_true")
+    parser.add_argument("--moments", action="store_true")
     run(**vars(parser.parse_args()))

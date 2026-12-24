@@ -166,6 +166,13 @@ def interpret(c, text, day, variant, now=None):
     if c.simulation is not None or c.delayed or c.suspended or c.floor_action not in ("pass", "single"):
         return
     now = monotonic() if now is None else now
+    reader = getattr(c.system, "moment", None)
+    if reader is not None:
+        from .moment_session import recall
+
+        remembered = recall(c, reader, c.system.moment_voice, text, day, variant, now)
+        if remembered is not None:
+            return remembered
     relationships = getattr(c.system, "relationships", None)
     if relationships is not None:
         from .relationship_session import relate

@@ -78,6 +78,8 @@ class Notion:
     witnesses: tuple = ()
     relation: tuple = ()
     revoked: bool = False
+    moment: str = ""
+    sound: str = ""
 
 
 def available(flow, day, turn, role, now):
@@ -95,7 +97,11 @@ def concept(out, ctx):
     style = out.get("style")
     intent = out.get("intention")
     op = out.get("operation") or {}
+    if style == "imitation":
+        return "talk"
     if style == "conversation":
+        if op.get("intent") == "moment":
+            return op["topics"][0]
         return DOMAINS.get(op["anchor"], "")
     if style == "request" and op["recognized"]:
         return "request"
@@ -187,6 +193,8 @@ def remember(flow, day, c, out, ctx, now):
         if op.get("intent") == "relationship"
         else (),
         op.get("revoked", False) if op.get("intent") == "relationship" else False,
+        op["field"] if op.get("intent") == "moment" else "",
+        op["sound"] if out.get("style") == "imitation" and op.get("performed") else "",
     )
     return (*prev, item)[-14:]
 

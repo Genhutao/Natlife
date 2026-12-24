@@ -157,7 +157,10 @@ def create_app(
     interaction=False,
     choices=False,
     reference=False,
+    moments=False,
 ):
+    if moments and not reference:
+        raise ValueError("moments requires reference")
     if reference and not choices:
         raise ValueError("reference requires choices")
     if choices and not (quantities and autonomy):
@@ -431,6 +434,18 @@ def create_app(
                 from .relationship import RelationNet
                 from .role_entry import RoleEntry
 
+                if moments:
+                    from .imitation import Imitation
+                    from .imitation_session import Voice as ImitationVoice
+                    from .moment import Moment
+                    from .moment_voice import MomentVoice
+
+                    app.state.network.imitation = Imitation.load(components["imitation"])
+                    app.state.network.imitation_voice = ImitationVoice.load(
+                        components["imitation_voice"]
+                    )
+                    app.state.network.moment = Moment.load(components["moment"])
+                    app.state.network.moment_voice = MomentVoice.load(components["moment_voice"])
                 app.state.network.role_entry = RoleEntry.load(components["role_entry"])
 
                 app.state.network.relationships = RelationNet.load(components["relationships"])
@@ -591,9 +606,16 @@ def create_app(
         components.update(claims=claims, commitments="n1_commitments", claim_voice="n1_claims_voice")
     if frames:
         components["frames"] = frames
+    if moments:
+        components.update(
+            moment="n1_moment_scope",
+            moment_voice="n1_moment_voice_path",
+            imitation="n1_imitation_scope",
+            imitation_voice="n1_imitation_voice",
+        )
     if reference:
         components.update(
-            relationships="n1_relationship_activity",
+            relationships="n1_relationship_appraisal" if moments else "n1_relationship_activity",
             editor="n1_expression_edit_context",
             role_entry="n1_role_entry_intent",
         )
@@ -1255,6 +1277,7 @@ if __name__ == "__main__":
     parser.add_argument("--interaction", action="store_true")
     parser.add_argument("--choices", action="store_true")
     parser.add_argument("--reference", action="store_true")
+    parser.add_argument("--moments", action="store_true")
     parser.add_argument("--outcomes")
     parser.add_argument("--frames")
     parser.add_argument("--resumption")
@@ -1338,6 +1361,7 @@ if __name__ == "__main__":
             interaction=args.interaction,
             choices=args.choices,
             reference=args.reference,
+            moments=args.moments,
             resumption=args.resumption,
             quantities=args.quantities,
             motives=args.motives,

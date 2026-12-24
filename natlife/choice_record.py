@@ -14,6 +14,13 @@ def speech_record(c, act, day, variant, now):
         or not 0 <= now - record.time < 600
         or not 0 <= c.turn - record.turn < 6
     ):
+        # The question can be clear even when the episode has expired. Use
+        # the same missing-evidence receipt as an explicit temporal query.
+        if act == "prior_formula" and getattr(getattr(c, "system", None), "moment", None) is not None:
+            from .moment import Question
+            from .moment_session import resolve
+
+            return resolve(c, c.system.moment_voice, Question("latest", "formula", 0), day, variant, now)
         return
     if act == "inverse_request":
         angle = "request_inverse"

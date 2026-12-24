@@ -30,6 +30,8 @@ class Record:
     action_turn: int
     instruction: str = "plain"
     initial: object = None
+    versions: tuple = ()
+    truncated: bool = False
 
 
 @dataclass(frozen=True)
@@ -182,6 +184,7 @@ class Tasks:
             "request_owner",
             "prior_formula",
             "relationship",
+            "moment",
         ):
             return None
         if dialogue is not None and not fresh:
@@ -458,11 +461,33 @@ class Tasks:
         if decision == "cancel" or (fresh and not program and not edit):
             record = None
         elif program and (fresh or executed):
-            # Keep just one earlier observation on a resumed request. No
-            # repeated chain and no propagation through a new expression.
-            initial = None if fresh else (prev.initial or prev)
+            from dataclasses import replace
+
+            initial = None
+            versions, truncated = (), False
+            revision = bool(edit or (fresh and sem.act == "carry"))
+            chronology = getattr(getattr(c, "system", None), "moment", None) is not None
+            if prev and (not fresh or (revision and chronology)):
+                initial = prev.initial or replace(prev, versions=(), truncated=False)
+            if chronology and prev and (revision or not fresh):
+                from .moment_session import snapshots
+
+                versions, truncated = snapshots(prev, day, role, turn, now, revision=revision)
             record = Record(
-                day, turn, role, now, program, refs[-10:], value, decision, form, turn, attitude, initial
+                day,
+                turn,
+                role,
+                now,
+                program,
+                refs[-10:],
+                value,
+                decision,
+                form,
+                turn,
+                attitude,
+                initial,
+                versions,
+                truncated,
             )
         op = dict(
             event="request",
