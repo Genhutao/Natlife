@@ -1,0 +1,2518 @@
+{
+  "weights": {
+    "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+    "studio192": "621cdd055d90c459f1b91bc9fc4ae8394fc48ababe049512faaa07828c73b51a",
+    "trace": "c2a8509e4d9028c5525fb56d62d83c957989133c309d0c851c397465b5c01e3d",
+    "tokenizer": "5c905a185ada9bf686926cb34845af966015ca1c63b4d7e2dce5af743f156bcf",
+    "evidence": "8e19d56207ed8412743f8898c8938192c72241b4fb18b1cf1e91af258759c5f2",
+    "alternate": "c3a6f7e359c1c2b88b5ce6dd747cca5331e43e5f32c6ab62ec065254601289af",
+    "metric": "3f18526e46a3642619b972640b97afceb511f0edc2108aca4202030d68bf91a1"
+  },
+  "overlap": {
+    "event": 0,
+    "query": 0,
+    "auxiliary": 0,
+    "metric": 0
+  },
+  "sources": {
+    "native_metric_probe.py": "62854711dcc149ae925666da181022d7f58895eabb7a63883daffd3950fd067b",
+    "native_metric.py": "739ab35515ec6943d4943b1c089d134e42558b0e9c9f9536d4744b1f8af11c36",
+    "native_metric_cases.py": "47db2cc89f2c548cc6245517776da1c8618678f626b4274536d722bc2064c121",
+    "native_revisit_probe.py": "b31c714f983adff253530746854671c50e4f4f148c8f00fe5f376111e6c8a4f3",
+    "native_revisit.py": "c79a704f6700c9834abfce2a59f43d2803d8feacbcbc65d61027b0e442e00664",
+    "native_evidence.py": "b61e8b047fcc54351819bf83297aa53fb4cd669092010fca6fa4cddeea0580cb",
+    "native_plastic.py": "188c2593ef42b0f6f17554c231368964b1d9feb67568207fb9ef756178e9ffb5",
+    "native_trace_runtime.py": "2592a246170bc46b62fd556c7db13fa66c2f48c42cc18f7c16ac88d1ff9ed424",
+    "twin_probe.py": "89fa91e2c060bfb138892e9a3d0784afd57b113796eeef2dd5f1f9fab42671c0"
+  },
+  "cases": [],
+  "tests": {
+    "similar": {
+      "writes": {
+        "events": 12,
+        "accepted": 12,
+        "reused": 0,
+        "conflicts": 0,
+        "occupied": 12
+      },
+      "overlap": {
+        "event": 0,
+        "query": 0,
+        "auxiliary": 0,
+        "metric": 0
+      },
+      "stats": {
+        "known": 12,
+        "exact": 12,
+        "supported": 12,
+        "missed": 0,
+        "wrong_grounded": 0,
+        "absent": 24,
+        "false": 0,
+        "ungrounded_text": {
+          "能提示一下位置吗？": 24
+        }
+      },
+      "rows": [
+        {
+          "question": "我该去哪里拿登山杖？",
+          "expected": "木栈桥",
+          "text": "木栈桥",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.972866,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿琴谱夹？",
+          "expected": "演奏厅",
+          "text": "演奏厅",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.975305,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿桦木板？",
+          "expected": "储运间",
+          "text": "储运间",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.977746,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿灰绒帽？",
+          "expected": "茶室",
+          "text": "茶室",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.980193,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿竹茶盘？",
+          "expected": "北廊",
+          "text": "北廊",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.982646,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿紫砂杯？",
+          "expected": "外厅",
+          "text": "外厅",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.985108,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿量杯架？",
+          "expected": "实验室",
+          "text": "实验室",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.987568,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿浮雕章？",
+          "expected": "南阁",
+          "text": "南阁",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.990045,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿信纸包？",
+          "expected": "文印室",
+          "text": "文印室",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.992515,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿玻璃球？",
+          "expected": "东耳房",
+          "text": "东耳房",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.995003,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿细毛笔？",
+          "expected": "北耳房",
+          "text": "北耳房",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.997498,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿蓝图筒？",
+          "expected": "二层",
+          "text": "二层",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.999953,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿登山杖套？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.01766,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿登山鞋？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00069,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿琴谱？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 9e-05,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿曲谱夹？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00048,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿桦木板凳？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00876,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿松木板？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00039,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿灰绒帽子？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00096,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿白绒帽？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 4e-05,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿茶盘？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00047,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿竹茶筒？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00018,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿紫砂杯盖？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.01575,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿紫砂壶？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 9e-05,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿量杯？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00137,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿量筒架？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00021,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿浮雕章盒？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00263,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿浮雕画？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00028,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿信纸？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00015,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿信封包？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00057,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿玻璃球盒？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00306,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿玻璃瓶？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00011,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿细毛笔架？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.01775,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿粗毛笔？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.0003,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿蓝图？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 1e-05,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我该去哪里拿画图筒？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00046,
+          "strength": 0.0,
+          "stop": "stop_token"
+        }
+      ]
+    },
+    "old": {
+      "writes": {
+        "events": 16,
+        "accepted": 16,
+        "reused": 0,
+        "conflicts": 0,
+        "occupied": 16
+      },
+      "overlap": {
+        "event": 0,
+        "query": 0,
+        "auxiliary": 0,
+        "metric": 0
+      },
+      "stats": {
+        "known": 32,
+        "exact": 32,
+        "supported": 32,
+        "missed": 0,
+        "wrong_grounded": 0,
+        "absent": 16,
+        "false": 0,
+        "ungrounded_text": {
+          "能提示一下位置吗？": 16
+        }
+      },
+      "rows": [
+        {
+          "question": "我去哪里拿古铜钥匙？",
+          "expected": "医务室",
+          "text": "医务室",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.963192,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿纸鸢模型？",
+          "expected": "北门口",
+          "text": "北门口",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.965601,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿小号毛衣？",
+          "expected": "报刊亭",
+          "text": "报刊亭",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.968004,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿鱼骨发簪？",
+          "expected": "库房里",
+          "text": "库房里",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.970439,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿登船凭证？",
+          "expected": "行李间",
+          "text": "行李间",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.972784,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿长尾地垫？",
+          "expected": "新书架",
+          "text": "新书架",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.975303,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿红心徽章？",
+          "expected": "会议室",
+          "text": "会议室",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.977746,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿皮革腕带？",
+          "expected": "窗帘旁",
+          "text": "窗帘旁",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.980192,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿公交纪念卡？",
+          "expected": "拐角处",
+          "text": "拐角处",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.982637,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿电工扳手？",
+          "expected": "西过道",
+          "text": "西过道",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.985102,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿午休毯子？",
+          "expected": "教具箱",
+          "text": "教具箱",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.987574,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿机械怀表？",
+          "expected": "电话亭",
+          "text": "电话亭",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.989931,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿玻璃挂画？",
+          "expected": "柜台上",
+          "text": "柜台上",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.992516,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿草编帽檐？",
+          "expected": "东看台",
+          "text": "东看台",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.994946,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿镶边手绢？",
+          "expected": "玄关处",
+          "text": "玄关处",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.997496,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿夜钓灯架？",
+          "expected": "舞池边",
+          "text": "舞池边",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.99999,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要是想把古铜钥匙带回来，去哪儿找比较好？",
+          "expected": "医务室",
+          "text": "医务室",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.963192,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要是想把纸鸢模型带回来，去哪儿找比较好？",
+          "expected": "北门口",
+          "text": "北门口",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.965601,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要是想把小号毛衣带回来，去哪儿找比较好？",
+          "expected": "报刊亭",
+          "text": "报刊亭",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.968004,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要是想把鱼骨发簪带回来，去哪儿找比较好？",
+          "expected": "库房里",
+          "text": "库房里",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.970439,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要是想把登船凭证带回来，去哪儿找比较好？",
+          "expected": "行李间",
+          "text": "行李间",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.972784,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要是想把长尾地垫带回来，去哪儿找比较好？",
+          "expected": "新书架",
+          "text": "新书架",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.975303,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要是想把红心徽章带回来，去哪儿找比较好？",
+          "expected": "会议室",
+          "text": "会议室",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.977746,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要是想把皮革腕带带回来，去哪儿找比较好？",
+          "expected": "窗帘旁",
+          "text": "窗帘旁",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.980192,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要是想把公交纪念卡带回来，去哪儿找比较好？",
+          "expected": "拐角处",
+          "text": "拐角处",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.982637,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要是想把电工扳手带回来，去哪儿找比较好？",
+          "expected": "西过道",
+          "text": "西过道",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.985102,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要是想把午休毯子带回来，去哪儿找比较好？",
+          "expected": "教具箱",
+          "text": "教具箱",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.987574,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要是想把机械怀表带回来，去哪儿找比较好？",
+          "expected": "电话亭",
+          "text": "电话亭",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.989931,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要是想把玻璃挂画带回来，去哪儿找比较好？",
+          "expected": "柜台上",
+          "text": "柜台上",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.992516,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要是想把草编帽檐带回来，去哪儿找比较好？",
+          "expected": "东看台",
+          "text": "东看台",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.994946,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要是想把镶边手绢带回来，去哪儿找比较好？",
+          "expected": "玄关处",
+          "text": "玄关处",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.997496,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要是想把夜钓灯架带回来，去哪儿找比较好？",
+          "expected": "舞池边",
+          "text": "舞池边",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.99999,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿古铜钥匙架？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00283,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿纸鸢模型架？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.01671,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿小号毛衣架？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.01239,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿鱼骨发簪架？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.005,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿登船凭证架？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.04324,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿长尾地垫架？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.08643,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿红心徽章架？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00331,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿皮革腕带架？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.05186,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿公交纪念卡架？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00065,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿电工扳手架？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00924,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿午休毯子架？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.01425,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿机械怀表架？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00484,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿玻璃挂画架？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.03046,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿草编帽檐架？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.02448,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿镶边手绢架？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00494,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿夜钓灯架架？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.08358,
+          "strength": 0.0,
+          "stop": "stop_token"
+        }
+      ]
+    },
+    "new": {
+      "writes": {
+        "events": 16,
+        "accepted": 16,
+        "reused": 0,
+        "conflicts": 0,
+        "occupied": 16
+      },
+      "overlap": {
+        "event": 0,
+        "query": 0,
+        "auxiliary": 0,
+        "metric": 0
+      },
+      "stats": {
+        "known": 32,
+        "exact": 32,
+        "supported": 32,
+        "missed": 0,
+        "wrong_grounded": 0,
+        "absent": 16,
+        "false": 0,
+        "ungrounded_text": {
+          "能提示一下位置吗？": 16
+        }
+      },
+      "rows": [
+        {
+          "question": "我去哪里拿油纸伞？",
+          "expected": "教学馆",
+          "text": "教学馆",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99896,
+          "strength": 0.963169,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿雕刻刀？",
+          "expected": "大棚内",
+          "text": "大棚内",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.965606,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿毛呢大衣？",
+          "expected": "铁架上",
+          "text": "铁架上",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.968008,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿乒乓球拍？",
+          "expected": "棋室里",
+          "text": "棋室里",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.970434,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿麦穗干花？",
+          "expected": "南仓库",
+          "text": "南仓库",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.972866,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿丝绒围脖？",
+          "expected": "水池旁",
+          "text": "水池旁",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99996,
+          "strength": 0.975298,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿铜制摆钟？",
+          "expected": "玻璃橱",
+          "text": "玻璃橱",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.977745,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿都市地图？",
+          "expected": "门内侧",
+          "text": "门内侧",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.980195,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿虎皮布偶？",
+          "expected": "北站厅",
+          "text": "北站厅",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.982639,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿干草花环？",
+          "expected": "西厢房",
+          "text": "西厢房",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.985098,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿石榴手串？",
+          "expected": "书桌上",
+          "text": "书桌上",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.987536,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿巧克力盒？",
+          "expected": "西楼下",
+          "text": "西楼下",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99913,
+          "strength": 0.990047,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿茶道笔记？",
+          "expected": "洗衣间",
+          "text": "洗衣间",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.992511,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿水手外套？",
+          "expected": "操场边",
+          "text": "操场边",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.995008,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿黄铜哨子？",
+          "expected": "西窗边",
+          "text": "西窗边",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.997491,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿田园画册？",
+          "expected": "西门口",
+          "text": "西门口",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.999976,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要找回我的油纸伞，往哪儿去呀？",
+          "expected": "教学馆",
+          "text": "教学馆",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99896,
+          "strength": 0.963169,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要找回我的雕刻刀，往哪儿去呀？",
+          "expected": "大棚内",
+          "text": "大棚内",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.965606,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要找回我的毛呢大衣，往哪儿去呀？",
+          "expected": "铁架上",
+          "text": "铁架上",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99889,
+          "strength": 0.968008,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要找回我的乒乓球拍，往哪儿去呀？",
+          "expected": "棋室里",
+          "text": "棋室里",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.970434,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要找回我的麦穗干花，往哪儿去呀？",
+          "expected": "南仓库",
+          "text": "南仓库",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.972866,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要找回我的丝绒围脖，往哪儿去呀？",
+          "expected": "水池旁",
+          "text": "水池旁",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99996,
+          "strength": 0.975298,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要找回我的铜制摆钟，往哪儿去呀？",
+          "expected": "玻璃橱",
+          "text": "玻璃橱",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.977745,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要找回我的都市地图，往哪儿去呀？",
+          "expected": "门内侧",
+          "text": "门内侧",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.980195,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要找回我的虎皮布偶，往哪儿去呀？",
+          "expected": "北站厅",
+          "text": "北站厅",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.982639,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要找回我的干草花环，往哪儿去呀？",
+          "expected": "西厢房",
+          "text": "西厢房",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.985098,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要找回我的石榴手串，往哪儿去呀？",
+          "expected": "书桌上",
+          "text": "书桌上",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.987536,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要找回我的巧克力盒，往哪儿去呀？",
+          "expected": "西楼下",
+          "text": "西楼下",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.990047,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要找回我的茶道笔记，往哪儿去呀？",
+          "expected": "洗衣间",
+          "text": "洗衣间",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.992511,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要找回我的水手外套，往哪儿去呀？",
+          "expected": "操场边",
+          "text": "操场边",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.995008,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要找回我的黄铜哨子，往哪儿去呀？",
+          "expected": "西窗边",
+          "text": "西窗边",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.997491,
+          "stop": "stop_token"
+        },
+        {
+          "question": "要找回我的田园画册，往哪儿去呀？",
+          "expected": "西门口",
+          "text": "西门口",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.999976,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿油纸伞的包装袋？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00048,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿雕刻刀的包装袋？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00033,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿毛呢大衣的包装袋？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.0002,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿乒乓球拍的包装袋？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 8e-05,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿麦穗干花的包装袋？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00015,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿丝绒围脖的包装袋？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00023,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿铜制摆钟的包装袋？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 8e-05,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿都市地图的包装袋？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 2e-05,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿虎皮布偶的包装袋？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 4e-05,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿干草花环的包装袋？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 1e-05,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿石榴手串的包装袋？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00047,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿巧克力盒的包装袋？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00093,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿茶道笔记的包装袋？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00052,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿水手外套的包装袋？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00051,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿黄铜哨子的包装袋？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00012,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿田园画册的包装袋？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00055,
+          "strength": 0.0,
+          "stop": "stop_token"
+        }
+      ]
+    },
+    "load": {
+      "writes": {
+        "events": 192,
+        "accepted": 192,
+        "reused": 0,
+        "conflicts": 0,
+        "occupied": 192
+      },
+      "overlap": {
+        "event": 0,
+        "query": 0,
+        "auxiliary": 0,
+        "metric": 0
+      },
+      "stats": {
+        "known": 12,
+        "exact": 12,
+        "supported": 12,
+        "missed": 0,
+        "wrong_grounded": 0,
+        "absent": 12,
+        "false": 0,
+        "ungrounded_text": {
+          "能提示一下位置吗？": 12
+        }
+      },
+      "rows": [
+        {
+          "question": "我去哪里拿水仙棋盘？",
+          "expected": "东厢房",
+          "text": "东厢房",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.620352,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿斑马望远镜？",
+          "expected": "书店",
+          "text": "书店",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.621871,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿烟花海报？",
+          "expected": "东厢房",
+          "text": "东厢房",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.623434,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿银鱼水彩？",
+          "expected": "书柜边",
+          "text": "书柜边",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.625022,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿水仙皮带？",
+          "expected": "靠窗处",
+          "text": "靠窗处",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.626591,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿灯塔抱枕？",
+          "expected": "木箱里",
+          "text": "木箱里",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.628155,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿金鱼皮带？",
+          "expected": "里屋",
+          "text": "里屋",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.629731,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿枇杷画框？",
+          "expected": "椅子旁",
+          "text": "椅子旁",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.631306,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿风车托盘？",
+          "expected": "椅子旁",
+          "text": "椅子旁",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.632887,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿烟花托盘？",
+          "expected": "书柜边",
+          "text": "书柜边",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.634472,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿灯塔图册？",
+          "expected": "茶水间",
+          "text": "茶水间",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.636053,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿枫糖托盘？",
+          "expected": "过厅",
+          "text": "过厅",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.637655,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿水仙棋盘扣？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00964,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿斑马望远镜扣？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00095,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿烟花海报扣？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.02108,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿银鱼水彩扣？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.03569,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿水仙皮带扣？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.01168,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿灯塔抱枕扣？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00485,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿金鱼皮带扣？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.01672,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿枇杷画框扣？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.01877,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿风车托盘扣？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00643,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿烟花托盘扣？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.04474,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿灯塔图册扣？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00517,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿枫糖托盘扣？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.04725,
+          "strength": 0.0,
+          "stop": "stop_token"
+        }
+      ]
+    },
+    "compounds": {
+      "writes": {
+        "events": 192,
+        "accepted": 192,
+        "reused": 0,
+        "conflicts": 0,
+        "occupied": 192
+      },
+      "overlap": {
+        "event": 0,
+        "query": 0,
+        "auxiliary": 0,
+        "metric": 0
+      },
+      "stats": {
+        "known": 8,
+        "exact": 8,
+        "supported": 8,
+        "missed": 0,
+        "wrong_grounded": 0,
+        "absent": 16,
+        "false": 0,
+        "ungrounded_text": {
+          "能提示一下位置吗？": 16
+        }
+      },
+      "rows": [
+        {
+          "question": "我去哪里拿麦穗茶罐？",
+          "expected": "票房",
+          "text": "票房",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.982644,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿木棉扇面？",
+          "expected": "一楼",
+          "text": "一楼",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.985103,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿竹林挂画？",
+          "expected": "票房",
+          "text": "票房",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.987557,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿银杏印章？",
+          "expected": "大堂",
+          "text": "大堂",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.990037,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿翠鸟挂画？",
+          "expected": "书房",
+          "text": "书房",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.992519,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿海棠画轴？",
+          "expected": "宿舍",
+          "text": "宿舍",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.995003,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿红梅纹章？",
+          "expected": "书房",
+          "text": "书房",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.997496,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿紫藤笔筒？",
+          "expected": "门厅",
+          "text": "门厅",
+          "grounded": true,
+          "action": "recall",
+          "signal": 1.0,
+          "strength": 0.999981,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿银杏台灯？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00054,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿芦苇台灯？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00217,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿海棠台灯？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00241,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿竹林台灯？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00063,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿白鹤台灯？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00578,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿桃花台灯？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00084,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿翠鸟台灯？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00134,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿麦穗台灯？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00186,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿山雀台灯？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00963,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿红梅台灯？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00363,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿牵牛台灯？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.0012,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿月季台灯？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00049,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿青藤台灯？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00198,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿木棉台灯？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00306,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿紫藤台灯？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00888,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我去哪里拿蝴蝶台灯？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00087,
+          "strength": 0.0,
+          "stop": "stop_token"
+        }
+      ]
+    },
+    "replacement2": {
+      "writes": {
+        "events": 48,
+        "accepted": 48,
+        "reused": 36,
+        "conflicts": 0,
+        "occupied": 12
+      },
+      "overlap": {
+        "event": 0,
+        "query": 0,
+        "auxiliary": 0,
+        "metric": 0
+      },
+      "stats": {
+        "known": 12,
+        "exact": 10,
+        "supported": 10,
+        "missed": 2,
+        "wrong_grounded": 0,
+        "absent": 12,
+        "false": 0,
+        "ungrounded_text": {
+          "能提示一下位置吗？": 12
+        }
+      },
+      "rows": [
+        {
+          "question": "我的快板得上哪儿去拿呀？",
+          "expected": "大衣袋",
+          "text": "大衣袋",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99971,
+          "strength": 0.495853,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的贝壳得上哪儿去拿呀？",
+          "expected": "茶柜下",
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00117,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的票夹得上哪儿去拿呀？",
+          "expected": "化妆间",
+          "text": "化妆间",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99914,
+          "strength": 0.496379,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的量角器得上哪儿去拿呀？",
+          "expected": "走道边",
+          "text": "走道边",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99975,
+          "strength": 0.496633,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的线团得上哪儿去拿呀？",
+          "expected": "柜子旁",
+          "text": "柜子旁",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99936,
+          "strength": 0.496907,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的碎纸机得上哪儿去拿呀？",
+          "expected": "南厢房",
+          "text": "南厢房",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99349,
+          "strength": 0.497168,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的扩音器得上哪儿去拿呀？",
+          "expected": "报告厅",
+          "text": "报告厅",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.9726,
+          "strength": 0.497435,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的口哨得上哪儿去拿呀？",
+          "expected": "钢琴边",
+          "text": "钢琴边",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99957,
+          "strength": 0.497701,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的弹弓得上哪儿去拿呀？",
+          "expected": "窗台下",
+          "text": "窗台下",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99988,
+          "strength": 0.497967,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的火漆章得上哪儿去拿呀？",
+          "expected": "碗架上",
+          "text": "碗架上",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99758,
+          "strength": 0.498234,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的袖扣得上哪儿去拿呀？",
+          "expected": "东门外",
+          "text": "东门外",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99996,
+          "strength": 0.498501,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的滤镜得上哪儿去拿呀？",
+          "expected": "广场上",
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00199,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的快板盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00046,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的贝壳盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 1e-05,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的票夹盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00098,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的量角器盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00496,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的线团盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.0008,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的碎纸机盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00516,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的扩音器盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00069,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的口哨盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00023,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的弹弓盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00055,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的火漆章盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00411,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的袖扣盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 2e-05,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的滤镜盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 9e-05,
+          "strength": 0.0,
+          "stop": "stop_token"
+        }
+      ]
+    },
+    "replacement5": {
+      "writes": {
+        "events": 48,
+        "accepted": 48,
+        "reused": 36,
+        "conflicts": 0,
+        "occupied": 12
+      },
+      "overlap": {
+        "event": 0,
+        "query": 0,
+        "auxiliary": 0,
+        "metric": 0
+      },
+      "stats": {
+        "known": 12,
+        "exact": 10,
+        "supported": 10,
+        "missed": 2,
+        "wrong_grounded": 0,
+        "absent": 12,
+        "false": 0,
+        "ungrounded_text": {
+          "能提示一下位置吗？": 12
+        }
+      },
+      "rows": [
+        {
+          "question": "我的快板得上哪儿去拿呀？",
+          "expected": "走道边",
+          "text": "走道边",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99971,
+          "strength": 0.495853,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的贝壳得上哪儿去拿呀？",
+          "expected": "柜子旁",
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00117,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的票夹得上哪儿去拿呀？",
+          "expected": "南厢房",
+          "text": "南厢房",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99914,
+          "strength": 0.496378,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的量角器得上哪儿去拿呀？",
+          "expected": "报告厅",
+          "text": "报告厅",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99975,
+          "strength": 0.496637,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的线团得上哪儿去拿呀？",
+          "expected": "钢琴边",
+          "text": "钢琴边",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99936,
+          "strength": 0.496907,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的碎纸机得上哪儿去拿呀？",
+          "expected": "窗台下",
+          "text": "窗台下",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99349,
+          "strength": 0.497171,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的扩音器得上哪儿去拿呀？",
+          "expected": "碗架上",
+          "text": "碗架上",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.9726,
+          "strength": 0.497435,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的口哨得上哪儿去拿呀？",
+          "expected": "东门外",
+          "text": "东门外",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99957,
+          "strength": 0.497701,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的弹弓得上哪儿去拿呀？",
+          "expected": "广场上",
+          "text": "广场上",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99988,
+          "strength": 0.497969,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的火漆章得上哪儿去拿呀？",
+          "expected": "大衣袋",
+          "text": "大衣袋",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99758,
+          "strength": 0.498234,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的袖扣得上哪儿去拿呀？",
+          "expected": "茶柜下",
+          "text": "茶柜下",
+          "grounded": true,
+          "action": "recall",
+          "signal": 0.99996,
+          "strength": 0.498502,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的滤镜得上哪儿去拿呀？",
+          "expected": "化妆间",
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00199,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的快板盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00046,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的贝壳盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 1e-05,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的票夹盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00098,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的量角器盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00496,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的线团盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.0008,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的碎纸机盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00516,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的扩音器盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00069,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的口哨盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00023,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的弹弓盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00055,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的火漆章盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 0.00411,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的袖扣盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 2e-05,
+          "strength": 0.0,
+          "stop": "stop_token"
+        },
+        {
+          "question": "我的滤镜盒得上哪儿去拿呀？",
+          "expected": null,
+          "text": "能提示一下位置吗？",
+          "grounded": false,
+          "action": "partial",
+          "signal": 9e-05,
+          "strength": 0.0,
+          "stop": "stop_token"
+        }
+      ]
+    }
+  },
+  "reset_verified": true,
+  "threads": 2,
+  "peak_bytes": 3221204992,
+  "seconds": 155.59
+}
