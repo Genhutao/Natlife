@@ -87,6 +87,7 @@ class Notion:
     vocal_query: bool = False
     gesture: object = None
     interaction: object = None
+    regulation: object = None
 
 
 def available(flow, day, turn, role, now):
@@ -214,6 +215,11 @@ def remember(flow, day, c, out, ctx, now):
                 gesture = Trace(op["motion"], tuple(op["affect_state"]))
         if out.get("style") == "word_use" and op.get("intent") in ("join", "repair"):
             gesture = Trace(op["motion"], tuple(op["affect_state"]))
+    regulation = None
+    if getattr(getattr(c, "system", None), "adjustment", None):
+        from .word_adjustment_session import observed
+
+        regulation = observed(op, c.turn)
     item = Notion(
         c.turn,
         now,
@@ -238,6 +244,7 @@ def remember(flow, day, c, out, ctx, now):
         op.get("intent") == "episode" and op.get("field") in ("heard", "how_many", "same_count", "same_sound"),
         gesture,
         interaction,
+        regulation,
     )
     return (*prev, item)[-14:]
 
@@ -327,6 +334,7 @@ def communicate(c, sense, day, variant, now):
     rows = available(c.live_flow, day, c.turn, c.active_role, now)
     role = c.active_role
     voice = c.system.joint_voice
+    presentation = None
     angle = anchor = act
     refs = []
     origin = c.turn + 1
@@ -365,7 +373,17 @@ def communicate(c, sense, day, variant, now):
             actor = c._origin("actor")
             if actor:
                 refs.append(actor)
-        line = voice.say(angle, variant, role, entity)
+        option = getattr(c, "delivery_option", None)
+        if option and entity is None and act not in ("binary", "justify"):
+            from .dialogue_voice import VARIANTS
+            from .word_adjustment_session import realize
+
+            candidates = [voice.say(angle, i, role, entity) for i in range(VARIANTS)]
+            (line, _), presentation = realize(
+                [(s, bool(s)) for s in candidates], option, variant % VARIANTS
+            )
+        else:
+            line = voice.say(angle, variant, role, entity)
         if entity is not None:
             from .timeline import decode
 
@@ -402,4 +420,6 @@ def communicate(c, sense, day, variant, now):
         bound=bool(entity is not None),
         invited=act in ("join", "teach", "interest", "binary"),
     )
+    if presentation:
+        op["presentation"] = presentation
     return Recall(line, tuple(dict.fromkeys((*refs, c.turn + 1))), op)

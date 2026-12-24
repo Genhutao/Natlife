@@ -1,6 +1,8 @@
 # Galaxy v0.1 接手计划
 
-试聊入口见[复合请求与短时焦点](N1_WORD_CONTRAST.md)、[角色发起方和接受方](N1_WORD_GESTURE.md)，原生记忆见[内容核对与撤回](ADHARA_NATIVE_COUPLED.md)。仍需验证反问、暂停后的省略、跨角色语义和跨日经验。旧 API、N1 和离线 Adhara2 分开计分。
+当前试聊见[说话节奏、回应长短和回查](N1_WORD_ADJUSTMENT.md)。先解决肯定被听成反对、拒绝建议却收到建议、交还话权后突然换题等问题。基座继续核对[新表达能否形成有来源的记忆](ADHARA_NATIVE_SPAN.md)。[编程的默认操作](N1_PROGRAM_DEFAULT.md)保住了部分未指定操作的旧能力，未达到独立高难目标。
+
+上版见[复合请求与短时焦点](N1_WORD_CONTRAST.md)、[角色发起方和接受方](N1_WORD_GESTURE.md)，原生记忆见[内容核对与撤回](ADHARA_NATIVE_COUPLED.md)。仍需验证反问、暂停后的省略、跨角色语义和跨日经验。旧 API、N1 和离线 Adhara2 分开计分。
 
 此前见[引语、动作和角色反馈](N1_WORD_EXCHANGE.md)、[原生跨话题记忆](ADHARA_NATIVE_TELLING.md)和[编程操作迁移](N1_PROGRAM_FOLD.md)。后续重点是动作的发起方和接受方、反问与撤回误写、旧程序题的默认操作回退。
 
@@ -8,7 +10,7 @@
 
 **2026-12-24，主任务已恢复，尚未整体验收。** 后续实验见[原生权重](ADHARA_NATIVE_192.md)、[经历回忆](N1_OCCASIONS.md)和[持续关注](N1_IMPULSE.md)。新实验见[理解与选择](N1_REQUESTS.md)、[用意与对话概括](N1_PURPOSE.md)、[经历核验](N1_OCCASION_VERIFY.md)和[编程迁移](N1_PROGRAM_BINDER.md)。新增[多日反馈与选择](N1_INTERACTION.md)及[原生权重读写](ADHARA_NATIVE_TRACE.md)。新增[听懂后选择与回查](N1_CHOICES.md)，同一道题挪动限制语、询问原要求、核对是否执行和交换说话人共 36 步通过。[自我指代、改口与多条证据](N1_RELATIONSHIPS.md)新增 62 步网页实测。[短时线索和感受变化](N1_MOMENTS.md)新增 79 步网页对照，[原生记忆 v6](ADHARA_NATIVE_ALIGNMENT.md)有口语和误写退步，[编程约束迁移](N1_PROGRAM_GENERAL.md)尚未过关。试聊在 [18266](http://127.0.0.1:18266/)，18260、18258、18251、18250、18245、18240、18233 及更早版本保留。原计划中的基线数字以各阶段独立报告为准。已验证未执行提议的来源、条件和假设。多日经验能改变特定请求的选择。下一步聚焦多人情感归属、歧义澄清中的时间和同伴线索、换题与角色口吻延续，扩大原生读写的新表达覆盖。独立高难编程仍为 0/20。
 
-[交接总入口](HANDOVER.md) · [对话交付约定](AGENTS.md) · [现用聊天页](http://127.0.0.1:18266/) · [本机启动参数](N1_WORD_CONTRAST.md#复现) · [许可证](LICENSE)
+[交接总入口](HANDOVER.md) · [对话交付约定](AGENTS.md) · [现用聊天页](http://127.0.0.1:18270/) · [本机启动参数](N1_WORD_ADJUSTMENT.md#复现) · [许可证](LICENSE)
 
 **阅读路线**　[目标与边界](#目标与边界) → [已有证据与关键反例](#已有证据与关键反例) → [恢复研发后的执行顺序](#恢复研发后的执行顺序) → [接手操作与交付清单](#接手操作与交付清单)
 

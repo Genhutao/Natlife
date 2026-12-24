@@ -27,6 +27,7 @@ class Context:
     topic: object = None
     row: object = None
     adjacent: tuple = ()
+    role: str = "none"
 
 
 @dataclass(frozen=True)
@@ -198,12 +199,17 @@ def read(c, day, out):
         topic,
         row,
         adjacent,
+        getattr(c, "active_role", "none"),
     )
 
 
 def step(model, f, now, *, writing=False, feedback=False, busy=False, enabled=True):
     ctx = f.context
     silence = max(0.0, now - f.said)
+    if any(getattr(n, "regulation", None) for n in f.notions):
+        from .word_adjustment_session import tempo
+
+        silence *= tempo(f.notions, ctx.turn, ctx.role, now)
     age = 1.0 - exp(-silence / 38.0)
     dt = 0.0 if writing or feedback else max(0.0, now - f.last)
     cues = ctx.signals

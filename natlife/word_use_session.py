@@ -194,6 +194,12 @@ def propose(c, text, day, variant, now=None):
     if c.delayed or c.suspended or c.simulation is not None or c.floor_action not in ("pass", "single"):
         return
     at = monotonic() if now is None else now
+    if getattr(c.system, "adjustment", None) is not None:
+        from .word_adjustment_session import propose as feedback
+
+        suggestion = feedback(c, text, day, variant, at)
+        if suggestion:
+            return suggestion
     sound, source, root = voice_origin(c, day, at)
     if getattr(c.system, "exchange", None) is not None:
         from .word_exchange_session import enact
@@ -265,6 +271,10 @@ def propose(c, text, day, variant, now=None):
 
 
 def describe(op, checks):
+    if op["intent"] == "adjustment":
+        from .word_adjustment_session import describe as feedback
+
+        return feedback(op, checks)
     if op["intent"] == "gesture":
         from .word_gesture_session import describe as summarize
 

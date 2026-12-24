@@ -86,6 +86,7 @@ class InitiativeSystem:
     exchange: object = None
     acting: object = None
     gesture: object = None
+    adjustment: object = None
     relationships: object = None
     role_entry: object = None
 
@@ -254,6 +255,12 @@ class InitiatedConversation(Conversation):
 
     @torch.inference_mode()
     def step(self, text, day, *, ablate="", variant=None, idea=None):
+        self.delivery_option = None
+        if (text and variant is None and not ablate and getattr(self.system, "adjustment", None)
+                and self.live_flow is not None and self.floor_action == "pass"):
+            from .word_adjustment_session import preference
+
+            self.delivery_option = preference(self, day.toordinal())
         if text is None and getattr(self, "occasion_ready", None) is not None:
             from .occasion_review import follow
 
@@ -334,7 +341,16 @@ class InitiatedConversation(Conversation):
         if feedback and not ablate and copy is None and not tape.mode:
             reading = feedback.propose(self, text, now, phrasing)
             if reading is not None:
-                style = "interaction"
+                # A query with no consolidated habit may still have a recent
+                # witnessed answer. Never commit a long-term preference from it.
+                proposed = social.report() if social is not None else {}
+                missing = reading.report()
+                if (missing.get("intent") == "query" and missing.get("angle") == "unclear"
+                        and proposed.get("intent") == "adjustment"
+                        and proposed.get("attitude") != "none" and proposed.get("origin")):
+                    reading, style = social, "word_use"
+                else:
+                    style = "interaction"
         if reading is None and tasks is not None and not tape.mode and ablate != "tasks":
             reading = tasks.propose(self, text, now, phrasing, ablate=ablate, dialogue=social)
             if reading is not None:
@@ -1535,7 +1551,12 @@ class InitiatedConversation(Conversation):
                 else:
                     out["text"], out["ended"] = Conversation._vocalize(self, *pending)
             else:
-                out["text"], out["ended"] = render(lambda: Conversation._vocalize(self, *pending))
+                if getattr(self, "delivery_option", None):
+                    from .word_adjustment_session import regular
+
+                    out["text"], out["ended"] = render(lambda: regular(self, pending, out))
+                else:
+                    out["text"], out["ended"] = render(lambda: Conversation._vocalize(self, *pending))
         elif speech == "quiet" or (act == "idle" and speech == "reply"):
             out.update(text="", ended=True, channel="quiet", style="quiet", source=None, sources=[])
         elif speech != "reply":

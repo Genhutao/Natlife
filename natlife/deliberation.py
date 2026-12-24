@@ -633,6 +633,13 @@ def describe(before, after, text, day, out):
         checks.append("已用更新后的参数核对意图，未重复写入这条消息。")
     if social.get("owner") and social.get("request") == "listen":
         checks.append("检测到先倾听的请求。")
+    register = out.get("presentation") or (out.get("operation") or {}).get("presentation")
+    if register:
+        source = register["source"]
+        desc = "比较简短" if register["aim"] == "compact" else "比较详细"
+        checks.append(f"沿用第{source}轮的表达偏好，在同一意思的候选中选了{desc}的说法。")
+        if source not in refs:
+            refs.append(source)
     if out.get("used_preview"):
         checks.append("本轮采用了上一轮生成回复时并行做出的预判。")
     return dict(summary=summary, checks=checks, sources=refs, model="Galaxy N1 · 语义与证据摘要")

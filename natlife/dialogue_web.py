@@ -162,7 +162,10 @@ def create_app(
     exchange=False,
     gesture=False,
     contrast=False,
+    adjustment=False,
 ):
+    if adjustment and not word_use:
+        raise ValueError("adjustment requires word_use")
     if contrast and not gesture:
         raise ValueError("contrast requires gesture")
     if gesture and not exchange:
@@ -464,6 +467,10 @@ def create_app(
                         from .word_focus import Speech as WordVoice
 
                         app.state.network.word_use = Words.load(components["word_use"])
+                        if adjustment:
+                            from .word_adjustment_session import load as load_adjustment
+
+                            app.state.network.adjustment = load_adjustment(components["adjustment"])
                         app.state.network.word_voice = WordVoice.load(components["word_use"])
                         app.state.network.episode = Episode.load(components["episode"])
                         app.state.network.episode_axis = Axis.load(components["episode_axis"])
@@ -653,6 +660,8 @@ def create_app(
         components["frames"] = frames
     if word_use:
         components["word_use"] = "n1_word_carry"
+        if adjustment:
+            components["adjustment"] = "n1_word_adjustment_roles_context"
         components["episode"] = "n1_word_episode_subject"
         components["episode_axis"] = "n1_word_axis"
         if exchange:
@@ -1335,6 +1344,7 @@ if __name__ == "__main__":
     parser.add_argument("--exchange", action="store_true")
     parser.add_argument("--gesture", action="store_true")
     parser.add_argument("--contrast", action="store_true")
+    parser.add_argument("--adjustment", action="store_true")
     parser.add_argument("--outcomes")
     parser.add_argument("--frames")
     parser.add_argument("--resumption")
@@ -1423,6 +1433,7 @@ if __name__ == "__main__":
             exchange=args.exchange,
             gesture=args.gesture,
             contrast=args.contrast,
+            adjustment=args.adjustment,
             resumption=args.resumption,
             quantities=args.quantities,
             motives=args.motives,

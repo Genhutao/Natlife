@@ -1,0 +1,90 @@
+{
+  "device": "Radeon RX 5500 XT",
+  "torch": "2.4.1+cpu",
+  "directml": "0.2.5.dev240914",
+  "name": "n1_word_adjustment_roles_context",
+  "weights": "1edc381a41a7ba56a3d64232c3a8ed2cfb6174e539b2e2cbf8003e0936901454",
+  "sources": {
+    "word_adjustment_gpu.py": "ac5181c7efffba83d4a24ff7fe6c049db64a7a716edf1a88002730e7f3ab4c20",
+    "word_adjustment.py": "df682364577e031d9e42e28b02687f7583932d83c0199742ce0506108ecffd4f",
+    "word_adjustment_session.py": "b96ee8567051886a31f8f91f7939f3add53bcc005ab94fa44307896b54b0a40f",
+    "word_adjustment_cases.py": "aba0652a8ddca660c27d3be3f014ccb123f6b4924d260a1d070aba0f595f7354",
+    "word_contrast.py": "eb4294f253fe97934274bb7657191330f19f2b2d9e679d233ee5846165e7500f",
+    "path_gpu.py": "5a3a0fcfe2e706e951b9d9c770f3252b7735f6d524df4c1339e18988f5fdead5"
+  },
+  "inputs": 900,
+  "voice_inputs": 144,
+  "results": {
+    "read": {
+      "parameters": 618883,
+      "max_abs": {
+        "0": 2.288818359375e-05,
+        "1": 1.52587890625e-05,
+        "2": 1.33514404296875e-05,
+        "3": 1.33514404296875e-05,
+        "4": 2.09808349609375e-05,
+        "5": 1.52587890625e-05,
+        "6": 2.6702880859375e-05
+      },
+      "decisions": {
+        "0": {
+          "total": 900,
+          "same": 900
+        },
+        "1": {
+          "total": 900,
+          "same": 900
+        },
+        "2": {
+          "total": 900,
+          "same": 900
+        },
+        "3": {
+          "total": 900,
+          "same": 900
+        },
+        "4": {
+          "total": 900,
+          "same": 900
+        },
+        "5": {
+          "total": 900,
+          "same": 900
+        },
+        "6": {
+          "total": 900,
+          "same": 900
+        }
+      },
+      "passed": true
+    },
+    "say": {
+      "parameters": 171259,
+      "max_abs": {
+        "0": 1.9073486328125e-05
+      },
+      "decisions": {
+        "0": {
+          "total": 5040,
+          "same": 5040
+        }
+      },
+      "passed": true
+    },
+    "recall": {
+      "parameters": 97816,
+      "max_abs": {
+        "0": 1.1444091796875e-05
+      },
+      "decisions": {
+        "0": {
+          "total": 2592,
+          "same": 2592
+        }
+      },
+      "passed": true
+    }
+  },
+  "passed": true,
+  "scope": "Numerical and argmax parity on fitted networks. Includes untrained voice combinations and padding. No end-to-end GPU or semantic quality claim."
+}
