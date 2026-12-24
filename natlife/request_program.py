@@ -134,6 +134,11 @@ def compile_program(text, reading, prior=None):
         if prior is None:
             raise LookupError("missing previous value")
         atoms = [prior, *atoms]
+    return compile_atoms(atoms, chained=chained)
+
+
+def compile_atoms(atoms, *, chained=False):
+    """Compile typed operands and operators without evaluating any of them."""
     output = []
     stack = []
     kinds = set()
