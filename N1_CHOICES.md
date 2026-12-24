@@ -24,7 +24,7 @@
 * [临时档案与重启](natlife/results/interaction_browser_cold40.json) 33 步通过。三个模拟日期的偏好会影响选择。小猫先不算，追问理由也不算。要求认真算得到 91，后续加 5 得到 96。清除偏好后检查行为变化。日期由测试推进。
 * [GPU 核验](natlife/results/gpu_choices_choice40.json)在 Radeon RX 5500 XT 上通过五个网络的 DirectML 与 CPU 对照。编码、会话管理和最终选择在主机上完成。214 项单测和 297 个子用例通过。独立 API 的 15 组 57 轮已复核，有些回答简短或只是复述原句。
 * [自由对话](natlife/results/open_dialogue_choice40.json)、[时间与情感](natlife/results/temporal_chat_choice40.json)、[人物对话](natlife/results/participant_conversation_choice40.json)与上一个跨日版本在相同输入下的文本与来源对照未见变化。另开临时档案实测，4901 减 2003 先解释，隔几轮再要求完成和减 50，得到 2898 和 2848。也出现“我是说晚上的那次”被误听为告别、区分两个人各自的感受时失去线索、反派语气未能持续等错误。不能把固定题通过率当成自由聊天水平。
-* [邀请与跟进](natlife/results/invitation_live_choice40.json) 11/11，[经历](natlife/results/occasion_browser_choice40.json) 9/9。主动发言需单独运行 `python -B -m natlife.impulse_browser --port 18240 --tag check40`，让页面在真实时间下保持打开。
+* [邀请与跟进](natlife/results/invitation_live_choice40.json) 11/11，[经历](natlife/results/occasion_browser_choice40.json) 9/9。[主动发言和静默](natlife/results/impulse_browser_choice40.json)八项检查通过。其中一轮在约 61 秒后比较了第 1、3 轮同伴相同、食物不同的经历，未引入另一位同伴的食物。复测需单独运行 `python -B -m natlife.impulse_browser --port 18240 --tag check40`，让页面在真实时间下保持打开。
 
 ## 复现
 
