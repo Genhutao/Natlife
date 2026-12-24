@@ -80,6 +80,9 @@ class Notion:
     revoked: bool = False
     moment: str = ""
     sound: str = ""
+    meaning: str = ""
+    vocal_count: str = ""
+    axis: str = ""
 
 
 def available(flow, day, turn, role, now):
@@ -97,7 +100,11 @@ def concept(out, ctx):
     style = out.get("style")
     intent = out.get("intention")
     op = out.get("operation") or {}
-    if style == "imitation":
+    if style == "word_use":
+        if op.get("intent") in ("my_name", "ask_my_name", "erase_my_name", "say_label", "deny_label", "reject_label", "peer_origin"):
+            return "names"
+        return "talk"
+    if style == "imitation" or (style == "action_follow" and op.get("intent") in ("meow", "bark")):
         return "talk"
     if style == "conversation":
         if op.get("intent") == "moment":
@@ -178,13 +185,23 @@ def remember(flow, day, c, out, ctx, now):
         or op.get("why") not in (None, "none")
     )
     strength = 1.0 if direct else (0.0 if topic in ("talk", "companion") else 0.5)
+    from .word_use_session import meaning
+
+    imitated=out.get("style")=="imitation" and op.get("performed")
+    other_sound={"meow":"meow","bark":"bark"}.get(op.get("intent"),"") if out.get("style")=="action_follow" else ""
+    axis = ""
+    if op.get("intent") == "episode" and op.get("supported"):
+        if op["field"] in ("heard", "same_sound"):
+            axis = "sound"
+        if op["field"] in ("how_many", "same_count"):
+            axis = "count"
     item = Notion(
         c.turn,
         now,
         c.active_role,
         topic,
         cap,
-        op.get("origin", 0),
+        c.turn if other_sound else op.get("origin", 0),
         ctx.mood,
         strength,
         changed,
@@ -194,7 +211,10 @@ def remember(flow, day, c, out, ctx, now):
         else (),
         op.get("revoked", False) if op.get("intent") == "relationship" else False,
         op["field"] if op.get("intent") == "moment" else "",
-        op["sound"] if out.get("style") == "imitation" and op.get("performed") else "",
+        op["sound"] if imitated else other_sound,
+        meaning(out),
+        op["intent"] if imitated and op.get("intent") in ("once", "twice", "thrice") else "",
+        axis,
     )
     return (*prev, item)[-14:]
 

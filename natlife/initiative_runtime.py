@@ -78,6 +78,11 @@ class InitiativeSystem:
     moment_voice: object = None
     imitation: object = None
     imitation_voice: object = None
+    word_use: object = None
+    word_voice: object = None
+    episode: object = None
+    episode_voice: object = None
+    episode_axis: object = None
     relationships: object = None
     role_entry: object = None
 
@@ -312,7 +317,11 @@ class InitiatedConversation(Conversation):
             from .purpose_session import interpret
 
             imitation = getattr(self.system, "imitation", None)
-            if imitation:
+            if getattr(self.system, "word_use", None):
+                from .word_use_session import propose
+
+                social = propose(self, text, now, phrasing)
+            if imitation and social is None:
                 from .imitation_session import respond
 
                 social = respond(self, imitation, self.system.imitation_voice, text, now, phrasing)
@@ -487,6 +496,7 @@ class InitiatedConversation(Conversation):
             "interaction",
             "role_prompt",
             "imitation",
+            "word_use",
         ) or (style == "action_follow" and reading is not None and reading.intent == "again")
         projection = (
             self._projection(text, single=style == "quantity", directed=directed)
@@ -505,6 +515,9 @@ class InitiatedConversation(Conversation):
             result = self._operate(
                 day, message, style, reading.report(), reading.sources, ablate, variant
             )
+            if style == "word_use" and reading.binding is not None:
+                self.cast_weights = reading.binding.updated
+                result.update(scene=reading.details["intent"])
             if style == "interaction":
                 self.interaction_memory, self.interaction_review = reading.memory, reading.revision
                 self.disposition = reading.disposition
@@ -810,6 +823,16 @@ class InitiatedConversation(Conversation):
                             name_override = scene.entity
                         if binding.route != "inherit":
                             reading = (scene, binding)
+            if (
+                getattr(self.system, "word_use", None) is not None
+                and binding is not None
+                and binding.route == "hello_peer"
+                and not ablate
+                and not staging
+            ):
+                # The joint head owns explicit self-introductions. A rejected
+                # parse cannot be committed by the older role-only reader.
+                reading = name_override = binding = view = signal = None
             if seeking and not (
                 binding is not None and binding.source and binding.source < self.turn + 1
             ):

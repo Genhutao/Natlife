@@ -1,0 +1,4687 @@
+{
+  "scope": "Development checks with isolated browser profiles. No subjective or general capability inference.",
+  "source": "33dcaa457541ca050696545081438315b480b5fa73bc0c759061e7a668dee877",
+  "passed": 79,
+  "total": 79,
+  "scenes": {
+    "changes": [
+      {
+        "input": "二十乘三",
+        "reply": "算出来是60。",
+        "summary": "识别到算式 20×3。已完成运算并核对结果。",
+        "role": "none",
+        "style": "request",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "request",
+          "action": "answer",
+          "attitude": "plain",
+          "kind": "times",
+          "confidence": 0.99987,
+          "commitment": 1.0,
+          "form": "plain",
+          "verified": true,
+          "executed": true,
+          "committed": true,
+          "prior": false,
+          "recognized": true,
+          "expression": "20×3",
+          "stance_turn": null,
+          "steps": 3
+        },
+        "expected": {
+          "style": "request",
+          "expression": "20×3",
+          "executed": true,
+          "words": [
+            "60"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "expression": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "改成除以五呢",
+        "reply": "答案是4。",
+        "summary": "识别到算式 20÷5。已完成运算并核对结果。",
+        "role": "none",
+        "style": "request",
+        "sources": [
+          1,
+          2
+        ],
+        "operation": {
+          "event": "request",
+          "action": "answer",
+          "attitude": "plain",
+          "kind": "split",
+          "confidence": 0.95878,
+          "commitment": 1.0,
+          "form": "plain",
+          "verified": true,
+          "executed": true,
+          "committed": true,
+          "prior": false,
+          "recognized": true,
+          "expression": "20÷5",
+          "stance_turn": null,
+          "steps": 3,
+          "edit": "revise",
+          "edit_source": 1
+        },
+        "expected": {
+          "style": "request",
+          "expression": "20÷5",
+          "executed": true,
+          "words": [
+            "4"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "expression": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "改成加七呢",
+        "reply": "结果是27。",
+        "summary": "识别到算式 20+7。已完成运算并核对结果。",
+        "role": "none",
+        "style": "request",
+        "sources": [
+          1,
+          2,
+          3
+        ],
+        "operation": {
+          "event": "request",
+          "action": "answer",
+          "attitude": "plain",
+          "kind": "plus",
+          "confidence": 0.87779,
+          "commitment": 1.0,
+          "form": "plain",
+          "verified": true,
+          "executed": true,
+          "committed": true,
+          "prior": false,
+          "recognized": true,
+          "expression": "20+7",
+          "stance_turn": null,
+          "steps": 3,
+          "edit": "revise",
+          "edit_source": 2
+        },
+        "expected": {
+          "style": "request",
+          "expression": "20+7",
+          "executed": true,
+          "words": [
+            "27"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "expression": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "原题是什么",
+        "reply": "最开始的题目是 20×3。",
+        "summary": "你想核对最初的题目。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          4
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "formula",
+          "when": "first",
+          "angle": "formula",
+          "anchor": "moment",
+          "origin": 1,
+          "discussed": 3,
+          "confidence": 1.0,
+          "bound": true,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            1
+          ],
+          "evidence": [
+            1
+          ],
+          "context_turn": null,
+          "verified": [
+            true
+          ]
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "formula",
+          "field": "formula",
+          "when": "first",
+          "bound": true,
+          "selected": [
+            1
+          ],
+          "refs": [
+            1,
+            4
+          ],
+          "executed": false,
+          "words": [
+            "20×3"
+          ],
+          "absent": []
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "改之前的算式是什么",
+        "reply": "改动前你问的是 20÷5。",
+        "summary": "你想核对上一次的题目。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          2,
+          5
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "formula",
+          "when": "previous",
+          "angle": "formula",
+          "anchor": "moment",
+          "origin": 2,
+          "discussed": 3,
+          "confidence": 1.0,
+          "bound": true,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            2
+          ],
+          "evidence": [
+            1,
+            2
+          ],
+          "context_turn": null,
+          "verified": [
+            true
+          ]
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "formula",
+          "field": "formula",
+          "when": "previous",
+          "bound": true,
+          "selected": [
+            2
+          ],
+          "refs": [
+            1,
+            2,
+            5
+          ],
+          "executed": false,
+          "words": [
+            "20÷5"
+          ],
+          "absent": []
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "现在的题目是什么",
+        "reply": "后来我记下的算式是 20+7。",
+        "summary": "你想核对最近一次的题目。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "formula",
+          "when": "latest",
+          "angle": "formula",
+          "anchor": "moment",
+          "origin": 3,
+          "discussed": 3,
+          "confidence": 0.999998,
+          "bound": true,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            3
+          ],
+          "evidence": [
+            1,
+            2,
+            3
+          ],
+          "context_turn": null,
+          "verified": [
+            true
+          ]
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "formula",
+          "field": "formula",
+          "when": "latest",
+          "bound": true,
+          "selected": [
+            3
+          ],
+          "refs": [
+            1,
+            2,
+            3,
+            6
+          ],
+          "executed": false,
+          "words": [
+            "20+7"
+          ],
+          "absent": []
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "原题答案是多少",
+        "reply": "最开始的结果是 60。",
+        "summary": "你想核对最初的计算结果。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          7
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "value",
+          "when": "first",
+          "angle": "value",
+          "anchor": "moment",
+          "origin": 1,
+          "discussed": 3,
+          "confidence": 1.0,
+          "bound": true,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            1
+          ],
+          "evidence": [
+            1
+          ],
+          "context_turn": null,
+          "verified": [
+            true
+          ]
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "value",
+          "field": "value",
+          "when": "first",
+          "bound": true,
+          "selected": [
+            1
+          ],
+          "refs": [
+            1,
+            7
+          ],
+          "executed": false,
+          "words": [
+            "60"
+          ],
+          "absent": []
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "上一步的结果呢",
+        "reply": "改动前我算到的是 4。",
+        "summary": "你想核对上一次的计算结果。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          2,
+          8
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "value",
+          "when": "previous",
+          "angle": "value",
+          "anchor": "moment",
+          "origin": 2,
+          "discussed": 3,
+          "confidence": 0.999783,
+          "bound": true,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            2
+          ],
+          "evidence": [
+            1,
+            2
+          ],
+          "context_turn": null,
+          "verified": [
+            true
+          ]
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "value",
+          "field": "value",
+          "when": "previous",
+          "bound": true,
+          "selected": [
+            2
+          ],
+          "refs": [
+            1,
+            2,
+            8
+          ],
+          "executed": false,
+          "words": [
+            "4"
+          ],
+          "absent": []
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "最近一次的结果呢",
+        "reply": "后来那道题得出的数是 27。",
+        "summary": "你想核对最近一次的计算结果。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          2,
+          3,
+          9
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "value",
+          "when": "latest",
+          "angle": "value",
+          "anchor": "moment",
+          "origin": 3,
+          "discussed": 3,
+          "confidence": 0.985616,
+          "bound": true,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            3
+          ],
+          "evidence": [
+            1,
+            2,
+            3
+          ],
+          "context_turn": null,
+          "verified": [
+            true
+          ]
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "value",
+          "field": "value",
+          "when": "latest",
+          "bound": true,
+          "selected": [
+            3
+          ],
+          "refs": [
+            1,
+            2,
+            3,
+            9
+          ],
+          "executed": false,
+          "words": [
+            "27"
+          ],
+          "absent": []
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我让你算的什么题",
+        "reply": "那一版没找到，我怕把几次改动记混了。能再给点提示吗？",
+        "summary": "我在回想最近一次的题目，还没有找到能确认的依据。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          10
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "formula",
+          "when": "latest",
+          "angle": "unknown",
+          "anchor": "moment",
+          "origin": 0,
+          "discussed": 0,
+          "confidence": 0.997114,
+          "bound": false,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [],
+          "evidence": [],
+          "context_turn": null,
+          "verified": []
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "unknown",
+          "field": "formula",
+          "when": "latest",
+          "bound": false,
+          "selected": [],
+          "refs": [
+            10
+          ],
+          "executed": false,
+          "words": [],
+          "absent": [
+            "20+7",
+            "27"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      }
+    ],
+    "held": [
+      {
+        "input": "先别算，十加八",
+        "reply": "好，10+8 是加法，先不算结果。",
+        "summary": "识别到算式 10+8。这次没有执行计算。",
+        "role": "none",
+        "style": "request",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "request",
+          "action": "ack",
+          "attitude": "no_result",
+          "kind": "plus",
+          "confidence": 0.99348,
+          "commitment": 1.0,
+          "form": "plain",
+          "verified": false,
+          "executed": false,
+          "committed": true,
+          "prior": false,
+          "recognized": true,
+          "expression": "10+8",
+          "stance_turn": null,
+          "steps": 3
+        },
+        "expected": {
+          "style": "request",
+          "expression": "10+8",
+          "executed": false,
+          "absent": [
+            "18"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "expression": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "改成减三",
+        "reply": "明白，是 10−3 这道减法。答案先留着。",
+        "summary": "识别到算式 10−3。这次没有执行计算。",
+        "role": "none",
+        "style": "request",
+        "sources": [
+          1,
+          2
+        ],
+        "operation": {
+          "event": "request",
+          "action": "ack",
+          "attitude": "no_result",
+          "kind": "minus",
+          "confidence": 0.98707,
+          "commitment": 1.0,
+          "form": "plain",
+          "verified": false,
+          "executed": false,
+          "committed": true,
+          "prior": false,
+          "recognized": true,
+          "expression": "10−3",
+          "stance_turn": null,
+          "steps": 3,
+          "edit": "revise",
+          "edit_source": 1
+        },
+        "expected": {
+          "style": "request",
+          "expression": "10−3",
+          "executed": false,
+          "absent": [
+            "7"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "expression": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "原题是什么",
+        "reply": "最初我记下的算式是 10+8。",
+        "summary": "你想核对最初的题目。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          3
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "formula",
+          "when": "first",
+          "angle": "formula",
+          "anchor": "moment",
+          "origin": 1,
+          "discussed": 2,
+          "confidence": 1.0,
+          "bound": true,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            1
+          ],
+          "evidence": [
+            1
+          ],
+          "context_turn": null,
+          "verified": [
+            false
+          ]
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "formula",
+          "field": "formula",
+          "when": "first",
+          "bound": true,
+          "selected": [
+            1
+          ],
+          "refs": [
+            1,
+            3
+          ],
+          "executed": false,
+          "words": [
+            "10+8"
+          ],
+          "absent": [
+            "18"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "原题答案是多少",
+        "reply": "最开始那道 10+8 还没算过。",
+        "summary": "你想核对最初的计算结果。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          4
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "value",
+          "when": "first",
+          "angle": "held",
+          "anchor": "moment",
+          "origin": 1,
+          "discussed": 2,
+          "confidence": 1.0,
+          "bound": true,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            1
+          ],
+          "evidence": [
+            1
+          ],
+          "context_turn": null,
+          "verified": [
+            false
+          ]
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "held",
+          "field": "value",
+          "when": "first",
+          "bound": true,
+          "selected": [
+            1
+          ],
+          "refs": [
+            1,
+            4
+          ],
+          "executed": false,
+          "words": [
+            "10+8"
+          ],
+          "absent": [
+            "18"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "最早那道题你算过吗",
+        "reply": "最开始我只听懂了那道题，还没有计算。",
+        "summary": "核对的是当时实际采取的行动。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          5
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "initial_done",
+          "angle": "initial_hold",
+          "anchor": "initial_done",
+          "origin": 1,
+          "discussed": 2,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "bound": true,
+          "source_decision": "ack",
+          "source_intent": "no_result",
+          "source_executed": false,
+          "source_verified": false,
+          "confidence": 0.999774
+        },
+        "expected": {
+          "intent": "initial_done",
+          "angle": "initial_hold",
+          "executed": false
+        },
+        "checks": {
+          "intent": true,
+          "angle": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "现在认真算一下",
+        "reply": "结果是7。",
+        "summary": "识别到算式 10−3。已完成运算并核对结果。",
+        "role": "none",
+        "style": "request",
+        "sources": [
+          1,
+          2,
+          6
+        ],
+        "operation": {
+          "event": "request",
+          "action": "answer",
+          "attitude": "retry",
+          "kind": "minus",
+          "confidence": 0.99919,
+          "commitment": 1.0,
+          "form": "plain",
+          "verified": true,
+          "executed": true,
+          "committed": true,
+          "prior": true,
+          "recognized": true,
+          "expression": "10−3",
+          "stance_turn": null,
+          "steps": 3
+        },
+        "expected": {
+          "style": "request",
+          "expression": "10−3",
+          "executed": true,
+          "words": [
+            "7"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "expression": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "修改以后的结果是什么",
+        "reply": "最近一次的结果是 7。",
+        "summary": "你想核对最近一次的计算结果。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          2,
+          6,
+          7
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "value",
+          "when": "latest",
+          "angle": "value",
+          "anchor": "moment",
+          "origin": 6,
+          "discussed": 6,
+          "confidence": 0.999997,
+          "bound": true,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            6
+          ],
+          "evidence": [
+            1,
+            2,
+            6
+          ],
+          "context_turn": null,
+          "verified": [
+            true
+          ]
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "value",
+          "field": "value",
+          "when": "latest",
+          "bound": true,
+          "selected": [
+            6
+          ],
+          "refs": [
+            1,
+            2,
+            6,
+            7
+          ],
+          "executed": false,
+          "words": [
+            "7"
+          ],
+          "absent": []
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "最开始的结果呢",
+        "reply": "我没把那一次的题目找回来。你还记得其中哪个数吗？",
+        "summary": "我在回想最初的计算结果，还没有找到能确认的依据。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          8
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "value",
+          "when": "first",
+          "angle": "unknown",
+          "anchor": "moment",
+          "origin": 0,
+          "discussed": 0,
+          "confidence": 0.999998,
+          "bound": false,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [],
+          "evidence": [],
+          "context_turn": null,
+          "verified": []
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "unknown",
+          "field": "value",
+          "when": "first",
+          "bound": false,
+          "selected": [],
+          "refs": [
+            8
+          ],
+          "executed": false,
+          "words": [],
+          "absent": [
+            "18",
+            "10+8"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      }
+    ],
+    "versions": [
+      {
+        "input": "三十二乘四",
+        "reply": "算出来是128。",
+        "summary": "识别到算式 32×4。已完成运算并核对结果。",
+        "role": "none",
+        "style": "request",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "request",
+          "action": "answer",
+          "attitude": "plain",
+          "kind": "times",
+          "confidence": 0.99965,
+          "commitment": 1.0,
+          "form": "plain",
+          "verified": true,
+          "executed": true,
+          "committed": true,
+          "prior": false,
+          "recognized": true,
+          "expression": "32×4",
+          "stance_turn": null,
+          "steps": 3
+        },
+        "expected": {
+          "style": "request",
+          "expression": "32×4",
+          "executed": true,
+          "words": [
+            "128"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "expression": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "改成除以二",
+        "reply": "答案是16。",
+        "summary": "识别到算式 32÷2。已完成运算并核对结果。",
+        "role": "none",
+        "style": "request",
+        "sources": [
+          1,
+          2
+        ],
+        "operation": {
+          "event": "request",
+          "action": "answer",
+          "attitude": "plain",
+          "kind": "split",
+          "confidence": 0.96933,
+          "commitment": 1.0,
+          "form": "plain",
+          "verified": true,
+          "executed": true,
+          "committed": true,
+          "prior": false,
+          "recognized": true,
+          "expression": "32÷2",
+          "stance_turn": null,
+          "steps": 3,
+          "edit": "revise",
+          "edit_source": 1
+        },
+        "expected": {
+          "style": "request",
+          "expression": "32÷2",
+          "executed": true,
+          "words": [
+            "16"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "expression": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "上一版呢",
+        "reply": "上一回我记下的算式是 32×4。",
+        "summary": "你想核对上一次的题目。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          2,
+          3
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "formula",
+          "when": "previous",
+          "angle": "formula",
+          "anchor": "moment",
+          "origin": 1,
+          "discussed": 2,
+          "confidence": 1.0,
+          "bound": true,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            1
+          ],
+          "evidence": [
+            1
+          ],
+          "context_turn": 2,
+          "verified": [
+            true
+          ]
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "formula",
+          "field": "formula",
+          "when": "previous",
+          "bound": true,
+          "selected": [
+            1
+          ],
+          "refs": [
+            1,
+            2,
+            3
+          ],
+          "executed": false,
+          "words": [
+            "32×4"
+          ],
+          "absent": []
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "原来那题是什么",
+        "reply": "最开始的题目是 32×4。",
+        "summary": "你想核对最初的题目。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          4
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "formula",
+          "when": "first",
+          "angle": "formula",
+          "anchor": "moment",
+          "origin": 1,
+          "discussed": 2,
+          "confidence": 0.999999,
+          "bound": true,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            1
+          ],
+          "evidence": [
+            1
+          ],
+          "context_turn": null,
+          "verified": [
+            true
+          ]
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "formula",
+          "field": "formula",
+          "when": "first",
+          "bound": true,
+          "selected": [
+            1
+          ],
+          "refs": [
+            1,
+            4
+          ],
+          "executed": false,
+          "words": [
+            "32×4"
+          ],
+          "absent": []
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "最后的答案是多少",
+        "reply": "最后一次我算到的是 16。",
+        "summary": "你想核对最近一次的计算结果。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          2,
+          5
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "value",
+          "when": "latest",
+          "angle": "value",
+          "anchor": "moment",
+          "origin": 2,
+          "discussed": 2,
+          "confidence": 1.0,
+          "bound": true,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            2
+          ],
+          "evidence": [
+            1,
+            2
+          ],
+          "context_turn": null,
+          "verified": [
+            true
+          ]
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "value",
+          "field": "value",
+          "when": "latest",
+          "bound": true,
+          "selected": [
+            2
+          ],
+          "refs": [
+            1,
+            2,
+            5
+          ],
+          "executed": false,
+          "words": [
+            "16"
+          ],
+          "absent": []
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "那最初呢",
+        "reply": "最初那道题得出的数是 128。",
+        "summary": "你想核对最初的计算结果。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          5,
+          6
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "value",
+          "when": "first",
+          "angle": "value",
+          "anchor": "moment",
+          "origin": 1,
+          "discussed": 2,
+          "confidence": 1.0,
+          "bound": true,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            1
+          ],
+          "evidence": [
+            1
+          ],
+          "context_turn": 5,
+          "verified": [
+            true
+          ]
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "value",
+          "field": "value",
+          "when": "first",
+          "bound": true,
+          "selected": [
+            1
+          ],
+          "refs": [
+            1,
+            5,
+            6
+          ],
+          "executed": false,
+          "words": [
+            "128"
+          ],
+          "absent": []
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "改之前呢",
+        "reply": "上一次的结果是 128。",
+        "summary": "你想核对上一次的计算结果。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          6,
+          7
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "value",
+          "when": "previous",
+          "angle": "value",
+          "anchor": "moment",
+          "origin": 1,
+          "discussed": 2,
+          "confidence": 1.0,
+          "bound": true,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            1
+          ],
+          "evidence": [
+            1
+          ],
+          "context_turn": 6,
+          "verified": [
+            true
+          ]
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "value",
+          "field": "value",
+          "when": "previous",
+          "bound": true,
+          "selected": [
+            1
+          ],
+          "refs": [
+            1,
+            6,
+            7
+          ],
+          "executed": false,
+          "words": [
+            "128"
+          ],
+          "absent": []
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "上一版的答案呢",
+        "reply": "我没把那一次的题目找回来。你还记得其中哪个数吗？",
+        "summary": "我在回想上一次的计算结果，还没有找到能确认的依据。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          8
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "value",
+          "when": "previous",
+          "angle": "unknown",
+          "anchor": "moment",
+          "origin": 0,
+          "discussed": 0,
+          "confidence": 0.999997,
+          "bound": false,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [],
+          "evidence": [],
+          "context_turn": null,
+          "verified": []
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "unknown",
+          "field": "value",
+          "when": "previous",
+          "bound": false,
+          "selected": [],
+          "refs": [
+            8
+          ],
+          "executed": false,
+          "words": [],
+          "absent": [
+            "128"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      }
+    ],
+    "role": [
+      {
+        "input": "扮演小猫吧",
+        "reply": "喵呜。小猫悄悄蹭了蹭你的手。",
+        "summary": "我把这句理解为切换角色。接下来以一只小猫的身份回应。",
+        "role": "cat",
+        "style": "cat",
+        "sources": [
+          1
+        ],
+        "operation": {},
+        "expected": {
+          "role": "cat"
+        },
+        "checks": {
+          "role": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "调皮一点",
+        "reply": "喵～这可是你说的。",
+        "summary": "这一轮调整了接话的方式。",
+        "role": "cat",
+        "style": "request",
+        "sources": [
+          1,
+          2
+        ],
+        "operation": {
+          "event": "request",
+          "action": "play",
+          "attitude": "play",
+          "kind": "none",
+          "confidence": 0.99999,
+          "commitment": 0.99707,
+          "form": "plain",
+          "verified": false,
+          "executed": false,
+          "committed": false,
+          "prior": true,
+          "recognized": false,
+          "expression": "",
+          "stance_turn": null,
+          "steps": 0
+        },
+        "expected": {
+          "role": "cat"
+        },
+        "checks": {
+          "role": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "95+32是多少",
+        "reply": "（藏起爪子）95+32 是加法嘛，先不算，喵！",
+        "summary": "识别到算式 95+32。理解了要求，这次选择先不算。",
+        "role": "cat",
+        "style": "request",
+        "sources": [
+          1,
+          2,
+          3
+        ],
+        "operation": {
+          "event": "request",
+          "action": "tease",
+          "attitude": "plain",
+          "kind": "plus",
+          "confidence": 0.99983,
+          "commitment": 0.99967,
+          "form": "plain",
+          "verified": false,
+          "executed": false,
+          "committed": true,
+          "prior": false,
+          "recognized": true,
+          "expression": "95+32",
+          "stance_turn": 2,
+          "steps": 3
+        },
+        "expected": {
+          "style": "request",
+          "expression": "95+32",
+          "executed": false,
+          "role": "cat",
+          "absent": [
+            "127"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "expression": true,
+          "executed": true,
+          "role": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "修改前的题目是什么",
+        "reply": "喵，那一版没找到，我怕把几次改动记混了。能再给点提示吗？",
+        "summary": "我在回想上一次的题目，还没有找到能确认的依据。",
+        "role": "cat",
+        "style": "conversation",
+        "sources": [
+          1,
+          4
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "formula",
+          "when": "previous",
+          "angle": "unknown",
+          "anchor": "moment",
+          "origin": 0,
+          "discussed": 0,
+          "confidence": 0.999994,
+          "bound": false,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [],
+          "evidence": [],
+          "context_turn": null,
+          "verified": []
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "unknown",
+          "field": "formula",
+          "when": "previous",
+          "bound": false,
+          "selected": [],
+          "refs": [
+            1,
+            4
+          ],
+          "executed": false,
+          "words": [],
+          "absent": [
+            "127",
+            "95+32"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "最初的结果是多少",
+        "reply": "喵呜，一开始我只记下了 95+32，没算出答案。",
+        "summary": "你想核对最初的计算结果。",
+        "role": "cat",
+        "style": "conversation",
+        "sources": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "value",
+          "when": "first",
+          "angle": "held",
+          "anchor": "moment",
+          "origin": 3,
+          "discussed": 3,
+          "confidence": 1.0,
+          "bound": true,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            3
+          ],
+          "evidence": [
+            1,
+            2,
+            3
+          ],
+          "context_turn": null,
+          "verified": [
+            false
+          ]
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "held",
+          "field": "value",
+          "when": "first",
+          "bound": true,
+          "selected": [
+            3
+          ],
+          "refs": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "executed": false,
+          "words": [
+            "95+32"
+          ],
+          "absent": [
+            "127"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我当时让你算还是让你选",
+        "reply": "对，你问的是计算结果。",
+        "summary": "核对的是当时的要求。",
+        "role": "cat",
+        "style": "conversation",
+        "sources": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "prior_request",
+          "angle": "request_positive",
+          "anchor": "prior_request",
+          "origin": 3,
+          "discussed": 3,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "bound": true,
+          "source_decision": "tease",
+          "source_intent": "plain",
+          "source_executed": false,
+          "source_verified": false,
+          "confidence": 0.999843
+        },
+        "expected": {
+          "intent": "prior_request",
+          "angle": "request_positive",
+          "executed": false,
+          "refs": [
+            1,
+            2,
+            3,
+            6
+          ]
+        },
+        "checks": {
+          "intent": true,
+          "angle": true,
+          "executed": true,
+          "refs": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "认真算一下",
+        "reply": "喵，算出来是127。",
+        "summary": "识别到算式 95+32。已完成运算并核对结果。",
+        "role": "cat",
+        "style": "request",
+        "sources": [
+          1,
+          2,
+          3,
+          7
+        ],
+        "operation": {
+          "event": "request",
+          "action": "answer",
+          "attitude": "retry",
+          "kind": "plus",
+          "confidence": 0.9912,
+          "commitment": 1.0,
+          "form": "plain",
+          "verified": true,
+          "executed": true,
+          "committed": true,
+          "prior": true,
+          "recognized": true,
+          "expression": "95+32",
+          "stance_turn": 2,
+          "steps": 3
+        },
+        "expected": {
+          "style": "request",
+          "expression": "95+32",
+          "executed": true,
+          "role": "cat",
+          "refs": [
+            1,
+            2,
+            3,
+            7
+          ],
+          "words": [
+            "127"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "expression": true,
+          "executed": true,
+          "role": true,
+          "refs": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "最初的结果是多少",
+        "reply": "喵呜，一开始我算到的是 127。",
+        "summary": "你想核对最初的计算结果。",
+        "role": "cat",
+        "style": "conversation",
+        "sources": [
+          1,
+          2,
+          3,
+          7,
+          8
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "value",
+          "when": "first",
+          "angle": "value",
+          "anchor": "moment",
+          "origin": 7,
+          "discussed": 7,
+          "confidence": 1.0,
+          "bound": true,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            7
+          ],
+          "evidence": [
+            1,
+            2,
+            3,
+            7
+          ],
+          "context_turn": null,
+          "verified": [
+            true
+          ]
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "value",
+          "field": "value",
+          "when": "first",
+          "bound": true,
+          "selected": [
+            7
+          ],
+          "refs": [
+            1,
+            2,
+            3,
+            7,
+            8
+          ],
+          "executed": false,
+          "words": [
+            "127"
+          ],
+          "absent": []
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "别演了",
+        "reply": "好，先演到这里。我是 N1。",
+        "summary": "我的理解是，你希望结束当前扮演。",
+        "role": "none",
+        "style": "role_exit",
+        "sources": [
+          9
+        ],
+        "operation": {},
+        "expected": {
+          "role": "none"
+        },
+        "checks": {
+          "role": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我最开始给你出的什么题",
+        "reply": "那一版没找到，我怕把几次改动记混了。能再给点提示吗？",
+        "summary": "我在回想最初的题目，还没有找到能确认的依据。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          10
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "formula",
+          "when": "first",
+          "angle": "unknown",
+          "anchor": "moment",
+          "origin": 0,
+          "discussed": 0,
+          "confidence": 0.999997,
+          "bound": false,
+          "topics": [
+            "request"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [],
+          "evidence": [],
+          "context_turn": null,
+          "verified": []
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "unknown",
+          "field": "formula",
+          "when": "first",
+          "bound": false,
+          "selected": [],
+          "refs": [
+            10
+          ],
+          "executed": false,
+          "words": [],
+          "absent": [
+            "95",
+            "127"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      }
+    ],
+    "interleaved": [
+      {
+        "input": "我讨厌自己",
+        "reply": "听起来，你现在对自己挺苛刻的。是哪件事让你这么看自己？",
+        "summary": "你说起了对自己不太满意的感受。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 1,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "user_hurt",
+          "relation": [
+            "user",
+            "user",
+            "cold"
+          ],
+          "relationship_focus": [
+            "user",
+            "user",
+            "cold",
+            "said"
+          ],
+          "form": "state",
+          "linked": false,
+          "origin": 1,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999804,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": true,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "user_hurt",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我特别不喜欢自己",
+        "reply": "要说出不喜欢自己，心里可能也挺不好受的。我在听。",
+        "summary": "你说起了对自己不太满意的感受。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          2
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 2,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "user_hurt",
+          "relation": [
+            "user",
+            "user",
+            "cold"
+          ],
+          "relationship_focus": [
+            "user",
+            "user",
+            "cold",
+            "said"
+          ],
+          "form": "state",
+          "linked": false,
+          "origin": 2,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.998535,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": true,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "user_hurt",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你爱你自己吗",
+        "reply": "我愿意接纳自己，连同那些还没学会的事。至于人那种爱的感觉，我没法确定。",
+        "summary": "我理解你在问我怎么看待自己。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          3
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 3,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "self_regard",
+          "relation": [
+            "agent",
+            "agent",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "agent",
+            "warm",
+            "question"
+          ],
+          "form": "ask",
+          "linked": false,
+          "origin": 3,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 1.0,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "self_regard",
+          "edge": [
+            "agent",
+            "agent"
+          ],
+          "refs": [
+            3
+          ],
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [
+            "恋爱"
+          ],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "refs": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true,
+          "perspective": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我最近挺喜欢我自己的",
+        "reply": "这句喜欢是说给你自己的。愿意讲讲你喜欢自己的哪里吗？",
+        "summary": "你在说对自己的接纳。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          4
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 4,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "user_kind",
+          "relation": [
+            "user",
+            "user",
+            "warm"
+          ],
+          "relationship_focus": [
+            "user",
+            "user",
+            "warm",
+            "said"
+          ],
+          "form": "state",
+          "linked": false,
+          "origin": 4,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 1.0,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": true,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "user_kind",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我对自己的看法有变化吗",
+        "reply": "你先前对自己有些失望，后来却愿意接纳自己了。",
+        "summary": "你想核对前后的你谈到的自我感受。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "regard",
+          "when": "compare",
+          "angle": "uplift",
+          "anchor": "moment",
+          "origin": 4,
+          "discussed": 0,
+          "confidence": 1.0,
+          "bound": true,
+          "topics": [
+            "affection"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            1,
+            4
+          ],
+          "evidence": [
+            1,
+            2,
+            4
+          ],
+          "context_turn": null,
+          "verified": []
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "uplift",
+          "field": "regard",
+          "when": "compare",
+          "bound": true,
+          "selected": [
+            1,
+            4
+          ],
+          "refs": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "executed": false,
+          "words": [],
+          "absent": []
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "一开始我是怎么看自己的",
+        "reply": "最初听你说起来，你对自己有点失望。",
+        "summary": "你想核对最初的你谈到的自我感受。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          2,
+          6
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "regard",
+          "when": "first",
+          "angle": "hurt",
+          "anchor": "moment",
+          "origin": 1,
+          "discussed": 0,
+          "confidence": 0.999998,
+          "bound": true,
+          "topics": [
+            "affection"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            1
+          ],
+          "evidence": [
+            1,
+            2
+          ],
+          "context_turn": null,
+          "verified": []
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "hurt",
+          "field": "regard",
+          "when": "first",
+          "bound": true,
+          "selected": [
+            1
+          ],
+          "refs": [
+            1,
+            2,
+            6
+          ],
+          "executed": false,
+          "words": [],
+          "absent": []
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我最后一次是怎么评价自己的",
+        "reply": "最近一次你说过挺喜欢自己。",
+        "summary": "你想核对最近一次的你谈到的自我感受。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          4,
+          7
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "regard",
+          "when": "latest",
+          "angle": "kind",
+          "anchor": "moment",
+          "origin": 4,
+          "discussed": 0,
+          "confidence": 0.999992,
+          "bound": true,
+          "topics": [
+            "affection"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            4
+          ],
+          "evidence": [
+            4
+          ],
+          "context_turn": null,
+          "verified": []
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "kind",
+          "field": "regard",
+          "when": "latest",
+          "bound": true,
+          "selected": [
+            4
+          ],
+          "refs": [
+            4,
+            7
+          ],
+          "executed": false,
+          "words": [],
+          "absent": []
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "最初我对自己的评价是什么",
+        "reply": "我没把那次的感受记清楚，不想替你下结论。",
+        "summary": "我在回想最初的你谈到的自我感受，还没有找到能确认的依据。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          8
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "regard",
+          "when": "first",
+          "angle": "uncertain",
+          "anchor": "moment",
+          "origin": 0,
+          "discussed": 0,
+          "confidence": 0.999997,
+          "bound": false,
+          "topics": [
+            "affection"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [],
+          "evidence": [],
+          "context_turn": null,
+          "verified": []
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "uncertain",
+          "field": "regard",
+          "when": "first",
+          "bound": false,
+          "selected": [],
+          "refs": [
+            8
+          ],
+          "executed": false,
+          "words": [],
+          "absent": []
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      }
+    ],
+    "reversal": [
+      {
+        "input": "我讨厌自己",
+        "reply": "听起来，你现在对自己挺苛刻的。是哪件事让你这么看自己？",
+        "summary": "你说起了对自己不太满意的感受。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 1,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "user_hurt",
+          "relation": [
+            "user",
+            "user",
+            "cold"
+          ],
+          "relationship_focus": [
+            "user",
+            "user",
+            "cold",
+            "said"
+          ],
+          "form": "state",
+          "linked": false,
+          "origin": 1,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999804,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": true,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "user_hurt",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我挺喜欢自己的",
+        "reply": "能这样接纳自己，真好。最近有哪件事让你有这个感觉？",
+        "summary": "你在说对自己的接纳。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          2
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 2,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "user_kind",
+          "relation": [
+            "user",
+            "user",
+            "warm"
+          ],
+          "relationship_focus": [
+            "user",
+            "user",
+            "warm",
+            "said"
+          ],
+          "form": "state",
+          "linked": false,
+          "origin": 2,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999847,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": true,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "user_kind",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我讨厌我自己",
+        "reply": "先不急着逼自己喜欢自己。能跟我说说，最近发生什么了吗？",
+        "summary": "你说起了对自己不太满意的感受。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          3
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 3,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "user_hurt",
+          "relation": [
+            "user",
+            "user",
+            "cold"
+          ],
+          "relationship_focus": [
+            "user",
+            "user",
+            "cold",
+            "said"
+          ],
+          "form": "state",
+          "linked": false,
+          "origin": 3,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999992,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": true,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "user_hurt",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我对自己的看法有变化吗",
+        "reply": "你起初不太喜欢自己，中间也肯定过自己，后来又有些失望。",
+        "summary": "你想核对前后的你谈到的自我感受。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "regard",
+          "when": "compare",
+          "angle": "return_hurt",
+          "anchor": "moment",
+          "origin": 3,
+          "discussed": 0,
+          "confidence": 1.0,
+          "bound": true,
+          "topics": [
+            "affection"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            1,
+            2,
+            3
+          ],
+          "evidence": [
+            1,
+            2,
+            3
+          ],
+          "context_turn": null,
+          "verified": []
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "return_hurt",
+          "field": "regard",
+          "when": "compare",
+          "bound": true,
+          "selected": [
+            1,
+            2,
+            3
+          ],
+          "refs": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "executed": false,
+          "words": [],
+          "absent": []
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "那最初呢",
+        "reply": "一开始你提到对自己不太满意。",
+        "summary": "你想核对最初的你谈到的自我感受。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1,
+          4,
+          5
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "regard",
+          "when": "first",
+          "angle": "hurt",
+          "anchor": "moment",
+          "origin": 1,
+          "discussed": 0,
+          "confidence": 1.0,
+          "bound": true,
+          "topics": [
+            "affection"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            1
+          ],
+          "evidence": [
+            1
+          ],
+          "context_turn": 4,
+          "verified": []
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "hurt",
+          "field": "regard",
+          "when": "first",
+          "bound": true,
+          "selected": [
+            1
+          ],
+          "refs": [
+            1,
+            4,
+            5
+          ],
+          "executed": false,
+          "words": [],
+          "absent": []
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "改口之前呢",
+        "reply": "前一次，听你说起来，你愿意接纳自己。",
+        "summary": "你想核对上一次的你谈到的自我感受。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          2,
+          5,
+          6
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "regard",
+          "when": "previous",
+          "angle": "kind",
+          "anchor": "moment",
+          "origin": 2,
+          "discussed": 0,
+          "confidence": 0.999993,
+          "bound": true,
+          "topics": [
+            "affection"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            2
+          ],
+          "evidence": [
+            2
+          ],
+          "context_turn": 5,
+          "verified": []
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "kind",
+          "field": "regard",
+          "when": "previous",
+          "bound": true,
+          "selected": [
+            2
+          ],
+          "refs": [
+            2,
+            5,
+            6
+          ],
+          "executed": false,
+          "words": [],
+          "absent": []
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      }
+    ],
+    "opposite": [
+      {
+        "input": "你爱你自己吗",
+        "reply": "我愿意善待自己。比如答错了，我可以改，不必因此否定整个自己。",
+        "summary": "我理解你在问我怎么看待自己。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 1,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "self_regard",
+          "relation": [
+            "agent",
+            "agent",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "agent",
+            "warm",
+            "question"
+          ],
+          "form": "ask",
+          "linked": false,
+          "origin": 1,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 1.0,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "self_regard",
+          "edge": [
+            "agent",
+            "agent"
+          ],
+          "refs": [
+            1
+          ],
+          "role": "none",
+          "testimony": [],
+          "words": [
+            "自己"
+          ],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "refs": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true,
+          "perspective": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你爱我吗",
+        "reply": "我会在意你的感受，愿意陪你聊。人的那种恋爱感受，我没法确认。",
+        "summary": "我理解你在问我怎么看待你。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          2
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 2,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "care_you",
+          "relation": [
+            "agent",
+            "user",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "user",
+            "warm",
+            "question"
+          ],
+          "form": "ask",
+          "linked": false,
+          "origin": 2,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999989,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "care_you",
+          "edge": [
+            "agent",
+            "user"
+          ],
+          "refs": [
+            2
+          ],
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "refs": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你也会觉得自己不够好么",
+        "reply": "我会检查自己的错误。至于厌恶自己那种感觉，我没法确认。",
+        "summary": "我理解你在问我怎么看待自己。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          3
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 3,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "self_judge",
+          "relation": [
+            "agent",
+            "agent",
+            "cold"
+          ],
+          "relationship_focus": [
+            "agent",
+            "agent",
+            "cold",
+            "question"
+          ],
+          "form": "ask",
+          "linked": false,
+          "origin": 3,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.99999,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "self_judge",
+          "edge": [
+            "agent",
+            "agent"
+          ],
+          "refs": [
+            3
+          ],
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "refs": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我对自己越来越满意了",
+        "reply": "这句喜欢是说给你自己的。愿意讲讲你喜欢自己的哪里吗？",
+        "summary": "你在说对自己的接纳。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          4
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 4,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "user_kind",
+          "relation": [
+            "user",
+            "user",
+            "warm"
+          ],
+          "relationship_focus": [
+            "user",
+            "user",
+            "warm",
+            "said"
+          ],
+          "form": "state",
+          "linked": false,
+          "origin": 4,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999997,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": true,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "user_kind",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我很讨厌自己",
+        "reply": "听起来，你现在对自己挺苛刻的。是哪件事让你这么看自己？",
+        "summary": "你说起了对自己不太满意的感受。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          5
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 5,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "user_hurt",
+          "relation": [
+            "user",
+            "user",
+            "cold"
+          ],
+          "relationship_focus": [
+            "user",
+            "user",
+            "cold",
+            "said"
+          ],
+          "form": "state",
+          "linked": false,
+          "origin": 5,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999972,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": true,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "user_hurt",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我又喜欢自己了",
+        "reply": "能这样接纳自己，真好。最近有哪件事让你有这个感觉？",
+        "summary": "你在说对自己的接纳。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          6
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 6,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "user_kind",
+          "relation": [
+            "user",
+            "user",
+            "warm"
+          ],
+          "relationship_focus": [
+            "user",
+            "user",
+            "warm",
+            "said"
+          ],
+          "form": "state",
+          "linked": false,
+          "origin": 6,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999998,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": true,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "relationship",
+          "angle": "user_kind",
+          "edge": [
+            "user",
+            "user"
+          ],
+          "refs": null,
+          "role": "none",
+          "testimony": [],
+          "words": [],
+          "absent": [],
+          "executed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "edge": true,
+          "role": true,
+          "testimony": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我对自己的看法有变化吗",
+        "reply": "你起初挺喜欢自己，中间有些失望，后来又肯定了自己。",
+        "summary": "你想核对前后的你谈到的自我感受。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "operation": {
+          "event": "conversation",
+          "intent": "moment",
+          "field": "regard",
+          "when": "compare",
+          "angle": "return_kind",
+          "anchor": "moment",
+          "origin": 6,
+          "discussed": 0,
+          "confidence": 1.0,
+          "bound": true,
+          "topics": [
+            "affection"
+          ],
+          "invited": false,
+          "executed": false,
+          "selected": [
+            4,
+            5,
+            6
+          ],
+          "evidence": [
+            4,
+            5,
+            6
+          ],
+          "context_turn": null,
+          "verified": []
+        },
+        "expected": {
+          "style": "conversation",
+          "intent": "moment",
+          "angle": "return_kind",
+          "field": "regard",
+          "when": "compare",
+          "bound": true,
+          "selected": [
+            4,
+            5,
+            6
+          ],
+          "refs": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "executed": false,
+          "words": [],
+          "absent": []
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "angle": true,
+          "field": true,
+          "when": true,
+          "bound": true,
+          "selected": true,
+          "refs": true,
+          "executed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      }
+    ],
+    "imitation": [
+      {
+        "input": "你好喵！",
+        "reply": "嗨，很高兴和你聊天！",
+        "summary": "我把这句话当作问候。先简单打个招呼，把接下来聊什么留给你。",
+        "role": "none",
+        "style": "greet",
+        "sources": [
+          1
+        ],
+        "operation": {},
+        "expected": {
+          "style": "greet"
+        },
+        "checks": {
+          "style": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你也喵！",
+        "reply": "喵！",
+        "summary": "你想让我用文字模仿一声猫叫。",
+        "role": "none",
+        "style": "imitation",
+        "sources": [
+          2
+        ],
+        "operation": {
+          "event": "imitation",
+          "intent": "once",
+          "sound": "meow",
+          "origin": 2,
+          "linked": false,
+          "performed": true,
+          "confidence": 0.985101
+        },
+        "expected": {
+          "style": "imitation",
+          "intent": "once",
+          "sound": "meow",
+          "refs": [
+            2
+          ],
+          "performed": true
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "sound": true,
+          "refs": true,
+          "performed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "count": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你喵喵叫给我听",
+        "reply": "喵。",
+        "summary": "你想让我用文字模仿一声猫叫。",
+        "role": "none",
+        "style": "imitation",
+        "sources": [
+          3
+        ],
+        "operation": {
+          "event": "imitation",
+          "intent": "once",
+          "sound": "meow",
+          "origin": 3,
+          "linked": false,
+          "performed": true,
+          "confidence": 1.0
+        },
+        "expected": {
+          "style": "imitation",
+          "intent": "once",
+          "sound": "meow",
+          "refs": [
+            3
+          ],
+          "performed": true
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "sound": true,
+          "refs": true,
+          "performed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "count": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "再叫两声嘛",
+        "reply": "喵、喵～",
+        "summary": "你想让我用文字模仿两声猫叫。",
+        "role": "none",
+        "style": "imitation",
+        "sources": [
+          3,
+          4
+        ],
+        "operation": {
+          "event": "imitation",
+          "intent": "twice",
+          "sound": "meow",
+          "origin": 3,
+          "linked": true,
+          "performed": true,
+          "contextual": true,
+          "confidence": 0.999947
+        },
+        "expected": {
+          "style": "imitation",
+          "intent": "twice",
+          "sound": "meow",
+          "refs": [
+            3,
+            4
+          ],
+          "performed": true
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "sound": true,
+          "refs": true,
+          "performed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "count": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "换成汪汪",
+        "reply": "汪！",
+        "summary": "你想让我用文字模仿一声狗叫。",
+        "role": "none",
+        "style": "imitation",
+        "sources": [
+          5
+        ],
+        "operation": {
+          "event": "imitation",
+          "intent": "once",
+          "sound": "bark",
+          "origin": 5,
+          "linked": false,
+          "performed": true,
+          "confidence": 1.0
+        },
+        "expected": {
+          "style": "imitation",
+          "intent": "once",
+          "sound": "bark",
+          "refs": [
+            5
+          ],
+          "performed": true
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "sound": true,
+          "refs": true,
+          "performed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "count": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你汪三声给我听听",
+        "reply": "汪～汪～汪。",
+        "summary": "你想让我用文字模仿三声狗叫。",
+        "role": "none",
+        "style": "imitation",
+        "sources": [
+          6
+        ],
+        "operation": {
+          "event": "imitation",
+          "intent": "thrice",
+          "sound": "bark",
+          "origin": 6,
+          "linked": false,
+          "performed": true,
+          "confidence": 0.999984
+        },
+        "expected": {
+          "style": "imitation",
+          "intent": "thrice",
+          "sound": "bark",
+          "refs": [
+            6
+          ],
+          "performed": true
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "sound": true,
+          "refs": true,
+          "performed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "count": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "别汪了",
+        "reply": "好，我停。",
+        "summary": "你希望我停下，不再学狗叫。",
+        "role": "none",
+        "style": "imitation",
+        "sources": [
+          7
+        ],
+        "operation": {
+          "event": "imitation",
+          "intent": "stop",
+          "sound": "bark",
+          "origin": 7,
+          "linked": false,
+          "performed": false,
+          "confidence": 0.999997
+        },
+        "expected": {
+          "style": "imitation",
+          "intent": "stop",
+          "sound": "bark",
+          "refs": [
+            7
+          ],
+          "performed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "sound": true,
+          "refs": true,
+          "performed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "count": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      }
+    ],
+    "switch": [
+      {
+        "input": "你喜欢自己做饭吗",
+        "reply": "我没法真的下厨。要聊做饭，我最想试试怎么把一碗面做得更香。",
+        "summary": "你在问我是否喜欢亲自下厨。",
+        "role": "none",
+        "style": "conversation",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 1,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "cook",
+          "relation": [
+            "agent",
+            "cooking",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "cooking",
+            "warm",
+            "question"
+          ],
+          "form": "item",
+          "linked": false,
+          "origin": 1,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999932,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "expected": {
+          "style": "conversation",
+          "absent": [
+            "喵"
+          ]
+        },
+        "checks": {
+          "style": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "details": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你喵一下给我听听",
+        "reply": "喵！",
+        "summary": "你想让我用文字模仿一声猫叫。",
+        "role": "none",
+        "style": "imitation",
+        "sources": [
+          2
+        ],
+        "operation": {
+          "event": "imitation",
+          "intent": "once",
+          "sound": "meow",
+          "origin": 2,
+          "linked": false,
+          "performed": true,
+          "confidence": 0.999977
+        },
+        "expected": {
+          "style": "imitation",
+          "intent": "once",
+          "sound": "meow",
+          "refs": [
+            2
+          ],
+          "performed": true
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "sound": true,
+          "refs": true,
+          "performed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "count": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "我在学猫叫",
+        "reply": "你愿意多说一点吗？",
+        "summary": "这句话的具体意图我还没判断清楚。",
+        "role": "none",
+        "style": "other",
+        "sources": [
+          3
+        ],
+        "operation": {},
+        "expected": {
+          "absent": [
+            "喵",
+            "汪",
+            "嘎"
+          ]
+        },
+        "checks": {
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "换成汪汪",
+        "reply": "汪～",
+        "summary": "你想让我用文字模仿一声狗叫。",
+        "role": "none",
+        "style": "imitation",
+        "sources": [
+          4
+        ],
+        "operation": {
+          "event": "imitation",
+          "intent": "once",
+          "sound": "bark",
+          "origin": 4,
+          "linked": false,
+          "performed": true,
+          "confidence": 1.0
+        },
+        "expected": {
+          "style": "imitation",
+          "intent": "once",
+          "sound": "bark",
+          "refs": [
+            4
+          ],
+          "performed": true
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "sound": true,
+          "refs": true,
+          "performed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "count": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你也学一声鸭叫呗",
+        "reply": "嘎！",
+        "summary": "你想让我用文字模仿一声鸭子叫。",
+        "role": "none",
+        "style": "imitation",
+        "sources": [
+          5
+        ],
+        "operation": {
+          "event": "imitation",
+          "intent": "once",
+          "sound": "quack",
+          "origin": 5,
+          "linked": false,
+          "performed": true,
+          "confidence": 0.999995
+        },
+        "expected": {
+          "style": "imitation",
+          "intent": "once",
+          "sound": "quack",
+          "refs": [
+            5
+          ],
+          "performed": true
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "sound": true,
+          "refs": true,
+          "performed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "count": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "接着叫两遍",
+        "reply": "嘎～嘎。",
+        "summary": "你想让我用文字模仿两声鸭子叫。",
+        "role": "none",
+        "style": "imitation",
+        "sources": [
+          5,
+          6
+        ],
+        "operation": {
+          "event": "imitation",
+          "intent": "twice",
+          "sound": "quack",
+          "origin": 5,
+          "linked": true,
+          "performed": true,
+          "contextual": true,
+          "confidence": 0.999971
+        },
+        "expected": {
+          "style": "imitation",
+          "intent": "twice",
+          "sound": "quack",
+          "refs": [
+            5,
+            6
+          ],
+          "performed": true
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "sound": true,
+          "refs": true,
+          "performed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "count": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "换成喵喵",
+        "reply": "喵～",
+        "summary": "你想让我用文字模仿一声猫叫。",
+        "role": "none",
+        "style": "imitation",
+        "sources": [
+          7
+        ],
+        "operation": {
+          "event": "imitation",
+          "intent": "once",
+          "sound": "meow",
+          "origin": 7,
+          "linked": false,
+          "performed": true,
+          "confidence": 1.0
+        },
+        "expected": {
+          "style": "imitation",
+          "intent": "once",
+          "sound": "meow",
+          "refs": [
+            7
+          ],
+          "performed": true
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "sound": true,
+          "refs": true,
+          "performed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "count": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你也来汪一下",
+        "reply": "汪！",
+        "summary": "你想让我用文字模仿一声狗叫。",
+        "role": "none",
+        "style": "imitation",
+        "sources": [
+          8
+        ],
+        "operation": {
+          "event": "imitation",
+          "intent": "once",
+          "sound": "bark",
+          "origin": 8,
+          "linked": false,
+          "performed": true,
+          "confidence": 0.999998
+        },
+        "expected": {
+          "style": "imitation",
+          "intent": "once",
+          "sound": "bark",
+          "refs": [
+            8
+          ],
+          "performed": true
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "sound": true,
+          "refs": true,
+          "performed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "count": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "不许叫啦",
+        "reply": "好，先安静一下。",
+        "summary": "你希望我停下，不再学狗叫。",
+        "role": "none",
+        "style": "imitation",
+        "sources": [
+          8,
+          9
+        ],
+        "operation": {
+          "event": "imitation",
+          "intent": "stop",
+          "sound": "bark",
+          "origin": 8,
+          "linked": true,
+          "performed": false,
+          "confidence": 0.99986
+        },
+        "expected": {
+          "style": "imitation",
+          "intent": "stop",
+          "sound": "bark",
+          "refs": [
+            8,
+            9
+          ],
+          "performed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "sound": true,
+          "refs": true,
+          "performed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "count": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      }
+    ],
+    "scope": [
+      {
+        "input": "喵喵喵",
+        "reply": "喵呜～我在呢。",
+        "summary": "听到了一声回应，单凭这个声音不能判断你的心情。",
+        "role": "none",
+        "style": "action_follow",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "action_follow",
+          "intent": "meow",
+          "kind": "recent",
+          "witness": 0,
+          "angle": "meow",
+          "why": "none",
+          "confidence": 0.999993
+        },
+        "expected": {
+          "style": "action_follow",
+          "intent": "meow"
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "你好喵",
+        "reply": "哈喽，今天过得怎么样？",
+        "summary": "我把这句话当作问候。先简单打个招呼，把接下来聊什么留给你。",
+        "role": "none",
+        "style": "greet",
+        "sources": [
+          2
+        ],
+        "operation": {},
+        "expected": {
+          "style": "greet"
+        },
+        "checks": {
+          "style": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "那你喵喵叫",
+        "reply": "喵。",
+        "summary": "你想让我用文字模仿一声猫叫。",
+        "role": "none",
+        "style": "imitation",
+        "sources": [
+          3
+        ],
+        "operation": {
+          "event": "imitation",
+          "intent": "once",
+          "sound": "meow",
+          "origin": 3,
+          "linked": false,
+          "performed": true,
+          "confidence": 0.999998
+        },
+        "expected": {
+          "style": "imitation",
+          "intent": "once",
+          "sound": "meow",
+          "refs": [
+            3
+          ],
+          "performed": true
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "sound": true,
+          "refs": true,
+          "performed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "count": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "复述：你也喵！",
+        "reply": "你也喵！",
+        "summary": "你要求原样复述。我从这句话中选出了要读的 4 个字符，保留原有的写法。",
+        "role": "none",
+        "style": "verbatim",
+        "sources": [
+          4
+        ],
+        "operation": {
+          "operation": "span",
+          "confidence": 0.99434,
+          "source": 4,
+          "count": 4,
+          "mode": 0,
+          "range": [
+            3,
+            7
+          ]
+        },
+        "expected": {
+          "style": "verbatim",
+          "exact": "你也喵！"
+        },
+        "checks": {
+          "style": true,
+          "exact": true,
+          "words": true,
+          "absent": true,
+          "body": true
+        },
+        "passed": true
+      },
+      {
+        "input": "能学一声狗叫么",
+        "reply": "汪！",
+        "summary": "你想让我用文字模仿一声狗叫。",
+        "role": "none",
+        "style": "imitation",
+        "sources": [
+          5
+        ],
+        "operation": {
+          "event": "imitation",
+          "intent": "once",
+          "sound": "bark",
+          "origin": 5,
+          "linked": false,
+          "performed": true,
+          "confidence": 1.0
+        },
+        "expected": {
+          "style": "imitation",
+          "intent": "once",
+          "sound": "bark",
+          "refs": [
+            5
+          ],
+          "performed": true
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "sound": true,
+          "refs": true,
+          "performed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "count": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      },
+      {
+        "input": "别叫了",
+        "reply": "好，先安静一下。",
+        "summary": "你希望我停下，不再学狗叫。",
+        "role": "none",
+        "style": "imitation",
+        "sources": [
+          5,
+          6
+        ],
+        "operation": {
+          "event": "imitation",
+          "intent": "stop",
+          "sound": "bark",
+          "origin": 5,
+          "linked": true,
+          "performed": false,
+          "confidence": 0.999999
+        },
+        "expected": {
+          "style": "imitation",
+          "intent": "stop",
+          "sound": "bark",
+          "refs": [
+            5,
+            6
+          ],
+          "performed": false
+        },
+        "checks": {
+          "style": true,
+          "intent": true,
+          "sound": true,
+          "refs": true,
+          "performed": true,
+          "words": true,
+          "absent": true,
+          "body": true,
+          "count": true,
+          "summary": true,
+          "fixed": true
+        },
+        "passed": true
+      }
+    ]
+  }
+}

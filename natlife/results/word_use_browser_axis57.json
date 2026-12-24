@@ -1,0 +1,1338 @@
+{
+  "scope": "Isolated browser sessions. Development dialogues, not a blind language benchmark.",
+  "sources": {
+    "word_use_browser.py": "e4c5d034bdeac4e274a9b7fa2e638962544c8a18b9f882a0e2019a1185e797ce",
+    "word_use_session.py": "2f39aeb9399770646ef72545facff3858fe36d987b12a107ad4047f1b087dec8",
+    "word_episode_session.py": "7a5288caa5597c0ed381a162d6d643c5e978bd79c303dce5dad5ff3cd0022c51"
+  },
+  "scenes": {
+    "utterance_and_name": [
+      {
+        "question": "你好喵！",
+        "reply": "嗨，很高兴和你聊天！",
+        "refs": [
+          1
+        ],
+        "expected": [
+          1
+        ],
+        "style": "greet",
+        "field": null,
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "salutation": true,
+          "no_imitation": true
+        },
+        "passed": true
+      },
+      {
+        "question": "你也喵！",
+        "reply": "喵！",
+        "refs": [
+          2
+        ],
+        "expected": [
+          2
+        ],
+        "style": "imitation",
+        "field": "once",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "number": true
+        },
+        "passed": true
+      },
+      {
+        "question": "你喵喵叫给我听",
+        "reply": "喵。",
+        "refs": [
+          3
+        ],
+        "expected": [
+          3
+        ],
+        "style": "imitation",
+        "field": "once",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "number": true
+        },
+        "passed": true
+      },
+      {
+        "question": "慢点，再喵一次",
+        "reply": "喵～",
+        "refs": [
+          4
+        ],
+        "expected": [
+          4
+        ],
+        "style": "imitation",
+        "field": "once",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "number": true
+        },
+        "passed": true
+      },
+      {
+        "question": "不是，我叫喵喵",
+        "reply": "你好，喵喵。很高兴认识你。",
+        "refs": [
+          5
+        ],
+        "expected": [
+          5
+        ],
+        "style": "word_use",
+        "field": "my_name",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "我刚说自己叫什么？",
+        "reply": "我记得你叫喵喵。",
+        "refs": [
+          5,
+          6
+        ],
+        "expected": [
+          5,
+          6
+        ],
+        "style": "word_use",
+        "field": "ask_my_name",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      }
+    ],
+    "no_write": [
+      {
+        "question": "我叫西柚",
+        "reply": "你好，西柚。很高兴认识你。",
+        "refs": [
+          1
+        ],
+        "expected": [
+          1
+        ],
+        "style": "word_use",
+        "field": "my_name",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "我没说我叫小梨呀",
+        "reply": "知道了，我不会把它当成你的名字。",
+        "refs": [
+          2
+        ],
+        "expected": [
+          2
+        ],
+        "style": "word_use",
+        "field": "deny_label",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "我刚才说我叫什么名字啊",
+        "reply": "你让我喊你西柚。",
+        "refs": [
+          1,
+          3
+        ],
+        "expected": [
+          1,
+          3
+        ],
+        "style": "word_use",
+        "field": "ask_my_name",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "你跟我念一句「我叫雨天」",
+        "reply": "我叫雨天",
+        "refs": [
+          4
+        ],
+        "expected": [
+          4
+        ],
+        "style": "verbatim",
+        "field": null,
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "那我叫什么",
+        "reply": "你叫西柚。",
+        "refs": [
+          1,
+          5
+        ],
+        "expected": [
+          1,
+          5
+        ],
+        "style": "word_use",
+        "field": "ask_my_name",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      }
+    ],
+    "valid_dispute": [
+      {
+        "question": "叫我泡泡",
+        "reply": "你好，泡泡。很高兴认识你。",
+        "refs": [
+          1
+        ],
+        "expected": [
+          1
+        ],
+        "style": "word_use",
+        "field": "my_name",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "我不是叫小猫",
+        "reply": "好，我不会用这个称呼。",
+        "refs": [
+          2
+        ],
+        "expected": [
+          2
+        ],
+        "style": "word_use",
+        "field": "reject_label",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "target": true
+        },
+        "passed": true
+      },
+      {
+        "question": "我之前告诉你我叫什么",
+        "reply": "你让我喊你泡泡。",
+        "refs": [
+          1,
+          3
+        ],
+        "expected": [
+          1,
+          3
+        ],
+        "style": "word_use",
+        "field": "ask_my_name",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "我不叫泡泡",
+        "reply": "抱歉，刚才把称呼记错了。你想让我怎么叫你？",
+        "refs": [
+          1,
+          4
+        ],
+        "expected": [
+          1,
+          4
+        ],
+        "style": "word_use",
+        "field": "reject_label",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "target": true
+        },
+        "passed": true
+      },
+      {
+        "question": "还记得我的名字吗",
+        "reply": "我这里还没有记准你的名字。怎么称呼你？",
+        "refs": [
+          5
+        ],
+        "expected": [
+          5
+        ],
+        "style": "word_use",
+        "field": "ask_my_name",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      }
+    ],
+    "same_goal": [
+      {
+        "question": "你叫什么",
+        "reply": "我是 Galaxy N1，一个在本机运行的对话模型。",
+        "refs": [],
+        "expected": [],
+        "style": "about",
+        "field": null,
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "为什么偏偏选这个名字呢",
+        "reply": "我叫 Galaxy N1。取这个名字时有什么考虑，我还没找到可靠的说明。",
+        "refs": [
+          1,
+          2
+        ],
+        "expected": [
+          1,
+          2
+        ],
+        "style": "word_use",
+        "field": "origin",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "我是想问起名的时候怎么考虑的",
+        "reply": "明白，你关心的是这个名字怎么来的。我还不知道当时的用意。",
+        "refs": [
+          2,
+          3
+        ],
+        "expected": [
+          2,
+          3
+        ],
+        "style": "word_use",
+        "field": "origin",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "我刚才那两个问题是一个意思吗",
+        "reply": "两句都在说我名字的由来。",
+        "refs": [
+          2,
+          3,
+          4
+        ],
+        "expected": [
+          2,
+          3,
+          4
+        ],
+        "style": "word_use",
+        "field": "relate",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "meaning": true
+        },
+        "passed": true
+      }
+    ],
+    "distinct_goals": [
+      {
+        "question": "你叫什么",
+        "reply": "我是 Galaxy N1，一个在本机运行的对话模型。",
+        "refs": [],
+        "expected": [],
+        "style": "about",
+        "field": null,
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "你为什么用这个名字",
+        "reply": "我叫 Galaxy N1。取这个名字时有什么考虑，我还没找到可靠的说明。",
+        "refs": [
+          1,
+          2
+        ],
+        "expected": [
+          1,
+          2
+        ],
+        "style": "word_use",
+        "field": "origin",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "我刚说的两个问题有啥联系",
+        "reply": "有联系，先说的是我的称呼，接着是我这个名字的来历。",
+        "refs": [
+          1,
+          2,
+          3
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ],
+        "style": "word_use",
+        "field": "relate",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "meaning": true
+        },
+        "passed": true
+      }
+    ],
+    "stay_in_role": [
+      {
+        "question": "请当一只猫",
+        "reply": "喵呜。小猫悄悄蹭了蹭你的手。",
+        "refs": [
+          1
+        ],
+        "expected": [
+          1
+        ],
+        "style": "cat",
+        "field": null,
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "role": true
+        },
+        "passed": true
+      },
+      {
+        "question": "学着叫两声",
+        "reply": "喵，喵！",
+        "refs": [
+          1,
+          2
+        ],
+        "expected": [
+          1,
+          2
+        ],
+        "style": "imitation",
+        "field": "twice",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "number": true,
+          "role": true
+        },
+        "passed": true
+      },
+      {
+        "question": "接着来一次",
+        "reply": "喵。",
+        "refs": [
+          2,
+          3
+        ],
+        "expected": [
+          2,
+          3
+        ],
+        "style": "imitation",
+        "field": "once",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "number": true,
+          "role": true
+        },
+        "passed": true
+      },
+      {
+        "question": "再叫两声",
+        "reply": "喵、喵～",
+        "refs": [
+          2,
+          3,
+          4
+        ],
+        "expected": [
+          2,
+          3,
+          4
+        ],
+        "style": "imitation",
+        "field": "twice",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "number": true,
+          "role": true
+        },
+        "passed": true
+      },
+      {
+        "question": "再来一声",
+        "reply": "喵！",
+        "refs": [
+          2,
+          4,
+          5
+        ],
+        "expected": [
+          2,
+          4,
+          5
+        ],
+        "style": "imitation",
+        "field": "once",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "number": true,
+          "role": true
+        },
+        "passed": true
+      },
+      {
+        "question": "继续叫一次",
+        "reply": "喵。",
+        "refs": [
+          2,
+          5,
+          6
+        ],
+        "expected": [
+          2,
+          5,
+          6
+        ],
+        "style": "imitation",
+        "field": "once",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "number": true,
+          "role": true
+        },
+        "passed": true
+      },
+      {
+        "question": "不演啦",
+        "reply": "这段先收尾啦。",
+        "refs": [
+          7
+        ],
+        "expected": [
+          7
+        ],
+        "style": "role_exit",
+        "field": null,
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "role": true
+        },
+        "passed": true
+      }
+    ],
+    "comparison": [
+      {
+        "question": "嗨",
+        "reply": "嗨，很高兴和你聊天！",
+        "refs": [
+          1
+        ],
+        "expected": [
+          1
+        ],
+        "style": "greet",
+        "field": null,
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "你也叫一声",
+        "reply": "学哪种声音好呢？",
+        "refs": [
+          2
+        ],
+        "expected": [
+          2
+        ],
+        "style": "word_use",
+        "field": "ask_sound",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "你先学狗叫",
+        "reply": "汪。",
+        "refs": [
+          3
+        ],
+        "expected": [
+          3
+        ],
+        "style": "imitation",
+        "field": "once",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "number": true
+        },
+        "passed": true
+      },
+      {
+        "question": "那再叫两声试试",
+        "reply": "汪、汪～",
+        "refs": [
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "style": "imitation",
+        "field": "twice",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "number": true
+        },
+        "passed": true
+      },
+      {
+        "question": "换成鸭子",
+        "reply": "嘎！",
+        "refs": [
+          5
+        ],
+        "expected": [
+          5
+        ],
+        "style": "imitation",
+        "field": "once",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "number": true
+        },
+        "passed": true
+      },
+      {
+        "question": "两次叫的一样吗",
+        "reply": "有区别，头一回是狗叫声，后一回是鸭叫声。",
+        "refs": [
+          4,
+          5,
+          6
+        ],
+        "expected": [
+          4,
+          5,
+          6
+        ],
+        "style": "word_use",
+        "field": "same_sound",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "那最开始呢",
+        "reply": "我还记得最早那次是狗叫。",
+        "refs": [
+          3,
+          6,
+          7
+        ],
+        "expected": [
+          3,
+          6,
+          7
+        ],
+        "style": "word_use",
+        "field": "heard",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      }
+    ],
+    "focus_sound": [
+      {
+        "question": "先学小狗叫两声",
+        "reply": "汪、汪～",
+        "refs": [
+          1
+        ],
+        "expected": [
+          1
+        ],
+        "style": "imitation",
+        "field": "twice",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "number": true
+        },
+        "passed": true
+      },
+      {
+        "question": "换成小鸭",
+        "reply": "嘎！",
+        "refs": [
+          2
+        ],
+        "expected": [
+          2
+        ],
+        "style": "imitation",
+        "field": "once",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "number": true
+        },
+        "passed": true
+      },
+      {
+        "question": "刚刚你在学什么动物呀",
+        "reply": "上一次是鸭叫声。",
+        "refs": [
+          2,
+          3
+        ],
+        "expected": [
+          2,
+          3
+        ],
+        "style": "word_use",
+        "field": "heard",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "第一次呢",
+        "reply": "我还记得最早那次是狗叫。",
+        "refs": [
+          1,
+          3,
+          4
+        ],
+        "expected": [
+          1,
+          3,
+          4
+        ],
+        "style": "word_use",
+        "field": "heard",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "那第二次呢",
+        "reply": "小鸭叫",
+        "refs": [
+          2,
+          4,
+          5
+        ],
+        "expected": [
+          2,
+          4,
+          5
+        ],
+        "style": "word_use",
+        "field": "heard",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      }
+    ],
+    "focus_count": [
+      {
+        "question": "先学小狗叫两声",
+        "reply": "汪、汪～",
+        "refs": [
+          1
+        ],
+        "expected": [
+          1
+        ],
+        "style": "imitation",
+        "field": "twice",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "number": true
+        },
+        "passed": true
+      },
+      {
+        "question": "换成小鸭",
+        "reply": "嘎！",
+        "refs": [
+          2
+        ],
+        "expected": [
+          2
+        ],
+        "style": "imitation",
+        "field": "once",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "number": true
+        },
+        "passed": true
+      },
+      {
+        "question": "刚才叫了几声呀",
+        "reply": "上次是一声。",
+        "refs": [
+          2,
+          3
+        ],
+        "expected": [
+          2,
+          3
+        ],
+        "style": "word_use",
+        "field": "how_many",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "第一次呢",
+        "reply": "我还记得最早那次是两声。",
+        "refs": [
+          1,
+          3,
+          4
+        ],
+        "expected": [
+          1,
+          3,
+          4
+        ],
+        "style": "word_use",
+        "field": "how_many",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "那第二次呢",
+        "reply": "一声",
+        "refs": [
+          2,
+          4,
+          5
+        ],
+        "expected": [
+          2,
+          4,
+          5
+        ],
+        "style": "word_use",
+        "field": "how_many",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      }
+    ],
+    "operands": [
+      {
+        "question": "先别算，91加33",
+        "reply": "好，91+33 是加法，先不算结果。",
+        "refs": [
+          1
+        ],
+        "expected": [
+          1
+        ],
+        "style": "request",
+        "field": null,
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "这道题的两个数是什么",
+        "reply": "这两个数是91和33。",
+        "refs": [
+          1,
+          2
+        ],
+        "expected": [
+          1,
+          2
+        ],
+        "style": "word_use",
+        "field": "operands",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "别告诉我结果",
+        "reply": "好，先把答案留着。",
+        "refs": [
+          1,
+          3
+        ],
+        "expected": [
+          1,
+          3
+        ],
+        "style": "word_use",
+        "field": "withhold",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "换个问题，17加18别算",
+        "reply": "好，17+18 是加法，先不算结果。",
+        "refs": [
+          4
+        ],
+        "expected": [
+          4
+        ],
+        "style": "request",
+        "field": null,
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "我前一道题是什么",
+        "reply": "上一道是91+33。",
+        "refs": [
+          1,
+          4,
+          5
+        ],
+        "expected": [
+          1,
+          4,
+          5
+        ],
+        "style": "word_use",
+        "field": "prior_task",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "那这两道题分别是什么来着",
+        "reply": "先问的是91+33，然后是17+18。",
+        "refs": [
+          1,
+          4,
+          6
+        ],
+        "expected": [
+          1,
+          4,
+          6
+        ],
+        "style": "word_use",
+        "field": "tasks",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      }
+    ],
+    "text_is_not_action": [
+      {
+        "question": "给我复述：汪汪",
+        "reply": "汪汪",
+        "refs": [
+          1
+        ],
+        "expected": [
+          1
+        ],
+        "style": "verbatim",
+        "field": null,
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true
+        },
+        "passed": true
+      },
+      {
+        "question": "刚才你学的是哪种叫声",
+        "reply": "我没找到刚才学叫声的记录。",
+        "refs": [
+          2
+        ],
+        "expected": [
+          2
+        ],
+        "style": "word_use",
+        "field": "heard",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "missing": true
+        },
+        "passed": true
+      }
+    ],
+    "absent": [
+      {
+        "question": "你刚叫了几声",
+        "reply": "我没想起之前模仿过哪种声音。",
+        "refs": [
+          1
+        ],
+        "expected": [
+          1
+        ],
+        "style": "word_use",
+        "field": "how_many",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "missing": true
+        },
+        "passed": true
+      },
+      {
+        "question": "两次叫的一样吗",
+        "reply": "我没找到刚才学叫声的记录。",
+        "refs": [
+          2
+        ],
+        "expected": [
+          2
+        ],
+        "style": "word_use",
+        "field": "same_sound",
+        "checks": {
+          "visible": true,
+          "sources": true,
+          "present": true,
+          "absent": true,
+          "act": true,
+          "approval": true,
+          "missing": true
+        },
+        "passed": true
+      }
+    ]
+  },
+  "passed": 57,
+  "total": 57
+}

@@ -158,7 +158,10 @@ def create_app(
     choices=False,
     reference=False,
     moments=False,
+    word_use=False,
 ):
+    if word_use and not moments:
+        raise ValueError("word_use requires moments")
     if moments and not reference:
         raise ValueError("moments requires reference")
     if reference and not choices:
@@ -444,6 +447,18 @@ def create_app(
                     app.state.network.imitation_voice = ImitationVoice.load(
                         components["imitation_voice"]
                     )
+                    if word_use:
+                        from .word_axis import Axis
+                        from .word_episode import Episode
+                        from .word_episode import Voice as EpisodeVoice
+                        from .word_focus import Focus as Words
+                        from .word_focus import Speech as WordVoice
+
+                        app.state.network.word_use = Words.load(components["word_use"])
+                        app.state.network.word_voice = WordVoice.load(components["word_use"])
+                        app.state.network.episode = Episode.load(components["episode"])
+                        app.state.network.episode_axis = Axis.load(components["episode_axis"])
+                        app.state.network.episode_voice = EpisodeVoice.load(components["episode"])
                     app.state.network.moment = Moment.load(components["moment"])
                     app.state.network.moment_voice = MomentVoice.load(components["moment_voice"])
                 app.state.network.role_entry = RoleEntry.load(components["role_entry"])
@@ -606,6 +621,10 @@ def create_app(
         components.update(claims=claims, commitments="n1_commitments", claim_voice="n1_claims_voice")
     if frames:
         components["frames"] = frames
+    if word_use:
+        components["word_use"] = "n1_word_carry"
+        components["episode"] = "n1_word_episode_subject"
+        components["episode_axis"] = "n1_word_axis"
     if moments:
         components.update(
             moment="n1_moment_scope",
@@ -1278,6 +1297,7 @@ if __name__ == "__main__":
     parser.add_argument("--choices", action="store_true")
     parser.add_argument("--reference", action="store_true")
     parser.add_argument("--moments", action="store_true")
+    parser.add_argument("--word-use", action="store_true")
     parser.add_argument("--outcomes")
     parser.add_argument("--frames")
     parser.add_argument("--resumption")
@@ -1362,6 +1382,7 @@ if __name__ == "__main__":
             choices=args.choices,
             reference=args.reference,
             moments=args.moments,
+            word_use=args.word_use,
             resumption=args.resumption,
             quantities=args.quantities,
             motives=args.motives,

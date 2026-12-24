@@ -1,0 +1,464 @@
+{
+  "scope": "Development tests of act and span, twice per prompt with and without a recent sound. No count or conversation grading here.",
+  "steps": 1800,
+  "draws": 6000,
+  "seed": 343204,
+  "training": 211587,
+  "replay": 160494,
+  "added": 51093,
+  "history": [
+    {
+      "step": 1,
+      "seconds": 0.05,
+      "sets": [
+        {
+          "action": 4019,
+          "joint": 4018,
+          "total": 4031,
+          "spans": 554,
+          "exact_spans": 553
+        },
+        {
+          "action": 1832,
+          "joint": 1831,
+          "total": 1833,
+          "spans": 661,
+          "exact_spans": 660
+        },
+        {
+          "action": 1199,
+          "joint": 1196,
+          "total": 1200,
+          "spans": 605,
+          "exact_spans": 602
+        },
+        {
+          "action": 1530,
+          "joint": 1449,
+          "total": 1600,
+          "spans": 694,
+          "exact_spans": 612
+        }
+      ]
+    },
+    {
+      "step": 600,
+      "seconds": 17.17,
+      "sets": [
+        {
+          "action": 4013,
+          "joint": 4011,
+          "total": 4031,
+          "spans": 554,
+          "exact_spans": 552
+        },
+        {
+          "action": 1833,
+          "joint": 1833,
+          "total": 1833,
+          "spans": 661,
+          "exact_spans": 661
+        },
+        {
+          "action": 1199,
+          "joint": 1196,
+          "total": 1200,
+          "spans": 605,
+          "exact_spans": 602
+        },
+        {
+          "action": 1600,
+          "joint": 1593,
+          "total": 1600,
+          "spans": 694,
+          "exact_spans": 687
+        }
+      ]
+    },
+    {
+      "step": 1200,
+      "seconds": 34.17,
+      "sets": [
+        {
+          "action": 4012,
+          "joint": 4011,
+          "total": 4031,
+          "spans": 554,
+          "exact_spans": 553
+        },
+        {
+          "action": 1833,
+          "joint": 1833,
+          "total": 1833,
+          "spans": 661,
+          "exact_spans": 661
+        },
+        {
+          "action": 1200,
+          "joint": 1198,
+          "total": 1200,
+          "spans": 605,
+          "exact_spans": 603
+        },
+        {
+          "action": 1600,
+          "joint": 1597,
+          "total": 1600,
+          "spans": 694,
+          "exact_spans": 691
+        }
+      ]
+    },
+    {
+      "step": 1800,
+      "seconds": 51.12,
+      "sets": [
+        {
+          "action": 4013,
+          "joint": 4012,
+          "total": 4031,
+          "spans": 554,
+          "exact_spans": 553
+        },
+        {
+          "action": 1833,
+          "joint": 1833,
+          "total": 1833,
+          "spans": 661,
+          "exact_spans": 661
+        },
+        {
+          "action": 1199,
+          "joint": 1196,
+          "total": 1200,
+          "spans": 605,
+          "exact_spans": 602
+        },
+        {
+          "action": 1600,
+          "joint": 1598,
+          "total": 1600,
+          "spans": 694,
+          "exact_spans": 692
+        }
+      ]
+    }
+  ],
+  "development": {
+    "rows": 236,
+    "correct": 234,
+    "wrong": [
+      [
+        "我想做一下刚才那题",
+        false,
+        "pass",
+        "new_problem",
+        ""
+      ],
+      [
+        "我想做一下刚才那题",
+        true,
+        "pass",
+        "new_problem",
+        ""
+      ]
+    ]
+  },
+  "new_controls": {
+    "rows": 340,
+    "right": 330,
+    "errors": [
+      [
+        "以后管我叫咚咚呀吧",
+        false,
+        "my_name",
+        "my_name",
+        "咚咚"
+      ],
+      [
+        "以后管我叫咚咚呀吧",
+        true,
+        "my_name",
+        "my_name",
+        "咚咚"
+      ],
+      [
+        "我叫咚咚呀",
+        false,
+        "my_name",
+        "my_name",
+        "咚咚"
+      ],
+      [
+        "我叫咚咚呀",
+        true,
+        "my_name",
+        "my_name",
+        "咚咚"
+      ],
+      [
+        "你就喊我咚咚呀好了",
+        false,
+        "my_name",
+        "my_name",
+        "咚咚"
+      ],
+      [
+        "你就喊我咚咚呀好了",
+        true,
+        "my_name",
+        "my_name",
+        "咚咚"
+      ],
+      [
+        "你跟着我读一遍「咚咚呀」",
+        false,
+        "recite",
+        "pass",
+        ""
+      ],
+      [
+        "你跟着我读一遍「咚咚呀」",
+        true,
+        "recite",
+        "pass",
+        ""
+      ],
+      [
+        "我的名字你记清楚了么",
+        false,
+        "ask_my_name",
+        "pass",
+        ""
+      ],
+      [
+        "我的名字你记清楚了么",
+        true,
+        "ask_my_name",
+        "pass",
+        ""
+      ]
+    ]
+  },
+  "before_controls": {
+    "rows": 340,
+    "right": 314,
+    "errors": [
+      [
+        "以后管我叫咚咚呀吧",
+        false,
+        "my_name",
+        "my_name",
+        "咚咚"
+      ],
+      [
+        "以后管我叫咚咚呀吧",
+        true,
+        "my_name",
+        "my_name",
+        "咚咚"
+      ],
+      [
+        "其实我叫咚咚呀，很高兴遇见你",
+        false,
+        "my_name",
+        "pass",
+        ""
+      ],
+      [
+        "其实我叫咚咚呀，很高兴遇见你",
+        true,
+        "my_name",
+        "pass",
+        ""
+      ],
+      [
+        "我叫咚咚呀",
+        false,
+        "my_name",
+        "my_name",
+        "咚咚"
+      ],
+      [
+        "我叫咚咚呀",
+        true,
+        "my_name",
+        "my_name",
+        "咚咚"
+      ],
+      [
+        "你就喊我咚咚呀好了",
+        false,
+        "my_name",
+        "my_name",
+        "咚咚"
+      ],
+      [
+        "你就喊我咚咚呀好了",
+        true,
+        "my_name",
+        "my_name",
+        "咚咚"
+      ],
+      [
+        "陪我念一句“我叫咚咚呀”",
+        false,
+        "recite",
+        "recite",
+        "我叫咚咚"
+      ],
+      [
+        "陪我念一句“我叫咚咚呀”",
+        true,
+        "recite",
+        "recite",
+        "我叫咚咚"
+      ],
+      [
+        "你跟着我读一遍「咚咚呀」",
+        false,
+        "recite",
+        "recite",
+        "咚咚"
+      ],
+      [
+        "你跟着我读一遍「咚咚呀」",
+        true,
+        "recite",
+        "recite",
+        "咚咚"
+      ],
+      [
+        "我叫快快",
+        false,
+        "my_name",
+        "pass",
+        ""
+      ],
+      [
+        "我叫快快",
+        true,
+        "my_name",
+        "pass",
+        ""
+      ],
+      [
+        "我叫云团儿",
+        false,
+        "my_name",
+        "pass",
+        ""
+      ],
+      [
+        "我叫云团儿",
+        true,
+        "my_name",
+        "pass",
+        ""
+      ],
+      [
+        "我叫左橙",
+        false,
+        "my_name",
+        "pass",
+        ""
+      ],
+      [
+        "我叫左橙",
+        true,
+        "my_name",
+        "pass",
+        ""
+      ],
+      [
+        "我叫汪小汪",
+        false,
+        "my_name",
+        "pass",
+        ""
+      ],
+      [
+        "我叫汪小汪",
+        true,
+        "my_name",
+        "pass",
+        ""
+      ],
+      [
+        "我的名字你记清楚了么",
+        false,
+        "ask_my_name",
+        "pass",
+        ""
+      ],
+      [
+        "我的名字你记清楚了么",
+        true,
+        "ask_my_name",
+        "pass",
+        ""
+      ],
+      [
+        "刚才我介绍自己时说我叫啥",
+        false,
+        "ask_my_name",
+        "pass",
+        ""
+      ],
+      [
+        "刚才我介绍自己时说我叫啥",
+        true,
+        "ask_my_name",
+        "pass",
+        ""
+      ],
+      [
+        "能不能换个题让我试试",
+        false,
+        "new_problem",
+        "pass",
+        ""
+      ],
+      [
+        "能不能换个题让我试试",
+        true,
+        "new_problem",
+        "pass",
+        ""
+      ]
+    ]
+  },
+  "materials": {
+    "original": 162830,
+    "parent_excluded_count": 2,
+    "excluded_parent_hashes": [
+      "baedc3df9c55726c8dfeae5c00e0d06bfcaddbd56cfd96b5311eb051bc01ae1f",
+      "c514f7fe99854f375120f1a83678251deee8f91a16616fd1d73b1228342e9d31"
+    ]
+  },
+  "inputs": "212691729a38280649ad7aacfe1a2a1d3d3ca7d8fdbbb00e9e1e72ddf1cb93d2",
+  "reader": 596236,
+  "voice": 80611,
+  "sha256": "3083b925b2c47928089826b77aef2a65f0950926b7d65441ae9d7c8ccb67fb74",
+  "parent": "070fe837da5e2d0ed09b1a4f2419e6ea6988f59a8f2a9aa69ecc9d92c69fb639",
+  "sources": {
+    "word_use.py": "432bdd6d4e2a30013f3cd25310b34578442ca543ec5fa07177f09e840fab23b8",
+    "word_use_course.py": "bf657a04fdb01412bffda094f63fa089a5fdb9f4fd665f4ed0f893dc4aecd2f9",
+    "word_use_fit.py": "01e772333b250bab737273a5a71fc4bfda59de2a57a38ed5384a1370d8614c14",
+    "imitation.py": "962877e0c3334427aa12c5b3b987b6d9dfbf5205c183fb06ef7f533c49cdf6db",
+    "imitation_course.py": "4e3b06243537f487e718b9c71fb6ad7f6b6c0bb023b128b4600f03f32ffe9f1e",
+    "moment.py": "d14600e99a60ef3598a177f4358512ccbbb8ac6e41812715d43958931af89d6c",
+    "joint_turn_data.py": "7ea084795d0e8738e2e0296adebbfdf912293163e527d78b50f86d2bc7c1b6fd",
+    "role_goal_plan.py": "4d01193692b00d3ac6df6d16f6a8a3aa81fa5009a41fb24337f7ff4ebaecbbb0",
+    "relationship_activity_fit.py": "c02a774b51968e4e7112a1876cab25425e9fbcb40c2a7d2c9ae87a0a0b435342",
+    "role_entry_intent.py": "515563489cd0cb21a4fb3c4d8e025126591980a4ad102cdaa26345442461bfba",
+    "response_attitude_fit.py": "d71c119e67999d1c1cc9656add947b825cb89cfedf068dec285da52d7d3b7f55",
+    "moment_course.py": "29524b29e400943bb430596625c02d7314a87ad6fc48f1ca4c99944809d57c62",
+    "moment_probes.py": "0ccf78300861c465204056c01a18547bf7a8aa41772d0760e10a571545ca08a5",
+    "reference_probes.py": "a774587691ac6b3f1a5992970275c33e8cd1b23b00fdc3e58434dd211f8fc82e",
+    "word_pairs_fit.py": "e2092720b3222a8c755b3fad7af921cf813ae2f6a5174af327b5fa067afc9793",
+    "word_binding_fit.py": "2afcd0424010f1a2f616d6c76366d06a321579a56cf13ffd1c015385087efee8",
+    "word_scope_fit.py": "a516fffdbda748103b0af8ae33a94468fb9eea986edf7277b40ed7d42fec4c0f",
+    "word_scope_cases.py": "5d335a574ee3bea986608a8e4f1b4bd60760ef654a1c30c0d3e6f3d11b540f3d"
+  }
+}

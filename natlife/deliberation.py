@@ -309,6 +309,10 @@ def describe(before, after, text, day, out):
             summary = "你为什么提出请求，还没有足够依据。"
         if op["kind"] == "math":
             checks.append("这次只核对之前的请求，没有重新计算。")
+    if out.get("style") == "word_use":
+        from .word_use_session import describe
+
+        summary = describe(op,checks)
     if out.get("style") == "imitation":
         from .imitation_session import describe
 
