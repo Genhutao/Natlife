@@ -12,7 +12,7 @@ from datetime import date
 import torch
 
 from .dialogue_state import MAX_NAME
-from .joint_turn import PEER, PERSONAL
+from .joint_turn import CHOICES, OUTCOMES, PEER, PERSONAL
 from .occasion_dialogue import Recall
 
 # The available channel is text only. A capability must have a known
@@ -30,6 +30,9 @@ ABILITIES = {
     "lasting": ("no", "why_memory"),
     "aware": ("unsure", "why_aware"),
     "tender": ("unsure", "why_feel"),
+    "obliged": ("optional", "why_choice"),
+    "discretion": ("yes", "why_choice"),
+    "physical": ("no", "why_physical"),
 }
 DOMAINS = {
     "speak": "talk",
@@ -47,6 +50,12 @@ DOMAINS = {
     "aware": "persona",
     "tender": "persona",
     "love_concept": "affection",
+    "obliged": "persona",
+    "discretion": "persona",
+    "physical": "senses",
+    "prior_request": "request",
+    "prior_done": "request",
+    "inverse_request": "request",
 }
 
 
@@ -233,7 +242,14 @@ def brief(c, day, rows, voice, variant):
 
 def communicate(c, sense, day, variant, now):
     act = sense.act
-    if not sense.valid or act not in (*PERSONAL, *PEER, "summary", "binary", "justify"):
+    if act in OUTCOMES and sense.valid and sense.score >= 0.965:
+        from .choice_record import speech_record
+
+        report = speech_record(c, act, day, variant, now)
+        if report:
+            report.report()["confidence"] = round(sense.score, 6)
+        return report
+    if not sense.valid or act not in (*PERSONAL, *CHOICES, *PEER, "summary", "binary", "justify"):
         return
     if sense.score < 0.965:
         return
@@ -287,12 +303,29 @@ def communicate(c, sense, day, variant, now):
                 return
     if not line:
         return
+    discussed = 0
+    if anchor in ("obliged", "discretion"):
+        from .action_follow import recent
+
+        # A question about choosing need not name the object again. Link
+        # only the most recent, still-present proposal under discussion.
+        trail = recent(c.live_flow, day, c.turn, now)
+        item = next((a for a in reversed(trail) if a.kind != "initiative"), None)
+        if (
+            item
+            and item.role == role
+            and item.kind in ("math", "copy")
+            and max(item.updated, item.turn, item.completed) == c.turn
+        ):
+            discussed = item.turn
+            refs.extend([item.turn, c.turn])
     op = dict(
         event="conversation",
         intent=act,
         angle=angle,
         anchor=anchor,
         origin=origin,
+        discussed=discussed,
         topics=topics,
         confidence=round(sense.score, 6),
         bound=bool(entity is not None),

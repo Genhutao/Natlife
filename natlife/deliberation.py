@@ -235,7 +235,21 @@ def describe(before, after, text, day, out):
             )
         elif op["intent"] in ("binary", "justify"):
             summary = f"这句沿用第{op['origin']}轮的问题，核对的是同一项能力。"
-        elif op["intent"] in ("hear", "vision", "talk_mode"):
+        elif op["intent"] == "inverse_request":
+            summary = "核对的是谁向谁提出了任务。"
+            checks.append(f"第{op['origin']}轮的题目来自你，本轮没有重新计算。")
+        elif op["intent"] in ("prior_request", "prior_done"):
+            summary = (
+                "核对的是当时的要求。"
+                if op["intent"] == "prior_request"
+                else "核对的是当时实际采取的行动。"
+            )
+            checks.append(f"来源是第{op['origin']}轮的任务记录，本轮没有重新计算。")
+        elif op["intent"] in ("obliged", "discretion"):
+            summary = "这句话在问我能否自己选择。没有把它当成执行任务的要求。"
+            if op.get("discussed"):
+                checks.append(f"沿用了第{op['discussed']}轮的任务，执行状态没有改变。")
+        elif op["intent"] in ("hear", "vision", "talk_mode", "physical"):
             summary = "本页只接收和发送文字，没有现场音频和画面。"
         elif op["intent"] == "join":
             summary = "你想聊一会儿。"

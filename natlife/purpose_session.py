@@ -69,9 +69,27 @@ def observe(prior, c, op, now, style):
     if style == "request":
         if op["action"] == "cancel":
             return tuple(i for i in prior if i.kind != "math")
-        if not op["recognized"] or not op["committed"]:
+        if not op["recognized"]:
             return prior
         record = c.request_record
+        if not op["committed"]:
+            # Discussing a prior task can keep it in focus, but cannot make
+            # it younger, add testimony or act as evidence of completion.
+            if record and op.get("prior") and not op.get("executed"):
+                codes = tuple(symbols(record.program.display()))
+                return tuple(
+                    replace(a, updated=t)
+                    if (
+                        a.kind == "math"
+                        and a.role == record.role
+                        and a.turn == record.turn
+                        and a.operand == codes
+                        and not a.completed
+                    )
+                    else a
+                    for a in prior
+                )
+            return prior
         if not record or record.turn != t:
             return prior
         codes = tuple(symbols(record.program.display()))

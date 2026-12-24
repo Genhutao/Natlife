@@ -25,11 +25,11 @@ def data(seed):
     return (*old, (add, extra))
 
 
-def pack(pairs):
+def pack(pairs, schema=SCHEMA):
     xx = encode([s for (s, p), v in pairs])
     ph = F.one_hot(torch.tensor([PHASES.index(p) for (s, p), v in pairs]), len(PHASES)).float()
     y = torch.tensor(
-        [[h.index(a) for h, a in zip(SCHEMA, (*v, room(v[0])), strict=True)] for k, v in pairs]
+        [[h.index(a) for h, a in zip(schema, (*v, room(v[0])), strict=True)] for k, v in pairs]
     )
     return xx, ph, y
 
@@ -56,7 +56,7 @@ def evaluate(net, val):
     )
 
 
-def prepare(streams):
+def prepare(streams, schema=SCHEMA):
     sets = []
     counts = Counter()
     for rows, test in streams:
@@ -68,11 +68,13 @@ def prepare(streams):
 
         train = part(False)
         counts.update(v[0] for k, v in train)
-        sets.append((*pack(train), pack(part(True))))
+        sets.append((*pack(train, schema), pack(part(True), schema)))
     return sets, counts
 
 
-def learn(net, sets, weights, seed, steps, lr, tag, counts, source, parent, logfreq=700):
+def learn(
+    net, sets, weights, seed, steps, lr, tag, counts, source, parent, logfreq=700, *, teacher=None
+):
     dst = ROOT / "adapters" / (tag + ".pt")
     report = ROOT / "results" / ("train_" + tag + ".json")
     if dst.exists() or report.exists():
@@ -85,7 +87,8 @@ def learn(net, sets, weights, seed, steps, lr, tag, counts, source, parent, logf
     rng = Random(seed)
     print(counts, flush=True)
     for i in range(1, steps + 1):
-        x, u, y, val = rng.choices(sets, weights)[0]
+        stream = rng.choices(sets, weights)[0]
+        x, u, y, val = stream
         span = min(2000, len(x))
         lo = rng.randrange(len(x) - span + 1) if rng.random() > 0.04 else rng.choice((0, len(x) - span))
         ix = lo + torch.randint(span, (96,))
@@ -95,6 +98,25 @@ def learn(net, sets, weights, seed, steps, lr, tag, counts, source, parent, logf
             w * F.cross_entropy(b, c)
             for b, c, w in zip(pred, y[ix].T, (1.6, 1.0, 1.0, 0.53), strict=True)
         )
+        if teacher is not None and stream is not sets[-1]:
+            # Preserve all old classes in their original order. Unseen
+            # classes on a replayed sample should receive zero target mass.
+            with torch.no_grad():
+                ref = teacher(z[:, : int(z.ne(0).sum(1).max())], u[ix])
+            temperature = 2.6
+            soft = 0
+            for a, b, w in zip(pred, ref, (1.6, 1.0, 1.0, 0.53), strict=True):
+                width = a.size(1) - b.size(1)
+                if width < 0:
+                    raise ValueError("former classes missing")
+                targets = F.pad((b / temperature).softmax(-1), (0, width))
+                soft = (
+                    soft
+                    + w
+                    * F.kl_div((a / temperature).log_softmax(-1), targets, reduction="batchmean")
+                    * temperature**2
+                )
+            loss = 0.14 * loss + 0.86 * soft
         opt.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0, error_if_nonfinite=True)
@@ -111,7 +133,7 @@ def learn(net, sets, weights, seed, steps, lr, tag, counts, source, parent, logf
             print(info, flush=True)
             net.train()
     with dst.open("xb") as f:
-        torch.save(dict(model=net.state_dict(), schema=(SCHEMA, PHASES)), f)
+        torch.save(dict(model=net.state_dict(), schema=(net.schema, PHASES)), f)
     info = dict(
         seed=seed,
         steps=steps,
@@ -126,6 +148,8 @@ def learn(net, sets, weights, seed, steps, lr, tag, counts, source, parent, logf
         source={f: digest(ROOT / f) for f in source},
         parent=digest(ROOT / "adapters" / (parent + ".pt")),
     )
+    if teacher is not None:
+        info.update(teacher=parent, temperature=temperature, replay_soft=0.86)
     with report.open("x", encoding="utf8") as f:
         f.write(json.dumps(info, indent=2) + "\n")
 

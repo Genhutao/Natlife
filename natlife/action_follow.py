@@ -70,6 +70,18 @@ def observe_action(flow, day, c, out, now):
         from .purpose_session import observe
 
         return observe(prior, c, op, now, style)
+    if (
+        not tick
+        and style == "conversation"
+        and op.get("discussed")
+        and op.get("anchor")
+        in ("obliged", "discretion", "prior_done", "prior_request", "inverse_request")
+    ):
+        # Carry focus, without creating a new request, answer, or motive.
+        return tuple(
+            replace(a, updated=turn) if a.turn == op["discussed"] and a.kind in ("math", "copy") else a
+            for a in prior
+        )
     if c.active_role != "none":
         return prior if tick else ()
     if not out.get("text"):

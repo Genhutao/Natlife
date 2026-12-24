@@ -86,12 +86,12 @@ def tones(r):
     )
 
 
-def run(seed=856775, steps=1100):
+def run(seed=856775, steps=1100, *, name=VERSION, parent=PARENT, extra=None, rate=0.00084, sources=()):
     torch.set_num_threads(2)
     torch.manual_seed(seed)
     r = Random(seed)
-    dst = ROOT / "adapters" / (VERSION + ".pt")
-    report = ROOT / "results" / ("train_" + VERSION + ".json")
+    dst = ROOT / "adapters" / (name + ".pt")
+    report = ROOT / "results" / ("train_" + name + ".json")
     if dst.exists() or report.exists():
         raise FileExistsError(dst)
     rows = dict(sample(r) for _ in range(21000))
@@ -106,6 +106,8 @@ def run(seed=856775, steps=1100):
         rows[s] = "unrelated" if act == "other" else "plain"
     for _ in range(2900):
         rows.update(tones(r))
+    if extra:
+        rows.update(extra(r))
     data = [(s, k) for s, k in rows.items() if 0 < len(s) <= LIMIT]
     r.shuffle(data)
     test = data[:1536]
@@ -114,8 +116,8 @@ def run(seed=856775, steps=1100):
     y = torch.tensor([ACTS.index(k) for s, k in train])
     v = encode([s for s, k in test])
     target = torch.tensor([ACTS.index(k) for s, k in test])
-    m = Attitude.load(PARENT).train()
-    opt = torch.optim.AdamW(m.parameters(), lr=0.00084)
+    m = Attitude.load(parent).train()
+    opt = torch.optim.AdamW(m.parameters(), lr=rate)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps, eta_min=0.00012)
     stats = []
     for i in range(1, steps + 1):
@@ -128,7 +130,7 @@ def run(seed=856775, steps=1100):
         torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0)
         opt.step()
         schedule.step()
-        if i % 275 == 0:
+        if i % 275 == 0 or i == steps:
             with torch.no_grad():
                 m.eval()
                 pred = torch.cat([m(g) for g in v.split(256)]).argmax(-1)
@@ -148,7 +150,9 @@ def run(seed=856775, steps=1100):
                 params=sum(p.numel() for p in m.parameters()),
                 sha256=digest(dst),
                 source=digest(Path(__file__)),
-                parent=digest(ROOT / "adapters" / (PARENT + ".pt")),
+                parent=digest(ROOT / "adapters" / (parent + ".pt")),
+                rate=rate,
+                sources={n: digest(ROOT / n) for n in sources},
             ),
             indent=2,
         )

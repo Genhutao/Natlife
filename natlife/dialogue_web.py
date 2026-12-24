@@ -155,7 +155,14 @@ def create_app(
     practical_v2=False,
     occasions=False,
     interaction=False,
+    choices=False,
 ):
+    if choices and not (quantities and autonomy):
+        raise ValueError("choices requires autonomous tasks")
+    stance_model = "n1_response_position" if choices else "n1_response_attitude_tone"
+    purpose_model = "n1_joint_direction" if choices else "n1_joint_identity"
+    joint_model = "n1_joint_voice_direction" if choices else "n1_joint_voice"
+    expression_model = "n1_expression_consistent" if choices else "n1_expression_ellipsis"
     if interaction and not (quantities and autonomy):
         raise ValueError("interaction learning requires autonomous tasks")
     if autonomy and not (attention and proactive and reverie):
@@ -272,7 +279,12 @@ def create_app(
                 if autonomy:
                     from .request_session import Tasks
 
-                    app.state.network.tasks = Tasks.load(app.state.network.quantities.machine)
+                    app.state.network.tasks = Tasks.load(
+                        app.state.network.quantities.machine,
+                        reader=expression_model,
+                        attitude=stance_model,
+                        followup="n1_response_clarify" if choices else None,
+                    )
                     if interaction:
                         from .interaction_session import Feedback
 
@@ -406,9 +418,9 @@ def create_app(
             from .joint_voice import JointVoice
             from .purpose_voice import Voice as PurposeVoice
 
-            app.state.network.purpose = JointTurn.load("n1_joint_identity")
+            app.state.network.purpose = JointTurn.load(purpose_model)
             app.state.network.gist = Gist.load()
-            app.state.network.joint_voice = JointVoice.load()
+            app.state.network.joint_voice = JointVoice.load(joint_model)
             app.state.network.purpose_voice = PurposeVoice.load()
             app.state.network.invitation = Contact.load("n1_contact_transfer_roles")
             app.state.network.continuity = Continuity.load()
@@ -522,9 +534,9 @@ def create_app(
             invitation="n1_contact_transfer_roles",
             action_cue="n1_action_direction",
             action_voice="n1_action_voice",
-            purpose="n1_joint_identity",
+            purpose=purpose_model,
             gist="n1_gist",
-            joint_voice="n1_joint_voice",
+            joint_voice=joint_model,
             purpose_voice="n1_purpose_voice",
             continuity="n1_social_return",
             invite_voice="n1_invite_contact",
@@ -568,8 +580,9 @@ def create_app(
         components["quantities"] = quantities
         if autonomy:
             components.update(
-                expression="n1_expression_ellipsis",
-                response_attitude="n1_response_attitude_tone",
+                expression=expression_model,
+                response_attitude=stance_model,
+                **({"followup_attitude": "n1_response_clarify"} if choices else {}),
                 willingness="n1_willingness_carry",
                 request_voice="n1_request_voice",
             )
@@ -1217,6 +1230,7 @@ if __name__ == "__main__":
     parser.add_argument("--practical-v2", action="store_true")
     parser.add_argument("--occasions", action="store_true")
     parser.add_argument("--interaction", action="store_true")
+    parser.add_argument("--choices", action="store_true")
     parser.add_argument("--outcomes")
     parser.add_argument("--frames")
     parser.add_argument("--resumption")
@@ -1298,6 +1312,7 @@ if __name__ == "__main__":
             practical_v2=args.practical_v2,
             occasions=args.occasions,
             interaction=args.interaction,
+            choices=args.choices,
             resumption=args.resumption,
             quantities=args.quantities,
             motives=args.motives,

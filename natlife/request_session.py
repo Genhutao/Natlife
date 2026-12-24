@@ -28,6 +28,7 @@ class Record:
     decision: str
     form: str
     action_turn: int
+    instruction: str = "plain"
 
 
 @dataclass(frozen=True)
@@ -43,7 +44,8 @@ class Proposal:
 
 
 class Tasks:
-    def __init__(self, reader, attitude, policy, voice, machine):
+    def __init__(self, reader, attitude, policy, voice, machine, followup=None):
+        self.followup = followup
         self.reader = reader
         self.attitude = attitude
         self.policy = policy
@@ -51,13 +53,21 @@ class Tasks:
         self.machine = machine
 
     @classmethod
-    def load(cls, machine):
+    def load(
+        cls,
+        machine,
+        *,
+        reader="n1_expression_ellipsis",
+        attitude="n1_response_attitude_tone",
+        followup=None,
+    ):
         return cls(
-            Reader.load("n1_expression_ellipsis"),
-            Attitude.load("n1_response_attitude_tone"),
+            Reader.load(reader),
+            Attitude.load(attitude),
             Willingness.load("n1_willingness_carry"),
             Words.load(),
             machine,
+            Attitude.load(followup) if followup else None,
         )
 
     def propose(self, c, text, day, variant, *, ablate="", now=None, dialogue=None):
@@ -85,17 +95,43 @@ class Tasks:
             prev = None
         sem = self.reader.interpret([text])[0]
         attitude, confidence = self.attitude.read(text)
+        # While referring to an earlier proposal, let a second learned
+        # view corroborate an uncertain reading. No new intent may be
+        # introduced by this view, especially an execution command.
+        if self.followup is not None and prev and sem.act == "other" and 0.65 <= confidence < 0.87:
+            alt, strength = self.followup.read(text)
+            if alt == attitude and strength >= 0.99:
+                confidence = strength
         if confidence < 0.87:
             attitude = "plain"
         silent = attitude == "silent" and confidence >= 0.96 and sem.act in ("compute", "carry", "wait")
-        fresh = silent or (sem.act in ("compute", "carry") and sem.confidence >= 0.63)
+        # A valid, aligned proposal may be deliberately deferred. Decode
+        # the slots so that it can be discussed without producing a value.
+        withheld = (
+            self.followup is not None
+            and sem.act == "wait"
+            and sem.aligned >= 0.95
+            and attitude in ("describe", "no_result")
+            and confidence >= 0.98
+        )
+        fresh = silent or withheld or (sem.act in ("compute", "carry") and sem.confidence >= 0.63)
         current = sem.act == "value" and sem.confidence > 0.97
         # A reply about the reason for asking is not authorization to
         # perform a pending task. Arbitrate before any call to execute.
+        if dialogue and dialogue.report().get("anchor") in (
+            "obliged",
+            "discretion",
+            "physical",
+            "prior_request",
+            "prior_done",
+            "inverse_request",
+        ):
+            return None
         if dialogue is not None and not fresh:
             turn_report = dialogue.report()
             if turn_report.get("intent") in (
                 "tell",
+                "recall",
                 "state",
                 "replace",
                 "deny",
@@ -114,6 +150,7 @@ class Tasks:
             ):
                 return None
         active_discussion = False
+        last = None
         if prev and c.live_flow and not ablate:
             from .action_follow import recent
 
@@ -134,6 +171,27 @@ class Tasks:
             and prev.result is None
             and (turn - prev.action_turn <= 3 or active_discussion)
         )
+        # A bare request for justification points to an adjacent decision,
+        # never to an arbitrary earlier problem or an intervening initiative.
+        if (
+            retry
+            and last
+            and last.kind == "math"
+            and last.role == role
+            and last.turn == prev.turn == c.turn
+            and not getattr(c.live_flow, "sends", 0)
+            and not fresh
+            and sem.act == "other"
+            and attitude in ("plain", "unrelated")
+            and not dialogue
+            and getattr(getattr(c, "system", None), "purpose", None)
+            and prev.decision in ("tease", "decline", "offer", "ack", "describe")
+        ):
+            from .purpose_session import phase
+
+            sense = c.system.purpose.read(text, phase(last, c.turn))
+            if sense.valid and sense.act == "justify" and sense.score >= 0.965:
+                attitude, confidence = "reason", sense.score
         # A request to finish an already verified task can reuse its value.
         # Do not spend an extra execution, revive an expired proposal or
         # interpret a general change in tone as a numerical request.
@@ -152,16 +210,25 @@ class Tasks:
             confidence >= 0.96
             and (attitude == "recall" or (turn - prev.action_turn <= 2 and attitude == "interpret"))
         )
-        follow = retry and attitude in ("retry", "urgent", "serious", "cancel", "reason", "no_result")
+        follow = retry and attitude in (
+            "retry",
+            "urgent",
+            "serious",
+            "cancel",
+            "reason",
+            "no_result",
+            "offer",
+        )
         social = (
             attitude in ("play", "serious", "permission")
             and confidence > 0.97
             and sem.act == "other"
             and sem.confidence > 0.94
-            and role != "none"
+            and (role != "none" or (prev and attitude == "permission"))
         )
         if not (fresh or recall or follow or current or social) or (
             not silent
+            and not withheld
             and sem.act
             in (
                 "quote",
@@ -283,6 +350,8 @@ class Tasks:
         ):
             # A decision to solve is invalid without a request to do so.
             return None
+        if withheld and (fail or program is None or decision == "answer"):
+            return None
         if role != "none":
             origin = c._origin("actor")
             if origin:
@@ -324,7 +393,9 @@ class Tasks:
         if decision == "cancel" or (fresh and not program):
             record = None
         elif program and (fresh or (executed and value is not None)):
-            record = Record(day, turn, role, now, program, refs[-10:], value, decision, form, turn)
+            record = Record(
+                day, turn, role, now, program, refs[-10:], value, decision, form, turn, attitude
+            )
         op = dict(
             event="request",
             action=decision,

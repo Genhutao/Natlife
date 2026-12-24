@@ -101,11 +101,13 @@ SPECIAL = {
 }
 
 
-def course():
+def course(acts=ACTS, extra=None):
     base = dict(DEMO)
+    if extra:
+        base.update(extra)
     base.update({"topic_" + k: w for k, w in zip(TOPICS, TERMS, strict=True)})
-    if set(base) != set(ACTS):
-        raise ValueError(set(ACTS) ^ set(base))
+    if set(base) != set(acts):
+        raise ValueError(set(acts) ^ set(base))
     for actor, utterances in [("none", base), *SPECIAL.items()]:
         for key, s in utterances.items():
             lines = s.split("|")
@@ -113,18 +115,18 @@ def course():
                 raise ValueError(key)
             for v in range(VARIANTS):
                 for n in range(1, MAX_NAME + 1) if "#" in s else (0,):
-                    yield ACTS.index(key), ROLES.index(actor), v, n, lines[v % len(lines)]
+                    yield acts.index(key), ROLES.index(actor), v, n, lines[v % len(lines)]
 
 
-def run(seed=73981, steps=3650):
-    dst = ROOT / "adapters" / (NAME + ".pt")
-    report = ROOT / "results" / ("train_" + NAME + ".json")
+def run(seed=73981, steps=3650, *, name=NAME, acts=ACTS, extra=None, sources=()):
+    dst = ROOT / "adapters" / (name + ".pt")
+    report = ROOT / "results" / ("train_" + name + ".json")
     if dst.exists() or report.exists():
         raise FileExistsError(dst)
     torch.set_num_threads(2)
     torch.manual_seed(seed)
     r = Random(seed)
-    rows = list(course())
+    rows = list(course(acts, extra))
     alphabet = [0, 0, EOS] + sorted({x for *_, s in rows for x in symbols(s.replace("#", ""))})
     indices = {k: i for i, k in enumerate(alphabet)}
     labels = torch.tensor([row[:4] for row in rows])
@@ -140,10 +142,10 @@ def run(seed=73981, steps=3650):
     y = torch.nn.utils.rnn.pad_sequence(seq, batch_first=True)
     groups = {}
     for k, (i, j, v, n, s) in enumerate(rows):
-        groups.setdefault((ACTS[i], ROLES[j]), []).append(k)
+        groups.setdefault((acts[i], ROLES[j]), []).append(k)
     print(len(rows), len(alphabet), y.shape, flush=True)
     width = 168
-    net = JointVoice(alphabet, width, styles=ACTS)
+    net = JointVoice(alphabet, width, styles=acts)
     net.voiced = tuple(groups)
     gr = list(groups.values())
     opt = torch.optim.AdamW(net.parameters(), lr=0.0039, foreach=False)
@@ -154,7 +156,7 @@ def run(seed=73981, steps=3650):
         ix = [r.choice(r.choice(gr)) if r.random() < 0.74 else r.randrange(len(rows)) for _ in range(38)]
         a, b, k, n = labels[ix].unbind(1)
         ctx = net.condition(
-            F.one_hot(a, len(ACTS)).float(),
+            F.one_hot(a, len(acts)).float(),
             F.one_hot(b, len(ROLES)).float(),
             F.one_hot(torch.zeros_like(a), len(MOODS)).float(),
             F.one_hot(k, VARIANTS).float(),
@@ -180,7 +182,7 @@ def run(seed=73981, steps=3650):
         entity = torch.zeros(1, MAX_NAME, dtype=torch.long)
         if n:
             entity[0, :n] = torch.tensor(list(symbols(test[:n])))
-        value = net.say(ACTS[i], v, ROLES[j], entity)
+        value = net.say(acts[i], v, ROLES[j], entity)
         if value == s.replace("#", test[:n]):
             exact += 1
         else:
@@ -190,7 +192,7 @@ def run(seed=73981, steps=3650):
     with dst.open("xb") as f:
         torch.save(
             dict(
-                schema=(ACTS, ROLES, VARIANTS, MAX_NAME),
+                schema=(acts, ROLES, VARIANTS, MAX_NAME),
                 alphabet=alphabet,
                 width=width,
                 model=net.state_dict(),
@@ -208,7 +210,13 @@ def run(seed=73981, steps=3650):
         learning=stats,
         sources={
             p: digest(ROOT / p)
-            for p in (Path(__file__).name, "dialogue_voice.py", "joint_voice.py", "joint_turn.py")
+            for p in (
+                Path(__file__).name,
+                "dialogue_voice.py",
+                "joint_voice.py",
+                "joint_turn.py",
+                *sources,
+            )
         },
         sha256=digest(dst),
     )

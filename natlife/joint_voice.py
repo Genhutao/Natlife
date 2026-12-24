@@ -64,13 +64,41 @@ ACTS = (
 )
 
 
+CHOICE_ACTS = ACTS + ("obliged", "discretion", "physical", "why_choice", "why_physical", "optional")
+
+
+OUTCOME_ACTS = CHOICE_ACTS + (
+    "request_meaning",
+    "request_hold",
+    "request_optional",
+    "request_offer",
+    "request_positive",
+    "choice_done",
+    "choice_hold",
+    "choice_play",
+    "choice_declined",
+    "choice_offer",
+    "choice_failed",
+)
+DIRECTION_ACTS = OUTCOME_ACTS + ("request_inverse",)
+
+
 class JointVoice(DialogueVoice):
+    def __init__(self, alphabet, width=144, *, styles=ACTS):
+        super().__init__(alphabet, width, styles=styles)
+        self.acts = styles
+
     @classmethod
     def load(cls, name=NAME):
         ck = restore(name)
-        if ck["schema"] != (ACTS, ROLES, VARIANTS, MAX_NAME):
+        if ck["schema"] not in (
+            (ACTS, ROLES, VARIANTS, MAX_NAME),
+            (CHOICE_ACTS, ROLES, VARIANTS, MAX_NAME),
+            (OUTCOME_ACTS, ROLES, VARIANTS, MAX_NAME),
+            (DIRECTION_ACTS, ROLES, VARIANTS, MAX_NAME),
+        ):
             raise ValueError("changed communication inventory")
-        net = cls(ck["alphabet"], ck["width"], styles=ACTS)
+        net = cls(ck["alphabet"], ck["width"], styles=ck["schema"][0])
         net.load_state_dict(ck["model"])
         net.voiced = ck["voiced"]
         return net.eval()
@@ -85,7 +113,7 @@ class JointVoice(DialogueVoice):
         if entity is None:
             entity = torch.zeros((1, MAX_NAME), dtype=torch.long)
         line, done = self.generate(
-            one(ACTS.index(angle), len(ACTS)),
+            one(self.acts.index(angle), len(self.acts)),
             one(ROLES.index(role), len(ROLES)),
             one(0, len(MOODS)),
             one(variant % VARIANTS, VARIANTS),
