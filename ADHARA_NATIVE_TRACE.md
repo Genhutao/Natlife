@@ -89,3 +89,25 @@ python -B -m natlife.native_trace_probe --tag v3 --cold
 python -B -m natlife.native_trace_probe --tag v3
 python -B -m pytest -q -p no:cacheprovider tests/test_native_trace.py tests/test_native_clause.py
 ```
+
+## 写入前要判断这件事发生了吗
+
+[v4 训练](natlife/results/native_trace_fit_v4.json)延续 v3 的原生通路，加入假设、转述、否定与实际动作的对照，位置里也允许较长的修饰。评测先写入事件，再切断输入，单独给查询，按词表生成的原文打分。[完整输出](natlife/results/native_trace_probe_v4.json)沿用前一轮开发集，包含反复看过的题，不能据此声称对独立新域的准确率。
+
+| 指标 | v3 | v4 |
+| --- | ---: | ---: |
+| 熟悉问法，两个不同历史都正确 | 36/36 | 36/36 |
+| 新表达，两边都正确 | 21/36 | 17/36 |
+| 口语，两边都正确 | 10/36 | 16/36 |
+| 不应当作为事实却触发写入 | 12/54 | 2/54 |
+| 更正后叠加 16 个干扰，两个历史都正确 | 8/8 | 7/8 |
+| 重启进程后正确 | 8/8 | 7/8 |
+
+对“收音机”的失败在干扰前已经存在。写入取到完整对象，查询只取到“音机”，未能正确激活。删掉历史或提高历史窗口都不能解决这个问题。v4 保留为实验权重，未替换网页记忆。
+
+```powershell
+python -B -m natlife.native_discourse_fit --tag v4
+python -B -m natlife.native_trace_probe --tag v4 --cold
+python -B -m natlife.native_trace_probe --tag v4
+python -B -m pytest -q -p no:cacheprovider tests/test_native_discourse.py
+```
