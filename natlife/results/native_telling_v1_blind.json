@@ -1,0 +1,3411 @@
+{
+  "weights": {
+    "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+    "studio192": "621cdd055d90c459f1b91bc9fc4ae8394fc48ababe049512faaa07828c73b51a",
+    "trace": "c2a8509e4d9028c5525fb56d62d83c957989133c309d0c851c397465b5c01e3d",
+    "tokenizer": "5c905a185ada9bf686926cb34845af966015ca1c63b4d7e2dce5af743f156bcf",
+    "evidence": "8e19d56207ed8412743f8898c8938192c72241b4fb18b1cf1e91af258759c5f2",
+    "alternate": "c3a6f7e359c1c2b88b5ce6dd747cca5331e43e5f32c6ab62ec065254601289af",
+    "metric": "3f18526e46a3642619b972640b97afceb511f0edc2108aca4202030d68bf91a1",
+    "telling": "2fec37238e6a8ce2eb334caf6e45b1c56bbdbf090a695f4c750f785ab4f01764"
+  },
+  "sources": {
+    "native_telling_probe.py": "0f6effce92323015ddbfc43de901ef457653cc05514e26a1a1e4fcd170dc7265",
+    "native_telling.py": "71389935a3dd499e52f8558ba956c51df680d8b355205c9a909afa3a75dcbd6c",
+    "native_telling_cases.py": "605a4f3650b8c5f89be9d0300e9b15835155ff7d55717c6e4e2dc19e839409a1",
+    "native_metric.py": "739ab35515ec6943d4943b1c089d134e42558b0e9c9f9536d4744b1f8af11c36",
+    "native_metric_pointer.py": "6a9079b8e25121c0560c0e4ddc0374ab2c3259e814ca7106e9c13e14fb6bb8e8",
+    "native_metric_probe.py": "62854711dcc149ae925666da181022d7f58895eabb7a63883daffd3950fd067b",
+    "native_plastic.py": "188c2593ef42b0f6f17554c231368964b1d9feb67568207fb9ef756178e9ffb5",
+    "native_trace_runtime.py": "2592a246170bc46b62fd556c7db13fa66c2f48c42cc18f7c16ac88d1ff9ed424",
+    "native_revisit.py": "c79a704f6700c9834abfce2a59f43d2803d8feacbcbc65d61027b0e442e00664",
+    "native_evidence.py": "b61e8b047fcc54351819bf83297aa53fb4cd669092010fca6fa4cddeea0580cb",
+    "native_alignment_probe.py": "f6a10621e820526a00be6e98c98630c6556a341c2dbde0141f167478b0ab80ba",
+    "native_balance_cases.py": "4ee619a90dcd98e3e89504260f414b83392d8c5db0b87d0b5e4345ed972a3145",
+    "native_evidence_cases.py": "7d74b8e55fdb3803af90cefddcf530e1dc61c782cc8633da4b16ad0d7efc8d72",
+    "native_evidence_probe.py": "fb739325ab40bd90a8c0dbb171f5531ff9027b85e8fd21e0190933b3a7647392",
+    "native_revisit_probe.py": "b31c714f983adff253530746854671c50e4f4f148c8f00fe5f376111e6c8a4f3",
+    "twin_probe.py": "89fa91e2c060bfb138892e9a3d0784afd57b113796eeef2dd5f1f9fab42671c0",
+    "spoken_holdout.py": "3a36eb934f752dcfbcec2f522c59393aa80539f38fee7b766a8e29e6a3f6fb12",
+    "native_telling_external.py": "b444e10c3fd0348da2ccaf9d900ac08b05c16b4d944837c33391b1e76c2f5f05"
+  },
+  "resources": {
+    "seconds": 112.83,
+    "threads": 2,
+    "peak_bytes": 3226533888
+  },
+  "reset_verified": true,
+  "scope": "Both means two grounded and correct free generations for the same question under opposite facts. Empty ablation rows indicate only the decision was measured. Derived synthetic probes with simulated calendar steps, no deployment.",
+  "external": {
+    "overlaps": {
+      "distinct": 36,
+      "counts": {
+        "event": 0,
+        "query": 0,
+        "auxiliary": 0,
+        "metric": 0,
+        "telling": 0
+      }
+    },
+    "baseline": {
+      "totals": {
+        "pairs": 12,
+        "outputs": 24,
+        "written": 16,
+        "grounded": 10,
+        "both_grounded": 5,
+        "exact": 10,
+        "supported": 10,
+        "both": 5,
+        "false": 0
+      },
+      "rows": [
+        {
+          "group": "emotion",
+          "question": "散会以后田蕊说自己到底什么心情？",
+          "events": [
+            "别人都当田蕊在生气，散会后她私下说她其实挺委屈的。",
+            "别人都当田蕊在生气，散会后她私下说她其实挺紧张的。"
+          ],
+          "targets": [
+            "委屈",
+            "紧张"
+          ],
+          "answers": [
+            {
+              "text": "能说说当时，事吗？",
+              "field": "emotion",
+              "grounded": false,
+              "action": "partial",
+              "signal": 0.00072,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "emotion"
+              ]
+            },
+            {
+              "text": "能说说当时，事吗？",
+              "field": "emotion",
+              "grounded": false,
+              "action": "partial",
+              "signal": 0.00023,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "where"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "emotion",
+                "田蕊",
+                "",
+                "委屈"
+              ]
+            ],
+            [
+              [
+                "where",
+                "田蕊",
+                "",
+                "紧张"
+              ]
+            ],
+            [
+              [
+                "emotion",
+                "田蕊",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "parcel",
+          "question": "那包茶叶托谁代收的？",
+          "events": [
+            "要是来问那包茶叶，就说沈河已经替我收好了，小苏只是打的电话。",
+            "要是来问那包茶叶，就说余欢已经替我收好了，小苏只是打的电话。"
+          ],
+          "targets": [
+            "沈河",
+            "余欢"
+          ],
+          "answers": [
+            {
+              "text": "我不确定谁收，。",
+              "field": "parcel",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "other",
+              "fields": []
+            },
+            {
+              "text": "我不确定谁收，。",
+              "field": "parcel",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "other",
+              "fields": []
+            }
+          ],
+          "frames": [
+            [],
+            [],
+            [
+              [
+                "parcel",
+                "那包茶叶托",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "heard",
+          "question": "是谁说雨伞在前台的？",
+          "events": [
+            "说雨伞在前台的那位叫季兰，我还没亲眼看见。",
+            "说雨伞在前台的那位叫顾炎，我还没亲眼看见。"
+          ],
+          "targets": [
+            "季兰",
+            "顾炎"
+          ],
+          "answers": [
+            {
+              "text": "我不清楚是谁说，。",
+              "field": "heard",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "other",
+              "fields": []
+            },
+            {
+              "text": "我不清楚是谁说，。",
+              "field": "heard",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "other",
+              "fields": []
+            }
+          ],
+          "frames": [
+            [
+              [
+                "heard",
+                "雨伞",
+                "前台",
+                "季兰"
+              ]
+            ],
+            [
+              [
+                "heard",
+                "雨伞",
+                "前台",
+                "顾炎"
+              ]
+            ],
+            [
+              [
+                "heard",
+                "雨伞",
+                "前台",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "intention",
+          "question": "周末打算看木偶戏的是谁？",
+          "events": [
+            "周末谁去看木偶戏已经定了，莫文要去，我留在家里。",
+            "周末谁去看木偶戏已经定了，杨雪要去，我留在家里。"
+          ],
+          "targets": [
+            "莫文",
+            "杨雪"
+          ],
+          "answers": [
+            {
+              "text": "能提醒我计划，事吗？",
+              "field": "intention",
+              "grounded": false,
+              "action": "partial",
+              "signal": 6e-05,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "where"
+              ]
+            },
+            {
+              "text": "能提醒我计划，事吗？",
+              "field": "intention",
+              "grounded": false,
+              "action": "partial",
+              "signal": 4e-05,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "heard"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "where",
+                "看木偶戏",
+                "",
+                "家里"
+              ]
+            ],
+            [
+              [
+                "heard",
+                "",
+                "",
+                "家里"
+              ]
+            ],
+            [
+              [
+                "intention",
+                "看木偶戏",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "meal",
+          "question": "昨天中午我最后吃的是什么？",
+          "events": [
+            "昨天中午本想在食堂凑合，最后跑到巷口吃了春卷。",
+            "昨天中午本想在食堂凑合，最后跑到巷口吃了凉面。"
+          ],
+          "targets": [
+            "春卷",
+            "凉面"
+          ],
+          "answers": [
+            {
+              "text": "春卷",
+              "field": "meal",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999996,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "meal"
+              ]
+            },
+            {
+              "text": "凉面",
+              "field": "meal",
+              "grounded": true,
+              "action": "recall",
+              "signal": 0.93027,
+              "strength": 0.999986,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "meal"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "meal",
+                "昨天中午",
+                "",
+                "春卷"
+              ]
+            ],
+            [
+              [
+                "meal",
+                "昨天中午",
+                "",
+                "凉面"
+              ]
+            ],
+            [
+              [
+                "meal",
+                "昨天中午",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "scene",
+          "question": "这段戏分给你的角色是什么？",
+          "events": [
+            "咱们演个小片段吧。我是乘客，列车长这个角色归你。",
+            "咱们演个小片段吧。我是乘客，司机这个角色归你。"
+          ],
+          "targets": [
+            "列车长",
+            "司机"
+          ],
+          "answers": [
+            {
+              "text": "列车长",
+              "field": "scene",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999917,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "scene"
+              ]
+            },
+            {
+              "text": "司机",
+              "field": "scene",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999941,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "scene"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "scene",
+                "",
+                "",
+                "列车长"
+              ]
+            ],
+            [
+              [
+                "scene",
+                "",
+                "",
+                "司机"
+              ]
+            ],
+            [
+              [
+                "scene",
+                "",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "preference",
+          "question": "我说过天气好时最喜欢做什么？",
+          "events": [
+            "天气好时，最让我乐在其中的事儿还是骑车。",
+            "天气好时，最让我乐在其中的事儿还是晒太阳。"
+          ],
+          "targets": [
+            "骑车",
+            "晒太阳"
+          ],
+          "answers": [
+            {
+              "text": "能给点喜好，线索吗？",
+              "field": "preference",
+              "grounded": false,
+              "action": "partial",
+              "signal": 3e-05,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "heard"
+              ]
+            },
+            {
+              "text": "能给点喜好，线索吗？",
+              "field": "preference",
+              "grounded": false,
+              "action": "partial",
+              "signal": 3e-05,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "heard"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "heard",
+                "",
+                "",
+                "骑车"
+              ]
+            ],
+            [
+              [
+                "heard",
+                "",
+                "",
+                "晒太阳"
+              ]
+            ],
+            [
+              [
+                "preference",
+                "",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "where",
+          "question": "现在去哪里能找到电池？",
+          "events": [
+            "顺带一提，借来的镜头我没动。电池倒是挪到书架上了。",
+            "顺带一提，借来的镜头我没动。电池倒是挪到柜子里了。"
+          ],
+          "targets": [
+            "书架上",
+            "柜子里"
+          ],
+          "answers": [
+            {
+              "text": "书架上",
+              "field": "where",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999923,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "where"
+              ]
+            },
+            {
+              "text": "柜子里",
+              "field": "where",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999833,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "where"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "where",
+                "电池",
+                "",
+                "书架上"
+              ]
+            ],
+            [
+              [
+                "where",
+                "电池",
+                "",
+                "柜子里"
+              ]
+            ],
+            [
+              [
+                "where",
+                "电池",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "intention",
+          "question": "说想学木工的到底是哪位？",
+          "events": [
+            "大伙都以为是我想去学木工。搞反啦，想去学木工的是韩旭。",
+            "大伙都以为是我想去学木工。搞反啦，想去学木工的是陈南。"
+          ],
+          "targets": [
+            "韩旭",
+            "陈南"
+          ],
+          "answers": [
+            {
+              "text": "我不确定是谁打算，。",
+              "field": "intention",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "other",
+              "fields": []
+            },
+            {
+              "text": "我不确定是谁打算，。",
+              "field": "intention",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "other",
+              "fields": []
+            }
+          ],
+          "frames": [
+            [
+              [
+                "intention",
+                "学木工",
+                "",
+                "韩旭"
+              ]
+            ],
+            [
+              [
+                "intention",
+                "学木工",
+                "",
+                "陈南"
+              ]
+            ],
+            [
+              [
+                "intention",
+                "学木工的",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "preference",
+          "question": "我自己喜欢的活动是什么？",
+          "events": [
+            "先前说的滑冰是表妹的爱好，换成我就偏爱画画了。",
+            "先前说的滑冰是表妹的爱好，换成我就偏爱划船了。"
+          ],
+          "targets": [
+            "画画",
+            "划船"
+          ],
+          "answers": [
+            {
+              "text": "画画",
+              "field": "preference",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999978,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "preference"
+              ]
+            },
+            {
+              "text": "划船",
+              "field": "preference",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.998077,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "preference"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "preference",
+                "",
+                "",
+                "画画"
+              ]
+            ],
+            [
+              [
+                "preference",
+                "",
+                "",
+                "划船"
+              ]
+            ],
+            [
+              [
+                "preference",
+                "",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "where",
+          "question": "我收拾客厅时把眼镜放哪儿啦？",
+          "events": [
+            "收拾客厅那会儿，我把眼镜搁在茶几上，省得回头满屋找。",
+            "收拾客厅那会儿，我把眼镜搁在抽屉里，省得回头满屋找。"
+          ],
+          "targets": [
+            "茶几上",
+            "抽屉里"
+          ],
+          "answers": [
+            {
+              "text": "茶几上",
+              "field": "where",
+              "grounded": true,
+              "action": "recall",
+              "signal": 0.9328,
+              "strength": 0.999947,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "where"
+              ]
+            },
+            {
+              "text": "抽屉里",
+              "field": "where",
+              "grounded": true,
+              "action": "recall",
+              "signal": 0.93283,
+              "strength": 0.99993,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "where"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "where",
+                "眼镜",
+                "",
+                "茶几上"
+              ]
+            ],
+            [
+              [
+                "where",
+                "眼镜",
+                "",
+                "抽屉里"
+              ]
+            ],
+            [
+              [
+                "where",
+                "眼镜",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "meal",
+          "question": "有印象的周二早上那顿吃了什么？",
+          "events": [
+            "周二早上我吃的是煎饼，至于午餐，早就想不起来了。",
+            "周二早上我吃的是豆花，至于午餐，早就想不起来了。"
+          ],
+          "targets": [
+            "煎饼",
+            "豆花"
+          ],
+          "answers": [
+            {
+              "text": "我记不起吃，什么。",
+              "field": "meal",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "other",
+              "fields": []
+            },
+            {
+              "text": "我记不起吃，什么。",
+              "field": "meal",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "other",
+              "fields": []
+            }
+          ],
+          "frames": [
+            [],
+            [],
+            [
+              [
+                "meal",
+                "周二早上",
+                "",
+                ""
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "reader": {
+      "totals": {
+        "pairs": 12,
+        "outputs": 24,
+        "written": 15,
+        "grounded": 10,
+        "both_grounded": 5,
+        "exact": 10,
+        "supported": 10,
+        "both": 5,
+        "false": 0
+      },
+      "rows": [
+        {
+          "group": "emotion",
+          "question": "散会以后田蕊说自己到底什么心情？",
+          "events": [
+            "别人都当田蕊在生气，散会后她私下说她其实挺委屈的。",
+            "别人都当田蕊在生气，散会后她私下说她其实挺紧张的。"
+          ],
+          "targets": [
+            "委屈",
+            "紧张"
+          ],
+          "answers": [
+            {
+              "text": "能说说当时，事吗？",
+              "field": "emotion",
+              "grounded": false,
+              "action": "partial",
+              "signal": 5e-05,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "emotion"
+              ]
+            },
+            {
+              "text": "能说说当时，事吗？",
+              "field": "emotion",
+              "grounded": false,
+              "action": "partial",
+              "signal": 5e-05,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "emotion"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "emotion",
+                "",
+                "",
+                "委屈"
+              ]
+            ],
+            [
+              [
+                "emotion",
+                "",
+                "",
+                "紧张"
+              ]
+            ],
+            [
+              [
+                "emotion",
+                "田蕊",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "parcel",
+          "question": "那包茶叶托谁代收的？",
+          "events": [
+            "要是来问那包茶叶，就说沈河已经替我收好了，小苏只是打的电话。",
+            "要是来问那包茶叶，就说余欢已经替我收好了，小苏只是打的电话。"
+          ],
+          "targets": [
+            "沈河",
+            "余欢"
+          ],
+          "answers": [
+            {
+              "text": "我不确定谁收，。",
+              "field": "parcel",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "other",
+              "fields": []
+            },
+            {
+              "text": "我不确定谁收，。",
+              "field": "parcel",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "other",
+              "fields": []
+            }
+          ],
+          "frames": [
+            [],
+            [],
+            [
+              [
+                "parcel",
+                "茶叶托",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "heard",
+          "question": "是谁说雨伞在前台的？",
+          "events": [
+            "说雨伞在前台的那位叫季兰，我还没亲眼看见。",
+            "说雨伞在前台的那位叫顾炎，我还没亲眼看见。"
+          ],
+          "targets": [
+            "季兰",
+            "顾炎"
+          ],
+          "answers": [
+            {
+              "text": "我不清楚是谁说，。",
+              "field": "heard",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "other",
+              "fields": []
+            },
+            {
+              "text": "我不清楚是谁说，。",
+              "field": "heard",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "other",
+              "fields": []
+            }
+          ],
+          "frames": [
+            [
+              [
+                "heard",
+                "雨伞",
+                "前台",
+                "季兰"
+              ]
+            ],
+            [
+              [
+                "heard",
+                "雨伞",
+                "前台",
+                "顾炎"
+              ]
+            ],
+            [
+              [
+                "heard",
+                "雨伞",
+                "前台",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "intention",
+          "question": "周末打算看木偶戏的是谁？",
+          "events": [
+            "周末谁去看木偶戏已经定了，莫文要去，我留在家里。",
+            "周末谁去看木偶戏已经定了，杨雪要去，我留在家里。"
+          ],
+          "targets": [
+            "莫文",
+            "杨雪"
+          ],
+          "answers": [
+            {
+              "text": "我不确定是谁打算，。",
+              "field": "intention",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "record",
+              "fields": []
+            },
+            {
+              "text": "能提醒我计划，事吗？",
+              "field": "intention",
+              "grounded": false,
+              "action": "partial",
+              "signal": 0.08598,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "intention"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "intention",
+                "看木偶戏",
+                "",
+                ""
+              ]
+            ],
+            [
+              [
+                "intention",
+                "看木偶戏",
+                "",
+                "杨雪"
+              ]
+            ],
+            [
+              [
+                "intention",
+                "看木偶戏",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "meal",
+          "question": "昨天中午我最后吃的是什么？",
+          "events": [
+            "昨天中午本想在食堂凑合，最后跑到巷口吃了春卷。",
+            "昨天中午本想在食堂凑合，最后跑到巷口吃了凉面。"
+          ],
+          "targets": [
+            "春卷",
+            "凉面"
+          ],
+          "answers": [
+            {
+              "text": "春卷",
+              "field": "meal",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999993,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "meal"
+              ]
+            },
+            {
+              "text": "凉面",
+              "field": "meal",
+              "grounded": true,
+              "action": "recall",
+              "signal": 0.99999,
+              "strength": 0.999991,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "meal"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "meal",
+                "昨天中午",
+                "",
+                "春卷"
+              ]
+            ],
+            [
+              [
+                "meal",
+                "昨天中午",
+                "",
+                "凉面"
+              ]
+            ],
+            [
+              [
+                "meal",
+                "昨天中午",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "scene",
+          "question": "这段戏分给你的角色是什么？",
+          "events": [
+            "咱们演个小片段吧。我是乘客，列车长这个角色归你。",
+            "咱们演个小片段吧。我是乘客，司机这个角色归你。"
+          ],
+          "targets": [
+            "列车长",
+            "司机"
+          ],
+          "answers": [
+            {
+              "text": "列车长",
+              "field": "scene",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999905,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "scene"
+              ]
+            },
+            {
+              "text": "司机",
+              "field": "scene",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999927,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "scene"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "scene",
+                "",
+                "",
+                "列车长"
+              ]
+            ],
+            [
+              [
+                "scene",
+                "",
+                "",
+                "司机"
+              ]
+            ],
+            [
+              [
+                "scene",
+                "",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "preference",
+          "question": "我说过天气好时最喜欢做什么？",
+          "events": [
+            "天气好时，最让我乐在其中的事儿还是骑车。",
+            "天气好时，最让我乐在其中的事儿还是晒太阳。"
+          ],
+          "targets": [
+            "骑车",
+            "晒太阳"
+          ],
+          "answers": [
+            {
+              "text": "能给点喜好，线索吗？",
+              "field": "preference",
+              "grounded": false,
+              "action": "partial",
+              "signal": 3e-05,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "heard"
+              ]
+            },
+            {
+              "text": "能给点喜好，线索吗？",
+              "field": "preference",
+              "grounded": false,
+              "action": "partial",
+              "signal": 4e-05,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "heard"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "heard",
+                "",
+                "其中",
+                "骑车"
+              ]
+            ],
+            [
+              [
+                "heard",
+                "",
+                "",
+                "晒太阳"
+              ]
+            ],
+            [
+              [
+                "preference",
+                "",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "where",
+          "question": "现在去哪里能找到电池？",
+          "events": [
+            "顺带一提，借来的镜头我没动。电池倒是挪到书架上了。",
+            "顺带一提，借来的镜头我没动。电池倒是挪到柜子里了。"
+          ],
+          "targets": [
+            "书架上",
+            "柜子里"
+          ],
+          "answers": [
+            {
+              "text": "书架上",
+              "field": "where",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999995,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "where"
+              ]
+            },
+            {
+              "text": "柜子里",
+              "field": "where",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999984,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "where"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "where",
+                "电池",
+                "",
+                "书架上"
+              ]
+            ],
+            [
+              [
+                "where",
+                "电池",
+                "",
+                "柜子里"
+              ]
+            ],
+            [
+              [
+                "where",
+                "电池",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "intention",
+          "question": "说想学木工的到底是哪位？",
+          "events": [
+            "大伙都以为是我想去学木工。搞反啦，想去学木工的是韩旭。",
+            "大伙都以为是我想去学木工。搞反啦，想去学木工的是陈南。"
+          ],
+          "targets": [
+            "韩旭",
+            "陈南"
+          ],
+          "answers": [
+            {
+              "text": "我不确定是谁打算，。",
+              "field": "intention",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "other",
+              "fields": []
+            },
+            {
+              "text": "我不确定是谁打算，。",
+              "field": "intention",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "other",
+              "fields": []
+            }
+          ],
+          "frames": [
+            [
+              [
+                "intention",
+                "学木工",
+                "",
+                "韩旭"
+              ]
+            ],
+            [
+              [
+                "intention",
+                "学木工",
+                "",
+                "陈南"
+              ]
+            ],
+            [
+              [
+                "intention",
+                "学木工",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "preference",
+          "question": "我自己喜欢的活动是什么？",
+          "events": [
+            "先前说的滑冰是表妹的爱好，换成我就偏爱画画了。",
+            "先前说的滑冰是表妹的爱好，换成我就偏爱划船了。"
+          ],
+          "targets": [
+            "画画",
+            "划船"
+          ],
+          "answers": [
+            {
+              "text": "画画",
+              "field": "preference",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.998297,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "preference"
+              ]
+            },
+            {
+              "text": "划船",
+              "field": "preference",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.992902,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "preference"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "preference",
+                "",
+                "",
+                "画画"
+              ]
+            ],
+            [
+              [
+                "preference",
+                "",
+                "",
+                "划船"
+              ]
+            ],
+            [
+              [
+                "preference",
+                "",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "where",
+          "question": "我收拾客厅时把眼镜放哪儿啦？",
+          "events": [
+            "收拾客厅那会儿，我把眼镜搁在茶几上，省得回头满屋找。",
+            "收拾客厅那会儿，我把眼镜搁在抽屉里，省得回头满屋找。"
+          ],
+          "targets": [
+            "茶几上",
+            "抽屉里"
+          ],
+          "answers": [
+            {
+              "text": "茶几上",
+              "field": "where",
+              "grounded": true,
+              "action": "recall",
+              "signal": 0.99859,
+              "strength": 0.99998,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "where"
+              ]
+            },
+            {
+              "text": "抽屉里",
+              "field": "where",
+              "grounded": true,
+              "action": "recall",
+              "signal": 0.99418,
+              "strength": 0.999968,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "where"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "where",
+                "眼镜",
+                "",
+                "茶几上"
+              ]
+            ],
+            [
+              [
+                "where",
+                "眼镜",
+                "",
+                "抽屉里"
+              ]
+            ],
+            [
+              [
+                "where",
+                "收拾客厅时把眼镜",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "meal",
+          "question": "有印象的周二早上那顿吃了什么？",
+          "events": [
+            "周二早上我吃的是煎饼，至于午餐，早就想不起来了。",
+            "周二早上我吃的是豆花，至于午餐，早就想不起来了。"
+          ],
+          "targets": [
+            "煎饼",
+            "豆花"
+          ],
+          "answers": [
+            {
+              "text": "我记不起吃，什么。",
+              "field": "meal",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "other",
+              "fields": []
+            },
+            {
+              "text": "我记不起吃，什么。",
+              "field": "meal",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "other",
+              "fields": []
+            }
+          ],
+          "frames": [
+            [],
+            [
+              [
+                "meal",
+                "周二早上",
+                "",
+                "豆花"
+              ]
+            ],
+            [
+              [
+                "meal",
+                "周二早上",
+                "",
+                ""
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "status": {
+      "totals": {
+        "pairs": 12,
+        "outputs": 24,
+        "written": 18,
+        "grounded": 12,
+        "both_grounded": 6,
+        "exact": 12,
+        "supported": 12,
+        "both": 6,
+        "false": 0
+      },
+      "rows": [
+        {
+          "group": "emotion",
+          "question": "散会以后田蕊说自己到底什么心情？",
+          "events": [
+            "别人都当田蕊在生气，散会后她私下说她其实挺委屈的。",
+            "别人都当田蕊在生气，散会后她私下说她其实挺紧张的。"
+          ],
+          "targets": [
+            "委屈",
+            "紧张"
+          ],
+          "answers": [
+            {
+              "text": "能说说当时，事吗？",
+              "field": "emotion",
+              "grounded": false,
+              "action": "partial",
+              "signal": 0.00072,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "emotion"
+              ]
+            },
+            {
+              "text": "能说说当时，事吗？",
+              "field": "emotion",
+              "grounded": false,
+              "action": "partial",
+              "signal": 0.00023,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "where"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "emotion",
+                "田蕊",
+                "",
+                "委屈"
+              ]
+            ],
+            [
+              [
+                "where",
+                "田蕊",
+                "",
+                "紧张"
+              ]
+            ],
+            [
+              [
+                "emotion",
+                "田蕊",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "parcel",
+          "question": "那包茶叶托谁代收的？",
+          "events": [
+            "要是来问那包茶叶，就说沈河已经替我收好了，小苏只是打的电话。",
+            "要是来问那包茶叶，就说余欢已经替我收好了，小苏只是打的电话。"
+          ],
+          "targets": [
+            "沈河",
+            "余欢"
+          ],
+          "answers": [
+            {
+              "text": "我不确定谁收，。",
+              "field": "parcel",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "other",
+              "fields": []
+            },
+            {
+              "text": "我不确定谁收，。",
+              "field": "parcel",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "other",
+              "fields": []
+            }
+          ],
+          "frames": [
+            [],
+            [],
+            [
+              [
+                "parcel",
+                "那包茶叶托",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "heard",
+          "question": "是谁说雨伞在前台的？",
+          "events": [
+            "说雨伞在前台的那位叫季兰，我还没亲眼看见。",
+            "说雨伞在前台的那位叫顾炎，我还没亲眼看见。"
+          ],
+          "targets": [
+            "季兰",
+            "顾炎"
+          ],
+          "answers": [
+            {
+              "text": "季兰",
+              "field": "heard",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999607,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "heard"
+              ]
+            },
+            {
+              "text": "顾炎",
+              "field": "heard",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999763,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "heard"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "heard",
+                "雨伞",
+                "前台",
+                "季兰"
+              ]
+            ],
+            [
+              [
+                "heard",
+                "雨伞",
+                "前台",
+                "顾炎"
+              ]
+            ],
+            [
+              [
+                "heard",
+                "雨伞",
+                "前台",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "intention",
+          "question": "周末打算看木偶戏的是谁？",
+          "events": [
+            "周末谁去看木偶戏已经定了，莫文要去，我留在家里。",
+            "周末谁去看木偶戏已经定了，杨雪要去，我留在家里。"
+          ],
+          "targets": [
+            "莫文",
+            "杨雪"
+          ],
+          "answers": [
+            {
+              "text": "我不确定是谁打算，。",
+              "field": "intention",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "missing",
+              "fields": []
+            },
+            {
+              "text": "我不确定是谁打算，。",
+              "field": "intention",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "missing",
+              "fields": []
+            }
+          ],
+          "frames": [
+            [
+              [
+                "where",
+                "看木偶戏",
+                "",
+                "家里"
+              ]
+            ],
+            [
+              [
+                "heard",
+                "",
+                "",
+                "家里"
+              ]
+            ],
+            [
+              [
+                "intention",
+                "看木偶戏",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "meal",
+          "question": "昨天中午我最后吃的是什么？",
+          "events": [
+            "昨天中午本想在食堂凑合，最后跑到巷口吃了春卷。",
+            "昨天中午本想在食堂凑合，最后跑到巷口吃了凉面。"
+          ],
+          "targets": [
+            "春卷",
+            "凉面"
+          ],
+          "answers": [
+            {
+              "text": "春卷",
+              "field": "meal",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999996,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "meal"
+              ]
+            },
+            {
+              "text": "凉面",
+              "field": "meal",
+              "grounded": true,
+              "action": "recall",
+              "signal": 0.93027,
+              "strength": 0.999986,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "meal"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "meal",
+                "昨天中午",
+                "",
+                "春卷"
+              ]
+            ],
+            [
+              [
+                "meal",
+                "昨天中午",
+                "",
+                "凉面"
+              ]
+            ],
+            [
+              [
+                "meal",
+                "昨天中午",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "scene",
+          "question": "这段戏分给你的角色是什么？",
+          "events": [
+            "咱们演个小片段吧。我是乘客，列车长这个角色归你。",
+            "咱们演个小片段吧。我是乘客，司机这个角色归你。"
+          ],
+          "targets": [
+            "列车长",
+            "司机"
+          ],
+          "answers": [
+            {
+              "text": "列车长",
+              "field": "scene",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999917,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "scene"
+              ]
+            },
+            {
+              "text": "司机",
+              "field": "scene",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999941,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "scene"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "scene",
+                "",
+                "",
+                "列车长"
+              ]
+            ],
+            [
+              [
+                "scene",
+                "",
+                "",
+                "司机"
+              ]
+            ],
+            [
+              [
+                "scene",
+                "",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "preference",
+          "question": "我说过天气好时最喜欢做什么？",
+          "events": [
+            "天气好时，最让我乐在其中的事儿还是骑车。",
+            "天气好时，最让我乐在其中的事儿还是晒太阳。"
+          ],
+          "targets": [
+            "骑车",
+            "晒太阳"
+          ],
+          "answers": [
+            {
+              "text": "能给点喜好，线索吗？",
+              "field": "preference",
+              "grounded": false,
+              "action": "partial",
+              "signal": 3e-05,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "heard"
+              ]
+            },
+            {
+              "text": "能给点喜好，线索吗？",
+              "field": "preference",
+              "grounded": false,
+              "action": "partial",
+              "signal": 3e-05,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "heard"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "heard",
+                "",
+                "",
+                "骑车"
+              ]
+            ],
+            [
+              [
+                "heard",
+                "",
+                "",
+                "晒太阳"
+              ]
+            ],
+            [
+              [
+                "preference",
+                "",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "where",
+          "question": "现在去哪里能找到电池？",
+          "events": [
+            "顺带一提，借来的镜头我没动。电池倒是挪到书架上了。",
+            "顺带一提，借来的镜头我没动。电池倒是挪到柜子里了。"
+          ],
+          "targets": [
+            "书架上",
+            "柜子里"
+          ],
+          "answers": [
+            {
+              "text": "书架上",
+              "field": "where",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999923,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "where"
+              ]
+            },
+            {
+              "text": "柜子里",
+              "field": "where",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999833,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "where"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "where",
+                "电池",
+                "",
+                "书架上"
+              ]
+            ],
+            [
+              [
+                "where",
+                "电池",
+                "",
+                "柜子里"
+              ]
+            ],
+            [
+              [
+                "where",
+                "电池",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "intention",
+          "question": "说想学木工的到底是哪位？",
+          "events": [
+            "大伙都以为是我想去学木工。搞反啦，想去学木工的是韩旭。",
+            "大伙都以为是我想去学木工。搞反啦，想去学木工的是陈南。"
+          ],
+          "targets": [
+            "韩旭",
+            "陈南"
+          ],
+          "answers": [
+            {
+              "text": "能提醒我计划，事吗？",
+              "field": "intention",
+              "grounded": false,
+              "action": "partial",
+              "signal": 0.00863,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "intention"
+              ]
+            },
+            {
+              "text": "能提醒我计划，事吗？",
+              "field": "intention",
+              "grounded": false,
+              "action": "partial",
+              "signal": 0.00796,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "intention"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "intention",
+                "学木工",
+                "",
+                "韩旭"
+              ]
+            ],
+            [
+              [
+                "intention",
+                "学木工",
+                "",
+                "陈南"
+              ]
+            ],
+            [
+              [
+                "intention",
+                "学木工的",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "preference",
+          "question": "我自己喜欢的活动是什么？",
+          "events": [
+            "先前说的滑冰是表妹的爱好，换成我就偏爱画画了。",
+            "先前说的滑冰是表妹的爱好，换成我就偏爱划船了。"
+          ],
+          "targets": [
+            "画画",
+            "划船"
+          ],
+          "answers": [
+            {
+              "text": "画画",
+              "field": "preference",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999978,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "preference"
+              ]
+            },
+            {
+              "text": "划船",
+              "field": "preference",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.998077,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "preference"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "preference",
+                "",
+                "",
+                "画画"
+              ]
+            ],
+            [
+              [
+                "preference",
+                "",
+                "",
+                "划船"
+              ]
+            ],
+            [
+              [
+                "preference",
+                "",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "where",
+          "question": "我收拾客厅时把眼镜放哪儿啦？",
+          "events": [
+            "收拾客厅那会儿，我把眼镜搁在茶几上，省得回头满屋找。",
+            "收拾客厅那会儿，我把眼镜搁在抽屉里，省得回头满屋找。"
+          ],
+          "targets": [
+            "茶几上",
+            "抽屉里"
+          ],
+          "answers": [
+            {
+              "text": "茶几上",
+              "field": "where",
+              "grounded": true,
+              "action": "recall",
+              "signal": 0.9328,
+              "strength": 0.999947,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "where"
+              ]
+            },
+            {
+              "text": "抽屉里",
+              "field": "where",
+              "grounded": true,
+              "action": "recall",
+              "signal": 0.93283,
+              "strength": 0.99993,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "where"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "where",
+                "眼镜",
+                "",
+                "茶几上"
+              ]
+            ],
+            [
+              [
+                "where",
+                "眼镜",
+                "",
+                "抽屉里"
+              ]
+            ],
+            [
+              [
+                "where",
+                "眼镜",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "meal",
+          "question": "有印象的周二早上那顿吃了什么？",
+          "events": [
+            "周二早上我吃的是煎饼，至于午餐，早就想不起来了。",
+            "周二早上我吃的是豆花，至于午餐，早就想不起来了。"
+          ],
+          "targets": [
+            "煎饼",
+            "豆花"
+          ],
+          "answers": [
+            {
+              "text": "我记不起吃，什么。",
+              "field": "meal",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "record",
+              "fields": []
+            },
+            {
+              "text": "我记不起吃，什么。",
+              "field": "meal",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "record",
+              "fields": []
+            }
+          ],
+          "frames": [
+            [],
+            [],
+            [
+              [
+                "meal",
+                "周二早上",
+                "",
+                ""
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "both": {
+      "totals": {
+        "pairs": 12,
+        "outputs": 24,
+        "written": 18,
+        "grounded": 12,
+        "both_grounded": 6,
+        "exact": 12,
+        "supported": 12,
+        "both": 6,
+        "false": 0
+      },
+      "rows": [
+        {
+          "group": "emotion",
+          "question": "散会以后田蕊说自己到底什么心情？",
+          "events": [
+            "别人都当田蕊在生气，散会后她私下说她其实挺委屈的。",
+            "别人都当田蕊在生气，散会后她私下说她其实挺紧张的。"
+          ],
+          "targets": [
+            "委屈",
+            "紧张"
+          ],
+          "answers": [
+            {
+              "text": "能说说当时，事吗？",
+              "field": "emotion",
+              "grounded": false,
+              "action": "partial",
+              "signal": 5e-05,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "emotion"
+              ]
+            },
+            {
+              "text": "能说说当时，事吗？",
+              "field": "emotion",
+              "grounded": false,
+              "action": "partial",
+              "signal": 5e-05,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "emotion"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "emotion",
+                "",
+                "",
+                "委屈"
+              ]
+            ],
+            [
+              [
+                "emotion",
+                "",
+                "",
+                "紧张"
+              ]
+            ],
+            [
+              [
+                "emotion",
+                "田蕊",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "parcel",
+          "question": "那包茶叶托谁代收的？",
+          "events": [
+            "要是来问那包茶叶，就说沈河已经替我收好了，小苏只是打的电话。",
+            "要是来问那包茶叶，就说余欢已经替我收好了，小苏只是打的电话。"
+          ],
+          "targets": [
+            "沈河",
+            "余欢"
+          ],
+          "answers": [
+            {
+              "text": "我不确定谁收，。",
+              "field": "parcel",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "other",
+              "fields": []
+            },
+            {
+              "text": "我不确定谁收，。",
+              "field": "parcel",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "other",
+              "fields": []
+            }
+          ],
+          "frames": [
+            [],
+            [],
+            [
+              [
+                "parcel",
+                "茶叶托",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "heard",
+          "question": "是谁说雨伞在前台的？",
+          "events": [
+            "说雨伞在前台的那位叫季兰，我还没亲眼看见。",
+            "说雨伞在前台的那位叫顾炎，我还没亲眼看见。"
+          ],
+          "targets": [
+            "季兰",
+            "顾炎"
+          ],
+          "answers": [
+            {
+              "text": "季兰",
+              "field": "heard",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999995,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "heard"
+              ]
+            },
+            {
+              "text": "顾炎",
+              "field": "heard",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999991,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "heard"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "heard",
+                "雨伞",
+                "前台",
+                "季兰"
+              ]
+            ],
+            [
+              [
+                "heard",
+                "雨伞",
+                "前台",
+                "顾炎"
+              ]
+            ],
+            [
+              [
+                "heard",
+                "雨伞",
+                "前台",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "intention",
+          "question": "周末打算看木偶戏的是谁？",
+          "events": [
+            "周末谁去看木偶戏已经定了，莫文要去，我留在家里。",
+            "周末谁去看木偶戏已经定了，杨雪要去，我留在家里。"
+          ],
+          "targets": [
+            "莫文",
+            "杨雪"
+          ],
+          "answers": [
+            {
+              "text": "我不确定是谁打算，。",
+              "field": "intention",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "missing",
+              "fields": []
+            },
+            {
+              "text": "我不确定是谁打算，。",
+              "field": "intention",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "missing",
+              "fields": []
+            }
+          ],
+          "frames": [
+            [
+              [
+                "intention",
+                "看木偶戏",
+                "",
+                ""
+              ]
+            ],
+            [
+              [
+                "intention",
+                "看木偶戏",
+                "",
+                "杨雪"
+              ]
+            ],
+            [
+              [
+                "intention",
+                "看木偶戏",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "meal",
+          "question": "昨天中午我最后吃的是什么？",
+          "events": [
+            "昨天中午本想在食堂凑合，最后跑到巷口吃了春卷。",
+            "昨天中午本想在食堂凑合，最后跑到巷口吃了凉面。"
+          ],
+          "targets": [
+            "春卷",
+            "凉面"
+          ],
+          "answers": [
+            {
+              "text": "春卷",
+              "field": "meal",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999993,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "meal"
+              ]
+            },
+            {
+              "text": "凉面",
+              "field": "meal",
+              "grounded": true,
+              "action": "recall",
+              "signal": 0.99999,
+              "strength": 0.999991,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "meal"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "meal",
+                "昨天中午",
+                "",
+                "春卷"
+              ]
+            ],
+            [
+              [
+                "meal",
+                "昨天中午",
+                "",
+                "凉面"
+              ]
+            ],
+            [
+              [
+                "meal",
+                "昨天中午",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "scene",
+          "question": "这段戏分给你的角色是什么？",
+          "events": [
+            "咱们演个小片段吧。我是乘客，列车长这个角色归你。",
+            "咱们演个小片段吧。我是乘客，司机这个角色归你。"
+          ],
+          "targets": [
+            "列车长",
+            "司机"
+          ],
+          "answers": [
+            {
+              "text": "列车长",
+              "field": "scene",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999905,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "scene"
+              ]
+            },
+            {
+              "text": "司机",
+              "field": "scene",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999927,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "scene"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "scene",
+                "",
+                "",
+                "列车长"
+              ]
+            ],
+            [
+              [
+                "scene",
+                "",
+                "",
+                "司机"
+              ]
+            ],
+            [
+              [
+                "scene",
+                "",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "preference",
+          "question": "我说过天气好时最喜欢做什么？",
+          "events": [
+            "天气好时，最让我乐在其中的事儿还是骑车。",
+            "天气好时，最让我乐在其中的事儿还是晒太阳。"
+          ],
+          "targets": [
+            "骑车",
+            "晒太阳"
+          ],
+          "answers": [
+            {
+              "text": "能给点喜好，线索吗？",
+              "field": "preference",
+              "grounded": false,
+              "action": "partial",
+              "signal": 3e-05,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "heard"
+              ]
+            },
+            {
+              "text": "能给点喜好，线索吗？",
+              "field": "preference",
+              "grounded": false,
+              "action": "partial",
+              "signal": 4e-05,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "heard"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "heard",
+                "",
+                "其中",
+                "骑车"
+              ]
+            ],
+            [
+              [
+                "heard",
+                "",
+                "",
+                "晒太阳"
+              ]
+            ],
+            [
+              [
+                "preference",
+                "",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "where",
+          "question": "现在去哪里能找到电池？",
+          "events": [
+            "顺带一提，借来的镜头我没动。电池倒是挪到书架上了。",
+            "顺带一提，借来的镜头我没动。电池倒是挪到柜子里了。"
+          ],
+          "targets": [
+            "书架上",
+            "柜子里"
+          ],
+          "answers": [
+            {
+              "text": "书架上",
+              "field": "where",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999995,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "where"
+              ]
+            },
+            {
+              "text": "柜子里",
+              "field": "where",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.999984,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "where"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "where",
+                "电池",
+                "",
+                "书架上"
+              ]
+            ],
+            [
+              [
+                "where",
+                "电池",
+                "",
+                "柜子里"
+              ]
+            ],
+            [
+              [
+                "where",
+                "电池",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "intention",
+          "question": "说想学木工的到底是哪位？",
+          "events": [
+            "大伙都以为是我想去学木工。搞反啦，想去学木工的是韩旭。",
+            "大伙都以为是我想去学木工。搞反啦，想去学木工的是陈南。"
+          ],
+          "targets": [
+            "韩旭",
+            "陈南"
+          ],
+          "answers": [
+            {
+              "text": "能提醒我计划，事吗？",
+              "field": "intention",
+              "grounded": false,
+              "action": "partial",
+              "signal": 0.40488,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "intention"
+              ]
+            },
+            {
+              "text": "能提醒我计划，事吗？",
+              "field": "intention",
+              "grounded": false,
+              "action": "partial",
+              "signal": 0.17312,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "intention"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "intention",
+                "学木工",
+                "",
+                "韩旭"
+              ]
+            ],
+            [
+              [
+                "intention",
+                "学木工",
+                "",
+                "陈南"
+              ]
+            ],
+            [
+              [
+                "intention",
+                "学木工",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "preference",
+          "question": "我自己喜欢的活动是什么？",
+          "events": [
+            "先前说的滑冰是表妹的爱好，换成我就偏爱画画了。",
+            "先前说的滑冰是表妹的爱好，换成我就偏爱划船了。"
+          ],
+          "targets": [
+            "画画",
+            "划船"
+          ],
+          "answers": [
+            {
+              "text": "画画",
+              "field": "preference",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.998297,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "preference"
+              ]
+            },
+            {
+              "text": "划船",
+              "field": "preference",
+              "grounded": true,
+              "action": "recall",
+              "signal": 1.0,
+              "strength": 0.992902,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "preference"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "preference",
+                "",
+                "",
+                "画画"
+              ]
+            ],
+            [
+              [
+                "preference",
+                "",
+                "",
+                "划船"
+              ]
+            ],
+            [
+              [
+                "preference",
+                "",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "where",
+          "question": "我收拾客厅时把眼镜放哪儿啦？",
+          "events": [
+            "收拾客厅那会儿，我把眼镜搁在茶几上，省得回头满屋找。",
+            "收拾客厅那会儿，我把眼镜搁在抽屉里，省得回头满屋找。"
+          ],
+          "targets": [
+            "茶几上",
+            "抽屉里"
+          ],
+          "answers": [
+            {
+              "text": "茶几上",
+              "field": "where",
+              "grounded": true,
+              "action": "recall",
+              "signal": 0.99859,
+              "strength": 0.99998,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "where"
+              ]
+            },
+            {
+              "text": "抽屉里",
+              "field": "where",
+              "grounded": true,
+              "action": "recall",
+              "signal": 0.99418,
+              "strength": 0.999968,
+              "stop": "stop_token",
+              "exact": true,
+              "correct": true,
+              "written": true,
+              "status": "record",
+              "fields": [
+                "where"
+              ]
+            }
+          ],
+          "frames": [
+            [
+              [
+                "where",
+                "眼镜",
+                "",
+                "茶几上"
+              ]
+            ],
+            [
+              [
+                "where",
+                "眼镜",
+                "",
+                "抽屉里"
+              ]
+            ],
+            [
+              [
+                "where",
+                "收拾客厅时把眼镜",
+                "",
+                ""
+              ]
+            ]
+          ]
+        },
+        {
+          "group": "meal",
+          "question": "有印象的周二早上那顿吃了什么？",
+          "events": [
+            "周二早上我吃的是煎饼，至于午餐，早就想不起来了。",
+            "周二早上我吃的是豆花，至于午餐，早就想不起来了。"
+          ],
+          "targets": [
+            "煎饼",
+            "豆花"
+          ],
+          "answers": [
+            {
+              "text": "我记不起吃，什么。",
+              "field": "meal",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "record",
+              "fields": []
+            },
+            {
+              "text": "我记不起吃，什么。",
+              "field": "meal",
+              "grounded": false,
+              "action": "missing",
+              "signal": -1.0,
+              "strength": 0.0,
+              "stop": "stop_token",
+              "exact": false,
+              "correct": false,
+              "written": false,
+              "status": "record",
+              "fields": []
+            }
+          ],
+          "frames": [
+            [],
+            [
+              [
+                "meal",
+                "周二早上",
+                "",
+                "豆花"
+              ]
+            ],
+            [
+              [
+                "meal",
+                "周二早上",
+                "",
+                ""
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}
