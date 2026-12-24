@@ -1,0 +1,556 @@
+{
+  "info": {
+    "architecture": "phase",
+    "parent": "ac971ac76c824bba6a8693d4a00da3ee1fc91306fbdeb41ae2c8d940af5ad5da",
+    "exclusions": "741bb148a31c87801ffc3d44ca720d32ef8a4ece8cd6685c07616efd96e4ad51",
+    "seed": 482824,
+    "steps": 4750,
+    "torch": "2.15.0+cpu",
+    "threads": 2,
+    "model": "c70a557008cfb7fe344eaa5654285e8d4f90a00084e16ee3c0234782dbba537b",
+    "tokenizer": "5c905a185ada9bf686926cb34845af966015ca1c63b4d7e2dce5af743f156bcf",
+    "training_inputs": {
+      "native_trace.py": "05fcc0754148804e1e545c4b85c5743ace1d582c15f5e897624605e44be7a660",
+      "native_trace_fit.py": "56c7f308e0420068a637362b9cdb175d6584573d93699ad3f853ce10988eb42e",
+      "spoken_fit.py": "54762faf3ee1edf18efe6fc9d881e7aebce2014608c87ccdcc0e8916b8948124",
+      "native_binding_lessons.py": "94acfedf959aaa4bd22527589b304196485dd4aee15ff81b82450ffcb518284d",
+      "native_binding_transfer.py": "07bb1b5806ab4bc24d7c34209cf10dc8948dfec9663ed10cbbca99d9f7244c7f",
+      "native_encounter.py": "f392a77e1b607c92f1e33202fd806f4955f36d2d6aa010245b30f8b1626bfbcf",
+      "data/spoken_lessons.json": "5d62c57d66f74b3451f1f5e37ef7fe83dcad71a08da84b0aa0ad69b3f0402932",
+      "native_phase.py": "8965d019f1e60204bb5213ccd00d0adb5cffbca14f149815d1e63c8c7570b784",
+      "native_phase_fit.py": "d0f0c63176813e323bc7e621e95fad53787bbadd52e102d27f592bd89a6f5d88",
+      "native_phase_data.py": "e60f31d7c81250a248499fd3854efbdea301cfcc4f6bbdc4bd42a60667e486b4",
+      "native_clause_data.py": "62a6e9576e0ad210a56b1e87b6025535cbfe37dce50683cd917dc77ee47a3968",
+      "native_clause_fit.py": "83c60d6a8511b90af4e120d3324f29cb0db8fac81023d01ec57f7f865bda8caf"
+    },
+    "blocked": "38b53f46bc9900e964831b350266a7006cc9bbe1b1cda67f3308d6b9007b1b2b",
+    "unique": {
+      "event": 359398,
+      "query": 237171
+    },
+    "parameters": 722611,
+    "active_gradients": 722611,
+    "frame_gain_norm": 5.0798492431640625,
+    "training_metrics": "Labels are all span and role annotations. Memory is an aligned vector at one sampled token including EOS, never a free-generation score."
+  },
+  "sha256": "9decbd6caf6d84c19de3bd6045aeaf7a65309705ea24d87f338e994faad5bb11",
+  "totals": {
+    "exact": 330542,
+    "rows": 332452,
+    "vector": 142549,
+    "pairs": 144422,
+    "frame_grad": 4750,
+    "boundary_loss": 127.02844920200732,
+    "memory_loss": 53.624339865957154,
+    "steps": 4750,
+    "blocked_events": 24
+  },
+  "windows": [
+    {
+      "step": 1,
+      "seconds": 0.17,
+      "exact": 63,
+      "rows": 70,
+      "vector": 25,
+      "pairs": 31,
+      "frame_grad": 1,
+      "boundary_loss": 1.095465,
+      "memory_loss": 0.234288,
+      "steps": 1
+    },
+    {
+      "step": 20,
+      "seconds": 2.27,
+      "exact": 1206,
+      "rows": 1330,
+      "vector": 478,
+      "pairs": 576,
+      "frame_grad": 19,
+      "boundary_loss": 0.956419,
+      "memory_loss": 0.173977,
+      "steps": 19
+    },
+    {
+      "step": 100,
+      "seconds": 11.48,
+      "exact": 5259,
+      "rows": 5600,
+      "vector": 2131,
+      "pairs": 2435,
+      "frame_grad": 80,
+      "boundary_loss": 0.374041,
+      "memory_loss": 0.108105,
+      "steps": 80
+    },
+    {
+      "step": 250,
+      "seconds": 30.14,
+      "exact": 10210,
+      "rows": 10496,
+      "vector": 4281,
+      "pairs": 4550,
+      "frame_grad": 150,
+      "boundary_loss": 0.110018,
+      "memory_loss": 0.0462,
+      "steps": 150
+    },
+    {
+      "step": 500,
+      "seconds": 64.3,
+      "exact": 17270,
+      "rows": 17500,
+      "vector": 7351,
+      "pairs": 7607,
+      "frame_grad": 250,
+      "boundary_loss": 0.043941,
+      "memory_loss": 0.025879,
+      "steps": 250
+    },
+    {
+      "step": 750,
+      "seconds": 98.11,
+      "exact": 17322,
+      "rows": 17494,
+      "vector": 7424,
+      "pairs": 7589,
+      "frame_grad": 250,
+      "boundary_loss": 0.042661,
+      "memory_loss": 0.01751,
+      "steps": 250
+    },
+    {
+      "step": 1000,
+      "seconds": 131.47,
+      "exact": 17407,
+      "rows": 17498,
+      "vector": 7504,
+      "pairs": 7602,
+      "frame_grad": 250,
+      "boundary_loss": 0.017336,
+      "memory_loss": 0.009333,
+      "steps": 250
+    },
+    {
+      "step": 1250,
+      "seconds": 164.45,
+      "exact": 17418,
+      "rows": 17500,
+      "vector": 7518,
+      "pairs": 7617,
+      "frame_grad": 250,
+      "boundary_loss": 0.017559,
+      "memory_loss": 0.010676,
+      "steps": 250
+    },
+    {
+      "step": 1500,
+      "seconds": 197.72,
+      "exact": 17428,
+      "rows": 17496,
+      "vector": 7528,
+      "pairs": 7598,
+      "frame_grad": 250,
+      "boundary_loss": 0.013319,
+      "memory_loss": 0.007237,
+      "steps": 250
+    },
+    {
+      "step": 1750,
+      "seconds": 224.91,
+      "exact": 17419,
+      "rows": 17496,
+      "vector": 7520,
+      "pairs": 7592,
+      "frame_grad": 250,
+      "boundary_loss": 0.016589,
+      "memory_loss": 0.008603,
+      "steps": 250
+    },
+    {
+      "step": 2000,
+      "seconds": 252.11,
+      "exact": 17448,
+      "rows": 17498,
+      "vector": 7551,
+      "pairs": 7606,
+      "frame_grad": 250,
+      "boundary_loss": 0.010386,
+      "memory_loss": 0.006594,
+      "steps": 250
+    },
+    {
+      "step": 2250,
+      "seconds": 279.53,
+      "exact": 17456,
+      "rows": 17494,
+      "vector": 7557,
+      "pairs": 7597,
+      "frame_grad": 250,
+      "boundary_loss": 0.010068,
+      "memory_loss": 0.004829,
+      "steps": 250
+    },
+    {
+      "step": 2500,
+      "seconds": 307.77,
+      "exact": 17447,
+      "rows": 17500,
+      "vector": 7558,
+      "pairs": 7602,
+      "frame_grad": 250,
+      "boundary_loss": 0.010901,
+      "memory_loss": 0.006201,
+      "steps": 250
+    },
+    {
+      "step": 2750,
+      "seconds": 337.77,
+      "exact": 17454,
+      "rows": 17496,
+      "vector": 7564,
+      "pairs": 7607,
+      "frame_grad": 250,
+      "boundary_loss": 0.009426,
+      "memory_loss": 0.005468,
+      "steps": 250
+    },
+    {
+      "step": 3000,
+      "seconds": 365.3,
+      "exact": 17455,
+      "rows": 17498,
+      "vector": 7545,
+      "pairs": 7585,
+      "frame_grad": 250,
+      "boundary_loss": 0.008684,
+      "memory_loss": 0.005579,
+      "steps": 250
+    },
+    {
+      "step": 3250,
+      "seconds": 392.95,
+      "exact": 17457,
+      "rows": 17496,
+      "vector": 7579,
+      "pairs": 7617,
+      "frame_grad": 250,
+      "boundary_loss": 0.009443,
+      "memory_loss": 0.005394,
+      "steps": 250
+    },
+    {
+      "step": 3500,
+      "seconds": 420.94,
+      "exact": 17452,
+      "rows": 17496,
+      "vector": 7552,
+      "pairs": 7601,
+      "frame_grad": 250,
+      "boundary_loss": 0.007506,
+      "memory_loss": 0.005967,
+      "steps": 250
+    },
+    {
+      "step": 3750,
+      "seconds": 448.7,
+      "exact": 17464,
+      "rows": 17496,
+      "vector": 7560,
+      "pairs": 7597,
+      "frame_grad": 250,
+      "boundary_loss": 0.007829,
+      "memory_loss": 0.004588,
+      "steps": 250
+    },
+    {
+      "step": 4000,
+      "seconds": 478.23,
+      "exact": 17466,
+      "rows": 17500,
+      "vector": 7569,
+      "pairs": 7600,
+      "frame_grad": 250,
+      "boundary_loss": 0.007307,
+      "memory_loss": 0.004217,
+      "steps": 250
+    },
+    {
+      "step": 4250,
+      "seconds": 508.39,
+      "exact": 17475,
+      "rows": 17498,
+      "vector": 7579,
+      "pairs": 7599,
+      "frame_grad": 250,
+      "boundary_loss": 0.00444,
+      "memory_loss": 0.00324,
+      "steps": 250
+    },
+    {
+      "step": 4500,
+      "seconds": 535.34,
+      "exact": 17488,
+      "rows": 17500,
+      "vector": 7576,
+      "pairs": 7597,
+      "frame_grad": 250,
+      "boundary_loss": 0.002947,
+      "memory_loss": 0.00322,
+      "steps": 250
+    },
+    {
+      "step": 4750,
+      "seconds": 563.75,
+      "exact": 17478,
+      "rows": 17500,
+      "vector": 7599,
+      "pairs": 7617,
+      "frame_grad": 250,
+      "boundary_loss": 0.004998,
+      "memory_loss": 0.003489,
+      "steps": 250
+    }
+  ],
+  "prior_spectrum": [
+    {
+      "W1": {
+        "first": 3.946652889251709,
+        "energy": 0.19295519590377808,
+        "residual": 8.071377754211426
+      },
+      "W2": {
+        "first": 2.791041135787964,
+        "energy": 0.16090638935565948,
+        "residual": 6.373556137084961
+      }
+    },
+    {
+      "W1": {
+        "first": 2.8870019912719727,
+        "energy": 0.0603109747171402,
+        "residual": 11.395646095275879
+      },
+      "W2": {
+        "first": 2.6341962814331055,
+        "energy": 0.056748341768980026,
+        "residual": 10.739482879638672
+      }
+    },
+    {
+      "W1": {
+        "first": 2.5982730388641357,
+        "energy": 0.08369753509759903,
+        "residual": 8.596980094909668
+      },
+      "W2": {
+        "first": 2.287478446960449,
+        "energy": 0.07015115022659302,
+        "residual": 8.328059196472168
+      }
+    },
+    {
+      "W1": {
+        "first": 2.105168342590332,
+        "energy": 0.11566773056983948,
+        "residual": 5.820852756500244
+      },
+      "W2": {
+        "first": 1.8194282054901123,
+        "energy": 0.10029233992099762,
+        "residual": 5.449413776397705
+      }
+    },
+    {
+      "W1": {
+        "first": 3.486246109008789,
+        "energy": 0.1638437807559967,
+        "residual": 7.875617027282715
+      },
+      "W2": {
+        "first": 2.561577320098877,
+        "energy": 0.10555438697338104,
+        "residual": 7.456655979156494
+      }
+    },
+    {
+      "W1": {
+        "first": 2.1912412643432617,
+        "energy": 0.1285371631383896,
+        "residual": 5.705559730529785
+      },
+      "W2": {
+        "first": 2.2895617485046387,
+        "energy": 0.18691223859786987,
+        "residual": 4.7752909660339355
+      }
+    },
+    {
+      "W1": {
+        "first": 4.157933712005615,
+        "energy": 0.1660994291305542,
+        "residual": 9.316400527954102
+      },
+      "W2": {
+        "first": 2.7680606842041016,
+        "energy": 0.08114668726921082,
+        "residual": 9.314523696899414
+      }
+    },
+    {
+      "W1": {
+        "first": 1.6001155376434326,
+        "energy": 0.06137650087475777,
+        "residual": 6.257401466369629
+      },
+      "W2": {
+        "first": 1.5239379405975342,
+        "energy": 0.07859833538532257,
+        "residual": 5.217747211456299
+      }
+    },
+    {
+      "W1": {
+        "first": 3.2714791297912598,
+        "energy": 0.07960764318704605,
+        "residual": 11.123677253723145
+      },
+      "W2": {
+        "first": 3.1407809257507324,
+        "energy": 0.07621462643146515,
+        "residual": 10.934514045715332
+      }
+    },
+    {
+      "W1": {
+        "first": 3.142308473587036,
+        "energy": 0.07373722642660141,
+        "residual": 11.13702392578125
+      },
+      "W2": {
+        "first": 2.8670239448547363,
+        "energy": 0.06312215328216553,
+        "residual": 11.045319557189941
+      }
+    },
+    {
+      "W1": {
+        "first": 3.3967905044555664,
+        "energy": 0.07973291724920273,
+        "residual": 11.539963722229004
+      },
+      "W2": {
+        "first": 3.320636034011841,
+        "energy": 0.07639584690332413,
+        "residual": 11.545875549316406
+      }
+    },
+    {
+      "W1": {
+        "first": 2.8684372901916504,
+        "energy": 0.05666564777493477,
+        "residual": 11.703498840332031
+      },
+      "W2": {
+        "first": 3.374293327331543,
+        "energy": 0.07795886695384979,
+        "residual": 11.604409217834473
+      }
+    },
+    {
+      "W1": {
+        "first": 2.8426566123962402,
+        "energy": 0.05581783875823021,
+        "residual": 11.691205024719238
+      },
+      "W2": {
+        "first": 2.93276309967041,
+        "energy": 0.059327539056539536,
+        "residual": 11.677749633789062
+      }
+    },
+    {
+      "W1": {
+        "first": 3.146477222442627,
+        "energy": 0.06835107505321503,
+        "residual": 11.616332054138184
+      },
+      "W2": {
+        "first": 2.9018068313598633,
+        "energy": 0.05813395977020264,
+        "residual": 11.679891586303711
+      }
+    },
+    {
+      "W1": {
+        "first": 3.1031272411346436,
+        "energy": 0.06626398116350174,
+        "residual": 11.648250579833984
+      },
+      "W2": {
+        "first": 3.069932699203491,
+        "energy": 0.06483040750026703,
+        "residual": 11.659395217895508
+      }
+    },
+    {
+      "W1": {
+        "first": 3.203556776046753,
+        "energy": 0.07009372115135193,
+        "residual": 11.668315887451172
+      },
+      "W2": {
+        "first": 3.0440046787261963,
+        "energy": 0.06329423189163208,
+        "residual": 11.71010684967041
+      }
+    },
+    {
+      "W1": {
+        "first": 4.089024543762207,
+        "energy": 0.10174662619829178,
+        "residual": 12.149467468261719
+      },
+      "W2": {
+        "first": 3.780259609222412,
+        "energy": 0.09168381989002228,
+        "residual": 11.89848518371582
+      }
+    },
+    {
+      "W1": {
+        "first": 3.417781352996826,
+        "energy": 0.1433783322572708,
+        "residual": 8.354019165039062
+      },
+      "W2": {
+        "first": 3.3237128257751465,
+        "energy": 0.16303040087223053,
+        "residual": 7.530819892883301
+      }
+    },
+    {
+      "W1": {
+        "first": 15.975133895874023,
+        "energy": 0.999854326248169,
+        "residual": 0.19289951026439667
+      },
+      "W2": {
+        "first": 15.986735343933105,
+        "energy": 0.9983493685722351,
+        "residual": 0.6501527428627014
+      }
+    },
+    {
+      "W1": {
+        "first": 16.016422271728516,
+        "energy": 0.9999985694885254,
+        "residual": 1.0043446309282444e-05
+      },
+      "W2": {
+        "first": 15.999818801879883,
+        "energy": 1.000000238418579,
+        "residual": 6.804735221521696e-06
+      }
+    }
+  ]
+}

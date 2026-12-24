@@ -64,3 +64,28 @@ python -B -m natlife.native_trace_probe --tag v2 --cold
 python -B -m natlife.native_trace_probe --tag v2
 python -B -m pytest -q -p no:cacheprovider tests/test_native_trace.py
 ```
+
+## 第三轮的收益与退步
+
+从第二轮继续训练 4,750 步，共 332,452 条输入位置。共享参数仍为 722,611 个。十二类[合成句](natlife/native_clause_data.py)把人名、物体、位置、感受和发言者放在不同语序下。每批重放原有练习，额外做同类线索错配惩罚。训练排除了保留的经历和未见问句，仍将第二轮失败用作选题依据。以下属于开发复测。
+
+| [同一组对话](natlife/results/native_trace_probe_v3.json) | 第二轮 | 第三轮 |
+| --- | ---: | ---: |
+| 熟悉问法两侧都对 | 36/36 | 36/36 |
+| 新表达两侧都对 | 15/36 | 21/36 |
+| 另一组口语两侧都对 | 5/36 | 10/36 |
+| 非事实误写 | 4/54 | 12/54 |
+| 修改位置再写入 16 条干扰，两侧都对 | 8/8 | 8/8 |
+| 此时查询同一个缺失对象，错误激活 | 0/16 | 0/16 |
+| 进程重启后读回 | 8/8 | 8/8 |
+
+例如“我给搁舞厅了”与“我给搁展厅了”，当前能根据经历分别生成“舞厅”“展厅”。但遇到一个句子中两个不同位置的物品时，仍会把第二个分句一起带进回答。部分条件句和引述台词会被误写。不能据此接替聊天页的记忆模块。
+
+从熟悉、新表达各取前六对，完整通路 11/12 对，移除写入、原 W1、关附加读口各 0/12 对。两线程 CPU 当次写入中位数 6.12 毫秒，生成中位数 247 毫秒，生成 P95 为 424 毫秒。八项单测通过。[训练记录](natlife/results/native_trace_fit_v3.json)中的向量恢复采样不等同于以上完整生成。
+
+```powershell
+python -B -m natlife.native_clause_fit --tag v3 --steps 4750
+python -B -m natlife.native_trace_probe --tag v3 --cold
+python -B -m natlife.native_trace_probe --tag v3
+python -B -m pytest -q -p no:cacheprovider tests/test_native_trace.py tests/test_native_clause.py
+```
