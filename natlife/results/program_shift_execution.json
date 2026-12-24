@@ -1,0 +1,2847 @@
+{
+  "scope": "Transfer diagnostic, not the independent hard benchmark. The blind graph pair shares each wording. Prior-author and recombined prompts are development material.",
+  "attempts": 1,
+  "complexity_checked": false,
+  "manifest": {
+    "pyodide": {
+      "pyodide.js": "b4cb23a53aba19c221659b9fb40a2f18281d685691dc06647fb0afd0681baf98",
+      "pyodide.asm.js": "6b4c90de5b7172873f04f21884d0e9d2274e305fe32116558fe3e4fbe3618d51",
+      "pyodide.asm.wasm": "a50dd1843f805a0b7c45b61037ee0d7b26dfe85efe0e18ef95a34ad24e401f5f",
+      "python_stdlib.zip": "16611534726e5d8ac2bd8f926410b2dcb8d6f49aa24913463533b457a2115c16",
+      "pyodide-lock.json": "9c45b916001a750f4102fc287494f3eab215909c7535c626a20db80fd6333e2c",
+      "package.json": "bf221f60c881626236d3501375a97753672a7fa6fed70e469e083f157c8a30d4"
+    },
+    "judge": {
+      "program_general_eval.py": "67cd60a68da46ea54dff7dc05f3b1448a76ed624291d89e6fd07514a23d001ea",
+      "program_general_run.py": "2f2e44601f370469822ff5ef9f6306fca8620afa8ff41e9bd3c3be1e74b66c34",
+      "program_general_worker.py": "a4487b331987b38c16b19d13e66fc03d9aae31c41d63270d243a37dae6414024",
+      "wasm_judge.py": "ac77662425622248edf19c78a14b4491aab7bddf50a93a1fbfe6c3bcf65afcef",
+      "program_binder_run.py": "000bf70442cbda4bf6e250529a9f2a3427c3017bfb29340f5780937e2ff2a08c",
+      "construct_eval.py": "087214b1a1363a45d8c79deabf2577953063a6ec8d7a6439acdcdc5415139b51",
+      "construct_structure.py": "5186c0fe02e3082816eda731e26ff8f1d6b93bbb747a5ee046784b9cb6fe3e7b",
+      "construct_flow.py": "0ccc2a0329d9129cad58efa71c20e1a33c3910e71a2591c13cffef882b122e56",
+      "program_actions_run.py": "ed11160cda469b81a20ebe17847df47a47f4592e2702c9dbbbe645787f1d3a23",
+      "program_actions.py": "badc85f686fb04b2f92461d9be4c9f38cbae96abb654bd42bb6616c8f2934d8e",
+      "program_provenance.py": "b7240c9a91fe2b77335bb77d9c08b6321ded416f01d1fc436469faf959a3ff65",
+      "induction_audit.py": "de32b8b442843ad6871097d4a52e16da24b7a2573ea035e5dad74220711e6ed4",
+      "order_concepts.py": "0670d7fd8eb32014d70eb20753723665836dafe500aa007e656241af6ea2a47d"
+    },
+    "execution": "d919deda3aa4f34d178cf4ea1c5644349c263ea34d29179c9e0eca071c0335c6",
+    "training": "effafe0ba54cb5b84e485b481d3935c3a8932a8a56bd7d8323845a00c952b6e0",
+    "weights": "34020a935285653e2e6d5f767e4ede00063653dd2c134c0ed3cde17510d9cbdf",
+    "baseline": "410e6b82130f6db2f3a5d03c489b9f9fc1b8123337cf6a8012a3e8b30619a014",
+    "labels": "e21140e6b4ccf981d9e818fddf457b6a2d1ad4754fbffb49f303e2d99da84e15",
+    "texts": "533c2128710630c6c75817945f8807e50a9424ebd753f0c647094af6b46de9bb",
+    "partitions": "ecc67dc9ddca6a1f2a6a32be62f60f84eed3150c2d340c5872dc6ed0903d4612",
+    "independent_author": "0d25b00ea01f3d0d699584dd0362161a62ab7a328be16bdfd3c051e93239dfea",
+    "walk_protocol": "3daac537f0d42aeabab63663a054b3f4c48dcd019b4d602d61b962540b7a7f14"
+  },
+  "seal": "a883709cb4c1b26f7c040b0c222ba7af4bc803607bdf1778e02aadb562b09dd0",
+  "submissions": "8b93e49839f161ed2c6004863d0f0c93b03a63850af6b0118f5fac2a9c3735a7",
+  "distinct_jobs": 189,
+  "vectors": "3aa4139d4bac56ea924bbcd5abf19622b00ffae7cc95775d7e22102f1edcea9e",
+  "judgments": {
+    "program_shift_batch_000.json": "0c173577456f32ac911b8101061cb9cbf6efad4b01ed2afab43b4e3eb0bdccd6",
+    "program_shift_batch_016.json": "384c26941cab2ed23b8ef523cf3969db789d454ef9a68720dbe6c18236980065",
+    "program_shift_batch_032.json": "ea6b709f358199ee3dd6d1f432e98be6dbe707dc1145e9caf021819d6de2c28a",
+    "program_shift_batch_048.json": "8353b55de4b61c8487ec5d00caffaf55aee17030310238504026372e2604c4b2",
+    "program_shift_batch_064.json": "40894171fd187cb25fbe33f65059112777b50443d37a9b38155371f21b37f516",
+    "program_shift_batch_080.json": "dd81eec3d3d5ce1dfd4bd60edb10e33110e4be4a2acdc90ec9f180b6b4c31bc6",
+    "program_shift_batch_096.json": "957fb38a10c22784c002fc3b7428056d8071b1bb4638a7be891b4895630cba6e",
+    "program_shift_batch_112.json": "5fc07fefbfb592cb4e93a2c5c075ec316631403b5642fe79efb5e619a690370f",
+    "program_shift_batch_128.json": "e35b23a8136ae5ec8d7cb9dcfc5f0bd47f6b2349259abb38fec6cca64b9c18c8",
+    "program_shift_batch_144.json": "e021fd0b349ea2b3e61ffb2baf5495ad535d75a0ef895a77a08be3ef0a40a05a",
+    "program_shift_batch_160.json": "a7ac83027ec3d29eeed2bdd4506a756f10f715601ea51cb3116d96ec282fbb66",
+    "program_shift_batch_176.json": "dce646db28d562e2355cf747b9ff7250de1c70454b3b18beb223374bfb53e37f"
+  },
+  "groups": {
+    "blind_dag": {
+      "paired": {
+        "items": 32,
+        "screened": 14,
+        "status": {
+          "small_cases_passed": 14,
+          "wrong": 18
+        },
+        "overlap": 0,
+        "matched": 2746,
+        "cases": 3264,
+        "all_fields": 14,
+        "correct_fields_but_failed": 0,
+        "by_axis": {
+          "graph": 32,
+          "maximize": 32,
+          "coupon": 27,
+          "exact": 23,
+          "history": 23
+        },
+        "single_change": {
+          "maximize": {
+            "pairs": 16,
+            "both": 4
+          },
+          "coupon": {
+            "pairs": 16,
+            "both": 4
+          },
+          "exact": {
+            "pairs": 16,
+            "both": 2
+          },
+          "history": {
+            "pairs": 48,
+            "both": 16
+          }
+        },
+        "failures": [
+          {
+            "item": 5,
+            "prediction": [
+              1,
+              0,
+              2,
+              0,
+              0
+            ],
+            "expected": [
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 47
+          },
+          {
+            "item": 7,
+            "prediction": [
+              1,
+              0,
+              1,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              0,
+              1,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 68
+          },
+          {
+            "item": 9,
+            "prediction": [
+              1,
+              0,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              1,
+              0,
+              2,
+              0,
+              1
+            ],
+            "status": "wrong",
+            "passed": 42
+          },
+          {
+            "item": 13,
+            "prediction": [
+              1,
+              0,
+              2,
+              0,
+              1
+            ],
+            "expected": [
+              1,
+              0,
+              2,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 83
+          },
+          {
+            "item": 14,
+            "prediction": [
+              1,
+              0,
+              2,
+              1,
+              0
+            ],
+            "expected": [
+              1,
+              0,
+              2,
+              1,
+              2
+            ],
+            "status": "wrong",
+            "passed": 81
+          },
+          {
+            "item": 15,
+            "prediction": [
+              1,
+              0,
+              2,
+              0,
+              3
+            ],
+            "expected": [
+              1,
+              0,
+              2,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 64
+          },
+          {
+            "item": 16,
+            "prediction": [
+              1,
+              0,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              0,
+              2,
+              1,
+              4
+            ],
+            "status": "wrong",
+            "passed": 98
+          },
+          {
+            "item": 17,
+            "prediction": [
+              1,
+              1,
+              1,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              0,
+              1
+            ],
+            "status": "wrong",
+            "passed": 63
+          },
+          {
+            "item": 18,
+            "prediction": [
+              1,
+              1,
+              1,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              0,
+              2
+            ],
+            "status": "wrong",
+            "passed": 58
+          },
+          {
+            "item": 20,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              0,
+              4
+            ],
+            "status": "wrong",
+            "passed": 94
+          },
+          {
+            "item": 21,
+            "prediction": [
+              1,
+              1,
+              2,
+              1,
+              1
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 80
+          },
+          {
+            "item": 22,
+            "prediction": [
+              1,
+              1,
+              2,
+              1,
+              2
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              1,
+              2
+            ],
+            "status": "wrong",
+            "passed": 76
+          },
+          {
+            "item": 23,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 49
+          },
+          {
+            "item": 24,
+            "prediction": [
+              1,
+              1,
+              1,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              1,
+              4
+            ],
+            "status": "wrong",
+            "passed": 97
+          },
+          {
+            "item": 29,
+            "prediction": [
+              1,
+              1,
+              2,
+              1,
+              4
+            ],
+            "expected": [
+              1,
+              1,
+              2,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 71
+          },
+          {
+            "item": 30,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              1,
+              1,
+              2,
+              1,
+              2
+            ],
+            "status": "wrong",
+            "passed": 72
+          },
+          {
+            "item": 31,
+            "prediction": [
+              1,
+              1,
+              2,
+              1,
+              2
+            ],
+            "expected": [
+              1,
+              1,
+              2,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 78
+          },
+          {
+            "item": 32,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              1,
+              2,
+              1,
+              4
+            ],
+            "status": "wrong",
+            "passed": 97
+          }
+        ]
+      },
+      "paired_with_graph": {
+        "items": 32,
+        "screened": 14,
+        "status": {
+          "small_cases_passed": 14,
+          "wrong": 18
+        },
+        "overlap": 0,
+        "matched": 2746,
+        "cases": 3264,
+        "all_fields": 14,
+        "correct_fields_but_failed": 0,
+        "by_axis": {
+          "graph": 32,
+          "maximize": 32,
+          "coupon": 27,
+          "exact": 23,
+          "history": 23
+        },
+        "single_change": {
+          "maximize": {
+            "pairs": 16,
+            "both": 4
+          },
+          "coupon": {
+            "pairs": 16,
+            "both": 4
+          },
+          "exact": {
+            "pairs": 16,
+            "both": 2
+          },
+          "history": {
+            "pairs": 48,
+            "both": 16
+          }
+        },
+        "failures": [
+          {
+            "item": 5,
+            "prediction": [
+              1,
+              0,
+              2,
+              0,
+              0
+            ],
+            "expected": [
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 47
+          },
+          {
+            "item": 7,
+            "prediction": [
+              1,
+              0,
+              1,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              0,
+              1,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 68
+          },
+          {
+            "item": 9,
+            "prediction": [
+              1,
+              0,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              1,
+              0,
+              2,
+              0,
+              1
+            ],
+            "status": "wrong",
+            "passed": 42
+          },
+          {
+            "item": 13,
+            "prediction": [
+              1,
+              0,
+              2,
+              0,
+              1
+            ],
+            "expected": [
+              1,
+              0,
+              2,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 83
+          },
+          {
+            "item": 14,
+            "prediction": [
+              1,
+              0,
+              2,
+              1,
+              0
+            ],
+            "expected": [
+              1,
+              0,
+              2,
+              1,
+              2
+            ],
+            "status": "wrong",
+            "passed": 81
+          },
+          {
+            "item": 15,
+            "prediction": [
+              1,
+              0,
+              2,
+              0,
+              3
+            ],
+            "expected": [
+              1,
+              0,
+              2,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 64
+          },
+          {
+            "item": 16,
+            "prediction": [
+              1,
+              0,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              0,
+              2,
+              1,
+              4
+            ],
+            "status": "wrong",
+            "passed": 98
+          },
+          {
+            "item": 17,
+            "prediction": [
+              1,
+              1,
+              1,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              0,
+              1
+            ],
+            "status": "wrong",
+            "passed": 63
+          },
+          {
+            "item": 18,
+            "prediction": [
+              1,
+              1,
+              1,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              0,
+              2
+            ],
+            "status": "wrong",
+            "passed": 58
+          },
+          {
+            "item": 20,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              0,
+              4
+            ],
+            "status": "wrong",
+            "passed": 94
+          },
+          {
+            "item": 21,
+            "prediction": [
+              1,
+              1,
+              2,
+              1,
+              1
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 80
+          },
+          {
+            "item": 22,
+            "prediction": [
+              1,
+              1,
+              2,
+              1,
+              2
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              1,
+              2
+            ],
+            "status": "wrong",
+            "passed": 76
+          },
+          {
+            "item": 23,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 49
+          },
+          {
+            "item": 24,
+            "prediction": [
+              1,
+              1,
+              1,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              1,
+              4
+            ],
+            "status": "wrong",
+            "passed": 97
+          },
+          {
+            "item": 29,
+            "prediction": [
+              1,
+              1,
+              2,
+              1,
+              4
+            ],
+            "expected": [
+              1,
+              1,
+              2,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 71
+          },
+          {
+            "item": 30,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              1,
+              1,
+              2,
+              1,
+              2
+            ],
+            "status": "wrong",
+            "passed": 72
+          },
+          {
+            "item": 31,
+            "prediction": [
+              1,
+              1,
+              2,
+              1,
+              2
+            ],
+            "expected": [
+              1,
+              1,
+              2,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 78
+          },
+          {
+            "item": 32,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              1,
+              2,
+              1,
+              4
+            ],
+            "status": "wrong",
+            "passed": 97
+          }
+        ]
+      },
+      "shift": {
+        "items": 32,
+        "screened": 19,
+        "status": {
+          "small_cases_passed": 19,
+          "wrong": 13
+        },
+        "overlap": 0,
+        "matched": 2864,
+        "cases": 3264,
+        "all_fields": 19,
+        "correct_fields_but_failed": 0,
+        "by_axis": {
+          "graph": 32,
+          "maximize": 31,
+          "coupon": 26,
+          "exact": 26,
+          "history": 28
+        },
+        "single_change": {
+          "maximize": {
+            "pairs": 16,
+            "both": 5
+          },
+          "coupon": {
+            "pairs": 16,
+            "both": 6
+          },
+          "exact": {
+            "pairs": 16,
+            "both": 6
+          },
+          "history": {
+            "pairs": 48,
+            "both": 17
+          }
+        },
+        "failures": [
+          {
+            "item": 3,
+            "prediction": [
+              1,
+              0,
+              1,
+              0,
+              2
+            ],
+            "expected": [
+              1,
+              0,
+              1,
+              0,
+              3
+            ],
+            "status": "wrong",
+            "passed": 72
+          },
+          {
+            "item": 5,
+            "prediction": [
+              1,
+              0,
+              2,
+              0,
+              1
+            ],
+            "expected": [
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 72
+          },
+          {
+            "item": 7,
+            "prediction": [
+              1,
+              0,
+              1,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              0,
+              1,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 68
+          },
+          {
+            "item": 10,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              1,
+              0,
+              2,
+              0,
+              2
+            ],
+            "status": "wrong",
+            "passed": 57
+          },
+          {
+            "item": 13,
+            "prediction": [
+              1,
+              0,
+              2,
+              0,
+              1
+            ],
+            "expected": [
+              1,
+              0,
+              2,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 83
+          },
+          {
+            "item": 15,
+            "prediction": [
+              1,
+              0,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              0,
+              2,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 66
+          },
+          {
+            "item": 18,
+            "prediction": [
+              1,
+              1,
+              1,
+              0,
+              1
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              0,
+              2
+            ],
+            "status": "wrong",
+            "passed": 39
+          },
+          {
+            "item": 19,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              3
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              0,
+              3
+            ],
+            "status": "wrong",
+            "passed": 66
+          },
+          {
+            "item": 20,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              0,
+              4
+            ],
+            "status": "wrong",
+            "passed": 94
+          },
+          {
+            "item": 21,
+            "prediction": [
+              1,
+              1,
+              2,
+              1,
+              1
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 80
+          },
+          {
+            "item": 22,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              1,
+              2
+            ],
+            "status": "wrong",
+            "passed": 63
+          },
+          {
+            "item": 24,
+            "prediction": [
+              1,
+              1,
+              2,
+              1,
+              4
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              1,
+              4
+            ],
+            "status": "wrong",
+            "passed": 94
+          },
+          {
+            "item": 30,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              1,
+              1,
+              2,
+              1,
+              2
+            ],
+            "status": "wrong",
+            "passed": 72
+          }
+        ]
+      }
+    },
+    "blind_bounded": {
+      "paired_with_graph": {
+        "items": 32,
+        "screened": 13,
+        "status": {
+          "wrong": 19,
+          "small_cases_passed": 13
+        },
+        "overlap": 0,
+        "matched": 2494,
+        "cases": 3264,
+        "all_fields": 13,
+        "correct_fields_but_failed": 0,
+        "by_axis": {
+          "graph": 32,
+          "maximize": 32,
+          "coupon": 32,
+          "exact": 18,
+          "history": 22
+        },
+        "single_change": {
+          "maximize": {
+            "pairs": 16,
+            "both": 5
+          },
+          "coupon": {
+            "pairs": 16,
+            "both": 5
+          },
+          "exact": {
+            "pairs": 16,
+            "both": 1
+          },
+          "history": {
+            "pairs": 48,
+            "both": 13
+          }
+        },
+        "failures": [
+          {
+            "item": 1,
+            "prediction": [
+              2,
+              0,
+              1,
+              0,
+              4
+            ],
+            "expected": [
+              2,
+              0,
+              1,
+              0,
+              1
+            ],
+            "status": "wrong",
+            "passed": 53
+          },
+          {
+            "item": 5,
+            "prediction": [
+              2,
+              0,
+              1,
+              0,
+              4
+            ],
+            "expected": [
+              2,
+              0,
+              1,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 53
+          },
+          {
+            "item": 6,
+            "prediction": [
+              2,
+              0,
+              1,
+              0,
+              2
+            ],
+            "expected": [
+              2,
+              0,
+              1,
+              1,
+              2
+            ],
+            "status": "wrong",
+            "passed": 76
+          },
+          {
+            "item": 7,
+            "prediction": [
+              2,
+              0,
+              1,
+              0,
+              4
+            ],
+            "expected": [
+              2,
+              0,
+              1,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 50
+          },
+          {
+            "item": 9,
+            "prediction": [
+              2,
+              0,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              2,
+              0,
+              2,
+              0,
+              1
+            ],
+            "status": "wrong",
+            "passed": 21
+          },
+          {
+            "item": 13,
+            "prediction": [
+              2,
+              0,
+              2,
+              0,
+              1
+            ],
+            "expected": [
+              2,
+              0,
+              2,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 65
+          },
+          {
+            "item": 14,
+            "prediction": [
+              2,
+              0,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              2,
+              0,
+              2,
+              1,
+              2
+            ],
+            "status": "wrong",
+            "passed": 78
+          },
+          {
+            "item": 15,
+            "prediction": [
+              2,
+              0,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              2,
+              0,
+              2,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 50
+          },
+          {
+            "item": 16,
+            "prediction": [
+              2,
+              0,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              2,
+              0,
+              2,
+              1,
+              4
+            ],
+            "status": "wrong",
+            "passed": 81
+          },
+          {
+            "item": 17,
+            "prediction": [
+              2,
+              1,
+              1,
+              0,
+              4
+            ],
+            "expected": [
+              2,
+              1,
+              1,
+              0,
+              1
+            ],
+            "status": "wrong",
+            "passed": 50
+          },
+          {
+            "item": 18,
+            "prediction": [
+              2,
+              1,
+              1,
+              0,
+              4
+            ],
+            "expected": [
+              2,
+              1,
+              1,
+              0,
+              2
+            ],
+            "status": "wrong",
+            "passed": 57
+          },
+          {
+            "item": 21,
+            "prediction": [
+              2,
+              1,
+              1,
+              0,
+              1
+            ],
+            "expected": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 64
+          },
+          {
+            "item": 22,
+            "prediction": [
+              2,
+              1,
+              1,
+              0,
+              2
+            ],
+            "expected": [
+              2,
+              1,
+              1,
+              1,
+              2
+            ],
+            "status": "wrong",
+            "passed": 72
+          },
+          {
+            "item": 23,
+            "prediction": [
+              2,
+              1,
+              1,
+              0,
+              2
+            ],
+            "expected": [
+              2,
+              1,
+              1,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 50
+          },
+          {
+            "item": 24,
+            "prediction": [
+              2,
+              1,
+              1,
+              0,
+              4
+            ],
+            "expected": [
+              2,
+              1,
+              1,
+              1,
+              4
+            ],
+            "status": "wrong",
+            "passed": 84
+          },
+          {
+            "item": 29,
+            "prediction": [
+              2,
+              1,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              2,
+              1,
+              2,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 47
+          },
+          {
+            "item": 30,
+            "prediction": [
+              2,
+              1,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              2,
+              1,
+              2,
+              1,
+              2
+            ],
+            "status": "wrong",
+            "passed": 68
+          },
+          {
+            "item": 31,
+            "prediction": [
+              2,
+              1,
+              2,
+              1,
+              2
+            ],
+            "expected": [
+              2,
+              1,
+              2,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 67
+          },
+          {
+            "item": 32,
+            "prediction": [
+              2,
+              1,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              2,
+              1,
+              2,
+              1,
+              4
+            ],
+            "status": "wrong",
+            "passed": 82
+          }
+        ]
+      },
+      "shift": {
+        "items": 32,
+        "screened": 15,
+        "status": {
+          "wrong": 17,
+          "small_cases_passed": 15
+        },
+        "overlap": 0,
+        "matched": 2322,
+        "cases": 3264,
+        "all_fields": 15,
+        "correct_fields_but_failed": 0,
+        "by_axis": {
+          "graph": 32,
+          "maximize": 32,
+          "coupon": 27,
+          "exact": 24,
+          "history": 21
+        },
+        "single_change": {
+          "maximize": {
+            "pairs": 16,
+            "both": 4
+          },
+          "coupon": {
+            "pairs": 16,
+            "both": 5
+          },
+          "exact": {
+            "pairs": 16,
+            "both": 5
+          },
+          "history": {
+            "pairs": 48,
+            "both": 9
+          }
+        },
+        "failures": [
+          {
+            "item": 1,
+            "prediction": [
+              2,
+              0,
+              1,
+              0,
+              2
+            ],
+            "expected": [
+              2,
+              0,
+              1,
+              0,
+              1
+            ],
+            "status": "wrong",
+            "passed": 28
+          },
+          {
+            "item": 3,
+            "prediction": [
+              2,
+              0,
+              1,
+              0,
+              2
+            ],
+            "expected": [
+              2,
+              0,
+              1,
+              0,
+              3
+            ],
+            "status": "wrong",
+            "passed": 55
+          },
+          {
+            "item": 5,
+            "prediction": [
+              2,
+              0,
+              1,
+              0,
+              2
+            ],
+            "expected": [
+              2,
+              0,
+              1,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 28
+          },
+          {
+            "item": 7,
+            "prediction": [
+              2,
+              0,
+              1,
+              0,
+              4
+            ],
+            "expected": [
+              2,
+              0,
+              1,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 50
+          },
+          {
+            "item": 9,
+            "prediction": [
+              2,
+              0,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              2,
+              0,
+              2,
+              0,
+              1
+            ],
+            "status": "wrong",
+            "passed": 21
+          },
+          {
+            "item": 13,
+            "prediction": [
+              2,
+              0,
+              2,
+              0,
+              1
+            ],
+            "expected": [
+              2,
+              0,
+              2,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 65
+          },
+          {
+            "item": 15,
+            "prediction": [
+              2,
+              0,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              2,
+              0,
+              2,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 50
+          },
+          {
+            "item": 19,
+            "prediction": [
+              2,
+              1,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              2,
+              1,
+              1,
+              0,
+              3
+            ],
+            "status": "wrong",
+            "passed": 41
+          },
+          {
+            "item": 20,
+            "prediction": [
+              2,
+              1,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              2,
+              1,
+              1,
+              0,
+              4
+            ],
+            "status": "wrong",
+            "passed": 64
+          },
+          {
+            "item": 21,
+            "prediction": [
+              2,
+              1,
+              2,
+              1,
+              1
+            ],
+            "expected": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 59
+          },
+          {
+            "item": 22,
+            "prediction": [
+              2,
+              1,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              2,
+              1,
+              1,
+              1,
+              2
+            ],
+            "status": "wrong",
+            "passed": 48
+          },
+          {
+            "item": 23,
+            "prediction": [
+              2,
+              1,
+              1,
+              0,
+              2
+            ],
+            "expected": [
+              2,
+              1,
+              1,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 50
+          },
+          {
+            "item": 24,
+            "prediction": [
+              2,
+              1,
+              2,
+              1,
+              4
+            ],
+            "expected": [
+              2,
+              1,
+              1,
+              1,
+              4
+            ],
+            "status": "wrong",
+            "passed": 58
+          },
+          {
+            "item": 25,
+            "prediction": [
+              2,
+              1,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              2,
+              1,
+              2,
+              0,
+              1
+            ],
+            "status": "wrong",
+            "passed": 21
+          },
+          {
+            "item": 27,
+            "prediction": [
+              2,
+              1,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              2,
+              1,
+              2,
+              0,
+              3
+            ],
+            "status": "wrong",
+            "passed": 63
+          },
+          {
+            "item": 29,
+            "prediction": [
+              2,
+              1,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              2,
+              1,
+              2,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 23
+          },
+          {
+            "item": 30,
+            "prediction": [
+              2,
+              1,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              2,
+              1,
+              2,
+              1,
+              2
+            ],
+            "status": "wrong",
+            "passed": 68
+          }
+        ]
+      }
+    },
+    "prior_author": {
+      "paired": {
+        "items": 8,
+        "screened": 2,
+        "status": {
+          "wrong": 6,
+          "small_cases_passed": 2
+        },
+        "overlap": 0,
+        "matched": 608,
+        "cases": 816,
+        "all_fields": 2,
+        "correct_fields_but_failed": 0,
+        "by_axis": {
+          "graph": 8,
+          "maximize": 7,
+          "coupon": 6,
+          "exact": 5,
+          "history": 4
+        },
+        "single_change": {
+          "maximize": {
+            "pairs": 2,
+            "both": 0
+          },
+          "coupon": {
+            "pairs": 1,
+            "both": 1
+          },
+          "exact": {
+            "pairs": 1,
+            "both": 0
+          },
+          "history": {
+            "pairs": 2,
+            "both": 0
+          }
+        },
+        "failures": [
+          {
+            "item": 1,
+            "prediction": [
+              1,
+              0,
+              1,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            "status": "wrong",
+            "passed": 64
+          },
+          {
+            "item": 3,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              3
+            ],
+            "expected": [
+              1,
+              1,
+              2,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 68
+          },
+          {
+            "item": 4,
+            "prediction": [
+              1,
+              0,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              1,
+              2,
+              1,
+              4
+            ],
+            "status": "wrong",
+            "passed": 89
+          },
+          {
+            "item": 5,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 66
+          },
+          {
+            "item": 6,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              0,
+              1
+            ],
+            "status": "wrong",
+            "passed": 57
+          },
+          {
+            "item": 8,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              1,
+              2,
+              0,
+              2
+            ],
+            "status": "wrong",
+            "passed": 60
+          }
+        ]
+      },
+      "paired_with_graph": {
+        "items": 8,
+        "screened": 2,
+        "status": {
+          "wrong": 6,
+          "small_cases_passed": 2
+        },
+        "overlap": 0,
+        "matched": 608,
+        "cases": 816,
+        "all_fields": 2,
+        "correct_fields_but_failed": 0,
+        "by_axis": {
+          "graph": 8,
+          "maximize": 7,
+          "coupon": 6,
+          "exact": 5,
+          "history": 4
+        },
+        "single_change": {
+          "maximize": {
+            "pairs": 2,
+            "both": 0
+          },
+          "coupon": {
+            "pairs": 1,
+            "both": 1
+          },
+          "exact": {
+            "pairs": 1,
+            "both": 0
+          },
+          "history": {
+            "pairs": 2,
+            "both": 0
+          }
+        },
+        "failures": [
+          {
+            "item": 1,
+            "prediction": [
+              1,
+              0,
+              1,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            "status": "wrong",
+            "passed": 64
+          },
+          {
+            "item": 3,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              3
+            ],
+            "expected": [
+              1,
+              1,
+              2,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 68
+          },
+          {
+            "item": 4,
+            "prediction": [
+              1,
+              0,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              1,
+              2,
+              1,
+              4
+            ],
+            "status": "wrong",
+            "passed": 89
+          },
+          {
+            "item": 5,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 66
+          },
+          {
+            "item": 6,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              0,
+              1
+            ],
+            "status": "wrong",
+            "passed": 57
+          },
+          {
+            "item": 8,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              1,
+              1,
+              2,
+              0,
+              2
+            ],
+            "status": "wrong",
+            "passed": 60
+          }
+        ]
+      },
+      "shift": {
+        "items": 8,
+        "screened": 5,
+        "status": {
+          "small_cases_passed": 5,
+          "wrong": 3
+        },
+        "overlap": 0,
+        "matched": 734,
+        "cases": 816,
+        "all_fields": 5,
+        "correct_fields_but_failed": 0,
+        "by_axis": {
+          "graph": 8,
+          "maximize": 8,
+          "coupon": 6,
+          "exact": 7,
+          "history": 8
+        },
+        "single_change": {
+          "maximize": {
+            "pairs": 2,
+            "both": 1
+          },
+          "coupon": {
+            "pairs": 1,
+            "both": 1
+          },
+          "exact": {
+            "pairs": 1,
+            "both": 0
+          },
+          "history": {
+            "pairs": 2,
+            "both": 1
+          }
+        },
+        "failures": [
+          {
+            "item": 3,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              3
+            ],
+            "expected": [
+              1,
+              1,
+              2,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 68
+          },
+          {
+            "item": 5,
+            "prediction": [
+              1,
+              1,
+              2,
+              1,
+              1
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 80
+          },
+          {
+            "item": 6,
+            "prediction": [
+              1,
+              1,
+              2,
+              0,
+              1
+            ],
+            "expected": [
+              1,
+              1,
+              1,
+              0,
+              1
+            ],
+            "status": "wrong",
+            "passed": 76
+          }
+        ]
+      }
+    },
+    "prior_recombined": {
+      "paired": {
+        "items": 32,
+        "screened": 31,
+        "status": {
+          "small_cases_passed": 31,
+          "wrong": 1
+        },
+        "overlap": 0,
+        "matched": 3244,
+        "cases": 3264,
+        "all_fields": 31,
+        "correct_fields_but_failed": 0,
+        "by_axis": {
+          "graph": 32,
+          "maximize": 32,
+          "coupon": 31,
+          "exact": 32,
+          "history": 32
+        },
+        "single_change": {
+          "maximize": {
+            "pairs": 16,
+            "both": 15
+          },
+          "coupon": {
+            "pairs": 16,
+            "both": 15
+          },
+          "exact": {
+            "pairs": 16,
+            "both": 15
+          },
+          "history": {
+            "pairs": 48,
+            "both": 45
+          }
+        },
+        "failures": [
+          {
+            "item": 5,
+            "prediction": [
+              1,
+              0,
+              2,
+              1,
+              1
+            ],
+            "expected": [
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 82
+          }
+        ]
+      },
+      "paired_with_graph": {
+        "items": 32,
+        "screened": 31,
+        "status": {
+          "small_cases_passed": 31,
+          "wrong": 1
+        },
+        "overlap": 0,
+        "matched": 3244,
+        "cases": 3264,
+        "all_fields": 30,
+        "correct_fields_but_failed": 0,
+        "by_axis": {
+          "graph": 31,
+          "maximize": 32,
+          "coupon": 31,
+          "exact": 32,
+          "history": 32
+        },
+        "single_change": {
+          "maximize": {
+            "pairs": 16,
+            "both": 15
+          },
+          "coupon": {
+            "pairs": 16,
+            "both": 15
+          },
+          "exact": {
+            "pairs": 16,
+            "both": 15
+          },
+          "history": {
+            "pairs": 48,
+            "both": 45
+          }
+        },
+        "failures": [
+          {
+            "item": 5,
+            "prediction": [
+              1,
+              0,
+              2,
+              1,
+              1
+            ],
+            "expected": [
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 82
+          }
+        ]
+      },
+      "shift": {
+        "items": 32,
+        "screened": 28,
+        "status": {
+          "small_cases_passed": 28,
+          "wrong": 4
+        },
+        "overlap": 0,
+        "matched": 3159,
+        "cases": 3264,
+        "all_fields": 27,
+        "correct_fields_but_failed": 0,
+        "by_axis": {
+          "graph": 31,
+          "maximize": 32,
+          "coupon": 29,
+          "exact": 32,
+          "history": 31
+        },
+        "single_change": {
+          "maximize": {
+            "pairs": 16,
+            "both": 12
+          },
+          "coupon": {
+            "pairs": 16,
+            "both": 12
+          },
+          "exact": {
+            "pairs": 16,
+            "both": 12
+          },
+          "history": {
+            "pairs": 48,
+            "both": 37
+          }
+        },
+        "failures": [
+          {
+            "item": 2,
+            "prediction": [
+              1,
+              0,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              1,
+              0,
+              1,
+              0,
+              2
+            ],
+            "status": "wrong",
+            "passed": 76
+          },
+          {
+            "item": 3,
+            "prediction": [
+              1,
+              0,
+              2,
+              0,
+              3
+            ],
+            "expected": [
+              1,
+              0,
+              1,
+              0,
+              3
+            ],
+            "status": "wrong",
+            "passed": 74
+          },
+          {
+            "item": 5,
+            "prediction": [
+              1,
+              0,
+              2,
+              1,
+              1
+            ],
+            "expected": [
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 82
+          },
+          {
+            "item": 32,
+            "prediction": [
+              1,
+              1,
+              2,
+              1,
+              1
+            ],
+            "expected": [
+              1,
+              1,
+              2,
+              1,
+              4
+            ],
+            "status": "wrong",
+            "passed": 71
+          }
+        ]
+      }
+    },
+    "bounded_recombined": {
+      "paired_with_graph": {
+        "items": 32,
+        "screened": 24,
+        "status": {
+          "small_cases_passed": 24,
+          "wrong": 8
+        },
+        "overlap": 0,
+        "matched": 3025,
+        "cases": 3264,
+        "all_fields": 24,
+        "correct_fields_but_failed": 0,
+        "by_axis": {
+          "graph": 32,
+          "maximize": 32,
+          "coupon": 32,
+          "exact": 24,
+          "history": 32
+        },
+        "single_change": {
+          "maximize": {
+            "pairs": 16,
+            "both": 9
+          },
+          "coupon": {
+            "pairs": 16,
+            "both": 9
+          },
+          "exact": {
+            "pairs": 16,
+            "both": 8
+          },
+          "history": {
+            "pairs": 48,
+            "both": 31
+          }
+        },
+        "failures": [
+          {
+            "item": 5,
+            "prediction": [
+              2,
+              0,
+              1,
+              0,
+              1
+            ],
+            "expected": [
+              2,
+              0,
+              1,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 69
+          },
+          {
+            "item": 14,
+            "prediction": [
+              2,
+              0,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              2,
+              0,
+              2,
+              1,
+              2
+            ],
+            "status": "wrong",
+            "passed": 78
+          },
+          {
+            "item": 15,
+            "prediction": [
+              2,
+              0,
+              2,
+              0,
+              3
+            ],
+            "expected": [
+              2,
+              0,
+              2,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 63
+          },
+          {
+            "item": 21,
+            "prediction": [
+              2,
+              1,
+              1,
+              0,
+              1
+            ],
+            "expected": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 64
+          },
+          {
+            "item": 22,
+            "prediction": [
+              2,
+              1,
+              1,
+              0,
+              2
+            ],
+            "expected": [
+              2,
+              1,
+              1,
+              1,
+              2
+            ],
+            "status": "wrong",
+            "passed": 72
+          },
+          {
+            "item": 23,
+            "prediction": [
+              2,
+              1,
+              1,
+              0,
+              3
+            ],
+            "expected": [
+              2,
+              1,
+              1,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 65
+          },
+          {
+            "item": 24,
+            "prediction": [
+              2,
+              1,
+              1,
+              0,
+              4
+            ],
+            "expected": [
+              2,
+              1,
+              1,
+              1,
+              4
+            ],
+            "status": "wrong",
+            "passed": 84
+          },
+          {
+            "item": 32,
+            "prediction": [
+              2,
+              1,
+              2,
+              0,
+              4
+            ],
+            "expected": [
+              2,
+              1,
+              2,
+              1,
+              4
+            ],
+            "status": "wrong",
+            "passed": 82
+          }
+        ]
+      },
+      "shift": {
+        "items": 32,
+        "screened": 28,
+        "status": {
+          "small_cases_passed": 28,
+          "wrong": 4
+        },
+        "overlap": 0,
+        "matched": 3087,
+        "cases": 3264,
+        "all_fields": 28,
+        "correct_fields_but_failed": 0,
+        "by_axis": {
+          "graph": 32,
+          "maximize": 32,
+          "coupon": 31,
+          "exact": 30,
+          "history": 31
+        },
+        "single_change": {
+          "maximize": {
+            "pairs": 16,
+            "both": 12
+          },
+          "coupon": {
+            "pairs": 16,
+            "both": 12
+          },
+          "exact": {
+            "pairs": 16,
+            "both": 12
+          },
+          "history": {
+            "pairs": 48,
+            "both": 36
+          }
+        },
+        "failures": [
+          {
+            "item": 2,
+            "prediction": [
+              2,
+              0,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              2,
+              0,
+              1,
+              0,
+              2
+            ],
+            "status": "wrong",
+            "passed": 65
+          },
+          {
+            "item": 13,
+            "prediction": [
+              2,
+              0,
+              2,
+              1,
+              2
+            ],
+            "expected": [
+              2,
+              0,
+              2,
+              1,
+              1
+            ],
+            "status": "wrong",
+            "passed": 33
+          },
+          {
+            "item": 23,
+            "prediction": [
+              2,
+              1,
+              1,
+              0,
+              3
+            ],
+            "expected": [
+              2,
+              1,
+              1,
+              1,
+              3
+            ],
+            "status": "wrong",
+            "passed": 65
+          },
+          {
+            "item": 30,
+            "prediction": [
+              2,
+              1,
+              2,
+              0,
+              2
+            ],
+            "expected": [
+              2,
+              1,
+              2,
+              1,
+              2
+            ],
+            "status": "wrong",
+            "passed": 68
+          }
+        ]
+      }
+    }
+  },
+  "blind_pairs": {
+    "paired_with_graph": {
+      "pairs": 32,
+      "both": 12,
+      "neither": 17,
+      "dag_only": 2,
+      "bounded_only": 1
+    },
+    "shift": {
+      "pairs": 32,
+      "both": 13,
+      "neither": 11,
+      "dag_only": 6,
+      "bounded_only": 2
+    }
+  }
+}
