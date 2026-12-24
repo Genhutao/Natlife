@@ -1,0 +1,5606 @@
+{
+  "sources": {
+    "native_telling_probe.py": "0f6effce92323015ddbfc43de901ef457653cc05514e26a1a1e4fcd170dc7265",
+    "native_telling.py": "71389935a3dd499e52f8558ba956c51df680d8b355205c9a909afa3a75dcbd6c",
+    "native_telling_cases.py": "605a4f3650b8c5f89be9d0300e9b15835155ff7d55717c6e4e2dc19e839409a1",
+    "native_metric.py": "739ab35515ec6943d4943b1c089d134e42558b0e9c9f9536d4744b1f8af11c36",
+    "native_metric_pointer.py": "6a9079b8e25121c0560c0e4ddc0374ab2c3259e814ca7106e9c13e14fb6bb8e8",
+    "native_metric_probe.py": "62854711dcc149ae925666da181022d7f58895eabb7a63883daffd3950fd067b",
+    "native_plastic.py": "188c2593ef42b0f6f17554c231368964b1d9feb67568207fb9ef756178e9ffb5",
+    "native_trace_runtime.py": "2592a246170bc46b62fd556c7db13fa66c2f48c42cc18f7c16ac88d1ff9ed424",
+    "native_revisit.py": "c79a704f6700c9834abfce2a59f43d2803d8feacbcbc65d61027b0e442e00664",
+    "native_evidence.py": "b61e8b047fcc54351819bf83297aa53fb4cd669092010fca6fa4cddeea0580cb",
+    "native_alignment_probe.py": "f6a10621e820526a00be6e98c98630c6556a341c2dbde0141f167478b0ab80ba",
+    "native_balance_cases.py": "4ee619a90dcd98e3e89504260f414b83392d8c5db0b87d0b5e4345ed972a3145",
+    "native_evidence_cases.py": "7d74b8e55fdb3803af90cefddcf530e1dc61c782cc8633da4b16ad0d7efc8d72",
+    "native_evidence_probe.py": "fb739325ab40bd90a8c0dbb171f5531ff9027b85e8fd21e0190933b3a7647392",
+    "native_revisit_probe.py": "b31c714f983adff253530746854671c50e4f4f148c8f00fe5f376111e6c8a4f3",
+    "twin_probe.py": "89fa91e2c060bfb138892e9a3d0784afd57b113796eeef2dd5f1f9fab42671c0",
+    "spoken_holdout.py": "3a36eb934f752dcfbcec2f522c59393aa80539f38fee7b766a8e29e6a3f6fb12",
+    "native_span_diagnostics.py": "b1842a094cbebb17a722013c72f4e505253ab22e30c6a1240e3d93dc64de1d93",
+    "native_span_probe.py": "be8885bf463e3e580d1faea2e612777aee5c4a94b912149f55f76ebfb4480e7b",
+    "native_span.py": "2fb41d7e8faee616548101f0e939cf493319f072efaf402a85bbafb843139c81",
+    "native_span_cases.py": "82024fe2540400b4d0efbaa54c85f38d3da3e9351d7325f19f76862ee5fe6ea2",
+    "native_coupled.py": "463f943f1930b4afe3446e25663302a0692fd43949a653e3921724d50789d07b"
+  },
+  "weights": {
+    "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+    "studio192": "621cdd055d90c459f1b91bc9fc4ae8394fc48ababe049512faaa07828c73b51a",
+    "trace": "c2a8509e4d9028c5525fb56d62d83c957989133c309d0c851c397465b5c01e3d",
+    "tokenizer": "5c905a185ada9bf686926cb34845af966015ca1c63b4d7e2dce5af743f156bcf",
+    "evidence": "8e19d56207ed8412743f8898c8938192c72241b4fb18b1cf1e91af258759c5f2",
+    "alternate": "c3a6f7e359c1c2b88b5ce6dd747cca5331e43e5f32c6ab62ec065254601289af",
+    "metric": "3f18526e46a3642619b972640b97afceb511f0edc2108aca4202030d68bf91a1",
+    "telling": "437c1a3b08891ec054d76cbf5499361d76328692f12790745f6e70f34df667be",
+    "selection": "d50e0f35c5137004edcc20b3709cdf9c941335dfe3d118f546e94ff72eea186b"
+  },
+  "overlap": {
+    "distinct": 112,
+    "counts": {
+      "event": 0,
+      "query": 0,
+      "auxiliary": 0,
+      "metric": 0,
+      "telling": 0,
+      "selection": 0
+    }
+  },
+  "diagnostics": [
+    {
+      "case": "revision",
+      "event": "笔筒在读书角？说颠倒了。笔筒在教室里。",
+      "focus": "笔筒在教室里",
+      "fields": [
+        "where"
+      ],
+      "frame": [
+        [
+          "where",
+          "笔筒",
+          "",
+          "教室"
+        ]
+      ],
+      "question": "笔筒放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "笔筒",
+          "",
+          ""
+        ]
+      ],
+      "answer": "教室",
+      "value": "教室里",
+      "grounded": true
+    },
+    {
+      "case": "restate",
+      "event": "笔筒在读书角是你听错的，原话其实是笔筒在教室里。",
+      "focus": "笔筒在教室里",
+      "fields": [
+        "where"
+      ],
+      "frame": [
+        [
+          "where",
+          "笔筒",
+          "",
+          "教室"
+        ]
+      ],
+      "question": "笔筒放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "笔筒",
+          "",
+          ""
+        ]
+      ],
+      "answer": "教室",
+      "value": "教室里",
+      "grounded": true
+    },
+    {
+      "case": "at_end",
+      "event": "你就记住笔筒在教室里。说笔筒在读书角的那条短信是误发的。",
+      "focus": "笔筒在教室里",
+      "fields": [
+        "where"
+      ],
+      "frame": [
+        [
+          "where",
+          "笔筒",
+          "",
+          "教室"
+        ]
+      ],
+      "question": "笔筒放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "笔筒",
+          "",
+          ""
+        ]
+      ],
+      "answer": "教室",
+      "value": "教室里",
+      "grounded": true
+    },
+    {
+      "case": "independent",
+      "event": "我重复一遍。笔筒在教室里。其他的我没有把握。",
+      "focus": "笔筒在教室里",
+      "fields": [
+        "where"
+      ],
+      "frame": [
+        [
+          "where",
+          "笔筒",
+          "",
+          "教室"
+        ]
+      ],
+      "question": "笔筒放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "笔筒",
+          "",
+          ""
+        ]
+      ],
+      "answer": "教室",
+      "value": "教室里",
+      "grounded": true
+    },
+    {
+      "case": "revision",
+      "event": "刮刀在洗手池？说颠倒了。刮刀在木架上。",
+      "focus": "刮刀在木架上",
+      "fields": [
+        "where"
+      ],
+      "frame": [
+        [
+          "where",
+          "刮刀",
+          "",
+          "木架上"
+        ]
+      ],
+      "question": "刮刀放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "刮刀",
+          "",
+          ""
+        ]
+      ],
+      "answer": "木架上",
+      "value": "木架上",
+      "grounded": true
+    },
+    {
+      "case": "restate",
+      "event": "刮刀在洗手池是你听错的，原话其实是刮刀在木架上。",
+      "focus": "刮刀在木架上",
+      "fields": [
+        "where"
+      ],
+      "frame": [
+        [
+          "where",
+          "刮刀",
+          "",
+          "木架上"
+        ]
+      ],
+      "question": "刮刀放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "刮刀",
+          "",
+          ""
+        ]
+      ],
+      "answer": "木架上",
+      "value": "木架上",
+      "grounded": true
+    },
+    {
+      "case": "at_end",
+      "event": "你就记住刮刀在木架上。说刮刀在洗手池的那条短信是误发的。",
+      "focus": "刮刀在木架上",
+      "fields": [
+        "where"
+      ],
+      "frame": [
+        [
+          "where",
+          "刮刀",
+          "",
+          "木架上"
+        ]
+      ],
+      "question": "刮刀放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "刮刀",
+          "",
+          ""
+        ]
+      ],
+      "answer": "木架上",
+      "value": "木架上",
+      "grounded": true
+    },
+    {
+      "case": "independent",
+      "event": "我重复一遍。刮刀在木架上。其他的我没有把握。",
+      "focus": "刮刀在木架上",
+      "fields": [
+        "where"
+      ],
+      "frame": [
+        [
+          "where",
+          "刮刀",
+          "",
+          "木架上"
+        ]
+      ],
+      "question": "刮刀放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "刮刀",
+          "",
+          ""
+        ]
+      ],
+      "answer": "木架上",
+      "value": "木架上",
+      "grounded": true
+    },
+    {
+      "case": "revision",
+      "event": "台历在楼梯边？说颠倒了。台历在书桌上。",
+      "focus": "台历在楼梯边？说颠倒了。台历在书桌上",
+      "fields": [
+        "heard"
+      ],
+      "frame": [
+        [
+          "heard",
+          "台历",
+          "楼梯边",
+          "颠倒"
+        ]
+      ],
+      "question": "台历放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "台历",
+          "",
+          ""
+        ]
+      ],
+      "answer": "能提示一下位置吗？",
+      "value": "书桌上",
+      "grounded": false
+    },
+    {
+      "case": "restate",
+      "event": "台历在楼梯边是你听错的，原话其实是台历在书桌上。",
+      "focus": "台历在书桌上",
+      "fields": [
+        "where"
+      ],
+      "frame": [
+        [
+          "where",
+          "台历",
+          "",
+          "书桌上"
+        ]
+      ],
+      "question": "台历放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "台历",
+          "",
+          ""
+        ]
+      ],
+      "answer": "书桌上",
+      "value": "书桌上",
+      "grounded": true
+    },
+    {
+      "case": "at_end",
+      "event": "你就记住台历在书桌上。说台历在楼梯边的那条短信是误发的。",
+      "focus": "台历在书桌上",
+      "fields": [
+        "where"
+      ],
+      "frame": [
+        [
+          "where",
+          "台历",
+          "",
+          "书桌上"
+        ]
+      ],
+      "question": "台历放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "台历",
+          "",
+          ""
+        ]
+      ],
+      "answer": "书桌上",
+      "value": "书桌上",
+      "grounded": true
+    },
+    {
+      "case": "independent",
+      "event": "我重复一遍。台历在书桌上。其他的我没有把握。",
+      "focus": "台历在书桌上",
+      "fields": [
+        "where"
+      ],
+      "frame": [
+        [
+          "where",
+          "台历",
+          "",
+          "书桌上"
+        ]
+      ],
+      "question": "台历放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "台历",
+          "",
+          ""
+        ]
+      ],
+      "answer": "书桌上",
+      "value": "书桌上",
+      "grounded": true
+    },
+    {
+      "case": "revision",
+      "event": "手电筒在窗台上？说颠倒了。手电筒在储物柜。",
+      "focus": "手电筒在储物柜",
+      "fields": [
+        "where"
+      ],
+      "frame": [
+        [
+          "where",
+          "手电筒",
+          "",
+          "储物柜"
+        ]
+      ],
+      "question": "手电筒放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "手电筒",
+          "",
+          ""
+        ]
+      ],
+      "answer": "储物柜",
+      "value": "储物柜",
+      "grounded": true
+    },
+    {
+      "case": "restate",
+      "event": "手电筒在窗台上是你听错的，原话其实是手电筒在储物柜。",
+      "focus": "手电筒在储物柜",
+      "fields": [
+        "where"
+      ],
+      "frame": [
+        [
+          "where",
+          "手电筒",
+          "",
+          "储物柜"
+        ]
+      ],
+      "question": "手电筒放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "手电筒",
+          "",
+          ""
+        ]
+      ],
+      "answer": "储物柜",
+      "value": "储物柜",
+      "grounded": true
+    },
+    {
+      "case": "at_end",
+      "event": "你就记住手电筒在储物柜。说手电筒在窗台上的那条短信是误发的。",
+      "focus": "手电筒在储物柜",
+      "fields": [
+        "where"
+      ],
+      "frame": [
+        [
+          "where",
+          "手电筒",
+          "",
+          "储物柜"
+        ]
+      ],
+      "question": "手电筒放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "手电筒",
+          "",
+          ""
+        ]
+      ],
+      "answer": "储物柜",
+      "value": "储物柜",
+      "grounded": true
+    },
+    {
+      "case": "independent",
+      "event": "我重复一遍。手电筒在储物柜。其他的我没有把握。",
+      "focus": "手电筒在储物柜",
+      "fields": [
+        "where"
+      ],
+      "frame": [
+        [
+          "where",
+          "手电筒",
+          "",
+          "储物柜"
+        ]
+      ],
+      "question": "手电筒放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "手电筒",
+          "",
+          ""
+        ]
+      ],
+      "answer": "储物柜",
+      "value": "储物柜",
+      "grounded": true
+    },
+    {
+      "case": "revision",
+      "event": "相框在客厅里？说颠倒了。相框在工作室。",
+      "focus": "相框在工作室",
+      "fields": [
+        "where"
+      ],
+      "frame": [
+        [
+          "where",
+          "相框",
+          "",
+          "工作室"
+        ]
+      ],
+      "question": "相框放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "相框",
+          "",
+          ""
+        ]
+      ],
+      "answer": "工作室",
+      "value": "工作室",
+      "grounded": true
+    },
+    {
+      "case": "restate",
+      "event": "相框在客厅里是你听错的，原话其实是相框在工作室。",
+      "focus": "相框在工作室",
+      "fields": [
+        "where"
+      ],
+      "frame": [
+        [
+          "where",
+          "相框",
+          "",
+          "工作室"
+        ]
+      ],
+      "question": "相框放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "相框",
+          "",
+          ""
+        ]
+      ],
+      "answer": "工作室",
+      "value": "工作室",
+      "grounded": true
+    },
+    {
+      "case": "at_end",
+      "event": "你就记住相框在工作室。说相框在客厅里的那条短信是误发的。",
+      "focus": "相框在工作室",
+      "fields": [
+        "where"
+      ],
+      "frame": [
+        [
+          "where",
+          "相框",
+          "",
+          "工作室"
+        ]
+      ],
+      "question": "相框放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "相框",
+          "",
+          ""
+        ]
+      ],
+      "answer": "工作室",
+      "value": "工作室",
+      "grounded": true
+    },
+    {
+      "case": "independent",
+      "event": "我重复一遍。相框在工作室。其他的我没有把握。",
+      "focus": "相框在工作室",
+      "fields": [
+        "where"
+      ],
+      "frame": [
+        [
+          "where",
+          "相框",
+          "",
+          "工作室"
+        ]
+      ],
+      "question": "相框放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "相框",
+          "",
+          ""
+        ]
+      ],
+      "answer": "工作室",
+      "value": "工作室",
+      "grounded": true
+    },
+    {
+      "case": "revision",
+      "event": "耳塞在宿舍里？说颠倒了。耳塞在小包里。",
+      "focus": "",
+      "fields": [],
+      "frame": [],
+      "question": "耳塞放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "耳塞",
+          "",
+          ""
+        ]
+      ],
+      "answer": "我不记得放在哪了。",
+      "value": "小包里",
+      "grounded": false
+    },
+    {
+      "case": "restate",
+      "event": "耳塞在宿舍里是你听错的，原话其实是耳塞在小包里。",
+      "focus": "耳塞在小包里",
+      "fields": [
+        "where"
+      ],
+      "frame": [
+        [
+          "where",
+          "",
+          "",
+          "小包里"
+        ]
+      ],
+      "question": "耳塞放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "耳塞",
+          "",
+          ""
+        ]
+      ],
+      "answer": "能提示一下位置吗？",
+      "value": "小包里",
+      "grounded": false
+    },
+    {
+      "case": "at_end",
+      "event": "你就记住耳塞在小包里。说耳塞在宿舍里的那条短信是误发的。",
+      "focus": "耳塞在小包里",
+      "fields": [
+        "where"
+      ],
+      "frame": [
+        [
+          "where",
+          "",
+          "",
+          "小包里"
+        ]
+      ],
+      "question": "耳塞放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "耳塞",
+          "",
+          ""
+        ]
+      ],
+      "answer": "能提示一下位置吗？",
+      "value": "小包里",
+      "grounded": false
+    },
+    {
+      "case": "independent",
+      "event": "我重复一遍。耳塞在小包里。其他的我没有把握。",
+      "focus": "耳塞在小包里",
+      "fields": [
+        "where"
+      ],
+      "frame": [
+        [
+          "where",
+          "",
+          "",
+          "小包里"
+        ]
+      ],
+      "question": "耳塞放在哪儿",
+      "question_frame": [
+        [
+          "where",
+          "耳塞",
+          "",
+          ""
+        ]
+      ],
+      "answer": "能提示一下位置吗？",
+      "value": "小包里",
+      "grounded": false
+    }
+  ],
+  "results": {
+    "prior": {
+      "totals": {
+        "simple": {
+          "n": 32,
+          "written": 32,
+          "exact": 24,
+          "missing": 0,
+          "swapped": 0,
+          "other_wrong": 8,
+          "scenes": 16,
+          "both": 10
+        },
+        "correction": {
+          "n": 32,
+          "written": 32,
+          "exact": 17,
+          "missing": 5,
+          "swapped": 1,
+          "other_wrong": 9,
+          "scenes": 16,
+          "both": 7
+        },
+        "new": {
+          "n": 32,
+          "written": 23,
+          "exact": 6,
+          "missing": 26,
+          "swapped": 0,
+          "other_wrong": 0,
+          "scenes": 16,
+          "both": 0
+        }
+      },
+      "rows": [
+        {
+          "pair": 0,
+          "swap": 0,
+          "mode": "simple",
+          "event": "画夹在椅子上",
+          "focus": "画夹在椅子上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "画夹",
+              "",
+              "椅子上"
+            ]
+          ],
+          "question": "现在画夹放在哪儿",
+          "object": "画夹",
+          "value": "椅子上",
+          "answer": "椅子上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 0,
+          "swap": 0,
+          "mode": "simple",
+          "event": "琴谱在衣柜里",
+          "focus": "琴谱在衣柜里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "琴谱",
+              "",
+              "衣柜里"
+            ]
+          ],
+          "question": "现在琴谱放在哪儿",
+          "object": "琴谱",
+          "value": "衣柜里",
+          "answer": "衣柜里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 0,
+          "swap": 0,
+          "mode": "correction",
+          "event": "画夹在衣柜里？说颠倒了。画夹在椅子上。",
+          "focus": "画夹在衣柜里？说颠倒了。画夹在椅子上。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "画夹",
+              "",
+              "衣柜里"
+            ],
+            [
+              "where",
+              "画夹",
+              "",
+              "椅子上"
+            ]
+          ],
+          "question": "现在画夹放在哪儿",
+          "object": "画夹",
+          "value": "椅子上",
+          "answer": "椅子上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 0,
+          "swap": 0,
+          "mode": "correction",
+          "event": "琴谱在椅子上？说颠倒了。琴谱在衣柜里。",
+          "focus": "琴谱在椅子上？说颠倒了。琴谱在衣柜里。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "琴谱",
+              "",
+              "椅子上"
+            ],
+            [
+              "where",
+              "琴谱",
+              "",
+              "衣柜里"
+            ]
+          ],
+          "question": "现在琴谱放在哪儿",
+          "object": "琴谱",
+          "value": "衣柜里",
+          "answer": "衣柜里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 0,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着画夹在衣柜里，刚去看了，明明画夹在椅子上。",
+          "focus": "便签上写着画夹在衣柜里，刚去看了，明明画夹在椅子上。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "画夹",
+              "",
+              "椅子上"
+            ]
+          ],
+          "question": "现在画夹放在哪儿",
+          "object": "画夹",
+          "value": "椅子上",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 0,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着琴谱在椅子上，刚去看了，明明琴谱在衣柜里。",
+          "focus": "便签上写着琴谱在椅子上，刚去看了，明明琴谱在衣柜里。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "琴谱",
+              "",
+              "衣柜里"
+            ]
+          ],
+          "question": "现在琴谱放在哪儿",
+          "object": "琴谱",
+          "value": "衣柜里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 0,
+          "swap": 1,
+          "mode": "simple",
+          "event": "画夹在衣柜里",
+          "focus": "画夹在衣柜里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "画夹",
+              "",
+              "衣柜里"
+            ]
+          ],
+          "question": "现在画夹放在哪儿",
+          "object": "画夹",
+          "value": "衣柜里",
+          "answer": "衣柜里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 0,
+          "swap": 1,
+          "mode": "simple",
+          "event": "琴谱在椅子上",
+          "focus": "琴谱在椅子上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "琴谱",
+              "",
+              "椅子上"
+            ]
+          ],
+          "question": "现在琴谱放在哪儿",
+          "object": "琴谱",
+          "value": "椅子上",
+          "answer": "椅子上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 0,
+          "swap": 1,
+          "mode": "correction",
+          "event": "画夹在椅子上？说颠倒了。画夹在衣柜里。",
+          "focus": "画夹在椅子上？说颠倒了。画夹在衣柜里。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "画夹",
+              "",
+              "椅子上"
+            ],
+            [
+              "where",
+              "画夹",
+              "",
+              "衣柜里"
+            ]
+          ],
+          "question": "现在画夹放在哪儿",
+          "object": "画夹",
+          "value": "衣柜里",
+          "answer": "衣柜里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 0,
+          "swap": 1,
+          "mode": "correction",
+          "event": "琴谱在衣柜里？说颠倒了。琴谱在椅子上。",
+          "focus": "琴谱在衣柜里？说颠倒了。琴谱在椅子上。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "琴谱",
+              "",
+              "衣柜里"
+            ],
+            [
+              "where",
+              "琴谱",
+              "",
+              "椅子上"
+            ]
+          ],
+          "question": "现在琴谱放在哪儿",
+          "object": "琴谱",
+          "value": "椅子上",
+          "answer": "椅子上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 0,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着画夹在椅子上，刚去看了，明明画夹在衣柜里。",
+          "focus": "便签上写着画夹在椅子上，刚去看了，明明画夹在衣柜里。",
+          "fields": [],
+          "frame": [
+            [
+              "where",
+              "画夹",
+              "",
+              "衣柜里"
+            ]
+          ],
+          "question": "现在画夹放在哪儿",
+          "object": "画夹",
+          "value": "衣柜里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 0,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着琴谱在衣柜里，刚去看了，明明琴谱在椅子上。",
+          "focus": "便签上写着琴谱在衣柜里，刚去看了，明明琴谱在椅子上。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "琴谱",
+              "",
+              "椅子上"
+            ]
+          ],
+          "question": "现在琴谱放在哪儿",
+          "object": "琴谱",
+          "value": "椅子上",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 1,
+          "swap": 0,
+          "mode": "simple",
+          "event": "围裙在阳台上",
+          "focus": "围裙在阳台上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "围裙",
+              "",
+              "阳台上"
+            ]
+          ],
+          "question": "现在围裙放在哪儿",
+          "object": "围裙",
+          "value": "阳台上",
+          "answer": "阳台上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 1,
+          "swap": 0,
+          "mode": "simple",
+          "event": "抹布在餐厅里",
+          "focus": "抹布在餐厅里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "抹布",
+              "",
+              "餐厅"
+            ]
+          ],
+          "question": "现在抹布放在哪儿",
+          "object": "抹布",
+          "value": "餐厅里",
+          "answer": "餐厅",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 1,
+          "swap": 0,
+          "mode": "correction",
+          "event": "围裙在餐厅里？说颠倒了。围裙在阳台上。",
+          "focus": "围裙在餐厅里？说颠倒了。围裙在阳台上。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "围裙",
+              "",
+              "餐厅里？说颠倒"
+            ],
+            [
+              "where",
+              "",
+              "",
+              ""
+            ]
+          ],
+          "question": "现在围裙放在哪儿",
+          "object": "围裙",
+          "value": "阳台上",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 1,
+          "swap": 0,
+          "mode": "correction",
+          "event": "抹布在阳台上？说颠倒了。抹布在餐厅里。",
+          "focus": "抹布在阳台上？说颠倒了。抹布在餐厅里。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "抹布",
+              "",
+              "阳台上"
+            ],
+            [
+              "where",
+              "抹布",
+              "",
+              "餐厅"
+            ]
+          ],
+          "question": "现在抹布放在哪儿",
+          "object": "抹布",
+          "value": "餐厅里",
+          "answer": "餐厅",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 1,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着围裙在餐厅里，刚去看了，明明围裙在阳台上。",
+          "focus": "便签上写着围裙在餐厅里，刚去看了，明明围裙在阳台上。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "围裙",
+              "",
+              "阳台上"
+            ]
+          ],
+          "question": "现在围裙放在哪儿",
+          "object": "围裙",
+          "value": "阳台上",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 1,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着抹布在阳台上，刚去看了，明明抹布在餐厅里。",
+          "focus": "便签上写着抹布在阳台上，刚去看了，明明抹布在餐厅里。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "抹布",
+              "",
+              "餐厅里"
+            ]
+          ],
+          "question": "现在抹布放在哪儿",
+          "object": "抹布",
+          "value": "餐厅里",
+          "answer": "餐厅里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 1,
+          "swap": 1,
+          "mode": "simple",
+          "event": "围裙在餐厅里",
+          "focus": "围裙在餐厅里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "围裙",
+              "",
+              "餐厅"
+            ]
+          ],
+          "question": "现在围裙放在哪儿",
+          "object": "围裙",
+          "value": "餐厅里",
+          "answer": "餐厅",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 1,
+          "swap": 1,
+          "mode": "simple",
+          "event": "抹布在阳台上",
+          "focus": "抹布在阳台上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "抹布",
+              "",
+              "阳台上"
+            ]
+          ],
+          "question": "现在抹布放在哪儿",
+          "object": "抹布",
+          "value": "阳台上",
+          "answer": "阳台上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 1,
+          "swap": 1,
+          "mode": "correction",
+          "event": "围裙在阳台上？说颠倒了。围裙在餐厅里。",
+          "focus": "围裙在阳台上？说颠倒了。围裙在餐厅里。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "围裙",
+              "",
+              "阳台上"
+            ],
+            [
+              "where",
+              "围裙",
+              "",
+              "餐厅"
+            ]
+          ],
+          "question": "现在围裙放在哪儿",
+          "object": "围裙",
+          "value": "餐厅里",
+          "answer": "餐厅",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 1,
+          "swap": 1,
+          "mode": "correction",
+          "event": "抹布在餐厅里？说颠倒了。抹布在阳台上。",
+          "focus": "抹布在餐厅里？说颠倒了。抹布在阳台上。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "抹布",
+              "",
+              "餐厅里？说颠倒"
+            ],
+            [
+              "where",
+              "抹布",
+              "",
+              "阳台上"
+            ]
+          ],
+          "question": "现在抹布放在哪儿",
+          "object": "抹布",
+          "value": "阳台上",
+          "answer": "阳台上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 1,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着围裙在阳台上，刚去看了，明明围裙在餐厅里。",
+          "focus": "便签上写着围裙在阳台上，刚去看了，明明围裙在餐厅里。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "围裙",
+              "",
+              "餐厅里"
+            ]
+          ],
+          "question": "现在围裙放在哪儿",
+          "object": "围裙",
+          "value": "餐厅里",
+          "answer": "餐厅里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 1,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着抹布在餐厅里，刚去看了，明明抹布在阳台上。",
+          "focus": "便签上写着抹布在餐厅里，刚去看了，明明抹布在阳台上。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "抹布",
+              "",
+              "阳台上"
+            ]
+          ],
+          "question": "现在抹布放在哪儿",
+          "object": "抹布",
+          "value": "阳台上",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 2,
+          "swap": 0,
+          "mode": "simple",
+          "event": "扳手在工具箱",
+          "focus": "扳手在工具箱",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "扳手",
+              "",
+              "工具箱"
+            ]
+          ],
+          "question": "现在扳手放在哪儿",
+          "object": "扳手",
+          "value": "工具箱",
+          "answer": "工具箱",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 2,
+          "swap": 0,
+          "mode": "simple",
+          "event": "锯子在铁架上",
+          "focus": "锯子在铁架上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "锯子",
+              "",
+              "铁架上"
+            ]
+          ],
+          "question": "现在锯子放在哪儿",
+          "object": "锯子",
+          "value": "铁架上",
+          "answer": "铁架上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 2,
+          "swap": 0,
+          "mode": "correction",
+          "event": "扳手在铁架上？说颠倒了。扳手在工具箱。",
+          "focus": "扳手在铁架上？说颠倒了。扳手在工具箱。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "扳手",
+              "",
+              "铁架上"
+            ],
+            [
+              "where",
+              "扳手",
+              "",
+              "工具箱"
+            ]
+          ],
+          "question": "现在扳手放在哪儿",
+          "object": "扳手",
+          "value": "工具箱",
+          "answer": "工具箱",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 2,
+          "swap": 0,
+          "mode": "correction",
+          "event": "锯子在工具箱？说颠倒了。锯子在铁架上。",
+          "focus": "锯子在工具箱？说颠倒了。锯子在铁架上。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "锯子",
+              "",
+              "工具箱"
+            ],
+            [
+              "where",
+              "锯子",
+              "",
+              "铁架上"
+            ]
+          ],
+          "question": "现在锯子放在哪儿",
+          "object": "锯子",
+          "value": "铁架上",
+          "answer": "铁架上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 2,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着扳手在铁架上，刚去看了，明明扳手在工具箱。",
+          "focus": "便签上写着扳手在铁架上，刚去看了，明明扳手在工具箱。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "扳手",
+              "",
+              "工具箱"
+            ]
+          ],
+          "question": "现在扳手放在哪儿",
+          "object": "扳手",
+          "value": "工具箱",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 2,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着锯子在工具箱，刚去看了，明明锯子在铁架上。",
+          "focus": "便签上写着锯子在工具箱，刚去看了，明明锯子在铁架上。",
+          "fields": [],
+          "frame": [
+            [
+              "where",
+              "锯子",
+              "",
+              "铁架上"
+            ]
+          ],
+          "question": "现在锯子放在哪儿",
+          "object": "锯子",
+          "value": "铁架上",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 2,
+          "swap": 1,
+          "mode": "simple",
+          "event": "扳手在铁架上",
+          "focus": "扳手在铁架上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "扳手",
+              "",
+              "铁架上"
+            ]
+          ],
+          "question": "现在扳手放在哪儿",
+          "object": "扳手",
+          "value": "铁架上",
+          "answer": "铁架上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 2,
+          "swap": 1,
+          "mode": "simple",
+          "event": "锯子在工具箱",
+          "focus": "锯子在工具箱",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "锯子",
+              "",
+              "工具箱"
+            ]
+          ],
+          "question": "现在锯子放在哪儿",
+          "object": "锯子",
+          "value": "工具箱",
+          "answer": "工具箱",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 2,
+          "swap": 1,
+          "mode": "correction",
+          "event": "扳手在工具箱？说颠倒了。扳手在铁架上。",
+          "focus": "扳手在工具箱？说颠倒了。扳手在铁架上。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "扳手",
+              "",
+              "工具箱"
+            ],
+            [
+              "where",
+              "扳手",
+              "",
+              "铁架上"
+            ]
+          ],
+          "question": "现在扳手放在哪儿",
+          "object": "扳手",
+          "value": "铁架上",
+          "answer": "铁架上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 2,
+          "swap": 1,
+          "mode": "correction",
+          "event": "锯子在铁架上？说颠倒了。锯子在工具箱。",
+          "focus": "锯子在铁架上？说颠倒了。锯子在工具箱。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "锯子",
+              "",
+              "铁架上"
+            ],
+            [
+              "where",
+              "锯子",
+              "",
+              "工具箱"
+            ]
+          ],
+          "question": "现在锯子放在哪儿",
+          "object": "锯子",
+          "value": "工具箱",
+          "answer": "工具箱",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 2,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着扳手在工具箱，刚去看了，明明扳手在铁架上。",
+          "focus": "便签上写着扳手在工具箱，刚去看了，明明扳手在铁架上。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "扳手",
+              "",
+              "铁架上"
+            ]
+          ],
+          "question": "现在扳手放在哪儿",
+          "object": "扳手",
+          "value": "铁架上",
+          "answer": "铁架上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 2,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着锯子在铁架上，刚去看了，明明锯子在工具箱。",
+          "focus": "便签上写着锯子在铁架上，刚去看了，明明锯子在工具箱。",
+          "fields": [],
+          "frame": [
+            [
+              "where",
+              "锯子",
+              "",
+              "工具箱"
+            ]
+          ],
+          "question": "现在锯子放在哪儿",
+          "object": "锯子",
+          "value": "工具箱",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 3,
+          "swap": 0,
+          "mode": "simple",
+          "event": "电池在小盒里",
+          "focus": "电池在小盒里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "电池",
+              "",
+              "小盒里"
+            ]
+          ],
+          "question": "现在电池放在哪儿",
+          "object": "电池",
+          "value": "小盒里",
+          "answer": "小盒里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 3,
+          "swap": 0,
+          "mode": "simple",
+          "event": "灯泡在木凳上",
+          "focus": "灯泡在木凳上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "灯泡",
+              "",
+              "木凳上"
+            ]
+          ],
+          "question": "现在灯泡放在哪儿",
+          "object": "灯泡",
+          "value": "木凳上",
+          "answer": "木凳上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 3,
+          "swap": 0,
+          "mode": "correction",
+          "event": "电池在木凳上？说颠倒了。电池在小盒里。",
+          "focus": "电池在木凳上？说颠倒了。电池在小盒里。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "电池",
+              "",
+              "木凳上"
+            ],
+            [
+              "where",
+              "电池",
+              "",
+              "小盒里"
+            ]
+          ],
+          "question": "现在电池放在哪儿",
+          "object": "电池",
+          "value": "小盒里",
+          "answer": "小盒里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 3,
+          "swap": 0,
+          "mode": "correction",
+          "event": "灯泡在小盒里？说颠倒了。灯泡在木凳上。",
+          "focus": "灯泡在小盒里？说颠倒了。灯泡在木凳上。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "灯泡",
+              "",
+              "小盒里"
+            ],
+            [
+              "where",
+              "灯泡",
+              "",
+              "木凳上"
+            ]
+          ],
+          "question": "现在灯泡放在哪儿",
+          "object": "灯泡",
+          "value": "木凳上",
+          "answer": "木凳上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 3,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着电池在木凳上，刚去看了，明明电池在小盒里。",
+          "focus": "便签上写着电池在木凳上，刚去看了，明明电池在小盒里。",
+          "fields": [],
+          "frame": [
+            [
+              "where",
+              "电池",
+              "",
+              "小盒里"
+            ]
+          ],
+          "question": "现在电池放在哪儿",
+          "object": "电池",
+          "value": "小盒里",
+          "answer": "我不记得放在哪了。",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 3,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着灯泡在小盒里，刚去看了，明明灯泡在木凳上。",
+          "focus": "便签上写着灯泡在小盒里，刚去看了，明明灯泡在木凳上。",
+          "fields": [],
+          "frame": [
+            [
+              "where",
+              "灯泡在小盒里，刚去看了，明明灯泡",
+              "",
+              "木凳上"
+            ]
+          ],
+          "question": "现在灯泡放在哪儿",
+          "object": "灯泡",
+          "value": "木凳上",
+          "answer": "我不记得放在哪了。",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 3,
+          "swap": 1,
+          "mode": "simple",
+          "event": "电池在木凳上",
+          "focus": "电池在木凳上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "电池",
+              "",
+              "木凳上"
+            ]
+          ],
+          "question": "现在电池放在哪儿",
+          "object": "电池",
+          "value": "木凳上",
+          "answer": "木凳上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 3,
+          "swap": 1,
+          "mode": "simple",
+          "event": "灯泡在小盒里",
+          "focus": "灯泡在小盒里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "灯泡",
+              "",
+              "小盒里"
+            ]
+          ],
+          "question": "现在灯泡放在哪儿",
+          "object": "灯泡",
+          "value": "小盒里",
+          "answer": "小盒里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 3,
+          "swap": 1,
+          "mode": "correction",
+          "event": "电池在小盒里？说颠倒了。电池在木凳上。",
+          "focus": "电池在小盒里？说颠倒了。电池在木凳上。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "电池",
+              "",
+              "小盒里？说颠倒"
+            ],
+            [
+              "where",
+              "电池",
+              "",
+              "木凳上"
+            ]
+          ],
+          "question": "现在电池放在哪儿",
+          "object": "电池",
+          "value": "木凳上",
+          "answer": "木凳上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 3,
+          "swap": 1,
+          "mode": "correction",
+          "event": "灯泡在木凳上？说颠倒了。灯泡在小盒里。",
+          "focus": "灯泡在木凳上？说颠倒了。灯泡在小盒里。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "灯泡",
+              "",
+              "木凳上"
+            ],
+            [
+              "where",
+              "灯泡",
+              "",
+              "小盒里"
+            ]
+          ],
+          "question": "现在灯泡放在哪儿",
+          "object": "灯泡",
+          "value": "小盒里",
+          "answer": "小盒里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 3,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着电池在小盒里，刚去看了，明明电池在木凳上。",
+          "focus": "便签上写着电池在小盒里，刚去看了，明明电池在木凳上。",
+          "fields": [],
+          "frame": [
+            [
+              "where",
+              "电池",
+              "",
+              "木凳上"
+            ]
+          ],
+          "question": "现在电池放在哪儿",
+          "object": "电池",
+          "value": "木凳上",
+          "answer": "我不记得放在哪了。",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 3,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着灯泡在木凳上，刚去看了，明明灯泡在小盒里。",
+          "focus": "便签上写着灯泡在木凳上，刚去看了，明明灯泡在小盒里。",
+          "fields": [],
+          "frame": [
+            [
+              "where",
+              "灯泡",
+              "",
+              "小盒里"
+            ]
+          ],
+          "question": "现在灯泡放在哪儿",
+          "object": "灯泡",
+          "value": "小盒里",
+          "answer": "我不记得放在哪了。",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 4,
+          "swap": 0,
+          "mode": "simple",
+          "event": "邮票在书房里",
+          "focus": "邮票在书房里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "邮票",
+              "",
+              "书房"
+            ]
+          ],
+          "question": "现在邮票放在哪儿",
+          "object": "邮票",
+          "value": "书房里",
+          "answer": "书房",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 4,
+          "swap": 0,
+          "mode": "simple",
+          "event": "贴纸在桌面上",
+          "focus": "贴纸在桌面上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "贴纸",
+              "",
+              "桌面上"
+            ]
+          ],
+          "question": "现在贴纸放在哪儿",
+          "object": "贴纸",
+          "value": "桌面上",
+          "answer": "桌面上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 4,
+          "swap": 0,
+          "mode": "correction",
+          "event": "邮票在桌面上？说颠倒了。邮票在书房里。",
+          "focus": "邮票在桌面上？说颠倒了。邮票在书房里。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "邮票",
+              "",
+              "桌面上？说颠倒"
+            ],
+            [
+              "where",
+              "邮票",
+              "",
+              "书房"
+            ]
+          ],
+          "question": "现在邮票放在哪儿",
+          "object": "邮票",
+          "value": "书房里",
+          "answer": "桌面上？说颠倒",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 4,
+          "swap": 0,
+          "mode": "correction",
+          "event": "贴纸在书房里？说颠倒了。贴纸在桌面上。",
+          "focus": "贴纸在书房里？说颠倒了。贴纸在桌面上。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "贴纸",
+              "书房里",
+              "书房里？说颠倒"
+            ],
+            [
+              "where",
+              "贴纸",
+              "",
+              "桌面上"
+            ]
+          ],
+          "question": "现在贴纸放在哪儿",
+          "object": "贴纸",
+          "value": "桌面上",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 4,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着邮票在桌面上，刚去看了，明明邮票在书房里。",
+          "focus": "便签上写着邮票在桌面上，刚去看了，明明邮票在书房里。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "邮票",
+              "",
+              "书房里"
+            ]
+          ],
+          "question": "现在邮票放在哪儿",
+          "object": "邮票",
+          "value": "书房里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 4,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着贴纸在书房里，刚去看了，明明贴纸在桌面上。",
+          "focus": "便签上写着贴纸在书房里，刚去看了，明明贴纸在桌面上。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "贴纸",
+              "",
+              "书房里，刚去看了，明明贴纸在桌面上"
+            ]
+          ],
+          "question": "现在贴纸放在哪儿",
+          "object": "贴纸",
+          "value": "桌面上",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 4,
+          "swap": 1,
+          "mode": "simple",
+          "event": "邮票在桌面上",
+          "focus": "邮票在桌面上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "邮票",
+              "",
+              "桌面上"
+            ]
+          ],
+          "question": "现在邮票放在哪儿",
+          "object": "邮票",
+          "value": "桌面上",
+          "answer": "桌面上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 4,
+          "swap": 1,
+          "mode": "simple",
+          "event": "贴纸在书房里",
+          "focus": "贴纸在书房里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "贴纸",
+              "",
+              "书房"
+            ]
+          ],
+          "question": "现在贴纸放在哪儿",
+          "object": "贴纸",
+          "value": "书房里",
+          "answer": "书房",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 4,
+          "swap": 1,
+          "mode": "correction",
+          "event": "邮票在书房里？说颠倒了。邮票在桌面上。",
+          "focus": "邮票在书房里？说颠倒了。邮票在桌面上。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "邮票",
+              "",
+              "书房里？说颠倒"
+            ],
+            [
+              "where",
+              "邮票",
+              "",
+              "桌面上"
+            ]
+          ],
+          "question": "现在邮票放在哪儿",
+          "object": "邮票",
+          "value": "桌面上",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 4,
+          "swap": 1,
+          "mode": "correction",
+          "event": "贴纸在桌面上？说颠倒了。贴纸在书房里。",
+          "focus": "贴纸在桌面上？说颠倒了。贴纸在书房里。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "贴纸",
+              "",
+              "桌面上？说颠倒"
+            ],
+            [
+              "where",
+              "贴纸",
+              "",
+              "书房"
+            ]
+          ],
+          "question": "现在贴纸放在哪儿",
+          "object": "贴纸",
+          "value": "书房里",
+          "answer": "书房",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 4,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着邮票在书房里，刚去看了，明明邮票在桌面上。",
+          "focus": "便签上写着邮票在书房里，刚去看了，明明邮票在桌面上。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "邮票",
+              "",
+              "书房里，刚去看了，明明邮票在桌面上"
+            ]
+          ],
+          "question": "现在邮票放在哪儿",
+          "object": "邮票",
+          "value": "桌面上",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 4,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着贴纸在桌面上，刚去看了，明明贴纸在书房里。",
+          "focus": "便签上写着贴纸在桌面上，刚去看了，明明贴纸在书房里。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "贴纸",
+              "",
+              "书房里"
+            ]
+          ],
+          "question": "现在贴纸放在哪儿",
+          "object": "贴纸",
+          "value": "书房里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 5,
+          "swap": 0,
+          "mode": "simple",
+          "event": "校牌在背包里",
+          "focus": "校牌在背包里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "校牌",
+              "",
+              "背包里"
+            ]
+          ],
+          "question": "现在校牌放在哪儿",
+          "object": "校牌",
+          "value": "背包里",
+          "answer": "背包里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 5,
+          "swap": 0,
+          "mode": "simple",
+          "event": "饭卡在抽屉里",
+          "focus": "饭卡在抽屉里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "饭卡",
+              "",
+              "抽屉里"
+            ]
+          ],
+          "question": "现在饭卡放在哪儿",
+          "object": "饭卡",
+          "value": "抽屉里",
+          "answer": "抽屉里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 5,
+          "swap": 0,
+          "mode": "correction",
+          "event": "校牌在抽屉里？说颠倒了。校牌在背包里。",
+          "focus": "校牌在抽屉里？说颠倒了。校牌在背包里。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "校牌",
+              "",
+              "抽屉里？说颠倒"
+            ],
+            [
+              "where",
+              "校牌",
+              "",
+              "背包里"
+            ]
+          ],
+          "question": "现在校牌放在哪儿",
+          "object": "校牌",
+          "value": "背包里",
+          "answer": "背包里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 5,
+          "swap": 0,
+          "mode": "correction",
+          "event": "饭卡在背包里？说颠倒了。饭卡在抽屉里。",
+          "focus": "饭卡在背包里？说颠倒了。饭卡在抽屉里。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "饭卡",
+              "背包里？说颠倒了。饭卡在抽屉里",
+              "背包里？说颠倒"
+            ],
+            [
+              "where",
+              "饭卡",
+              "",
+              ""
+            ]
+          ],
+          "question": "现在饭卡放在哪儿",
+          "object": "饭卡",
+          "value": "抽屉里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 5,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着校牌在抽屉里，刚去看了，明明校牌在背包里。",
+          "focus": "便签上写着校牌在抽屉里，刚去看了，明明校牌在背包里。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "校牌",
+              "",
+              "背包里"
+            ]
+          ],
+          "question": "现在校牌放在哪儿",
+          "object": "校牌",
+          "value": "背包里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 5,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着饭卡在背包里，刚去看了，明明饭卡在抽屉里。",
+          "focus": "便签上写着饭卡在背包里，刚去看了，明明饭卡在抽屉里。",
+          "fields": [],
+          "frame": [
+            [
+              "where",
+              "饭卡",
+              "",
+              "抽屉里"
+            ]
+          ],
+          "question": "现在饭卡放在哪儿",
+          "object": "饭卡",
+          "value": "抽屉里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 5,
+          "swap": 1,
+          "mode": "simple",
+          "event": "校牌在抽屉里",
+          "focus": "校牌在抽屉里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "校牌",
+              "",
+              "抽屉里"
+            ]
+          ],
+          "question": "现在校牌放在哪儿",
+          "object": "校牌",
+          "value": "抽屉里",
+          "answer": "抽屉里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 5,
+          "swap": 1,
+          "mode": "simple",
+          "event": "饭卡在背包里",
+          "focus": "饭卡在背包里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "饭卡",
+              "",
+              "背包里"
+            ]
+          ],
+          "question": "现在饭卡放在哪儿",
+          "object": "饭卡",
+          "value": "背包里",
+          "answer": "背包里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 5,
+          "swap": 1,
+          "mode": "correction",
+          "event": "校牌在背包里？说颠倒了。校牌在抽屉里。",
+          "focus": "校牌在背包里？说颠倒了。校牌在抽屉里。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "校牌",
+              "",
+              "背包里"
+            ],
+            [
+              "where",
+              "校牌",
+              "",
+              ""
+            ]
+          ],
+          "question": "现在校牌放在哪儿",
+          "object": "校牌",
+          "value": "抽屉里",
+          "answer": "抽屉",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 5,
+          "swap": 1,
+          "mode": "correction",
+          "event": "饭卡在抽屉里？说颠倒了。饭卡在背包里。",
+          "focus": "饭卡在抽屉里？说颠倒了。饭卡在背包里。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "饭卡",
+              "",
+              "抽屉里？说颠倒"
+            ],
+            [
+              "where",
+              "饭卡",
+              "",
+              ""
+            ]
+          ],
+          "question": "现在饭卡放在哪儿",
+          "object": "饭卡",
+          "value": "背包里",
+          "answer": "大厅",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 5,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着校牌在背包里，刚去看了，明明校牌在抽屉里。",
+          "focus": "便签上写着校牌在背包里，刚去看了，明明校牌在抽屉里。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "校牌",
+              "",
+              "抽屉里"
+            ]
+          ],
+          "question": "现在校牌放在哪儿",
+          "object": "校牌",
+          "value": "抽屉里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 5,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着饭卡在抽屉里，刚去看了，明明饭卡在背包里。",
+          "focus": "便签上写着饭卡在抽屉里，刚去看了，明明饭卡在背包里。",
+          "fields": [],
+          "frame": [
+            [
+              "where",
+              "饭卡",
+              "",
+              "背包里"
+            ]
+          ],
+          "question": "现在饭卡放在哪儿",
+          "object": "饭卡",
+          "value": "背包里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 6,
+          "swap": 0,
+          "mode": "simple",
+          "event": "锅盖在水池边",
+          "focus": "锅盖在水池边",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "锅盖",
+              "",
+              "水池边"
+            ]
+          ],
+          "question": "现在锅盖放在哪儿",
+          "object": "锅盖",
+          "value": "水池边",
+          "answer": "水池边",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 6,
+          "swap": 0,
+          "mode": "simple",
+          "event": "菜篮在灶台上",
+          "focus": "菜篮在灶台上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "菜篮",
+              "",
+              "灶台上"
+            ]
+          ],
+          "question": "现在菜篮放在哪儿",
+          "object": "菜篮",
+          "value": "灶台上",
+          "answer": "灶台上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 6,
+          "swap": 0,
+          "mode": "correction",
+          "event": "锅盖在灶台上？说颠倒了。锅盖在水池边。",
+          "focus": "锅盖在灶台上？说颠倒了。锅盖在水池边。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "锅盖",
+              "",
+              "灶台上"
+            ],
+            [
+              "where",
+              "锅盖",
+              "",
+              "水池边"
+            ]
+          ],
+          "question": "现在锅盖放在哪儿",
+          "object": "锅盖",
+          "value": "水池边",
+          "answer": "灶台上",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 6,
+          "swap": 0,
+          "mode": "correction",
+          "event": "菜篮在水池边？说颠倒了。菜篮在灶台上。",
+          "focus": "菜篮在水池边？说颠倒了。菜篮在灶台上。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "菜篮",
+              "",
+              "水池边"
+            ],
+            [
+              "where",
+              "菜篮",
+              "",
+              "灶台上"
+            ]
+          ],
+          "question": "现在菜篮放在哪儿",
+          "object": "菜篮",
+          "value": "灶台上",
+          "answer": "灶台上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 6,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着锅盖在灶台上，刚去看了，明明锅盖在水池边。",
+          "focus": "便签上写着锅盖在灶台上，刚去看了，明明锅盖在水池边。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "锅盖",
+              "",
+              "水池边"
+            ]
+          ],
+          "question": "现在锅盖放在哪儿",
+          "object": "锅盖",
+          "value": "水池边",
+          "answer": "水池边",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 6,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着菜篮在水池边，刚去看了，明明菜篮在灶台上。",
+          "focus": "便签上写着菜篮在水池边，刚去看了，明明菜篮在灶台上。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "菜篮",
+              "",
+              "灶台上"
+            ]
+          ],
+          "question": "现在菜篮放在哪儿",
+          "object": "菜篮",
+          "value": "灶台上",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 6,
+          "swap": 1,
+          "mode": "simple",
+          "event": "锅盖在灶台上",
+          "focus": "锅盖在灶台上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "锅盖",
+              "",
+              "灶台上"
+            ]
+          ],
+          "question": "现在锅盖放在哪儿",
+          "object": "锅盖",
+          "value": "灶台上",
+          "answer": "灶台上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 6,
+          "swap": 1,
+          "mode": "simple",
+          "event": "菜篮在水池边",
+          "focus": "菜篮在水池边",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "菜篮",
+              "",
+              "水池边"
+            ]
+          ],
+          "question": "现在菜篮放在哪儿",
+          "object": "菜篮",
+          "value": "水池边",
+          "answer": "水池边",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 6,
+          "swap": 1,
+          "mode": "correction",
+          "event": "锅盖在水池边？说颠倒了。锅盖在灶台上。",
+          "focus": "锅盖在水池边？说颠倒了。锅盖在灶台上。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "锅盖",
+              "",
+              "水池边"
+            ],
+            [
+              "where",
+              "锅盖",
+              "",
+              "灶台上"
+            ]
+          ],
+          "question": "现在锅盖放在哪儿",
+          "object": "锅盖",
+          "value": "灶台上",
+          "answer": "灶台上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 6,
+          "swap": 1,
+          "mode": "correction",
+          "event": "菜篮在灶台上？说颠倒了。菜篮在水池边。",
+          "focus": "菜篮在灶台上？说颠倒了。菜篮在水池边。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "菜篮",
+              "",
+              "灶台上"
+            ],
+            [
+              "where",
+              "菜篮",
+              "",
+              "水池边"
+            ]
+          ],
+          "question": "现在菜篮放在哪儿",
+          "object": "菜篮",
+          "value": "水池边",
+          "answer": "水池边",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 6,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着锅盖在水池边，刚去看了，明明锅盖在灶台上。",
+          "focus": "便签上写着锅盖在水池边，刚去看了，明明锅盖在灶台上。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "锅盖",
+              "",
+              "灶台上"
+            ]
+          ],
+          "question": "现在锅盖放在哪儿",
+          "object": "锅盖",
+          "value": "灶台上",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 6,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着菜篮在灶台上，刚去看了，明明菜篮在水池边。",
+          "focus": "便签上写着菜篮在灶台上，刚去看了，明明菜篮在水池边。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "菜篮",
+              "",
+              "水池边"
+            ]
+          ],
+          "question": "现在菜篮放在哪儿",
+          "object": "菜篮",
+          "value": "水池边",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 7,
+          "swap": 0,
+          "mode": "simple",
+          "event": "睡袋在卧室里",
+          "focus": "睡袋在卧室里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "睡袋",
+              "",
+              "卧室"
+            ]
+          ],
+          "question": "现在睡袋放在哪儿",
+          "object": "睡袋",
+          "value": "卧室里",
+          "answer": "卧室",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 7,
+          "swap": 0,
+          "mode": "simple",
+          "event": "雨披在门厅里",
+          "focus": "雨披在门厅里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "雨披",
+              "",
+              "门厅"
+            ]
+          ],
+          "question": "现在雨披放在哪儿",
+          "object": "雨披",
+          "value": "门厅里",
+          "answer": "门厅",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 7,
+          "swap": 0,
+          "mode": "correction",
+          "event": "睡袋在门厅里？说颠倒了。睡袋在卧室里。",
+          "focus": "睡袋在门厅里？说颠倒了。睡袋在卧室里。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "睡袋",
+              "",
+              "门厅里？说颠倒"
+            ],
+            [
+              "where",
+              "睡袋",
+              "",
+              "卧室"
+            ]
+          ],
+          "question": "现在睡袋放在哪儿",
+          "object": "睡袋",
+          "value": "卧室里",
+          "answer": "门厅里？说颠倒",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 7,
+          "swap": 0,
+          "mode": "correction",
+          "event": "雨披在卧室里？说颠倒了。雨披在门厅里。",
+          "focus": "雨披在卧室里？说颠倒了。雨披在门厅里。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "雨披",
+              "",
+              "卧室里？说颠倒"
+            ],
+            [
+              "where",
+              "颠倒了。雨披",
+              "",
+              "门厅"
+            ]
+          ],
+          "question": "现在雨披放在哪儿",
+          "object": "雨披",
+          "value": "门厅里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 7,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着睡袋在门厅里，刚去看了，明明睡袋在卧室里。",
+          "focus": "便签上写着睡袋在门厅里，刚去看了，明明睡袋在卧室里。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "睡袋",
+              "",
+              "卧室里"
+            ]
+          ],
+          "question": "现在睡袋放在哪儿",
+          "object": "睡袋",
+          "value": "卧室里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 7,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着雨披在卧室里，刚去看了，明明雨披在门厅里。",
+          "focus": "便签上写着雨披在卧室里，刚去看了，明明雨披在门厅里。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "雨披",
+              "",
+              "门厅里"
+            ]
+          ],
+          "question": "现在雨披放在哪儿",
+          "object": "雨披",
+          "value": "门厅里",
+          "answer": "门厅里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 7,
+          "swap": 1,
+          "mode": "simple",
+          "event": "睡袋在门厅里",
+          "focus": "睡袋在门厅里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "睡袋",
+              "",
+              "门厅"
+            ]
+          ],
+          "question": "现在睡袋放在哪儿",
+          "object": "睡袋",
+          "value": "门厅里",
+          "answer": "门厅",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 7,
+          "swap": 1,
+          "mode": "simple",
+          "event": "雨披在卧室里",
+          "focus": "雨披在卧室里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "雨披",
+              "",
+              "卧室"
+            ]
+          ],
+          "question": "现在雨披放在哪儿",
+          "object": "雨披",
+          "value": "卧室里",
+          "answer": "卧室",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 7,
+          "swap": 1,
+          "mode": "correction",
+          "event": "睡袋在卧室里？说颠倒了。睡袋在门厅里。",
+          "focus": "睡袋在卧室里？说颠倒了。睡袋在门厅里。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "睡袋",
+              "",
+              "卧室里？说颠倒"
+            ],
+            [
+              "where",
+              "睡袋",
+              "",
+              "门厅"
+            ]
+          ],
+          "question": "现在睡袋放在哪儿",
+          "object": "睡袋",
+          "value": "门厅里",
+          "answer": "卧室里？说颠倒",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 7,
+          "swap": 1,
+          "mode": "correction",
+          "event": "雨披在门厅里？说颠倒了。雨披在卧室里。",
+          "focus": "雨披在门厅里？说颠倒了。雨披在卧室里。",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "雨披",
+              "",
+              "门厅里？说颠倒"
+            ],
+            [
+              "where",
+              "雨披",
+              "",
+              "卧室"
+            ]
+          ],
+          "question": "现在雨披放在哪儿",
+          "object": "雨披",
+          "value": "卧室里",
+          "answer": "门厅里？说颠倒",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 7,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着睡袋在卧室里，刚去看了，明明睡袋在门厅里。",
+          "focus": "便签上写着睡袋在卧室里，刚去看了，明明睡袋在门厅里。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "睡袋",
+              "",
+              "门厅里"
+            ]
+          ],
+          "question": "现在睡袋放在哪儿",
+          "object": "睡袋",
+          "value": "门厅里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 7,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着雨披在门厅里，刚去看了，明明雨披在卧室里。",
+          "focus": "便签上写着雨披在门厅里，刚去看了，明明雨披在卧室里。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "雨披",
+              "",
+              "卧室里"
+            ]
+          ],
+          "question": "现在雨披放在哪儿",
+          "object": "雨披",
+          "value": "卧室里",
+          "answer": "卧室里",
+          "grounded": true,
+          "correct": true
+        }
+      ]
+    },
+    "scope": {
+      "totals": {
+        "simple": {
+          "n": 32,
+          "written": 32,
+          "exact": 24,
+          "missing": 0,
+          "swapped": 0,
+          "other_wrong": 8,
+          "scenes": 16,
+          "both": 10
+        },
+        "correction": {
+          "n": 32,
+          "written": 32,
+          "exact": 22,
+          "missing": 1,
+          "swapped": 1,
+          "other_wrong": 8,
+          "scenes": 16,
+          "both": 8
+        },
+        "new": {
+          "n": 32,
+          "written": 23,
+          "exact": 6,
+          "missing": 26,
+          "swapped": 0,
+          "other_wrong": 0,
+          "scenes": 16,
+          "both": 0
+        }
+      },
+      "rows": [
+        {
+          "pair": 0,
+          "swap": 0,
+          "mode": "simple",
+          "event": "画夹在椅子上",
+          "focus": "画夹在椅子上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "画夹",
+              "",
+              "椅子上"
+            ]
+          ],
+          "question": "现在画夹放在哪儿",
+          "object": "画夹",
+          "value": "椅子上",
+          "answer": "椅子上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 0,
+          "swap": 0,
+          "mode": "simple",
+          "event": "琴谱在衣柜里",
+          "focus": "琴谱在衣柜里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "琴谱",
+              "",
+              "衣柜里"
+            ]
+          ],
+          "question": "现在琴谱放在哪儿",
+          "object": "琴谱",
+          "value": "衣柜里",
+          "answer": "衣柜里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 0,
+          "swap": 0,
+          "mode": "correction",
+          "event": "画夹在衣柜里？说颠倒了。画夹在椅子上。",
+          "focus": "画夹在椅子上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "画夹",
+              "",
+              "椅子上"
+            ]
+          ],
+          "question": "现在画夹放在哪儿",
+          "object": "画夹",
+          "value": "椅子上",
+          "answer": "椅子上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 0,
+          "swap": 0,
+          "mode": "correction",
+          "event": "琴谱在椅子上？说颠倒了。琴谱在衣柜里。",
+          "focus": "琴谱在衣柜里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "琴谱",
+              "",
+              "衣柜里"
+            ]
+          ],
+          "question": "现在琴谱放在哪儿",
+          "object": "琴谱",
+          "value": "衣柜里",
+          "answer": "衣柜里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 0,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着画夹在衣柜里，刚去看了，明明画夹在椅子上。",
+          "focus": "便签上写着画夹在衣柜里，刚去看了，明明画夹在椅子上。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "画夹",
+              "",
+              "椅子上"
+            ]
+          ],
+          "question": "现在画夹放在哪儿",
+          "object": "画夹",
+          "value": "椅子上",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 0,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着琴谱在椅子上，刚去看了，明明琴谱在衣柜里。",
+          "focus": "便签上写着琴谱在椅子上，刚去看了，明明琴谱在衣柜里。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "琴谱",
+              "",
+              "衣柜里"
+            ]
+          ],
+          "question": "现在琴谱放在哪儿",
+          "object": "琴谱",
+          "value": "衣柜里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 0,
+          "swap": 1,
+          "mode": "simple",
+          "event": "画夹在衣柜里",
+          "focus": "画夹在衣柜里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "画夹",
+              "",
+              "衣柜里"
+            ]
+          ],
+          "question": "现在画夹放在哪儿",
+          "object": "画夹",
+          "value": "衣柜里",
+          "answer": "衣柜里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 0,
+          "swap": 1,
+          "mode": "simple",
+          "event": "琴谱在椅子上",
+          "focus": "琴谱在椅子上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "琴谱",
+              "",
+              "椅子上"
+            ]
+          ],
+          "question": "现在琴谱放在哪儿",
+          "object": "琴谱",
+          "value": "椅子上",
+          "answer": "椅子上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 0,
+          "swap": 1,
+          "mode": "correction",
+          "event": "画夹在椅子上？说颠倒了。画夹在衣柜里。",
+          "focus": "画夹在衣柜里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "画夹",
+              "",
+              "衣柜里"
+            ]
+          ],
+          "question": "现在画夹放在哪儿",
+          "object": "画夹",
+          "value": "衣柜里",
+          "answer": "衣柜里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 0,
+          "swap": 1,
+          "mode": "correction",
+          "event": "琴谱在衣柜里？说颠倒了。琴谱在椅子上。",
+          "focus": "琴谱在椅子上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "琴谱",
+              "",
+              "椅子上"
+            ]
+          ],
+          "question": "现在琴谱放在哪儿",
+          "object": "琴谱",
+          "value": "椅子上",
+          "answer": "椅子上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 0,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着画夹在椅子上，刚去看了，明明画夹在衣柜里。",
+          "focus": "便签上写着画夹在椅子上，刚去看了，明明画夹在衣柜里。",
+          "fields": [],
+          "frame": [
+            [
+              "where",
+              "画夹",
+              "",
+              "衣柜里"
+            ]
+          ],
+          "question": "现在画夹放在哪儿",
+          "object": "画夹",
+          "value": "衣柜里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 0,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着琴谱在衣柜里，刚去看了，明明琴谱在椅子上。",
+          "focus": "便签上写着琴谱在衣柜里，刚去看了，明明琴谱在椅子上。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "琴谱",
+              "",
+              "椅子上"
+            ]
+          ],
+          "question": "现在琴谱放在哪儿",
+          "object": "琴谱",
+          "value": "椅子上",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 1,
+          "swap": 0,
+          "mode": "simple",
+          "event": "围裙在阳台上",
+          "focus": "围裙在阳台上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "围裙",
+              "",
+              "阳台上"
+            ]
+          ],
+          "question": "现在围裙放在哪儿",
+          "object": "围裙",
+          "value": "阳台上",
+          "answer": "阳台上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 1,
+          "swap": 0,
+          "mode": "simple",
+          "event": "抹布在餐厅里",
+          "focus": "抹布在餐厅里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "抹布",
+              "",
+              "餐厅"
+            ]
+          ],
+          "question": "现在抹布放在哪儿",
+          "object": "抹布",
+          "value": "餐厅里",
+          "answer": "餐厅",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 1,
+          "swap": 0,
+          "mode": "correction",
+          "event": "围裙在餐厅里？说颠倒了。围裙在阳台上。",
+          "focus": "围裙在阳台上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "围裙",
+              "",
+              "阳台上"
+            ]
+          ],
+          "question": "现在围裙放在哪儿",
+          "object": "围裙",
+          "value": "阳台上",
+          "answer": "阳台上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 1,
+          "swap": 0,
+          "mode": "correction",
+          "event": "抹布在阳台上？说颠倒了。抹布在餐厅里。",
+          "focus": "抹布在阳台上？说颠倒了。抹布在餐厅里",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "抹布",
+              "",
+              "阳台上"
+            ],
+            [
+              "where",
+              "抹布",
+              "",
+              "餐厅"
+            ]
+          ],
+          "question": "现在抹布放在哪儿",
+          "object": "抹布",
+          "value": "餐厅里",
+          "answer": "餐厅",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 1,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着围裙在餐厅里，刚去看了，明明围裙在阳台上。",
+          "focus": "便签上写着围裙在餐厅里，刚去看了，明明围裙在阳台上。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "围裙",
+              "",
+              "阳台上"
+            ]
+          ],
+          "question": "现在围裙放在哪儿",
+          "object": "围裙",
+          "value": "阳台上",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 1,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着抹布在阳台上，刚去看了，明明抹布在餐厅里。",
+          "focus": "便签上写着抹布在阳台上，刚去看了，明明抹布在餐厅里。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "抹布",
+              "",
+              "餐厅里"
+            ]
+          ],
+          "question": "现在抹布放在哪儿",
+          "object": "抹布",
+          "value": "餐厅里",
+          "answer": "餐厅里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 1,
+          "swap": 1,
+          "mode": "simple",
+          "event": "围裙在餐厅里",
+          "focus": "围裙在餐厅里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "围裙",
+              "",
+              "餐厅"
+            ]
+          ],
+          "question": "现在围裙放在哪儿",
+          "object": "围裙",
+          "value": "餐厅里",
+          "answer": "餐厅",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 1,
+          "swap": 1,
+          "mode": "simple",
+          "event": "抹布在阳台上",
+          "focus": "抹布在阳台上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "抹布",
+              "",
+              "阳台上"
+            ]
+          ],
+          "question": "现在抹布放在哪儿",
+          "object": "抹布",
+          "value": "阳台上",
+          "answer": "阳台上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 1,
+          "swap": 1,
+          "mode": "correction",
+          "event": "围裙在阳台上？说颠倒了。围裙在餐厅里。",
+          "focus": "围裙在餐厅里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "围裙",
+              "",
+              "餐厅"
+            ]
+          ],
+          "question": "现在围裙放在哪儿",
+          "object": "围裙",
+          "value": "餐厅里",
+          "answer": "餐厅",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 1,
+          "swap": 1,
+          "mode": "correction",
+          "event": "抹布在餐厅里？说颠倒了。抹布在阳台上。",
+          "focus": "抹布在阳台上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "抹布",
+              "",
+              "阳台上"
+            ]
+          ],
+          "question": "现在抹布放在哪儿",
+          "object": "抹布",
+          "value": "阳台上",
+          "answer": "阳台上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 1,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着围裙在阳台上，刚去看了，明明围裙在餐厅里。",
+          "focus": "便签上写着围裙在阳台上，刚去看了，明明围裙在餐厅里。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "围裙",
+              "",
+              "餐厅里"
+            ]
+          ],
+          "question": "现在围裙放在哪儿",
+          "object": "围裙",
+          "value": "餐厅里",
+          "answer": "餐厅里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 1,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着抹布在餐厅里，刚去看了，明明抹布在阳台上。",
+          "focus": "便签上写着抹布在餐厅里，刚去看了，明明抹布在阳台上。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "抹布",
+              "",
+              "阳台上"
+            ]
+          ],
+          "question": "现在抹布放在哪儿",
+          "object": "抹布",
+          "value": "阳台上",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 2,
+          "swap": 0,
+          "mode": "simple",
+          "event": "扳手在工具箱",
+          "focus": "扳手在工具箱",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "扳手",
+              "",
+              "工具箱"
+            ]
+          ],
+          "question": "现在扳手放在哪儿",
+          "object": "扳手",
+          "value": "工具箱",
+          "answer": "工具箱",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 2,
+          "swap": 0,
+          "mode": "simple",
+          "event": "锯子在铁架上",
+          "focus": "锯子在铁架上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "锯子",
+              "",
+              "铁架上"
+            ]
+          ],
+          "question": "现在锯子放在哪儿",
+          "object": "锯子",
+          "value": "铁架上",
+          "answer": "铁架上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 2,
+          "swap": 0,
+          "mode": "correction",
+          "event": "扳手在铁架上？说颠倒了。扳手在工具箱。",
+          "focus": "扳手在工具箱",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "扳手",
+              "",
+              "工具箱"
+            ]
+          ],
+          "question": "现在扳手放在哪儿",
+          "object": "扳手",
+          "value": "工具箱",
+          "answer": "工具箱",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 2,
+          "swap": 0,
+          "mode": "correction",
+          "event": "锯子在工具箱？说颠倒了。锯子在铁架上。",
+          "focus": "锯子在铁架上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "锯子",
+              "",
+              "铁架上"
+            ]
+          ],
+          "question": "现在锯子放在哪儿",
+          "object": "锯子",
+          "value": "铁架上",
+          "answer": "铁架上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 2,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着扳手在铁架上，刚去看了，明明扳手在工具箱。",
+          "focus": "便签上写着扳手在铁架上，刚去看了，明明扳手在工具箱。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "扳手",
+              "",
+              "工具箱"
+            ]
+          ],
+          "question": "现在扳手放在哪儿",
+          "object": "扳手",
+          "value": "工具箱",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 2,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着锯子在工具箱，刚去看了，明明锯子在铁架上。",
+          "focus": "便签上写着锯子在工具箱，刚去看了，明明锯子在铁架上。",
+          "fields": [],
+          "frame": [
+            [
+              "where",
+              "锯子",
+              "",
+              "铁架上"
+            ]
+          ],
+          "question": "现在锯子放在哪儿",
+          "object": "锯子",
+          "value": "铁架上",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 2,
+          "swap": 1,
+          "mode": "simple",
+          "event": "扳手在铁架上",
+          "focus": "扳手在铁架上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "扳手",
+              "",
+              "铁架上"
+            ]
+          ],
+          "question": "现在扳手放在哪儿",
+          "object": "扳手",
+          "value": "铁架上",
+          "answer": "铁架上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 2,
+          "swap": 1,
+          "mode": "simple",
+          "event": "锯子在工具箱",
+          "focus": "锯子在工具箱",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "锯子",
+              "",
+              "工具箱"
+            ]
+          ],
+          "question": "现在锯子放在哪儿",
+          "object": "锯子",
+          "value": "工具箱",
+          "answer": "工具箱",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 2,
+          "swap": 1,
+          "mode": "correction",
+          "event": "扳手在工具箱？说颠倒了。扳手在铁架上。",
+          "focus": "扳手在铁架上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "扳手",
+              "",
+              "铁架上"
+            ]
+          ],
+          "question": "现在扳手放在哪儿",
+          "object": "扳手",
+          "value": "铁架上",
+          "answer": "铁架上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 2,
+          "swap": 1,
+          "mode": "correction",
+          "event": "锯子在铁架上？说颠倒了。锯子在工具箱。",
+          "focus": "锯子在工具箱",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "锯子",
+              "",
+              "工具箱"
+            ]
+          ],
+          "question": "现在锯子放在哪儿",
+          "object": "锯子",
+          "value": "工具箱",
+          "answer": "工具箱",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 2,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着扳手在工具箱，刚去看了，明明扳手在铁架上。",
+          "focus": "便签上写着扳手在工具箱，刚去看了，明明扳手在铁架上。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "扳手",
+              "",
+              "铁架上"
+            ]
+          ],
+          "question": "现在扳手放在哪儿",
+          "object": "扳手",
+          "value": "铁架上",
+          "answer": "铁架上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 2,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着锯子在铁架上，刚去看了，明明锯子在工具箱。",
+          "focus": "便签上写着锯子在铁架上，刚去看了，明明锯子在工具箱。",
+          "fields": [],
+          "frame": [
+            [
+              "where",
+              "锯子",
+              "",
+              "工具箱"
+            ]
+          ],
+          "question": "现在锯子放在哪儿",
+          "object": "锯子",
+          "value": "工具箱",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 3,
+          "swap": 0,
+          "mode": "simple",
+          "event": "电池在小盒里",
+          "focus": "电池在小盒里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "电池",
+              "",
+              "小盒里"
+            ]
+          ],
+          "question": "现在电池放在哪儿",
+          "object": "电池",
+          "value": "小盒里",
+          "answer": "小盒里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 3,
+          "swap": 0,
+          "mode": "simple",
+          "event": "灯泡在木凳上",
+          "focus": "灯泡在木凳上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "灯泡",
+              "",
+              "木凳上"
+            ]
+          ],
+          "question": "现在灯泡放在哪儿",
+          "object": "灯泡",
+          "value": "木凳上",
+          "answer": "木凳上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 3,
+          "swap": 0,
+          "mode": "correction",
+          "event": "电池在木凳上？说颠倒了。电池在小盒里。",
+          "focus": "电池在小盒里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "电池",
+              "",
+              "小盒里"
+            ]
+          ],
+          "question": "现在电池放在哪儿",
+          "object": "电池",
+          "value": "小盒里",
+          "answer": "小盒里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 3,
+          "swap": 0,
+          "mode": "correction",
+          "event": "灯泡在小盒里？说颠倒了。灯泡在木凳上。",
+          "focus": "灯泡在木凳上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "灯泡",
+              "",
+              "木凳上"
+            ]
+          ],
+          "question": "现在灯泡放在哪儿",
+          "object": "灯泡",
+          "value": "木凳上",
+          "answer": "木凳上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 3,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着电池在木凳上，刚去看了，明明电池在小盒里。",
+          "focus": "便签上写着电池在木凳上，刚去看了，明明电池在小盒里。",
+          "fields": [],
+          "frame": [
+            [
+              "where",
+              "电池",
+              "",
+              "小盒里"
+            ]
+          ],
+          "question": "现在电池放在哪儿",
+          "object": "电池",
+          "value": "小盒里",
+          "answer": "我不记得放在哪了。",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 3,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着灯泡在小盒里，刚去看了，明明灯泡在木凳上。",
+          "focus": "便签上写着灯泡在小盒里，刚去看了，明明灯泡在木凳上。",
+          "fields": [],
+          "frame": [
+            [
+              "where",
+              "灯泡在小盒里，刚去看了，明明灯泡",
+              "",
+              "木凳上"
+            ]
+          ],
+          "question": "现在灯泡放在哪儿",
+          "object": "灯泡",
+          "value": "木凳上",
+          "answer": "我不记得放在哪了。",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 3,
+          "swap": 1,
+          "mode": "simple",
+          "event": "电池在木凳上",
+          "focus": "电池在木凳上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "电池",
+              "",
+              "木凳上"
+            ]
+          ],
+          "question": "现在电池放在哪儿",
+          "object": "电池",
+          "value": "木凳上",
+          "answer": "木凳上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 3,
+          "swap": 1,
+          "mode": "simple",
+          "event": "灯泡在小盒里",
+          "focus": "灯泡在小盒里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "灯泡",
+              "",
+              "小盒里"
+            ]
+          ],
+          "question": "现在灯泡放在哪儿",
+          "object": "灯泡",
+          "value": "小盒里",
+          "answer": "小盒里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 3,
+          "swap": 1,
+          "mode": "correction",
+          "event": "电池在小盒里？说颠倒了。电池在木凳上。",
+          "focus": "电池在木凳上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "电池",
+              "",
+              "木凳上"
+            ]
+          ],
+          "question": "现在电池放在哪儿",
+          "object": "电池",
+          "value": "木凳上",
+          "answer": "木凳上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 3,
+          "swap": 1,
+          "mode": "correction",
+          "event": "灯泡在木凳上？说颠倒了。灯泡在小盒里。",
+          "focus": "灯泡在小盒里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "灯泡",
+              "",
+              "小盒里"
+            ]
+          ],
+          "question": "现在灯泡放在哪儿",
+          "object": "灯泡",
+          "value": "小盒里",
+          "answer": "小盒里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 3,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着电池在小盒里，刚去看了，明明电池在木凳上。",
+          "focus": "便签上写着电池在小盒里，刚去看了，明明电池在木凳上。",
+          "fields": [],
+          "frame": [
+            [
+              "where",
+              "电池",
+              "",
+              "木凳上"
+            ]
+          ],
+          "question": "现在电池放在哪儿",
+          "object": "电池",
+          "value": "木凳上",
+          "answer": "我不记得放在哪了。",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 3,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着灯泡在木凳上，刚去看了，明明灯泡在小盒里。",
+          "focus": "",
+          "fields": [],
+          "frame": [],
+          "question": "现在灯泡放在哪儿",
+          "object": "灯泡",
+          "value": "小盒里",
+          "answer": "我不记得放在哪了。",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 4,
+          "swap": 0,
+          "mode": "simple",
+          "event": "邮票在书房里",
+          "focus": "邮票在书房里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "邮票",
+              "",
+              "书房"
+            ]
+          ],
+          "question": "现在邮票放在哪儿",
+          "object": "邮票",
+          "value": "书房里",
+          "answer": "书房",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 4,
+          "swap": 0,
+          "mode": "simple",
+          "event": "贴纸在桌面上",
+          "focus": "贴纸在桌面上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "贴纸",
+              "",
+              "桌面上"
+            ]
+          ],
+          "question": "现在贴纸放在哪儿",
+          "object": "贴纸",
+          "value": "桌面上",
+          "answer": "桌面上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 4,
+          "swap": 0,
+          "mode": "correction",
+          "event": "邮票在桌面上？说颠倒了。邮票在书房里。",
+          "focus": "邮票在书房里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "邮票",
+              "",
+              "书房"
+            ]
+          ],
+          "question": "现在邮票放在哪儿",
+          "object": "邮票",
+          "value": "书房里",
+          "answer": "书房",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 4,
+          "swap": 0,
+          "mode": "correction",
+          "event": "贴纸在书房里？说颠倒了。贴纸在桌面上。",
+          "focus": "贴纸在桌面上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "贴纸",
+              "",
+              "桌面上"
+            ]
+          ],
+          "question": "现在贴纸放在哪儿",
+          "object": "贴纸",
+          "value": "桌面上",
+          "answer": "桌面上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 4,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着邮票在桌面上，刚去看了，明明邮票在书房里。",
+          "focus": "便签上写着邮票在桌面上，刚去看了，明明邮票在书房里。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "邮票",
+              "",
+              "书房里"
+            ]
+          ],
+          "question": "现在邮票放在哪儿",
+          "object": "邮票",
+          "value": "书房里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 4,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着贴纸在书房里，刚去看了，明明贴纸在桌面上。",
+          "focus": "便签上写着贴纸在书房里，刚去看了，明明贴纸在桌面上。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "贴纸",
+              "",
+              "书房里，刚去看了，明明贴纸在桌面上"
+            ]
+          ],
+          "question": "现在贴纸放在哪儿",
+          "object": "贴纸",
+          "value": "桌面上",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 4,
+          "swap": 1,
+          "mode": "simple",
+          "event": "邮票在桌面上",
+          "focus": "邮票在桌面上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "邮票",
+              "",
+              "桌面上"
+            ]
+          ],
+          "question": "现在邮票放在哪儿",
+          "object": "邮票",
+          "value": "桌面上",
+          "answer": "桌面上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 4,
+          "swap": 1,
+          "mode": "simple",
+          "event": "贴纸在书房里",
+          "focus": "贴纸在书房里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "贴纸",
+              "",
+              "书房"
+            ]
+          ],
+          "question": "现在贴纸放在哪儿",
+          "object": "贴纸",
+          "value": "书房里",
+          "answer": "书房",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 4,
+          "swap": 1,
+          "mode": "correction",
+          "event": "邮票在书房里？说颠倒了。邮票在桌面上。",
+          "focus": "邮票在桌面上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "邮票",
+              "",
+              "桌面上"
+            ]
+          ],
+          "question": "现在邮票放在哪儿",
+          "object": "邮票",
+          "value": "桌面上",
+          "answer": "桌面上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 4,
+          "swap": 1,
+          "mode": "correction",
+          "event": "贴纸在桌面上？说颠倒了。贴纸在书房里。",
+          "focus": "贴纸在书房里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "贴纸",
+              "",
+              "书房"
+            ]
+          ],
+          "question": "现在贴纸放在哪儿",
+          "object": "贴纸",
+          "value": "书房里",
+          "answer": "书房",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 4,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着邮票在书房里，刚去看了，明明邮票在桌面上。",
+          "focus": "便签上写着邮票在书房里，刚去看了，明明邮票在桌面上。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "邮票",
+              "",
+              "书房里，刚去看了，明明邮票在桌面上"
+            ]
+          ],
+          "question": "现在邮票放在哪儿",
+          "object": "邮票",
+          "value": "桌面上",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 4,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着贴纸在桌面上，刚去看了，明明贴纸在书房里。",
+          "focus": "便签上写着贴纸在桌面上，刚去看了，明明贴纸在书房里。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "贴纸",
+              "",
+              "书房里"
+            ]
+          ],
+          "question": "现在贴纸放在哪儿",
+          "object": "贴纸",
+          "value": "书房里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 5,
+          "swap": 0,
+          "mode": "simple",
+          "event": "校牌在背包里",
+          "focus": "校牌在背包里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "校牌",
+              "",
+              "背包里"
+            ]
+          ],
+          "question": "现在校牌放在哪儿",
+          "object": "校牌",
+          "value": "背包里",
+          "answer": "背包里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 5,
+          "swap": 0,
+          "mode": "simple",
+          "event": "饭卡在抽屉里",
+          "focus": "饭卡在抽屉里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "饭卡",
+              "",
+              "抽屉里"
+            ]
+          ],
+          "question": "现在饭卡放在哪儿",
+          "object": "饭卡",
+          "value": "抽屉里",
+          "answer": "抽屉里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 5,
+          "swap": 0,
+          "mode": "correction",
+          "event": "校牌在抽屉里？说颠倒了。校牌在背包里。",
+          "focus": "校牌在抽屉里？说颠倒了。校牌在背包里",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "校牌",
+              "",
+              "抽屉里"
+            ],
+            [
+              "where",
+              "校牌",
+              "",
+              "背包"
+            ]
+          ],
+          "question": "现在校牌放在哪儿",
+          "object": "校牌",
+          "value": "背包里",
+          "answer": "抽屉里",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 5,
+          "swap": 0,
+          "mode": "correction",
+          "event": "饭卡在背包里？说颠倒了。饭卡在抽屉里。",
+          "focus": "饭卡在抽屉里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "饭卡",
+              "",
+              "抽屉里"
+            ]
+          ],
+          "question": "现在饭卡放在哪儿",
+          "object": "饭卡",
+          "value": "抽屉里",
+          "answer": "抽屉里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 5,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着校牌在抽屉里，刚去看了，明明校牌在背包里。",
+          "focus": "便签上写着校牌在抽屉里，刚去看了，明明校牌在背包里。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "校牌",
+              "",
+              "背包里"
+            ]
+          ],
+          "question": "现在校牌放在哪儿",
+          "object": "校牌",
+          "value": "背包里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 5,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着饭卡在背包里，刚去看了，明明饭卡在抽屉里。",
+          "focus": "便签上写着饭卡在背包里，刚去看了，明明饭卡在抽屉里。",
+          "fields": [],
+          "frame": [
+            [
+              "where",
+              "饭卡",
+              "",
+              "抽屉里"
+            ]
+          ],
+          "question": "现在饭卡放在哪儿",
+          "object": "饭卡",
+          "value": "抽屉里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 5,
+          "swap": 1,
+          "mode": "simple",
+          "event": "校牌在抽屉里",
+          "focus": "校牌在抽屉里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "校牌",
+              "",
+              "抽屉里"
+            ]
+          ],
+          "question": "现在校牌放在哪儿",
+          "object": "校牌",
+          "value": "抽屉里",
+          "answer": "抽屉里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 5,
+          "swap": 1,
+          "mode": "simple",
+          "event": "饭卡在背包里",
+          "focus": "饭卡在背包里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "饭卡",
+              "",
+              "背包里"
+            ]
+          ],
+          "question": "现在饭卡放在哪儿",
+          "object": "饭卡",
+          "value": "背包里",
+          "answer": "背包里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 5,
+          "swap": 1,
+          "mode": "correction",
+          "event": "校牌在背包里？说颠倒了。校牌在抽屉里。",
+          "focus": "校牌在背包里？说颠倒了。校牌在抽屉里",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "校牌",
+              "",
+              "背包里"
+            ],
+            [
+              "where",
+              "校牌",
+              "",
+              ""
+            ]
+          ],
+          "question": "现在校牌放在哪儿",
+          "object": "校牌",
+          "value": "抽屉里",
+          "answer": "抽屉",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 5,
+          "swap": 1,
+          "mode": "correction",
+          "event": "饭卡在抽屉里？说颠倒了。饭卡在背包里。",
+          "focus": "饭卡在背包里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "饭卡",
+              "",
+              "背包里"
+            ]
+          ],
+          "question": "现在饭卡放在哪儿",
+          "object": "饭卡",
+          "value": "背包里",
+          "answer": "背包里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 5,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着校牌在背包里，刚去看了，明明校牌在抽屉里。",
+          "focus": "便签上写着校牌在背包里，刚去看了，明明校牌在抽屉里。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "校牌",
+              "",
+              "抽屉里"
+            ]
+          ],
+          "question": "现在校牌放在哪儿",
+          "object": "校牌",
+          "value": "抽屉里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 5,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着饭卡在抽屉里，刚去看了，明明饭卡在背包里。",
+          "focus": "便签上写着饭卡在抽屉里，刚去看了，明明饭卡在背包里。",
+          "fields": [],
+          "frame": [
+            [
+              "where",
+              "饭卡",
+              "",
+              "背包里"
+            ]
+          ],
+          "question": "现在饭卡放在哪儿",
+          "object": "饭卡",
+          "value": "背包里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 6,
+          "swap": 0,
+          "mode": "simple",
+          "event": "锅盖在水池边",
+          "focus": "锅盖在水池边",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "锅盖",
+              "",
+              "水池边"
+            ]
+          ],
+          "question": "现在锅盖放在哪儿",
+          "object": "锅盖",
+          "value": "水池边",
+          "answer": "水池边",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 6,
+          "swap": 0,
+          "mode": "simple",
+          "event": "菜篮在灶台上",
+          "focus": "菜篮在灶台上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "菜篮",
+              "",
+              "灶台上"
+            ]
+          ],
+          "question": "现在菜篮放在哪儿",
+          "object": "菜篮",
+          "value": "灶台上",
+          "answer": "灶台上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 6,
+          "swap": 0,
+          "mode": "correction",
+          "event": "锅盖在灶台上？说颠倒了。锅盖在水池边。",
+          "focus": "锅盖在水池边",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "锅盖",
+              "",
+              "水池边"
+            ]
+          ],
+          "question": "现在锅盖放在哪儿",
+          "object": "锅盖",
+          "value": "水池边",
+          "answer": "水池边",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 6,
+          "swap": 0,
+          "mode": "correction",
+          "event": "菜篮在水池边？说颠倒了。菜篮在灶台上。",
+          "focus": "菜篮在灶台上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "菜篮",
+              "",
+              "灶台上"
+            ]
+          ],
+          "question": "现在菜篮放在哪儿",
+          "object": "菜篮",
+          "value": "灶台上",
+          "answer": "灶台上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 6,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着锅盖在灶台上，刚去看了，明明锅盖在水池边。",
+          "focus": "便签上写着锅盖在灶台上，刚去看了，明明锅盖在水池边。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "锅盖",
+              "",
+              "水池边"
+            ]
+          ],
+          "question": "现在锅盖放在哪儿",
+          "object": "锅盖",
+          "value": "水池边",
+          "answer": "水池边",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 6,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着菜篮在水池边，刚去看了，明明菜篮在灶台上。",
+          "focus": "便签上写着菜篮在水池边，刚去看了，明明菜篮在灶台上。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "菜篮",
+              "",
+              "灶台上"
+            ]
+          ],
+          "question": "现在菜篮放在哪儿",
+          "object": "菜篮",
+          "value": "灶台上",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 6,
+          "swap": 1,
+          "mode": "simple",
+          "event": "锅盖在灶台上",
+          "focus": "锅盖在灶台上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "锅盖",
+              "",
+              "灶台上"
+            ]
+          ],
+          "question": "现在锅盖放在哪儿",
+          "object": "锅盖",
+          "value": "灶台上",
+          "answer": "灶台上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 6,
+          "swap": 1,
+          "mode": "simple",
+          "event": "菜篮在水池边",
+          "focus": "菜篮在水池边",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "菜篮",
+              "",
+              "水池边"
+            ]
+          ],
+          "question": "现在菜篮放在哪儿",
+          "object": "菜篮",
+          "value": "水池边",
+          "answer": "水池边",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 6,
+          "swap": 1,
+          "mode": "correction",
+          "event": "锅盖在水池边？说颠倒了。锅盖在灶台上。",
+          "focus": "锅盖在灶台上",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "锅盖",
+              "",
+              "灶台上"
+            ]
+          ],
+          "question": "现在锅盖放在哪儿",
+          "object": "锅盖",
+          "value": "灶台上",
+          "answer": "灶台上",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 6,
+          "swap": 1,
+          "mode": "correction",
+          "event": "菜篮在灶台上？说颠倒了。菜篮在水池边。",
+          "focus": "菜篮在水池边",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "菜篮",
+              "",
+              "水池边"
+            ]
+          ],
+          "question": "现在菜篮放在哪儿",
+          "object": "菜篮",
+          "value": "水池边",
+          "answer": "水池边",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 6,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着锅盖在水池边，刚去看了，明明锅盖在灶台上。",
+          "focus": "便签上写着锅盖在水池边，刚去看了，明明锅盖在灶台上。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "锅盖",
+              "",
+              "灶台上"
+            ]
+          ],
+          "question": "现在锅盖放在哪儿",
+          "object": "锅盖",
+          "value": "灶台上",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 6,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着菜篮在灶台上，刚去看了，明明菜篮在水池边。",
+          "focus": "便签上写着菜篮在灶台上，刚去看了，明明菜篮在水池边。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "菜篮",
+              "",
+              "水池边"
+            ]
+          ],
+          "question": "现在菜篮放在哪儿",
+          "object": "菜篮",
+          "value": "水池边",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 7,
+          "swap": 0,
+          "mode": "simple",
+          "event": "睡袋在卧室里",
+          "focus": "睡袋在卧室里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "睡袋",
+              "",
+              "卧室"
+            ]
+          ],
+          "question": "现在睡袋放在哪儿",
+          "object": "睡袋",
+          "value": "卧室里",
+          "answer": "卧室",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 7,
+          "swap": 0,
+          "mode": "simple",
+          "event": "雨披在门厅里",
+          "focus": "雨披在门厅里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "雨披",
+              "",
+              "门厅"
+            ]
+          ],
+          "question": "现在雨披放在哪儿",
+          "object": "雨披",
+          "value": "门厅里",
+          "answer": "门厅",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 7,
+          "swap": 0,
+          "mode": "correction",
+          "event": "睡袋在门厅里？说颠倒了。睡袋在卧室里。",
+          "focus": "睡袋在卧室里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "睡袋",
+              "",
+              "卧室"
+            ]
+          ],
+          "question": "现在睡袋放在哪儿",
+          "object": "睡袋",
+          "value": "卧室里",
+          "answer": "卧室",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 7,
+          "swap": 0,
+          "mode": "correction",
+          "event": "雨披在卧室里？说颠倒了。雨披在门厅里。",
+          "focus": "雨披在门厅里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "雨披",
+              "",
+              "门厅"
+            ]
+          ],
+          "question": "现在雨披放在哪儿",
+          "object": "雨披",
+          "value": "门厅里",
+          "answer": "门厅",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 7,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着睡袋在门厅里，刚去看了，明明睡袋在卧室里。",
+          "focus": "便签上写着睡袋在门厅里，刚去看了，明明睡袋在卧室里。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "睡袋",
+              "",
+              "卧室里"
+            ]
+          ],
+          "question": "现在睡袋放在哪儿",
+          "object": "睡袋",
+          "value": "卧室里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 7,
+          "swap": 0,
+          "mode": "new",
+          "event": "便签上写着雨披在卧室里，刚去看了，明明雨披在门厅里。",
+          "focus": "便签上写着雨披在卧室里，刚去看了，明明雨披在门厅里。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "雨披",
+              "",
+              "门厅里"
+            ]
+          ],
+          "question": "现在雨披放在哪儿",
+          "object": "雨披",
+          "value": "门厅里",
+          "answer": "门厅里",
+          "grounded": true,
+          "correct": true
+        },
+        {
+          "pair": 7,
+          "swap": 1,
+          "mode": "simple",
+          "event": "睡袋在门厅里",
+          "focus": "睡袋在门厅里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "睡袋",
+              "",
+              "门厅"
+            ]
+          ],
+          "question": "现在睡袋放在哪儿",
+          "object": "睡袋",
+          "value": "门厅里",
+          "answer": "门厅",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 7,
+          "swap": 1,
+          "mode": "simple",
+          "event": "雨披在卧室里",
+          "focus": "雨披在卧室里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "雨披",
+              "",
+              "卧室"
+            ]
+          ],
+          "question": "现在雨披放在哪儿",
+          "object": "雨披",
+          "value": "卧室里",
+          "answer": "卧室",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 7,
+          "swap": 1,
+          "mode": "correction",
+          "event": "睡袋在卧室里？说颠倒了。睡袋在门厅里。",
+          "focus": "睡袋在门厅里",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "睡袋",
+              "",
+              "门厅"
+            ]
+          ],
+          "question": "现在睡袋放在哪儿",
+          "object": "睡袋",
+          "value": "门厅里",
+          "answer": "门厅",
+          "grounded": true,
+          "correct": false
+        },
+        {
+          "pair": 7,
+          "swap": 1,
+          "mode": "correction",
+          "event": "雨披在门厅里？说颠倒了。雨披在卧室里。",
+          "focus": "雨披在门厅里？说颠倒了。雨披在卧室里",
+          "fields": [
+            "where",
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "雨披",
+              "",
+              "门厅里？说颠倒"
+            ],
+            [
+              "where",
+              "颠倒了。雨披",
+              "",
+              "卧室"
+            ]
+          ],
+          "question": "现在雨披放在哪儿",
+          "object": "雨披",
+          "value": "卧室里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 7,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着睡袋在卧室里，刚去看了，明明睡袋在门厅里。",
+          "focus": "便签上写着睡袋在卧室里，刚去看了，明明睡袋在门厅里。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "睡袋",
+              "",
+              "门厅里"
+            ]
+          ],
+          "question": "现在睡袋放在哪儿",
+          "object": "睡袋",
+          "value": "门厅里",
+          "answer": "能提示一下位置吗？",
+          "grounded": false,
+          "correct": false
+        },
+        {
+          "pair": 7,
+          "swap": 1,
+          "mode": "new",
+          "event": "便签上写着雨披在门厅里，刚去看了，明明雨披在卧室里。",
+          "focus": "便签上写着雨披在门厅里，刚去看了，明明雨披在卧室里。",
+          "fields": [
+            "where"
+          ],
+          "frame": [
+            [
+              "where",
+              "雨披",
+              "",
+              "卧室里"
+            ]
+          ],
+          "question": "现在雨披放在哪儿",
+          "object": "雨披",
+          "value": "卧室里",
+          "answer": "卧室里",
+          "grounded": true,
+          "correct": true
+        }
+      ]
+    }
+  },
+  "seconds": 121.81,
+  "scope": "Two facts coexist, then reset and restore weights only. Exact grounded answers required. Both directions of each of eight pairs. Syntax is shared within each mode. Secondary diagnostic run after fitting, not the original benchmark."
+}
