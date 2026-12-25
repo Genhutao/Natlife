@@ -65,3 +65,19 @@ python -B -m natlife.native_pattern_blind seal --name studio208 --reader days1 -
 python -B -m natlife.native_pattern_blind seal --name studio208 --reader days2 --gate d1 --tag v89b
 python -B -m natlife.native_pattern_blind compare v89a v89b
 ```
+
+## 扩大自然表达蒸馏后的结果
+
+[独立批次](natlife/results/pattern_archive_narrative2400.json)排除试采，合成 2,400 组，2,398 组取得完整复核。两份结果不全的样本未补入。复核时打乱顺序并重映射字段。27,058 句中有 24,903 句通过，去重划分后训练 19,101 种、验证 2,721 种。合成和复核使用同一教师，仍可能有共同偏差。
+
+[days4](natlife/results/pattern_fit_days4.json)与 days3 同从 days2 开始，运行 4,300 步。验证句的类别和各字段位置同时正确从 692 增至 2,604。在 831 句应忽略的材料中，误写经历从 701 降至 8。只比较单句读入时的表现，不能从中推断跨日回忆也有同样的提升。
+
+| 读取器和基座 | 固定经历答对 | 两侧均对 | 自然经历答对 | 两侧均对 |
+| --- | ---: | ---: | ---: | ---: |
+| days3，208 | [101/120](natlife/results/pattern_eval_v89c.json) | 49/60 | [44/80](natlife/results/pattern_blind_v89c.json) | 17/40 |
+| days4，208 | [100/120](natlife/results/pattern_eval_v89d.json) | 48/60 | [43/80](natlife/results/pattern_blind_v89d.json) | 16/40 |
+| days4，224 | [100/120](natlife/results/pattern_eval_v89e.json) | 48/60 | [43/80](natlife/results/pattern_blind_v89e.json) | 16/40 |
+
+这组自然经历已经用于诊断，此后只作为回归。两次 days4 在相同自然输入中均为有依据 35/65、无依据 8/15。两种基座的汇总一致，不能据此断定底层表征一致。固定经历中 120 次恢复和 60 次清空检查通过。24 日与 180 日为模拟时间。保留旧读取器。后续需将人、物和判据分别交换，逐步检查片段识别、交叉干扰和读出。
+
+保留本机台账和原始快照时，可使用 `python -B -m natlife.native_pattern_learn --archive narrative2400 --tag days4 --steps 4300` 复现训练。使用上方评测命令时读入 days4，基座分别改为 studio208、studio224，报告使用新标签。

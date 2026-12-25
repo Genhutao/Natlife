@@ -1,0 +1,173 @@
+{
+  "tag": "studio224",
+  "rank": 224,
+  "alpha": 448,
+  "threads": 4,
+  "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+  "parent": "studio208.pt",
+  "parent_sha256": "314e5a996ea112e143f2cd0c77e5bfea77463b758e82d08b75e36fb929ad32d1",
+  "trainable": 133414400,
+  "modules": 220,
+  "rates": {
+    "write": 9e-05,
+    "read": 1.2e-05,
+    "general": 5e-06
+  },
+  "seed": 486202,
+  "torch": "2.15.0+cpu",
+  "curriculum": {
+    "archive": "wide83",
+    "sha256": "236d1f02258a1ef606fd62d70b9920b301494447a579bdd2c13858037733e603",
+    "prior": "d9c7c7180bd111a6638b81c8a043716f86c2d0b060d54bb7621aa3a616c3ed39",
+    "steps": 3735,
+    "visits": {
+      "count": 360,
+      "reserved": "b3d4bbe424ef305dc90e90305d902c5b2c639e316ed23a521b5866d0cc58342f",
+      "fitted": "5baa5d7761fa959dd0072613d41a4516b4c79dcd5a36a44db44c9b11194af0b3"
+    },
+    "groups": {
+      "weights": {
+        "steps": 360,
+        "answers": 720,
+        "positions": 74960,
+        "targets": 1996
+      },
+      "language": {
+        "steps": 2592,
+        "answers": 15037,
+        "positions": 809020,
+        "targets": 431037,
+        "contrasts": 0
+      },
+      "reference": {
+        "steps": 360,
+        "answers": 720,
+        "positions": 74960,
+        "targets": 1996,
+        "contrasts": 360
+      },
+      "selected": {
+        "steps": 108,
+        "answers": 648,
+        "positions": 24557,
+        "targets": 2037,
+        "contrasts": 0
+      },
+      "links": {
+        "steps": 216,
+        "answers": 432,
+        "positions": 34050,
+        "targets": 1364
+      },
+      "fork": {
+        "steps": 62,
+        "answers": 366,
+        "positions": 14024,
+        "targets": 6095,
+        "contrasts": 62
+      },
+      "missing": {
+        "steps": 37,
+        "answers": 219,
+        "positions": 4687,
+        "targets": 1472,
+        "contrasts": 0
+      }
+    },
+    "fingerprint": "8d23a9b6713a4a335d39883afcc9adec0d03eeadb6f75880e0267b8e42774363"
+  },
+  "code": {
+    "natlife/joint_fit.py": "da5d76e18be15e110975ae55aabac0a5c538e36fb31b552a74e72ce641c4bef8",
+    "natlife/joint_course.py": "b85ad80aa5edc5943f20764361d5c9e4efd505b444da0368510e0b002c14b94e",
+    "natlife/joint_scenes.py": "527f753d394806bd07ed81ea1b69ddb0825671b779b3a582fa79a27ab39f7c6f",
+    "natlife/native_train.py": "36d7aecd454efb07519ce31c7e15de8663e5ed530dd0ef73f1bff2c2ec3a71f8",
+    "natlife/native_encounter.py": "f392a77e1b607c92f1e33202fd806f4955f36d2d6aa010245b30f8b1626bfbcf",
+    "natlife/scene_batch.py": "6668455d2316f65dd182d15b998e85cef7a33e9a9e40d01521e727f9b1fbd889",
+    "natlife/continual.py": "b1bf2b45952f6cbebd230e616db9bdc6374a53cbfea6ba7df8e531ad460c31af",
+    "natlife/adhara_lora.py": "574b8048a42ad53f826588d151d7197366dbe7796a82aa1604947a9541628614",
+    "natlife/native_isolation.py": "e4eaf0ab9913100e75462e40f2bf5375d9bbad90e34faf492145a9097726160b",
+    "natlife/choice_lesson.py": "35200e1e9209eda79af813172b2f6c471b5adbef90681ea3b0107d854413e197",
+    "natlife/distill.py": "34b7f6c4707082176f3c26507df2a9bdef177475d20422b8502c462194e450e9",
+    "natlife/reading_train.py": "4637e15ee03c24f9e7ae98eb0fb4f2a920123e78fb7529604ef7a3b45f68f212",
+    "external/Adhara2/neural/model.py": "823fa4b5d253e680d4e8b0c08ec8376727ad3bbd225399b7a5aa5650d51fdcb2",
+    "external/Adhara2/neural/memory_layer.py": "9dff14d4367a0014ede051c148cfcd03788bcb374f2c3c952cc60f607c11843b",
+    "external/Adhara2/neural/tokenizer.py": "601702f1c0b82aa9088fecb4230704c97c69a77957ace64693a807ba685cd96f",
+    "natlife/breadth_fit.py": "306d060f64fc99134e5baa0e6d874efc3b7b5196db56246b38c0e680ac4d076c",
+    "natlife/breadth_course.py": "1cec9da9eb7b1ee21efe9869d85386be08bb5d3cf23d3dfec5577c00e2c9d1f5",
+    "natlife/fork_archive.py": "32760aae63b4a5e78a68130ebc41187b6971ce4fef774487c4beaf81b665d95f",
+    "natlife/studio_forks.py": "ec6a4423d5c38a7e572e42c7ff252e04a7958b465932f1c78059812d31ef373b",
+    "natlife/visit_course.py": "461335e8008ee7375274d658975b754c2f5123793b5a0c9218dcdd5ad98279e2",
+    "natlife/visit_eval.py": "fbb6bcb6859dfc13827c50c2200f4d0c1c7e31a4c930a8868f6f092469c89f3a"
+  },
+  "recall_recompute_from": 1375,
+  "direct_writer": "ebcf478e982999909ac9909f515f22e4a354a2e3cde30f0b0fdf0e8ff6fb00c5",
+  "metrics": {
+    "weights": {
+      "steps": 360,
+      "loss": 1.942949562797892,
+      "write_updates": 360,
+      "two_positive_margins": 62,
+      "pairs": 360
+    },
+    "language": {
+      "steps": 2592,
+      "loss": 2.603174417889045,
+      "write_updates": 311,
+      "two_positive_margins": 0,
+      "pairs": 0
+    },
+    "reference": {
+      "steps": 360,
+      "loss": 0.6940852036935717,
+      "write_updates": 0,
+      "two_positive_margins": 0,
+      "pairs": 0
+    },
+    "selected": {
+      "steps": 108,
+      "loss": 0.0008228176764499005,
+      "write_updates": 0,
+      "two_positive_margins": 0,
+      "pairs": 0
+    },
+    "links": {
+      "steps": 216,
+      "loss": 2.160587709190117,
+      "write_updates": 216,
+      "two_positive_margins": 27,
+      "pairs": 216
+    },
+    "fork": {
+      "steps": 62,
+      "loss": 3.6473084611277424,
+      "write_updates": 0,
+      "two_positive_margins": 0,
+      "pairs": 0
+    },
+    "missing": {
+      "steps": 37,
+      "loss": 0.4352641661424895,
+      "write_updates": 0,
+      "two_positive_margins": 0,
+      "pairs": 0
+    }
+  },
+  "before": {
+    "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+    "memory": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_tensors": 100,
+    "base_tensors": 471,
+    "lora_factors": 440
+  },
+  "after": {
+    "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+    "memory": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_tensors": 100,
+    "base_tensors": 471,
+    "lora_factors": 440
+  },
+  "resumed_at": 1375,
+  "elapsed": 18290.66,
+  "scope": "Offline language, selected events and differentiated temporary writes. Margins and losses are training diagnostics. The active chat service is unchanged.",
+  "sha256": "b1970e314798ccfadcffb0a7f7c787dd16d4715ddeffabd3b810a0a1323d9ca9"
+}
