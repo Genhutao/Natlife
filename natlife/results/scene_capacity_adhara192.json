@@ -1,0 +1,372 @@
+{
+  "history": {
+    "prefix_examples": 44891,
+    "separate_input_positions": 6916146,
+    "shared_input_positions": 2557734,
+    "snapshot_scenes": 12805,
+    "additional_replay_draws": 72
+  },
+  "by_family": {
+    "empathy": 680,
+    "explain": 668,
+    "analogy": 657,
+    "relations": 597,
+    "nested": 590,
+    "topic": 654,
+    "everyday": 654,
+    "evidence": 658,
+    "history": 609,
+    "scope": 601,
+    "pragmatics": 650,
+    "instruction": 648,
+    "revision": 12,
+    "fragments": 640,
+    "route": 14,
+    "creative": 658,
+    "role": 670,
+    "premise": 718,
+    "metacognition": 657,
+    "multilingual": 650,
+    "belief": 12,
+    "coding": 501,
+    "counterfactual": 19,
+    "reason": 588
+  },
+  "checksums": {
+    "studio64.train.jsonl": "d58c61af276f8bd0ca3f95aab28813dc1c832f1562a1ac8b7e3da3a979816110",
+    "studio64.holdout.jsonl": "0781fa2f7a2c78aaa65a0467701463d344d03b7122418ad94f2142486c0963a1",
+    "studio80.train.jsonl": "04dc7b81c5cbaf38e80947169b18666b6168cd1ce1197953ae9186cfdec59314",
+    "studio80.holdout.jsonl": "e0a9720f34ebc377a4f612ddea0170bcbb52c3de8fbf9a2c5e1d503c1856512b",
+    "studio96.train.jsonl": "a8fd8e9a5e3de6a60e4161016e0c89dc3bbdd6eda00a254c2f76e73f13fe82f1",
+    "studio96.holdout.jsonl": "6a1f80a2efc2dd6fcdcc0867a13830028cf62e51ccfc8b65a9e844ad47a510c8",
+    "studio112.train.jsonl": "c9f40937fcf4619334e689311802e6bbc05678cee798df7601b7c88cb5a667f9",
+    "studio112.holdout.jsonl": "4d25452e38e685b4d5b67fba5e17604a1b157d34706b9544849c5228d0977146",
+    "studio128.train.jsonl": "63864a23b2e1f8f101f79478ffe02caa41e76be4d3c12dff4ae5e0c982975a38",
+    "studio128.holdout.jsonl": "9ee8de4da82291a7976669ff32f6e1d6482ca7b21b6271c2cd3f7f9800545918",
+    "studio144.train.jsonl": "ff87cc7f2c68568f19de6ee07ab5fea28ac38e27b56d8948ab218d9e8b03d782",
+    "studio144.holdout.jsonl": "83bf044f789d83a08674962b1cc635ace6a6582fabebe2472b9802f1e45ddd32",
+    "studio160.train.jsonl": "f192c5a37295046afda6de5562f23cb363e6a21364f47ba5e09037a59227c8f4",
+    "studio160.holdout.jsonl": "0eaed2be4f4da121ee849d1c6d32598ae29f2da78781d9e1c059595b9a80115a",
+    "studio176.train.jsonl": "59e4baaf3c14b543f0e3ddab1f5df08aff0906491aa9b4593c85061e4f9c0a19",
+    "studio176.holdout.jsonl": "1424fb37ae1a336cd1e6f063aeeb0e787d4eba9e70363e479a4c83ca2056246a"
+  },
+  "inventory": {
+    "by_eligibility": {
+      "train_scenes": 9792,
+      "train_turns": 43036,
+      "holdout_scenes": 1203,
+      "holdout_turns": 5266,
+      "rejected": 335,
+      "awaiting_review": 4455
+    },
+    "families": 24,
+    "uid_presence": {
+      "train_to_train": 8849,
+      "holdout_to_holdout": 1096,
+      "train_to_absent": 943,
+      "holdout_to_absent": 107
+    }
+  },
+  "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+  "adapter": "621cdd055d90c459f1b91bc9fc4ae8394fc48ababe049512faaa07828c73b51a",
+  "sources": {
+    "scene_batch.py": "6668455d2316f65dd182d15b998e85cef7a33e9a9e40d01521e727f9b1fbd889",
+    "scene_capacity.py": "d15d70ce01638dd03790639f27f50cfb1d56d4a2c5fd04bfcb93f7d4cff3bb8d",
+    "continual.py": "b1bf2b45952f6cbebd230e616db9bdc6374a53cbfea6ba7df8e531ad460c31af",
+    "studio_train.py": "fa6b7a40b809e6c1ed83acd17458df2fbfa53adbca2ec29c7712d918a1fe4ff9",
+    "distill.py": "34b7f6c4707082176f3c26507df2a9bdef177475d20422b8502c462194e450e9"
+  },
+  "results": [
+    {
+      "family": "analogy",
+      "turns": 4,
+      "targets": 84,
+      "different_top1": 0,
+      "max_logit_error": 1.1444091796875e-05,
+      "mean_loss_difference": 2.384185791015625e-07,
+      "seconds": {
+        "independent": 2.121330800000578,
+        "shared": 1.0052324999123812
+      }
+    },
+    {
+      "family": "belief",
+      "turns": 3,
+      "targets": 9,
+      "different_top1": 0,
+      "max_logit_error": 2.288818359375e-05,
+      "mean_loss_difference": 2.384185791015625e-07,
+      "seconds": {
+        "shared": 0.906416599988006,
+        "independent": 2.4170025000348687
+      }
+    },
+    {
+      "family": "coding",
+      "turns": 5,
+      "targets": 174,
+      "different_top1": 0,
+      "max_logit_error": 2.4944543838500977e-05,
+      "mean_loss_difference": 2.384185791015625e-07,
+      "seconds": {
+        "independent": 4.19728419999592,
+        "shared": 0.8931054999120533
+      }
+    },
+    {
+      "family": "counterfactual",
+      "turns": 3,
+      "targets": 9,
+      "different_top1": 0,
+      "max_logit_error": 1.430511474609375e-05,
+      "mean_loss_difference": 2.3245811462402344e-06,
+      "seconds": {
+        "shared": 1.6094309000764042,
+        "independent": 5.1526336000533774
+      }
+    },
+    {
+      "family": "creative",
+      "turns": 3,
+      "targets": 53,
+      "different_top1": 0,
+      "max_logit_error": 1.33514404296875e-05,
+      "mean_loss_difference": 2.384185791015625e-07,
+      "seconds": {
+        "independent": 1.7933106999844313,
+        "shared": 1.4515323999803513
+      }
+    },
+    {
+      "family": "empathy",
+      "turns": 5,
+      "targets": 100,
+      "different_top1": 0,
+      "max_logit_error": 1.5020370483398438e-05,
+      "mean_loss_difference": 4.76837158203125e-07,
+      "seconds": {
+        "shared": 0.9171756999567151,
+        "independent": 4.104751099948771
+      }
+    },
+    {
+      "family": "everyday",
+      "turns": 5,
+      "targets": 123,
+      "different_top1": 0,
+      "max_logit_error": 1.33514404296875e-05,
+      "mean_loss_difference": 0.0,
+      "seconds": {
+        "independent": 3.4893354000523686,
+        "shared": 0.746176699991338
+      }
+    },
+    {
+      "family": "evidence",
+      "turns": 5,
+      "targets": 93,
+      "different_top1": 0,
+      "max_logit_error": 1.2755393981933594e-05,
+      "mean_loss_difference": 4.76837158203125e-07,
+      "seconds": {
+        "shared": 0.5318634998984635,
+        "independent": 2.596390400081873
+      }
+    },
+    {
+      "family": "explain",
+      "turns": 5,
+      "targets": 153,
+      "different_top1": 0,
+      "max_logit_error": 1.5020370483398438e-05,
+      "mean_loss_difference": 2.384185791015625e-07,
+      "seconds": {
+        "independent": 4.826283700065687,
+        "shared": 0.8639031000202522
+      }
+    },
+    {
+      "family": "fragments",
+      "turns": 3,
+      "targets": 70,
+      "different_top1": 0,
+      "max_logit_error": 1.430511474609375e-05,
+      "mean_loss_difference": 2.384185791015625e-07,
+      "seconds": {
+        "shared": 0.5481323000276461,
+        "independent": 1.162017299910076
+      }
+    },
+    {
+      "family": "history",
+      "turns": 4,
+      "targets": 101,
+      "different_top1": 0,
+      "max_logit_error": 1.239776611328125e-05,
+      "mean_loss_difference": 4.76837158203125e-07,
+      "seconds": {
+        "independent": 2.897017400013283,
+        "shared": 0.6086291000247002
+      }
+    },
+    {
+      "family": "instruction",
+      "turns": 3,
+      "targets": 54,
+      "different_top1": 0,
+      "max_logit_error": 1.621246337890625e-05,
+      "mean_loss_difference": 1.1920928955078125e-07,
+      "seconds": {
+        "shared": 0.7037237000185996,
+        "independent": 2.0113563999766484
+      }
+    },
+    {
+      "family": "metacognition",
+      "turns": 5,
+      "targets": 110,
+      "different_top1": 0,
+      "max_logit_error": 1.6927719116210938e-05,
+      "mean_loss_difference": 3.5762786865234375e-07,
+      "seconds": {
+        "independent": 3.147456799983047,
+        "shared": 0.7461700999410823
+      }
+    },
+    {
+      "family": "multilingual",
+      "turns": 3,
+      "targets": 34,
+      "different_top1": 0,
+      "max_logit_error": 1.4543533325195312e-05,
+      "mean_loss_difference": 0.0,
+      "seconds": {
+        "shared": 0.6570995000656694,
+        "independent": 0.9688577000051737
+      }
+    },
+    {
+      "family": "nested",
+      "turns": 4,
+      "targets": 116,
+      "different_top1": 0,
+      "max_logit_error": 1.2993812561035156e-05,
+      "mean_loss_difference": 1.1920928955078125e-07,
+      "seconds": {
+        "independent": 3.3956338999560103,
+        "shared": 0.7640173999825493
+      }
+    },
+    {
+      "family": "pragmatics",
+      "turns": 5,
+      "targets": 93,
+      "different_top1": 0,
+      "max_logit_error": 1.2636184692382812e-05,
+      "mean_loss_difference": 2.384185791015625e-07,
+      "seconds": {
+        "shared": 0.49504480010364205,
+        "independent": 2.499009299906902
+      }
+    },
+    {
+      "family": "premise",
+      "turns": 7,
+      "targets": 125,
+      "different_top1": 0,
+      "max_logit_error": 1.2636184692382812e-05,
+      "mean_loss_difference": 2.384185791015625e-07,
+      "seconds": {
+        "independent": 7.563575599924661,
+        "shared": 0.9455216999631375
+      }
+    },
+    {
+      "family": "reason",
+      "turns": 3,
+      "targets": 88,
+      "different_top1": 0,
+      "max_logit_error": 1.049041748046875e-05,
+      "mean_loss_difference": 0.0,
+      "seconds": {
+        "shared": 0.8271447999868542,
+        "independent": 1.7783668000483885
+      }
+    },
+    {
+      "family": "relations",
+      "turns": 3,
+      "targets": 62,
+      "different_top1": 0,
+      "max_logit_error": 1.239776611328125e-05,
+      "mean_loss_difference": 3.5762786865234375e-07,
+      "seconds": {
+        "independent": 1.157460300019011,
+        "shared": 0.5134369999868795
+      }
+    },
+    {
+      "family": "revision",
+      "turns": 3,
+      "targets": 9,
+      "different_top1": 0,
+      "max_logit_error": 1.0609626770019531e-05,
+      "mean_loss_difference": 1.3213139027357101e-08,
+      "seconds": {
+        "shared": 1.030433899955824,
+        "independent": 2.6576630000490695
+      }
+    },
+    {
+      "family": "role",
+      "turns": 4,
+      "targets": 78,
+      "different_top1": 0,
+      "max_logit_error": 1.4781951904296875e-05,
+      "mean_loss_difference": 2.384185791015625e-07,
+      "seconds": {
+        "independent": 1.8417473000008613,
+        "shared": 0.5920281000435352
+      }
+    },
+    {
+      "family": "route",
+      "turns": 3,
+      "targets": 9,
+      "different_top1": 0,
+      "max_logit_error": 1.2159347534179688e-05,
+      "mean_loss_difference": 2.3096799850463867e-07,
+      "seconds": {
+        "shared": 0.8936223000055179,
+        "independent": 2.5672989001031965
+      }
+    },
+    {
+      "family": "scope",
+      "turns": 5,
+      "targets": 100,
+      "different_top1": 0,
+      "max_logit_error": 1.239776611328125e-05,
+      "mean_loss_difference": 0.0,
+      "seconds": {
+        "independent": 4.589618400088511,
+        "shared": 0.7334898998960853
+      }
+    },
+    {
+      "family": "topic",
+      "turns": 5,
+      "targets": 87,
+      "different_top1": 0,
+      "max_logit_error": 1.4066696166992188e-05,
+      "mean_loss_difference": 4.76837158203125e-07,
+      "seconds": {
+        "shared": 0.539794999989681,
+        "independent": 2.6682501999894157
+      }
+    }
+  ],
+  "torch": "2.15.0+cpu",
+  "threads": 4,
+  "scope": "Initial studio64..176 language subsets only. Inventory uses accepted scene IDs, not unique semantics. One qualifying 3-8 turn training scene per family for forward numerical comparisons. CPU eval, independent prefixes right-padded together versus one shared sequence, excluding tokenization. No optimization or live memory. Timings are descriptive, not projected training speed."
+}
