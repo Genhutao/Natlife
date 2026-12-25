@@ -174,12 +174,18 @@ def validate(tok, net, rows):
     return dict(counts)
 
 
-def train(tag, archive, steps, width, parent, seed, contrast=False):
+def train(tag, archive, steps, width, parent, seed, contrast=False, rehearse=False):
     sampler = draw
     if contrast:
         from .native_pattern_contrast import paired_draw
 
         sampler = paired_draw
+    if rehearse:
+        from .native_pattern_rehearse import draw_rehearsal, rehearsal
+
+        if not contrast:
+            raise ValueError("rehearsal requires the contrast curriculum")
+        sampler = draw_rehearsal
     if not tag.isalnum() or steps < 1 or width < 8:
         raise ValueError("invalid fit")
     target = STORE / f"pattern_{tag}.pt"
@@ -201,6 +207,12 @@ def train(tag, archive, steps, width, parent, seed, contrast=False):
     from .pattern_blind import cases
 
     protected.update(fingerprint(s) for c in cases() for s in (*c["events"], c["question"]))
+    if rehearse:
+        from .native_pattern_compete import contrasts
+
+        protected.update(
+            fingerprint(v) for _, _, _, q, arms in contrasts() for lines, _ in arms for v in (*lines, q)
+        )
     if ledger & protected:
         raise ValueError("reader parent saw a reserved sentence")
     check = Random(81609)
@@ -232,9 +244,12 @@ def train(tag, archive, steps, width, parent, seed, contrast=False):
         rows, ng = sampler(r, data, protected, width)
         counts.update(x.intent for x in rows)
         ledger.update(fingerprint(x.text) for x in rows)
-        out = net(batch(tok, [x.text for x in rows]))
+        item = batch(tok, [x.text for x in rows])
+        out = net(item)
         primary, correct = loss_fn(out, rows)
         loss = primary + 0.15 * matches(out.cue, ng)
+        if rehearse:
+            loss = loss + 0.16 * rehearsal(net, item, out, rows)
         opt.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0, error_if_nonfinite=True)
@@ -266,7 +281,10 @@ def train(tag, archive, steps, width, parent, seed, contrast=False):
     )
     if contrast:
         files += ("native_pattern_contrast.py",)
+    if rehearse:
+        files += ("native_pattern_rehearse.py", "native_plastic.py", "native_pattern_compete.py")
     saved = dict(
+        rehearse=rehearse,
         contrast=contrast,
         tag=tag,
         steps=steps,
@@ -302,4 +320,5 @@ if __name__ == "__main__":
     cli.add_argument("--width", type=int, default=32)
     cli.add_argument("--seed", type=int, default=946521)
     cli.add_argument("--contrast", action="store_true")
+    cli.add_argument("--rehearse", action="store_true")
     train(**vars(cli.parse_args()))

@@ -106,3 +106,26 @@ python -B -m natlife.native_pattern_blind compare v89e v89f
 python -B -m natlife.native_pattern_compete --name studio224 --reader days4 --tag r96a
 python -B -m natlife.native_pattern_compete --name studio224 --reader days5 --tag r96b
 ```
+
+## 写入内容的训练
+
+[days6](natlife/results/pattern_fit_days6.json)从 days5 延续 1,800 步，新增 55,786 种输入。[训练批次](natlife/native_pattern_rehearse.py)中四句共享人物和情境。第一句给出一次经历，第二句换日改写，第三句改变结果或说话人，第四句只换掉关键内容。训练时让正确位置对应的词向量和结束标记提供监督，梯度穿过模型自己预测的软边界。比较写入坐标中差异最大的词元，要求改写后仍接近，替换关键内容后可区分。推理时无标准位置、目标答案或额外原文缓存。新语料和训练目标一起变化，未做等量训练的单因素消融。
+
+| 同一基座与问题 | days4 | days5 | days6 |
+| --- | ---: | ---: | ---: |
+| 自然表达回归答对 | 43/80 | 72/80 | [73/80](natlife/results/pattern_blind_v89g.json) |
+| 自然表达两侧都对 | 16/40 | 34/40 | 34/40 |
+| 竞争线索答对 | 37/80 | 47/80 | [64/80](natlife/results/pattern_compete_r96c.json) |
+| 竞争线索两侧都对 | 9/40 | 15/40 | 28/40 |
+| 竞争线索有依据 | 19/60 | 27/60 | 44/60 |
+| 竞争线索无依据 | 18/20 | 20/20 | 20/20 |
+
+竞争线索题在 days5 后已用于诊断。days6 对两套题均检查原句隔离，仍按回归报告。倾听从 4/16 提高到 14/16，放松从 6/16 提高到 11/16。日期单独变化的 10 对中 8 对两侧都正确，最近一次经历只有 5 对两侧都正确。改写匹配仍会漏掉事件。这些检查覆盖五类合成关系，使用按事件顺序输入的模拟日期，未覆盖真实时间积累、任意顺序的补叙、无提示的自发调用或自由聊天的所有话题。
+
+```powershell
+python -B -m natlife.native_pattern_learn --tag days6 --archive narrative2400 --parent days5 --seed 268952 --steps 1800 --contrast --rehearse
+python -B -m natlife.native_pattern_compete --name studio224 --reader days6 --tag r96c
+python -B -m natlife.native_pattern_blind seal --name studio224 --reader days6 --gate d1 --tag v89g
+python -B -m natlife.native_pattern_blind compare v89f v89g
+python -B -m natlife.native_pattern_eval --name studio224 --reader days6 --gate d1 --tag v89g --threads 2
+```
