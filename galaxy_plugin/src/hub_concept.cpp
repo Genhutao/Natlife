@@ -18,14 +18,14 @@ std::string event_epistemic(const json& e) {
         if (jstr(p, "status", "") == "failed") return "failed";
         return "executed";
     }
-    if (topic == "mind_thought") return "expressed";
+    if (topic == "mind_thought") return roleplay ? "roleplay" : "expressed";
     if (topic == "maintenance_result") {
         if (roleplay) return "roleplay";
         if (jbool(p, "blocked", false)) return "pending";
         if (jbool(p, "unhandled", false)) return "record";
         return "executed";
     }
-    if (topic == "prop_registered") return "observed";
+    if (topic == "prop_registered") return roleplay ? "roleplay" : "observed";
     if (topic == "standby_loop") return roleplay ? "roleplay" : "executed";
     if (topic == "maintenance_action") {
         if (roleplay) return "roleplay";
@@ -73,7 +73,10 @@ std::string event_summary(const json& e) {
         if (!jstr(p, "error", "").empty()) s += "（" + utf8_truncate(jstr(p, "error", ""), 60) + "）";
         return s;
     }
-    if (topic == "world_observed") return "感知：" + utf8_truncate(jstr(p, "text", ""), 90);
+    if (topic == "world_observed") {
+        // world_act/chat/maintenance emit `observation`; ext_world emits `text`.
+        return "感知：" + utf8_truncate(jstr(p, "observation", jstr(p, "text", "")), 90);
+    }
     if (topic == "mind_thought") {
         std::string s = "想：" + utf8_truncate(jstr(p, "thought", ""), 80) + "；做：" + utf8_truncate(jstr(p, "doing", ""), 40);
         return s;
@@ -150,8 +153,11 @@ json event_delta(const json& e) {
         if (!jstr(p, "error", "").empty()) d["error"] = p["error"];
         if (jbool(p, "external", false)) d["external"] = true;
     } else if (topic == "world_observed") {
-        d = {{"observation_id", p.value("observation_id", json(nullptr))}, {"text", utf8_truncate(jstr(p, "text", ""), 200)},
+        std::string obs = jstr(p, "observation", jstr(p, "text", ""));
+        d = {{"observation_id", p.value("observation_id", json(nullptr))}, {"text", utf8_truncate(obs, 200)},
              {"source", p.value("source", "")}, {"external", p.value("external", false)}};
+        if (!jstr(p, "intent", "").empty()) d["intent"] = p["intent"];
+        if (!jstr(p, "target", "").empty()) d["target"] = p["target"];
         if (p.contains("noticed")) d["noticed"] = p["noticed"];
     } else if (topic == "mind_thought") {
         d = {{"thought", utf8_truncate(jstr(p, "thought", ""), 400)}, {"doing", utf8_truncate(jstr(p, "doing", ""), 120)},
@@ -363,8 +369,12 @@ json PersonHub::timeline(const std::string& thread_id, int limit, const std::opt
         if (topic == "ingress_received" &&
             (jstr(p, "gated", "") == "phone" || jbool(p, "queued", false) || jbool(p, "external", false))) return false;
         if (topic == "user_message" && (jstr(p, "source", "") == "phone" || jbool(p, "external", false))) return false;
-        if (topic == "world_action" && jstr(p, "target", "") == "phone" &&
-            (jstr(p, "intent", "") == "phone_look" || jstr(p, "intent", "") == "phone_reply")) return false;
+        // Phone device events (including take/phone_look/phone_reply world actions and
+        // the observations they produce) are hidden while the phone is not held; the
+        // take observation carries the delivered-message count, so mask by target.
+        if (topic == "world_action" && jstr(p, "target", "") == "phone") return false;
+        if (topic == "world_observed" && (jstr(p, "target", "") == "phone" ||
+            jstr(p, "intent", "").rfind("phone", 0) == 0)) return false;
         return true;
     };
     json items = json::array();

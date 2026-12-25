@@ -1021,7 +1021,9 @@ std::string build_surroundings_text(const json& s) {
         std::string brief = jstr(sleep, "brief", "还没睡过");
         os << "【睡眠】" << brief;
         if (jbool(sleep, "asleep", false)) os << "；正在睡觉（维护层待机中）";
-        else if (jbool(sleep, "in_bed", false)) os << "；现在躺在床上醒着";
+        else if (jbool(sleep, "in_bed", false) && brief.find("躺在床上醒着") == std::string::npos) {
+            os << "；现在躺在床上醒着";
+        }
         os << "。\n";
     }
     if (today.is_object() && !jstr(today, "summary", "").empty()) {

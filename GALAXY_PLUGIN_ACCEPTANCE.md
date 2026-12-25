@@ -22,20 +22,22 @@
 
 | 验证 | 命令 | 结果 |
 |---|---|---|
-| C++ 内置自测（13 组） | `galaxy_plugin/build/galaxy_person.exe --selftest` | **ALL PASSED**（cues/parser/prompt/persona/memory/world/mock/scripted/DSH/local worker/**L4 gate**/**storage nested tx**/budget） |
+| C++ 内置自测（14 组） | `galaxy_plugin/build/galaxy_person.exe --selftest` | **ALL PASSED**（cues/parser/prompt/persona/memory/world/mock/scripted/DSH/local worker/**L4 gate**/**storage nested tx**/**layered world（surroundings/连续性/时钟/待机/reset/roleplay）**/budget；新增第 14 组） |
 | 插件 HTTP/API 回归 | `python -m pytest tests/test_galaxy_plugin.py -q` | **80 passed, 0 failed**（含 UI 契约、L4 gate 接口 smoke、手机门控 3 项、上游/本地 mock、并发、**JSON-mode 空白回复回退 + provider 回退诊断**、**周围环境卡/分层回执 UI 标记**） |
 | 分层意识/维护层专项 | `python -m pytest tests/test_layered_mind.py -q` | **11 passed**（环境固定/动态+28 维护工具；想/做→手机屏幕→吃饭→回复 Outbox；走在路上动态注册街道道具；门口/街上睡觉拦截+场景描述且不改环境；完整睡前流程→夜间待机到早上；意识层越权 actions/outbox/state_updates 被忽略；未匹配→unhandled+注册道具；中性回答/观察 noop 不误发消息且“回复用户：好的”正确入 Outbox；发消息/phone_reply；全局 env/reset；旧模式兼容；prompt `surroundings`+分层契约；角色扮演分层模拟不改环境/时间/道具/手机/Outbox、事件 roleplay/epistemic=roleplay） |
 | 世界时间/天气/睡眠待机专项 | `python -m pytest tests/test_time_weather_standby.py -q` | **7 passed**（世界时钟起点/时区/动作耗时 2/5/1/20 分钟/跨日/`/api/maintenance/time` advance/set/sync_real/400/reset/28 工具/chat+state 时间；本地 mock Open-Meteo 同步/URL 参数/缓存不重拉/刷新/HTTP 503 回退“尚未同步”且退避不重拉/恢复；自然早醒 07:00+跨日+今日归档+次日 prompt；打雷提前醒（证据 weather=雷阵雨/thunder=true、±3h 窗口、床上被拦截出门+起床）+晴天 thunder_prob=1 不触发打雷；手机响提前醒 0.95 且 world_update/prompt 不泄露内容/发送者、门控与 `/api/phone?view=ai` 不泄露、无通知不触发、看手机揭示 2 条；失眠 0.42=0.2+0.14+0.08、证据列今日行为、再睡 0.62；白天小睡 2h 不评估夜间事件+多夜 seed 42 概率混合有 morning/thunder 无 phone） |
+| 程序细节专项（第三轮） | `python -m pytest tests/test_program_details.py -q` | **17 passed**（规划器分支全表/连续性 missing 组合/reset 手机一致/直调工具参数/回复无载荷/天气中性/`parse_local` 严格/时区与时间边界/天气 null daily+stale 5 分钟退避+不联网路径/想·做·think·act 别名与派生/prompt 契约/recent_changes 时间戳与 roleplay 排除/world_observed 载荷/手机 AI 视图遮蔽/v1 首轮去重/DSH 跨 topic 幂等键/否定 doing/准备睡觉→rest/窗边与看一眼时间观察） |
+| 真实浏览器 UI 专项（第三轮） | `python -m pytest tests/test_ui_regression.py -q` | **2 passed**（Playwright headless Chromium：环境卡 时间/天气/睡眠/今天/位置/手机/床/刷新天气 toast；layered 回执 想/做/时间/世界变化/维护层执行/周围环境；房间睡觉拦截与场景描述；打雷待机回执+夜间事件；醒后世界卡与第二轮 noop；0 pageerror；无 Playwright 自动 skip） |
 | L4 门控专项 | `python -m pytest tests/test_l4_gate.py -q` | **5 passed**（渐开/低高功耗/话题切换/绑定/线索热度/预览只读/接口重置/cook-after-put/**默契交互 tacit**） |
 | 手机门控专项 | `python -m pytest tests/test_phone_gate.py -q` | **6 passed**（排队不触发/未拿手机提示词不泄露/take 送达/put 重新排队/held ingress/phone_reply 路由/auto_outbox 去重/direct generic/noticed+look） |
 | 能力细节专项 | `python -m pytest tests/test_capability_details.py -q` | **6 passed**（反馈列表 join/隔离开关/Outbox 死信/预留开关/角色门控/look 观察） |
 | 架构专项 | `python -m pytest tests/test_architecture.py -q` | **6 passed**（慢模型不阻塞读接口/并发 chat 重叠/空 JSON 容器/裁剪元数据/预测分支/安全头+413/CORS 显式白名单+手机 AI 视图+timeline AI 视图） |
-| 全仓回归 | `python -m pytest tests -q --disable-warnings` | **1505 passed, 2 skipped, 10352 subtests passed, 1 failed**（261.78s；唯一失败为并行工作 `tests/test_frame_projection.py::test_release_encoder_only_during_hold` → `natlife/initiative_runtime.py:689 AttributeError`，与本插件无关；本插件相关 **121** 项全过） |
-| DSH 插件 mock | `node --test tests/test_dsh_plugin.mjs` | **26 passed, 0 failed**（含默认 21 工具/layered 11 工具、`galaxy_mind_turn`、`galaxy_environment`、周围环境块（时间/天气/睡眠/今天）+分层契约、打雷待机挂起渲染 `【睡眠待机】`/`夜间事件`、代理同源/admin、哈希固定、核心确认硬门禁、手机 AI 视图、self_core/timeline 门控）；`node --check` 通过 |
+| 全仓回归 | `python -m pytest tests -q --disable-warnings` | **1527 passed, 2 skipped, 1 failed, 10352 subtests passed**（232.05s；唯一失败仍为并行工作 `tests/test_frame_projection.py::test_release_encoder_only_during_hold` → `natlife/initiative_runtime.py:689 AttributeError`，与本插件无关；本插件相关 **140** 项全过；该轮之后仅再修 3 处分层规划器细节，已重跑插件 140 + DSH 27 + 解压包 140/27，插件外代码未变） |
+| DSH 插件 mock | `node --test tests/test_dsh_plugin.mjs` | **27 passed, 0 failed**（含默认 21 工具/layered 11 工具、`galaxy_mind_turn`、`galaxy_environment`、周围环境块（时间/天气/睡眠/今天）+分层契约、打雷待机挂起渲染 `【睡眠待机】`/`夜间事件`、**工具后 prompt 段刷新（23:45/睡眠/卧室/床=床上）**、**`GALAXY_LAYERED_MIND=1` 覆盖**、代理同源/admin、哈希固定、核心确认硬门禁、手机 AI 视图、self_core/timeline 门控）；`node --check` 通过 |
 | Web 面板（Playwright headless Chromium） | 见 §3 + §4.8 + §4.10 + §4.11 | 12 导航项、L4 卡/对话回执/事件抽屉/世界动作/聊天/9 组人格/手机卡/响应式 1280×800/390 移动端均通过；**安全加固后真实 Chromium 复测**：同源 UI 3 轮对话/世界页手机卡正常；另一 localhost 页面的跨源 GET 与 text/plain POST 均被浏览器/后端阻断、无 `EVIL_PWN` 事件；**分层轮真实浏览器**：环境卡/分层回执/门口拦截/0 页面错误；**第二轮真实浏览器**：环境卡时间/天气/睡眠/今天 + 刷新天气按钮、真实模型睡前→打雷提前醒 `睡眠待机` 回执与 `夜间事件`、第二轮环境卡更新、0 页面错误（§4.11） |
-| DSH 实装/实跑 | 见 §4 | 已安装 applied；autoStart 成功；pre-step/observe 实跑；默认 21 / layered 11 工具 + 26 mock 测试；面板视觉因 Web 鉴权未能截图（见 §7）；加固/分层/时间天气待机后真实宿主复测待做（见 §4.8 #7、§7） |
+| DSH 实装/实跑 | 见 §4 | 已安装 applied；autoStart 成功；pre-step/observe 实跑；默认 21 / layered 11 工具 + 27 mock 测试；面板视觉因 Web 鉴权未能截图（见 §7）；加固/分层/时间天气待机后真实宿主复测待做（见 §4.8 #7、§7） |
 
-> 说明：`tests/` 中另有并行工作（其他 agent）的测试/代码；全仓 1505 passed/1 failed 为当前工作区实际结果（唯一失败为并行 natlife 训练/帧投影工作；本插件相关 **121** 项全过，包内只含本插件测试，解压后实测 121 passed）。本次只提交本任务文件（见 §9）。
+> 说明：`tests/` 中另有并行工作（其他 agent）的测试/代码；全仓 **1527 passed / 2 skipped / 1 failed** 为当前工作区实际结果（唯一失败为并行 natlife 训练/帧投影工作；本插件相关 **140** 项全过，包内只含本插件测试，最终包解压后实测 **140 pytest + 27 DSH + selftest 14 组**）。本次只提交本任务文件（见 §9）。
 
 ## 3. Web 面板验证
 
@@ -190,7 +192,7 @@
 - **中性/回答/观察 doing**：真实模型问句时常输出“回答用户/待在房间里回答/看一眼时间/回复用户/望向窗外/躺在床上/发呆”。planner 识别为 `noop`（带说明性 `world_update`，不移动、不发消息、无 `maintenance_unhandled`）；显式消息动词或“：”载荷仍走 `send_message`（`回复用户` 无载荷→noop；`回复用户：好的`→Outbox web→user）。Web/DSH“维护层执行”过滤 `noop`。
 - **集成**：prompt `surroundings` 新增 `【当前时间】【今日天气】【睡眠】【今天】` 与说明（默认预算 9000→11000）；分层契约新增时间/待机规则；chat 响应新增 `time/weather/sleep`（`sleep` 待机记录优先，否则睡眠视图）；`maintenance_act` 新增 `time/sleep`；`/api/maintenance/tools` 28 个；`standby_loop` 进入事件分类/时间线/UI 摘要/详情；DSH prompt `【周围环境】` 加 时间/天气/睡眠/今天，`galaxy_mind_turn` 渲染 `【时间】【天气】【睡眠待机】【夜间事件】`，`galaxy_environment` 输出 当前时间/今日天气/睡眠/今天；DSH client 环境卡加 时间/天气/睡眠/今天；Web 环境卡加时间/天气/睡眠/今天/刷新天气、回执加 时间/天气/睡眠待机/夜间事件、新 topic 摘要/详情；`tests/galaxy_test_servers.py` 默认 `GALAXY_WEATHER_ENABLED=0` 保持测试离线隔离。
 
-**自动化**：`test_time_weather_standby.py` **7 passed**；`test_layered_mind.py` **11 passed**；DSH **26 passed**（layered 测试新增 时间/天气/睡眠/今天 + 打雷待机挂起渲染）；插件后端合计 **121 passed**；`--selftest` 13 组 ALL PASSED；独立解压完整包后 121 pytest + 26 DSH 全过（见 §8）。
+**自动化**：`test_time_weather_standby.py` **7 passed**；`test_layered_mind.py` **11 passed**；DSH **27 passed**（layered 测试新增 时间/天气/睡眠/今天 + 打雷待机挂起渲染 + 工具后 prompt 刷新 + 环境覆盖）；插件后端合计 **140 passed**（含程序细节 17 + 真实浏览器 2）；`--selftest` 14 组 ALL PASSED；独立解压完整包后 **140 pytest + 27 DSH + selftest** 全过（见 §8）。
 
 **真实模型 `deepseek-flash` @ `api.deepseek.com`（运行时从会话缓存取 key，不打印/不落盘）**：
 - **真实 Open-Meteo 同步**：`POST /api/weather/refresh` → `ok:true`，`北京：晴，-9.5~-0.9℃，当前 -6.7℃（体感 -12.5℃），湿度 22%，风速 12.7 km/h，降水概率 0%（网络同步 10:33）`，`thunder:false`；`/api/environment.summary` 含 `北京 晴`；prompt `【今日天气】` 即此文本（`prompt_chars≈8370/11000`，未截断）。
@@ -206,6 +208,30 @@
 - 第二轮“刚才怎么了？现在几点了？”→ 事件流显示 `维护动作 noop · executed：你正躺在床上，没有起身。`、`维护层结果：维护层：你正躺在床上，没有起身。`；回应提及雷声与“快十一点半”；世界页环境卡更新 `时间 2026-12-21 23:32 | 睡眠 在床上`、`当前时间：…23:32（周一，深夜；第 1 天）`、`睡眠：夜里 22:47 睡下，23:32 被雷声吵醒，还躺在床上没起来`、`今天：洗漱 2 次、换鞋 1 次、走动 4 次`、`床: 在床上`。
 
 **边界**：世界时钟是模拟时钟（不真实流逝，`sync_real`/`/api/maintenance/time` 可对齐）；天气依赖外部 Open-Meteo/可换 URL，离线时“尚未同步”且不编造、不阻塞 state/prepare；待机为 `sleep` 工具内同步一次计算（非后台线程/真实等待），唤醒概率/时长/权重为手写启发式（默认 0.8/0.6/0.12、07:00、白天 2h、15 分钟 tick）；`speech` 在睡前生成、待机后醒来以 `world_update`+下一轮 `【睡眠】` 为准；手机响唤醒不泄露内容；真实 DSH 宿主内的时间/天气/待机实跑与面板视觉未做（依赖登录态 401）。
+
+## 4.12 程序细节刻画与逐项回归（2026-12-25 第三轮）
+
+**目标与做法**：对插件做一次逐文件/逐接口/逐边界盘点与回归。两份只读独立审计（核心 Hub 三路 + 分层/DSH/Web/打包）逐行列出模块/路由/表/事件/prompt 段/配置/边界/疑点；实现侧修复与分层/时间/天气/角色扮演/解析/DSH/打包直接相关的 24 项，新增 `tests/test_program_details.py`（17 项）、`tests/test_ui_regression.py`（2 项 Playwright 真实 Chromium）、`galaxy_plugin/docs/PROGRAM_DETAIL_REGRESSION.md`（逐细节映射 + 修复 + 未修技术债），并把 selftest 由 13 组扩为 14 组（新增 layered world 组）、DSH mock 由 26 增至 27、打包校验和覆盖生成 README/INSTALL 并实现 `--skip-verify`。
+
+**本轮修复（详见 `PROGRAM_DETAIL_REGRESSION.md` §4，均带回归）**：
+- 消息路由：手机在手且有待回复外部消息时 `回复用户：好的` 不再误发外部联系人（改走 web→user）；`回应他`/`回应他：…` 不再误判 answer-only noop；直调 `send_message` 保留 `channel/to/content`。
+- 规划器：`put_item` 目标/容器判定（把鱼放进锅/放回冰箱、把书放进锅、把锅放下）、直调 `put_item/take_item/register_prop` 参数、`看天气` 中性；`walk`/`door`/`cook`/`eat`/`clean` 等分支逐项时间与状态回归；门口+开门睡觉拦截描述补「关门」。
+- 否定与观察：真实模型 `待在原地，没有躺下`、`没有出门` 等否定 doing 不再触发 rest/出门（`positive_any` 否定感知 + 标点边界，「不困，想睡觉」仍正向）；`准备睡觉/躺到床上准备睡觉` 归 `rest`（床上醒着，不跑完整待机）；`走到窗边看看外面`、`看了一眼时间`、`坐在书桌旁…` 归 noop 观察。
+- 角色扮演：手机整行（location/state/version/updated_at）快照/恢复，不再污染真实 phone 的 version/updated_at；待机不联网；`recent_changes` 排除 roleplay；`mind_thought`/`prop_registered` roleplay→`roleplay`。
+- 时间/天气：`parse_local` 严格（尾部只允许空或 `:SS`）；非默认时区 `UTC±HH:MM`；时间控制（`/api/maintenance/time`、直调 `advance_time/set_clock`）不触发联网；daily null/非数值不再伪造 `0~0℃`；自动 stale 刷新失败保留旧缓存+5 分钟退避（显式 refresh 失败语义保持）；无缓存文案「天气尚未同步」。
+- 环境/视图：`recent_changes.at` 取 `occurred_at`；`rest` 后 `sleep.brief` 为「现在躺在床上醒着（还没睡着）」，prompt 不重复追加；reset 后手机在手时 body `holding/phone_screen` 一致且不联网；`world_observed` 时间线 summary/delta 读 `observation`（回退 `text`）；AI 视图在手机放回后遮蔽全部 phone 世界动作/感知。
+- 接口/集成：`/v1` 首轮不再重复当前 user；DSH `prepare`/`observe` 共用 key 时派生 `:user`/`:assistant` 命名空间避免 UNIQUE 冲突并保持幂等；DSH 工具（`mind_turn`/`environment`）后刷新同一 turn 的 prompt 段（时间/睡眠/位置/床）；DSH 工具数文档漂移修正（默认 21 / layered 11）。
+- 打包：`SHA256SUMS` 纳入生成 README/INSTALL（完整包 99 文件/98 校验项）；新增校验 CRC/逐文件哈希/路径/密钥样式扫描；新测试入包；`--skip-verify` 生效。
+
+**真实模型复测（`deepseek-flash` @ `api.deepseek.com`；运行时从会话缓存取 key，不打印/不落盘；真实 Open-Meteo；最终 3 轮 0 warnings）**：
+- T1“现在几点了？外面天气怎么样？”→ 真实同步 `北京：晴，-9.5~-0.9℃，当前 -5.9℃，体感 -11.6℃，湿度 18%，风速 12 km/h，降水概率 0%`；做“抬头望向窗外”→ noop“你望向窗外看了一会儿。”；回应准确复述 22:30/周五/北京晴/-5.9℃/体感 -11.6℃/全天 -9.5~-0.9℃/湿度 18%/风 12 km/h/降水 0%。
+- T2“我困了，先睡了，晚安。”→ 做“上床睡觉”→ 维护层 `sleep`：22:47 睡下 → 次日 07:00 自然醒（493 分钟、`morning`、`woke_early:false`、`in_bed:false`、`events:[]`），`world_update`“你 22:47 躺下睡了，一觉睡到早上 07:00 自然醒…”。
+- T3“刚才睡得怎么样？现在几点了？”→ 做“在床上坐起来，准备起床”→ `get_up` 幂等 noop“你已经不在床上了。”；回应“昨夜 22:47 睡下，早上 07:00 自然醒…现在是周六早上 7:00。外面北京是晴天，当前 -5.9℃，体感 -11.6℃…”。
+- 前几轮真实调用暴露并修复：`走到窗边看看外面`/`坐在书桌旁，抬头看了一眼时间`/`看了一眼时间` unhandled → noop 观察；`躺到床上准备睡觉` 被当完整待机 → 改 `rest`；`待在原地，没有躺下` 被当 rest → 否定感知。保留边界：真实模型中性 doing 说法会变化，未覆盖的新说法仍可能 `maintenance_unhandled`（告警可见、不改环境、不误动作）；模型偶发 `reasoning_only=true` 空 content 回退 mock（诊断可见）。
+
+**真实浏览器（Playwright headless Chromium + 真实后端 + mock 脚本，0 pageerror）**：`tests/test_ui_regression.py` 2 项通过——① 世界页环境卡初始四行/徽标/床与手机，聊天“看下手机”→回执 想/做/时间 22:35/世界变化/维护层执行 take_phone·phone_look·use_phone/周围环境，世界页手机在手+屏幕主屏；门口房间“我睡了”→回执维护层拦截+缺少步骤 洗脸·刷牙·走到卧室床边+场景描述+环境未改变，世界页时间/床未变；② 真实天气 mock 雷暴+刷新天气按钮（toast+第 2 次请求）、睡前→`睡眠待机 22:47 → 23:32（被雷声吵醒，提前醒来，还在床上；睡了 45 分钟）`+`夜间事件：thunder(1)`、世界卡 23:32/睡眠 在床上/床: 在床上/今天 洗漱 2 次、第二轮 noop 回执+回应、0 pageerror。
+
+**独立审计发现、本轮未修**（如实列为技术债，完整清单与证据见 `PROGRAM_DETAIL_REGRESSION.md` §5）：`phone_reply` 无幂等/无效 message_id 会导致中途 400 非原子；ingress 不按 external_message_id 去重；AI 视图对 `self_core/world_model/pulse` 及 phone take effects/outbox 回复正文仍有暴露面；`move` 不维护容器 inventory；roleplay 的 `WorldStore::execute` 校验后短路；L4 `bound_ids` 恒空/首轮高功耗死分支/GET bound_total 只计 top20；timeline `has_more` 与 `event_epistemic` 无 `predicted`；`/api/chat` 忽略 `extra_system/external_history`、layered 入口不统一；`meta`/`world_ticks` 只建不读写、无迁移；`Content-Type` substring 判断；`jint/jnum` 前缀解析；本机回环免鉴权/admin 头非密码学授权等。真实 DSH 宿主面板视觉与 `natlife.dialogue_chain` 仍未做（登录态 401 / 非同一运行栈），不宣称已验。
 
 ## 5. DSH 插件实装/实跑
 
@@ -282,8 +308,8 @@
 ## 7. 未实测/限制（如实）
 
 - **本地 Worker 真实本地模型未测**：本机无已启动的本地 OpenAI 兼容端点（18081 未启用）；本地 Worker/本地主生成协议用 mock OpenAI 服务验证（含 Authorization、回退链、SSE、L4/记忆/校验/巩固/敏感/本地主生成）。真实上游已测（§6）；本地模型按 README 配置 `GALAXY_LOCAL_*` 即可。
-- **DSH 面板实时视觉未截图**：DSH Web GUI 需要 `dsh web` 打印的鉴权 URL；本会话只拿到宿主地址（401），未去提取/绕过凭据。已通过：安装 applied、日志 autoStart、实时 pre-step/observe、mock 测试 **26/26**、队友用真实后端+最小 hook 的 38/38 渲染 smoke、client 模块加载测试。**安全加固/分层/时间天气待机轮后**未重做真实 DSH 面板/宿主实景（由 121 后端 + 26 mock + 真实 Chromium UI/跨源拦截/分层/待机 smoke + 真实模型验证）。用户打开 DSH 左侧栏「Galaxy 人格」即可看实际主题/图标/面板。
-- **时间/天气/待机未覆盖的场景**：真实网络打雷天气未遇到（用本地 mock 雷暴验证打雷唤醒；真实 Open-Meteo 仅验证晴天同步与真实模型问答）；天气缓存 TTL 过期后的重新同步、刷新失败回退旧缓存 `stale:true` 未做等待 30 分钟的实测（由代码路径 + 失败 503/退避测试覆盖，未等待真实 TTL）；真实手机通知“持续震响”概率 0.95 上限、失眠多夜连续、同一晚同时命中多个事件的取舍仅由单事件 + resleep 测试与代码审查覆盖（`chosen` 取最早 tick，未专门构造多事件同晚用例）。
+- **DSH 面板实时视觉未截图**：DSH Web GUI 需要 `dsh web` 打印的鉴权 URL；本会话只拿到宿主地址（401），未去提取/绕过凭据。已通过：安装 applied、日志 autoStart、实时 pre-step/observe、mock 测试 **27/27**、队友用真实后端+最小 hook 的 38/38 渲染 smoke、client 模块加载测试。**安全加固/分层/时间天气待机/程序细节轮后**未重做真实 DSH 面板/宿主实景（由 140 后端 + 27 mock + 真实 Chromium UI/跨源拦截/分层/待机 smoke + 真实模型验证）。用户打开 DSH 左侧栏「Galaxy 人格」即可看实际主题/图标/面板。
+- **时间/天气/待机未覆盖的场景**：真实网络打雷天气未遇到（用本地 mock 雷暴验证打雷唤醒；真实 Open-Meteo 仅验证晴天同步与真实模型问答）；**自动 stale 退避已用 sqlite 回拨 `fetched_ms` + mock 503 做确定性测试（含 5 分钟退避内不重拉、显式刷新恢复），未真实等待 30 分钟 TTL**；显式 `POST /api/weather/refresh` 失败按契约覆盖为「尚未同步」（与自动 stale 回退语义不同，`PROGRAM_DETAIL_REGRESSION.md` §5 已记录）；真实手机通知“持续震响”概率 0.95 上限、失眠多夜连续、同一晚同时命中多个事件的取舍仅由单事件 + resleep 测试与代码审查覆盖（`chosen` 取最早 tick，未专门构造多事件同晚用例）。
 - **待机是同步计算**：`sleep` 工具一次性算出醒来时刻/事件并直接推进时钟，没有后台线程/真实时间等待；设置“真实睡觉等待”不是本插件目标，`time` 可随时 `advance_time`/`set`。
 - **真实模型 `reasoning_only` 偶发**：`deepseek-flash` 偶发空 content（reasoning 用尽预算）→ 回退 mock；与预算 1200/4096/8192 无关，诊断可见（§4.11）。
 - **手机门控的边界**：外部消息先入手机收件箱；`take phone` 送达 pending 后，内容在**下一轮**提示词/历史中可见（`take phone` 本身不会再递归触发一轮 AI；手机已在手上时的外部 ingress 才立即触发）；`phone_look`/`phone_reply` 仅要求手机 `held`，没有位置/距离模型；内置世界只有"手机"这一种外部终端；没有内置 QQ/Bilibili/微信等真实协议客户端与网络发送器——ingress 收适配器转发、Outbox 由适配器 `deliver` 回执（明确契约，不冒充已接通真实平台服务器）。**AI 感知门 vs 观察者**：AI 面向的 `/api/phone?view=ai`、`galaxy_world_look`、`/api/timeline?view=ai`、`galaxy_self_core` 在未 held 时不泄露内容/数量；人类观察视图 `/api/phone`（默认）、`/api/events`、`/api/world` 仍完整可读（监督用，不是访问控制）；`put phone` 只让**新到**消息重新排队，已送达/已回复记录保留但 AI 不可见。
@@ -298,36 +324,35 @@
 
 ## 8. 分发包（zip 插件包）
 
-由 `python galaxy_plugin/scripts/package_zip.py` 生成到 `dist/`（可复现；固定 zip 时间戳；不含 key/用户数据/构建中间产物）：
+由 `python galaxy_plugin/scripts/package_zip.py` 生成到 `dist/`（可复现；固定 zip 时间戳；不含 key/用户数据/构建中间产物；**构建后自动校验 zip CRC、逐文件 SHA-256（含生成的 README/INSTALL）、路径与密钥样式**，输出 `verified: ...`）：
 
-| 包 | 内容 | 大小 | 校验 |
+| 包 | 内容 | 大小 | 校验（SHA-256） |
 |---|---|---|---|
-| `dist/galaxy-person-plugin-1.0.0.zip` | 完整包：独立 C++ Hub（exe+源码+Web+文档/截图）+ `dsh-galaxy-person/`（含随包 exe、`bin/web`、哈希固定）+ `tests/`（**121 pytest + 26 DSH**）+ 验收/审计/计划/分层文档 | 14.1 MiB（14,750,912 B） | `ea170fbf…5365` |
-| `dist/dsh-galaxy-person-1.0.0.zip` | DSH 插件包：`dsh-galaxy-person/`（默认 21 / layered 11 工具+面板+随包后端+`bin/web`+`bin/galaxy_person.exe.sha256`）+ `galaxy_plugin/API.md` + `tests/test_dsh_plugin.mjs` + `INSTALL.md` | 1.9 MiB（2,027,024 B） | `8c313ec7…682c` |
-| `dist/galaxy-person-hub-1.0.0-win64.zip` | 独立运行包：`galaxy_person.exe` + `web/index.html` + `API.md` + 架构/概念/分层/验收文档 + `INSTALL.md` | 1.9 MiB（1,945,694 B） | `87d7fda1…7b9f` |
+| `dist/galaxy-person-plugin-1.0.0.zip` | 完整包：独立 C++ Hub（exe+源码+Web+文档/截图）+ `dsh-galaxy-person/`（含随包 exe、`bin/web`、哈希固定）+ `tests/`（**140 pytest + 27 DSH**）+ 验收/审计/计划/分层/程序细节报告 | 14.1 MiB（14,826,014 B；99 文件/98 校验项） | `0110a8df…81b2` |
+| `dist/dsh-galaxy-person-1.0.0.zip` | DSH 插件包：`dsh-galaxy-person/`（默认 21 / layered 11 工具+面板+随包后端+`bin/web`+`bin/galaxy_person.exe.sha256`）+ `galaxy_plugin/API.md` + `tests/test_dsh_plugin.mjs` + `INSTALL.md` | 2.0 MiB（2,043,698 B；17 文件/16 校验项） | `c1d69bec…7c39` |
+| `dist/galaxy-person-hub-1.0.0-win64.zip` | 独立运行包：`galaxy_person.exe` + `web/index.html` + `API.md` + 架构/概念/分层/验收/程序细节文档 + `INSTALL.md` | 1.9 MiB（1,975,904 B；12 文件/11 校验项） | `743682b2…3ec7` |
 
-`dist/SHA256SUMS.txt` 含完整 SHA-256；每个 zip 内也有 `SHA256SUMS.txt`。随包 exe SHA-256 = `f2fb99a070dd8262da828a4735d78460b7e0e5908b7358561063825a47fb4ea4`，与 `bin/galaxy_person.exe.sha256` 一致。
+`dist/SHA256SUMS.txt` 含三个 zip 的完整 SHA-256；每个 zip 内也有一份覆盖**全部打包文件**（除自身）的 `SHA256SUMS.txt`。随包/仓库 exe SHA-256 = `fc4d8792574f288e7807df9b71f7421bbce5427f1a31ae1e88fda3fe6e10b153`（3,829,760 B），与 `dsh-galaxy-person/bin/galaxy_person.exe.sha256` 一致；`dsh-galaxy-person/bin/galaxy_person.exe` 与 `galaxy_plugin/build/galaxy_person.exe` 同步。
 
 > 注：完整包内的本验收文档是**构建时快照**（zip 无法包含自身的最终哈希；快照内 §8 的校验列可能对应上一版构建）；分发包校验以 `dist/SHA256SUMS.txt` 与各 zip 内 `SHA256SUMS.txt` 为准（本轮实测三个 zip 与其内部 `SHA256SUMS.txt` 逐文件一致）。
 
-**解压后实测**（`.tmp/pkg`，独立解压目录；分层 + 时间/天气/待机第二轮最终包）：
-- 完整包：`--selftest` ALL PASSED；`pytest tests -q` **121 passed**；`node --test tests/test_dsh_plugin.mjs` **26 passed**；包内 `SHA256SUMS` 93 项全部一致（另有生成的 `README.md`/`INSTALL.md`/`SHA256SUMS.txt` 3 个不入校验的文件；全包 96 个文件）；zip 内无 `.tmp`/`.galaxy-person`/`.sqlite3`/真实 key 字样。
-- DSH 插件包：`node --test tests/test_dsh_plugin.mjs` **26 passed**；随包 exe `--selftest` ALL PASSED；zip 内 exe SHA 与 `bin/galaxy_person.exe.sha256` 一致；`bin/web/index.html` 含周围环境（时间/天气/睡眠/今天）/分层回执/睡眠待机/手机/默契贴片标记；包内 SHA 15 项一致。
-- 独立运行包：`--selftest` ALL PASSED；启动后 `/health` ok、`/` 返回含**周围环境（维护层）/当前时间/今日天气/睡眠待机/睡眠待机循环/夜间事件/layeredReceiptHtml/`/api/environment`/`/api/weather/refresh`/env-weather-refresh/待机提前醒来** 标记的 UI（484,009 chars）；`/api/environment` 返回固定锚点 15/道具 10、`time.now=2026-12-21 22:30`、`weather.enabled=false`（关闭不编造）、`sleep.brief=还没睡过`、`today.summary=还没做什么特别的事`；`GET /api/maintenance/tools` 返回 **28**（含 `advance_time/sync_weather/set_clock`）；`POST /api/weather/refresh` 在关闭状态下 `ok:false` 且说明“天气同步已关闭”；mock layered `/api/chat`：想“我想看手机”/做“看手机”→ `world_update=手机屏幕：主屏；没有新消息。`（时间 22:35）；随后“睡觉”→ 在房间被拦：`blocked=true`、`missing=[洗脸,刷牙,走到卧室床边]`、可见 speech 为场景描述、环境位置仍 `room`；通过维护层备好睡前状态（换鞋/洗脸/刷牙/去卧室，22:52）后再 `睡觉`：在手的手机自动 `put_phone`(+1min) → `from 22:53`、`sleep_minutes=487`、`quality/awake_reason=morning`、`woke_at=2026-12-22 07:00`、`events=[]`、`considered={thunder 0,message 0,insomnia 0.08}`（22:35 看手机计入 late_phone）；`world_update` 含“放回了书桌”+“一觉睡到早上 07:00 自然醒…新的一天开始了”；环境 `time=2026-12-22 07:00/第 2 天`、`in_bed=false`、`awake_reason=morning`、`sleep.brief=昨夜 22:53 睡下，07:00 自然醒`、`today.counts.sleeps=1`；包内 SHA 8 项一致。
-- 三个 zip `testzip()` 无损坏、无 `..`/绝对路径/`.tmp`/`.galaxy-person`/`.sqlite3`、无真实 API key 字样（含 `sk-` 开头的密钥串）；`dist/SHA256SUMS.txt` 与 zip 实际 SHA 一致。
-- 真实 Chromium smoke（真实 `deepseek-flash` + 真实后端，0 页面错误）：分层轮见 §4.10；时间/天气/睡眠待机轮见 §4.11（环境卡 当前时间/今日天气/睡眠/今天 + 刷新天气、`睡眠待机` 回执 + `夜间事件 thunder(1)`、第二轮 noop 与环境卡更新）。
+**解压后实测**（`.tmp_verify/`，独立解压目录；第三轮最终包）：
+- 完整包：`--selftest` **ALL PASSED（14 组）**；后端 `pytest` **140 passed**（100.76s，含 Playwright 2 项）；`node --test tests/test_dsh_plugin.mjs` **27 passed, 0 failed**；zip 内 98 个校验项与 99 个文件逐项一致（含生成的 README.md/INSTALL.md）。
+- DSH 插件包：解压后 `node --test tests/test_dsh_plugin.mjs` **27 passed**；随包 exe 哈希与 `bin/galaxy_person.exe.sha256` 一致（`fc4d8792…b153`，3,829,760 B）。
+- 独立运行包：`--selftest` ALL PASSED；启动后 `/health` ok、`/` 返回 509,259 字节 UI（含 周围环境/当前时间/今日天气/睡眠待机/夜间事件/分层回执/刷新天气 标记）；`/api/environment` 返回时间/天气/睡眠/今天/固定锚点/28 工具；`POST /api/maintenance/act 看手机` → `手机屏幕：主屏；没有新消息。`（真实 Open-Meteo 默认启用时同步北京天气）。
+- 三个 zip `testzip()` 无损坏、无 `..`/绝对路径/`.tmp`/`.galaxy-person`/`.sqlite3`、无 key 样式串；`dist/SHA256SUMS.txt` 与实际 SHA 一致。
 
 ## 9. 变更/提交范围
 
-**本轮（分层意识 / 维护层 / 执行层 + 世界时间/网络天气/睡眠待机第二轮扩展）新增/修改**：`galaxy_plugin/src/maintenance.cpp`（新，分层维护层 + 待机/中性 noop/角色扮演快照）、`galaxy_plugin/src/envtime.cpp`/`envtime.hpp`（新，世界时钟/天气/env_kv）、接入 `CMakeLists.txt`/`hub.hpp`/`hub_chat.cpp`/`hub.cpp`/`api.cpp`/`config.*`/`db.cpp`/`events.cpp`/`hub_concept.cpp`/`prompt.*`、`galaxy_plugin/docs/LAYERED_MIND.md`（新）、`galaxy_plugin/docs/INTERNAL_ARCHITECTURE.md`、`galaxy_plugin/API.md`、`galaxy_plugin/README.md`、`galaxy_plugin/web/index.html`、`dsh-galaxy-person/{index.js,client.js,cordis.patch.yml,README.md,docs/DETAIL.md,bin/*}`、`tests/test_layered_mind.py`（新）、`tests/test_time_weather_standby.py`（新）、`tests/test_galaxy_plugin.py`、`tests/test_dsh_plugin.mjs`、`tests/galaxy_test_servers.py`（默认关闭天气保持测试离线隔离）、`GALAXY_PLUGIN_ACCEPTANCE.md`、`GALAXY_PLUGIN_CAPABILITY_AUDIT.md`、`galaxy_plugin/scripts/package_zip.py`、`dist/*`（重建包）。
-此前各轮（安全加固/JSON-mode 修复/概念图/L4/手机门控等）提交见 `git log`；`natlife/`、`CODE_JUDGE.md`、`N1_BASE_TRAINING.md` 等并行工作改动未提交、保持原样。
+**第三轮（程序细节刻画与回归，2026-12-25）新增/修改**：`galaxy_plugin/src/maintenance.cpp`（规划器否定感知/准备睡觉→rest/窗边与时间观察/直调参数/关门描述/reset 手机一致/recent_changes/roleplay 手机整行快照/待机不联网）、`envtime.cpp`（daily null 安全/stale 5 分钟退避/无缓存文案/UTC±HH:MM/parse_local 严格）、`world.cpp`（put 观察本地化）、`prompt.cpp`（rest 睡眠 brief 去重）、`hub_concept.cpp`（world_observed 载荷/AI 视图 phone 遮蔽/mind_thought·prop_registered roleplay epistemic）、`hub_chat.cpp`（v1 首轮去重/DSH 跨 topic 幂等键）、`selftest.cpp`（+layered world 第 14 组）、`dsh-galaxy-person/{index.js,package.json,README.md,docs/DETAIL.md,bin/*}`（工具后 prompt 段刷新/工具数文案/bin 同步）、`tests/test_program_details.py`（新，17）、`tests/test_ui_regression.py`（新，2）、`tests/test_dsh_plugin.mjs`（27）、`galaxy_plugin/scripts/package_zip.py`（新测试/校验和/verify/计数）、`galaxy_plugin/docs/{PROGRAM_DETAIL_REGRESSION.md（新）,LAYERED_MIND.md,INTERNAL_ARCHITECTURE.md}`、`galaxy_plugin/README.md`、`GALAXY_PLUGIN_ACCEPTANCE.md`、`GALAXY_PLUGIN_CAPABILITY_AUDIT.md`、`UNIFIED_PERSON_ARCHITECTURE_PLAN.md`、`dist/*`（重建包）。此前分层/时间天气待机轮提交 `3f297ea`/`18dc613` 及更早提交见 `git log`；`natlife/`、`CODE_JUDGE.md`、`N1_*`、`tests/test_role_follow.py`、`tests/test_frame_projection.py` 等并行工作改动未提交、保持原样。
 
 复现命令：
 ```bash
 cd I:\AI-new-Fram
 cmd.exe /c "galaxy_plugin\scripts\build_windows.bat"
 galaxy_plugin\build\galaxy_person.exe --selftest
-python -m pytest tests/test_galaxy_plugin.py tests/test_layered_mind.py tests/test_time_weather_standby.py tests/test_l4_gate.py -q
+python -m pytest tests/test_galaxy_plugin.py tests/test_layered_mind.py tests/test_time_weather_standby.py tests/test_program_details.py tests/test_ui_regression.py tests/test_l4_gate.py tests/test_phone_gate.py tests/test_capability_details.py tests/test_architecture.py -q
 node --test tests/test_dsh_plugin.mjs
+python galaxy_plugin/scripts/package_zip.py
 galaxy_plugin\build\galaxy_person.exe --home .tmp/home --port 18083   # 打开 http://127.0.0.1:18083/
 ```

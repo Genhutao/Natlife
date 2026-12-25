@@ -367,7 +367,10 @@ json WorldStore::execute(const std::string& raw_intent, const std::string& raw_t
             }
             effects = {{"container", cid}, {"inventory", inv}};
             auto obj = get_object(target);
-            observation = "把" + (obj ? obj->value("name", target) : target) + "放进了" + cid;
+            // Localized container label for the human-facing observation (ids stay
+            // in effects/params for machine consumers).
+            std::string cname = cid == "pot" ? "锅" : (cid == "fridge" ? "冰箱" : cid);
+            observation = "把" + (obj ? obj->value("name", target) : target) + "放进了" + cname;
         } else if (intent == "move") {
             std::string loc = jstr(v.clean, "location", "");
             db.exec("UPDATE world_objects SET location=?, version=version+1, updated_at=? WHERE id=?",

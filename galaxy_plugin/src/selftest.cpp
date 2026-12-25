@@ -603,6 +603,127 @@ int run_selftest() {
             check(!ndb.in_transaction(), "transaction depth reset after rollback");
         });
 
+        step("layered world: surroundings, planner/continuity, clock, standby, reset, roleplay", [&]() {
+            Config lc = cfg;
+            lc.home = (tmp / "layered").string();
+            lc.mock_script_path = "";
+            lc.layered_mind = true;
+            lc.weather_enabled = false;
+            lc.clock_start = "2026-12-21 22:30";
+            lc.standby_seed = 7;
+            lc.standby_thunder_prob = 0.0;
+            lc.standby_message_prob = 0.0;
+            lc.standby_insomnia_prob = 0.0;
+            lc.prompt_max_chars = 11000;
+            PersonHub lh(lc);
+
+            json env = lh.environment();
+            check(jstr(env["time"], "now", "") == "2026-12-21 22:30", "clock_start seeds in-world clock");
+            check(jstr(env["time"], "timezone", "").find("北京时间") != std::string::npos, "default timezone label");
+            check(env["time"]["day"].get<int>() == 1, "day 1");
+            check(!jbool(env["weather"], "enabled", true), "weather disabled in selftest");
+            check(jstr(env["sleep"], "brief", "") == "还没睡过", "sleep brief initial");
+            check(jstr(env["today"], "summary", "") == "还没做什么特别的事", "today summary initial");
+            check(jstr(env["fixed"], "layout", "").find("玄关") != std::string::npos, "fixed home layout");
+            json tools = lh.maintenance_tools();
+            check(tools["count"].get<int>() == 28, "28 maintenance tools");
+            check(jstr(tools, "note", "").find("待机循环") != std::string::npos, "tools note mentions standby loop");
+
+            // 看手机: advances the clock by 5 min, updates phone screen/environment.
+            json r = lh.maintenance_act({{"doing", "看手机"}});
+            check(jbool(r, "ok", false) && !jbool(r, "blocked", true), "看手机 ok");
+            check(jstr(r["time"], "now", "") == "2026-12-21 22:35", "看手机 advances 5 min");
+            check(jstr(r, "world_update", "") == "手机屏幕：主屏；没有新消息。",
+                  "phone main screen world_update (got '" + jstr(r, "world_update", "") + "')");
+            check(jbool(r["environment"]["phone"], "held", false), "phone held after 看手机");
+
+            // reset: clock/today/sleep reset; legacy held phone stays coherent (holding=phone).
+            r = lh.maintenance_act({{"reset", true}});
+            check(jbool(r, "ok", false), "reset ok");
+            check(jstr(r["environment"]["time"], "now", "") == "2026-12-21 22:30", "reset re-seeds clock");
+            check(jstr(r["environment"]["today"], "summary", "") == "还没做什么特别的事", "reset clears today");
+            check(jbool(r["environment"]["phone"], "held", false), "reset keeps legacy phone held");
+            check(jstr(r["environment"]["dynamic"]["body"], "holding", "") == "phone", "reset body holding coherent");
+
+            // walk: street props registered; sleeping on the street is blocked with scene description, no time change.
+            r = lh.maintenance_act({{"doing", "走在路上"}});
+            check(jbool(r, "ok", false), "走在路上 ok");
+            check(jstr(r["environment"]["position"], "scene", "") == "street", "on street");
+            check(r["environment"]["props"].size() == 7, "7 street props registered");
+            check(jstr(r["environment"]["position"], "location", "") == "road", "on the road");
+            json before = lh.environment();
+            r = lh.maintenance_act({{"doing", "睡觉"}});
+            check(jbool(r, "blocked", false), "sleep on street blocked");
+            check(jstr(r, "world_update", "").find("还在街上") != std::string::npos, "street sleep scene description");
+            check(jstr(lh.environment()["time"], "now", "") == jstr(before["time"], "now", ""), "blocked keeps clock");
+            check(jstr(lh.environment()["position"], "location", "") == "road", "blocked keeps position");
+
+            // Put the phone down (it stayed held across resets), reset to 22:30, then
+            // coherent prep (22:30+17=22:47); 睡觉 → standby to next 07:00 (493 min), day 2.
+            check(jbool(lh.maintenance_act({{"doing", "放下手机"}}), "ok", false), "put phone down");
+            check(jbool(lh.maintenance_act({{"reset", true}}), "ok", false), "reset before sleep");
+            for (const char* d : {"换鞋", "洗脸", "刷牙", "去卧室"}) {
+                r = lh.maintenance_act({{"doing", d}});
+                check(jbool(r, "ok", false) && !jbool(r, "blocked", false), std::string("prep ") + d);
+            }
+            r = lh.maintenance_act({{"doing", "睡觉"}});
+            check(jbool(r, "ok", false) && !jbool(r, "blocked", true), "sleep ok");
+            json sl = r["sleep"];
+            check(jstr(sl, "quality", "") == "morning" && !jbool(sl, "woke_early", true), "natural morning wake");
+            check(jstr(sl, "from", "") == "2026-12-21 22:47" && jstr(sl, "to", "") == "2026-12-22 07:00",
+                  "standby window 22:47→07:00");
+            check(sl["sleep_minutes"].get<int>() == 493, "sleep minutes 493");
+            check(jstr(sl, "awake_reason", "") == "morning", "awake_reason morning");
+            check(sl["events"].empty(), "no early wake events with zero probabilities");
+            env = lh.environment();
+            check(jstr(env["time"], "now", "") == "2026-12-22 07:00" && env["time"]["day"].get<int>() == 2,
+                  "clock advanced to day 2 07:00");
+            check(jstr(env["dynamic"]["body"], "awake_reason", "") == "morning" &&
+                      !jbool(env["dynamic"]["body"], "in_bed", true), "morning awake out of bed");
+            check(jstr(env["sleep"], "brief", "").find("昨夜 22:47 睡下，07:00 自然醒") != std::string::npos,
+                  "sleep brief records last night");
+            check(env["today"]["counts"]["sleeps"].get<int>() == 1, "today counts.sleeps == 1");
+            // standby_loop event recorded in the recent event stream.
+            json st_now = lh.state();
+            bool has_standby = false;
+            for (const auto& e : st_now["recent_events"]) {
+                if (jstr(e, "topic", "") == "standby_loop") has_standby = true;
+            }
+            check(has_standby, "standby_loop event emitted");
+
+            // Prompt: dedicated surroundings section (time/weather/sleep/today) + layered contract.
+            json ctx = lh.context({{"text", "现在几点了"}, {"layered", true}});
+            std::string sys = jstr(ctx, "system", "");
+            check(sys.find("【当前时间】2026-12-22 07:00（周二，早上；第 2 天；北京时间（UTC+08:00））") != std::string::npos,
+                  "prompt current time after wake");
+            check(sys.find("【今日天气】天气同步已关闭。") != std::string::npos, "prompt weather disabled note");
+            check(sys.find("【睡眠】昨夜 22:47 睡下，07:00 自然醒。") != std::string::npos, "prompt sleep record");
+            check(sys.find("## 周围环境（固定位置 + 动态变化）") != std::string::npos, "prompt surroundings section");
+            check(sys.find("## 分层输出契约") != std::string::npos, "prompt layered contract");
+            check(sys.find("不要调用工具——你没有工具") != std::string::npos, "layered contract no-tools rule");
+
+            // Roleplay is simulation only: env/time/body unchanged; results simulated; no standby run.
+            json snap = lh.environment();
+            json rp = lh.maintenance_act({{"doing", "走在路上"}, {"roleplay", true}});
+            check(jbool(rp["maintenance"], "simulated", false), "roleplay maintenance simulated");
+            for (const auto& a : rp["actions"]) check(jbool(a, "simulated", false), "roleplay action simulated");
+            json after = lh.environment();
+            check(jstr(after["position"], "location", "") == jstr(snap["position"], "location", ""), "roleplay keeps position");
+            check(jstr(after["time"], "now", "") == jstr(snap["time"], "now", ""), "roleplay keeps clock");
+            check(after["props"].size() == snap["props"].size(), "roleplay keeps props");
+            check(jstr(after["dynamic"]["body"], "holding", "") == jstr(snap["dynamic"]["body"], "holding", ""),
+                  "roleplay keeps body");
+
+            // Explicit time control: set next day 08:15 (周二/早上/第 3 天), then advance 20 min.
+            json tm = lh.maintenance_time({{"set", "2026-12-23 08:15"}});
+            check(jbool(tm, "ok", false), "maintenance_time set ok");
+            check(jstr(tm["time"], "now", "") == "2026-12-23 08:15" && jstr(tm["time"], "weekday", "") == "周三",
+                  "set clock weekday");
+            check(tm["time"]["day"].get<int>() == 3 && jstr(tm["time"], "period", "") == "早上", "set clock day/period");
+            tm = lh.maintenance_time({{"advance_minutes", 20}});
+            check(jstr(tm["time"], "now", "") == "2026-12-23 08:35", "advance_minutes 20");
+        });
+
         step("budget enforcement via hub context", [&]() {
             Config cfg3 = cfg;
             cfg3.prompt_max_chars = 900;

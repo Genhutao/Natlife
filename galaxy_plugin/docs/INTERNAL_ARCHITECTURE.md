@@ -24,7 +24,7 @@ api.cpp (HTTP/SSE/静态 UI/鉴权/CORS/安全头)
         ├─ db.cpp          SQLite WAL、schema、参数化查询、可重入事务
         ├─ config.cpp      CLI > env > config.json > 默认；home 回退
         ├─ util.cpp        SHA-256、UTF-8、JSON、字符串/时间/ID
-        └─ selftest.cpp    13 组内置回归（--selftest）
+        └─ selftest.cpp    14 组内置回归（--selftest）
 ```
 
 依赖方向严格单向：`api → hub → 各 store/compiler → db/util`；`world/phone` 不直接写事件/Outbox（由 PersonHub 编排），`prompt/providers` 不读写 Hub 状态。**唯一写者**：所有业务状态修改经 `PersonHub`（持有 `mu_`）落 SQLite；外部适配器（Web/DSH/平台/3D）只走 HTTP API。
@@ -97,15 +97,17 @@ api.cpp (HTTP/SSE/静态 UI/鉴权/CORS/安全头)
 
 | 层 | 位置 | 覆盖 |
 |---|---|---|
-| C++ 内置（13 组） | `src/selftest.cpp` | cues/parser/prompt/persona/memory/world/mock/scripted/DSH/local/L4 gate/**storage nested tx**/budget |
+| C++ 内置（14 组） | `src/selftest.cpp` | cues/parser/prompt/persona/memory/world/mock/scripted/DSH/local/L4 gate/**storage nested tx**/**layered world（surroundings/连续性/时钟/待机/reset/roleplay）**/budget |
 | 插件 HTTP（80） | `tests/test_galaxy_plugin.py` | 健康/配置/状态/UI 契约/事件/线程/线索/人格/记忆/世界/Outbox/反馈/上下文/提示词/代理/ingress/手机门控/上游/本地 Worker/DSH 桥/并发 |
 | 分层意识/维护层（11） | `tests/test_layered_mind.py` | 固定/动态环境与工具；想/做→手机屏幕→吃饭→回复 Outbox；走在路上动态注册街道道具；街上/门口睡觉拦截与场景描述；夜间待机到早上；意识层 actions/outbox/state_updates 被忽略；未匹配/注册道具；发消息/phone_reply；中性回答/观察 noop 不误发消息；全局 env/reset；旧模式兼容；prompt surroundings+分层契约；角色扮演分层模拟不改环境/时间/道具/Outbox |
 | 时间/天气/待机（7） | `tests/test_time_weather_standby.py` | 世界时钟起点/时区/动作耗时(2/5/1/20…)/跨日/时间 API/28 工具/reset；本地 mock 天气同步/URL 参数/缓存/刷新/失败 503 与恢复；自然早醒 07:00+跨日+次日；打雷提前醒+晴天无雷+床上拦截出门+起床；手机响提前醒 0.95 且不泄露内容/发送者、无通知不触发、门控与看手机揭示；失眠 0.42/0.62 与今日行为证据；白天小睡 2h 不评估夜间事件+多夜 seed 42 混合 |
+| 程序细节（17） | `tests/test_program_details.py` | 规划器分支全表（做饭/吃饭/洗碗/拿放鱼书锅/门鞋出行/回家/各房间/躺床/注册/重试）、连续性 missing/描述组合、reset 手机一致、直调工具参数（send_message/put_item/register_prop）、回复无载荷、天气中性、parse_local 严格、时间/时区边界、天气解析边界/stale 5 分钟退避/不联网路径（reset/roleplay/时间控制）、想/做/think/act 别名与派生/默认、prompt 契约、recent_changes 时间戳与 roleplay 排除、事件/时间线认识论、world_observed 载荷、手机 AI 视图遮蔽、v1 首轮去重、DSH prepare/observe 跨 topic 幂等键、否定 doing（没有躺下/没有出门）、准备睡觉→rest、窗边/看一眼时间观察 noop |
+| 真实浏览器 UI（2） | `tests/test_ui_regression.py` | Playwright headless Chromium：环境卡时间/天气/睡眠/今天/位置/手机/床/刷新天气 toast、layered 聊天回执（想/做/时间/世界变化/维护层执行/周围环境）、门口/房间睡觉拦截与场景描述、打雷待机回执与夜间事件、醒来后世界卡/回执刷新、第二轮 noop；无 Playwright/Chromium 自动 skip |
 | L4 专项（5） | `tests/test_l4_gate.py` | 渐开/高低功耗/线索热度/绑定/切题/预览只读/接口/cook/默契贴片 |
 | 手机门控（6） | `tests/test_phone_gate.py` | 排队不触发/未拿手机不泄露/take 送达/put 重排/held ingress/phone_reply 路由/auto_outbox 去重/direct/noticed+look |
 | 能力细节（6） | `tests/test_capability_details.py` | 反馈列表/隔离开关/死信/预留开关/角色门控/look |
 | 架构专项（6） | `tests/test_architecture.py` | 慢模型不阻塞读接口/并发 chat 重叠/空 JSON/裁剪元数据/预测分支/安全头+413/CORS 显式放开+手机 AI 视图+timeline AI 视图 |
-| DSH mock（26） | `tests/test_dsh_plugin.mjs` | 默认 21 工具（旧 20 + `galaxy_environment`）/layered 11 工具/`galaxy_mind_turn`/环境工具/预步 layered+周围环境块+分层契约/写回/代理同源+admin/手机 AI 视图/默契贴片/autoStart 哈希固定/核心确认硬门禁/面板/engines.dsh |
+| DSH mock（27） | `tests/test_dsh_plugin.mjs` | 默认 21 工具（旧 20 + `galaxy_environment`）/layered 11 工具/`galaxy_mind_turn`/环境工具/预步 layered+周围环境块+分层契约/工具后 prompt 段刷新（时间/睡眠/位置）/写回/幂等键/代理同源+admin/手机 AI 视图/默契贴片/autoStart 哈希固定/核心确认硬门禁/面板/engines.dsh/GALAXY_LAYERED_MIND 环境覆盖 |
 | 真实模型/网页 | 验收报告 §4.9/§4.10 | 10 轮 + 5 轮网页 + 手机门控 5 轮 + 默契 T1–T3 + 分层真实模型（看手机/回复/吃饭/走路注册道具/门口与街上拦截/连贯入睡）+ 真实浏览器分层回执/环境卡/拦截 |
 
 ## 9. 已知技术债与下一步候选（如实）

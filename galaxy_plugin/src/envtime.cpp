@@ -2,6 +2,7 @@
 
 #include "providers.hpp"
 
+#include <cctype>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
@@ -141,9 +142,18 @@ bool parse_local(const std::string& text, int offset_min, int64_t& out_ms) {
     }
     s = replace_all(s, "  ", " ");
     int y = 0, mo = 0, d = 0, hh = 0, mm = 0;
-    int n = 0;
-    char tail = 0;
-    if (std::sscanf(s.c_str(), "%d-%d-%d %d:%d%c", &y, &mo, &d, &hh, &mm, &tail) < 5) return false;
+    int consumed = 0;
+    if (std::sscanf(s.c_str(), "%d-%d-%d %d:%d%n", &y, &mo, &d, &hh, &mm, &consumed) < 5 || consumed <= 0) {
+        return false;
+    }
+    // Only an optional ":SS" suffix is allowed; reject trailing junk like "10:00xyz".
+    std::string rest = trim(s.substr(static_cast<size_t>(consumed)));
+    if (!rest.empty()) {
+        bool secs_ok = rest.size() == 3 && rest[0] == ':' &&
+                       std::isdigit(static_cast<unsigned char>(rest[1])) &&
+                       std::isdigit(static_cast<unsigned char>(rest[2]));
+        if (!secs_ok) return false;
+    }
     if (y < 1970 || y > 2200 || mo < 1 || mo > 12 || d < 1 || d > days_in_month(y, mo) || hh < 0 ||
         hh > 23 || mm < 0 || mm > 59) {
         return false;
@@ -174,11 +184,11 @@ std::string timezone_label(int offset_min) {
     int abs_min = std::abs(offset_min);
     int hh = abs_min / 60;
     int mm = abs_min % 60;
+    if (offset_min == 480) return "北京时间（UTC+08:00）";
+    // Always render UTC±HH:MM (UTC-05:00 rather than UTC-05).
     std::string tz = "UTC";
     tz += offset_min < 0 ? "-" : "+";
-    tz += two(hh);
-    if (mm) tz += ":" + two(mm);
-    if (offset_min == 480) return "北京时间（UTC+08:00）";
+    tz += two(hh) + ":" + two(mm);
     return tz;
 }
 
@@ -382,7 +392,11 @@ json normalize_weather(const json& rec, bool enabled) {
         out["synced"] = false;
         out["stale"] = false;
         if (!out.contains("error")) out["error"] = "尚未同步";
-        out["description"] = "天气尚未同步（" + utf8_truncate(jstr(out, "error", "未同步"), 80) + "）";
+        std::string err = jstr(out, "error", "未同步");
+        // No-cache (never fetched) reads cleanly as "天气尚未同步"; failed fetches
+        // keep the diagnostic reason, e.g. "天气尚未同步（HTTP 503）".
+        out["description"] = err == "尚未同步" ? std::string("天气尚未同步")
+                                               : ("天气尚未同步（" + utf8_truncate(err, 80) + "）");
         return out;
     }
     json out = rec;
@@ -443,24 +457,26 @@ json weather_refresh(Database& db, const Config& cfg) {
     int code = static_cast<int>(std::lround(num_or(cur, "weather_code", -1.0)));
     int dcode = code;
     double tmax = 0.0, tmin = 0.0, pprob = 0.0;
-    bool has_daily = false;
+    bool has_tmax = false, has_tmin = false, has_pprob = false;
     if (raw.contains("daily") && raw["daily"].is_object()) {
         const json& dy = raw["daily"];
+        auto first_is_num = [&](const char* key) -> bool {
+            return dy.contains(key) && dy[key].is_array() && !dy[key].empty() && dy[key][0].is_number();
+        };
         auto first_num = [&](const char* key, double def) -> double {
-            if (!dy.contains(key) || !dy[key].is_array() || dy[key].empty()) return def;
-            const auto& v = dy[key][0];
-            if (v.is_number()) return v.get<double>();
-            return def;
+            if (!first_is_num(key)) return def;
+            return dy[key][0].get<double>();
         };
         if (dy.contains("weather_code") && dy["weather_code"].is_array() && !dy["weather_code"].empty() &&
             dy["weather_code"][0].is_number()) {
             dcode = static_cast<int>(std::lround(dy["weather_code"][0].get<double>()));
         }
+        has_tmax = first_is_num("temperature_2m_max");
+        has_tmin = first_is_num("temperature_2m_min");
+        has_pprob = first_is_num("precipitation_probability_max");
         tmax = first_num("temperature_2m_max", 0.0);
         tmin = first_num("temperature_2m_min", 0.0);
         pprob = first_num("precipitation_probability_max", 0.0);
-        has_daily = dy.contains("temperature_2m_max") && dy["temperature_2m_max"].is_array() &&
-                    !dy["temperature_2m_max"].empty();
     }
     bool thunder = is_thunder_code(code) || is_thunder_code(dcode);
     // Thunderstorms are rain-bearing even when the current hour's precipitation
@@ -482,9 +498,9 @@ json weather_refresh(Database& db, const Config& cfg) {
         {"humidity", num_field(cur, "relative_humidity_2m")},
         {"wind_kmh", num_field(cur, "wind_speed_10m")},
         {"precipitation_mm", num_field(cur, "precipitation")},
-        {"precip_prob", has_daily ? json(pprob) : json(nullptr)},
-        {"temp_min", has_daily ? json(tmin) : json(nullptr)},
-        {"temp_max", has_daily ? json(tmax) : json(nullptr)},
+        {"precip_prob", has_pprob ? json(pprob) : json(nullptr)},
+        {"temp_min", has_tmin ? json(tmin) : json(nullptr)},
+        {"temp_max", has_tmax ? json(tmax) : json(nullptr)},
         {"thunder", thunder},
         {"rain", rain},
         {"snow", snow},
@@ -518,15 +534,30 @@ json weather_info(Database& db, const Config& cfg, bool allow_sync) {
             int64_t ttl_ms = (ok ? cfg.weather_ttl_sec : 300) * 1000LL;
             stale = (now_real - jint64(*cached, "fetched_ms", 0)) > ttl_ms;
         }
+        // After a stale-cache refresh failure, keep serving the stale-but-real
+        // record for a 5-minute backoff window (avoid re-fetching on every turn)
+        // instead of immediately degrading to "尚未同步".
+        if (stale && jbool(*cached, "ok", false) && cached->contains("failed_ms") &&
+            (now_real - jint64(*cached, "failed_ms", 0)) < 300000LL) {
+            json out = normalize_weather(*cached, true);
+            out["stale"] = true;
+            out["error"] = jstr(*cached, "last_error", "");
+            return out;
+        }
         if (stale) {
             json fresh = weather_refresh(db, cfg);
             // If a refresh failed but we still have a previous good cache, prefer
-            // the stale-but-real weather and mark it stale.
+            // the stale-but-real weather and mark it stale; re-store it (with
+            // failed_ms/last_error) so subsequent reads keep the stale weather and
+            // back off for 5 minutes.
             if (!jbool(fresh, "synced", false) && have && jbool(*cached, "ok", false)) {
-                json out = normalize_weather(*cached, true);
-                out["stale"] = true;
-                out["error"] = jstr(fresh, "error", "refresh failed");
-                return out;
+                json keep = normalize_weather(*cached, true);
+                keep["stale"] = true;
+                keep["failed_ms"] = real_now_ms();
+                keep["last_error"] = jstr(fresh, "error", "refresh failed");
+                kv_set(db, "weather", keep);
+                keep["error"] = keep["last_error"];
+                return keep;
             }
             return fresh;
         }

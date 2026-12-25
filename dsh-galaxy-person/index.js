@@ -4,7 +4,7 @@
  * Contract: galaxy_plugin/API.md (v1.0). The C++ service owns persona, world,
  * memory, action ledger, outbox and the event log; this plugin is a thin adapter:
  *
- *   - 14 `galaxy_*` tools (ctx.tools.register, `inject = ['tools']`)
+ *   - 21 `galaxy_*` tools by default (11 in layered mode; ctx.tools.register, `inject = ['tools']`)
  *   - `agent/pre-step` -> POST /api/dsh/prepare (<= ~900 ms, cached per agent/session)
  *   - `systemPrompt.section` -> compact 【Galaxy 人格中枢】 block from the cache
  *   - `assistant/message` + `session/event` -> POST /api/dsh/observe (fire-and-forget)
@@ -2048,6 +2048,31 @@ export function apply(ctx, rawConfig = {}) {
     return explicit || mappedThread(exec) || ''
   }
 
+  // Keep the pre-step prompt section fresh within the same agent turn: after a
+  // tool advances the layered world (time/sleep/phone/location), rebuild the
+  // cached 【周围环境】 block from the tool result so the next model step sees
+  // the new surroundings instead of the pre-turn snapshot. Best-effort only.
+  function refreshSlotFromTurn(exec, data, threadId) {
+    try {
+      const sid = execSessionId(exec)
+      if (!sid || !data || typeof data !== 'object') return
+      const slot = perAgent.get(sid)
+      if (!slot || !slot.prepare) return
+      const env = isObject(data.environment) ? data.environment : null
+      if (!env) return
+      const next = { ...slot.prepare, environment: env }
+      if (isObject(data.time)) next.time = data.time
+      if (isObject(data.weather)) next.weather = data.weather
+      if (isObject(data.self_state)) next.self_state = data.self_state
+      if (isObject(data.phone)) next.phone = data.phone
+      slot.prepare = next
+      const tid = String(threadId || data.thread_id || slot.threadId || '')
+      if (tid) slot.threadId = tid
+      slot.sectionText = buildPromptBlock(next, { threadId: slot.threadId, maxChars: cfg.promptMaxChars })
+      slot.updatedAt = Date.now()
+    } catch { /* never break the tool on a prompt-cache refresh */ }
+  }
+
   function checkAbort(exec) {
     if (exec?.signal?.aborted) throw new BackendError('已取消', { kind: 'aborted' })
   }
@@ -2453,6 +2478,7 @@ export function apply(ctx, rawConfig = {}) {
       })
       const data = ensureOk(await callBackend('POST', '/api/chat', body, cfg.chatTimeoutMs, { signal: exec.signal }), '分层推进失败')
       if (data.thread_id) rememberThreadForExec(exec, data.thread_id)
+      refreshSlotFromTurn(exec, data, data.thread_id || threadId)
       const lines = []
       if (data.thought) lines.push(`【想】${shortText(data.thought, 400)}`)
       if (data.doing) lines.push(`【做】${data.doing}`)
@@ -2498,6 +2524,7 @@ export function apply(ctx, rawConfig = {}) {
     async run(_args, exec) {
       checkAbort(exec)
       const env = ensureOk(await callBackend('GET', '/api/environment', undefined, cfg.requestTimeoutMs, { signal: exec.signal }), '读取周围环境失败')
+      refreshSlotFromTurn(exec, { environment: env, time: env.time, weather: env.weather }, mappedThread(exec))
       const pos = isObject(env.position) ? env.position : {}
       const fixed = isObject(env.fixed) ? env.fixed : {}
       const dyn = isObject(env.dynamic) ? env.dynamic : {}

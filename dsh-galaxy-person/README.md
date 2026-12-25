@@ -15,7 +15,7 @@ The contract lives in [`../galaxy_plugin/API.md`](../galaxy_plugin/API.md).
 | `docs/DETAIL.md` | usage, features, limitations |
 | `icon.svg` | original 36×36 person-hub constellation mark |
 | `bin/` | `galaxy_person.exe` (rebuilt C++ Hub binary bundled for zero-config auto-start) + README |
-| `../tests/test_dsh_plugin.mjs` | Node ESM mock test (`node:test`, 26 tests) |
+| `../tests/test_dsh_plugin.mjs` | Node ESM mock test (`node:test`, 27 tests) |
 
 ## Backend
 
@@ -179,7 +179,7 @@ the backend create one. Tools return concise Chinese text, or `失败：...` on 
 node --test tests/test_dsh_plugin.mjs
 ```
 
-The 26 tests spin up a mock Hub HTTP server on an ephemeral port and exercise the Host plugin with
+The 27 tests spin up a mock Hub HTTP server on an ephemeral port and exercise the Host plugin with
 a mock Cordis context (tools, effects, inject, systemPrompt, webServer, event listeners), the
 `/api/galaxy` proxy (GET/POST/DELETE/health/query/body/502/errors, **same-origin guard rejecting
 cross-origin Origin/Referer**, `X-Galaxy-Admin` forwarding without synthesis), pre-step caching and

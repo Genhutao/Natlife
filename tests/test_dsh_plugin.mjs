@@ -1545,7 +1545,7 @@ test('runtime files pass node --check', async () => {
 // 3. apply(): tools, section, route, listeners
 // ---------------------------------------------------------------------------
 
-test('apply registers the 20 tools, prompt section, proxy route and listeners', async () => {
+test('apply registers the default 21 tools, prompt section, proxy route and listeners', async () => {
   backend.requests.length = 0
   const { mock, dispose } = applyPlugin()
   assert.deepEqual(pluginModule.inject, ['tools'])
@@ -2826,6 +2826,15 @@ test('layered mode exposes only mind-turn + read-only tools; prompt has surround
     assert.ok(text.includes('【天气】北京：雷阵雨'))
     assert.ok(text.includes('【周围环境】') && text.includes('家·卧室'))
     assert.ok(!text.includes('【维护层拦截】'), 'standby wake is not a blocked turn')
+    // The pre-step prompt section is refreshed from the tool result within the
+    // same agent turn: next model step sees 23:45 / sleepy wake / bedroom, not
+    // the stale 22:30 pre-turn snapshot.
+    const refreshed = sectionFrom(mock).text({ agent })
+    assert.ok(refreshed.includes('时间：2026-12-21 23:45'), 'prompt section time refreshed after mind_turn')
+    assert.ok(refreshed.includes('睡眠：夜里 22:30 睡下，23:45 被雷声吵醒'), 'prompt section sleep refreshed')
+    assert.ok(refreshed.includes('位置：家·卧室'), 'prompt section position refreshed')
+    assert.ok(refreshed.includes('床=在床上'), 'prompt section body refreshed')
+    assert.ok(refreshed.length <= 2600, `refreshed prompt block ${refreshed.length} <= 2600`)
 
     // At the door → 睡觉: maintenance blocks; the tool surfaces the scene description
     // and missing steps instead of pretending sleep succeeded.
@@ -2877,6 +2886,35 @@ test('default mode keeps legacy 21 tools and still adds surroundings to the prom
     assert.ok(section.length <= 2600, `legacy prompt block ${section.length} <= 2600`)
   } finally {
     dispose()
+  }
+})
+
+test('GALAXY_LAYERED_MIND=1 env switches to the layered tool surface and contract', async () => {
+  const saved = process.env.GALAXY_LAYERED_MIND
+  process.env.GALAXY_LAYERED_MIND = '1'
+  backend.requests.length = 0
+  const { mock, dispose } = applyPlugin({ layered: false })
+  try {
+    assert.deepEqual([...mock.tools.keys()].sort(), [...LAYERED_TOOLS].sort())
+    assert.ok(!mock.tools.has('galaxy_chat') && !mock.tools.has('galaxy_world_act'))
+    const sessionId = 'sess-layered-env'
+    const agent = createAgent(sessionId, [userEvent(1, '现在几点了')])
+    await mock.listener('agent/pre-step')({ agent, messages: [], turn: 1, step: 1 }, async () => 'next')
+    const prepReq = backend.requests.filter((r) => r.method === 'POST' && r.path === '/api/dsh/prepare').at(-1)
+    assert.equal(prepReq.body.layered, true)
+    const section = sectionFrom(mock).text({ agent })
+    assert.ok(section.includes('【分层意识/维护层契约】'))
+    assert.ok(section.includes('【周围环境】'))
+    assert.ok(!section.includes('【工具契约】'))
+    // galaxy_environment refreshes the cached surroundings section too.
+    const envOut = await mock.tools.get('galaxy_environment').execute({}, { agent })
+    assert.ok(envOut.includes('【周围环境】'))
+    const afterEnv = sectionFrom(mock).text({ agent })
+    assert.ok(afterEnv.includes('时间：2026-12-21 22:30') && afterEnv.includes('位置：家·房间'))
+  } finally {
+    dispose()
+    if (saved === undefined) delete process.env.GALAXY_LAYERED_MIND
+    else process.env.GALAXY_LAYERED_MIND = saved
   }
 })
 

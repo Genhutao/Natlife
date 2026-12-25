@@ -171,7 +171,7 @@
 
 ## 7. 实测证据（2026-12-25，真实模型 + 真实浏览器）
 
-- **自动化**：`tests/test_layered_mind.py` **11 项**（原 9 + 中性回答/观察 noop 不误发消息 + 角色扮演分层模拟不改环境/时间/道具/手机/Outbox）；`tests/test_time_weather_standby.py` **7 项**（世界时钟/动作耗时/跨日/时间 API/tools 28/reset；本地 mock 天气同步/URL/缓存/刷新/失败 503 回退与恢复；自然早醒 07:00+跨日+次日；打雷提前醒+晴天不触发打雷+床上被拦截出门+起床；手机响提前醒 0.95 且不泄露内容/发送者、无通知不触发、手机门控与看手机揭示；失眠 0.42=0.2+0.14+0.08、证据列今日行为、再睡 0.62；白天小睡 2h 不评估夜间事件 + 多夜 seed 42 概率混合）；后端合计 **121 项**；DSH **26 项**（含 layered 11 工具、`galaxy_mind_turn`、`galaxy_environment`、`【周围环境】`+分层契约、standby 睡眠待机渲染、`当前时间/今日天气/睡眠/今天`）；`--selftest` 13 组 ALL PASSED。
+- **自动化**：`tests/test_layered_mind.py` **11 项**（原 9 + 中性回答/观察 noop 不误发消息 + 角色扮演分层模拟不改环境/时间/道具/手机/Outbox）；`tests/test_time_weather_standby.py` **7 项**（世界时钟/动作耗时/跨日/时间 API/tools 28/reset；本地 mock 天气同步/URL/缓存/刷新/失败 503 回退与恢复；自然早醒 07:00+跨日+次日；打雷提前醒+晴天不触发打雷+床上被拦截出门+起床；手机响提前醒 0.95 且不泄露内容/发送者、无通知不触发、手机门控与看手机揭示；失眠 0.42=0.2+0.14+0.08、证据列今日行为、再睡 0.62；白天小睡 2h 不评估夜间事件 + 多夜 seed 42 概率混合）；另 `tests/test_program_details.py` **17 项**（规划器/连续性/天气/时间/解析/认识论/直调工具/AI 视图/v1/幂等键逐细节）与 `tests/test_ui_regression.py` **2 项**（Playwright 真实 Chromium 世界卡+layered 回执+拦截+待机+刷新天气）；后端合计 **140 项**；DSH **27 项**（含 layered 11 工具、`galaxy_mind_turn`、`galaxy_environment`、`【周围环境】`+分层契约、standby 睡眠待机渲染、`当前时间/今日天气/睡眠/今天`、GALAXY_LAYERED_MIND 覆盖、工具后 prompt 段刷新）；`--selftest` 14 组 ALL PASSED。逐细节映射与已知边界见 `PROGRAM_DETAIL_REGRESSION.md`。
 - **真实 `deepseek-flash` @ `api.deepseek.com`（key 运行时从会话缓存读入 env，不打印/不落盘）**：
   - 真实 Open-Meteo 同步：`POST /api/weather/refresh` → `北京：晴，-9.5~-0.9℃，当前 -6.7℃（体感 -12.5℃），湿度 22%，风速 12.7 km/h，降水概率 0%（网络同步 10:33）`；真实模型问“现在几点了？外面天气怎么样？”→ **“现在 22:30，周一晚上。北京今天是晴天，气温 -9.5~-0.9℃，现在 -6.7℃，体感大概 -12.5℃，风 12.7 km/h，湿度 22%，降水概率 0%。冷得很干爽……”**，prompt 中 `【当前时间】/【今日天气】` 生效、`prompt_chars≈8370/11000` 未截断。
   - 本地 mock 雷暴天气 + 真实模型睡前：`换鞋/洗脸/刷牙/去卧室` 准备后（22:47），“我困了，先睡了，晚安”→ 想“现在在卧室，床就在旁边，直接睡吧”；做“去卧室睡觉”；维护层 `sleep` → 待机 → **23:32 被雷声吵醒**（`woke_early:true, quality/awake_reason:"thunder", sleep_minutes:45`；`world_update`：`你 22:47 躺下睡了。夜里 23:32，外面的雷一直打，把你吵醒了……你还在床上，没下床。`）；`speech` 仍是睡前“晚安，好好睡一觉。”（时序见 §4）。
@@ -193,4 +193,4 @@
 - 手机屏幕是结构化文本（主屏/聊天/应用/屏幕行），不是真实 OS/真实 App；外部消息仍走手机门控与 Outbox 适配器；手机响唤醒不泄露内容/发送者。
 - `GET /api/environment` 是观察视图（人类/调试，会触发天气同步）；AI 通过 prompt `surroundings`/`galaxy_environment`/`galaxy_mind_turn` 获取；未拿手机时不泄露屏幕内容/未读。
 - layered 默认关闭以兼容现有 20 工具/旧契约；要在 DSH 中启用设 `layered: true`（`GALAXY_LAYERED_MIND=1`）。
-- 真实 DSH 宿主内的 layered + 时间/天气/待机实跑与面板视觉未做（登录态 401）；由 26 mock + 真实后端渲染/浏览器/真实模型覆盖。
+- 真实 DSH 宿主内的 layered + 时间/天气/待机实跑与面板视觉未做（登录态 401）；由 27 mock + 真实后端渲染/浏览器/真实模型覆盖。

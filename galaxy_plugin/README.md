@@ -45,7 +45,7 @@
 | 中枢 | `src/hub.cpp`, `src/hub_chat.cpp` | 所有业务：chat（含 layered 意识→维护→执行）/ingress/v1/DSH/人格/世界/动作/记忆/Outbox/反馈/本地 Worker/上下文 |
 | 概念投影 | `src/hub_concept.cpp` | `/api/self-core`、`/api/timeline`、`/api/world/model`、`/api/pulse`、`/api/extensions`、`/api/ext/world` |
 | HTTP/API | `src/api.cpp` | 路由、认证、CORS、静态 UI、OpenAI 兼容（含 SSE）、错误形状 |
-| 自测 | `src/selftest.cpp` | `--selftest` 内置 13 组 C++ 回归（含 L4 门控/默契贴片/嵌套事务） |
+| 自测 | `src/selftest.cpp` | `--selftest` 内置 14 组 C++ 回归（含 L4 门控/默契贴片/嵌套事务/分层世界/时钟/待机/角色扮演） |
 | Web UI | `web/index.html` | 单文件暗色面板：左侧栏 + 详细事件/状态；无 CDN/外部依赖 |
 
 ## 3. 构建
@@ -178,13 +178,13 @@ export GALAXY_MAIN_PROVIDER=auto   # auto|upstream|local|mock；local 可让本�
 ## 7. 测试与回归
 
 ```bash
-# 1) C++ 自测（隔离工作区临时 home；13 组，含 L4 门控/默契贴片/嵌套事务/cook-after-put）
+# 1) C++ 自测（隔离工作区临时 home；14 组，含 L4 门控/默契贴片/嵌套事务/cook-after-put/分层世界/时钟/待机/角色扮演）
 ./galaxy_plugin/build/galaxy_person.exe --selftest
 
-# 2) HTTP/API 回归（插件 80 + 分层意识/维护层 11 + 世界时间/天气/待机 7 + L4 5 + 手机门控 6 + 能力细节 6 + 架构 6 = 121；自动启动 exe + mock 上游/本地服务/本地天气服务）
-python -m pytest tests/test_galaxy_plugin.py tests/test_layered_mind.py tests/test_time_weather_standby.py tests/test_l4_gate.py tests/test_phone_gate.py tests/test_capability_details.py tests/test_architecture.py -q
+# 2) HTTP/API 回归（插件 80 + 分层意识/维护层 11 + 世界时间/天气/待机 7 + 程序细节 17 + 真实浏览器 UI 2 + L4 5 + 手机门控 6 + 能力细节 6 + 架构 6 = 140；自动启动 exe + mock 上游/本地服务/本地天气服务；UI 测试无 Playwright/Chromium 时自动 skip）
+python -m pytest tests/test_galaxy_plugin.py tests/test_layered_mind.py tests/test_time_weather_standby.py tests/test_program_details.py tests/test_ui_regression.py tests/test_l4_gate.py tests/test_phone_gate.py tests/test_capability_details.py tests/test_architecture.py -q
 
-# 3) DSH 插件 mock 测试（26 项；默认 21 工具 + layered 11 工具）
+# 3) DSH 插件 mock 测试（27 项；默认 21 工具 + layered 11 工具 + GALAXY_LAYERED_MIND 覆盖 + 工具后 prompt 段刷新）
 node --test tests/test_dsh_plugin.mjs
 
 # 4) 既有仓库回归（不破坏旧路径）

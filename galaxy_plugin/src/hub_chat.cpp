@@ -1409,6 +1409,9 @@ OpenAIResult PersonHub::v1_chat(const json& body) {
         const auto& last = non_system.back();
         if (jstr(last, "role", "") == "user" && !trim(jstr(last, "content", "")).empty()) {
             user_text = jstr(last, "content", "");
+            // The current turn is appended again by compile_prompt; remove it from
+            // external_history so a fresh thread does not get the user message twice.
+            non_system.erase(non_system.end() - 1);
             break;
         }
         non_system.erase(non_system.end() - 1);
@@ -1522,6 +1525,18 @@ json PersonHub::dsh_prepare_impl_locked(const json& body) {
         if (ex && jstr(*ex, "topic", "") == "user_message") {
             user_ev = *ex;
             reused = true;
+        } else if (ex) {
+            // The key already belongs to another topic (e.g. a reused observe key):
+            // derive a namespaced user key instead of colliding on the UNIQUE key,
+            // and stay idempotent for repeats of that derived key.
+            std::string alt = idem + ":user";
+            auto ex2 = events_.get_by_idempotency(alt);
+            if (ex2 && jstr(*ex2, "topic", "") == "user_message") {
+                user_ev = *ex2;
+                reused = true;
+            } else {
+                idem = alt;
+            }
         }
     }
 
@@ -1761,6 +1776,20 @@ json PersonHub::dsh_observe_impl_locked(const json& body) {
                         {"action_id", payload.value("speech_action_id", json(nullptr))},
                         {"reused", true}, {"self_state", ledger_.self_state(thread_id, cfg_.action_limit)},
                         {"event_ids", json::array()}};
+        }
+        if (ex) {
+            // Key already used by another topic (e.g. a prepare key): derive a
+            // namespaced assistant key instead of colliding on the UNIQUE key.
+            std::string alt = idem + ":assistant";
+            auto ex2 = events_.get_by_idempotency(alt);
+            if (ex2 && jstr(*ex2, "topic", "") == "assistant_message") {
+                json payload = ex2->value("payload", json::object());
+                return json{{"ok", true}, {"thread_id", thread_id}, {"event_id", (*ex2)["id"]},
+                            {"action_id", payload.value("speech_action_id", json(nullptr))},
+                            {"reused", true}, {"self_state", ledger_.self_state(thread_id, cfg_.action_limit)},
+                            {"event_ids", json::array()}};
+            }
+            idem = alt;
         }
     }
     auto existing = threads_.get(thread_id);

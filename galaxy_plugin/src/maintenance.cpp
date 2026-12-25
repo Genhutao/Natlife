@@ -241,11 +241,13 @@ std::string after_colon(const std::string& doing) {
         std::string s = trim(doing.substr(p + (doing[p] == ':' ? 1 : 3)));
         if (!s.empty()) return s;
     }
-    for (const char* verb : {"回复他", "回复", "回他", "回消息", "回一句", "告诉", "通知", "发给", "发消息给", "发消息", "说"}) {
+    for (const char* verb : {"回复他", "回复她", "回应他", "回应她", "回复", "回他", "回她", "回消息", "回一句",
+                             "告诉", "通知", "发给", "发消息给", "发消息", "说"}) {
         size_t q = doing.find(verb);
         if (q != std::string::npos) {
-            std::string rest = trim(doing.substr(q + std::string(verb).size()));
-            if (!rest.empty()) return rest;
+            // A matched message verb with no trailing payload yields empty content
+            // (callers default it to "好的"), never the verb text itself.
+            return trim(doing.substr(q + std::string(verb).size()));
         }
     }
     return trim(doing);
@@ -445,6 +447,11 @@ json sleep_view(Database& db) {
         else if (reason == "phone") brief = "夜里 " + st + " 睡下，" + wk + " 被手机响吵醒，还躺在床上没起来";
         else if (reason == "insomnia") brief = "夜里 " + st + " 躺下，" + wk + " 还醒着（失眠），还躺在床上";
         else brief = "还躺在床上醒着";
+    } else if (in_bed) {
+        // Lying in bed awake without a night-wake reason (e.g. after 休息, or
+        // after waking normally and getting back into bed): do not misreport the
+        // previous night's sleep as the current state.
+        brief = "现在躺在床上醒着（还没睡着）";
     } else if (!last.empty()) {
         std::string start = jstr(last, "started_at", "");
         std::string woke = jstr(last, "woke_at", "");
@@ -536,6 +543,9 @@ json PersonHub::surroundings_locked(bool allow_weather_sync) {
             topic != "maintenance_action") {
             continue;
         }
+        // Roleplay audit events are simulations: they must not appear as real
+        // "recent changes" in the surroundings/environment.
+        if (jbool(*it, "roleplay", false)) continue;
         json p = it->value("payload", json::object());
         std::string summary;
         if (topic == "maintenance_result") summary = jstr(p, "world_update", jstr(p, "scene_description", ""));
@@ -549,7 +559,8 @@ json PersonHub::surroundings_locked(bool allow_weather_sync) {
             summary = "注册场景道具：" + names;
         } else summary = jstr(p, "observation", topic);
         if (summary.empty()) continue;
-        recent.push_back({{"topic", topic}, {"summary", utf8_truncate(summary, 160)}, {"at", jstr(*it, "at", "")}});
+        recent.push_back({{"topic", topic}, {"summary", utf8_truncate(summary, 160)},
+                          {"at", jstr(*it, "occurred_at", jstr(*it, "at", ""))}});
         ++n;
     }
     // newest first in the display list
@@ -632,7 +643,10 @@ json PersonHub::maintenance_time(const json& body) {
         changed = true;
     }
     if (body.is_object() && body.contains("advance_minutes")) {
-        double raw = body["advance_minutes"].is_number() ? body["advance_minutes"].get<double>() : 0.0;
+        if (!body["advance_minutes"].is_number()) {
+            throw ApiError(400, "bad_request", "advance_minutes must be a number");
+        }
+        double raw = body["advance_minutes"].get<double>();
         int minutes = static_cast<int>(std::lround(raw));
         if (minutes < 0) throw ApiError(400, "bad_request", "advance_minutes must be >= 0");
         if (minutes > 7 * 24 * 60) minutes = 7 * 24 * 60;
@@ -644,7 +658,9 @@ json PersonHub::maintenance_time(const json& body) {
         changed = true;
     }
     if (!changed) throw ApiError(400, "bad_request", "provide set, advance_minutes or sync_real");
-    json env = surroundings_locked(true);
+    // Setting/advancing the clock is a local control action: never trigger a
+    // blocking network weather sync from it.
+    json env = surroundings_locked(false);
     return json{{"ok", true}, {"time", env["time"]}, {"environment", env}};
 }
 
@@ -736,7 +752,8 @@ json PersonHub::standby_sleep_locked(const std::string& thread_id, bool roleplay
     json prev_last = (sleep_kv.contains("last") && sleep_kv["last"].is_object()) ? sleep_kv["last"] : json::object();
     std::string prev_reason = jstr(prev_last, "awake_reason", "");
     json daylog = daylog_load(db_, cfg);
-    json weather = envtime::weather_info(db_, cfg, true);
+    // Roleplay standby is a simulation: never trigger a network weather sync.
+    json weather = envtime::weather_info(db_, cfg, !roleplay);
     bool weather_synced = jbool(weather, "synced", false);
     bool thunder_weather = weather_synced && jbool(weather, "thunder", false);
     bool rain_weather = weather_synced && jbool(weather, "rain", false);
@@ -1049,7 +1066,9 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
         json kv = json::array();
         for (const auto& r : db_.query("SELECT * FROM env_kv ORDER BY key", json::array())) kv.push_back(r);
         snap["kv"] = kv;
-        if (auto r = db_.one("SELECT location, state_json FROM world_objects WHERE id='phone'")) {
+        // Full phone row (location/state/version/updated_at) so roleplay phone
+        // actions cannot even bump the real object's version/updated_at.
+        if (auto r = db_.one("SELECT * FROM world_objects WHERE id='phone'")) {
             snap["phone"] = *r;
         }
         return snap;
@@ -1084,8 +1103,9 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
         }
         if (snap.contains("phone") && snap["phone"].is_object()) {
             const json& ph = snap["phone"];
-            db_.exec("UPDATE world_objects SET location=?, state_json=? WHERE id='phone'",
-                     json::array({jstr(ph, "location", "desk"), jstr(ph, "state_json", "{}")}));
+            db_.exec("UPDATE world_objects SET location=?, state_json=?, version=?, updated_at=? WHERE id='phone'",
+                     json::array({jstr(ph, "location", "desk"), jstr(ph, "state_json", "{}"),
+                                  jint(ph, "version", 1), jstr(ph, "updated_at", now_iso())}));
         }
         reload_agent();
     };
@@ -1122,41 +1142,85 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
     const bool teeth_brushed = jbool(body, "teeth_brushed", false);
     const bool door_open = jbool(body, "door_open", false);
 
-    auto is_sleep = has_any(dlow, {"睡觉", "晚安", "睡了", "去睡", "上床睡", "睡吧", "想睡", "直接睡", "先睡", "睡一觉",
-                                   "继续睡", "再睡", "接着睡", "回去睡", "睡回笼觉", "补觉",
-                                   "sleep", "go to bed", "goodnight", "bedtime"});
-    auto is_get_up = has_any(dlow, {"起床", "下床", "起来", "get up", "wake up", "get out of bed"});
-    auto is_walk = has_any(dlow, {"散步", "走路", "走在路上", "在路上走", "去路上", "压马路", "走走", "逛逛", "walk", "stroll"});
-    auto is_go_out = has_any(dlow, {"出门", "出去", "上街", "去外面", "到外面", "go out", "leave home", "outside"});
-    auto is_go_home = has_any(dlow, {"回家", "回屋", "回去", "往家走", "往家", "到家", "回趟家", "go home", "back home"});
-    auto is_wash = has_any(dlow, {"洗漱", "洗脸", "洗把脸", "wash face", "wash up"});
-    auto is_brush = has_any(dlow, {"刷牙", "brush teeth"});
-    auto is_shoes_off = has_any(dlow, {"换鞋", "脱鞋", "换拖鞋", "take off shoes"});
-    auto is_shoes_on = has_any(dlow, {"穿鞋", "穿上鞋", "put on shoes"});
-    auto is_open_door = has_any(dlow, {"开门", "打开门", "open door"});
-    auto is_close_door = has_any(dlow, {"关门", "关上门", "close door"});
-    auto is_phone_put = has_any(dlow, {"放下手机", "收起手机", "把手机放", "put phone", "put down phone"});
-    auto is_phone_look = has_any(dlow, {"看手机", "看消息", "刷手机", "打开手机", "看看手机", "查看手机", "看下手机", "look at phone", "check phone"});
-    auto is_phone_take = has_any(dlow, {"拿起手机", "拿手机", "取手机", "拿一下手机", "take phone"});
-    auto is_eat = has_any(dlow, {"吃饭", "吃个饭", "吃点东西", "吃午饭", "吃晚饭", "吃早饭", "吃一口", "eat"});
-    auto is_read = has_any(dlow, {"看书", "读书", "阅读", "read"});
-    auto is_clean = has_any(dlow, {"打扫", "收拾", "清理", "洗锅", "洗碗", "clean"});
-    auto is_cook = has_any(dlow, {"做饭", "煮饭", "下厨", "做点吃", "cook"});
-    auto is_rest = has_any(dlow, {"休息", "歇会", "歇一下", "躺下", "小憩", "rest"});
-    auto is_look = has_any(dlow, {"环顾", "看看四周", "看看周围", "观察", "四处看看", "look around"});
-    auto is_send = has_any(dlow, {"发消息", "发给", "告诉", "通知", "回他", "回她", "回应他", "回应她", "回复", "回消息", "回一句", "send message", "reply"});
+    // A verb occurrence preceded (in the same clause) by a negation such as
+    // "没有/不/别/未/无" is not a positive action: real models emit neutral
+    // doings like "待在原地，没有躺下" or "没有出门". A punctuation mark between
+    // the negation and the verb ends the negation scope ("不困，想睡觉" is positive).
+    auto positive_any = [&](std::initializer_list<const char*> verbs) -> bool {
+        auto is_negated = [&](const std::string& pre) -> bool {
+            for (const char* nt : {"没有", "没", "不", "别", "未", "无"}) {
+                std::string t = nt;
+                size_t np = pre.rfind(t);
+                if (np == std::string::npos) continue;
+                std::string after = pre.substr(np + t.size());
+                bool boundary = after.find("，") != std::string::npos || after.find(",") != std::string::npos ||
+                                after.find("；") != std::string::npos || after.find(";") != std::string::npos ||
+                                after.find("。") != std::string::npos || after.find("、") != std::string::npos ||
+                                after.find(" ") != std::string::npos || after.find("的") != std::string::npos ||
+                                after.find("是") != std::string::npos;
+                if (!boundary && after.size() <= 9) return true;
+            }
+            return false;
+        };
+        for (const char* vp : verbs) {
+            std::string v = vp;
+            size_t pos = 0;
+            while ((pos = dlow.find(v, pos)) != std::string::npos) {
+                size_t from = pos > 12 ? pos - 12 : 0;
+                std::string pre = dlow.substr(from, pos - from);
+                if (!is_negated(pre)) return true;
+                pos += v.size();
+            }
+        }
+        return false;
+    };
+    // "准备睡觉 / 躺到床上准备睡觉 / 打算睡" is lying down to get ready, not a
+    // commitment to fall asleep now: map to rest (in bed awake), never to a full
+    // standby sleep. Real models phrase "还没睡，先躺到床上准备睡觉" this way.
+    const bool rest_prep = has_any(dlow, {"准备睡", "准备睡觉", "准备入睡", "打算睡", "打算睡觉",
+                                          "躺到床上", "躺到床", "去床上躺"});
+    auto is_sleep = !rest_prep && positive_any({"睡觉", "晚安", "睡了", "去睡", "上床睡", "睡吧", "想睡", "直接睡", "先睡", "睡一觉",
+                                                "继续睡", "再睡", "接着睡", "回去睡", "睡回笼觉", "补觉",
+                                                "sleep", "go to bed", "goodnight", "bedtime"});
+    auto is_get_up = positive_any({"起床", "下床", "起来", "get up", "wake up", "get out of bed"});
+    auto is_walk = positive_any({"散步", "走路", "走在路上", "在路上走", "去路上", "压马路", "走走", "逛逛", "walk", "stroll"});
+    auto is_go_out = positive_any({"出门", "出去", "上街", "去外面", "到外面", "go out", "leave home", "outside"});
+    auto is_go_home = positive_any({"回家", "回屋", "回去", "往家走", "往家", "到家", "回趟家", "go home", "back home"});
+    auto is_wash = positive_any({"洗漱", "洗脸", "洗把脸", "wash face", "wash up"});
+    auto is_brush = positive_any({"刷牙", "brush teeth"});
+    auto is_shoes_off = positive_any({"换鞋", "脱鞋", "换拖鞋", "take off shoes"});
+    auto is_shoes_on = positive_any({"穿鞋", "穿上鞋", "put on shoes"});
+    auto is_open_door = positive_any({"开门", "打开门", "open door"});
+    auto is_close_door = positive_any({"关门", "关上门", "close door"});
+    auto is_phone_put = positive_any({"放下手机", "收起手机", "把手机放", "put phone", "put down phone"});
+    auto is_phone_look = positive_any({"看手机", "看消息", "刷手机", "打开手机", "看看手机", "查看手机", "看下手机", "look at phone", "check phone"});
+    auto is_phone_take = positive_any({"拿起手机", "拿手机", "取手机", "拿一下手机", "take phone"});
+    auto is_eat = positive_any({"吃饭", "吃个饭", "吃点东西", "吃午饭", "吃晚饭", "吃早饭", "吃一口", "eat"});
+    auto is_read = positive_any({"看书", "读书", "阅读", "read"});
+    auto is_clean = positive_any({"打扫", "收拾", "清理", "洗锅", "洗碗", "clean"});
+    auto is_cook = positive_any({"做饭", "煮饭", "下厨", "做点吃", "cook"});
+    auto is_rest = positive_any({"休息", "歇会", "歇一下", "躺下", "小憩", "rest"});
+    auto is_look = positive_any({"环顾", "看看四周", "看看周围", "观察", "四处看看", "look around"});
+    auto is_send = positive_any({"发消息", "发给", "告诉", "通知", "回他", "回她", "回应他", "回应她", "回复", "回消息", "回一句", "send message", "reply"});
     // Neutral / answer-only `doing` phrases real models emit for pure questions
     // ("回答用户", "待在房间里回答", "看一眼时间", "望向窗外"): they must not move
     // the body or send a message; treat as noop with an explanatory observation.
     // Explicit message verbs or a "：" payload keep the send path.
-    const bool has_msg_verb = has_any(dlow, {"发消息", "发给", "告诉", "通知", "回他", "回她", "回消息", "回一句", "send message", "reply"});
+    const bool has_msg_verb = has_any(dlow, {"发消息", "发给", "告诉", "通知", "回他", "回她", "回应他", "回应她",
+                                             "回消息", "回一句", "send message", "reply"});
     const bool has_payload = dlow.find("：") != std::string::npos || dlow.find(":") != std::string::npos;
     const bool is_answer_only = has_any(dlow, {"回答", "解答", "回应"}) && !has_payload && !has_msg_verb;
     const bool is_neutral = has_any(dlow, {"待在", "待着", "待一会", "待会儿", "留在", "站在原地", "看时间", "看看时间",
-                                           "看一眼时间", "查看时间", "想想", "思考", "想事情", "聊天", "说说话", "陪着你",
+                                           "不想起床", "不起床", "不想动", "不想出门", "不出门", "不出去", "不想睡", "不睡",
+                                           "不睡觉", "睡不着", "不想吃", "不吃", "不想看书", "不看书", "没有出门", "没有躺下", "不想躺",
+                                           "看一眼时间", "看了一眼时间", "看了一眼表", "看了下时间", "看了眼时间",
+                                           "瞄了一眼时间", "看看表", "看下表", "查看时间", "抬眼看时间", "抬头看时间",
+                                           "看天气", "看看天气", "看一眼天气", "查看天气", "坐在", "坐着", "靠坐",
+                                           "想想", "思考", "想事情", "聊天", "说说话", "陪着你",
                                            // literal "do nothing" phrases models sometimes emit as doing
                                            "noop", "none", "nothing", "无动作", "不做动作", "什么都不做", "什么也不做",
                                            "保持不动", "没事做"}) ||
+                            has_any(dlow, {"没有", "不想", "不打算", "不用", "不必", "没打算", "不准备"}) ||
                             (has_any(dlow, {"回复用户", "回复问题", "回复一下"}) && !has_payload);
 
     if (is_get_up) {
@@ -1184,6 +1248,7 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
                     miss = {"回家", "换鞋", "洗脸", "刷牙", "走到卧室床边"};
                 } else {
                     std::vector<std::string> need;
+                    if (door_open) need.push_back("关门");
                     if (shoes_on) need.push_back("换鞋");
                     if (!face_washed || !teeth_brushed) need.push_back("洗脸刷牙");
                     if (location != "bedroom") need.push_back("走进卧室");
@@ -1283,14 +1348,14 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
         else { add("move_to", "", json{{"location", "kitchen"}}); add("cook"); }
     } else if (is_look) {
         add("look");
-    } else if (is_rest) {
+    } else if (is_rest || rest_prep) {
         if (scene != "home") set_blocked("你还在外面，先回家再到卧室休息。", {"回家"});
         else { add("move_to", "", json{{"location", "bedroom"}}); add("rest"); }
     } else if (is_answer_only || (is_neutral && !has_msg_verb && !(is_answer_only && has_payload))) {
         std::string note = "你回应着，没有做改变环境的动作。";
         if (has_any(dlow, {"noop", "none", "nothing", "无动作", "不做动作", "什么都不做", "什么也不做", "保持不动", "没事做"})) {
             note = "你没有做改变环境的动作。";
-        } else if (has_any(dlow, {"待在", "待着", "留在", "站在原地"})) note = "你待在原地，没有走动。";
+        } else if (has_any(dlow, {"待在", "待着", "留在", "站在原地", "坐在", "坐着", "靠坐"})) note = "你待在原地，没有走动。";
         else if (has_any(dlow, {"时间"})) note = "你留意了一下时间，环境没有变化。";
         else if (has_any(dlow, {"天气"})) note = "你留意了一下天气，环境没有变化。";
         else if (has_any(dlow, {"聊天", "说说话", "陪着你"})) note = "你陪着对方说话，没有改变环境。";
@@ -1325,17 +1390,26 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
         if (has_any(dlow, {"鱼", "fish"})) target = "fridge_fish_01";
         else if (has_any(dlow, {"锅", "pot"})) target = "pot";
         add("take_item", target);
-    } else if (has_any(dlow, {"放下", "放回", "放到"}) && has_any(dlow, {"书", "鱼", "锅", "book", "fish", "pot"})) {
+    } else if (has_any(dlow, {"放下", "放回", "放到", "放进", "放入", "搁"}) && has_any(dlow, {"书", "鱼", "锅", "book", "fish", "pot"})) {
         std::string target = "book";
         if (has_any(dlow, {"鱼", "fish"})) target = "fridge_fish_01";
+        else if (has_any(dlow, {"书", "book"})) target = "book";
         else if (has_any(dlow, {"锅", "pot"})) target = "pot";
         json p = {{"target", target}};
-        if (has_any(dlow, {"锅", "pot"})) p["container"] = "pot";
+        // Container keyword applies to any target except the pot itself ("把锅放下"
+        // means put the pot on the desk, not inside itself).
+        if (has_any(dlow, {"锅", "pot"}) && target != "pot") p["container"] = "pot";
+        else if (has_any(dlow, {"冰箱", "fridge"})) p["container"] = "fridge";
         else p["container"] = "desk";
         add("put_item", target, p);
-    } else if (has_any(dlow, {"窗外", "window"})) {
-        // Harmless attention/observation phrases real models often emit ("望向窗外").
-        add("noop", "", json{{"observation", in_bed ? "你躺在床上，望向窗外看了一会儿。" : "你望向窗外看了一会儿。"}});
+    } else if (has_any(dlow, {"窗外", "窗边", "窗台", "窗前", "window", "看看外面", "看外面", "望向外面"})) {
+        // Harmless attention/observation phrases real models often emit ("望向窗外",
+        // "走到窗边看看外面"): a look at the window never changes the environment.
+        std::string nobs = in_bed ? "你躺在床上，望向窗外看了一会儿。"
+                          : (has_any(dlow, {"走到窗", "走到窗前", "去窗边", "到窗边", "去窗台", "走到阳台", "走到阳台边"})
+                                 ? "你走到窗边，看了看外面。"
+                                 : "你望向窗外看了一会儿。");
+        add("noop", "", json{{"observation", nobs}});
     } else if (has_any(dlow, {"躺在床上", "躺着", "继续躺", "躺一会", "躺会儿", "赖床"})) {
         if (in_bed) add("noop", "", json{{"observation", "你正躺在床上，没有起身。"}});
         else if (scene == "home") { add("move_to", "", json{{"location", "bedroom"}}); add("rest"); }
@@ -1343,7 +1417,20 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
     } else if (has_any(dlow, {"发呆", "愣神", "出神", "走神"})) {
         add("noop", "", json{{"observation", "你发了会儿呆，什么也没做。"}});
     } else if (has_any(dlow, {"注册道具", "注册"})) {
-        add("register_prop", "", json{{"name", after_colon(doing)}, {"location", location}});
+        // "注册道具：雨伞[@kitchen]" — optional @location for direct tool calls.
+        std::string spec = after_colon(doing);
+        std::string rname = spec;
+        std::string rloc = location;
+        size_t at = spec.rfind('@');
+        if (at != std::string::npos) {
+            std::string tail_loc = trim(spec.substr(at + 1));
+            std::string head = trim(spec.substr(0, at));
+            if (!tail_loc.empty() && !head.empty()) {
+                rname = head;
+                rloc = tail_loc;
+            }
+        }
+        add("register_prop", "", json{{"name", rname}, {"location", rloc}});
     } else {
         unhandled = true;
         scene_description = "维护层没有匹配到需要改变环境的动作（“" + utf8_truncate(doing, 40) + "”）；环境保持不变：" + env_summary() + "。";
@@ -1793,7 +1880,11 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
                 add_maint_result("send_message", channel, t.params, true, effects, obs);
             } else {
             bool replied = false;
-            if (phone_held && has_any(dlow, {"回", "reply"}) && !has_any(dlow, {"发给", "告诉", "通知"})) {
+            // "回复他/回复小林/回消息" replies to the latest delivered external
+            // message via phone_reply; an explicit "回复用户/回你" targets the user
+            // and goes through the generic Outbox (web→user) path instead.
+            if (phone_held && has_any(dlow, {"回", "reply"}) && !has_any(dlow, {"发给", "告诉", "通知"}) &&
+                !has_any(dlow, {"回复用户", "回用户", "回复你", "回你"})) {
                 // Reply to the latest delivered external message via phone_reply → Outbox.
                 auto msg = db_.one("SELECT * FROM phone_messages WHERE status='delivered' ORDER BY rowid DESC LIMIT 1");
                 if (msg) {
@@ -1827,7 +1918,27 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
             }
             if (!replied) {
                 std::string to = "user";
-                if (has_any(dlow, {"小林"})) to = "小林";
+                // "给<recipient>发消息：..." / "发消息到qq给<recipient>：..." → recipient;
+                // "给我..." or no 给-clause → the user.
+                {
+                    size_t gpos = doing.find("给");
+                    size_t cpos = doing.find("：");
+                    if (cpos == std::string::npos) cpos = doing.find(":");
+                    size_t glen = std::string("给").size();
+                    if (gpos != std::string::npos && (cpos == std::string::npos || gpos < cpos) &&
+                        (cpos == std::string::npos || cpos > gpos + glen)) {
+                        std::string seg = trim(doing.substr(gpos + glen, (cpos == std::string::npos ? doing.size() : cpos) - gpos - glen));
+                        for (const char* suf : {"发消息", "发信息", "发个消息", "回消息", "回一句", "说"}) {
+                            std::string s = suf;
+                            if (ends_with(seg, s)) {
+                                seg = trim(seg.substr(0, seg.size() - s.size()));
+                                break;
+                            }
+                        }
+                        if (!seg.empty() && seg.rfind("我", 0) != 0) to = seg;
+                    }
+                }
+                if (to == "user" && has_any(dlow, {"小林"})) to = "小林";
                 json target = {{"channel", channel}, {"to", to}};
                 try {
                     json item = outbox_.enqueue(target, content, "reply", thread_id, "", {});
@@ -1963,7 +2074,18 @@ json PersonHub::maintenance_act(const json& body) {
         db_.exec("DELETE FROM env_agent");
         db_.exec("DELETE FROM env_kv");
         ensure_agent(db_);
-        return json{{"ok", true}, {"reset", true}, {"environment", surroundings_locked(true)}};
+        // Reset clears layered env state only (legacy world/phone tables are not
+        // reset). Keep the re-seeded agent coherent with the phone's real
+        // location/screen: a held phone stays in hand (holding/phone_screen).
+        json rb = load_body(db_);
+        json ph = phone_object(db_);
+        json pst = ph.value("state", json::object());
+        if (!pst.is_object()) pst = json::object();
+        rb["holding"] = (jstr(ph, "location", "") == "held") ? json("phone") : json(nullptr);
+        rb["phone_screen"] = jstr(pst, "screen", "home");
+        save_agent(db_, "home", "room", rb);
+        // Never trigger a network weather sync from a reset call.
+        return json{{"ok", true}, {"reset", true}, {"environment", surroundings_locked(false)}};
     }
     auto bs = [&](const char* k) -> std::string {
         if (!body.is_object() || !body.contains(k) || !body[k].is_string()) return "";
@@ -1977,11 +2099,14 @@ json PersonHub::maintenance_act(const json& body) {
     if (tool == "advance_time" || tool == "sync_weather" || tool == "set_clock") {
         json tbody = json::object();
         if (tool == "advance_time") {
+            if (params.contains("minutes") && !params["minutes"].is_number()) {
+                throw ApiError(400, "bad_request", "minutes must be a number");
+            }
             int minutes = static_cast<int>(std::lround(jnum(params, "minutes", 0.0)));
             if (minutes < 0) throw ApiError(400, "bad_request", "minutes must be >= 0");
             if (minutes > 7 * 24 * 60) minutes = 7 * 24 * 60;
             envtime::clock_advance_minutes(db_, cfg_, minutes);
-            json env = surroundings_locked(true);
+            json env = surroundings_locked(false);
             return json{{"ok", true}, {"tool", tool}, {"minutes", minutes},
                         {"time", env["time"]}, {"environment", env}};
         }
@@ -1990,7 +2115,7 @@ json PersonHub::maintenance_act(const json& body) {
             if (!envtime::clock_set(db_, cfg_, dt)) {
                 throw ApiError(400, "bad_request", "invalid datetime; expected 'YYYY-MM-DD HH:MM'");
             }
-            json env = surroundings_locked(true);
+            json env = surroundings_locked(false);
             return json{{"ok", true}, {"tool", tool}, {"time", env["time"]}, {"environment", env}};
         }
         json w = envtime::weather_refresh(db_, cfg_);
@@ -2012,8 +2137,36 @@ json PersonHub::maintenance_act(const json& body) {
         auto it = map.find(tool);
         if (it == map.end()) throw ApiError(400, "bad_request", "unknown maintenance tool: " + tool);
         doing = it->second;
-        if (tool == "send_message" && params.contains("channel")) doing = std::string("发消息：") + jstr(params, "content", "好");
-        if (tool == "register_prop" && params.contains("name")) doing = "注册道具：" + jstr(params, "name", "道具");
+        if (tool == "send_message") {
+            // Preserve channel/to params of the direct tool call in the doing text
+            // (the planner reads channel/to from keywords and the 给<to> clause).
+            std::string content = trim(jstr(params, "content", ""));
+            if (content.empty()) content = "好的";
+            std::string ch = to_lower_ascii(trim(jstr(params, "channel", "web")));
+            std::string prefix = "发消息";
+            if (ch == "qq" || ch == "qq上") prefix += "到qq";
+            else if (ch == "wechat" || ch == "微信") prefix += "到微信";
+            else if (ch == "sms" || ch == "短信") prefix += "到短信";
+            std::string to = trim(jstr(params, "to", "user"));
+            if (!to.empty() && to != "user" && to != "我") prefix += "给" + to;
+            doing = prefix + "：" + content;
+        } else if (tool == "put_item") {
+            std::string tgt = trim(jstr(params, "target", "book"));
+            std::string cn = (tgt == "fridge_fish_01" || tgt == "fish") ? "鱼" : (tgt == "pot" ? "锅" : "书");
+            std::string cont = trim(jstr(params, "container", "desk"));
+            if (cont == "pot") doing = "把" + cn + "放进锅";
+            else if (cont == "fridge") doing = "把" + cn + "放回冰箱";
+            else doing = "把" + cn + "放下";
+        } else if (tool == "register_prop") {
+            std::string name = trim(jstr(params, "name", ""));
+            if (name.empty()) name = "道具";
+            std::string loc = trim(jstr(params, "location", ""));
+            doing = "注册道具：" + name + (loc.empty() ? "" : "@" + loc);
+        } else if (tool == "take_item") {
+            std::string tgt = trim(jstr(params, "target", "book"));
+            std::string cn = (tgt == "fridge_fish_01" || tgt == "fish") ? "鱼" : (tgt == "pot" ? "锅" : "书");
+            doing = "拿起" + cn;
+        }
     }
     if (doing.empty()) throw ApiError(400, "bad_request", "doing or tool is required");
     std::string thread_id = bs("thread_id");

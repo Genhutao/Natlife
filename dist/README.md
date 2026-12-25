@@ -2,7 +2,7 @@
 
 | 文件 | 用途 | 大小 |
 |---|---|---|
-| `galaxy-person-plugin-1.0.0.zip` | **完整包**：独立 C++ Hub（exe+源码+Web）+ DSH 插件 + 121 项 pytest + 26 项 DSH mock + 文档 | 14.1 MiB |
+| `galaxy-person-plugin-1.0.0.zip` | **完整包**：独立 C++ Hub（exe+源码+Web）+ DSH 插件 + 140 项 pytest + 27 项 DSH mock + 文档 | 14.1 MiB |
 | `dsh-galaxy-person-1.0.0.zip` | **DSH 插件包**：`dsh-galaxy-person/`（默认 21 / layered 11 工具+面板+随包后端）+ `API.md` + DSH mock 测试 + INSTALL | 1.9 MiB |
 | `galaxy-person-hub-1.0.0-win64.zip` | **独立运行包（Windows x64）**：`galaxy_person.exe` + Web UI + API/文档，无需源码/测试 | 1.9 MiB |
 

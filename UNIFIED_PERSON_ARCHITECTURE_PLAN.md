@@ -837,3 +837,9 @@ config/person.yaml    # hub/provider/local_worker (base_url/model/key_env/weight
 ---
 
 > **结语**：插件的“人格”不在权重里，而在**每次 API 调用时的提示词/上下文/状态/世界/记忆/动作账本/输出契约/写回**里；**PersonHub 是唯一中枢，事件线索（thread/cues）是连接一切的种子**。把“她是谁（9 组人格槽 + 长期角色/关系）、此刻怎样（情绪/关系/驱力/世界/刚才做了什么）、记得什么（事件源 + L2/L3 + kbmem + 线索）、该怎么说（PromptCompiler + 显层/角色）、说了/做了什么（解析/校验/执行/动作账本/outbox/aftertaste）、怎么长大（巩固/反思/可塑性/prompt 优化）”做成一个可版本化、可测试、可回滚的中枢化插件层；上游模型可以换，**本地 LLM Worker 做部分认知工作**，Galaxy 还是 Galaxy。当前本地 Adhara2/Galaxy 的 125 tests、25 人格、26 能力等，作为**本地 Worker/旧路径参考**保留，不与上游/插件成绩混算。
+
+---
+
+## 2026-12-25 第三轮：程序细节刻画与回归（插件侧）
+
+对 Galaxy 插件做了逐文件/逐接口/逐边界盘点（两份只读独立审计：核心 C++ Hub 三路 + 分层/DSH/Web/打包）与回归：修复 24 项（规划器否定/准备睡觉/窗边观察、回复路由、直调工具参数、角色扮演 phone 整行回滚与不联网、时间控制不联网、`parse_local` 严格、天气 null daily 与 stale 5 分钟退避、`rest` 睡眠 brief、`recent_changes`、`world_observed`/AI 视图、v1 首轮去重、DSH 跨 topic 幂等键与工具后 prompt 段刷新、打包校验和/verify 等）；新增 `tests/test_program_details.py` 17 项、`tests/test_ui_regression.py` 2 项真实 Chromium、selftest 第 14 组（layered world）、DSH 27 项；真实 `deepseek-flash` 3 轮 0 warnings 复测。逐细节映射、修复与未修技术债见 `galaxy_plugin/docs/PROGRAM_DETAIL_REGRESSION.md`，验收见 `GALAXY_PLUGIN_ACCEPTANCE.md` §4.12。原有架构方向（分层意识/维护层/执行层、时间/天气/待机等）不变；插件与 `natlife` 并行工作边界不变。
