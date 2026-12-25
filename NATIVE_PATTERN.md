@@ -81,3 +81,28 @@ python -B -m natlife.native_pattern_blind compare v89a v89b
 这组自然经历已经用于诊断，此后只作为回归。两次 days4 在相同自然输入中均为有依据 35/65、无依据 8/15。两种基座的汇总一致，不能据此断定底层表征一致。固定经历中 120 次恢复和 60 次清空检查通过。24 日与 180 日为模拟时间。保留旧读取器。后续需将人、物和判据分别交换，逐步检查片段识别、交叉干扰和读出。
 
 保留本机台账和原始快照时，可使用 `python -B -m natlife.native_pattern_learn --archive narrative2400 --tag days4 --steps 4300` 复现训练。使用上方评测命令时读入 days4，基座分别改为 studio208、studio224，报告使用新标签。
+
+## 跨日事件的近义与反例
+
+[days5](natlife/results/pattern_fit_days5.json)从 days4 继续训练 2,450 步，更新 714,282 个共享参数，新增 74,232 种输入。教师档案与本地构造的对照组混合。配对时保留人名和日期，改变谁在倾听、出行方式和目的地、事情是否成功等条件。归属明确的其他人和其他物品应有独立的地址，不能把亲属的事写到当事人身上。当前五种关系没有给只用亲属关系描述的人建立独立档案，相关语句按跳过处理。模型回答时不加载出题逻辑。
+
+| 评测 | days4 | days5 |
+| --- | ---: | ---: |
+| 自然表达回归 | [43/80](natlife/results/pattern_blind_v89e.json) | [72/80](natlife/results/pattern_blind_v89f.json) |
+| 上述两侧都对 | 16/40 | 34/40 |
+| 新的竞争线索 | [37/80](natlife/results/pattern_compete_r96a.json) | [47/80](natlife/results/pattern_compete_r96b.json) |
+| 有充分依据 | 19/60 | 27/60 |
+| 证据不足 | 18/20 | 20/20 |
+| 新题两侧都对 | 9/40 | 15/40 |
+
+[新测试](natlife/native_pattern_compete.py)使用 10 个故事，各做 4 种干预，包含只改一个日期和只换一条支持证据的对照。两个版本都用 studio224、同一组题和相同的 d1。共同末句保持不动，快权重恢复后只输入问题，自由生成并去掉首尾标点比对。空白为 20/80。201 个不同输入与训练登记精确重叠为零，但反例设计与训练任务相似。两套题需要分开看。新题中倾听和放松两类均没有一对两侧都答对，集中出现漏记和错误边界。尚不能证明真实聊天中有普遍稳定的记忆。
+
+已有本机权重及私有档案时，可用新标签复核以下命令。
+
+```powershell
+python -B -m natlife.native_pattern_learn --tag days5 --archive narrative2400 --parent days4 --seed 268951 --steps 2450 --contrast
+python -B -m natlife.native_pattern_blind seal --name studio224 --reader days5 --gate d1 --tag v89f
+python -B -m natlife.native_pattern_blind compare v89e v89f
+python -B -m natlife.native_pattern_compete --name studio224 --reader days4 --tag r96a
+python -B -m natlife.native_pattern_compete --name studio224 --reader days5 --tag r96b
+```

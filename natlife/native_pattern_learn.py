@@ -174,7 +174,12 @@ def validate(tok, net, rows):
     return dict(counts)
 
 
-def train(tag, archive, steps, width, parent, seed):
+def train(tag, archive, steps, width, parent, seed, contrast=False):
+    sampler = draw
+    if contrast:
+        from .native_pattern_contrast import paired_draw
+
+        sampler = paired_draw
     if not tag.isalnum() or steps < 1 or width < 8:
         raise ValueError("invalid fit")
     target = STORE / f"pattern_{tag}.pt"
@@ -224,7 +229,7 @@ def train(tag, archive, steps, width, parent, seed):
     exact = n = 0
     total = 0.0
     for step in range(1, steps + 1):
-        rows, ng = draw(r, data, protected, width)
+        rows, ng = sampler(r, data, protected, width)
         counts.update(x.intent for x in rows)
         ledger.update(fingerprint(x.text) for x in rows)
         out = net(batch(tok, [x.text for x in rows]))
@@ -259,7 +264,10 @@ def train(tag, archive, steps, width, parent, seed):
         "native_trace.py",
         "pattern_blind.py",
     )
+    if contrast:
+        files += ("native_pattern_contrast.py",)
     saved = dict(
+        contrast=contrast,
         tag=tag,
         steps=steps,
         width=width,
@@ -293,4 +301,5 @@ if __name__ == "__main__":
     cli.add_argument("--steps", type=int, default=3200)
     cli.add_argument("--width", type=int, default=32)
     cli.add_argument("--seed", type=int, default=946521)
+    cli.add_argument("--contrast", action="store_true")
     train(**vars(cli.parse_args()))
