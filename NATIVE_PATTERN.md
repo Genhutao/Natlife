@@ -129,3 +129,5 @@ python -B -m natlife.native_pattern_blind seal --name studio224 --reader days6 -
 python -B -m natlife.native_pattern_blind compare v89f v89g
 python -B -m natlife.native_pattern_eval --name studio224 --reader days6 --gate d1 --tag v89g --threads 2
 ```
+
+固定经历对照中，[days5](natlife/results/pattern_eval_v89f.json)与 [days6](natlife/results/pattern_eval_v89g.json)均为 101/120，两侧都对从 49/60 到 48/60。两个版本在模拟 24 日后各对 101 条，在 180 日后 120 次全部返回未知，恢复和清空检验通过。新训练没有在每组任务上同时进步。

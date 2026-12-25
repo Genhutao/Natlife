@@ -166,6 +166,7 @@ class InitiatedConversation(Conversation):
         self.active_role = "none"
         self.subject = None
         self.cast_weights = self.third_party = None
+        self.description_state = None
         self.impressions = None
         self.book = None
         self.acquired = None
@@ -390,10 +391,11 @@ class InitiatedConversation(Conversation):
                     from .purpose_session import witness
 
                     witness(self, reading, text)
-        if reading is None and social is not None:
+        actor = getattr(self.system, "role_entry", None)
+        performing = self.description_state and self.description_state.valid(now, self.turn + 1)
+        if reading is None and social is not None and not performing:
             reading = social
             style = reading.report()["event"]
-        actor = getattr(self.system, "role_entry", None)
         entry = None
         if (
             actor
@@ -403,7 +405,15 @@ class InitiatedConversation(Conversation):
             and not ablate
             and self.simulation is None
         ):
-            entry = actor.perceive(text)
+            if hasattr(actor, "scene"):
+                entry, direction = actor.scene(
+                    text, self.description_state, now, self.turn + 1, phrasing, self.active_role
+                )
+                if (direction is not None and not self.suspended and not self.delayed
+                        and self.floor_action in ("pass", "single")):
+                    reading, style = direction, "role_prompt"
+            else:
+                entry = actor.perceive(text)
             if self.active_role == "none" and entry.kind in ("exit", "stay"):
                 # Without a current performance there is no role to renew or end.
                 entry = None
@@ -421,6 +431,11 @@ class InitiatedConversation(Conversation):
                     (self.turn + 1,),
                     dict(event=style, intent="clarify_role", confidence=entry.confidence),
                 )
+        if reading is None and social is not None:
+            # A role-specific reading may depend on both sides of a cast.
+            # Unrelated utterances keep the ordinary dialogue proposal.
+            reading = social
+            style = reading.report()["event"]
         if (
             reading is None
             and copy is None
@@ -570,6 +585,8 @@ class InitiatedConversation(Conversation):
             result = self._operate(
                 day, message, style, reading.report(), reading.sources, ablate, variant
             )
+            if style == "role_prompt" and hasattr(reading, "state"):
+                self.description_state = reading.state
             if style == "word_use":
                 self.witness = getattr(reading, "witness", None)
             if style == "word_use" and reading.binding is not None:
@@ -642,6 +659,8 @@ class InitiatedConversation(Conversation):
                 dict.fromkeys(i for i in (copy.source, tape.enabled if copy.kind == "echo" else 0) if i)
             )
             result = self._operate(day, copy.value, "verbatim", copy.report(), refs, ablate, variant)
+        if result.get("role", "none") != "none":
+            self.description_state = None
         if result.get("style") != "interaction":
             self.interaction_review = None
         self.frame_state, self.quantity_state = trace, counts
@@ -716,7 +735,20 @@ class InitiatedConversation(Conversation):
         self.pending_voice = self.floor_state = self.delayed = None
         self.floor_action = "pass"
         self.floor_cue = "ordinary"
-        signal = F.one_hot(torch.tensor([SIGNALS.index("other")]), len(SIGNALS)).float()
+        release = style == "role_prompt" and report.get("release", False)
+        if release and self.cast_weights is not None:
+            from .theatre_model import Interpretation
+
+            self.cast_weights = self.system.theatre.memory.binding.propose(
+                Interpretation("exit", torch.zeros_like(self.person), 1.0),
+                self.active_role,
+                self.cast_weights,
+                day,
+                self.turn,
+                ablate=ablate,
+            ).updated
+        cue = "role_exit" if release else "other"
+        signal = F.one_hot(torch.tensor([SIGNALS.index(cue)]), len(SIGNALS)).float()
         row = self._decide(None, day, signal, torch.zeros_like(self.person), ablate, variant)
         self.pending_voice = None
         self.active_role = row["role"]

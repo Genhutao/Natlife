@@ -166,12 +166,15 @@ def create_app(
     reception=False,
     sharing=False,
     role_follow=False,
+    role_description=None,
     turn_link=None,
 ):
     if reception and not (adjustment and (affective or "").startswith("n1_affective_temporal")):
         raise ValueError("reception requires adjustment and temporal affect")
     if turn_link and not (sharing and autonomy):
         raise ValueError('turn linkage needs speech delivery and focus')
+    if role_description and not (reference and theatre):
+        raise ValueError("descriptive roles require reference and theatre")
     if role_follow and not (sharing and autonomy):
         raise ValueError("role follow requires sharing and autonomy")
     if sharing and not (word_use and growth):
@@ -539,7 +542,12 @@ def create_app(
                                 app.state.network.gesture = InteractionModel.load(components["gesture"])
                     app.state.network.moment = Moment.load(components["moment"])
                     app.state.network.moment_voice = MomentVoice.load(components["moment_voice"])
-                app.state.network.role_entry = RoleEntry.load(components["role_entry"])
+                if role_description:
+                    from .role_description import RoleDescription
+
+                    app.state.network.role_entry = RoleDescription.load(components["role_entry"])
+                else:
+                    app.state.network.role_entry = RoleEntry.load(components["role_entry"])
 
                 app.state.network.relationships = RelationNet.load(components["relationships"])
             app.state.network.gist = Gist.load()
@@ -733,7 +741,7 @@ def create_app(
         components.update(
             relationships="n1_relationship_appraisal" if moments else "n1_relationship_activity",
             editor="n1_expression_edit_context",
-            role_entry="n1_role_entry_intent",
+            role_entry=role_description or "n1_role_entry_intent",
         )
     if quantities:
         components["quantities"] = quantities
@@ -1404,6 +1412,7 @@ if __name__ == "__main__":
     parser.add_argument("--sharing", action="store_true")
     parser.add_argument("--turn-link", choices=("n1_turn_link_final",))
     parser.add_argument("--role-follow", action="store_true")
+    parser.add_argument("--role-description", choices=("n1_role_description_g",))
     parser.add_argument("--outcomes")
     parser.add_argument("--frames")
     parser.add_argument("--resumption")
@@ -1496,6 +1505,7 @@ if __name__ == "__main__":
             reception=args.reception,
             sharing=args.sharing,
             role_follow=args.role_follow,
+            role_description=args.role_description,
             turn_link=args.turn_link,
             resumption=args.resumption,
             quantities=args.quantities,

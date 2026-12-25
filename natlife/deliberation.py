@@ -516,7 +516,24 @@ def describe(before, after, text, day, out):
         if op["committed"]:
             checks.append("本轮数量已写入短时记忆。")
     if out.get("style") == "role_prompt":
-        summary = "你描述了想让我扮演的人物，还可以补充名字或场景。"
+        summary = {
+            "cast": "这轮设定了要扮演的人物，人物特征和名字分开记录。",
+            "exit": "这轮结束了角色扮演。",
+            "stay": "你希望延续刚才的角色。",
+            "previous": "这轮换回了之前的人物。",
+            "swap": "你和我在戏里的身份刚刚互换。",
+            "assign": "这轮补充了你扮演的人物。",
+            "who": "这轮问的是我在戏里的身份。",
+            "partner": "这轮问的是你在戏里的身份。",
+            "alias": "这轮询问角色名字，角色的身份和名字分别核对。",
+            "personality": "这轮回看了角色的性格设定。",
+            "join": "你邀请当前角色一起参加活动。",
+            "act": "这轮让当前角色做一个动作。",
+            "encourage": "这轮想得到角色的鼓励。",
+            "company": "这轮想要角色陪伴。",
+        }.get(op.get("intent"), "你描述了想让我扮演的人物，还可以补充名字或场景。")
+        if op.get("selection_source"):
+            checks.append(f"沿用第{op['selection_source']}轮调整后的角色分工。")
     if out.get("style") == "role_goal":
         summary = "这句回应沿用当前角色的目标和眼前的阻碍。"
         if op.get("mood_source"):
