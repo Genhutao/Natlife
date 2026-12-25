@@ -1,0 +1,76 @@
+{
+  "name": "n1_participation",
+  "sha256": "8e3a74115124c0a00b747e367612802117c094184f51594219c1534c1af74c39",
+  "sources": {
+    "voice_scope_eval.py": "00b22f0074a2c25d3cfc8bc5442e1cb44a1ef9173bd2b2fd7f305297b32af81c",
+    "voice_scope_probes.py": "71ef1cf9602452850d6a92da269ee418fbd79becfe04274bfead02c6bcc28cf2",
+    "turntaking.py": "e1eb28cda79c43f0e62c739df8ea8b71378ff19bd2a1e78a80dae7add04a5764",
+    "resumption_contrast_audit.py": "54a28954df9fb12f31e142c35af47206eb976cb851366d0000932bedcebb461b",
+    "turntaking_audit.py": "f68281c22c9be375686a953fe105307b0019f7a583de4a705396d74ef347128f"
+  },
+  "recovery_model": "24017d09a7d3b02fd5df98267fd1fc1853fb151a47a7c357486270afc24fe9f6",
+  "results": {
+    "contrasts": {
+      "request": {
+        "pairs": 12,
+        "prior": 12,
+        "quiet": 8,
+        "answerable": 10,
+        "continued": 12,
+        "both": 8,
+        "sequence": 8
+      },
+      "scope": {
+        "pairs": 12,
+        "prior": 12,
+        "quiet": 10,
+        "answerable": 8,
+        "continued": 12,
+        "both": 6,
+        "sequence": 6
+      },
+      "quoted": {
+        "pairs": 12,
+        "prior": 12,
+        "quiet": 10,
+        "answerable": 11,
+        "continued": 12,
+        "both": 9,
+        "sequence": 9
+      }
+    },
+    "legacy": {
+      "cases": 9,
+      "consistent": 9,
+      "turns": 38,
+      "correct": 38
+    },
+    "recovery": {
+      "total": 532,
+      "prefix": 532,
+      "correct": 385,
+      "stale": 0,
+      "early": 11,
+      "held": 117
+    },
+    "perception": {
+      "old": {
+        "total": 112,
+        "correct": 80
+      },
+      "name": {
+        "total": 512,
+        "correct": 441
+      },
+      "quiet": {
+        "total": 128,
+        "correct": 52
+      },
+      "hold": {
+        "total": 128,
+        "correct": 126
+      }
+    }
+  },
+  "scope": "Permission, silence and re-entry on the recurrent controller, not the quality of a generated reply. Prompts are development probes excluded from the latest adaptation only."
+}

@@ -114,6 +114,10 @@ class InitiativeSystem:
 
     def perceive(self, text):
         logits = self.sensor(*batch_text([text]))[0]
+        if getattr(self.floor, "coupled", False):
+            # The correction shares its encoder with the floor controller.
+            # Only this turn is read. Pending tasks retain their recurrent state.
+            logits = logits + self.floor.readouts([text])[1]
         weights = logits.softmax(1)
         if weights.argmax() == 0:
             return "plain", None

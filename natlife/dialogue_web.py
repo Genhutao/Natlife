@@ -1325,6 +1325,7 @@ if __name__ == "__main__":
             "n1_attendance",
             "n1_listening",
             "n1_participation",
+            "n1_voice_coupled",
             "n1_resumption",
         ),
         default="n1_dialogic",

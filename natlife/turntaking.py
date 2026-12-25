@@ -4,7 +4,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from .initiative_model import Openness
+from .initiative_model import EXTRA, Openness
 from .timeline import batch_text
 
 CUES = ("ordinary", "mute", "hold", "release", "ack", "limit", "interrupt", "idle")
@@ -20,6 +20,7 @@ class Floor(nn.Module):
     def __init__(self, detailed=False):
         super().__init__()
         self.encoder = Openness()
+        self.coupled = False
         self.cues, self.actions = (DETAIL_CUES, DETAIL_ACTIONS) if detailed else (CUES, ACTIONS)
         if detailed:
             self.encoder.label[-1] = nn.Linear(self.encoder.label[-1].in_features, len(self.cues) - 1)
@@ -43,9 +44,30 @@ class Floor(nn.Module):
             out, state = self.gru(probabilities, state)
         return self.choose(out), state
 
+    @torch.no_grad()
+    def couple(self):
+        """Add a zero-initialized residual over the invitation reader's logits."""
+        if self.coupled or self.cues != DETAIL_CUES:
+            raise ValueError("need an uncoupled detailed reader")
+        prior = self.encoder.label[-1]
+        n = prior.out_features
+        layer = nn.Linear(
+            prior.in_features, n + len(EXTRA), device=prior.weight.device, dtype=prior.weight.dtype
+        )
+        layer.weight.zero_()
+        layer.bias.zero_()
+        layer.weight[:n].copy_(prior.weight)
+        layer.bias[:n].copy_(prior.bias)
+        self.encoder.label[-1] = layer
+        self.coupled = True
+
+    def readouts(self, texts):
+        scores = self.encoder(*batch_text(texts, next(self.parameters()).device))[0]
+        n = len(self.cues) - 1
+        return scores[:, :n], scores[:, n:]
+
     def distribution(self, texts):
-        logits = self.encoder(*batch_text(texts, next(self.parameters()).device))[0]
-        return logits.softmax(-1)
+        return self.readouts(texts)[0].softmax(-1)
 
     @torch.inference_mode()
     def sense(self, text, state):
@@ -65,5 +87,9 @@ def load_floor(name="n1_floor"):
     m = Floor(detailed=weights["cues"] == DETAIL_CUES)
     if weights["cues"] != m.cues or weights["actions"] != m.actions:
         raise ValueError("incompatible floor controls")
+    if "invitation" in weights:
+        if weights["invitation"] != EXTRA:
+            raise ValueError("incompatible invitation controls")
+        m.couple()
     m.load_state_dict(weights["model"])
     return m.eval()

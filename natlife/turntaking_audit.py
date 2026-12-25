@@ -87,6 +87,17 @@ def parity(name):
     device = dml.device()
     rng = Random(14932)
     sentences = [x for x, _ in examples(True)]
+    sensor = None
+    if model.coupled:
+        from .initiative_model import Openness
+        from .neural_dialogue import restore
+        from .timeline import batch_text
+        from .voice_scope_probes import reserved
+
+        sensor = Openness()
+        sensor.load_state_dict(restore("n1_timing")["model"])
+        sensor.eval()
+        sentences.extend(sorted(reserved()))
     x = torch.tensor(
         [
             (
@@ -103,7 +114,11 @@ def parity(name):
     def forward(device):
         model.to(device)
         assert all(p.device == device for p in model.parameters())
-        outputs = (model.distribution(sentences), *model(codes.to(device)))
+        scores, correction = model.readouts(sentences)
+        outputs = (scores.softmax(-1), *model(codes.to(device)))
+        if sensor is not None:
+            signal = sensor.to(device)(*batch_text(sentences, device))[0]
+            outputs = (*outputs, correction, signal + correction)
         assert all(t.device == device for t in outputs)
         return tuple(x.cpu() for x in outputs)
 
@@ -114,7 +129,8 @@ def parity(name):
             remote = forward(device)
     errors = [float((a - b).abs().max()) for a, b in zip(local, remote, strict=True)]
     rows = []
-    for a, b in zip(local[:2], remote[:2], strict=True):
+    for idx in (0, 1, 4) if sensor is not None else (0, 1):
+        a, b = local[idx], remote[idx]
         v = a.argmax(-1) == b.argmax(-1)
         rows.append(dict(total=v.numel(), same=int(v.sum())))
     print(rows, errors, flush=True)
