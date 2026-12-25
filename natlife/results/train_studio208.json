@@ -1,0 +1,162 @@
+{
+  "tag": "studio208",
+  "rank": 208,
+  "alpha": 416,
+  "threads": 4,
+  "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+  "parent": "studio192.pt",
+  "parent_sha256": "621cdd055d90c459f1b91bc9fc4ae8394fc48ababe049512faaa07828c73b51a",
+  "trainable": 123884800,
+  "modules": 220,
+  "rates": {
+    "write": 0.00015,
+    "read": 1.5e-05,
+    "general": 6e-06
+  },
+  "seed": 812263,
+  "torch": "2.15.0+cpu",
+  "curriculum": {
+    "archive": "initial82",
+    "sha256": "d9c7c7180bd111a6638b81c8a043716f86c2d0b060d54bb7621aa3a616c3ed39",
+    "steps": 1772,
+    "groups": {
+      "weights": {
+        "steps": 312,
+        "answers": 624,
+        "positions": 16034,
+        "targets": 1700
+      },
+      "links": {
+        "steps": 396,
+        "answers": 792,
+        "positions": 63150,
+        "targets": 2489
+      },
+      "language": {
+        "steps": 356,
+        "answers": 1956,
+        "positions": 141813,
+        "targets": 72828,
+        "contrasts": 0
+      },
+      "missing": {
+        "steps": 27,
+        "answers": 162,
+        "positions": 3528,
+        "targets": 1120,
+        "contrasts": 0
+      },
+      "selected": {
+        "steps": 198,
+        "answers": 1188,
+        "positions": 44939,
+        "targets": 3744,
+        "contrasts": 0
+      },
+      "replay": {
+        "steps": 195,
+        "answers": 480,
+        "positions": 66286,
+        "targets": 6974,
+        "contrasts": 0
+      },
+      "trajectory": {
+        "steps": 288,
+        "answers": 2112,
+        "positions": 51973,
+        "targets": 13900,
+        "contrasts": 720
+      }
+    },
+    "fingerprint": "fc968e0b258423ef42c9afbc57e3d2812accc0133ee3ddc146e872d940e399c2",
+    "skipped": {
+      "insufficient_support": 1
+    }
+  },
+  "code": {
+    "natlife/joint_fit.py": "cc0ed02282585f6e5476d9bb1ed5191184e8adc48df2aae99c86c61249b79886",
+    "natlife/joint_course.py": "b85ad80aa5edc5943f20764361d5c9e4efd505b444da0368510e0b002c14b94e",
+    "natlife/joint_scenes.py": "527f753d394806bd07ed81ea1b69ddb0825671b779b3a582fa79a27ab39f7c6f",
+    "natlife/native_train.py": "36d7aecd454efb07519ce31c7e15de8663e5ed530dd0ef73f1bff2c2ec3a71f8",
+    "natlife/native_encounter.py": "f392a77e1b607c92f1e33202fd806f4955f36d2d6aa010245b30f8b1626bfbcf",
+    "natlife/scene_batch.py": "6668455d2316f65dd182d15b998e85cef7a33e9a9e40d01521e727f9b1fbd889",
+    "natlife/continual.py": "b1bf2b45952f6cbebd230e616db9bdc6374a53cbfea6ba7df8e531ad460c31af",
+    "natlife/adhara_lora.py": "574b8048a42ad53f826588d151d7197366dbe7796a82aa1604947a9541628614",
+    "natlife/native_isolation.py": "e4eaf0ab9913100e75462e40f2bf5375d9bbad90e34faf492145a9097726160b",
+    "natlife/choice_lesson.py": "35200e1e9209eda79af813172b2f6c471b5adbef90681ea3b0107d854413e197",
+    "natlife/distill.py": "34b7f6c4707082176f3c26507df2a9bdef177475d20422b8502c462194e450e9",
+    "natlife/reading_train.py": "4637e15ee03c24f9e7ae98eb0fb4f2a920123e78fb7529604ef7a3b45f68f212",
+    "external/Adhara2/neural/model.py": "823fa4b5d253e680d4e8b0c08ec8376727ad3bbd225399b7a5aa5650d51fdcb2",
+    "external/Adhara2/neural/memory_layer.py": "9dff14d4367a0014ede051c148cfcd03788bcb374f2c3c952cc60f607c11843b",
+    "external/Adhara2/neural/tokenizer.py": "601702f1c0b82aa9088fecb4230704c97c69a77957ace64693a807ba685cd96f"
+  },
+  "metrics": {
+    "weights": {
+      "steps": 312,
+      "loss": 1.5449286949259635,
+      "write_updates": 312,
+      "two_positive_margins": 181,
+      "pairs": 312
+    },
+    "links": {
+      "steps": 396,
+      "loss": 2.9573939645455942,
+      "write_updates": 396,
+      "two_positive_margins": 25,
+      "pairs": 396
+    },
+    "language": {
+      "steps": 356,
+      "loss": 2.6806273083673435,
+      "write_updates": 89,
+      "two_positive_margins": 0,
+      "pairs": 0
+    },
+    "missing": {
+      "steps": 27,
+      "loss": 0.6832138233714633,
+      "write_updates": 0,
+      "two_positive_margins": 0,
+      "pairs": 0
+    },
+    "selected": {
+      "steps": 198,
+      "loss": 0.020458952854961823,
+      "write_updates": 0,
+      "two_positive_margins": 0,
+      "pairs": 0
+    },
+    "replay": {
+      "steps": 195,
+      "loss": 1.243224641835453,
+      "write_updates": 0,
+      "two_positive_margins": 0,
+      "pairs": 0
+    },
+    "trajectory": {
+      "steps": 288,
+      "loss": 0.0742375678457721,
+      "write_updates": 0,
+      "two_positive_margins": 0,
+      "pairs": 0
+    }
+  },
+  "before": {
+    "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+    "memory": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_tensors": 100,
+    "base_tensors": 471,
+    "lora_factors": 440
+  },
+  "after": {
+    "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+    "memory": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_tensors": 100,
+    "base_tensors": 471,
+    "lora_factors": 440
+  },
+  "resumed_at": 12,
+  "elapsed": 5946.77,
+  "scope": "Offline language, selected events and differentiated temporary writes. Margins and losses are training diagnostics. The active chat service is unchanged.",
+  "sha256": "314e5a996ea112e143f2cd0c77e5bfea77463b758e82d08b75e36fb929ad32d1"
+}

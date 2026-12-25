@@ -1,6 +1,7 @@
 # Galaxy v0.1 交接记录
 
 > **2026-12-25 最新接手入口 · [完整目标、实测差距与分阶段计划](HANDOVER_PLAN.md)**
+> [Adhara2 秩 208 联合训练与对照](ADHARA_JOINT.md)在合成材料提供线索时有进步。裸权重恢复、开放语义与编程仍未通过。
 > 最新试聊见[小猫主动续说与线索](N1_ROLE_FOLLOW.md)，[本机入口](http://127.0.0.1:18283/)。
 >
 > 前版试聊见[角色场景、情绪与多来源回查](N1_WORD_SHARING.md)，上版见[说话节奏、回应长短和回查](N1_WORD_ADJUSTMENT.md)。原生基座实验见[支持证据与实际写入](ADHARA_NATIVE_SPAN.md)，编程见[可选操作与独立完成率](N1_PROGRAM_DEFAULT.md)。
