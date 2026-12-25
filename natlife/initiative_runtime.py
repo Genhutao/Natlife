@@ -87,6 +87,10 @@ class InitiativeSystem:
     acting: object = None
     gesture: object = None
     adjustment: object = None
+    reception: object = None
+    inquiry: object = None
+    sharing: object = None
+    appraisal: object = None
     relationships: object = None
     role_entry: object = None
 
@@ -255,6 +259,7 @@ class InitiatedConversation(Conversation):
 
     @torch.inference_mode()
     def step(self, text, day, *, ablate="", variant=None, idea=None):
+        self.witness = None
         self.delivery_option = None
         if (text and variant is None and not ablate and getattr(self.system, "adjustment", None)
                 and self.live_flow is not None and self.floor_action == "pass"):
@@ -318,8 +323,20 @@ class InitiatedConversation(Conversation):
         style = "participants"
         tasks = getattr(self.system, "tasks", None)
         social = None
+        # Address lookup competes with starting an echo, never with a running
+        # tape, an explicit span, a pending task or a suspended conversation.
+        if (getattr(self.system, "inquiry", None) and not tape.mode and not ablate
+                and self.simulation is None and not self.delayed and not self.suspended
+                and self.floor_action in ("pass", "single", "quiet")
+                and (copy is None or copy.kind in ("continuous", "once", "last_user", "last_reply"))):
+            from .word_inquiry_session import propose as inquire
+
+            query = inquire(self, text, now, phrasing, time.monotonic())
+            if query and (not copy or query.report()["move"] == "speech"):
+                reading, style, copy = query, "word_use", None
         if (
-            getattr(self.system, "purpose", None) is not None
+            reading is None
+            and getattr(self.system, "purpose", None) is not None
             and not tape.mode
             and copy is None
             and not ablate
@@ -338,7 +355,7 @@ class InitiatedConversation(Conversation):
             if social is None:
                 social = interpret(self, text, now, phrasing)
         feedback = getattr(self.system, "interaction", None)
-        if feedback and not ablate and copy is None and not tape.mode:
+        if reading is None and feedback and not ablate and copy is None and not tape.mode:
             reading = feedback.propose(self, text, now, phrasing)
             if reading is not None:
                 # A query with no consolidated habit may still have a recent
@@ -518,7 +535,13 @@ class InitiatedConversation(Conversation):
             "word_use",
         ) or (style == "action_follow" and reading is not None and reading.intent == "again")
         projection = (
-            self._projection(text, single=style == "quantity", directed=directed)
+            self._projection(
+                text,
+                single=style == "quantity",
+                directed=directed,
+                yielding=bool(style == "word_use" and reading.report().get("release")),
+                inquiry=bool(style == "word_use" and reading.report().get("intent") == "inquiry"),
+            )
             if reading is not None
             else None
         )
@@ -534,6 +557,8 @@ class InitiatedConversation(Conversation):
             result = self._operate(
                 day, message, style, reading.report(), reading.sources, ablate, variant
             )
+            if style == "word_use":
+                self.witness = getattr(reading, "witness", None)
             if style == "word_use" and reading.binding is not None:
                 self.cast_weights = reading.binding.updated
                 result.update(scene=reading.details["intent"])
@@ -621,7 +646,21 @@ class InitiatedConversation(Conversation):
             return expert
         return self.system.floor
 
-    def _projection(self, text, *, single=False, directed=False):
+    def _projection(self, text, *, single=False, directed=False, yielding=False, inquiry=False):
+        if (inquiry and self.floor_action == "quiet" and not self.suspended
+                and self.delayed is None and self._floor_model() is not None):
+            decision = self._floor_model().sense(text, self.floor_state)
+            return decision if decision[1] == "pass" and decision[0] in ("ordinary", "release") else None
+        if yielding:
+            # A temporary pause may end only with a learned release. Keep the
+            # existing floor and its stored response for all deferred tasks.
+            if self.floor_action != "quiet" or self.delayed is not None:
+                return None
+            floor = self._floor_model()
+            if floor is None:
+                return None
+            decision = floor.sense(text, self.floor_state)
+            return decision if decision[:2] == ("release", "pass") else None
         if self.delayed is not None or self.floor_action in ("quiet", "defer"):
             return None
         floor = self._floor_model()
@@ -946,6 +985,20 @@ class InitiatedConversation(Conversation):
                 else:
                     signal = addressed.signal
                     reading = name_override = binding = view = role_confidence = change = finding = None
+            if (
+                getattr(self.system, "reception", None) and not ablate and not querying
+                and affect and affect.active and affect.action == affect.request
+                and affect.request in ("advice", "listen") and self.active_role == "none"
+                and signal in (None, "other", "listen", "advice") and addressed is None
+                and self.floor_action in ("pass", "single", "listen") and not self.suspended
+                and not self.delayed and not (change and change.response)
+            ):
+                from .reception_source import Interest
+
+                intent = self.system.reception.decide(text, "empty")
+                if (isinstance(intent, Interest) and intent.event == "tell"
+                        and intent.act == "user" and intent.user == affect.request):
+                    signal = intent.user
             if signal is not None:
                 # Project onto the joint neural state *before* per-session supervised corrections.
                 labels = torch.zeros(1, len(SIGNALS))

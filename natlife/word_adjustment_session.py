@@ -15,6 +15,7 @@ class Signal:
     code: str
     source: int
     recalled: bool = False
+    closed: str = ""
 
 
 def load(name=NAME):
@@ -27,6 +28,8 @@ def load(name=NAME):
 
 
 def observed(op, turn):
+    if op.get("intent") == "receipt" and op.get("closed"):
+        return Signal("other", turn, closed=op["closed"])
     if op.get("intent") != "adjustment":
         return None
     if op.get("retained"):
@@ -50,7 +53,12 @@ def nearby(rows, turn, now):
 
 
 def focus(signals, axis):
-    return next((s for s in signals if FORMS[s.code][0] == axis), None)
+    for s in signals:
+        if s.closed == axis:
+            return None
+        if FORMS[s.code][0] == axis:
+            return s
+    return None
 
 
 def recent(c, day, now):
@@ -72,7 +80,7 @@ def propose(c, text, day, variant, now):
     last = rows[-1] if rows and rows[-1].turn == c.turn else None
     active = getattr(last, "regulation", None)
     prior = None
-    if active and not last.revoked and not getattr(c.live_flow, "sends", 0):
+    if active and not active.closed and not last.revoked and not getattr(c.live_flow, "sends", 0):
         # A read can point back to its source but may not renew the lifetime
         # of that source or turn it into a second independent observation.
         prior = next((s for s in signals if s.source == active.source and s.code == active.code), None)

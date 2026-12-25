@@ -1,0 +1,1846 @@
+{
+  "scenes": {
+    "reverse": [
+      {
+        "question": "你是谁？",
+        "reply": "我是 Galaxy N1，一个在本机运行的对话模型。",
+        "summary": "我的理解是，你在问我的身份。",
+        "operation": {},
+        "presentation": {},
+        "sources": [],
+        "role": "none",
+        "expected": {
+          "contains": "Galaxy"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "你说话好慢",
+        "reply": "等久了吧，抱歉。",
+        "summary": "你嫌我回得慢，让你久等了。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "lag",
+          "angle": "lag",
+          "retained": "lag",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "agent",
+          "observed": "low",
+          "aim": "up",
+          "attitude": "objection",
+          "confidence": 0.998416
+        },
+        "presentation": {},
+        "sources": [
+          2
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "lag",
+          "angle": "lag",
+          "refs": [
+            2
+          ],
+          "participant": "agent",
+          "observed": "low",
+          "aim": "up",
+          "evidence": "慢"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "我想让你快一点",
+        "reply": "好，我尽快回。",
+        "summary": "你希望我快一点。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "faster",
+          "angle": "faster",
+          "retained": "faster",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "agent",
+          "observed": "unknown",
+          "aim": "up",
+          "attitude": "request",
+          "confidence": 0.999998
+        },
+        "presentation": {},
+        "sources": [
+          3
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "faster",
+          "angle": "faster",
+          "refs": [
+            3
+          ],
+          "aim": "up"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "刚才我是嫌你太快还是太慢？",
+        "reply": "你是让我快一点。",
+        "summary": "我在回看你对说话节奏的反馈。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "what_speed",
+          "angle": "faster",
+          "retained": null,
+          "origin": 3,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "agent",
+          "observed": "unknown",
+          "aim": "up",
+          "attitude": "request",
+          "confidence": 0.992865
+        },
+        "presentation": {},
+        "sources": [
+          3,
+          4
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "what_speed",
+          "angle": "faster",
+          "refs": [
+            3,
+            4
+          ],
+          "contains": "快"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "我说反了",
+        "reply": "好，我放慢点，一次说一件事。",
+        "summary": "你希望我放慢点。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "invert",
+          "angle": "slower",
+          "retained": "slower",
+          "origin": 3,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "agent",
+          "observed": "unknown",
+          "aim": "down",
+          "attitude": "request",
+          "confidence": 1.0
+        },
+        "presentation": {},
+        "sources": [
+          3,
+          4,
+          5
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "invert",
+          "angle": "slower",
+          "refs": [
+            3,
+            4,
+            5
+          ],
+          "aim": "down",
+          "contains": "慢"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "刚才我希望你快点还是慢点",
+        "reply": "你让我放慢一点。",
+        "summary": "我在回看你对说话节奏的反馈。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "what_speed",
+          "angle": "slower",
+          "retained": null,
+          "origin": 5,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "agent",
+          "observed": "unknown",
+          "aim": "down",
+          "attitude": "request",
+          "confidence": 0.999669
+        },
+        "presentation": {},
+        "sources": [
+          5,
+          6
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "what_speed",
+          "angle": "slower",
+          "refs": [
+            5,
+            6
+          ],
+          "contains": "慢"
+        },
+        "passed": true,
+        "errors": []
+      }
+    ],
+    "yield_floor": [
+      {
+        "question": "你讲话太快啦",
+        "reply": "是我说急了。咱们一步一步来。",
+        "summary": "你觉得我说得太快了。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "rush",
+          "angle": "rush",
+          "retained": "rush",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "agent",
+          "observed": "high",
+          "aim": "down",
+          "attitude": "objection",
+          "confidence": 0.999927
+        },
+        "presentation": {},
+        "sources": [
+          1
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "rush",
+          "angle": "rush",
+          "refs": [
+            1
+          ],
+          "aim": "down",
+          "observed": "high"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "慢一点我跟不上",
+        "reply": "好，我放慢点，一次说一件事。",
+        "summary": "你希望我放慢点。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "slower",
+          "angle": "slower",
+          "retained": "slower",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "agent",
+          "observed": "unknown",
+          "aim": "down",
+          "attitude": "request",
+          "confidence": 0.999977
+        },
+        "presentation": {},
+        "sources": [
+          2
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "slower",
+          "angle": "slower",
+          "refs": [
+            2
+          ],
+          "aim": "down"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "我还没说完",
+        "reply": "",
+        "summary": "",
+        "operation": {},
+        "presentation": {},
+        "sources": [],
+        "role": "none",
+        "expected": {
+          "quiet": true
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "我说完了，换你了",
+        "reply": "好，轮到我啦。刚才说到咱俩聊天的节奏，现在这样还合适吗？",
+        "summary": "你已经说完了，我可以接着刚才的话题说。",
+        "operation": {
+          "event": "word_use",
+          "intent": "receipt",
+          "move": "cede",
+          "angle": "resume_speed",
+          "release": true,
+          "closed": "",
+          "context": "held_speed",
+          "confidence": 0.999034
+        },
+        "presentation": {},
+        "sources": [
+          2,
+          3,
+          4
+        ],
+        "role": "none",
+        "expected": {
+          "quiet": false,
+          "unrelated": true
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "以后简短一点",
+        "reply": "嗯，简短点。",
+        "summary": "你希望我简短一点。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "shorter",
+          "angle": "shorter",
+          "retained": "shorter",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "detail",
+          "participant": "agent",
+          "observed": "unknown",
+          "aim": "down",
+          "attitude": "request",
+          "confidence": 1.0
+        },
+        "presentation": {},
+        "sources": [
+          5
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "shorter",
+          "angle": "shorter",
+          "refs": [
+            5
+          ],
+          "aim": "down"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "你会一直记住我说的话吗",
+        "reply": "我会忘。隔一阵再问我，你也许得给我一点提示。",
+        "summary": "区分了当前可以参考的反馈和以后还能保留的记忆。",
+        "operation": {
+          "event": "conversation",
+          "intent": "lasting",
+          "angle": "lasting",
+          "anchor": "lasting",
+          "origin": 6,
+          "discussed": 0,
+          "topics": [],
+          "confidence": 0.999991,
+          "bound": false,
+          "invited": false,
+          "presentation": {
+            "source": 5,
+            "aim": "compact",
+            "candidates": 4,
+            "default": 27,
+            "length": 22
+          }
+        },
+        "presentation": {
+          "source": 5,
+          "aim": "compact",
+          "candidates": 4,
+          "default": 27,
+          "length": 22
+        },
+        "sources": [
+          6
+        ],
+        "role": "none",
+        "expected": {
+          "unrelated": true,
+          "pref": "compact",
+          "origin_pref": 5
+        },
+        "passed": true,
+        "errors": []
+      }
+    ],
+    "compliment": [
+      {
+        "question": "你回得可真够快的，我等到花都谢了",
+        "reply": "抱歉，让你等了。",
+        "summary": "你嫌我回得慢，让你久等了。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "lag",
+          "angle": "lag",
+          "retained": "lag",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "agent",
+          "observed": "low",
+          "aim": "up",
+          "attitude": "objection",
+          "confidence": 0.999707
+        },
+        "presentation": {},
+        "sources": [
+          1
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "lag",
+          "angle": "lag",
+          "refs": [
+            1
+          ],
+          "aim": "up"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "怎么这么慢呀",
+        "reply": "我得先把这句生成完才能发。刚才慢在哪一步，我还不清楚。",
+        "summary": "你在问我为什么回得慢。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "why_lag",
+          "angle": "why_lag",
+          "retained": "why_lag",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "agent",
+          "observed": "low",
+          "aim": "none",
+          "attitude": "reason",
+          "confidence": 0.999814
+        },
+        "presentation": {},
+        "sources": [
+          2
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "why_lag",
+          "angle": "why_lag",
+          "refs": [
+            2
+          ],
+          "attitude": "reason",
+          "evidence": "慢"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "你回得好快啊",
+        "reply": "是挺快的。你看得过来吗？",
+        "summary": "你提到我回得快，暂时还不确定你想不想调整。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "quick",
+          "angle": "quick",
+          "retained": "quick",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "agent",
+          "observed": "high",
+          "aim": "none",
+          "attitude": "observe",
+          "confidence": 0.999998
+        },
+        "presentation": {},
+        "sources": [
+          3
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "quick",
+          "angle": "quick",
+          "refs": [
+            3
+          ],
+          "aim": "none"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "我是夸你呢",
+        "reply": "噢，原来你是在夸我。谢谢呀！",
+        "summary": "你是在澄清刚才那句话是夸奖。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "positive",
+          "angle": "positive",
+          "retained": null,
+          "origin": 3,
+          "role_condition": "plain",
+          "dimension": "none",
+          "participant": "none",
+          "observed": "unknown",
+          "aim": "keep",
+          "attitude": "clarify",
+          "confidence": 1.0
+        },
+        "presentation": {},
+        "sources": [
+          3,
+          4
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "positive",
+          "angle": "positive",
+          "refs": [
+            3,
+            4
+          ],
+          "contains": "谢"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "你也说快点",
+        "reply": "收到，我尽量快些。",
+        "summary": "你希望我快一点。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "faster",
+          "angle": "faster",
+          "retained": "faster",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "agent",
+          "observed": "unknown",
+          "aim": "up",
+          "attitude": "request",
+          "confidence": 0.982022
+        },
+        "presentation": {},
+        "sources": [
+          5
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "faster",
+          "angle": "faster",
+          "refs": [
+            5
+          ],
+          "aim": "up"
+        },
+        "passed": true,
+        "errors": []
+      }
+    ],
+    "attribution": [
+      {
+        "question": "人家嫌我回消息太慢呜呜",
+        "reply": "没事呀，你按自己的速度说，我听着。",
+        "summary": "你说的是你自己说得慢。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "own_slow",
+          "angle": "own_slow",
+          "retained": "own_slow",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "peer",
+          "observed": "low",
+          "aim": "none",
+          "attitude": "observe",
+          "confidence": 0.999871
+        },
+        "presentation": {},
+        "sources": [
+          1
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "own_slow",
+          "angle": "own_slow",
+          "refs": [
+            1
+          ],
+          "participant": "peer"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "那刚才慢的人是谁？",
+        "reply": "你说你自己的节奏比较慢。",
+        "summary": "我在回看你对说话节奏的反馈。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "what_speed",
+          "angle": "own_slow",
+          "retained": null,
+          "origin": 1,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "peer",
+          "observed": "low",
+          "aim": "none",
+          "attitude": "observe",
+          "confidence": 0.999961
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          2
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "what_speed",
+          "angle": "own_slow",
+          "refs": [
+            1,
+            2
+          ],
+          "participant": "peer"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "我想让你快一点",
+        "reply": "好，我尽快回。",
+        "summary": "你希望我快一点。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "faster",
+          "angle": "faster",
+          "retained": "faster",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "agent",
+          "observed": "unknown",
+          "aim": "up",
+          "attitude": "request",
+          "confidence": 0.999998
+        },
+        "presentation": {},
+        "sources": [
+          3
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "faster",
+          "angle": "faster",
+          "refs": [
+            3
+          ]
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "复述：你说话好慢",
+        "reply": "你说话好慢",
+        "summary": "你要求原样复述。我从这句话中选出了要读的 5 个字符，保留原有的写法。",
+        "operation": {
+          "operation": "span",
+          "confidence": 0.99761,
+          "source": 4,
+          "count": 5,
+          "mode": 0,
+          "range": [
+            3,
+            8
+          ]
+        },
+        "presentation": {},
+        "sources": [
+          4
+        ],
+        "role": "none",
+        "expected": {
+          "exact": "你说话好慢",
+          "unrelated": true
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "刚才我是嫌你太快还是太慢？",
+        "reply": "刚才你让我回快点。",
+        "summary": "我在回看你对说话节奏的反馈。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "what_speed",
+          "angle": "faster",
+          "retained": null,
+          "origin": 3,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "agent",
+          "observed": "unknown",
+          "aim": "up",
+          "attitude": "request",
+          "confidence": 0.993196
+        },
+        "presentation": {},
+        "sources": [
+          3,
+          5
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "what_speed",
+          "angle": "faster",
+          "refs": [
+            3,
+            5
+          ]
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "我说我闺蜜回得太快",
+        "reply": "听起来对方语速很快。你们聊天还顺利吗？",
+        "summary": "你说的是另一个人说得快。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "other_fast",
+          "angle": "other_fast",
+          "retained": "other_fast",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "other",
+          "observed": "high",
+          "aim": "none",
+          "attitude": "observe",
+          "confidence": 0.999314
+        },
+        "presentation": {},
+        "sources": [
+          6
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "other_fast",
+          "angle": "other_fast",
+          "refs": [
+            6
+          ],
+          "participant": "other"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "刚才到底谁语速快",
+        "reply": "你是在说别人讲得快。",
+        "summary": "我在回看你对说话节奏的反馈。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "what_speed",
+          "angle": "other_fast",
+          "retained": null,
+          "origin": 6,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "other",
+          "observed": "high",
+          "aim": "none",
+          "attitude": "observe",
+          "confidence": 1.0
+        },
+        "presentation": {},
+        "sources": [
+          6,
+          7
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "what_speed",
+          "angle": "other_fast",
+          "refs": [
+            6,
+            7
+          ],
+          "participant": "other"
+        },
+        "passed": true,
+        "errors": []
+      }
+    ],
+    "change_topic": [
+      {
+        "question": "我说话好慢",
+        "reply": "没事呀，你按自己的速度说，我听着。",
+        "summary": "你说的是你自己说得慢。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "own_slow",
+          "angle": "own_slow",
+          "retained": "own_slow",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "peer",
+          "observed": "low",
+          "aim": "none",
+          "attitude": "observe",
+          "confidence": 0.999996
+        },
+        "presentation": {},
+        "sources": [
+          1
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "own_slow",
+          "angle": "own_slow",
+          "refs": [
+            1
+          ],
+          "participant": "peer"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "没事，你慢慢说",
+        "reply": "好啊，那我慢慢讲。",
+        "summary": "你说不用赶时间。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "patient",
+          "angle": "patient",
+          "retained": "patient",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "agent",
+          "observed": "unknown",
+          "aim": "none",
+          "attitude": "allow",
+          "confidence": 1.0
+        },
+        "presentation": {},
+        "sources": [
+          2
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "patient",
+          "angle": "patient",
+          "refs": [
+            2
+          ],
+          "aim": "none"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "我是说我语速慢，不是你",
+        "reply": "不急，你按自己的节奏来。",
+        "summary": "你说的是你自己说得慢。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "own_slow",
+          "angle": "own_slow",
+          "retained": "own_slow",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "peer",
+          "observed": "low",
+          "aim": "none",
+          "attitude": "observe",
+          "confidence": 0.999974
+        },
+        "presentation": {},
+        "sources": [
+          3
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "own_slow",
+          "angle": "own_slow",
+          "refs": [
+            3
+          ],
+          "participant": "peer"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "小敏说话贼慢",
+        "reply": "等对方慢慢说完的时候，你会着急吗？",
+        "summary": "你说的是另一个人说得慢。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "other_slow",
+          "angle": "other_slow",
+          "retained": "other_slow",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "other",
+          "observed": "low",
+          "aim": "none",
+          "attitude": "observe",
+          "confidence": 0.999935
+        },
+        "presentation": {},
+        "sources": [
+          4
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "other_slow",
+          "angle": "other_slow",
+          "refs": [
+            4
+          ],
+          "participant": "other"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "你爱自己吗",
+        "reply": "我愿意善待自己。比如答错了，我可以改，不必因此否定整个自己。",
+        "summary": "我理解你在问我怎么看待自己。",
+        "operation": {
+          "event": "conversation",
+          "turn": 5,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "self_regard",
+          "relation": [
+            "agent",
+            "agent",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "agent",
+            "warm",
+            "question"
+          ],
+          "form": "ask",
+          "linked": false,
+          "origin": 5,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 1.0,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "presentation": {},
+        "sources": [
+          5
+        ],
+        "role": "none",
+        "expected": {
+          "unrelated": true,
+          "angle": "self_regard"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "你也喵！",
+        "reply": "喵。",
+        "summary": "你想让我用文字模仿一声猫叫。",
+        "operation": {
+          "event": "imitation",
+          "intent": "once",
+          "sound": "meow",
+          "origin": 6,
+          "linked": false,
+          "performed": true,
+          "confidence": 0.985101
+        },
+        "presentation": {},
+        "sources": [
+          6
+        ],
+        "role": "none",
+        "expected": {
+          "contains": "喵",
+          "unrelated": true
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "你喵喵叫给我听",
+        "reply": "喵～",
+        "summary": "你想让我用文字模仿一声猫叫。",
+        "operation": {
+          "event": "imitation",
+          "intent": "once",
+          "sound": "meow",
+          "origin": 7,
+          "linked": false,
+          "performed": true,
+          "confidence": 1.0
+        },
+        "presentation": {},
+        "sources": [
+          7
+        ],
+        "role": "none",
+        "expected": {
+          "contains": "喵",
+          "unrelated": true
+        },
+        "passed": true,
+        "errors": []
+      }
+    ],
+    "correction": [
+      {
+        "question": "你回消息也忒磨叽了",
+        "reply": "抱歉，让你等了。",
+        "summary": "你嫌我回得慢，让你久等了。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "lag",
+          "angle": "lag",
+          "retained": "lag",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "agent",
+          "observed": "low",
+          "aim": "up",
+          "attitude": "objection",
+          "confidence": 0.999534
+        },
+        "presentation": {},
+        "sources": [
+          1
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "lag",
+          "angle": "lag",
+          "refs": [
+            1
+          ]
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "你怎么还说要慢一点儿呢",
+        "reply": "等久了吧，抱歉。",
+        "summary": "你嫌我回得慢，让你久等了。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "lag",
+          "angle": "lag",
+          "retained": "lag",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "agent",
+          "observed": "low",
+          "aim": "up",
+          "attitude": "objection",
+          "confidence": 0.999985
+        },
+        "presentation": {},
+        "sources": [
+          2
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "lag",
+          "angle": "lag",
+          "refs": [
+            2
+          ]
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "不是说你，我说我自己打字太慢",
+        "reply": "不急，你按自己的节奏来。",
+        "summary": "你说的是你自己说得慢。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "own_slow",
+          "angle": "own_slow",
+          "retained": "own_slow",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "peer",
+          "observed": "low",
+          "aim": "none",
+          "attitude": "observe",
+          "confidence": 0.99943
+        },
+        "presentation": {},
+        "sources": [
+          3
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "own_slow",
+          "angle": "own_slow",
+          "refs": [
+            3
+          ],
+          "participant": "peer"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "那刚才慢的人是谁？",
+        "reply": "你刚才说的是你自己说得慢。",
+        "summary": "我在回看你对说话节奏的反馈。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "what_speed",
+          "angle": "own_slow",
+          "retained": null,
+          "origin": 3,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "peer",
+          "observed": "low",
+          "aim": "none",
+          "attitude": "observe",
+          "confidence": 0.999961
+        },
+        "presentation": {},
+        "sources": [
+          3,
+          4
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "what_speed",
+          "angle": "own_slow",
+          "refs": [
+            3,
+            4
+          ],
+          "participant": "peer"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "我说话很快",
+        "reply": "那你按自己的节奏说，我尽量跟上。",
+        "summary": "你说的是你自己说得快。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "own_fast",
+          "angle": "own_fast",
+          "retained": "own_fast",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "peer",
+          "observed": "high",
+          "aim": "none",
+          "attitude": "observe",
+          "confidence": 0.998197
+        },
+        "presentation": {},
+        "sources": [
+          5
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "own_fast",
+          "angle": "own_fast",
+          "refs": [
+            5
+          ],
+          "aim": "none"
+        },
+        "passed": true,
+        "errors": []
+      }
+    ],
+    "presentation": [
+      {
+        "question": "你说话太啰嗦了",
+        "reply": "是我说多了。",
+        "summary": "你觉得我说得太多了。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "long",
+          "angle": "long",
+          "retained": "long",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "detail",
+          "participant": "agent",
+          "observed": "high",
+          "aim": "down",
+          "attitude": "objection",
+          "confidence": 1.0
+        },
+        "presentation": {},
+        "sources": [
+          1
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "long",
+          "angle": "long",
+          "refs": [
+            1
+          ]
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "你是怎么学习的",
+        "reply": "能学一部分。你纠正我之后，可以换个例子看我会不会用。",
+        "summary": "区分了当前可以参考的反馈和以后还能保留的记忆。",
+        "operation": {
+          "event": "conversation",
+          "intent": "learn",
+          "angle": "learn",
+          "anchor": "learn",
+          "origin": 2,
+          "discussed": 0,
+          "topics": [],
+          "confidence": 0.999829,
+          "bound": false,
+          "invited": false,
+          "presentation": {
+            "source": 1,
+            "aim": "compact",
+            "candidates": 4,
+            "default": 28,
+            "length": 26
+          }
+        },
+        "presentation": {
+          "source": 1,
+          "aim": "compact",
+          "candidates": 4,
+          "default": 28,
+          "length": 26
+        },
+        "sources": [
+          2
+        ],
+        "role": "none",
+        "expected": {
+          "pref": "compact",
+          "origin_pref": 1,
+          "unrelated": true
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "详细一点讲吧",
+        "reply": "好，我把来龙去脉讲清楚些。",
+        "summary": "你想听更详细的解释。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "fuller",
+          "angle": "fuller",
+          "retained": "fuller",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "detail",
+          "participant": "agent",
+          "observed": "unknown",
+          "aim": "up",
+          "attitude": "request",
+          "confidence": 1.0
+        },
+        "presentation": {},
+        "sources": [
+          3
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "fuller",
+          "angle": "fuller",
+          "refs": [
+            3
+          ]
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "你是怎么学习的",
+        "reply": "我能用之前的经验。至于有没有学会，得看换一件事时还用不用得上。",
+        "summary": "区分了当前可以参考的反馈和以后还能保留的记忆。",
+        "operation": {
+          "event": "conversation",
+          "intent": "learn",
+          "angle": "learn",
+          "anchor": "learn",
+          "origin": 4,
+          "discussed": 0,
+          "topics": [],
+          "confidence": 0.999829,
+          "bound": false,
+          "invited": false,
+          "presentation": {
+            "source": 3,
+            "aim": "expanded",
+            "candidates": 4,
+            "default": 31,
+            "length": 31
+          }
+        },
+        "presentation": {
+          "source": 3,
+          "aim": "expanded",
+          "candidates": 4,
+          "default": 31,
+          "length": 31
+        },
+        "sources": [
+          4
+        ],
+        "role": "none",
+        "expected": {
+          "pref": "expanded",
+          "origin_pref": 3,
+          "unrelated": true
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "刚才我希望你详细点还是简短点",
+        "reply": "你刚才让我说得更详细。",
+        "summary": "我在回看你对回复长短的反馈。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "what_size",
+          "angle": "fuller",
+          "retained": null,
+          "origin": 3,
+          "role_condition": "plain",
+          "dimension": "detail",
+          "participant": "agent",
+          "observed": "unknown",
+          "aim": "up",
+          "attitude": "request",
+          "confidence": 1.0
+        },
+        "presentation": {},
+        "sources": [
+          3,
+          5
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "what_size",
+          "angle": "fuller",
+          "refs": [
+            3,
+            5
+          ],
+          "contains": "详细"
+        },
+        "passed": true,
+        "errors": []
+      }
+    ],
+    "parallel": [
+      {
+        "question": "你说话好慢",
+        "reply": "抱歉，让你等了。",
+        "summary": "你嫌我回得慢，让你久等了。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "lag",
+          "angle": "lag",
+          "retained": "lag",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "agent",
+          "observed": "low",
+          "aim": "up",
+          "attitude": "objection",
+          "confidence": 0.998416
+        },
+        "presentation": {},
+        "sources": [
+          1
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "lag",
+          "angle": "lag",
+          "refs": [
+            1
+          ]
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "你说话太啰嗦了",
+        "reply": "嗯，我说得太长了。",
+        "summary": "你觉得我说得太多了。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "long",
+          "angle": "long",
+          "retained": "long",
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "detail",
+          "participant": "agent",
+          "observed": "high",
+          "aim": "down",
+          "attitude": "objection",
+          "confidence": 1.0
+        },
+        "presentation": {},
+        "sources": [
+          2
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "long",
+          "angle": "long",
+          "refs": [
+            2
+          ]
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "刚才我是嫌你太快还是太慢？",
+        "reply": "刚才你嫌我回得慢。",
+        "summary": "我在回看你对说话节奏的反馈。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "what_speed",
+          "angle": "lag",
+          "retained": null,
+          "origin": 1,
+          "role_condition": "plain",
+          "dimension": "speed",
+          "participant": "agent",
+          "observed": "low",
+          "aim": "up",
+          "attitude": "objection",
+          "confidence": 0.993433
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          3
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "what_speed",
+          "angle": "lag",
+          "refs": [
+            1,
+            3
+          ],
+          "contains": "慢"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "刚才我希望你详细点还是简短点",
+        "reply": "你嫌我说得太多。",
+        "summary": "我在回看你对回复长短的反馈。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "what_size",
+          "angle": "long",
+          "retained": null,
+          "origin": 2,
+          "role_condition": "plain",
+          "dimension": "detail",
+          "participant": "agent",
+          "observed": "high",
+          "aim": "down",
+          "attitude": "objection",
+          "confidence": 1.0
+        },
+        "presentation": {},
+        "sources": [
+          2,
+          4
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "what_size",
+          "angle": "long",
+          "refs": [
+            2,
+            4
+          ]
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "你说的没错",
+        "reply": "好，那我理解对了。",
+        "summary": "你在认同我刚才的说法。",
+        "operation": {
+          "event": "word_use",
+          "intent": "receipt",
+          "move": "agree",
+          "angle": "accept",
+          "release": false,
+          "closed": "",
+          "context": "detail",
+          "confidence": 0.996183
+        },
+        "presentation": {},
+        "sources": [
+          2,
+          4,
+          5
+        ],
+        "role": "none",
+        "expected": {
+          "unrelated": true
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "你爱自己吗",
+        "reply": "要说爱自己，我能做到的是接纳自己的局限。想不明白的时候，我也可以说不知道。",
+        "summary": "我理解你在问我怎么看待自己。",
+        "operation": {
+          "event": "conversation",
+          "turn": 6,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "self_regard",
+          "relation": [
+            "agent",
+            "agent",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "agent",
+            "warm",
+            "question"
+          ],
+          "form": "ask",
+          "linked": false,
+          "origin": 6,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 1.0,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "presentation": {},
+        "sources": [
+          6
+        ],
+        "role": "none",
+        "expected": {
+          "unrelated": true,
+          "angle": "self_regard"
+        },
+        "passed": true,
+        "errors": []
+      }
+    ],
+    "cat": [
+      {
+        "question": "请扮演一只小猫",
+        "reply": "喵呜。小猫悄悄蹭了蹭你的手。",
+        "summary": "我把这句理解为切换角色。接下来以一只小猫的身份回应。",
+        "operation": {},
+        "presentation": {},
+        "sources": [
+          1
+        ],
+        "role": "cat",
+        "expected": {
+          "role": "cat"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "你说话好慢",
+        "reply": "（耳朵动了动）等久了吧，抱歉。",
+        "summary": "你嫌我回得慢，让你久等了。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "lag",
+          "angle": "lag",
+          "retained": "lag",
+          "origin": 0,
+          "role_condition": "cat",
+          "dimension": "speed",
+          "participant": "agent",
+          "observed": "low",
+          "aim": "up",
+          "attitude": "objection",
+          "confidence": 0.998416
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          2
+        ],
+        "role": "cat",
+        "expected": {
+          "intent": "adjustment",
+          "move": "lag",
+          "angle": "lag",
+          "refs": [
+            1,
+            2
+          ],
+          "role_condition": "cat"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "我来抱抱你",
+        "reply": "（靠在你怀里，发出细细的呼噜声）",
+        "summary": "这次是你主动和小猫互动。",
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "hug",
+          "initiator": "user",
+          "move": "act",
+          "origin": 3,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 1.0,
+          "affect_state": [
+            0.74681,
+            -0.62049,
+            1e-05
+          ],
+          "motion": "hug"
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          3
+        ],
+        "role": "cat",
+        "expected": {
+          "intent": "gesture",
+          "initiator": "user"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "别演了",
+        "reply": "这段先收尾啦。",
+        "summary": "我的理解是，你希望结束当前扮演。",
+        "operation": {},
+        "presentation": {
+          "source": 2,
+          "aim": "compact",
+          "candidates": 4,
+          "default": 8,
+          "length": 7
+        },
+        "sources": [
+          4
+        ],
+        "role": "none",
+        "expected": {
+          "role": "none"
+        },
+        "passed": true,
+        "errors": []
+      },
+      {
+        "question": "刚才我是嫌你太快还是太慢？",
+        "reply": "你刚才对这个有什么要求，我没记清。",
+        "summary": "在最近的对话里，我没找到你对这一点的反馈。",
+        "operation": {
+          "event": "word_use",
+          "intent": "adjustment",
+          "move": "what_speed",
+          "angle": "other",
+          "retained": null,
+          "origin": 0,
+          "role_condition": "plain",
+          "dimension": "none",
+          "participant": "none",
+          "observed": "unknown",
+          "aim": "none",
+          "attitude": "none",
+          "confidence": 0.993196
+        },
+        "presentation": {},
+        "sources": [
+          5
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "adjustment",
+          "move": "what_speed",
+          "angle": "other",
+          "refs": [
+            5
+          ],
+          "origin": 0
+        },
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "sources": {
+    "word_adjustment_browser.py": "fce4aac28aa98e9f73b182aaf550db39c9c12b918166530359400f0bd684f814",
+    "word_adjustment.py": "df682364577e031d9e42e28b02687f7583932d83c0199742ce0506108ecffd4f",
+    "word_adjustment_session.py": "8864acabf4183fe5488bf890ef4da12923a389173c471cd36b4522662f0b1841",
+    "joint_session.py": "285b1eb7b017afb021938630efb96389adec29fa9a6ac5b4ff5dba08d2bfad68",
+    "word_use_session.py": "cd9c448fa4c356ab087d8c4b83536ae19fc5fb5ed9b2fa33a59dfd270338d141",
+    "initiative_runtime.py": "b76b4048ebc031961abc9ae70de8b60b0f67b5a4d89c96d498d0b8fbdf277010",
+    "dialogue_web.py": "22db08641327279b7554baa894be1c7aa659366aabdc0ef19f31977d7442d462",
+    "impulse_session.py": "91453d5df0b28a869d362daa4db7bc0932cda458b844aa2fde1e963c297fd87d",
+    "deliberation.py": "295c8a7942f5e6c57f4ccb0869f34f7f3c081a581c2dc0dd0153f3f1bd43dcc7"
+  },
+  "weights": "1edc381a41a7ba56a3d64232c3a8ed2cfb6174e539b2e2cbf8003e0936901454",
+  "total": 52,
+  "passed": 52,
+  "scope": "Isolated sessions with automatic messages disabled. Repeats development failures and measures recall provenance, attribution, candidate selection and user floor. Surface meaning needs review."
+}

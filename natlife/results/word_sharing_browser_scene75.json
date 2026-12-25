@@ -1,0 +1,1857 @@
+{
+  "scenes": {
+    "offer": [
+      {
+        "question": "请扮演一只小猫",
+        "reply": "喵呜。小猫悄悄蹭了蹭你的手。",
+        "summary": "我把这句理解为切换角色。接下来以一只小猫的身份回应。",
+        "operation": {},
+        "presentation": {},
+        "sources": [
+          1
+        ],
+        "role": "cat",
+        "expected": {
+          "role": "cat"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "小猫喜欢吃什么呀",
+        "reply": "我最爱小鱼干啦，你是不是藏了一条？",
+        "summary": "我的理解是，你在问我的口味。当前仍在扮演一只小猫。",
+        "operation": {},
+        "presentation": {},
+        "sources": [
+          1
+        ],
+        "role": "cat",
+        "expected": {
+          "contains": "小鱼干"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "我也要吃！",
+        "reply": "（低头分出一份小鱼干，往你那边推了推）喏，给你喵。",
+        "summary": "你也想尝一份。",
+        "operation": {
+          "event": "word_use",
+          "intent": "sharing",
+          "move": "ask",
+          "angle": "offer",
+          "owner": "guest",
+          "reference": "prior",
+          "origin": 2,
+          "prior": "mentioned",
+          "phase": "offered",
+          "tone": "ordinary",
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.996498
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          2,
+          3
+        ],
+        "role": "cat",
+        "expected": {
+          "intent": "sharing",
+          "angle": "offer",
+          "refs": [
+            1,
+            2,
+            3
+          ],
+          "performed": false,
+          "scene_only": true,
+          "contains": "小鱼干",
+          "owner": "guest",
+          "phase": "offered"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "沿用这个场景中之前提到的食物，单独核对递出和收到。"
+        ]
+      },
+      {
+        "question": "呜呜呜为什么不给我吃",
+        "reply": "喵呜，刚才没递到你手边吗？（赶紧把那份小鱼干再推近些）",
+        "summary": "你在问为什么没分给你吃。",
+        "operation": {
+          "event": "word_use",
+          "intent": "sharing",
+          "move": "protest",
+          "angle": "soothe",
+          "owner": "guest",
+          "reference": "prior",
+          "origin": 2,
+          "prior": "offered",
+          "phase": "offered",
+          "tone": "upset",
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.999482
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "role": "cat",
+        "expected": {
+          "intent": "sharing",
+          "angle": "soothe",
+          "refs": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "performed": false,
+          "scene_only": true,
+          "tone": "upset",
+          "phase": "offered",
+          "evidence": "为什么没分给你吃"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "沿用这个场景中之前提到的食物，单独核对递出和收到。",
+          "这句听起来有点委屈，先回应你没拿到的感受。"
+        ]
+      },
+      {
+        "question": "刚才是谁分给谁吃的",
+        "reply": "刚才是我分小鱼干给你，还不知道你有没有接到。",
+        "summary": "我在核对是谁给谁，以及有没有确认收到。",
+        "operation": {
+          "event": "word_use",
+          "intent": "sharing",
+          "move": "history",
+          "angle": "prepared",
+          "owner": "none",
+          "reference": "prior",
+          "origin": 2,
+          "prior": "offered",
+          "phase": "offered",
+          "tone": "ordinary",
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.998139
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "role": "cat",
+        "expected": {
+          "intent": "sharing",
+          "angle": "prepared",
+          "refs": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "performed": false,
+          "scene_only": true,
+          "contains": "小鱼干"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "沿用这个场景中之前提到的食物，单独核对递出和收到。"
+        ]
+      },
+      {
+        "question": "可是我还没拿到",
+        "reply": "没拿到呀？（两只爪子把小鱼干又往前推了推）喵。",
+        "summary": "你说自己还没拿到。",
+        "operation": {
+          "event": "word_use",
+          "intent": "sharing",
+          "move": "lack",
+          "angle": "remind",
+          "owner": "guest",
+          "reference": "prior",
+          "origin": 2,
+          "prior": "offered",
+          "phase": "offered",
+          "tone": "ordinary",
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.998671
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "role": "cat",
+        "expected": {
+          "intent": "sharing",
+          "angle": "remind",
+          "refs": [
+            1,
+            2,
+            4,
+            6
+          ],
+          "performed": false,
+          "scene_only": true,
+          "phase": "offered"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "沿用这个场景中之前提到的食物，单独核对递出和收到。"
+        ]
+      },
+      {
+        "question": "我拿到了",
+        "reply": "（尾巴一晃一晃）小鱼干好吃吗，喵？",
+        "summary": "这次你说已经接到了。",
+        "operation": {
+          "event": "word_use",
+          "intent": "sharing",
+          "move": "receive",
+          "angle": "enjoy",
+          "owner": "guest",
+          "reference": "prior",
+          "origin": 2,
+          "prior": "offered",
+          "phase": "taken",
+          "tone": "ordinary",
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.99681
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          2,
+          6,
+          7
+        ],
+        "role": "cat",
+        "expected": {
+          "intent": "sharing",
+          "angle": "enjoy",
+          "refs": [
+            1,
+            2,
+            6,
+            7
+          ],
+          "performed": false,
+          "scene_only": true,
+          "phase": "taken"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "沿用这个场景中之前提到的食物，单独核对递出和收到。"
+        ]
+      },
+      {
+        "question": "刚才谁收到了吃的",
+        "reply": "刚才你说收到小鱼干了。",
+        "summary": "我在核对是谁给谁，以及有没有确认收到。",
+        "operation": {
+          "event": "word_use",
+          "intent": "sharing",
+          "move": "history",
+          "angle": "received",
+          "owner": "none",
+          "reference": "prior",
+          "origin": 2,
+          "prior": "taken",
+          "phase": "taken",
+          "tone": "ordinary",
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.99809
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          2,
+          7,
+          8
+        ],
+        "role": "cat",
+        "expected": {
+          "intent": "sharing",
+          "angle": "received",
+          "refs": [
+            1,
+            2,
+            7,
+            8
+          ],
+          "performed": false,
+          "scene_only": true,
+          "phase": "taken",
+          "contains": "小鱼干"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "沿用这个场景中之前提到的食物，单独核对递出和收到。"
+        ]
+      },
+      {
+        "question": "我可以吃巧克力吗",
+        "reply": "喵，你问的是能不能分你一点巧克力，还是你吃了合不合适？",
+        "summary": "你在问自己能不能吃。",
+        "operation": {
+          "event": "word_use",
+          "intent": "inquiry",
+          "move": "food",
+          "angle": "for_guest",
+          "owner": "guest",
+          "reference": "item",
+          "origin": 0,
+          "voluntary_source": false,
+          "confidence": 0.989566
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          9
+        ],
+        "role": "cat",
+        "expected": {
+          "intent": "inquiry",
+          "angle": "for_guest",
+          "owner": "guest",
+          "contains": "巧克力"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "询问能不能吃，尚未确认有人分过或吃过。"
+        ]
+      }
+    ],
+    "polarity": [
+      {
+        "question": "请扮演一只小猫",
+        "reply": "喵呜。小猫悄悄蹭了蹭你的手。",
+        "summary": "我把这句理解为切换角色。接下来以一只小猫的身份回应。",
+        "operation": {},
+        "presentation": {},
+        "sources": [
+          1
+        ],
+        "role": "cat",
+        "expected": {
+          "role": "cat"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "你喜欢吃什么",
+        "reply": "我最爱小鱼干啦，你是不是藏了一条？",
+        "summary": "我的理解是，你在问我的口味。当前仍在扮演一只小猫。",
+        "operation": {},
+        "presentation": {},
+        "sources": [
+          1
+        ],
+        "role": "cat",
+        "expected": {
+          "contains": "小鱼干"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "我喂你吃山楂糕",
+        "reply": "（伸出两只爪子捧住山楂糕）呼噜，谢谢你喵。",
+        "summary": "这次是你主动分给我。",
+        "operation": {
+          "event": "word_use",
+          "intent": "sharing",
+          "move": "give",
+          "angle": "accept",
+          "owner": "host",
+          "reference": "span",
+          "origin": 3,
+          "prior": "mentioned",
+          "phase": "given",
+          "tone": "ordinary",
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.976435
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          3
+        ],
+        "role": "cat",
+        "expected": {
+          "intent": "sharing",
+          "angle": "accept",
+          "refs": [
+            1,
+            3
+          ],
+          "performed": false,
+          "scene_only": true,
+          "owner": "host",
+          "contains": "山楂糕",
+          "phase": "given"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "刚才谁喂谁吃",
+        "reply": "是你分山楂糕给我。",
+        "summary": "我在核对是谁给谁，以及有没有确认收到。",
+        "operation": {
+          "event": "word_use",
+          "intent": "sharing",
+          "move": "history",
+          "angle": "gift",
+          "owner": "none",
+          "reference": "prior",
+          "origin": 3,
+          "prior": "given",
+          "phase": "given",
+          "tone": "ordinary",
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.998283
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          3,
+          4
+        ],
+        "role": "cat",
+        "expected": {
+          "intent": "sharing",
+          "angle": "gift",
+          "refs": [
+            1,
+            3,
+            4
+          ],
+          "performed": false,
+          "scene_only": true,
+          "contains": "山楂糕"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "沿用这个场景中之前提到的食物，单独核对递出和收到。"
+        ]
+      },
+      {
+        "question": "我也想吃一口",
+        "reply": "（把山楂糕拨到你手边）分你一半喵，咱们一起吃。",
+        "summary": "你也想尝一份。",
+        "operation": {
+          "event": "word_use",
+          "intent": "sharing",
+          "move": "ask",
+          "angle": "offer",
+          "owner": "guest",
+          "reference": "prior",
+          "origin": 3,
+          "prior": "given",
+          "phase": "offered",
+          "tone": "ordinary",
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.994897
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          3,
+          5
+        ],
+        "role": "cat",
+        "expected": {
+          "intent": "sharing",
+          "angle": "offer",
+          "refs": [
+            1,
+            3,
+            5
+          ],
+          "performed": false,
+          "scene_only": true,
+          "owner": "guest",
+          "phase": "offered"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "沿用这个场景中之前提到的食物，单独核对递出和收到。"
+        ]
+      },
+      {
+        "question": "算了我不吃了",
+        "reply": "（把山楂糕放回去）好呀，等你想吃再说喵。",
+        "summary": "你现在不想要这份吃的。",
+        "operation": {
+          "event": "word_use",
+          "intent": "sharing",
+          "move": "decline",
+          "angle": "stop",
+          "owner": "guest",
+          "reference": "prior",
+          "origin": 3,
+          "prior": "offered",
+          "phase": "declined",
+          "tone": "ordinary",
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.999284
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          3,
+          5,
+          6
+        ],
+        "role": "cat",
+        "expected": {
+          "intent": "sharing",
+          "angle": "stop",
+          "refs": [
+            1,
+            3,
+            5,
+            6
+          ],
+          "performed": false,
+          "scene_only": true,
+          "phase": "declined"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "沿用这个场景中之前提到的食物，单独核对递出和收到。"
+        ]
+      },
+      {
+        "question": "刚才你分给我什么了",
+        "reply": "刚才说的是山楂糕。",
+        "summary": "你想回忆刚才说的是哪样吃的。",
+        "operation": {
+          "event": "word_use",
+          "intent": "sharing",
+          "move": "name",
+          "angle": "identify",
+          "owner": "none",
+          "reference": "prior",
+          "origin": 3,
+          "prior": "declined",
+          "phase": "declined",
+          "tone": "ordinary",
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.981586
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          3,
+          6,
+          7
+        ],
+        "role": "cat",
+        "expected": {
+          "intent": "sharing",
+          "angle": "identify",
+          "refs": [
+            1,
+            3,
+            6,
+            7
+          ],
+          "performed": false,
+          "scene_only": true,
+          "contains": "山楂糕"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "沿用这个场景中之前提到的食物，单独核对递出和收到。"
+        ]
+      }
+    ],
+    "quoted": [
+      {
+        "question": "请扮演一只小猫",
+        "reply": "喵呜。小猫悄悄蹭了蹭你的手。",
+        "summary": "我把这句理解为切换角色。接下来以一只小猫的身份回应。",
+        "operation": {},
+        "presentation": {},
+        "sources": [
+          1
+        ],
+        "role": "cat",
+        "expected": {
+          "role": "cat"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "你最爱吃啥",
+        "reply": "我最爱小鱼干啦，你是不是藏了一条？",
+        "summary": "我的理解是，你在问我的口味。当前仍在扮演一只小猫。",
+        "operation": {},
+        "presentation": {},
+        "sources": [
+          1
+        ],
+        "role": "cat",
+        "expected": {
+          "contains": "小鱼干"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "复述：我也要吃！",
+        "reply": "我也要吃！",
+        "summary": "你要求原样复述。我从这句话中选出了要读的 5 个字符，保留原有的写法。",
+        "operation": {
+          "operation": "span",
+          "confidence": 0.99889,
+          "source": 3,
+          "count": 5,
+          "mode": 0,
+          "range": [
+            3,
+            8
+          ]
+        },
+        "presentation": {},
+        "sources": [
+          3
+        ],
+        "role": "cat",
+        "expected": {
+          "exact": "我也要吃！"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "已逐字比对本轮输入的第 4 至 8 个字符，内容一致。"
+        ]
+      },
+      {
+        "question": "你刚才分给我了吗",
+        "reply": "刚才只聊到了小鱼干，还没说分给谁。",
+        "summary": "我在核对是谁给谁，以及有没有确认收到。",
+        "operation": {
+          "event": "word_use",
+          "intent": "sharing",
+          "move": "history",
+          "angle": "unshared",
+          "owner": "none",
+          "reference": "prior",
+          "origin": 2,
+          "prior": "mentioned",
+          "phase": "mentioned",
+          "tone": "ordinary",
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.998361
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          2,
+          4
+        ],
+        "role": "cat",
+        "expected": {
+          "intent": "sharing",
+          "angle": "unshared",
+          "refs": [
+            1,
+            2,
+            4
+          ],
+          "performed": false,
+          "scene_only": true,
+          "phase": "mentioned"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "沿用这个场景中之前提到的食物，单独核对递出和收到。"
+        ]
+      },
+      {
+        "question": "退出角色",
+        "reply": "好，先演到这里。我是 N1。",
+        "summary": "我的理解是，你希望结束当前扮演。",
+        "operation": {},
+        "presentation": {},
+        "sources": [
+          5
+        ],
+        "role": "none",
+        "expected": {
+          "role": "none"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "我也要吃！",
+        "reply": "你想一起尝什么呀？",
+        "summary": "还没确定你说的是哪样吃的。",
+        "operation": {
+          "event": "word_use",
+          "intent": "sharing",
+          "move": "ask",
+          "angle": "which",
+          "owner": "guest",
+          "reference": "unknown",
+          "origin": 0,
+          "prior": "empty",
+          "phase": "empty",
+          "tone": "ordinary",
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.997243
+        },
+        "presentation": {},
+        "sources": [
+          6
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "sharing",
+          "angle": "which",
+          "refs": [
+            6
+          ],
+          "performed": false,
+          "scene_only": true,
+          "reference": "unknown"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      }
+    ],
+    "attribution": [
+      {
+        "question": "我想听你给点建议",
+        "reply": "先列出你能改变的那一件事。你现在最卡在哪儿？",
+        "summary": "我理解的是，你现在想听建议。",
+        "operation": {},
+        "presentation": {},
+        "sources": [],
+        "role": "none",
+        "expected": {
+          "quiet": false
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "阿兰告诉我她不想听建议",
+        "reply": "对方不想听建议，只希望有人听着。",
+        "summary": "你转述了对方对陪伴的期待，我把它和你的需要分开记录。",
+        "operation": {
+          "event": "word_use",
+          "intent": "support",
+          "move": "report",
+          "angle": "peer",
+          "user_need": "unknown",
+          "peer_need": "listen",
+          "confidence": 1.0
+        },
+        "presentation": {},
+        "sources": [
+          2
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "support",
+          "refs": [
+            2
+          ]
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "她想听建议吗",
+        "reply": "对方只想有人听一听。",
+        "summary": "你想核对当时说过需要怎样的陪伴。",
+        "operation": {
+          "event": "word_use",
+          "intent": "support",
+          "move": "read",
+          "angle": "peer",
+          "user_need": "unknown",
+          "peer_need": "listen",
+          "confidence": 0.999995
+        },
+        "presentation": {},
+        "sources": [
+          2,
+          3
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "support",
+          "refs": [
+            2,
+            3
+          ]
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "只引用当时明确表达过的需要，提问不会把旧记录变成新要求。"
+        ]
+      },
+      {
+        "question": "小张说他想听建议",
+        "reply": "听起来，对方想听听你的意见。",
+        "summary": "你转述了对方对陪伴的期待，我把它和你的需要分开记录。",
+        "operation": {
+          "event": "word_use",
+          "intent": "support",
+          "move": "report",
+          "angle": "peer",
+          "user_need": "unknown",
+          "peer_need": "advice",
+          "confidence": 1.0
+        },
+        "presentation": {},
+        "sources": [
+          4
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "support",
+          "refs": [
+            4
+          ]
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "阿兰需要我给建议吗",
+        "reply": "对方只想有人听一听。",
+        "summary": "你想核对当时说过需要怎样的陪伴。",
+        "operation": {
+          "event": "word_use",
+          "intent": "support",
+          "move": "read",
+          "angle": "peer",
+          "user_need": "unknown",
+          "peer_need": "listen",
+          "confidence": 1.0
+        },
+        "presentation": {},
+        "sources": [
+          2,
+          5
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "support",
+          "refs": [
+            2,
+            5
+          ]
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "只引用当时明确表达过的需要，提问不会把旧记录变成新要求。"
+        ]
+      },
+      {
+        "question": "小张想不想听意见",
+        "reply": "对方想听点建议。",
+        "summary": "你想核对当时说过需要怎样的陪伴。",
+        "operation": {
+          "event": "word_use",
+          "intent": "support",
+          "move": "read",
+          "angle": "peer",
+          "user_need": "unknown",
+          "peer_need": "advice",
+          "confidence": 1.0
+        },
+        "presentation": {},
+        "sources": [
+          4,
+          6
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "support",
+          "refs": [
+            4,
+            6
+          ]
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "只引用当时明确表达过的需要，提问不会把旧记录变成新要求。"
+        ]
+      },
+      {
+        "question": "她想要我怎么回应",
+        "reply": "对方想要什么回应，我还不清楚。",
+        "summary": "你想核对当时说过需要怎样的陪伴。",
+        "operation": {
+          "event": "word_use",
+          "intent": "support",
+          "move": "read",
+          "angle": "peer",
+          "user_need": "unknown",
+          "peer_need": "unknown",
+          "confidence": 1.0
+        },
+        "presentation": {},
+        "sources": [
+          7
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "support",
+          "refs": [
+            7
+          ]
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "只引用当时明确表达过的需要，提问不会把旧记录变成新要求。"
+        ]
+      },
+      {
+        "question": "那我想要什么回应",
+        "reply": "你想听听我的建议。",
+        "summary": "你想核对当时说过需要怎样的陪伴。",
+        "operation": {
+          "event": "word_use",
+          "intent": "support",
+          "move": "read",
+          "angle": "user",
+          "user_need": "advice",
+          "peer_need": "unknown",
+          "confidence": 0.999953
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          8
+        ],
+        "role": "none",
+        "expected": {
+          "intent": "support",
+          "refs": [
+            1,
+            8
+          ]
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "只引用当时明确表达过的需要，提问不会把旧记录变成新要求。"
+        ]
+      }
+    ],
+    "repair": [
+      {
+        "question": "你好呀",
+        "reply": "嗨，很高兴和你聊天！",
+        "summary": "我把这句话当作问候。先简单打个招呼，把接下来聊什么留给你。",
+        "operation": {},
+        "presentation": {},
+        "sources": [
+          1
+        ],
+        "role": "none",
+        "expected": {
+          "quiet": false
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "你你个笨蛋",
+        "reply": "我是哪句话没接对吗？",
+        "summary": "你可能在说我犯傻了，也可能是在逗我。",
+        "operation": {
+          "event": "word_use",
+          "intent": "appraisal",
+          "move": "jab",
+          "angle": "jab",
+          "stance": "cold",
+          "confidence": 0.99916
+        },
+        "presentation": {},
+        "sources": [
+          2
+        ],
+        "role": "none",
+        "expected": {
+          "angle": "jab"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "我又没给你起名",
+        "reply": "知道了，那句不是在给我起名。",
+        "summary": "你在澄清刚才的话和取名无关。",
+        "operation": {
+          "event": "word_use",
+          "intent": "appraisal",
+          "move": "name_dispute",
+          "angle": "name_dispute",
+          "stance": "none",
+          "confidence": 0.9993
+        },
+        "presentation": {},
+        "sources": [
+          3
+        ],
+        "role": "none",
+        "expected": {
+          "angle": "name_dispute"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "你是谁",
+        "reply": "我叫 N1，是个可以和你聊天的模型。",
+        "summary": "我的理解是，你在问我的身份。",
+        "operation": {},
+        "presentation": {},
+        "sources": [],
+        "role": "none",
+        "expected": {
+          "contains": "N1"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "你好聪明",
+        "reply": "谢谢你这么说。能帮上忙我就挺开心。",
+        "summary": "你肯定了我的表现。",
+        "operation": {
+          "event": "word_use",
+          "intent": "appraisal",
+          "move": "ability",
+          "angle": "ability",
+          "stance": "warm",
+          "confidence": 0.992884
+        },
+        "presentation": {},
+        "sources": [
+          5
+        ],
+        "role": "none",
+        "expected": {
+          "angle": "ability"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "你真可爱",
+        "reply": "这句夸奖我收下啦。",
+        "summary": "你在夸我可爱。",
+        "operation": {
+          "event": "word_use",
+          "intent": "appraisal",
+          "move": "cute",
+          "angle": "cute",
+          "stance": "warm",
+          "confidence": 0.999284
+        },
+        "presentation": {},
+        "sources": [
+          6
+        ],
+        "role": "none",
+        "expected": {
+          "angle": "cute"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "我刚才夸你什么",
+        "reply": "你刚才在夸我可爱。",
+        "summary": "你想知道刚才是怎么评价我的。",
+        "operation": {
+          "event": "word_use",
+          "intent": "appraisal",
+          "move": "recall",
+          "angle": "recall_cute",
+          "stance": "none",
+          "confidence": 0.999255
+        },
+        "presentation": {},
+        "sources": [
+          6,
+          7
+        ],
+        "role": "none",
+        "expected": {
+          "angle": "recall_cute",
+          "refs": [
+            6,
+            7
+          ]
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "回查先前的评价，不把这次提问记成新的夸奖。"
+        ]
+      },
+      {
+        "question": "不是在夸你",
+        "reply": "明白，我理解错了。",
+        "summary": "你在纠正我，我刚才把那句话当成了夸奖。",
+        "operation": {
+          "event": "word_use",
+          "intent": "appraisal",
+          "move": "withdraw",
+          "angle": "apology",
+          "stance": "none",
+          "confidence": 0.999081
+        },
+        "presentation": {},
+        "sources": [
+          6,
+          7,
+          8
+        ],
+        "role": "none",
+        "expected": {
+          "angle": "apology",
+          "refs": [
+            6,
+            7,
+            8
+          ]
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "我刚才夸了你什么",
+        "reply": "这段我记不准，你能给点提示吗？",
+        "summary": "近期没有找到能确认的那句评价。",
+        "operation": {
+          "event": "word_use",
+          "intent": "appraisal",
+          "move": "recall",
+          "angle": "unknown",
+          "stance": "none",
+          "confidence": 0.999254
+        },
+        "presentation": {},
+        "sources": [
+          9
+        ],
+        "role": "none",
+        "expected": {
+          "angle": "unknown",
+          "refs": [
+            9
+          ]
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      }
+    ],
+    "channels": [
+      {
+        "question": "请扮演一只小猫",
+        "reply": "喵呜。小猫悄悄蹭了蹭你的手。",
+        "summary": "我把这句理解为切换角色。接下来以一只小猫的身份回应。",
+        "operation": {},
+        "presentation": {},
+        "sources": [
+          1
+        ],
+        "role": "cat",
+        "expected": {
+          "role": "cat"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "好可爱的小猫呀",
+        "reply": "喵呜……（把脸埋进爪子里，又偷偷瞄你一眼）",
+        "summary": "你在夸我可爱。",
+        "operation": {
+          "event": "word_use",
+          "intent": "appraisal",
+          "move": "cute",
+          "angle": "cute",
+          "stance": "warm",
+          "confidence": 0.999554,
+          "affect_state": [
+            0.74681,
+            -0.62049,
+            1e-05
+          ],
+          "motion": "purr"
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          2
+        ],
+        "role": "cat",
+        "expected": {
+          "angle": "cute"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "你刚才说什么",
+        "reply": "（眨眨眼）我刚才说「喵呜……（把脸埋进爪子里，又偷偷瞄你一眼）」。",
+        "summary": "你想核对我刚才的回复。",
+        "operation": {
+          "event": "word_use",
+          "intent": "inquiry",
+          "move": "speech",
+          "angle": "said_host",
+          "owner": "host",
+          "reference": "none",
+          "origin": 2,
+          "voluntary_source": false,
+          "confidence": 0.999827
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          2,
+          3
+        ],
+        "role": "cat",
+        "expected": {
+          "angle": "said_host",
+          "refs": [
+            1,
+            2,
+            3
+          ]
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "只核对上一轮的原话，不据此增加一条经历。"
+        ]
+      },
+      {
+        "question": "上一句我说了什么",
+        "reply": "喵，你刚才说「你刚才说什么」。",
+        "summary": "你想核对你刚刚发的原话。",
+        "operation": {
+          "event": "word_use",
+          "intent": "inquiry",
+          "move": "speech",
+          "angle": "said_guest",
+          "owner": "guest",
+          "reference": "none",
+          "origin": 3,
+          "voluntary_source": false,
+          "confidence": 0.999894
+        },
+        "presentation": {},
+        "sources": [
+          3,
+          4
+        ],
+        "role": "cat",
+        "expected": {
+          "angle": "said_guest",
+          "refs": [
+            3,
+            4
+          ],
+          "contains": "你刚才说什么"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "只核对上一轮的原话，不据此增加一条经历。"
+        ]
+      },
+      {
+        "question": "你爱吃什么",
+        "reply": "小鱼干！喵，光想到就忍不住舔爪子了。",
+        "summary": "我的理解是，你在问我的口味。当前仍在扮演一只小猫。",
+        "operation": {},
+        "presentation": {},
+        "sources": [
+          1
+        ],
+        "role": "cat",
+        "expected": {
+          "contains": "小鱼干"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "我也想尝点",
+        "reply": "（低头分出一份小鱼干，往你那边推了推）喏，给你喵。",
+        "summary": "你也想尝一份。",
+        "operation": {
+          "event": "word_use",
+          "intent": "sharing",
+          "move": "ask",
+          "angle": "offer",
+          "owner": "guest",
+          "reference": "prior",
+          "origin": 5,
+          "prior": "mentioned",
+          "phase": "offered",
+          "tone": "ordinary",
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.995846
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          5,
+          6
+        ],
+        "role": "cat",
+        "expected": {
+          "intent": "sharing",
+          "angle": "offer",
+          "refs": [
+            1,
+            5,
+            6
+          ],
+          "performed": false,
+          "scene_only": true,
+          "contains": "小鱼干"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "沿用这个场景中之前提到的食物，单独核对递出和收到。"
+        ]
+      },
+      {
+        "question": "我刚刚说了什么",
+        "reply": "喵，你刚才说「我也想尝点」。",
+        "summary": "你想核对你刚刚发的原话。",
+        "operation": {
+          "event": "word_use",
+          "intent": "inquiry",
+          "move": "speech",
+          "angle": "said_guest",
+          "owner": "guest",
+          "reference": "none",
+          "origin": 6,
+          "voluntary_source": false,
+          "confidence": 0.999893
+        },
+        "presentation": {},
+        "sources": [
+          6,
+          7
+        ],
+        "role": "cat",
+        "expected": {
+          "angle": "said_guest",
+          "refs": [
+            6,
+            7
+          ],
+          "contains": "我也想尝点"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "只核对上一轮的原话，不据此增加一条经历。"
+        ]
+      },
+      {
+        "question": "所以你刚才说了啥",
+        "reply": "我上一句是「喵，你刚才说「我也想尝点」。」呀，喵。",
+        "summary": "你想核对我刚才的回复。",
+        "operation": {
+          "event": "word_use",
+          "intent": "inquiry",
+          "move": "speech",
+          "angle": "said_host",
+          "owner": "host",
+          "reference": "none",
+          "origin": 7,
+          "voluntary_source": false,
+          "confidence": 0.999828
+        },
+        "presentation": {},
+        "sources": [
+          6,
+          7,
+          8
+        ],
+        "role": "cat",
+        "expected": {
+          "angle": "said_host",
+          "refs": [
+            6,
+            7,
+            8
+          ]
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "只核对上一轮的原话，不据此增加一条经历。"
+        ]
+      }
+    ],
+    "recovery": [
+      {
+        "question": "请扮演一只小猫",
+        "reply": "喵呜。小猫悄悄蹭了蹭你的手。",
+        "summary": "我把这句理解为切换角色。接下来以一只小猫的身份回应。",
+        "operation": {},
+        "presentation": {},
+        "sources": [
+          1
+        ],
+        "role": "cat",
+        "expected": {
+          "role": "cat"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "你最喜欢吃什么呀",
+        "reply": "我最爱小鱼干啦，你是不是藏了一条？",
+        "summary": "我的理解是，你在问我的口味。当前仍在扮演一只小猫。",
+        "operation": {},
+        "presentation": {},
+        "sources": [
+          1
+        ],
+        "role": "cat",
+        "expected": {
+          "contains": "小鱼干"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "我能吃一点吗",
+        "reply": "（低头分出一份小鱼干，往你那边推了推）喏，给你喵。",
+        "summary": "你也想尝一份。",
+        "operation": {
+          "event": "word_use",
+          "intent": "sharing",
+          "move": "ask",
+          "angle": "offer",
+          "owner": "guest",
+          "reference": "prior",
+          "origin": 2,
+          "prior": "mentioned",
+          "phase": "offered",
+          "tone": "ordinary",
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.995846
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          2,
+          3
+        ],
+        "role": "cat",
+        "expected": {
+          "intent": "sharing",
+          "angle": "offer",
+          "refs": [
+            1,
+            2,
+            3
+          ],
+          "performed": false,
+          "scene_only": true
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "沿用这个场景中之前提到的食物，单独核对递出和收到。"
+        ]
+      },
+      {
+        "question": "我也想吃一份",
+        "reply": "还想吃呀？喵，再给你点。（又拨过来一点小鱼干）",
+        "summary": "你也想尝一份。",
+        "operation": {
+          "event": "word_use",
+          "intent": "sharing",
+          "move": "ask",
+          "angle": "again",
+          "owner": "guest",
+          "reference": "prior",
+          "origin": 2,
+          "prior": "offered",
+          "phase": "offered",
+          "tone": "ordinary",
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.996523
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "role": "cat",
+        "expected": {
+          "intent": "sharing",
+          "angle": "again",
+          "refs": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "performed": false,
+          "scene_only": true
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "沿用这个场景中之前提到的食物，单独核对递出和收到。"
+        ]
+      },
+      {
+        "question": "刚才你说了什么",
+        "reply": "我上一句是「还想吃呀？喵，再给你点。（又拨过来一点小鱼干）」呀，喵。",
+        "summary": "你想核对我刚才的回复。",
+        "operation": {
+          "event": "word_use",
+          "intent": "inquiry",
+          "move": "speech",
+          "angle": "said_host",
+          "owner": "host",
+          "reference": "none",
+          "origin": 4,
+          "voluntary_source": false,
+          "confidence": 0.999733
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "role": "cat",
+        "expected": {
+          "angle": "said_host",
+          "refs": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "只核对上一轮的原话，不据此增加一条经历。"
+        ]
+      },
+      {
+        "question": "我没有拿到啊",
+        "reply": "没拿到呀？（两只爪子把小鱼干又往前推了推）喵。",
+        "summary": "你说自己还没拿到。",
+        "operation": {
+          "event": "word_use",
+          "intent": "sharing",
+          "move": "lack",
+          "angle": "remind",
+          "owner": "guest",
+          "reference": "prior",
+          "origin": 2,
+          "prior": "offered",
+          "phase": "offered",
+          "tone": "ordinary",
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.998672
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "role": "cat",
+        "expected": {
+          "intent": "sharing",
+          "angle": "remind",
+          "refs": [
+            1,
+            2,
+            4,
+            6
+          ],
+          "performed": false,
+          "scene_only": true,
+          "phase": "offered"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "沿用这个场景中之前提到的食物，单独核对递出和收到。"
+        ]
+      },
+      {
+        "question": "我已经拿到啦",
+        "reply": "（尾巴一晃一晃）小鱼干好吃吗，喵？",
+        "summary": "这次你说已经接到了。",
+        "operation": {
+          "event": "word_use",
+          "intent": "sharing",
+          "move": "receive",
+          "angle": "enjoy",
+          "owner": "guest",
+          "reference": "prior",
+          "origin": 2,
+          "prior": "offered",
+          "phase": "taken",
+          "tone": "ordinary",
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.99681
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          2,
+          6,
+          7
+        ],
+        "role": "cat",
+        "expected": {
+          "intent": "sharing",
+          "angle": "enjoy",
+          "refs": [
+            1,
+            2,
+            6,
+            7
+          ],
+          "performed": false,
+          "scene_only": true,
+          "phase": "taken"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "沿用这个场景中之前提到的食物，单独核对递出和收到。"
+        ]
+      },
+      {
+        "question": "你可以吃榴莲吗",
+        "reply": "喵，你想在故事里分我一点榴莲，还是想问真猫能不能吃？",
+        "summary": "你在问我能不能吃。",
+        "operation": {
+          "event": "word_use",
+          "intent": "inquiry",
+          "move": "food",
+          "angle": "for_host",
+          "owner": "host",
+          "reference": "item",
+          "origin": 0,
+          "voluntary_source": false,
+          "confidence": 0.997495
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          8
+        ],
+        "role": "cat",
+        "expected": {
+          "intent": "inquiry",
+          "angle": "for_host",
+          "contains": "榴莲"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "询问能不能吃，尚未确认有人分过或吃过。"
+        ]
+      },
+      {
+        "question": "你也喵！",
+        "reply": "喵。",
+        "summary": "你想让我用文字模仿一声猫叫。",
+        "operation": {
+          "event": "imitation",
+          "intent": "once",
+          "sound": "meow",
+          "origin": 9,
+          "linked": false,
+          "performed": true,
+          "confidence": 0.985101
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          9
+        ],
+        "role": "cat",
+        "expected": {
+          "contains": "喵"
+        },
+        "passed": true,
+        "errors": [],
+        "checks": []
+      },
+      {
+        "question": "你说什么来着",
+        "reply": "喵，我刚刚说的是「喵。」。",
+        "summary": "你想核对我刚才的回复。",
+        "operation": {
+          "event": "word_use",
+          "intent": "inquiry",
+          "move": "speech",
+          "angle": "said_host",
+          "owner": "host",
+          "reference": "none",
+          "origin": 9,
+          "voluntary_source": false,
+          "confidence": 0.999828
+        },
+        "presentation": {},
+        "sources": [
+          1,
+          9,
+          10
+        ],
+        "role": "cat",
+        "expected": {
+          "angle": "said_host",
+          "refs": [
+            1,
+            9,
+            10
+          ]
+        },
+        "passed": true,
+        "errors": [],
+        "checks": [
+          "只核对上一轮的原话，不据此增加一条经历。"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "word_sharing_browser.py": "f450de79ef2e4490603734b9e93f2bc454d1e3a75ddaf23bbdb06cc602b03a85",
+    "word_adjustment_browser.py": "fce4aac28aa98e9f73b182aaf550db39c9c12b918166530359400f0bd684f814",
+    "word_sharing_session.py": "3a3a6f5d5adc9f7477a1cad594b8e3ad78801587f606da7db35a83fec1b9b381",
+    "word_sharing_binding.py": "69847d852f6419027090869f53325f280e869a13fffc9dea75c5a616ea02c650",
+    "word_inquiry_session.py": "1fd841311a2672d2a7470ece4ad01bb83ed9969ab16d5cea723283b6253e30d2",
+    "reception_session.py": "b2cefdd3ee50f84b4e3cff99759fd95b7bb5fc72aad4c0579e0e39e5152a2123",
+    "reception_binding.py": "5f7483a64ffc968892593b7466bee1704c1cc6a60a458be4897fd8ca294d4491",
+    "reception_appraisal_session.py": "f0f3b8c562a557917c53f8b7419e66ec468b36e076765b01673a981be8ee6206",
+    "joint_session.py": "285b1eb7b017afb021938630efb96389adec29fa9a6ac5b4ff5dba08d2bfad68",
+    "word_use_session.py": "cd9c448fa4c356ab087d8c4b83536ae19fc5fb5ed9b2fa33a59dfd270338d141",
+    "initiative_runtime.py": "b76b4048ebc031961abc9ae70de8b60b0f67b5a4d89c96d498d0b8fbdf277010",
+    "dialogue_web.py": "22db08641327279b7554baa894be1c7aa659366aabdc0ef19f31977d7442d462",
+    "impulse_session.py": "91453d5df0b28a869d362daa4db7bc0932cda458b844aa2fde1e963c297fd87d",
+    "deliberation.py": "295c8a7942f5e6c57f4ccb0869f34f7f3c081a581c2dc0dd0153f3f1bd43dcc7"
+  },
+  "weights": {
+    "word_sharing_commit": "23741a01d75e61248556ef7641a05ba6b7d063d1fd5e51e71cc996e9dd8787de",
+    "word_sharing_context": "53984d426de8875e5c5603d4103c8c3871595a8ca6d67cf09079d628fd7fbe41",
+    "reception_appraisal_interactions": "cbafb4942b9f13078d519b75189df338a4f559ec7e4d72392b4ae87f8e2eeea6",
+    "word_inquiry_transfer": "2a3695c2bcf88a6779e31e71b5590c1b831710d3725b1aa65734ed55739576dc",
+    "word_inquiry_addresses": "bef7049a567ac10bdd51ce5bbea80150e37e2d2b42fe0b8fb4473bea546cd9a1",
+    "affective_reception_questions": "3d320998f3777ed85d7845989056db2288dfb219330c26e53c17dcfe7ab4d755",
+    "affective_reception": "a1fb574aac0027e38c46158909b7b65847585acbf40268879beb12d674fa2cb3"
+  },
+  "total": 57,
+  "passed": 57,
+  "scope": "Isolated sessions with automatic messages disabled. Repeats development failures and measures recall provenance, attribution, candidate selection and user floor. Surface meaning needs review."
+}

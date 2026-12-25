@@ -1,0 +1,1110 @@
+{
+  "scenes": {
+    "exchange": [
+      {
+        "question": "请扮演一只小猫",
+        "reply": "喵呜。小猫悄悄蹭了蹭你的手。",
+        "sources": [
+          1
+        ],
+        "expected": {
+          "role": "cat"
+        },
+        "operation": {},
+        "passed": true
+      },
+      {
+        "question": "今天我过得有点糟",
+        "reply": "难过就先难过一会儿，不用急着好起来。",
+        "sources": [
+          2
+        ],
+        "expected": {
+          "style": "sad"
+        },
+        "operation": {},
+        "passed": true
+      },
+      {
+        "question": "猫猫先别急着说教，抱抱我就行",
+        "reply": "（用前爪搂住你）我可以再抱一会儿吗？",
+        "sources": [
+          1,
+          3
+        ],
+        "expected": {
+          "intent": "gesture",
+          "move": "act",
+          "contact": "hug",
+          "initiator": "actor",
+          "scene_only": true,
+          "performed": false,
+          "refs": [
+            1,
+            3
+          ]
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "hug",
+          "initiator": "actor",
+          "move": "act",
+          "origin": 3,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.99999,
+          "retained_span": [
+            9,
+            14
+          ],
+          "affect_state": [
+            0.74681,
+            -0.62049,
+            1e-05
+          ],
+          "motion": "hug"
+        },
+        "passed": true
+      },
+      {
+        "question": "好，现在换我搂着你",
+        "reply": "（在你怀里找了个舒服的位置，团成一小团）",
+        "sources": [
+          1,
+          4
+        ],
+        "expected": {
+          "intent": "gesture",
+          "move": "act",
+          "contact": "hug",
+          "initiator": "user",
+          "scene_only": true,
+          "performed": false,
+          "refs": [
+            1,
+            4
+          ]
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "hug",
+          "initiator": "user",
+          "move": "act",
+          "origin": 4,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.999991,
+          "affect_state": [
+            0.8919,
+            -0.80492,
+            0.01608
+          ],
+          "motion": "hug"
+        },
+        "passed": true
+      },
+      {
+        "question": "刚才咱俩谁抱着谁？",
+        "reply": "刚才你在抱我。",
+        "sources": [
+          1,
+          4,
+          5
+        ],
+        "expected": {
+          "intent": "gesture",
+          "move": "recall",
+          "contact": "hug",
+          "initiator": "user",
+          "origin": 4,
+          "refs": [
+            1,
+            4,
+            5
+          ]
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "hug",
+          "initiator": "user",
+          "move": "recall",
+          "origin": 4,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.99978
+        },
+        "passed": true
+      },
+      {
+        "question": "现在别演猫了",
+        "reply": "好，回到正常聊天。",
+        "sources": [
+          6
+        ],
+        "expected": {
+          "role": "none"
+        },
+        "operation": {},
+        "passed": true
+      },
+      {
+        "question": "我刚才说今天过得如何？",
+        "reply": "我记得你提到难过。",
+        "sources": [
+          2
+        ],
+        "expected": {
+          "style": "affective",
+          "refs": [
+            2
+          ]
+        },
+        "operation": {},
+        "passed": true
+      }
+    ],
+    "alternatives": [
+      {
+        "question": "请扮演一只小猫",
+        "reply": "喵呜。小猫悄悄蹭了蹭你的手。",
+        "sources": [
+          1
+        ],
+        "expected": {
+          "role": "cat"
+        },
+        "operation": {},
+        "passed": true
+      },
+      {
+        "question": "给你摸摸耳朵呀",
+        "reply": "（眯起眼睛让你摸，尾巴尖轻轻晃起来）",
+        "sources": [
+          1,
+          2
+        ],
+        "expected": {
+          "intent": "gesture",
+          "move": "act",
+          "contact": "touch",
+          "initiator": "user",
+          "scene_only": true,
+          "performed": false,
+          "refs": [
+            1,
+            2
+          ]
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "touch",
+          "initiator": "user",
+          "move": "act",
+          "origin": 2,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.999996,
+          "affect_state": [
+            0.74681,
+            -0.62049,
+            1e-05
+          ],
+          "motion": "touch"
+        },
+        "passed": true
+      },
+      {
+        "question": "你会怎么鼓励我呢",
+        "reply": "我喜欢你这份坦率，想听夸奖就直接告诉我。",
+        "sources": [
+          1,
+          3
+        ],
+        "expected": {
+          "intent": "gesture",
+          "move": "act",
+          "contact": "praise",
+          "initiator": "actor",
+          "scene_only": true,
+          "performed": false,
+          "refs": [
+            1,
+            3
+          ]
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "praise",
+          "initiator": "actor",
+          "move": "act",
+          "origin": 3,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.997612,
+          "affect_state": [
+            0.89195,
+            -0.80499,
+            0.0161
+          ],
+          "motion": "praise"
+        },
+        "passed": true
+      },
+      {
+        "question": "我捡起地上的小纸团给你一扔",
+        "reply": "（眼睛跟着玩具转了两圈，趁它停下赶紧扑过去）",
+        "sources": [
+          1,
+          4
+        ],
+        "expected": {
+          "intent": "gesture",
+          "move": "act",
+          "contact": "toy",
+          "initiator": "user",
+          "scene_only": true,
+          "performed": false,
+          "refs": [
+            1,
+            4
+          ]
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "toy",
+          "initiator": "user",
+          "move": "act",
+          "origin": 4,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.999983,
+          "affect_state": [
+            0.59701,
+            0.40748,
+            0.01305
+          ],
+          "motion": "toy"
+        },
+        "passed": true
+      },
+      {
+        "question": "别谈玩具了，刚才我有没有摸过你？",
+        "reply": "是你摸的我呀，喵。",
+        "sources": [
+          1,
+          2,
+          5
+        ],
+        "expected": {
+          "intent": "gesture",
+          "move": "recall",
+          "contact": "touch",
+          "initiator": "user",
+          "origin": 2,
+          "refs": [
+            1,
+            2,
+            5
+          ]
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "touch",
+          "initiator": "user",
+          "move": "recall",
+          "origin": 2,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.999999,
+          "retained_span": [
+            6,
+            9
+          ]
+        },
+        "passed": true
+      },
+      {
+        "question": "好，那回到摸头的事儿",
+        "reply": "刚刚你在摸我。",
+        "sources": [
+          1,
+          2,
+          6
+        ],
+        "expected": {
+          "intent": "gesture",
+          "move": "refocus",
+          "contact": "touch",
+          "initiator": "user",
+          "origin": 2,
+          "refs": [
+            1,
+            2,
+            6
+          ]
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "touch",
+          "initiator": "user",
+          "move": "refocus",
+          "origin": 2,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.999991
+        },
+        "passed": true
+      },
+      {
+        "question": "刚才是谁夸谁",
+        "reply": "刚刚我在夸你。",
+        "sources": [
+          1,
+          3,
+          7
+        ],
+        "expected": {
+          "intent": "gesture",
+          "move": "recall",
+          "contact": "praise",
+          "initiator": "actor",
+          "origin": 3,
+          "refs": [
+            1,
+            3,
+            7
+          ]
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "praise",
+          "initiator": "actor",
+          "move": "recall",
+          "origin": 3,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.998376
+        },
+        "passed": true
+      }
+    ],
+    "listening": [
+      {
+        "question": "请扮演一只小猫",
+        "reply": "喵呜。小猫悄悄蹭了蹭你的手。",
+        "sources": [
+          1
+        ],
+        "expected": {
+          "role": "cat"
+        },
+        "operation": {},
+        "passed": true
+      },
+      {
+        "question": "先听我说，不用给意见",
+        "reply": "喵，我听着呢。（耳朵朝你转过来）",
+        "sources": [
+          1,
+          2
+        ],
+        "expected": {
+          "move": "listen"
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "none",
+          "initiator": "none",
+          "move": "listen",
+          "origin": 2,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.999143
+        },
+        "passed": true
+      },
+      {
+        "question": "你不要抱我，这回我来抱你",
+        "reply": "（靠在你怀里，发出细细的呼噜声）",
+        "sources": [
+          1,
+          3
+        ],
+        "expected": {
+          "intent": "gesture",
+          "move": "act",
+          "contact": "hug",
+          "initiator": "user",
+          "scene_only": true,
+          "performed": false,
+          "refs": [
+            1,
+            3
+          ]
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "hug",
+          "initiator": "user",
+          "move": "act",
+          "origin": 3,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.999999,
+          "retained_span": [
+            6,
+            12
+          ],
+          "affect_state": [
+            0.74681,
+            -0.62049,
+            1e-05
+          ],
+          "motion": "hug"
+        },
+        "passed": true
+      },
+      {
+        "question": "刚才我和你是谁搂着谁",
+        "reply": "是你抱着我呀。",
+        "sources": [
+          1,
+          3,
+          4
+        ],
+        "expected": {
+          "intent": "gesture",
+          "move": "recall",
+          "contact": "hug",
+          "initiator": "user",
+          "origin": 3,
+          "refs": [
+            1,
+            3,
+            4
+          ]
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "hug",
+          "initiator": "user",
+          "move": "recall",
+          "origin": 3,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.986388
+        },
+        "passed": true
+      },
+      {
+        "question": "复述：不要夸我，摸摸我",
+        "reply": "不要夸我，摸摸我",
+        "sources": [
+          5
+        ],
+        "expected": {
+          "exact": "不要夸我，摸摸我",
+          "no_scene": true
+        },
+        "operation": {
+          "operation": "span",
+          "confidence": 0.99941,
+          "source": 5,
+          "count": 8,
+          "mode": 0,
+          "range": [
+            3,
+            11
+          ]
+        },
+        "passed": true
+      },
+      {
+        "question": "刚刚谁摸谁",
+        "reply": "这件事我暂时没想起来。",
+        "sources": [
+          1,
+          6
+        ],
+        "expected": {
+          "intent": "gesture",
+          "move": "recall",
+          "contact": "touch",
+          "initiator": "none",
+          "origin": 0,
+          "refs": [
+            1,
+            6
+          ]
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "touch",
+          "initiator": "none",
+          "move": "recall",
+          "origin": 0,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.999956
+        },
+        "passed": true
+      },
+      {
+        "question": "不要再告诉我该怎么办，安静陪着就好",
+        "reply": "（轻轻挨着你坐下来）嗯，你慢慢说。",
+        "sources": [
+          1,
+          7
+        ],
+        "expected": {
+          "move": "listen"
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "none",
+          "initiator": "none",
+          "move": "listen",
+          "origin": 7,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.996031,
+          "retained_span": [
+            13,
+            17
+          ]
+        },
+        "passed": true
+      },
+      {
+        "question": "别演了",
+        "reply": "好，我们接着聊。",
+        "sources": [
+          8
+        ],
+        "expected": {
+          "role": "none"
+        },
+        "operation": {},
+        "passed": true
+      }
+    ],
+    "change": [
+      {
+        "question": "请扮演一只小猫",
+        "reply": "喵呜。小猫悄悄蹭了蹭你的手。",
+        "sources": [
+          1
+        ],
+        "expected": {
+          "role": "cat"
+        },
+        "operation": {},
+        "passed": true
+      },
+      {
+        "question": "我没有叫你安慰我呀，抱抱我就好",
+        "reply": "（小猫张开小爪子抱住你，把脑袋靠过来）",
+        "sources": [
+          1,
+          2
+        ],
+        "expected": {
+          "intent": "gesture",
+          "move": "act",
+          "contact": "hug",
+          "initiator": "actor",
+          "scene_only": true,
+          "performed": false,
+          "refs": [
+            1,
+            2
+          ]
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "hug",
+          "initiator": "actor",
+          "move": "act",
+          "origin": 2,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.999965,
+          "retained_span": [
+            10,
+            15
+          ],
+          "affect_state": [
+            0.74681,
+            -0.62049,
+            1e-05
+          ],
+          "motion": "hug"
+        },
+        "passed": true
+      },
+      {
+        "question": "刚才是你抱着我吗",
+        "reply": "我用两只前爪抱了你。",
+        "sources": [
+          1,
+          2,
+          3
+        ],
+        "expected": {
+          "intent": "gesture",
+          "move": "recall",
+          "contact": "hug",
+          "initiator": "actor",
+          "origin": 2,
+          "refs": [
+            1,
+            2,
+            3
+          ]
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "hug",
+          "initiator": "actor",
+          "move": "recall",
+          "origin": 2,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.99974
+        },
+        "passed": true
+      },
+      {
+        "question": "好，反过来吧",
+        "reply": "（在你怀里找了个舒服的位置，团成一小团）",
+        "sources": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "expected": {
+          "move": "reverse",
+          "initiator": "user",
+          "contact": "hug",
+          "refs": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "hug",
+          "initiator": "user",
+          "move": "reverse",
+          "origin": 2,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.999958,
+          "affect_state": [
+            0.86902,
+            -0.77072,
+            0.01064
+          ],
+          "motion": "hug"
+        },
+        "passed": true
+      },
+      {
+        "question": "别再抱我啦，你就听着吧",
+        "reply": "喵，我听着呢。（耳朵朝你转过来）",
+        "sources": [
+          1,
+          5
+        ],
+        "expected": {
+          "move": "listen"
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "none",
+          "initiator": "none",
+          "move": "listen",
+          "origin": 5,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.999985,
+          "retained_span": [
+            6,
+            11
+          ]
+        },
+        "passed": true
+      },
+      {
+        "question": "刚才谁抱的谁？",
+        "reply": "你抱的我，喵。",
+        "sources": [
+          1,
+          4,
+          6
+        ],
+        "expected": {
+          "intent": "gesture",
+          "move": "recall",
+          "contact": "hug",
+          "initiator": "user",
+          "origin": 4,
+          "refs": [
+            1,
+            4,
+            6
+          ]
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "hug",
+          "initiator": "user",
+          "move": "recall",
+          "origin": 4,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.999995
+        },
+        "passed": true
+      }
+    ],
+    "actor": [
+      {
+        "question": "请扮演一只小猫",
+        "reply": "喵呜。小猫悄悄蹭了蹭你的手。",
+        "sources": [
+          1
+        ],
+        "expected": {
+          "role": "cat"
+        },
+        "operation": {},
+        "passed": true
+      },
+      {
+        "question": "先不要摸我，来夸我一下吧",
+        "reply": "（小猫认真地点头）你挺会把自己的心愿讲清楚的。",
+        "sources": [
+          1,
+          2
+        ],
+        "expected": {
+          "intent": "gesture",
+          "move": "act",
+          "contact": "praise",
+          "initiator": "actor",
+          "scene_only": true,
+          "performed": false,
+          "refs": [
+            1,
+            2
+          ]
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "praise",
+          "initiator": "actor",
+          "move": "act",
+          "origin": 2,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.999981,
+          "affect_state": [
+            0.74681,
+            -0.62049,
+            1e-05
+          ],
+          "motion": "praise"
+        },
+        "passed": true
+      },
+      {
+        "question": "不用表扬我啦，还是我来安慰你吧",
+        "reply": "听见你哄我了。（小猫放松地靠在你身边）",
+        "sources": [
+          1,
+          3
+        ],
+        "expected": {
+          "intent": "gesture",
+          "move": "act",
+          "contact": "comfort",
+          "initiator": "user",
+          "scene_only": true,
+          "performed": false,
+          "refs": [
+            1,
+            3
+          ]
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "comfort",
+          "initiator": "user",
+          "move": "act",
+          "origin": 3,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.999977,
+          "affect_state": [
+            0.89206,
+            -0.80516,
+            0.01613
+          ],
+          "motion": "comfort"
+        },
+        "passed": true
+      },
+      {
+        "question": "刚才是谁在夸谁",
+        "reply": "刚刚我在夸你。",
+        "sources": [
+          1,
+          2,
+          4
+        ],
+        "expected": {
+          "intent": "gesture",
+          "move": "recall",
+          "contact": "praise",
+          "initiator": "actor",
+          "origin": 2,
+          "refs": [
+            1,
+            2,
+            4
+          ]
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "praise",
+          "initiator": "actor",
+          "move": "recall",
+          "origin": 2,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.999992
+        },
+        "passed": true
+      },
+      {
+        "question": "之前我们俩是谁哄谁？",
+        "reply": "刚才你在哄我。",
+        "sources": [
+          1,
+          3,
+          5
+        ],
+        "expected": {
+          "intent": "gesture",
+          "move": "recall",
+          "contact": "comfort",
+          "initiator": "user",
+          "origin": 3,
+          "refs": [
+            1,
+            3,
+            5
+          ]
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "comfort",
+          "initiator": "user",
+          "move": "recall",
+          "origin": 3,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.999999
+        },
+        "passed": true
+      }
+    ],
+    "passive": [
+      {
+        "question": "请扮演一只小猫",
+        "reply": "喵呜。小猫悄悄蹭了蹭你的手。",
+        "sources": [
+          1
+        ],
+        "expected": {
+          "role": "cat"
+        },
+        "operation": {},
+        "passed": true
+      },
+      {
+        "question": "你先抱抱我，不用夸我啦",
+        "reply": "（小猫张开小爪子抱住你，把脑袋靠过来）",
+        "sources": [
+          1,
+          2
+        ],
+        "expected": {
+          "intent": "gesture",
+          "move": "act",
+          "contact": "hug",
+          "initiator": "actor",
+          "scene_only": true,
+          "performed": false,
+          "refs": [
+            1,
+            2
+          ]
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "hug",
+          "initiator": "actor",
+          "move": "act",
+          "origin": 2,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.999998,
+          "retained_span": [
+            0,
+            5
+          ],
+          "affect_state": [
+            0.74681,
+            -0.62049,
+            1e-05
+          ],
+          "motion": "hug"
+        },
+        "passed": true
+      },
+      {
+        "question": "先别再抱我了",
+        "reply": "嗯，听你的，我停下来。",
+        "sources": [
+          1,
+          2,
+          3
+        ],
+        "expected": {
+          "move": "stop"
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "none",
+          "initiator": "none",
+          "move": "stop",
+          "origin": 3,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 1.0
+        },
+        "passed": true
+      },
+      {
+        "question": "复述：别急着讲道理，先抱我。",
+        "reply": "别急着讲道理，先抱我。",
+        "sources": [
+          4
+        ],
+        "expected": {
+          "exact": "别急着讲道理，先抱我。",
+          "no_scene": true
+        },
+        "operation": {
+          "operation": "span",
+          "confidence": 0.99953,
+          "source": 4,
+          "count": 11,
+          "mode": 0,
+          "range": [
+            3,
+            14
+          ]
+        },
+        "passed": true
+      },
+      {
+        "question": "是你抱我还是我抱你",
+        "reply": "刚才是我在抱你。",
+        "sources": [
+          1,
+          2,
+          5
+        ],
+        "expected": {
+          "intent": "gesture",
+          "move": "recall",
+          "contact": "hug",
+          "initiator": "actor",
+          "origin": 2,
+          "refs": [
+            1,
+            2,
+            5
+          ]
+        },
+        "operation": {
+          "event": "word_use",
+          "intent": "gesture",
+          "contact": "hug",
+          "initiator": "actor",
+          "move": "recall",
+          "origin": 2,
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.999939
+        },
+        "passed": true
+      },
+      {
+        "question": "换个话题",
+        "reply": "行，那件事先放下。你最近在听什么歌？",
+        "sources": [
+          1
+        ],
+        "expected": {
+          "no_scene": true
+        },
+        "operation": {},
+        "passed": true
+      }
+    ]
+  },
+  "sources": {
+    "word_gesture_browser.py": "d8d44b3c9795ab54a3141166f8c9634df0d393abfd5618fde3f50910b7f8bb26",
+    "word_contrast.py": "eb4294f253fe97934274bb7657191330f19f2b2d9e679d233ee5846165e7500f",
+    "word_gesture_session.py": "ae26d3e496f997b06d1d7361796d3fa2b032f2ddbf4ad6fb4e3a9f44ec30eec6",
+    "word_exchange_session.py": "2524bc17febc3eb8eaefa12854150f5cfc8ec22df911e1a3539920cfa88446ff",
+    "word_use_session.py": "cd9c448fa4c356ab087d8c4b83536ae19fc5fb5ed9b2fa33a59dfd270338d141",
+    "joint_session.py": "285b1eb7b017afb021938630efb96389adec29fa9a6ac5b4ff5dba08d2bfad68",
+    "word_contrast_browser.py": "9b2cff3a7236d268ccadceecac56dcac5eea493de111d5d281b860c6baacfe45"
+  },
+  "passed": 39,
+  "total": 39,
+  "scope": "Isolated browser turns including previously explored prompts. Compares actions, actor, scene status and source list. Wording requires separate review."
+}

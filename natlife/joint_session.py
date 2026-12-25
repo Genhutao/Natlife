@@ -88,6 +88,8 @@ class Notion:
     gesture: object = None
     interaction: object = None
     regulation: object = None
+    portion: object = None
+    appraisal: str = ""
 
 
 def available(flow, day, turn, role, now):
@@ -105,7 +107,11 @@ def concept(out, ctx):
     style = out.get("style")
     intent = out.get("intention")
     op = out.get("operation") or {}
+    if style == "social_subject" and (out.get("speaker_view") or {}).get("expression") == "preference":
+        return "meal"
     if style == "word_use":
+        if op.get("intent") == "sharing":
+            return "meal"
         if op.get("intent") in ("my_name", "ask_my_name", "erase_my_name", "say_label", "deny_label", "reject_label", "peer_origin"):
             return "names"
         return "talk"
@@ -220,6 +226,21 @@ def remember(flow, day, c, out, ctx, now):
         from .word_adjustment_session import observed
 
         regulation = observed(op, c.turn)
+    portion = None
+    if getattr(getattr(c, "system", None), "sharing", None):
+        from .word_sharing_session import offered
+
+        portion = offered(c, out, now)
+    assessment = ""
+    if op.get("intent") == "appraisal" and out.get("outgoing") and out.get("ended"):
+        if op.get("move") in ("cute", "ability", "caring", "jab", "withdraw"):
+            assessment = op["move"]
+        elif op.get("move") == "recall":
+            assessment = "read"
+        if op.get("affect_state"):
+            from .word_acting import Trace
+
+            gesture = Trace(op["motion"], tuple(op["affect_state"]))
     item = Notion(
         c.turn,
         now,
@@ -245,6 +266,8 @@ def remember(flow, day, c, out, ctx, now):
         gesture,
         interaction,
         regulation,
+        portion,
+        assessment,
     )
     return (*prev, item)[-14:]
 

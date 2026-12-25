@@ -163,7 +163,13 @@ def create_app(
     gesture=False,
     contrast=False,
     adjustment=False,
+    reception=False,
+    sharing=False,
 ):
+    if reception and not (adjustment and (affective or "").startswith("n1_affective_temporal")):
+        raise ValueError("reception requires adjustment and temporal affect")
+    if sharing and not (word_use and growth):
+        raise ValueError("sharing requires word_use and growth")
     if adjustment and not word_use:
         raise ValueError("adjustment requires word_use")
     if contrast and not gesture:
@@ -393,6 +399,18 @@ def create_app(
                     from .affective_temporal import TemporalAffect
 
                     app.state.network.affective = TemporalAffect.load(affective)
+                    if reception:
+                        from .affective_reception import Reception
+                        from .reception_appraisal import Appraisal
+                        from .reception_source import SourceReader
+
+                        net = app.state.network
+                        net.reception = SourceReader.trained(net.affective, components["reception"])
+                        net.reception.previous = Reception.trained(
+                            net.affective, components["reception_prior"]
+                        )
+                        net.affective.base = net.reception
+                        net.appraisal = Appraisal.load(components["appraisal"])
                 else:
                     from .affective_memory import AffectiveMemory
 
@@ -467,6 +485,15 @@ def create_app(
                         from .word_focus import Speech as WordVoice
 
                         app.state.network.word_use = Words.load(components["word_use"])
+                        if sharing:
+                            from .word_inquiry import Inquiry
+                            from .word_sharing_binding import load as load_sharing
+
+                            app.state.network.inquiry = Inquiry.load(components["inquiry"])
+                            app.state.network.inquiry.addresses = Inquiry.load(components["addresses"])
+                            app.state.network.sharing = load_sharing(
+                                components["sharing"], components["sharing_earlier"]
+                            )
                         if adjustment:
                             from .word_adjustment_session import load as load_adjustment
 
@@ -660,8 +687,17 @@ def create_app(
         components["frames"] = frames
     if word_use:
         components["word_use"] = "n1_word_carry"
+        if sharing:
+            components["inquiry"] = "n1_word_inquiry_transfer"
+            components["addresses"] = "n1_word_inquiry_addresses"
+            components["sharing"] = "n1_word_sharing_commit"
+            components["sharing_earlier"] = "n1_word_sharing_context"
         if adjustment:
             components["adjustment"] = "n1_word_adjustment_roles_context"
+            if reception:
+                components["reception"] = "n1_affective_reception_questions"
+                components["reception_prior"] = "n1_affective_reception"
+                components["appraisal"] = "n1_reception_appraisal_interactions"
         components["episode"] = "n1_word_episode_subject"
         components["episode_axis"] = "n1_word_axis"
         if exchange:
@@ -1345,6 +1381,8 @@ if __name__ == "__main__":
     parser.add_argument("--gesture", action="store_true")
     parser.add_argument("--contrast", action="store_true")
     parser.add_argument("--adjustment", action="store_true")
+    parser.add_argument("--reception", action="store_true")
+    parser.add_argument("--sharing", action="store_true")
     parser.add_argument("--outcomes")
     parser.add_argument("--frames")
     parser.add_argument("--resumption")
@@ -1434,6 +1472,8 @@ if __name__ == "__main__":
             gesture=args.gesture,
             contrast=args.contrast,
             adjustment=args.adjustment,
+            reception=args.reception,
+            sharing=args.sharing,
             resumption=args.resumption,
             quantities=args.quantities,
             motives=args.motives,

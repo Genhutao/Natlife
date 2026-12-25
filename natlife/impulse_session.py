@@ -28,6 +28,7 @@ class Context:
     row: object = None
     adjacent: tuple = ()
     role: str = "none"
+    delivery: str = "empty"
 
 
 @dataclass(frozen=True)
@@ -50,6 +51,10 @@ class Flow:
     overlap: float = 0.0
     actions: tuple = ()
     notions: tuple = ()
+    support: tuple = ()
+    # Single volatile L1 slot for a delivered follow-up. Never passed to a prompt or profile.
+    last_send: tuple = ()
+    send_refs: tuple = ()
 
     @classmethod
     def start(cls, now):
@@ -246,6 +251,12 @@ def observe(model, flow, c, day, out, now):
         flow = replace(flow, spoken=(*flow.spoken, reader.trace(out["text"]))[-4:])
     if not out.get("tick"):
         context = read(c, day, out)
+        if getattr(c.system, "reception", None) is not None:
+            from .reception_binding import observe as bind
+            from .reception_session import marker
+
+            flow = replace(flow, support=bind(flow, c, day, out, now))
+            context = replace(context, delivery=marker(out))
         if getattr(c.system, "joint_voice", None) is not None:
             from .joint_session import remember
 
@@ -255,10 +266,19 @@ def observe(model, flow, c, day, out, now):
 
             flow, context = update(c, flow, context, out, now)
         f = replace(
-            flow, context=context, heard=now, said=now, sends=0, prior=flow.state, reviewed=(), plan=()
+            flow, context=context, heard=now, said=now, sends=0, prior=flow.state, reviewed=(), plan=(),
+            last_send=(), send_refs=(),
         )
         return step(model, f, now, writing=True)
     if out.get("text") and out.get("voluntary"):
+        if getattr(c.system, "inquiry", None):
+            line = out["text"]
+            valid = out.get("ended") and not out.get("corrected") and len(line) <= 384
+            flow = replace(
+                flow,
+                last_send=tuple(map(ord, line)) if valid else (),
+                send_refs=tuple(n for n in out.get("sources", ()) if type(n) is int and 0 < n <= c.turn),
+            )
         return step(model, replace(flow, said=now, sends=flow.sends + 1, plan=()), now, feedback=True)
     return flow
 

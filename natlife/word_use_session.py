@@ -25,6 +25,7 @@ class Proposal:
     sources: tuple
     details: dict
     binding: object = None
+    witness: object = None
 
     def report(self):
         return self.details
@@ -36,6 +37,8 @@ def meaning(out):
     op = out.get("operation") or {}
     intent = op.get("intent")
     if s == "word_use":
+        if intent == "inquiry" and op.get("angle") == "said_host" and not op.get("voluntary_source"):
+            return "last_answer"
         return {
             "my_name": "assigned",
             "ask_my_name": "label",
@@ -191,9 +194,32 @@ def voice_origin(c, day, now):
 
 
 def propose(c, text, day, variant, now=None):
-    if c.delayed or c.suspended or c.simulation is not None or c.floor_action not in ("pass", "single"):
+    if c.delayed or c.simulation is not None:
         return
     at = monotonic() if now is None else now
+    if (getattr(c.system, "appraisal", None) and not c.suspended
+            and c.floor_action in ("pass", "single")):
+        from .reception_appraisal_session import propose as assess
+
+        evaluation = assess(c, text, day, variant, at)
+        if evaluation:
+            return evaluation
+    if getattr(c.system, "reception", None) and c.floor_action in ("pass", "single", "quiet", "listen"):
+        from .reception_session import propose as receive
+
+        holding = c.floor_action == "quiet"
+        if holding or not c.suspended:
+            reply = receive(c, text, day, variant, at, holding=holding)
+            if reply:
+                return reply
+    if c.suspended or c.floor_action not in ("pass", "single"):
+        return
+    if getattr(c.system, "sharing", None) is not None:
+        from .word_sharing_session import propose as share
+
+        response = share(c, text, day, variant, at)
+        if response:
+            return response
     if getattr(c.system, "adjustment", None) is not None:
         from .word_adjustment_session import propose as feedback
 
@@ -271,6 +297,26 @@ def propose(c, text, day, variant, now=None):
 
 
 def describe(op, checks):
+    if op["intent"] == "inquiry":
+        from .word_inquiry_session import describe as question
+
+        return question(op, checks)
+    if op["intent"] == "appraisal":
+        from .reception_appraisal_session import describe as evaluation
+
+        return evaluation(op, checks)
+    if op["intent"] == "sharing":
+        from .word_sharing_session import describe as explain
+
+        return explain(op, checks)
+    if op["intent"] == "support":
+        from .reception_binding import describe as support
+
+        return support(op, checks)
+    if op["intent"] == "receipt":
+        from .reception_session import describe as receive
+
+        return receive(op, checks)
     if op["intent"] == "adjustment":
         from .word_adjustment_session import describe as feedback
 
