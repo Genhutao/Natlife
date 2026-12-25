@@ -1,0 +1,433 @@
+{
+  "protocol": "Fixed development only. One greedy AST per question per branch. Same weights with and without shape conditioning. No pooling. Finite tests do not establish algorithmic novelty.",
+  "seal": "a3c7847bfb0a69c08a77f1d833b9e54cca9f2ba7fbc59cfd03fd9e99a3c71d54",
+  "manifest": {
+    "tag": "a",
+    "weights": "0d7d5a73537da7aa14387daed24d07b19648f86797035c7dbb40e12b3077b2e8",
+    "training_report": "242164d6cfaeb454bd88afa297d7322e121e8715c35f8e53f4260d1fb0124dfd",
+    "training": {
+      "historical_split": "5465bb158c91478a90260f44aefc9f3a3283ab5744a838f005ca85db2aa6bce2",
+      "original_manifest": "a6bdef8c7cf2cc8db763397632385f4d8baff023bbcdf85d8c85c9aac58b8990",
+      "historical_training": "95416e1fcea2ca1204c05e505c0927440907451880a1942fd6c1956442d05f61",
+      "pilot": "019c54f90aad2225714bcb0a5d93b7e9c3261a39758d8a38e1111e3b3fd7b8a2",
+      "ordered_training": "290c44ceda10850e7a73105796d518b99fe76127ec6f4f177856b3a228403021",
+      "rows": 23130,
+      "programs": 2886,
+      "training": "c6e80b86f617fc112b91b0b744ce3177440f56e3bd233adf5faab65e18b4728c",
+      "sources": {
+        "program_actions.py": "badc85f686fb04b2f92461d9be4c9f38cbae96abb654bd42bb6616c8f2934d8e",
+        "program_actions_run.py": "ed11160cda469b81a20ebe17847df47a47f4592e2702c9dbbbe645787f1d3a23",
+        "typed_actions_course.py": "4e64c0b20c2cb55225305b064b8266c1130689a0fbf2f2f226b035b011f4170e",
+        "order_concepts.py": "0670d7fd8eb32014d70eb20753723665836dafe500aa007e656241af6ea2a47d",
+        "order_reader.py": "9b2c5c4d7b682c0c859b63160e0479a89c2b006c853d66b5d8f6095dcd5c6069",
+        "order_program.py": "a3dd97f841ff3fe5aeef2d940b1b6cc9a2f2b9b2400fa0a47a690ae47418ce09",
+        "order_course.py": "5c8d18c679e53edcdb54ebcc20210f632cc74f320ee11f12522503fff99f09ba",
+        "typed_actions_model.py": "7a49f6496a87394b643fe76d3724597a8417946025cc5aa40c31bef28e6ee0b9",
+        "program_binder.py": "adccdc076a36cd8772c7eef253b6c35453a41b5c758696fcade7b2794833baa9",
+        "program_binder_fit.py": "0d2c992d79a5dbcc365d05a66cfbbf1a104748f3d6b328c00576deebd6aa6218"
+      }
+    },
+    "variants": [
+      "shape",
+      "shape_disabled"
+    ],
+    "development": "eb04a6ff0067160185646f5e49ea2dfd15bafb02c1ee7ac5c0347c01c259189d",
+    "rewrite_seed": 669169,
+    "source": {
+      "program_binder_run.py": "000bf70442cbda4bf6e250529a9f2a3427c3017bfb29340f5780937e2ff2a08c",
+      "program_binder.py": "adccdc076a36cd8772c7eef253b6c35453a41b5c758696fcade7b2794833baa9",
+      "program_binder_fit.py": "0d2c992d79a5dbcc365d05a66cfbbf1a104748f3d6b328c00576deebd6aa6218",
+      "program_actions.py": "badc85f686fb04b2f92461d9be4c9f38cbae96abb654bd42bb6616c8f2934d8e",
+      "program_actions_run.py": "ed11160cda469b81a20ebe17847df47a47f4592e2702c9dbbbe645787f1d3a23",
+      "typed_actions_course.py": "4e64c0b20c2cb55225305b064b8266c1130689a0fbf2f2f226b035b011f4170e",
+      "program_recall.py": "b4d166840bfd2db5966e93ec48531b47f56632f04a9b93afd51fe9c5b7e6a73c",
+      "order_verify.py": "0737152f06b2a69926f53a791f7c5e1140b01f9a5eabf072fe2ae15c858ef27b",
+      "order_course.py": "5c8d18c679e53edcdb54ebcc20210f632cc74f320ee11f12522503fff99f09ba",
+      "order_program.py": "a3dd97f841ff3fe5aeef2d940b1b6cc9a2f2b9b2400fa0a47a690ae47418ce09",
+      "construct_eval.py": "087214b1a1363a45d8c79deabf2577953063a6ec8d7a6439acdcdc5415139b51",
+      "construct_flow.py": "0ccc2a0329d9129cad58efa71c20e1a33c3910e71a2591c13cffef882b122e56",
+      "induction_audit.py": "de32b8b442843ad6871097d4a52e16da24b7a2573ea035e5dad74220711e6ed4",
+      "compositional_trajectory_transfer.py": "906fe0fceb39f421480f1b8d953ceecd34c6c33a60621e2e78795aac90efb244",
+      "wasm_judge.py": "ac77662425622248edf19c78a14b4491aab7bddf50a93a1fbfe6c3bcf65afcef",
+      "program_provenance.py": "b7240c9a91fe2b77335bb77d9c08b6321ded416f01d1fc436469faf959a3ff65",
+      "graph_lessons.py": "35eace88a7db4017612ca1961b6770cf1f102db761f20d723c40e7f32214392b",
+      "structured_lessons.py": "c6ed9245d976e49626f2b5d2df9ee1a18452e1d6f81590730e62f64af703a4c1",
+      "sequence_curriculum.py": "f70abd9627d8ae7a7c86531bc132b211dba169b40b34b4ffd3604c6179ded645",
+      "compositional_stage_course.py": "f8a070399e4bc03954ccc25bfc4e85c3bbdcd24f234a14dddce0dc8bad41c386",
+      "compositional_trajectory_windows.py": "23eafa821f4eb2e09569f34cf9de3a57a960201646e6a0446894dfc7ab1ad226",
+      "program_shape_run.py": "c18b8355c485385913ea1c19dbc3a63fc47d99b6a57e439611b0e495c16e994a"
+    }
+  },
+  "vectors": "de58ae2acbbb49f3fbdf136b608f701d8514d02947cc011f83d16a5aaef0dd59",
+  "judgments": {
+    "program_binder_shape_a_part000.json": "ee50c5cd4d11a38efd2ee75013ba205cd66d01c35f77063f47081033c19a79c2",
+    "program_binder_shape_a_part001.json": "4626d39bfffa10fb3568f6136e6524f79e380c2f034a5936630e7c16e444fa51",
+    "program_binder_shape_a_part002.json": "3218a31c5742e2b41ecae576085f1e7ea5d4c1dbd186251a046a136994815ded",
+    "program_binder_shape_a_part003.json": "51efe8c8303b4fd37ef3a818fee4d95468b7940b9cd3b76720804a4c718f0689",
+    "program_binder_shape_a_part004.json": "d06f56cafbd907a5f750954b735a0d1d7dad72ea981ccae4e0e304ea53e2df8d",
+    "program_binder_shape_a_part005.json": "3eb276eb5a60401dd72cff24c30d98d74cf8e5e9152129406f2dbb7d44711861",
+    "program_binder_shape_a_part006.json": "edd82f6080e1e1c3e01c722a828311a8b025ec57eb1f56f42455d6dcef12568f",
+    "program_binder_shape_a_part007.json": "5656fdfc7cf4b0e3aa62db84e12116a86e5645c7a06a666dc8a1e8418d54cc8c",
+    "program_binder_shape_a_part008.json": "7b40787e2ac7988092730d325307deb130db60c909b659cf705bb2da629d7e8b",
+    "program_binder_shape_a_part009.json": "a06eaddfb06cbd7addaf6e69bd656cc2034ebce74c196d7ad148d9295433b135",
+    "program_binder_shape_a_part010.json": "54550fd0f611815edb4c1c8d34197eadf30c279eb62cbae071f30b4ac502dd3a",
+    "program_binder_shape_a_part011.json": "ee1e12d7c24177cb23d21f9979e7c3a403f959fe829afe898180a72344e7248b",
+    "program_binder_shape_a_part012.json": "c43794073eb6adcc97cf0d4cb97edcec52ca3e9fa58a311a66d009f9e24d2241",
+    "program_binder_shape_a_part013.json": "44afaa1fdc34b6fea7ff3372f97d65e446b3fcf9bdb2d6b3e9b878398678a0a4",
+    "program_binder_shape_a_part014.json": "69779be0816f5c6924b2f476ed9e32a023f2a3c723e01a9e9f331d80d116607a",
+    "program_binder_shape_a_part015.json": "cce6b126776e923f5e5d6b89322606608a5892eec7fbd250dee5893e9ecffb63",
+    "program_binder_shape_a_part016.json": "674b99d2190931a148443d236f9f20f3d9060fea497295652025f69a818f2b23"
+  },
+  "pyodide": "0.27.7",
+  "attempts": 1,
+  "complexity_checked": false,
+  "distinct_judgments": 467,
+  "models": {
+    "shape": {
+      "groups": {
+        "excluded_families": {
+          "questions": 8,
+          "cases": 232,
+          "passed_cases": 0,
+          "passed": 0,
+          "novel_candidate": 0,
+          "reference_family_overlap": 0,
+          "predicted_overlap": 0,
+          "matched_reference": 0,
+          "static": 8,
+          "ended": 8,
+          "statuses": {
+            "runtime": 7,
+            "wrong": 1
+          }
+        },
+        "pilot_reworded": {
+          "questions": 16,
+          "cases": 440,
+          "passed_cases": 389,
+          "passed": 12,
+          "novel_candidate": 11,
+          "reference_family_overlap": 1,
+          "predicted_overlap": 4,
+          "matched_reference": 12,
+          "static": 16,
+          "ended": 16,
+          "statuses": {
+            "small_cases_passed": 12,
+            "wrong": 4
+          }
+        },
+        "pilot_original": {
+          "questions": 16,
+          "cases": 440,
+          "passed_cases": 389,
+          "passed": 12,
+          "novel_candidate": 11,
+          "reference_family_overlap": 1,
+          "predicted_overlap": 4,
+          "matched_reference": 12,
+          "static": 16,
+          "ended": 16,
+          "statuses": {
+            "small_cases_passed": 12,
+            "wrong": 4
+          }
+        },
+        "excluded_extra": {
+          "questions": 16,
+          "cases": 464,
+          "passed_cases": 6,
+          "passed": 0,
+          "novel_candidate": 0,
+          "reference_family_overlap": 0,
+          "predicted_overlap": 2,
+          "matched_reference": 0,
+          "static": 16,
+          "ended": 16,
+          "statuses": {
+            "runtime": 12,
+            "wrong": 4
+          }
+        },
+        "order_original": {
+          "questions": 179,
+          "cases": 4296,
+          "passed_cases": 4219,
+          "passed": 173,
+          "novel_candidate": 173,
+          "reference_family_overlap": 0,
+          "predicted_overlap": 3,
+          "matched_reference": 172,
+          "static": 178,
+          "ended": 178,
+          "statuses": {
+            "small_cases_passed": 173,
+            "wrong": 5,
+            "missing": 1
+          }
+        },
+        "order_rephrased": {
+          "questions": 179,
+          "cases": 4296,
+          "passed_cases": 4176,
+          "passed": 173,
+          "novel_candidate": 173,
+          "reference_family_overlap": 0,
+          "predicted_overlap": 4,
+          "matched_reference": 172,
+          "static": 178,
+          "ended": 178,
+          "statuses": {
+            "small_cases_passed": 173,
+            "wrong": 5,
+            "missing": 1
+          }
+        },
+        "historical_pilot": {
+          "questions": 24,
+          "cases": 672,
+          "passed_cases": 389,
+          "passed": 12,
+          "novel_candidate": 11,
+          "reference_family_overlap": 1,
+          "predicted_overlap": 4,
+          "matched_reference": 12,
+          "static": 24,
+          "ended": 24,
+          "statuses": {
+            "runtime": 7,
+            "wrong": 5,
+            "small_cases_passed": 12
+          }
+        },
+        "all_excluded_families": {
+          "questions": 24,
+          "cases": 696,
+          "passed_cases": 6,
+          "passed": 0,
+          "novel_candidate": 0,
+          "reference_family_overlap": 0,
+          "predicted_overlap": 2,
+          "matched_reference": 0,
+          "static": 24,
+          "ended": 24,
+          "statuses": {
+            "runtime": 19,
+            "wrong": 5
+          }
+        }
+      },
+      "pairs": {
+        "historical": {
+          "count": 16,
+          "both": 12,
+          "original_only": 0,
+          "rewrite_only": 0,
+          "consistent_code": 16,
+          "both_novel": 11
+        },
+        "ordered": {
+          "count": 179,
+          "both": 170,
+          "original_only": 3,
+          "rewrite_only": 3,
+          "consistent_code": 171,
+          "both_novel": 170
+        }
+      }
+    },
+    "shape_disabled": {
+      "groups": {
+        "excluded_families": {
+          "questions": 8,
+          "cases": 232,
+          "passed_cases": 0,
+          "passed": 0,
+          "novel_candidate": 0,
+          "reference_family_overlap": 0,
+          "predicted_overlap": 2,
+          "matched_reference": 0,
+          "static": 8,
+          "ended": 8,
+          "statuses": {
+            "wrong": 3,
+            "runtime": 5
+          }
+        },
+        "pilot_reworded": {
+          "questions": 16,
+          "cases": 440,
+          "passed_cases": 287,
+          "passed": 7,
+          "novel_candidate": 6,
+          "reference_family_overlap": 1,
+          "predicted_overlap": 7,
+          "matched_reference": 7,
+          "static": 16,
+          "ended": 16,
+          "statuses": {
+            "wrong": 9,
+            "small_cases_passed": 7
+          }
+        },
+        "pilot_original": {
+          "questions": 16,
+          "cases": 440,
+          "passed_cases": 372,
+          "passed": 10,
+          "novel_candidate": 9,
+          "reference_family_overlap": 1,
+          "predicted_overlap": 5,
+          "matched_reference": 10,
+          "static": 16,
+          "ended": 16,
+          "statuses": {
+            "small_cases_passed": 10,
+            "wrong": 6
+          }
+        },
+        "excluded_extra": {
+          "questions": 16,
+          "cases": 464,
+          "passed_cases": 7,
+          "passed": 0,
+          "novel_candidate": 0,
+          "reference_family_overlap": 0,
+          "predicted_overlap": 4,
+          "matched_reference": 0,
+          "static": 16,
+          "ended": 16,
+          "statuses": {
+            "runtime": 14,
+            "wrong": 2
+          }
+        },
+        "order_original": {
+          "questions": 179,
+          "cases": 4296,
+          "passed_cases": 4075,
+          "passed": 165,
+          "novel_candidate": 165,
+          "reference_family_overlap": 0,
+          "predicted_overlap": 3,
+          "matched_reference": 163,
+          "static": 177,
+          "ended": 177,
+          "statuses": {
+            "small_cases_passed": 165,
+            "wrong": 11,
+            "missing": 2,
+            "runtime": 1
+          }
+        },
+        "order_rephrased": {
+          "questions": 179,
+          "cases": 4296,
+          "passed_cases": 4083,
+          "passed": 167,
+          "novel_candidate": 167,
+          "reference_family_overlap": 0,
+          "predicted_overlap": 3,
+          "matched_reference": 166,
+          "static": 178,
+          "ended": 178,
+          "statuses": {
+            "small_cases_passed": 167,
+            "wrong": 10,
+            "missing": 1,
+            "runtime": 1
+          }
+        },
+        "historical_pilot": {
+          "questions": 24,
+          "cases": 672,
+          "passed_cases": 287,
+          "passed": 7,
+          "novel_candidate": 6,
+          "reference_family_overlap": 1,
+          "predicted_overlap": 9,
+          "matched_reference": 7,
+          "static": 24,
+          "ended": 24,
+          "statuses": {
+            "wrong": 12,
+            "runtime": 5,
+            "small_cases_passed": 7
+          }
+        },
+        "all_excluded_families": {
+          "questions": 24,
+          "cases": 696,
+          "passed_cases": 7,
+          "passed": 0,
+          "novel_candidate": 0,
+          "reference_family_overlap": 0,
+          "predicted_overlap": 6,
+          "matched_reference": 0,
+          "static": 24,
+          "ended": 24,
+          "statuses": {
+            "wrong": 5,
+            "runtime": 19
+          }
+        }
+      },
+      "pairs": {
+        "historical": {
+          "count": 16,
+          "both": 6,
+          "original_only": 4,
+          "rewrite_only": 1,
+          "consistent_code": 10,
+          "both_novel": 5
+        },
+        "ordered": {
+          "count": 179,
+          "both": 163,
+          "original_only": 2,
+          "rewrite_only": 4,
+          "consistent_code": 170,
+          "both_novel": 163
+        }
+      }
+    }
+  },
+  "shape_effect": {
+    "excluded_families": {
+      "total": 8,
+      "changed": 7,
+      "gained": 0,
+      "lost": 0
+    },
+    "pilot_reworded": {
+      "total": 16,
+      "changed": 8,
+      "gained": 6,
+      "lost": 1
+    },
+    "pilot_original": {
+      "total": 16,
+      "changed": 2,
+      "gained": 2,
+      "lost": 0
+    },
+    "excluded_extra": {
+      "total": 16,
+      "changed": 14,
+      "gained": 0,
+      "lost": 0
+    },
+    "order_original": {
+      "total": 179,
+      "changed": 12,
+      "gained": 9,
+      "lost": 1
+    },
+    "order_rephrased": {
+      "total": 179,
+      "changed": 10,
+      "gained": 7,
+      "lost": 1
+    }
+  }
+}
