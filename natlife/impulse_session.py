@@ -56,6 +56,8 @@ class Flow:
     # Single volatile L1 slot for a delivered follow-up. Never passed to a prompt or profile.
     last_send: tuple = ()
     send_refs: tuple = ()
+    links: tuple = ()
+    delivered_tone: str = "none"
 
     @classmethod
     def start(cls, now):
@@ -252,6 +254,10 @@ def observe(model, flow, c, day, out, now):
         flow = replace(flow, spoken=(*flow.spoken, reader.trace(out["text"]))[-4:])
     if not out.get("tick"):
         context = read(c, day, out)
+        if getattr(c.system, "turn_link", None) is not None:
+            from .turn_link_session import observe as listen
+
+            flow = replace(flow, links=listen(flow.links, c, day, out, now), delivered_tone="none")
         if getattr(c.system, "role_follow", None):
             from .role_follow_session import observe as scene
 
@@ -280,6 +286,10 @@ def observe(model, flow, c, day, out, now):
             from .role_follow_session import delivered
 
             flow = replace(flow, cast=delivered(flow.cast, out))
+        if getattr(c.system, "turn_link", None) is not None:
+            from .turn_link_session import sent
+
+            flow = replace(flow, delivered_tone=sent(out, c.active_role))
         if getattr(c.system, "inquiry", None):
             line = out["text"]
             valid = out.get("ended") and not out.get("corrected") and len(line) <= 384

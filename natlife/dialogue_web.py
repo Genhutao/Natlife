@@ -166,9 +166,12 @@ def create_app(
     reception=False,
     sharing=False,
     role_follow=False,
+    turn_link=None,
 ):
     if reception and not (adjustment and (affective or "").startswith("n1_affective_temporal")):
         raise ValueError("reception requires adjustment and temporal affect")
+    if turn_link and not (sharing and autonomy):
+        raise ValueError('turn linkage needs speech delivery and focus')
     if role_follow and not (sharing and autonomy):
         raise ValueError("role follow requires sharing and autonomy")
     if sharing and not (word_use and growth):
@@ -488,6 +491,10 @@ def create_app(
                         from .word_focus import Speech as WordVoice
 
                         app.state.network.word_use = Words.load(components["word_use"])
+                        if turn_link:
+                            from .turn_link import Listener
+
+                            app.state.network.turn_link = Listener.load(components["turn_link"])
                         if role_follow:
                             from .role_follow import Follow
 
@@ -697,6 +704,8 @@ def create_app(
         if sharing:
             components["inquiry"] = "n1_word_inquiry_transfer"
             components["addresses"] = "n1_word_inquiry_addresses"
+            if turn_link:
+                components["turn_link"] = turn_link
             if role_follow:
                 components["role_follow"] = "n1_role_follow"
             components["sharing"] = "n1_word_sharing_commit"
@@ -1392,6 +1401,7 @@ if __name__ == "__main__":
     parser.add_argument("--adjustment", action="store_true")
     parser.add_argument("--reception", action="store_true")
     parser.add_argument("--sharing", action="store_true")
+    parser.add_argument("--turn-link", choices=("n1_turn_link_final",))
     parser.add_argument("--role-follow", action="store_true")
     parser.add_argument("--outcomes")
     parser.add_argument("--frames")
@@ -1485,6 +1495,7 @@ if __name__ == "__main__":
             reception=args.reception,
             sharing=args.sharing,
             role_follow=args.role_follow,
+            turn_link=args.turn_link,
             resumption=args.resumption,
             quantities=args.quantities,
             motives=args.motives,

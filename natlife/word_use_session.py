@@ -297,6 +297,10 @@ def propose(c, text, day, variant, now=None):
 
 
 def describe(op, checks):
+    if op["intent"] == "link":
+        from .turn_link_session import describe as link
+
+        return link(op, checks)
     if op["intent"] == "inquiry":
         from .word_inquiry_session import describe as question
 

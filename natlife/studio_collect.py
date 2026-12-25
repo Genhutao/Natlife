@@ -323,7 +323,19 @@ def query(auth, t, quiet=True):
         answer = record["message"]["content"]
         if not isinstance(answer, str) or key in answer:
             return "invalid", usage, None
-        if t.version in ("clue1", "clue_test1"):
+        if t.version == "judge_cross2":
+            from .studio_forks import consistent
+
+            result = consistent(t, answer)
+        elif t.version == "fork2":
+            from .studio_forks import shared
+
+            result = shared(t, answer)
+        elif t.version in ("fork1", "judge_fork1"):
+            from .studio_forks import extract, validate
+
+            result = (extract if t.version == "fork1" else validate)(t, answer)
+        elif t.version in ("clue1", "clue_test1"):
             from .cue_distill import check, extract
 
             result = (extract if t.version == "clue1" else check)(t, answer)
@@ -411,8 +423,16 @@ def run(args):
             if stop.wait(min(45, (4 if code == "http_429" else 1) * 2**retry + random.random())):
                 return
 
-    if args.judge or getattr(args, "verify", False) or getattr(args, "clue_test", False):
-        if getattr(args, "clue_test", False):
+    if (
+        args.judge or getattr(args, "verify", False)
+        or getattr(args, "clue_test", False) or getattr(args, "fork_test", False)
+        or getattr(args, "fork_cross", False)
+    ):
+        if getattr(args, "fork_cross", False):
+            from .studio_forks import crosses as tasks
+        elif getattr(args, "fork_test", False):
+            from .studio_forks import tasks
+        elif getattr(args, "clue_test", False):
             from .cue_distill import audits as tasks
         elif args.judge:
             from .studio_grade import tasks
@@ -426,6 +446,10 @@ def run(args):
 
         args.start = 0
         args.count = len(review)
+    elif getattr(args, "shared", False):
+        from .studio_forks import shared_task as task
+    elif getattr(args, "forks", False):
+        from .studio_forks import form_task as task
     elif getattr(args, "clues", False):
         from .cue_distill import form_task as task
     elif getattr(args, "pairs", False):
@@ -475,6 +499,10 @@ def main():
     group.add_argument("--verify", action="store_true")
     group.add_argument("--clues", action="store_true")
     group.add_argument("--clue-test", action="store_true")
+    group.add_argument("--forks", action="store_true")
+    group.add_argument("--shared", action="store_true")
+    group.add_argument("--fork-test", action="store_true")
+    group.add_argument("--fork-cross", action="store_true")
     ap.add_argument("--reason", action="store_true")
     args = ap.parse_args()
     if (

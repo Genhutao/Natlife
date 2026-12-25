@@ -187,7 +187,29 @@ def summarize(trace):
     return stats
 
 
-def train(tag, archive, threads, rank, interval, stop, seed):
+def train(
+    tag,
+    archive,
+    threads,
+    rank,
+    interval,
+    stop,
+    seed,
+    *,
+    parent_tag="studio192",
+    course=schedule,
+    extra_sources=(),
+    rates=None,
+):
+    """Use one trainer for both fixed-cohort and broader curriculum runs."""
+    if not parent_tag.isalnum():
+        raise ValueError("parent")
+    rates = RATES if rates is None else rates
+
+    def version():
+        extra = {"natlife/" + p: digest(ROOT / p) for p in extra_sources}
+        return dict(hashes(), **extra)
+
     from fusion.frozen import FrozenAdhara
 
     if not tag.isalnum() or min(threads, interval) < 1 or rank < 192 or stop < 0:
@@ -198,15 +220,15 @@ def train(tag, archive, threads, rank, interval, stop, seed):
     if dst.exists() or report.exists():
         raise FileExistsError(tag)
     torch.manual_seed(seed)
-    parent = STORE / "studio192.pt"
-    old = json.loads((ROOT / "results" / "train_studio192.json").read_text("utf8"))
+    parent = STORE / (parent_tag + ".pt")
+    old = json.loads((ROOT / "results" / ("train_" + parent_tag + ".json")).read_text("utf8"))
     if digest(parent) != old["sha256"]:
         raise ValueError("parent changed")
     from neural.tokenizer import PAD_ID
 
     from .model import load_bytebpe_tokenizer
 
-    sequence, summary = schedule(load_bytebpe_tokenizer(), archive, seed)
+    sequence, summary = course(load_bytebpe_tokenizer(), archive, seed)
     print("schedule", summary, flush=True)
     fw = FrozenAdhara(threads=threads).load()
     if fw.digest_before != old["base"]:
@@ -224,7 +246,7 @@ def train(tag, archive, threads, rank, interval, stop, seed):
     model.eval()
     before = audit_base(fw)
     groups = groups_for(model)
-    opt = torch.optim.AdamW([dict(params=g, lr=RATES[k]) for k, g in groups.items()], foreach=False)
+    opt = torch.optim.AdamW([dict(params=g, lr=rates[k]) for k, g in groups.items()], foreach=False)
     spec = dict(
         tag=tag,
         rank=rank,
@@ -235,11 +257,11 @@ def train(tag, archive, threads, rank, interval, stop, seed):
         parent_sha256=old["sha256"],
         trainable=sum(p.numel() for p in params),
         modules=len(params) // 2,
-        rates=RATES,
+        rates=rates,
         seed=seed,
         torch=str(torch.__version__),
         curriculum=summary,
-        code=hashes(),
+        code=version(),
     )
     trace, elapsed = recover(state, spec, params, opt, sequence)
     cursor = len(trace)
@@ -267,7 +289,7 @@ def train(tag, archive, threads, rank, interval, stop, seed):
             print("checkpoint", pos, audit_base(fw) == before, flush=True)
             return
     after = audit_base(fw)
-    if before != after or hashes() != spec["code"] or digest(parent) != old["sha256"]:
+    if before != after or version() != spec["code"] or digest(parent) != old["sha256"]:
         raise ValueError("behavior or frozen state changed during optimization")
     stats = dict(
         spec,

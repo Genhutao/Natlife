@@ -324,9 +324,17 @@ class InitiatedConversation(Conversation):
         style = "participants"
         tasks = getattr(self.system, "tasks", None)
         social = None
+        if (getattr(self.system, "turn_link", None) is not None and copy is None and not tape.mode
+                and not ablate and self.simulation is None and not self.delayed and not self.suspended
+                and self.floor_action in ("pass", "single")):
+            from .turn_link_session import propose as link_reply
+
+            linked = link_reply(self, text, now, phrasing, time.monotonic())
+            if linked is not None:
+                reading, style = linked, "word_use"
         # Address lookup competes with starting an echo, never with a running
         # tape, an explicit span, a pending task or a suspended conversation.
-        if (getattr(self.system, "inquiry", None) and not tape.mode and not ablate
+        if (reading is None and getattr(self.system, "inquiry", None) and not tape.mode and not ablate
                 and self.simulation is None and not self.delayed and not self.suspended
                 and self.floor_action in ("pass", "single", "quiet")
                 and (copy is None or copy.kind in ("continuous", "once", "last_user", "last_reply"))):
