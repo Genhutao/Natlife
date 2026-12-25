@@ -1,6 +1,6 @@
 # Galaxy 记忆—维护层—精神面貌全面计划
 
-> 文档：`MEMORY_MAINTENANCE_PLAN.md` ｜ 版本：v1 计划稿（2026-12-25）｜ 状态：**计划，不含代码实现**
+> 文档：`MEMORY_MAINTENANCE_PLAN.md` ｜ 版本：v1.1 计划稿（2026-12-25）｜ 状态：**计划，不含代码实现** ｜ 含与既有架构评估对照：重合点 O1–O10 / 矛盾与修改点 C1–C15 / 兼容位置矩阵 / 被改写旧表述（§2.3–2.8）
 > 关联现状：[PROGRAM_DETAIL_REGRESSION.md](PROGRAM_DETAIL_REGRESSION.md)、[LAYERED_MIND.md](LAYERED_MIND.md)、[INTERNAL_ARCHITECTURE.md](INTERNAL_ARCHITECTURE.md)、[GALAXY_PLUGIN_ACCEPTANCE.md](../../GALAXY_PLUGIN_ACCEPTANCE.md)、[GALAXY_PLUGIN_CAPABILITY_AUDIT.md](../../GALAXY_PLUGIN_CAPABILITY_AUDIT.md)
 > 写法约定：每个设计小点末尾都有**小点自检**，固定回答四问——① 能否完全满足需求？② 是否需要多路径优化？③ 当前制作是否合适？④ 是否需要额外功能/算法辅助？所有“默认参数”均为可配置初始值，实施时以回归与实测调参。
 
@@ -142,7 +142,7 @@ Day 2 晚     Day 2 的 L2/L3 重新产生；KB/L4 不再引用 Day 1 的 L3（�
 | 模块 | 现状 | 与本计划的关系 |
 |---|---|---|
 | `memory.cpp` / `memory` 表 | 单表 kind(episode/claim/preference/consolidation)、gist/detail/cues_json/source/epistemic/thread/roleplay；remember 自动抽 cue；search=线索子串+字符 bigram+线程/kind 加成，扫最近 500 条；forget/correct；手动 consolidate | **复用为 KB 基础/兼容**；补知识卡/线索图/向量/混合检索；知识卡独立结构化 |
-| `l4_gate.cpp` | 每线程门控：openness/persistence/intensity/stage(L3-recovery/L4-*/circuit low|high)/gate_size/influence；l4_cue_heat/l4_bindings；tacit（最多 3 联想）；低/高功耗回路 | **改名为空间激活门控**；阶段标签去 L3/L4；保留 heuristics 并扩展混合检索/精神耦合；修 bound_ids/bound_total 等旧债 |
+| `l4_gate.cpp` | 每线程门控：openness/persistence/intensity/stage(L3-recovery/L4-*/circuit low/high)/gate_size/influence；l4_cue_heat/l4_bindings；tacit（最多 3 联想）；低/高功耗回路 | **改名为空间激活门控**；阶段标签去 L3/L4；保留 heuristics 并扩展混合检索/精神耦合；修 bound_ids/bound_total 等旧债 |
 | `maintenance.cpp` | 分层模式：关键词 planner 28 工具 + 连续性 + 待机（同步一次计算）+ 角色扮演快照 + 环境构建；无子 agent、无 manager/board、无小时调度 | **降为执行层工具/Executor**；新增多 agent 运行时/Manager/board；旧函数保留兼容 |
 | `persona.cpp` / `persona` | 9 组人格；core.identity/values/boundaries 等 core 变更需 `X-Galaxy-Admin` 面板确认；history/rollback；关系/可塑性 | **core 自动改写新通道**（严格审批）；手动/admin 通道保留；L4 core_self 与 persona 同步 |
 | `envtime.cpp` / `env_kv` | 世界时钟按行动/待机推进；跨日 daylog_history；天气缓存；sleep/daylog/rng/standby 共表 | 时间推进/待机/跨日是日切与小时审查的触发源；`env_kv` 可保留但新增 mind/l4/agent 独立表 |
@@ -176,6 +176,95 @@ Day 2 晚     Day 2 的 L2/L3 重新产生；KB/L4 不再引用 Day 1 的 L3（�
 | 是否需要多路径优化？ | 复用旧 memory/L4/worker 减少重写；新知识卡/KB 独立表避免旧单表膨胀；两套共存由 flag 控制。 |
 | 当前制作是否合适？ | 先列现状/差距再设计；不先删旧实现；所有新能力 additive。 |
 | 是否需要额外功能/算法辅助？ | 需要：旧 memory → KB 卡的迁移/回填；旧 l4_gate 成本低但需修复 `bound_ids` 等已知 bug（否则联想配额不可信）。 |
+
+---
+
+### 2.3 既有架构评估/计划基线（本计划对照对象）
+
+| 既有文档 | 关键结论/约定 | 与本计划的关系 |
+|---|---|---|
+| [UNIFIED_PERSON_ARCHITECTURE_PLAN.md](../../UNIFIED_PERSON_ARCHITECTURE_PLAN.md)（v1.3+增量） | PersonHub 唯一协调者/单写者/事件日志为真相/投影可重建；事件线索 thread/cues 是贯穿脊柱，“不新建平行线索库”；ActionLedger/SelfActionState；L4 记忆入口=低/高功耗过思考回路+L3 恢复/L4 绑定；MemoryHub/kbmem/本地 Worker 一等能力；PromptCompiler；不训练主模型权重；不做激素/生理仿真；不做通用内容安全/拒答/权限门控 | 主干复用；**新计划是对它的增量修订**：时间/空间两轴、L4 灵魂核心、KB 线索+向量、多 agent/经验、精神仿真；需显式处理“L4 命名/唯一事实源/平行线索库/核心审批/内容边界”等冲突（§2.4–2.8） |
+| [GALAXY_PLUGIN_CAPABILITY_AUDIT.md](../../GALAXY_PLUGIN_CAPABILITY_AUDIT.md)（含第 20 行第三轮） | 记忆是线索/字符 n-gram + L4 绑定，**非向量语义**；`auto_consolidate`/KB 为预留未接线；L4 门控/绑定；维护层是**关键词规则 planner（非多智能体）**；core 变更需 `X-Galaxy-Admin` 人工手势；世界是紧凑符号场景、无酒/无精神状态系统；L4 `bound_ids` 等已知债 | 能力审计的缺口正是本计划 P0–P4 的目标；实现后需更新审计行 3/4/12/13/15/18/19/20 与 §4 边界；**实现前仍保持原结论**（不提前宣称已有） |
+| [PROGRAM_DETAIL_REGRESSION.md](PROGRAM_DETAIL_REGRESSION.md) | 第三轮修复 24 项；未修债：`phone_reply` 幂等/非原子、ingress 去重、AI 视图对 self_core/world_model/phone effects/outbox 暴露、`move` 不维护 inventory、roleplay `WorldStore` 校验短路、L4 `bound_ids` 恒空/GET `bound_total` 只计 top20、timeline `has_more`/无 `predicted`、`/api/chat` 忽略 `extra_system/external_history`、layered 入口不统一、无迁移框架、`Content-Type` substring 等 | 与本计划直接相关的旧账（L4 bound_ids/bound_total、AI 视图剩余暴露面、roleplay 校验短路、timeline、无迁移等）纳入 P0/P3/P4/P5 修复/测试；其余继续记录为技术债，不在本轮假装解决 |
+| [LAYERED_MIND.md](LAYERED_MIND.md) | 分层=意识层（无工具）/维护层（28 工具关键词 planner）/执行层（WorldStore+账本+Outbox+事件）；layered 默认关闭；角色扮演快照回滚；时间/天气/睡眠待机；维护层“关键词规则 planner，不是多智能体” | 保留意识/执行分层、28 工具、角色扮演、时间/天气/待机；**把“维护层”从单 planner 升级为多 agent 编排层，旧 planner/WorldStore 降为执行层**；旧 layered 行为/测试继续可用 |
+| [INTERNAL_ARCHITECTURE.md](INTERNAL_ARCHITECTURE.md) | 模块/锁/WAL/提示词/DSH；技术债：`hub_chat` 大、同线程无 turn 队列、无迁移框架等 | 新模块拆分（§5.24）与迁移框架（§4.6）；旧架构文档按阶段更新 |
+| [GALAXY_PLUGIN_ACCEPTANCE.md](../../GALAXY_PLUGIN_ACCEPTANCE.md) §4.10–4.12/§7/§8 | layered/时间天气待机/程序细节验收；基线 140 后端+27 DSH+14 selftest；旧安全表述“核心确认需人工手势/admin”；真实模型/Chromium/打包证据 | 旧基线为每阶段硬门；**core 策略变更**（运行期自动内部审批+零用户确认）与新增面板/真实模型/包需在 P3/P5 更新验收；旧“需 admin”拆分外部/手动与内部自动两层 |
+
+### 2.4 重合点（保留/复用，不重造）
+
+| # | 重合点（旧评估/既有实现） | 新计划如何复用 |
+|---|---|---|
+| O1 | **PersonHub 单中枢/单写者/单库/事务/幂等/Outbox/审计**；“禁止乱分片” | 新 MaintenanceRuntime、KB、时间层、精神、审批全部在 Hub 进程内/同一 SQLite/同一锁/同一事件账本；不新建外部服务或平行写入口；agents 经工具白名单写 |
+| O2 | **事件日志/线程/`cues`/`thread_links` 为事件线索脊柱**；“不新建平行线索库” | 运行期线索仍走 events/threads/cues/l4_cue_heat；`mm_cue_*` 仅作知识级别名/关系索引（投影/索引，证据挂 event/thread id，可重建/删除传播），不是第二个事件总线（见 §2.5-5、§2.7） |
+| O3 | **ActionLedger/SelfActionState**：主 AI 动作先执行、回复用已完成时态；世界动作同步 | 主 AI/执行层动作语义不变；新 agent 行为写自己的 `mm_agent_runs`/board/事件（带 actor），不冒充主 AI 的动作，不延迟主世界动作；memory/KB/mind/L4 更新异步后置，下一轮生效（见 §2.5-13） |
+| O4 | **提示词编译器/输出契约/预算/版本/解析/引用** | 新段（L4 灵魂核心、L2/L3、当日检索、KB、精神状态、工作集）全部经 PromptCompiler；保留 legacy/layered 输出契约与解析；预算/裁剪/哈希/版本沿用并扩展；旧段/字段保留兼容 |
+| O5 | **记忆来源/证据/epistemic/敏感拒绝/roleplay 与跨线程隔离/更正/遗忘/引用** | KB 卡、L4、agent 经验、精神沿用来源/证据/roleplay/敏感/删除传播；敏感拒绝扩展到经验/embedding/审计；用户事后纠正/遗忘自动传播 |
+| O6 | **L4 门控/低高功耗过思考回路/线索热度/绑定/tacit 默契交互** | 保留为**空间轴**（改名空间激活门控）；低/高功耗、tacit、绑定继续用并接入 KB/当日池/精神配额；高功耗可调任意旧知识；不承担时间 L4/core 权限 |
+| O7 | **意识层/维护层/执行层、世界时间/天气/睡眠待机/daylog/道具** | 主 AI 无工具、执行层 WorldStore/账本/Outbox、时间/天气/待机/daylog 全部复用；时间推进/跨日/待机作为日切/小时审查触发源；待机仍同步一次计算，不改为真实睡眠线程 |
+| O8 | **本地 Worker/Provider/回退/降级**（本地 LLM 一等能力） | KB 归纳、L4 Core、评审、Manager、精神审查复用本地/上游 provider 与启发式降级；LLM 不可用规则兜底（core 审批 fail-closed）；kbmem/bge 可作后续 embedding 适配器（不强行依赖） |
+| O9 | **安全基线**：CORS 同源、Host 白名单、API key、手机 AI 门控、数据边界、roleplay、admin 人工通道、autoStart 哈希、DSH 同源守卫 | 全部保留；新增 KB/agent/board/experience/mind/审批数据同样受手机门控/AI 视图/敏感/roleplay 约束；**外部/手动** core 仍 admin；运行期零确认只针对内部自动流程 |
+| O10 | **不做主模型训练/激素生理仿真/通用内容审核门禁/真实平台网络** | 不训练权重；精神状态是运行期仿真不是生理/激素；内容边界仅限存储知识卡/政治历史梗的敏感标签与中性化，不加通用拒答/审查门禁；无真实平台外发；L4 是符号记忆核心非真实意识宣称 |
+
+### 2.5 矛盾点、裁决与修改点
+
+| # | 矛盾/不一致点 | 旧评估/旧实现 | 新计划 | 裁决/修改点 | 兼容位置 |
+|---|---|---|---|---|---|
+| C1 | **L4 命名冲突**：旧 L4=记忆入口（L3 恢复/L4 绑定/低高功耗 stage）；新 L4=灵魂核心（时间层） | l4_gate 的 `L3-recovery/L4-opening/L4-open/L4-deep`、`l4_bindings`、prompt `L4` 段、`/api/l4-gate`、DSH `galaxy_l4_gate` | 时间层 L1–L4；旧门控=空间轴 | **修改**：旧门控显示/新字段改“空间激活门控/过思考回路（Activation Gate）”，阶段改 `surface/recall/deep` 并提供旧值映射；`l4_bindings`→本轮工作集/临时绑定；新 `【灵魂核心（L4）】` 只指时间 L4。旧标签在 API/文档/UI/DSH/测试中标 deprecated + 兼容别名；不改旧表/旧路由名 | `/api/l4-gate` 路由/旧字段/旧 stage 值保留；DSH 工具名保留、描述改；UI/回执旧“L4”标签改“空间门控/激活”，新增“灵魂核心 L4”；旧测试保留并新增映射测试 |
+| C2 | **Core 修改权限**：旧要求 `X-Galaxy-Admin` 人工确认/待确认提案；新要求运行期零用户确认+core 自动改写严格审批 | `persona.cpp` core→提案/人工确认；`test_architecture`/验收/审计“core 需 admin”；旧模型 `state_updates` core 等用户 | 运行期无用户确认；L4/Core Agent 提案→硬门槛+3 独立评审+Manager+观察期/回滚+审计→自动落库 | **策略修改（用户明确授权）**：运行期内部自动审批链；**外部直接 API/手动面板仍要 admin**；旧 pending 人工路径保留给手动治理；旧测试拆两层（外部/手动仍 admin；内部自动链自动落库）；文档/验收/审计更新 | `/api/persona/update\|confirm\|rollback` 旧 admin 行为保留；新增只读审批审计/手动回滚（admin）；新自动通道仅内部，不暴露公网/DSH 工具；flags `GALAXY_CORE_AUTO_APPROVAL` 可关回旧提案/manual；legacy 模式保持旧行为 |
+| C3 | **维护层定义**：旧维护层=单 planner 28 工具；新维护层=多 agent 编排层（Manager+子 agent+board+经验），executor 单独 | `maintenance.cpp` 单 planner；审计“非多智能体”；`/api/maintenance/*` 直接执行 | Manager + Context + KB + L4 + 评审 + Mind + Executor；旧 planner/WorldStore/待机为执行层工具 | **架构修改**：维护层升级为编排层，旧 planner 保留为 Executor（直调/旧 layered 仍可用）；新 agents 不重新造世界动作；`/api/maintenance/act\|tools\|time` 旧行为保留；新内部 runtime 不回调 HTTP；新管理/只读端点 additive | 旧 maintenance API/工具/28 工具计数保留（新增 drink 等后为 N 个，旧 28 不变）；旧 layered 测试继续；新 runtime/flags 可关；文档改“维护层=编排层+执行层” |
+| C4 | **唯一事实源/投影可重建**：旧“events 是真相、记忆/世界/索引是投影、不物理覆盖历史”；新 L2/L3 次日丢弃 + 新 mm 表 + 用户删除 | `events` append-only；记忆/世界投影；删除 tombstone；无迁移框架 | L2/L3 为**显式 ephemeral**（日切丢弃）；KB/L4/agent/mind/board 等有权威状态表+事件审计；向量/索引是投影可重建 | **语义修改**：明确三层——① events=审计/证据（默认保留，可配 retention）；② 持久状态表（KB/L4/agent/mind/board/experience）为当前权威，所有变更写事件；③ 每日压缩 L2/L3 为临时层，日切后按设计删除（不承诺可重建；staging/审计元数据保留）；④ 向量/索引/缓存是投影可重建；隐私删除按策略物理/tombstone 传播；仍单写者/单库 | 旧 events/threads/旧表不变；新表 additive；`meta.schema_version`；旧投影 API/字段保留；删除/回填/重建工具；旧“投影可重建”仍适用于旧世界/记忆/索引；新计划明确例外（ephemeral daily） |
+| C5 | **“不新建平行线索库”**：旧架构明确事件线索脊柱；新 KB 要线索实体/别名/关系图 | `UNIFIED` §0.6 “不新建平行线索库”；现有 events.cues/thread_links/l4_cue_heat | `mm_cue_entities/cue_relations/card_cues` 知识级线索图 | **裁决**：事件线索仍是唯一运行期线索脊柱；新表只是 KB 语义/别名/关系索引（从对话/卡片/证据构建，挂 event/thread ids，可重建，不独立发事件/不成为第二总线）；若严格不新增表，备选复用 events.cues+thread_links+cards.metadata+`l4_cue_heat`；接口隔离，检索读索引→证据回 events | 旧 events/threads/cues 不变；新表命名 `mm_*` 并文档声明“KB index, not a second cue bus”；删除/重建/回填；P0 测试证明证据可回链 event id；若评审要求可切换备选 |
+| C6 | **旧 memory 持久单表 vs 新 L2/L3 丢弃/KB/L4**；`auto_consolidate=false`/KB 预留 vs 自动 KB 归纳 | `memory` 表 episode/claim/preference/consolidation 永久；每轮 heuristic extract；手动 consolidate；审计称 KB/自动巩固“预留未接线” | L2/L3 当天次日丢；KB 永久；KB agent 自动调工具；L4 灵魂核心 | **修改**：旧 memory 保留为 legacy/KB 兼容与回填来源（不删/不强制迁移）；新 KB cards 独立表；自动 KB/L2L3/L4 在 flags 下新增；`auto_consolidate` 旧参数保留（旧路径仍 false 行为）；审计把 KB/自动巩固从“预留”更新为“已实现（flag/P2 验收后）”；手动 consolidate 保留 | 旧 `/api/memory*`/表/kinds 不变；旧 chat 记忆抽取/写入保持；新 KB/自动 agent flags 关时旧行为不变；回填/兼容投影可关；`auto_consolidate`/KB 旧文档在阶段后更新；旧记忆不去重/跨来源问题在新 KB 合并路径逐步解决 |
+| C7 | **L4 记忆入口/old prompt 段 vs 新 L4 灵魂核心/KB/当日/精神段** | 旧 prompt `memory`/`l4` 段（L3 恢复/L4 绑定/tacit）、`surroundings`、`history 6/1600`；旧 `l4_gate` API/测试/UI/DSH | 新 `【灵魂核心（L4）】`+L2/L3+当日检索+KB+精神状态+工作集；L1 8/2400 | **修改**：旧 `memory`/`l4` 段保留作空间记忆入口/旧模式；新增段经 PromptCompiler；时间 L4 新段命名“灵魂核心（L4）”；旧 `L4` 标签改空间门控；旧 history/预算在 legacy 旧值；新 flag 模式新值；L4 core_self 不裁 | 旧 `/api/context` sections/字段、旧 prompt 测试/DSH 渲染保留（legacy/flag off）；新段 additive；测试按模式；旧/新 L4 标签映射；旧 UI 回执/环境卡保留字段并新增精神/KB/L4 核心 |
+| C8 | **情绪/人格 vs 精神面貌**：旧仅 persona mood/arousal + 无 energy/intoxication/vision；旧“不做激素/生理仿真”；新精神状态/酒/视野模糊 | persona 9 组（mood/arousal/可塑性）；审计“情绪是数值投影，不做激素仿真”；无酒/无 vision | 新 `mm_mind_state`：energy/focus/irritability/clarity/intoxication/vision_blur；规则+小时 agent；酒/模糊 | **修改/补充**：persona mood/arousal 保留、不替换；新状态独立运行期仿真（非激素/生理/意识宣称）；精神状态不改 L4/core/KB；旧 `state_updates` mood 仍生效；`drink` 最小动作/世界道具备选；vision blur 状态+prompt+可选 UI；旧“不模拟激素/不做 3D 生理”仍成立 | 旧 persona/情绪字段/state_updates/反馈/测试不变；新表/flag；prompt 新增 `【精神状态】` 与既有情绪行并存；旧世界对象/动作不变，new drink 为新增工具；旧“情绪/激素”边界文档更新为“运行期精神状态仿真 + 原情绪数值” |
+| C9 | **旧 history/预算/旧 prompt 测试 vs 新 L1/L2/L3/预算** | history_turns=6/chars=1600、prompt_max_chars=11000、旧裁剪顺序/固定测试；旧上下文无层级 | L1 8/2400、L2/L3、当日/KB/精神段、裁剪优先级/保护 L4 | **修改**：legacy 旧值/旧裁剪保持；新 flag 模式用新默认（预算仍 11000 起，弹/可配）；新段预算/裁剪/哈希/版本记录；旧 `prompt_truncated`/预算测试保留；新增预算/裁剪预演测试 | 旧 `context`/`chat`/prompt 字段/sections/legacy 测试不变；flag 切换；L4 core/安全/输出契约保护；旧默认值配置可调；老客户端不感知新字段（additive） |
+| C10 | **Action 时序/aftertaste**：旧“动作先执行、回复已完成时态；aftertaste 写记忆/人格/情绪”；新异步 agent/KB/L4/精神 | hub_chat/maintenance 同步执行动作+aftertaste；ActionLedger/SelfActionState；旧 memory 写入同步（extract_memory per turn） | 主动作/世界仍同步；L2/L3/KB/L4/精神/经验异步后置；下一轮/后续生效 | **修改/澄清**：不改变主 AI 动作语义与已完成时态；新维护 agent 异步（不阻塞回复）；ActionLedger 仍记录主动作；agent 行为写独立 runs/board/events（actor=agent），不冒充主 AI；记忆/知识/精神状态在后续 prompt 可见（延迟/完成状态可查）；L4 提案获批后下次 prompt 生效；day/KB/L4 日切异步 | 旧 `actions/action_results`/SelfActionState/时序测试不变；新 events/tables additive；旧同步 memory 写入保留（legacy/兼容）；新异步不要求用户等待；可配同步日切 |
+| C11 | **调度/待机**：旧世界时钟不自动流逝、待机同步一次计算、无小时/日切/后台 agent 调度；新小时审查/日切/agent runtime | `envtime` 模拟时钟；`sleep` 内同步待机；无 worker/lease；`local_jobs` 仅任务记录 | 事件钩子+异步队列+租约+可选 tick；小时桶/日切由时钟跨越触发 | **修改/扩展**：不把待机改成真实等待；不改变世界时钟语义；新增 `MaintenanceRuntime` 钩子：时钟前进/待机跨日→冻结/结算/小时审查；可选 real-time tick 只做到期检查；崩溃恢复/租约；旧 standby 仍同步计算 | 旧 `sleep`/`standby_loop`/时间 API/`env_kv` 行为不变；新 runtime hooks 可关；flag off 无新调度；旧测试保持；新增跳日/跳时/重启测试 |
+| C12 | **角色扮演隔离范围**：旧快照回滚 env/props/kv/phone/Outbox；记忆写 roleplay 隔离；新 daily/KB/L4/core/agent 经验/mind | roleplay 快照回滚；记忆 roleplay 标记；strict isolation；旧审计称不含长期记忆 | roleplay 轮次不得进入 L2/L3 后续 KB/L4/core/经验/真实精神/daily 检索；L1 按角色隔离；恢复/删除传播 | **扩展**：roleplay 标记贯穿 L1/L2/L3/KB/L4/agent/mind；日切/小时/经验/精神引擎过滤 roleplay；roleplay 模拟动作不改真实 mind（可独立模拟视图）；旧快照回滚保留；旧 roleplay 测试继续 | 旧 roleplay 行为/快照/隔离测试不变；新表带 roleplay 字段+过滤；新 prompt 不注入 roleplay 到普通；L1 同线程角色对话按旧 strict 规则；新增 roleplay 安全测试 |
+| C13 | **DSH/Web/工具面**：旧 21/11 工具、旧 27 DSH 测试、旧面板；新只读 KB/mind/board/L4 核心/新面板 | 默认 21、layered 11；旧 client 环境卡；旧测试名/计数 | 新只读工具/面板 additively（flags）；`galaxy_l4_gate` 描述改空间门控；prompt 块新段 | **修改**：旧工具名/数量/默认/layered 11 不变；新只读工具仅 flags 开时加（数量/测试更新）；旧 `galaxy_l4_gate` 保留名称、语义标签改空间；新面板/卡 additive；不暴露内部审批/经验/核心自动改写工具；旧 DSH 测试 27 保留+新增 | DSH 默认 21、layered 11 旧配置不变；flag off 旧 prompt/工具/测试；`GALAXY_LAYERED_MIND` 旧行为；新工具/prompt 段按阶段；旧的 client 卡/回执字段保留；新面板链接/菜单 additive |
+| C14 | **能力边界/旧审计/验收结论**：旧审计称“非向量记忆、KB/自动巩固预留 C、维护层非多智能体、无精神状态、L4 bound 债、core admin” | 审计行 3/4/12/13/15/18/19/20、§4 边界、验收 §4.10–4.12/§7/§8、旧“140/27/14”计数 | 新计划实现 KB hybrid/agents/mind/core auto等 | **修改（随阶段）**：不提前改口；P0–P4 每阶段实现/测试后更新审计能力矩阵与边界、验收 §4/§7/§8、README/API/INTERNAL/LAYERED、旧债修复记录、测试/包计数；未实现前仍按旧审计如实标注；旧“不做通用内容审核/激素/3D/真实平台”不变；新增内容边界仅限政治历史敏感卡与状态仿真 | 旧审计/验收保留历史+阶段更新；旧基线测试每阶段门槛；新 flags/默认开关最终由 P5 决定；旧 `dist` 重建前不宣称包含新能力；旧技术债继续列表，不假装清零 |
+| C15 | **内容安全/权限**：旧架构“不做内容安全/拒答/权限门控”；旧安全加固含 CORS/手机门控/admin；新政治/历史梗中性、敏感、经验防投毒、core 防注入、精神安全底线 | `UNIFIED` 不做通用拒答/权限门控；安全加固；数据边界 | 新增知识卡敏感标签/政治中性/不进 L4/不主动扩散；精神状态不降安全/事实；防注入/自证/经验投毒 | **澄清/补充**：不新增通用内容审核/拒答/权限门控；只做**存储与检索层的内容边界**（知识卡/经验/审计来源过滤、政治历史中性、隐私敏感拒绝、危险建议防护）与已有安全加固；roleplay/手机门控/AI 视图扩展；权限制约仍在 Hub/入口 | 旧安全/手机门控/roleplay/role 测试不变；新标签/过滤/审计附加；不改变用户日常普通对话可用性；未授权 API/core 仍拒；admin 手动仍保留；新安全测试按矩阵 |
+
+### 2.6 修改点汇总（按契约/策略/代码/文档/测试）
+
+- **策略修改（需在 P3/P5 更新旧验收/审计表述）**：① 运行期零用户确认（所有流程）；② core/L4 自动改写经内部严格审批（原 admin 人工确认不再是运行期必需）；③ 外部直接手动改 core 仍 admin；④ 新增 KB/agent/mind/经验/board 审计与数据边界；⑤ 旧“非向量/预留 KB/非多智能体/无精神状态”在对应阶段实现后更新为已实现+flag/边界。
+- **契约修改**：新增 `mm_*` 表/事件/API（只读+管理）；旧 `/api/*`/`/v1`/DSH 工具/旧字段保留；`/api/l4-gate` 加 `axis:"space"`/新标签兼容；`/api/maintenance/tools` 旧 28 保留+新工具（如 `drink`）计数更新；prompt 旧段/契约保留+新段；`meta.schema_version`。
+- **代码修改**：新增模块（§5.24）；`l4_gate.cpp` 保留/改名标签+接工作集；`maintenance.cpp` 保留执行层+加 `drink`/hooks；`memory.cpp` 保留兼容；`prompt.cpp`/`hub_chat.cpp`/`hub.cpp`/`hub_concept.cpp`/`api.cpp`/`envtime.cpp`/`providers.cpp`/`persona.cpp`/`db.cpp` 增量；`web/index.html`/DSH/客户端/打包/文档增量。
+- **索引/存储修改**：事件仍是审计；新持久表+ephemeral daily；线索图是 KB index 不是第二总线；向量/索引可重建；旧 memory 回填；L2/L3 删除/审计；迁移/备份。
+- **测试修改**：旧 140+27+14 每阶段不退化；旧 core admin 测试拆层；旧 DSH 计数/名称按新工具/flags 更新；新专项/假 LLM/假 reviewer/假时钟/Chromium/真实模型/解压包；无确认/注入/回滚/故障/性能。
+- **文档修改**：本计划新增；`UNIFIED`、`CAPABILITY_AUDIT`、`ACCEPTANCE`、`LAYERED_MIND`、`INTERNAL_ARCHITECTURE`、`README`、`API`、`PROGRAM_DETAIL_REGRESSION`、DSH docs 随阶段更新；`dist` 重建前保持旧声明；本计划 §7 记录实现状态。
+
+### 2.7 兼容位置矩阵（旧能力/旧入口怎么保留）
+
+| 兼容位置 | 保留/兼容做法 | 验证 |
+|---|---|---|
+| **HTTP 旧 API** | `/api/chat`（legacy/layered 旧行为）、`/api/context`（旧字段/sections）、`/api/memory*`（旧表/旧检索；新 hybrid 为参数/新端点）、`/api/l4-gate`（旧路由/字段/旧 stage 值+`axis:"space"`/新标签）、`/api/persona*`（手动 admin 路径不变；自动内部通道新增）、`/api/environment`、`/api/maintenance/{tools,act,time}`（旧 28 工具/直接执行不变；新工具/只读端点 additive）、`/api/events`/`/api/timeline`（旧 topic/字段不变；新 topic/投影附加）、`/api/dsh/prepare\|observe`、`/v1`、`/health` | 旧 API 形状/旧测试继续；新增兼容/回归测试；flag off 时旧路径完全不变 |
+| **SQLite/数据** | 旧表不改列语义；`mm_*` 新表/索引 additive；`meta.schema_version`；旧 memory 保留+可选回填；旧 l4_gate/l4_bindings 保留（空间门控/工作集）；旧 persona/history 保留；events 审计保留；L2/L3 ephemeral 仅新表；向量/索引可重建；迁移前备份/回滚 | 迁移/回填幂等；旧数据可读；旧 DB 启动；删除传播；重建；旧/新共存测试 |
+| **代码/模块** | 旧 `memory.cpp`/`l4_gate.cpp`/`maintenance.cpp`/`envtime.cpp`/`prompt.cpp`/`LocalWorker` 保留并扩展；新模块独立；旧函数/路由/工具不删；旧 planner/WorldStore 继续作执行层；新 runtime in-process；不引入外部服务依赖 | 旧测试+新测试；模块/权限/单写者测试；无并行写库；依赖方向/构建 |
+| **模式/Feature flags** | legacy 默认旧行为；layered 旧行为；新功能 flags 默认 off；`GALAXY_LAYERED_MIND`、`GALAXY_WEATHER_*`、standby env、`GALAXY_PERSONA_*` 等旧变量不变；新 flags 见 §5.19；阶段后决定默认；可回退 | flag 开/关矩阵；默认配置快照；旧 140/27/14 每阶段；文档/to_public 状态 |
+| **界面（Web/DSH）** | 旧面板/卡/回执字段/旧工具名/默认 21/layered 11 保留；新面板/只读工具/字段 additive；旧 `L4` 标签改“空间门控”并显示映射；新“灵魂核心 L4/今日层/知识库/维护层/精神”面板；模糊可关/可访问性；不弹确认；旧 client 世界卡保留 | 旧 UI 静态/浏览器测试；新 Playwright；DSH 旧 27+新测试；0 pageerror；旧页面无新确认 |
+| **行为/隔离** | 主 AI 动作先执行/已完成时态；手机门控/AI 视图；roleplay 快照/隔离（扩展）；敏感拒绝；CORS/Host/API key/admin 外部；世界/时钟/待机同步语义；不训练权重/激素/通用内容审核/真实外发 | 旧安全/手机/roleplay/分层/时间/standby/程序细节测试；新注入/隔离/零确认/审批测试 |
+| **测试/打包** | 旧 `tests` 名称/计数与 `OUR_TEST_FILES` 兼容；新测试加入包清单/计数；旧基线全绿；新功能阶段验收；`dist` 重建与 SHA/verify；解压包复测；旧验收数字更新但保留历史轮次 | 每阶段：旧 140+27+14 + 新；解压包；`package_zip.py`；文档计数/哈希一致 |
+| **文档/评估** | 旧评估保留历史，增量更新行/边界；本计划作为对照增量；`UNIFIED` 增量注记；`CAPABILITY_AUDIT` 行更新；`ACCEPTANCE` 新阶段；`PROGRAM_DETAIL_REGRESSION` 新轮；`LAYERED_MIND`/`INTERNAL`；`API`/`README`/DSH docs；不删旧证据 | 每阶段文档审计；验收 §4/§7/§8；本计划状态；历史结论可追溯 |
+
+### 2.8 需特别指出的“旧评估会被改写”的表述与待确认点
+
+1. **旧“核心确认需人工手势/admin”**：本计划在用户明确授权下改为——**运行期内部自动严格审批落库（无用户确认）；外部/手动 API/面板仍要 admin**；旧文档/测试/验收在 P3/P5 更新为两层。**实现前仍按旧行为**；P3 前不提前放开。
+2. **旧“唯一事实源/投影可重建”**：保留事件审计+旧投影；新 KB/L4/agent/mind/board/经验表成为当前权威状态（带事件审计）；**L2/L3 daily 为显式 ephemeral，日切丢弃，不承诺重建**（除非 staging/审计保留配置）；这与旧“记忆永久/投影可重建”并不矛盾于旧 memory；新 daily 单独定义。
+3. **旧“不新建平行线索库”**：事件 cues/threads 仍是唯一运行期脊柱；`mm_cue_*` 仅 KB 的别名/关系索引（挂 evidence event ids、可重建、不走事件总线）。若评审要求严格不新增 cue 表，按 §2.5-C5 备选复用旧 `events.cues`/`thread_links`/`l4_cue_heat`+卡片内嵌；P0 设计留出切换。
+4. **旧“非向量记忆/自动巩固/KB 预留/非多智能体/无精神状态”**：实现前审计仍如实标注；P0–P4 完成后更新能力矩阵/边界/验收；不提前宣称已实现。
+5. **旧“不做内容安全/拒答/权限门控”**：不新增通用内容审核/拒答/权限门控；只做存储/检索层敏感与政治历史梗中性、经验防投毒、精神状态安全底线与已有安全加固；不改变普通对话可用性。
+6. **旧“不做激素/生理仿真/3D/真实平台/训练权重”**：仍成立；精神状态是运行期规则+agent 仿真，非激素/意识宣称；世界仍紧凑符号场景，酒先最小动作、无真实 3D/外发。
+7. **开放项默认**（§5.22/§6）：原始事件审计保留、KB 入库范围、core 审批阈值/频次、L4 上限、精神是否影响时间层、酒 A/B、flags 默认、用户主动指令是否走 3/3 等；如无异议按默认推进，不阻塞；它们是设计参数，不是运行期确认。
+
+**既有架构对照自检**
+
+| 自检 | 结论 |
+|---|---|
+| 能否完全满足需求？ | 已逐项列出与既有架构评估的**重合点 O1–O10、矛盾/修改点 C1–C15、修改汇总、兼容位置矩阵、被改写旧表述**，并把每项落到新计划章节/阶段/测试；核心冲突（L4 命名、core 审批、唯一事实源、cue 脊柱、旧 memory/KB、维护层定义、精神/情绪、调度、roleplay、DSH、能力边界、内容边界）都有裁决与兼容位置。 |
+| 是否需要多路径优化？ | 需要：C1/C7 旧标签映射+新标签；C2 自动内部/手动 admin 双路径；C3 旧 planner 执行器+新编排；C4 事件审计+状态表+ephemeral daily+可重建索引；C5 新 cue 索引 vs 复用旧 cues 备选；C6 旧 memory+新 KB/回填；C8 旧情绪+新精神状态；C9 legacy/新 prompt 双模式；C11 旧待机/新 hooks；C12 roleplay 扩展；C13 旧/新 DSH/UI 双面；C14 阶段更新审计/验收；C15 内容边界最小化。 |
+| 当前制作是否合适？ | 把旧评估当“主干+历史证据”而非推翻；每条矛盾给出明确裁决/兼容位置/阶段；旧基线每阶段硬门；不提前宣称实现/不删旧路径；策略变更（core）明确标注由用户授权并双层测试；保留旧评估历史可追溯。 |
+| 是否需要额外功能/算法辅助？ | 需要：旧 L4 标签/stage/DSH/UI 映射表与迁移工具；旧 memory→KB 回填/兼容视图；旧事件/新 mm 事件桥接与 timeline 投影；cue index 重建/证据回链；双模式 prompt/预算/裁剪预演；旧 core admin 与新自动审批分层测试；flag 矩阵/兼容性测试生成；审计/验收自动核对（旧基线/新计数/包哈希）；灰度 A/B/回滚。 |
 
 ---
 
@@ -300,13 +389,13 @@ Main Hub（单一写者：SQLite WAL + 递归锁 + 事务/幂等 + 事件/账本
 
 | 表 | 关键字段 | 说明 |
 |---|---|---|
-| `mm_knowledge_cards` | `id, kind(knowledge|fact|preference|episode), canonical, aliases_json, cues_json, related_cues_json, relations_json, context, explanation, examples_json, gist, detail, source, epistemic(user_said|inferred|observed), confidence, sensitivity(normal|politics|adult), status(active|deprecated|merged), scope(global|thread), thread_id, roleplay, evidence_event_ids_json, merged_into, created_at, updated_at, version` | 知识卡/长期条目；`canonical`+`aliases`+`cues`+`context` 是“指定情况想起”；`sensitivity=politics` 中性/不进 L4/不主动扩散；`secret` 不入卡（敏感拒绝）；`roleplay` 隔离；`merged_into` 合并溯源；密码/密钥/证件等敏感信息**拒绝入库**（不落卡） |
-| `mm_cue_entities` | `id, canonical, normalized, aliases_json, kind(name|meme|place|thing|concept|event), sensitivity, status, created_at, updated_at` | 线索实体归一；别名/谐音/同义；全局唯一 canonical+normalized（大小写/空白归一；pinyin 可选） |
-| `mm_cue_relations` | `src_cue, dst_cue, relation(homophone|alias|co_meme|same_people|same_event|related|contradicts), weight, evidence_json, source, status, created_at, updated_at, PRIMARY KEY(src_cue,dst_cue,relation)` | 线索关系图（讲解石—谐音→蒋介石；蒋介石↔汪精卫/反动派 co_meme）；权重/证据/状态；高功耗可多跳但衰减 |
-| `mm_card_cues` | `card_id, cue_id, weight, role(alias|trigger|related), source, created_at` | 卡↔线索多对多，检索命中/排序用 |
-| `mm_embeddings` | `owner_kind(card|l2|l3|experience|core), owner_id, model, dim, vec BLOB(float32 little-endian), norm, text_hash, created_at, updated_at, PRIMARY KEY(owner_kind,owner_id,model)` | 可插拔向量；`text_hash` 变化才重算；模型切换可多版本；`owner_kind=l2/l3` 条目过期即删 |
-| `mm_kb_ingest_jobs` | `id, day, status(pending|running|done|failed|parked), input_refs_json(L2/L3 ids), result_json, attempts, last_error, created_at, updated_at` | KB 归纳任务/幂等/失败暂存；不向用户确认 |
-| `mm_card_audit` | `id, card_id, action(create|update|merge|alias_add|relation_add|deprecate|delete), before_json, after_json, agent, run_id, evidence_json, created_at` | 卡片变更审计/回滚证据 |
+| `mm_knowledge_cards` | `id, kind(knowledge\|fact\|preference\|episode), canonical, aliases_json, cues_json, related_cues_json, relations_json, context, explanation, examples_json, gist, detail, source, epistemic(user_said\|inferred\|observed), confidence, sensitivity(normal\|politics\|adult), status(active\|deprecated\|merged), scope(global\|thread), thread_id, roleplay, evidence_event_ids_json, merged_into, created_at, updated_at, version` | 知识卡/长期条目；`canonical`+`aliases`+`cues`+`context` 是“指定情况想起”；`sensitivity=politics` 中性/不进 L4/不主动扩散；`secret` 不入卡（敏感拒绝）；`roleplay` 隔离；`merged_into` 合并溯源；密码/密钥/证件等敏感信息**拒绝入库**（不落卡） |
+| `mm_cue_entities` | `id, canonical, normalized, aliases_json, kind(name\|meme\|place\|thing\|concept\|event), sensitivity, status, created_at, updated_at` | 线索实体归一；别名/谐音/同义；全局唯一 canonical+normalized（大小写/空白归一；pinyin 可选） |
+| `mm_cue_relations` | `src_cue, dst_cue, relation(homophone\|alias\|co_meme\|same_people\|same_event\|related\|contradicts), weight, evidence_json, source, status, created_at, updated_at, PRIMARY KEY(src_cue,dst_cue,relation)` | 线索关系图（讲解石—谐音→蒋介石；蒋介石↔汪精卫/反动派 co_meme）；权重/证据/状态；高功耗可多跳但衰减 |
+| `mm_card_cues` | `card_id, cue_id, weight, role(alias\|trigger\|related), source, created_at` | 卡↔线索多对多，检索命中/排序用 |
+| `mm_embeddings` | `owner_kind(card\|l2\|l3\|experience\|core), owner_id, model, dim, vec BLOB(float32 little-endian), norm, text_hash, created_at, updated_at, PRIMARY KEY(owner_kind,owner_id,model)` | 可插拔向量；`text_hash` 变化才重算；模型切换可多版本；`owner_kind=l2/l3` 条目过期即删 |
+| `mm_kb_ingest_jobs` | `id, day, status(pending\|running\|done\|failed\|parked), input_refs_json(L2/L3 ids), result_json, attempts, last_error, created_at, updated_at` | KB 归纳任务/幂等/失败暂存；不向用户确认 |
+| `mm_card_audit` | `id, card_id, action(create\|update\|merge\|alias_add\|relation_add\|deprecate\|delete), before_json, after_json, agent, run_id, evidence_json, created_at` | 卡片变更审计/回滚证据 |
 
 **数据模型 4.1 自检**
 
@@ -322,10 +411,10 @@ Main Hub（单一写者：SQLite WAL + 递归锁 + 事务/幂等 + 事件/账本
 | 表/结构 | 关键字段 | 说明 |
 |---|---|---|
 | L1 窗口 | 可从 `events/user_message/assistant_message` 派生 + 轻量索引表 `mm_l1_turns(thread_id, turn_id, started_at, ended_at, user_text, assistant_text, maintenance_line, event_ids_json, token_est, pinned)` | 不按日删除；按窗口轮数/字符挤出；溢出时标记 `evicted_at` 并进入 L2；跨天保留；`pinned` 可选（如系统事件，默认不用） |
-| `mm_l2_summaries` | `id, thread_id, day(YYYY-MM-DD), from_turn_id, to_turn_id, text, cues_json, importance, source_refs_json, status(active|promoted|discarded), created_at, updated_at, expires_day` | 当天有效；日切结算后 discard（除非被 KB/L4 引用归档）；`text<=80字`；一句话；可被当天检索 |
-| `mm_l3_items` | `id, day, thread_id, kind(event|concept|knowledge_candidate|special_event|relationship|emotion), title, summary, cues_json, importance, evidence_refs_json, knowledge_card_id(nullable), status(active|promoted|discarded), created_at, updated_at, expires_day` | 当日概念/特殊事件/候选；可引用知识卡；次日结算丢弃（持久信息由 KB/L4 承接） |
-| `mm_daily_embeddings` | 复用 `mm_embeddings(owner_kind=l2|l3)` | 随 L2/L3 过期删除；若当日检索无 embedding 则降级词法/线索 |
-| `mm_day_settlements` | `id, day, status(frozen|ingesting|absorbing|done|failed|parked), kb_job_id, l4_job_id, frozen_at, finished_at, attempts, error, audit_json` | 日切幂等/崩溃恢复；冻结→KB→L4→丢弃；失败自动重试/暂存 |
+| `mm_l2_summaries` | `id, thread_id, day(YYYY-MM-DD), from_turn_id, to_turn_id, text, cues_json, importance, source_refs_json, status(active\|promoted\|discarded), created_at, updated_at, expires_day` | 当天有效；日切结算后 discard（除非被 KB/L4 引用归档）；`text<=80字`；一句话；可被当天检索 |
+| `mm_l3_items` | `id, day, thread_id, kind(event\|concept\|knowledge_candidate\|special_event\|relationship\|emotion), title, summary, cues_json, importance, evidence_refs_json, knowledge_card_id(nullable), status(active\|promoted\|discarded), created_at, updated_at, expires_day` | 当日概念/特殊事件/候选；可引用知识卡；次日结算丢弃（持久信息由 KB/L4 承接） |
+| `mm_daily_embeddings` | 复用 `mm_embeddings(owner_kind=l2\|l3)` | 随 L2/L3 过期删除；若当日检索无 embedding 则降级词法/线索 |
+| `mm_day_settlements` | `id, day, status(frozen\|ingesting\|absorbing\|done\|failed\|parked), kb_job_id, l4_job_id, frozen_at, finished_at, attempts, error, audit_json` | 日切幂等/崩溃恢复；冻结→KB→L4→丢弃；失败自动重试/暂存 |
 | `mm_staging` | 或复用 `mm_l2/l3` 加 `status=staging` + `mm_kb_ingest_jobs`；不注入、不检索 | 兜底暂存（最多 N 天/重试上限；到期清理并审计） |
 
 **数据模型 4.2 自检**
@@ -341,10 +430,10 @@ Main Hub（单一写者：SQLite WAL + 递归锁 + 事务/幂等 + 事件/账本
 
 | 表 | 关键字段 | 说明 |
 |---|---|---|
-| `mm_l4_core` | `id, section(core_self|core_people|core_loves|core_drives), key, title, content, why, intensity, cues_json, relation_kind, person_ref, key_memory_ids_json, evidence_json, status(active|provisional|deprecated), version, source, created_at, updated_at, confirmed_mode(auto|manual), last_review_at` | 灵魂核心常驻条目：人格引用/core_people/core_loves/core_drives；少量高门槛；`confirmed_mode=auto` 表示经自动审批链生效；manual 为用户面板操作 |
-| `mm_l4_versions` | `id, created_at, change_request_id, snapshot_json, reason, status(committed|provisional|rolled_back), restored_from` | 每次变更整包快照；回滚点/自动回滚 |
-| `mm_core_change_requests` | `id, target(section/key), change_kind(add|update|remove|merge), before_json, after_json, rationale, evidence_json, evidence_score, proposer_agent, proposer_run_id, status(precheck_rejected|reviewing|approved|rejected|applied|observing|finalized|rolled_back), provisional, created_at, updated_at, observation_until, final_result` | core 自动改写提案（内部，不是用户确认记录） |
-| `mm_core_reviews` | `id, request_id, reviewer(evidence|consistency|safety), verdict(approve|reject|abstain), reasons, concerns_json, evidence_check_json, model, prompt_hash, independent_ctx_hash, created_at` | 3 独立 reviewer 结果（匿名盲评、独立上下文标识） |
+| `mm_l4_core` | `id, section(core_self\|core_people\|core_loves\|core_drives), key, title, content, why, intensity, cues_json, relation_kind, person_ref, key_memory_ids_json, evidence_json, status(active\|provisional\|deprecated), version, source, created_at, updated_at, confirmed_mode(auto\|manual), last_review_at` | 灵魂核心常驻条目：人格引用/core_people/core_loves/core_drives；少量高门槛；`confirmed_mode=auto` 表示经自动审批链生效；manual 为用户面板操作 |
+| `mm_l4_versions` | `id, created_at, change_request_id, snapshot_json, reason, status(committed\|provisional\|rolled_back), restored_from` | 每次变更整包快照；回滚点/自动回滚 |
+| `mm_core_change_requests` | `id, target(section/key), change_kind(add\|update\|remove\|merge), before_json, after_json, rationale, evidence_json, evidence_score, proposer_agent, proposer_run_id, status(precheck_rejected\|reviewing\|approved\|rejected\|applied\|observing\|finalized\|rolled_back), provisional, created_at, updated_at, observation_until, final_result` | core 自动改写提案（内部，不是用户确认记录） |
+| `mm_core_reviews` | `id, request_id, reviewer(evidence\|consistency\|safety), verdict(approve\|reject\|abstain), reasons, concerns_json, evidence_check_json, model, prompt_hash, independent_ctx_hash, created_at` | 3 独立 reviewer 结果（匿名盲评、独立上下文标识） |
 | `mm_core_approval_audit` | `id, request_id, stage, detail_json, actor, created_at` | 硬门槛/Manager 终审/应用/观察/回滚全审计 |
 
 **数据模型 4.3 自检**
@@ -360,10 +449,10 @@ Main Hub（单一写者：SQLite WAL + 递归锁 + 事务/幂等 + 事件/账本
 
 | 表 | 关键字段 | 说明 |
 |---|---|---|
-| `mm_agent_runs` | `id, agent, task_id, parent_run_id, trigger, input_refs_json, output_json, status(ok|failed|timeout|skipped|fallback), model, provider, tokens_in, tokens_out, ms, cost_est, error, fallback_used, created_at` | 每次 agent 调用审计；token/延迟预算；fallback |
-| `mm_agent_tasks` | `id, kind, title, payload, from_agent, to_agent, status(open|dispatched|running|done|failed|rejected|cancelled), priority, dedupe_key, depends_on_json, attempts, max_attempts, result_json, created_at, updated_at, finished_at` | Manager 派发/子 agent 申请的任务；idempotency 去重 |
-| `mm_agent_board` | `id, kind(request|note|need|dispatch|result|escalation|policy), from_agent, to_agent(nullable), subject, body, payload_json, evidence_json, thread_id, task_id, status(open|claimed|done|rejected|archived), priority, created_at, updated_at, resolved_by, resolved_at` | 留言板：子 agent 向 Manager 申请/提需求/记录；Manager 派发/答复；可被 UI 展示；不要求用户处理 |
-| `mm_agent_experience` | `id, agent, scope(private|team), kind(heuristic|failure|tool_usage|edge_case|collab), title, content, cues_json, trigger_conditions, evidence_run_ids_json, success_count, failure_count, effectiveness, status(active|archived|flagged), version, use_count, last_used_at, created_at, updated_at` | 每个子 agent 的经验；执行时检索注入；Manager 评审共享/归档；防投毒 |
+| `mm_agent_runs` | `id, agent, task_id, parent_run_id, trigger, input_refs_json, output_json, status(ok\|failed\|timeout\|skipped\|fallback), model, provider, tokens_in, tokens_out, ms, cost_est, error, fallback_used, created_at` | 每次 agent 调用审计；token/延迟预算；fallback |
+| `mm_agent_tasks` | `id, kind, title, payload, from_agent, to_agent, status(open\|dispatched\|running\|done\|failed\|rejected\|cancelled), priority, dedupe_key, depends_on_json, attempts, max_attempts, result_json, created_at, updated_at, finished_at` | Manager 派发/子 agent 申请的任务；idempotency 去重 |
+| `mm_agent_board` | `id, kind(request\|note\|need\|dispatch\|result\|escalation\|policy), from_agent, to_agent(nullable), subject, body, payload_json, evidence_json, thread_id, task_id, status(open\|claimed\|done\|rejected\|archived), priority, created_at, updated_at, resolved_by, resolved_at` | 留言板：子 agent 向 Manager 申请/提需求/记录；Manager 派发/答复；可被 UI 展示；不要求用户处理 |
+| `mm_agent_experience` | `id, agent, scope(private\|team), kind(heuristic\|failure\|tool_usage\|edge_case\|collab), title, content, cues_json, trigger_conditions, evidence_run_ids_json, success_count, failure_count, effectiveness, status(active\|archived\|flagged), version, use_count, last_used_at, created_at, updated_at` | 每个子 agent 的经验；执行时检索注入；Manager 评审共享/归档；防投毒 |
 | `mm_agent_leases` | `lease_key, owner, expires_at` | 后台 tick/日切/小时桶互斥（单进程多线程也防重） |
 
 **数据模型 4.4 自检**
@@ -380,9 +469,9 @@ Main Hub（单一写者：SQLite WAL + 递归锁 + 事务/幂等 + 事件/账本
 | 表 | 关键字段 | 说明 |
 |---|---|---|
 | `mm_mind_state` | `id=1, energy, focus, irritability, visual_clarity, intoxication, vision_blur, mood_override?(no), updated_at, reason, hour_bucket, version` | 单行当前快照；0–100；`vision_blur` 为派生布尔；`mood` 仍走 persona，不在此改 |
-| `mm_mind_history` | `id, at, world_date, hour_bucket, actor(rule_engine|mind_agent|manager|executor), trigger, deltas_json, before_json, after_json, bounds_clamped, evidence_json, run_id, created_at` | 每次状态变化审计；可回放/测试 |
-| `mm_hourly_reviews` | `id, world_date, hour(0-23), status(pending|running|done|skipped|failed), window_event_ids_json, rule_deltas_json, agent_deltas_json, manager_decision, result_json, attempts, error, created_at, updated_at, UNIQUE(world_date,hour)` | 小时桶幂等；跳时补算；不找用户 |
-| `mm_mind_requests` | `id, kind(vision_blur|state_adjust|rest_suggest|other), from_agent, payload_json, status(open|approved|rejected|dispatched|done), manager_reason, dispatched_task_id, created_at, updated_at` | 如 vision blur 请求；Manager 自动裁决 |
+| `mm_mind_history` | `id, at, world_date, hour_bucket, actor(rule_engine\|mind_agent\|manager\|executor), trigger, deltas_json, before_json, after_json, bounds_clamped, evidence_json, run_id, created_at` | 每次状态变化审计；可回放/测试 |
+| `mm_hourly_reviews` | `id, world_date, hour(0-23), status(pending\|running\|done\|skipped\|failed), window_event_ids_json, rule_deltas_json, agent_deltas_json, manager_decision, result_json, attempts, error, created_at, updated_at, UNIQUE(world_date,hour)` | 小时桶幂等；跳时补算；不找用户 |
+| `mm_mind_requests` | `id, kind(vision_blur\|state_adjust\|rest_suggest\|other), from_agent, payload_json, status(open\|approved\|rejected\|dispatched\|done), manager_reason, dispatched_task_id, created_at, updated_at` | 如 vision blur 请求；Manager 自动裁决 |
 | `mm_vision_state` | 可并入 `mm_mind_state.vision_blur`/`env_kv`；`visual_clarity, blur_level(0-3), source, expires_at` | 供 prompt/UI/世界执行器读取；不删知识、不改事实底线 |
 
 **数据模型 4.5 自检**
@@ -537,7 +626,7 @@ Main Hub（单一写者：SQLite WAL + 递归锁 + 事务/幂等 + 事件/账本
 |---|---|---|---|---|
 | `core_self` | 人格核心（identity/values/boundaries）+ 很短的“我是谁、我最在乎什么”叙事；引用 persona 9 组 | Galaxy 的身份/价值/边界/气质 | 1 组引用 + ≤200 字叙事 | persona 同步 + 审批提案 |
 | `core_people` | 最在意的人：`{key/name, relation, why_it_matters, closeness, trust, cues, key_memory_ids, evidence, status, version}` | 最在意的用户/重要角色 | ≤5 人 | 用户明确 + 反复证据 → L4 agent 提案 → 审批 |
-| `core_loves` | 最喜欢的事/物：`{thing, kind(activity|object|topic|ritual), why, intensity, cues, key_memory_ids, evidence}` | 最喜欢做的事/珍视的物/话题 | ≤8 项 | 同上 |
+| `core_loves` | 最喜欢的事/物：`{thing, kind(activity\|object\|topic\|ritual), why, intensity, cues, key_memory_ids, evidence}` | 最喜欢做的事/珍视的物/话题 | ≤8 项 | 同上 |
 | `core_drives` | 核心驱动/执念/长期愿望：`{drive, description, priority, evidence}` | 追求理解/陪伴/创造/守护 | ≤5 项 | 同上 |
 
 - **判定标准**：只有“最在意/最喜欢/人格/核心驱动”入 L4；普通关系、普通偏好、一次性喜欢、日常事件、知识点、梗卡、任务上下文一律不进。
@@ -1027,7 +1116,7 @@ Main Hub（单一写者：SQLite WAL + 递归锁 + 事务/幂等 + 事件/账本
 | `GALAXY_CORE_AUTO_APPROVAL` | off→on（P3 验收后） | core 自动审批链 + L4 自动改写 | P3 |
 | `GALAXY_MIND_STATE` | off→on | 精神/情绪/小时审查/vision blur/drink/配额 | P4 |
 | `GALAXY_AGENT_EXPERIENCE` | off→on | 经验沉淀/检索/共享 | P2 |
-| `GALAXY_EMBED_PROVIDER` 等 | `none` | `none|local_openai|...`；默认无则纯线索/词法 | P0/P1 |
+| `GALAXY_EMBED_PROVIDER` 等 | `none` | `none\|local_openai\|...`；默认无则纯线索/词法 | P0/P1 |
 | 现有 `GALAXY_LAYERED_MIND` 等 | 不变 | 保留兼容 | — |
 
 > 默认关闭直到阶段验收；P5 根据验收决定“layered 模式下默认开启哪些”，并更新 README/验收/默认配置；legacy 默认永远保持旧行为（除非用户显式开）。
@@ -1174,7 +1263,7 @@ Main Hub（单一写者：SQLite WAL + 递归锁 + 事务/幂等 + 事件/账本
 
 #### P0 — 数据与检索底座（知识卡 + 线索图 + 混合检索 + 兼容/旧账）
 - **目标**：先把“线索知识库 + 线索/向量混合检索”做成可用、可测、可回退的底座；不动主 chat 行为（flag off 仍旧行为；flag on 可新检索）。
-- **交付**：`mm_knowledge_cards`/`mm_cue_entities`/`mm_cue_relations`/`mm_card_cues`/`mm_embeddings`/`mm_card_audit`/KB 工具/回填；线索归一/别名/关系；混合检索评分与 `GET /api/knowledge/cards`/`/api/memory/search?hybrid=1`；embedding 抽象 + fake embedder + 无向量降级；`讲解石` fixture 测试；旧 `l4_gate` 加 `axis:"space"` 标签/旧账（`bound_ids`/`bound_total`）修复或明确标记；知识卡/线索变更事件/审计；flag `GALAXY_KB_HYBRID`/`GALAXY_KB_VECTORS`；附已知问题/迁移说明。
+- **交付**：`mm_knowledge_cards`/`mm_cue_entities`/`mm_cue_relations`/`mm_card_cues`/`mm_embeddings`/`mm_card_audit`/KB 工具/回填；线索归一/别名/关系；混合检索评分与 `GET /api/knowledge/cards`/`/api/memory/search?hybrid=1`；embedding 抽象 + fake embedder + 无向量降级；`讲解石` fixture 测试；线索索引证据回链 event/thread id、可重建，并保留“复用旧 cues/thread_links 不新增表”备选（§2.5-C5）；旧 `l4_gate` 加 `axis:"space"` 标签/旧账（`bound_ids`/`bound_total`）修复或明确标记；知识卡/线索变更事件/审计；flag `GALAXY_KB_HYBRID`/`GALAXY_KB_VECTORS`；附已知问题/迁移说明。
 - **依赖**：无（可最先）；可与 P1 并行（共享 schema 需冻结）。
 - **DoD**：新表建/迁移/回填幂等；讲解石 cue/关系/语义/模糊四路径命中；无关不命中/不注入；知识卡中性/来源/敏感/roleplay/删除传播；旧 140+27+14 全过；无用户确认（本阶段无运行期交互）；flags 开/关均可回退。
 - **风险/回退**：schema 变更→additive/flag；无 embedding→线索/词法可用；旧 l4 行为→保留字段/映射。
@@ -1191,7 +1280,7 @@ Main Hub（单一写者：SQLite WAL + 递归锁 + 事务/幂等 + 事件/账本
 
 #### P1 — 时间层生命周期：L1 跨天 / L2 / L3 / 当天检索 / 日切丢弃
 - **目标**：建立“L1 跨天滚动、L2 当天一句话、L3 当天层、当天检索只查当天压缩池、日切冻结/丢弃”的完整生命周期；先不依赖 KB/L4 agent（可先用规则承接/flag 关）。
-- **交付**：`mm_l1_turns`/`mm_l2_summaries`/`mm_l3_items`/`mm_day_settlements`/staging 表；L1 窗口/挤出（轮数/字符、不按日清）；L2 摘要（LLM/模板降级、幂等）；L3 生成（规则/可选 LLM）；当天检索（L2+L3，线索/语义，无向量降级）；日切冻结/异步结算骨架/丢弃/TTL/审计；上下文组装接入 `context_tiers` flag；L1 跨天/Day2 测试；时钟推进/待机跨日/跳日/回拨测试；API `/api/memory/daily`/`/tiers`/`/maintenance/days`（只读）；Day1→Day2 E2E（无 KB/L4 时丢弃；flag）。
+- **交付**：`mm_l1_turns`/`mm_l2_summaries`/`mm_l3_items`/`mm_day_settlements`/staging 表；L1 窗口/挤出（轮数/字符、不按日清）；L2 摘要（LLM/模板降级、幂等）；L3 生成（规则/可选 LLM）；当天检索（L2+L3，线索/语义，无向量降级）；日切冻结/异步结算骨架/丢弃/TTL/审计；上下文组装接入 `context_tiers` flag；L1 跨天/Day2 测试；新 mm 状态表与旧 events 审计桥接/旧 memory 不迁移（§2.5-C4/C6）；L2/L3 ephemeral 的审计元数据/丢弃记录；时钟推进/待机跨日/跳日/回拨测试；API `/api/memory/daily`/`/tiers`/`/maintenance/days`（只读）；Day1→Day2 E2E（无 KB/L4 时丢弃；flag）。
 - **依赖**：P0 schema 可并行；Context Curator 先以“确定性/可选 LLM”最小形态存在，为 P2 正式 agent 化。
 - **DoD**：L1 跨天保留/仅窗口淘汰；L2 一句话/降级/归属；L3 当天/上限；Day1 检索只命中当天；Day2 旧 L2/L3 不注入/不可检索；L1 仍在；日切幂等/失败 staging/TTL/多日跳/回拨/重启恢复；旧基线全过；无用户确认；flag 可关。
 - **风险/回退**：日切数据丢失→staging/审计/可重跑；L1 过长→窗口可调；摘要质量→降级/回归；旧 history→flag 保持旧。
@@ -1225,7 +1314,7 @@ Main Hub（单一写者：SQLite WAL + 递归锁 + 事务/幂等 + 事件/账本
 
 #### P3 — L4 灵魂核心与 Core 自动改写严格审批链（零用户确认）
 - **目标**：落地 L4 灵魂核心四类（core_self/people/loves/drives）；独立 L4 Core Agent 只吸灵魂核心；3 独立 reviewer + Manager + 硬门槛 + 观察期/自动回滚 + 审计；core 自动改写运行期无需用户确认；外部手动 admin 路径兼容。
-- **交付**：`mm_l4_core/versions/core_change_requests/core_reviews/core_approval_audit`；L4 Core Agent（独立）；R1/R2/R3 评审角色（独立上下文/prompt/可选模型；LLM 不可用 fail-closed/parked 不放行）；Manager 终审（不能翻案）；硬门槛/证据评分/幅度/频率/冷却/并发 CAS；观察期/自动回滚；`core_change_*`/`l4_core_changed` 事件、审计 API/只读面板；L4 prompt 段（永驻、不裁）/检索加权；L4-KB key_memory_ids 链接；手动 admin 路径保留/测试分层；旧 core 测试更新（外部 admin 仍拒；内部自动链可落库）；无用户确认测试（全流程 spy）；证据/注入/自证/roleplay/精神/自评/超幅/超频/评审共谋拒绝；观察期转正/回滚；并发；真实/模拟评审质量抽检；旧基线全过。
+- **交付**：`mm_l4_core/versions/core_change_requests/core_reviews/core_approval_audit`；L4 Core Agent（独立）；R1/R2/R3 评审角色（独立上下文/prompt/可选模型；LLM 不可用 fail-closed/parked 不放行）；Manager 终审（不能翻案）；硬门槛/证据评分/幅度/频率/冷却/并发 CAS；观察期/自动回滚；`core_change_*`/`l4_core_changed` 事件、审计 API/只读面板；L4 prompt 段（永驻、不裁）/检索加权；L4-KB key_memory_ids 链接；手动 admin 路径保留/测试分层（旧 core admin 测试拆两层：外部/手动仍 admin；内部自动链可落库，§2.5-C2）；旧 core 测试更新；无用户确认测试（全流程 spy）；证据/注入/自证/roleplay/精神/自评/超幅/超频/评审共谋拒绝；观察期转正/回滚；并发；真实/模拟评审质量抽检；旧基线全过。
 - **依赖**：P2 runtime/Manager/board/经验/KB（证据可来自 KB/L2/L3/events）；P0/P1 L1/L2/L3/日切（L4 吸纳日切读 L3）。
 - **DoD**：L4 四类可读写/常驻/版本；知识不进 L4；auto 提案 3/3 自动落库（无用户/admin）；任一拒绝/硬门槛拒绝；观察期+回滚；审计完整；外部安全不降级；运行期零确认；L4 检索权重生效但不锁知识；旧基线全过；flag `GALAXY_CORE_AUTO_APPROVAL` 可关回手动/提案模式。
 - **风险/回退**：审批过严导致 L4 长期不更新→调证据阈值/观察参数但保持严格；评审不可用→parked/重试，不找用户；自动 core 异常→观察期回滚/flag 关闭/用户手动回滚；评审同质化→不同 prompt/模型/红队；测试用 fake reviewer 确定性 + 真实模型抽检。
@@ -1259,7 +1348,7 @@ Main Hub（单一写者：SQLite WAL + 递归锁 + 事务/幂等 + 事件/账本
 
 #### P5 — 面板/DSH/可观测、真实模型/Chromium/全量/打包与灰度
 - **目标**：把新系统可看/可审计/可运维；完成真实模型/浏览器/全量/包验收；决定默认开启与发布；文档/验收/审计同步；旧基线持续全绿。
-- **交付**：Web 面板（知识库/今日层/L4 审批/维护层 team+board+需求板+经验/精神/vision/日切/审计）；聊天回执/环境卡展示；DSH 只读工具/prompt 段/client 卡；只读 API/审计回放/调试端点；指标/告警/清理/备份/向量重建/删除传播；真实模型多轮（梗/旧知识/L1 跨天/L3 丢弃/精神/酒/审批无确认/经验）；Playwright Chromium（新面板/回执/模糊/0 pageerror）；全仓 + 打包（新测试入包、SHA 校验、解压复测）；文档（README/API/INTERNAL/LAYERED/验收/审计/本计划/回归报告）；灰度/默认开关决策；未解决项如实记录。
+- **交付**：Web 面板（知识库/今日层/L4 审批/维护层 team+board+需求板+经验/精神/vision/日切/审计）；聊天回执/环境卡展示；DSH 只读工具/prompt 段/client 卡；只读 API/审计回放/调试端点；指标/告警/清理/备份/向量重建/删除传播；真实模型多轮（梗/旧知识/L1 跨天/L3 丢弃/精神/酒/审批无确认/经验）；Playwright Chromium（新面板/回执/模糊/0 pageerror）；全仓 + 打包（新测试入包、SHA 校验、解压复测）；文档（README/API/INTERNAL/LAYERED/验收/审计/本计划/回归报告）；按 §2.3–2.8 更新 UNIFIED/能力审计/验收/旧结论/兼容矩阵测试；灰度/默认开关决策；未解决项如实记录。
 - **依赖**：P0–P4 完成；可与 P4 后期并行准备 UI/文档。
 - **DoD**：所有 P0–P4 验收矩阵通过；真实模型语义抽检通过（区分自动信号/人工语义）；真实浏览器 0 pageerror；全仓/插件/DSH/selftest/解压包全过；无运行期用户确认断言通过；安全/注入/roleplay/审批/回滚/删除审计通过；包校验/文档/计数一致；默认开关明确；未通过项清单与修复计划。
 - **风险/回退**：真实模型不稳定→记录样本/调提示与配额，不掩盖；默认开启风险→保持 layered/flag；UI 模糊影响可读→可关/降级；包体/构建→新增文件纳入 allow-list；测试时长→分阶段/并行。
@@ -1328,7 +1417,7 @@ Main Hub（单一写者：SQLite WAL + 递归锁 + 事务/幂等 + 事件/账本
 
 本计划把用户确认的最终形态固定为：**“时间轴 L1–L4 常驻压缩（L1 跨天、L2/L3 当天次日丢弃、L4 灵魂核心）+ 空间轴低/高功耗激活（旧门控改名、高功耗可调任意旧知识）+ 永久知识库（线索联想+向量混合）+ 维护层多 agent/Manager/留言板/经验 + 精神面貌/情绪/小时审查/视野模糊/酒/联想配额 + 运行期零用户确认 + core 自动改写严格内部审批”**。
 
-- **当前状态**：仅完成计划文档；尚未改代码/表结构/测试/打包。现有 140 后端 + 27 DSH + 14 selftest 基线保持（上一轮 `8e89f08`）。
+- **当前状态**：仅完成计划文档；尚未改代码/表结构/测试/打包。现有 140 后端 + 27 DSH + 14 selftest 基线保持（上一轮 `8e89f08`）。与既有架构评估的重合/矛盾/修改/兼容对照见 §2.3–2.8（与 [UNIFIED_PERSON_ARCHITECTURE_PLAN.md](../../UNIFIED_PERSON_ARCHITECTURE_PLAN.md)、[GALAXY_PLUGIN_CAPABILITY_AUDIT.md](../../GALAXY_PLUGIN_CAPABILITY_AUDIT.md)、[PROGRAM_DETAIL_REGRESSION.md](PROGRAM_DETAIL_REGRESSION.md)、[LAYERED_MIND.md](LAYERED_MIND.md)、[INTERNAL_ARCHITECTURE.md](INTERNAL_ARCHITECTURE.md)、[GALAXY_PLUGIN_ACCEPTANCE.md](../../GALAXY_PLUGIN_ACCEPTANCE.md) 对照）。
 - **下一步**：按 §5.23 从 **P0（知识卡/线索图/混合检索/旧账+兼容）** 开始；P0 完成测试与 fixture（讲解石四路径）后再进入 P1 时间层生命周期；每完成一个小点按四问自检并回写文档/验收；阶段可独立验收/回退。
 - **需要用户做的事**：运行期不需要确认；仅在设计阶段如要调整 §5.22 的默认参数/开放项，直接说；否则按默认推进。用户仍保留事后查看、纠正、遗忘、回滚与手动 admin 治理。
 
