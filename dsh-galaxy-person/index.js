@@ -544,7 +544,7 @@ function tacitModeLabel(mode) {
   return mode || '潜意识'
 }
 
-/** Compact surroundings block (fixed anchors + dynamic position/body/phone). */
+/** Compact surroundings block (time/weather/sleep/today + fixed anchors + dynamic position/body/phone). */
 function describeSurroundings(prepare) {
   const env = isObject(prepare?.environment) ? prepare.environment : null
   if (!env) return ''
@@ -553,10 +553,19 @@ function describeSurroundings(prepare) {
   const body = isObject(dyn.body) ? dyn.body : {}
   const phone = isObject(dyn.phone) ? dyn.phone : {}
   const fixed = isObject(env.fixed) ? env.fixed : {}
-  const bits = [`位置：${pos.scene_name || pos.scene || '?'}·${pos.place || pos.location || '?'}`]
+  const time = isObject(env.time) ? env.time : {}
+  const weather = isObject(env.weather) ? env.weather : {}
+  const sleep = isObject(env.sleep) ? env.sleep : {}
+  const today = isObject(env.today) ? env.today : {}
+  const bits = []
+  if (time.brief || time.now) bits.push(`时间：${shortText(time.brief || time.now, 64)}`)
+  bits.push(`天气：${shortText(weather.description || '尚未同步', 84)}`)
+  if (sleep.brief) bits.push(`睡眠：${shortText(sleep.brief, 56)}`)
+  if (today.summary) bits.push(`今天：${shortText(today.summary, 64)}`)
+  bits.push(`位置：${pos.scene_name || pos.scene || '?'}·${pos.place || pos.location || '?'}`)
   if (fixed.layout) bits.push(`固定：${shortText(fixed.layout, 96)}`)
   bits.push(`动态：鞋=${body.shoes_on ? '穿着' : '没穿'}，脸=${body.face_washed ? '洗过' : '没洗'}，牙=${body.teeth_brushed ? '刷过' : '没刷'}，门=${body.door_open ? '开着' : '关着'}，床=${body.in_bed ? '在床上' : '不在床上'}，手机=${phone.held ? '在手上' : '不在手上'}（${shortText(phone.screen_text || '?', 40)}）`)
-  return `${bits.join('；')}。固定锚点位置不变；动态项/道具/手机屏幕由维护层随行动更新；未注册道具不要虚构。`
+  return `${bits.join('；')}。时间随行动推进、天气来自网络同步（未同步不要编造）、睡眠由维护层待机循环维护；固定锚点位置不变；动态项/道具/手机屏幕由维护层随行动更新；未注册道具不要虚构。`
 }
 
 /** Compact 默契贴片 block for the 【Galaxy 人格中枢】 prompt section (from prepare.l4.tacit). */
@@ -924,7 +933,7 @@ export function buildPromptBlock(prepare, options = {}) {
   push('自我核心', selfCoreText || '未获取到自我核心投影（可调用 galaxy_self_core 查询）', 410)
   push('关系/情绪', relationBlock || '未获取到关系/情绪段', 140)
   push('世界/动作', worldBlock || '未获取到世界/动作状态', 310)
-  if (surroundingsBlock) push('周围环境', surroundingsBlock, 190)
+  if (surroundingsBlock) push('周围环境', surroundingsBlock, 300)
   push('手机与外部消息', phoneBlock, 330)
   push('记忆证据', memoryBlock || '暂无可引用的记忆证据', 280)
   push('L4 记忆入口', gateBlock, 300)
@@ -2417,7 +2426,7 @@ export function apply(ctx, rawConfig = {}) {
 
   registerTool({
     name: 'galaxy_mind_turn',
-    description: '分层意识/维护层的一轮完整推进（POST /api/chat layered=true）：把用户原话交给意识层产出“想（thought）/做（doing）”，再由维护层把 doing 变成真实动作、注册场景道具、校验连续性并更新周围环境/手机屏幕，返回 【想】【做】【世界变化/被拦截场景描述】【周围环境】【回应】。分层模式下这是推进世界/手机/动作的唯一通道；维护层拦截（如门口直接睡觉）时会返回场景描述，请据此让用户/下一步调整。',
+    description: '分层意识/维护层的一轮完整推进（POST /api/chat layered=true）：把用户原话交给意识层产出“想（thought）/做（doing）”，再由维护层把 doing 变成真实动作、注册场景道具、校验连续性并更新周围环境/手机屏幕/时间，返回 【想】【做】【世界变化/被拦截场景描述】【时间】【天气】【睡眠待机】【周围环境】【回应】。分层模式下这是推进世界/手机/动作的唯一通道；维护层拦截（如门口直接睡觉）时会返回场景描述，请据此让用户/下一步调整。“睡觉”连续性通过后维护层会待机到次日早上（或白天小睡 2 小时），可能因打雷/手机响/失眠提前唤醒并给出世界变化/睡眠待机。',
     parameters: {
       type: 'object',
       properties: {
@@ -2455,9 +2464,25 @@ export function apply(ctx, rawConfig = {}) {
       }
       if (data.unhandled) lines.push('（维护层没有匹配到需要改变环境的动作；环境保持不变）')
       const env = isObject(data.environment) ? data.environment : null
+      const timeInfo = isObject(data.time) ? data.time : (isObject(env?.time) ? env.time : {})
+      const weatherInfo = isObject(data.weather) ? data.weather : (isObject(env?.weather) ? env.weather : {})
+      if (timeInfo.brief || timeInfo.now) lines.push(`【时间】${shortText(timeInfo.brief || timeInfo.now, 80)}`)
+      if (weatherInfo.description) lines.push(`【天气】${shortText(weatherInfo.description, 110)}`)
+      const sleepInfo = isObject(data.sleep) ? data.sleep : null
+      if (sleepInfo && (sleepInfo.ran === true || sleepInfo.quality)) {
+        const reasons = { thunder: '被雷声吵醒', phone: '被手机响吵醒', insomnia: '失眠还醒着', morning: '睡到早上自然醒', nap: '小睡后自然醒' }
+        const reason = reasons[sleepInfo.awake_reason] || sleepInfo.awake_reason || '醒来'
+        let sl = `【睡眠待机】${sleepInfo.from || '?'} → ${sleepInfo.to || '?'}（${reason}`
+        if (sleepInfo.woke_early === true) sl += '，提前醒来，还在床上'
+        sl += `；睡了 ${sleepInfo.sleep_minutes ?? '?'} 分钟）`
+        const nightEvents = asArray(sleepInfo.events)
+        if (nightEvents.length) sl += `；夜间事件：${nightEvents.map((e) => `${e.type}(${e.probability})`).join('、')}`
+        lines.push(sl)
+      }
       if (env?.summary) lines.push(`【周围环境】${shortText(env.summary, 260)}`)
-      if (asArray(data.actions).length) {
-        lines.push(`【维护层执行】${data.actions.map((a) => a.tool || a.intent || '?').join('、')}`)
+      const execActions = asArray(data.actions).filter((a) => (a.tool || a.intent) !== 'noop')
+      if (execActions.length) {
+        lines.push(`【维护层执行】${execActions.map((a) => a.tool || a.intent || '?').join('、')}`)
       }
       if (data.speech) lines.push(`【回应】${shortText(data.speech, 500)}`)
       if (asArray(data.warnings).length) lines.push(`提示：${data.warnings.slice(0, 6).join('、')}`)
@@ -2468,7 +2493,7 @@ export function apply(ctx, rawConfig = {}) {
 
   registerTool({
     name: 'galaxy_environment',
-    description: '读取周围环境（GET /api/environment，只读）：固定环境/锚点（家：玄关/洗手间/卧室/房间/厨房；街道：路面/人行道/电线杆/路灯/斑马线）、当前位置、身体状态（鞋/脸/牙/门/床/手里/吃饭）、手机当前屏幕与内容（仅手机在手上时可见）、已注册道具与最近变化。用于分层模式或核对行动前环境；不改变环境。',
+    description: '读取周围环境（GET /api/environment，只读）：当前世界时间/日期（模拟时钟，随行动推进）、今日天气（网络同步）、睡眠状态与昨晚记录、今天做过的事、固定环境/锚点（家：玄关/洗手间/卧室/房间/厨房；街道：路面/人行道/电线杆/路灯/斑马线）、当前位置、身体状态（鞋/脸/牙/门/床/手里/吃饭）、手机当前屏幕与内容（仅手机在手上时可见）、已注册道具与最近变化。用于分层模式或核对行动前环境；不改变环境（会触发天气缓存刷新）。',
     parameters: { type: 'object', properties: {}, required: [] },
     async run(_args, exec) {
       checkAbort(exec)
@@ -2478,7 +2503,15 @@ export function apply(ctx, rawConfig = {}) {
       const dyn = isObject(env.dynamic) ? env.dynamic : {}
       const body = isObject(dyn.body) ? dyn.body : {}
       const phone = isObject(dyn.phone) ? dyn.phone : {}
+      const time = isObject(env.time) ? env.time : {}
+      const weather = isObject(env.weather) ? env.weather : {}
+      const sleep = isObject(env.sleep) ? env.sleep : {}
+      const today = isObject(env.today) ? env.today : {}
       const lines = ['【周围环境】']
+      if (time.brief || time.now) lines.push(`当前时间：${time.brief || time.now}`)
+      lines.push(`今日天气：${weather.description || '尚未同步'}`)
+      if (sleep.brief) lines.push(`睡眠：${sleep.brief}${sleep.asleep ? '（正在睡觉/待机中）' : (sleep.in_bed ? '（现在躺在床上醒着）' : '')}`)
+      if (today.summary) lines.push(`今天：${today.summary}`)
       lines.push(`位置：${pos.scene_name || pos.scene || '?'}·${pos.place || pos.location || '?'}（${pos.scene || '?'}/${pos.location || '?'}）`)
       if (fixed.layout) lines.push(`固定：${fixed.layout}`)
       const anchors = asArray(fixed.anchors).map((a) => `${a.name || a.id}@${a.location || '?'}`)

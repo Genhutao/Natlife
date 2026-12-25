@@ -1,10 +1,16 @@
 #include "config.hpp"
 
 #include <cstdlib>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <sstream>
+#include <string>
+
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 namespace galaxy {
 
@@ -12,12 +18,46 @@ namespace fs = std::filesystem;
 
 namespace {
 
-std::string env_str(const char* name) {
-    const char* v = std::getenv(name);
-    return v ? std::string(v) : std::string();
+#ifdef _WIN32
+std::string wide_to_utf8(const wchar_t* w) {
+    if (!w || !*w) return "";
+    int n = WideCharToMultiByte(CP_UTF8, 0, w, -1, nullptr, 0, nullptr, nullptr);
+    if (n <= 0) return "";
+    std::string s(static_cast<size_t>(n), '\0');
+    WideCharToMultiByte(CP_UTF8, 0, w, -1, s.data(), n, nullptr, nullptr);
+    while (!s.empty() && s.back() == '\0') s.pop_back();
+    return s;
 }
 
-bool env_present(const char* name) { return std::getenv(name) != nullptr; }
+std::wstring env_wide_name(const char* name) {
+    std::wstring w;
+    for (const char* p = name; p && *p; ++p) w.push_back(static_cast<wchar_t>(static_cast<unsigned char>(*p)));
+    return w;
+}
+#endif
+
+std::string env_str(const char* name) {
+#ifdef _WIN32
+    // Windows environment variables are UTF-16; plain getenv() converts them to
+    // the ANSI code page and corrupts non-ASCII values (e.g. GALAXY_WEATHER_CITY
+    // = 北京 / 测试城). Read wide and convert to UTF-8.
+    const std::wstring wname = env_wide_name(name);
+    const wchar_t* wv = _wgetenv(wname.c_str());
+    return wv ? wide_to_utf8(wv) : std::string();
+#else
+    const char* v = std::getenv(name);
+    return v ? std::string(v) : std::string();
+#endif
+}
+
+bool env_present(const char* name) {
+#ifdef _WIN32
+    const std::wstring wname = env_wide_name(name);
+    return _wgetenv(wname.c_str()) != nullptr;
+#else
+    return std::getenv(name) != nullptr;
+#endif
+}
 
 bool parse_bool(const std::string& v, bool def) {
     std::string s = to_lower_ascii(trim(v));
@@ -126,6 +166,19 @@ Config Config::load(const std::string& home_override, const std::string& host_ov
             b("auto_consolidate", c.auto_consolidate);
             b("strict_roleplay_isolation", c.strict_roleplay_isolation);
             b("layered_mind", c.layered_mind);
+            i("timezone_offset_min", c.timezone_offset_min);
+            s("timezone_name", c.timezone_name);
+            s("clock_start", c.clock_start);
+            b("weather_enabled", c.weather_enabled);
+            s("weather_url", c.weather_url);
+            d("weather_lat", c.weather_lat);
+            d("weather_lon", c.weather_lon);
+            s("weather_city", c.weather_city);
+            d("weather_timeout", c.weather_timeout);
+            i("weather_ttl_sec", c.weather_ttl_sec);
+            d("standby_thunder_prob", c.standby_thunder_prob);
+            d("standby_message_prob", c.standby_message_prob);
+            d("standby_insomnia_prob", c.standby_insomnia_prob);
             s("cors_origins", c.cors_origins);
             s("default_thread_kind", c.default_thread_kind);
             s("mock_script_path", c.mock_script_path);
@@ -157,6 +210,20 @@ Config Config::load(const std::string& home_override, const std::string& host_ov
     if (env_present("GALAXY_PLUGIN_AUTO_CONSOLIDATE")) c.auto_consolidate = parse_bool(env_str("GALAXY_PLUGIN_AUTO_CONSOLIDATE"), c.auto_consolidate);
     if (env_present("GALAXY_PLUGIN_STRICT_ROLEPLAY_ISOLATION")) c.strict_roleplay_isolation = parse_bool(env_str("GALAXY_PLUGIN_STRICT_ROLEPLAY_ISOLATION"), c.strict_roleplay_isolation);
     if (env_present("GALAXY_LAYERED_MIND")) c.layered_mind = parse_bool(env_str("GALAXY_LAYERED_MIND"), c.layered_mind);
+    if (env_present("GALAXY_TIMEZONE_OFFSET_MIN")) c.timezone_offset_min = parse_int(env_str("GALAXY_TIMEZONE_OFFSET_MIN"), c.timezone_offset_min);
+    env_s("GALAXY_TIMEZONE", c.timezone_name);
+    env_s("GALAXY_CLOCK_START", c.clock_start);
+    if (env_present("GALAXY_WEATHER_ENABLED")) c.weather_enabled = parse_bool(env_str("GALAXY_WEATHER_ENABLED"), c.weather_enabled);
+    env_s("GALAXY_WEATHER_URL", c.weather_url);
+    if (env_present("GALAXY_WEATHER_LAT")) c.weather_lat = parse_double(env_str("GALAXY_WEATHER_LAT"), c.weather_lat);
+    if (env_present("GALAXY_WEATHER_LON")) c.weather_lon = parse_double(env_str("GALAXY_WEATHER_LON"), c.weather_lon);
+    env_s("GALAXY_WEATHER_CITY", c.weather_city);
+    if (env_present("GALAXY_WEATHER_TIMEOUT")) c.weather_timeout = parse_double(env_str("GALAXY_WEATHER_TIMEOUT"), c.weather_timeout);
+    if (env_present("GALAXY_WEATHER_TTL_SEC")) c.weather_ttl_sec = parse_int(env_str("GALAXY_WEATHER_TTL_SEC"), c.weather_ttl_sec);
+    if (env_present("GALAXY_STANDBY_THUNDER_PROB")) c.standby_thunder_prob = parse_double(env_str("GALAXY_STANDBY_THUNDER_PROB"), c.standby_thunder_prob);
+    if (env_present("GALAXY_STANDBY_MESSAGE_PROB")) c.standby_message_prob = parse_double(env_str("GALAXY_STANDBY_MESSAGE_PROB"), c.standby_message_prob);
+    if (env_present("GALAXY_STANDBY_INSOMNIA_PROB")) c.standby_insomnia_prob = parse_double(env_str("GALAXY_STANDBY_INSOMNIA_PROB"), c.standby_insomnia_prob);
+    if (env_present("GALAXY_STANDBY_SEED")) c.standby_seed = static_cast<int64_t>(parse_double(env_str("GALAXY_STANDBY_SEED"), static_cast<double>(c.standby_seed)));
     env_s("GALAXY_PLUGIN_API_KEY", c.api_key);
     env_s("GALAXY_PLUGIN_CORS_ORIGINS", c.cors_origins);
     env_s("GALAXY_MAIN_PROVIDER", c.main_provider);
@@ -182,6 +249,14 @@ Config Config::load(const std::string& home_override, const std::string& host_ov
     if (c.memory_limit > 20) c.memory_limit = 20;
     if (c.action_limit < 1) c.action_limit = 1;
     if (c.prompt_max_chars < 300) c.prompt_max_chars = 300;
+    if (c.timezone_offset_min < -720) c.timezone_offset_min = -720;
+    if (c.timezone_offset_min > 840) c.timezone_offset_min = 840;
+    if (c.weather_timeout < 1.0) c.weather_timeout = 1.0;
+    if (c.weather_timeout > 30.0) c.weather_timeout = 30.0;
+    if (c.weather_ttl_sec < 30) c.weather_ttl_sec = 30;
+    c.standby_thunder_prob = clampd(c.standby_thunder_prob, 0.0, 1.0);
+    c.standby_message_prob = clampd(c.standby_message_prob, 0.0, 1.0);
+    c.standby_insomnia_prob = clampd(c.standby_insomnia_prob, 0.0, 1.0);
     c.ensure_dirs();
     {
         std::error_code ec;
@@ -227,6 +302,13 @@ json Config::to_public() const {
     j["auto_consolidate"] = auto_consolidate;
     j["strict_roleplay_isolation"] = strict_roleplay_isolation;
     j["layered_mind"] = layered_mind;
+    j["time"] = {{"timezone_offset_min", timezone_offset_min}, {"timezone", timezone_name},
+                 {"clock_start", clock_start}};
+    j["weather"] = {{"enabled", weather_enabled}, {"url", weather_url},
+                    {"lat", weather_lat}, {"lon", weather_lon}, {"city", weather_city},
+                    {"timeout", weather_timeout}, {"ttl_sec", weather_ttl_sec}};
+    j["standby"] = {{"thunder_prob", standby_thunder_prob}, {"message_prob", standby_message_prob},
+                    {"insomnia_prob", standby_insomnia_prob}, {"seed", standby_seed}};
     j["api_key_set"] = !api_key.empty();
     j["cors_origins"] = cors_origins;
     return j;

@@ -129,6 +129,8 @@ public:
     json environment();
     json maintenance_tools();
     json maintenance_act(const json& body);  // direct maintenance tool call (UI/tests/human)
+    json maintenance_time(const json& body);  // set/advance/sync-real the in-world clock
+    json weather_refresh();                   // force network weather sync
     // ai_view=true masks message content/unread/pending when the phone is not held
     // (the AI-facing view used by DSH tools); observer (default) is for the human UI.
     json phone_inbox(const std::string& thread_id, const std::string& status, int limit, bool ai_view = false);
@@ -218,7 +220,16 @@ private:
     json phone_prompt_locked(const std::string& thread_id);
     bool phone_held_locked();
     // maintenance / surroundings layer (maintenance.cpp)
-    json surroundings_locked();
+    // allow_weather_sync: permit a blocking network weather fetch when the cache
+    // is missing/stale (chat/environment yes; dsh_prepare/state no).
+    json surroundings_locked(bool allow_weather_sync = false);
+    // Maintenance standby loop: called by the `sleep` tool after continuity
+    // checks pass. "想/做" decided sleep; the maintenance layer stands by until
+    // morning and may probabilistically wake the agent for grounded night events
+    // (thunder from synced weather, many phone notifications, insomnia inferred
+    // from today's behavior). Returns {ok, world_update, world_update...}.
+    json standby_sleep_locked(const std::string& thread_id, bool roleplay,
+                              std::vector<std::string>& event_ids);
     // Execute a consciousness `doing` phrase through the maintenance tool layer:
     // plan → precheck continuity → execute tools → register props / update body,
     // phone screen and environment → return world_update + blocked/missing info.

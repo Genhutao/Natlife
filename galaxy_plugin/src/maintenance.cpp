@@ -18,8 +18,14 @@
 
 #include "hub.hpp"
 
+#include "envtime.hpp"
+
 #include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <cstdint>
 #include <functional>
+#include <map>
 #include <set>
 
 namespace galaxy {
@@ -97,7 +103,7 @@ std::string scene_layout(const std::string& scene) {
 json body_defaults() {
     return json{{"shoes_on", false}, {"face_washed", false}, {"teeth_brushed", false},
                 {"door_open", false}, {"in_bed", false}, {"holding", nullptr}, {"ate", false},
-                {"last_tool", ""}, {"updated_at", ""}};
+                {"asleep", false}, {"awake_reason", ""}, {"last_tool", ""}, {"updated_at", ""}};
 }
 
 void ensure_agent(Database& db) {
@@ -262,18 +268,230 @@ json tool_list_json(const std::vector<MTool>& tools) {
     return arr;
 }
 
+// ---------------------------------------------------------------------------
+// Time / day-log / RNG / sleep helpers (env_kv; clock & weather in envtime.cpp)
+// ---------------------------------------------------------------------------
+
+int tool_count(const json& tools, const std::string& name) {
+    if (!tools.is_object() || !tools.contains(name)) return 0;
+    const auto& v = tools[name];
+    if (v.is_number_integer()) return v.get<int>();
+    if (v.is_number()) return static_cast<int>(v.get<double>());
+    return 0;
+}
+
+std::string daylog_summary(const json& dl) {
+    if (!dl.is_object()) return "";
+    json tools = dl.value("tools", json::object());
+    json counts = dl.value("counts", json::object());
+    if (!tools.is_object()) tools = json::object();
+    if (!counts.is_object()) counts = json::object();
+    std::vector<std::string> bits;
+    int phone_uses = jint(counts, "phone_uses", 0);
+    if (phone_uses > 0) bits.push_back("看手机 " + std::to_string(phone_uses) + " 次");
+    int outings = jint(counts, "outings", 0);
+    if (outings > 0) bits.push_back("出门 " + std::to_string(outings) + " 次");
+    int meals = jint(counts, "meals", 0);
+    if (meals > 0) bits.push_back("吃饭 " + std::to_string(meals) + " 次");
+    int naps = jint(counts, "naps", 0);
+    if (naps > 0) bits.push_back("白天休息 " + std::to_string(naps) + " 次");
+    int wash = tool_count(tools, "wash_face") + tool_count(tools, "brush_teeth");
+    if (wash > 0) bits.push_back("洗漱 " + std::to_string(wash) + " 次");
+    int shoes = tool_count(tools, "put_on_shoes") + tool_count(tools, "take_off_shoes");
+    if (shoes > 0) bits.push_back("换鞋 " + std::to_string(shoes) + " 次");
+    int moves = tool_count(tools, "move_to");
+    if (moves > 0) bits.push_back("走动 " + std::to_string(moves) + " 次");
+    int reads = tool_count(tools, "read");
+    if (reads > 0) bits.push_back("看书 " + std::to_string(reads) + " 次");
+    int late = jint(counts, "late_phone", 0);
+    if (late > 0) bits.push_back("深夜看手机 " + std::to_string(late) + " 次");
+    // No "今天：" prefix here: callers label it as 【今天】/今天： themselves.
+    if (bits.empty()) return "还没做什么特别的事";
+    return join(bits, "、");
+}
+
+json daylog_load(Database& db, const Config& cfg) {
+    json ci = envtime::clock_info(db, cfg);
+    std::string date = jstr(ci, "date", "");
+    auto st = envtime::kv_get(db, "daylog");
+    json dl = (st && st->is_object()) ? *st : json::object();
+    if (jstr(dl, "date", "") == date && !date.empty()) return dl;
+    // Date changed: archive the previous day's compact record (keep 3 days).
+    if (dl.is_object() && !jstr(dl, "date", "").empty()) {
+        auto arch = envtime::kv_get(db, "daylog_history");
+        json arr = (arch && arch->is_array()) ? *arch : json::array();
+        bool exists = false;
+        for (const auto& x : arr) {
+            if (x.is_object() && jstr(x, "date", "") == jstr(dl, "date", "")) exists = true;
+        }
+        if (!exists) {
+            arr.push_back({{"date", jstr(dl, "date", "")}, {"summary", daylog_summary(dl)},
+                           {"counts", dl.value("counts", json::object())},
+                           {"last_night", dl.value("last_night", json(nullptr))}});
+            while (arr.size() > 3) arr.erase(arr.begin());
+            envtime::kv_set(db, "daylog_history", arr);
+        }
+    }
+    return json{{"date", date},
+                {"day", jint(ci, "day", 1)},
+                {"counts", {{"phone_uses", 0}, {"late_phone", 0}, {"naps", 0}, {"meals", 0},
+                            {"outings", 0}, {"sleeps", 0}}},
+                {"tools", json::object()},
+                {"entries", json::array()},
+                {"last_night", nullptr}};
+}
+
+void daylog_save(Database& db, const json& dl) { envtime::kv_set(db, "daylog", dl); }
+
+void daylog_record(Database& db, const Config& cfg, const std::string& tool, const std::string& summary) {
+    if (tool.empty() || tool == "noop") return;
+    json ci = envtime::clock_info(db, cfg);
+    json dl = daylog_load(db, cfg);
+    json tools = dl.value("tools", json::object());
+    if (!tools.is_object()) tools = json::object();
+    tools[tool] = tool_count(tools, tool) + 1;
+    dl["tools"] = tools;
+    json counts = dl.value("counts", json::object());
+    if (!counts.is_object()) counts = json::object();
+    int hour = jint(ci, "hour", 12);
+    bool late = hour >= 21 || hour < 2;
+    if (tool == "use_phone") {
+        counts["phone_uses"] = jint(counts, "phone_uses", 0) + 1;
+        if (late) counts["late_phone"] = jint(counts, "late_phone", 0) + 1;
+    }
+    if (tool == "take_phone" && late) {
+        counts["late_phone"] = jint(counts, "late_phone", 0) + 1;
+    }
+    if (tool == "rest" && hour >= 7 && hour < 19) counts["naps"] = jint(counts, "naps", 0) + 1;
+    if (tool == "eat") counts["meals"] = jint(counts, "meals", 0) + 1;
+    if (tool == "walk_road") counts["outings"] = jint(counts, "outings", 0) + 1;
+    dl["counts"] = counts;
+    json entries = dl.value("entries", json::array());
+    if (!entries.is_array()) entries = json::array();
+    entries.push_back({{"at", jstr(ci, "time", "")}, {"tool", tool},
+                       {"summary", utf8_truncate(summary, 90)}});
+    while (entries.size() > 40) entries.erase(entries.begin());
+    dl["entries"] = entries;
+    daylog_save(db, dl);
+}
+
+// After a standby sleep cycle: attach the night record to the (possibly new)
+// day's log so "today"/"last night" stay coherent across midnight.
+void daylog_after_wake(Database& db, const Config& cfg, const json& last) {
+    json dl = daylog_load(db, cfg);
+    json counts = dl.value("counts", json::object());
+    if (!counts.is_object()) counts = json::object();
+    counts["sleeps"] = jint(counts, "sleeps", 0) + 1;
+    dl["counts"] = counts;
+    dl["last_night"] = last;
+    daylog_save(db, dl);
+}
+
+double rng_double(Database& db, const Config& cfg) {
+    json st = envtime::kv_get(db, "rng").value_or(json::object());
+    if (!st.is_object()) st = json::object();
+    uint64_t seed = 0;
+    if (cfg.standby_seed != 0) {
+        seed = static_cast<uint64_t>(cfg.standby_seed);
+    } else {
+        seed = static_cast<uint64_t>(jint64(st, "seed", 0));
+        if (seed == 0) {
+            seed = static_cast<uint64_t>(std::chrono::high_resolution_clock::now().time_since_epoch().count()) ^
+                   0x9E3779B97F4A7C15ULL;
+        }
+    }
+    uint64_t counter = static_cast<uint64_t>(std::max<int64_t>(0, jint64(st, "counter", 0)));
+    st["seed"] = static_cast<int64_t>(seed);
+    st["counter"] = static_cast<int64_t>(counter + 1);
+    envtime::kv_set(db, "rng", st);
+    uint64_t z = seed + counter * 0x9E3779B97F4A7C15ULL + 0xBF58476D1CE4E5B9ULL;
+    z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ULL;
+    z = (z ^ (z >> 27)) * 0x94D049BB133111EBULL;
+    z = z ^ (z >> 31);
+    return static_cast<double>(z >> 11) * (1.0 / 9007199254740992.0);
+}
+
+int tool_minutes(const std::string& tool) {
+    static const std::map<std::string, int> m = {
+        {"look", 2}, {"move_to", 2}, {"put_on_shoes", 1}, {"take_off_shoes", 1},
+        {"open_door", 1}, {"close_door", 1}, {"go_out", 3}, {"go_home", 3},
+        {"walk_road", 15}, {"take_phone", 1}, {"use_phone", 5}, {"put_phone", 1},
+        {"wash_face", 5}, {"brush_teeth", 3}, {"eat", 20}, {"cook", 15}, {"clean", 8},
+        {"read", 12}, {"rest", 30}, {"send_message", 1}, {"take_item", 1}, {"put_item", 1},
+        {"register_prop", 1},
+    };
+    auto it = m.find(tool);
+    return it == m.end() ? 0 : it->second;
+}
+
+// Environment-facing sleep projection (also rendered in the prompt).
+json sleep_view(Database& db) {
+    json body = load_body(db);
+    json sleep = envtime::kv_get(db, "sleep").value_or(json::object());
+    if (!sleep.is_object()) sleep = json::object();
+    json last = (sleep.contains("last") && sleep["last"].is_object()) ? sleep["last"] : json::object();
+    bool in_bed = jbool(body, "in_bed", false);
+    bool asleep = jbool(body, "asleep", false);
+    std::string reason = jstr(body, "awake_reason", "");
+    if (reason.empty() && in_bed) reason = jstr(last, "awake_reason", "");
+    std::string brief;
+    if (asleep) {
+        brief = "正在睡觉（待机中）";
+    } else if (in_bed && !reason.empty() && reason != "morning" && reason != "nap") {
+        auto hm = [](const std::string& s) { return s.size() >= 16 ? s.substr(11, 5) : s; };
+        std::string st = hm(jstr(last, "started_at", ""));
+        std::string wk = hm(jstr(last, "woke_at", ""));
+        if (reason == "thunder") brief = "夜里 " + st + " 睡下，" + wk + " 被雷声吵醒，还躺在床上没起来";
+        else if (reason == "phone") brief = "夜里 " + st + " 睡下，" + wk + " 被手机响吵醒，还躺在床上没起来";
+        else if (reason == "insomnia") brief = "夜里 " + st + " 躺下，" + wk + " 还醒着（失眠），还躺在床上";
+        else brief = "还躺在床上醒着";
+    } else if (!last.empty()) {
+        std::string start = jstr(last, "started_at", "");
+        std::string woke = jstr(last, "woke_at", "");
+        auto hm = [](const std::string& s) { return s.size() >= 16 ? s.substr(11, 5) : s; };
+        std::string ar = jstr(last, "awake_reason", "");
+        if (ar == "morning") brief = "昨夜 " + hm(start) + " 睡下，" + hm(woke) + " 自然醒";
+        else if (ar == "nap") brief = "白天 " + hm(start) + " 小睡了一会儿，" + hm(woke) + " 醒";
+        else if (ar == "thunder") brief = "夜里 " + hm(start) + " 睡下，" + hm(woke) + " 被雷声吵醒";
+        else if (ar == "phone") brief = "夜里 " + hm(start) + " 睡下，" + hm(woke) + " 被手机响吵醒";
+        else if (ar == "insomnia") brief = "夜里 " + hm(start) + " 躺下，" + hm(woke) + " 还醒着（失眠）";
+        else brief = "上次睡眠 " + hm(start) + "–" + hm(woke);
+    } else {
+        brief = "还没睡过";
+    }
+    json last_out = json::object();
+    if (!last.empty()) {
+        last_out = {{"started_at", jstr(last, "started_at", "")},
+                    {"woke_at", jstr(last, "woke_at", "")},
+                    {"planned_wake_at", jstr(last, "planned_wake_at", "")},
+                    {"awake_reason", jstr(last, "awake_reason", "")},
+                    {"quality", jstr(last, "quality", "")},
+                    {"woke_early", jbool(last, "woke_early", false)},
+                    {"sleep_minutes", jint(last, "sleep_minutes", 0)},
+                    {"description", jstr(last, "description", "")},
+                    {"today_before", jstr(last, "today_before", "")},
+                    {"events", last.value("events", json::array())}};
+    }
+    return json{{"asleep", asleep}, {"in_bed", in_bed}, {"awake_reason", reason},
+                {"brief", brief}, {"last", last_out}};
+}
+
 }  // namespace
 
 // ---------------------------------------------------------------------------
 // Public environment / maintenance API
 // ---------------------------------------------------------------------------
 
-json PersonHub::surroundings_locked() {
+json PersonHub::surroundings_locked(bool allow_weather_sync) {
     ensure_agent(db_);
     auto row = db_.one("SELECT * FROM env_agent WHERE id=1");
     std::string scene = row ? jstr(*row, "scene", "home") : "home";
     std::string location = row ? jstr(*row, "location", "room") : "room";
     json body = load_body(db_);
+    json time_info = envtime::clock_info(db_, cfg_);
+    json weather = envtime::weather_info(db_, cfg_, allow_weather_sync);
+    json sleep = sleep_view(db_);
+    json daylog = daylog_load(db_, cfg_);
     ensure_props(db_, scene);  // fixed anchors are materialized for the current scene
     json phone = phone_object(db_);
     json phone_dyn = phone_dynamic(db_, phone, body);
@@ -352,6 +570,10 @@ json PersonHub::surroundings_locked() {
     json prompt_dyn = {{"body", body}, {"phone", phone_view},
                        {"nearby", nearby}, {"recent_changes", recent}};
     json fixed = {{"layout", scene_layout(scene)}, {"anchors", anchors}};
+    json today = {{"date", jstr(daylog, "date", "")}, {"day", jint(daylog, "day", 1)},
+                  {"summary", daylog_summary(daylog)}, {"counts", daylog.value("counts", json::object())}};
+    auto standby_kv = envtime::kv_get(db_, "standby");
+    json standby = (standby_kv && standby_kv->is_object()) ? *standby_kv : json(nullptr);
     json out = {
         {"ok", true},
         {"scene", {{"id", scene}, {"name", scene_name(scene)}}},
@@ -361,23 +583,69 @@ json PersonHub::surroundings_locked() {
         {"dynamic", prompt_dyn},
         {"props", env_props},
         {"phone", phone_view},
+        {"time", time_info},
+        {"weather", weather},
+        {"sleep", sleep},
+        {"today", today},
+        {"standby", standby},
         {"updated_at", now_iso()},
-        {"note", "固定锚点位置不变；动态道具/位置/身体/手机屏幕由维护层随行动更新。手机未拿在手上时看不到屏幕内容。"},
+        {"note", "固定锚点位置不变；动态道具/位置/身体/手机屏幕/时间/天气/睡眠由维护层随行动与网络同步更新。手机未拿在手上时看不到屏幕内容。"},
     };
     // Compact human-readable summary (UI/DSH/timeline).
     std::ostringstream sum;
-    sum << scene_name(scene) << "·" << place_name(scene, location) << "；手机：" << jstr(phone_view, "screen_text", "");
+    sum << scene_name(scene) << "·" << place_name(scene, location) << "；"
+        << jstr(time_info, "now", "") << "（" << jstr(time_info, "period", "") << "）";
+    if (jbool(weather, "synced", false)) sum << "；" << jstr(weather, "city", "") << " " << jstr(weather, "condition", "");
+    else if (jbool(weather, "enabled", true) == false) sum << "；天气未启用";
+    else sum << "；天气未同步";
+    sum << "；手机：" << jstr(phone_view, "screen_text", "");
     sum << "；鞋=" << (jbool(body, "shoes_on", false) ? "穿着" : "没穿")
         << "，脸=" << (jbool(body, "face_washed", false) ? "洗过" : "没洗")
         << "，牙=" << (jbool(body, "teeth_brushed", false) ? "刷过" : "没刷")
         << "，门=" << (jbool(body, "door_open", false) ? "开着" : "关着");
+    if (jbool(body, "asleep", false)) sum << "，正在睡觉";
+    else if (jbool(body, "in_bed", false)) sum << "，在床上醒着";
     out["summary"] = sum.str();
     return out;
 }
 
 json PersonHub::environment() {
     std::lock_guard<std::recursive_mutex> lock(mu_);
-    return surroundings_locked();
+    return surroundings_locked(true);
+}
+
+json PersonHub::weather_refresh() {
+    std::lock_guard<std::recursive_mutex> lock(mu_);
+    json w = envtime::weather_refresh(db_, cfg_);
+    return json{{"ok", jbool(w, "synced", false)}, {"weather", w},
+                {"environment", surroundings_locked(false)}};
+}
+
+json PersonHub::maintenance_time(const json& body) {
+    std::lock_guard<std::recursive_mutex> lock(mu_);
+    bool changed = false;
+    if (body.is_object() && body.contains("set")) {
+        if (!body["set"].is_string()) throw ApiError(400, "bad_request", "set must be a string like 'YYYY-MM-DD HH:MM'");
+        if (!envtime::clock_set(db_, cfg_, body["set"].get<std::string>())) {
+            throw ApiError(400, "bad_request", "invalid time; expected 'YYYY-MM-DD HH:MM'");
+        }
+        changed = true;
+    }
+    if (body.is_object() && body.contains("advance_minutes")) {
+        double raw = body["advance_minutes"].is_number() ? body["advance_minutes"].get<double>() : 0.0;
+        int minutes = static_cast<int>(std::lround(raw));
+        if (minutes < 0) throw ApiError(400, "bad_request", "advance_minutes must be >= 0");
+        if (minutes > 7 * 24 * 60) minutes = 7 * 24 * 60;
+        envtime::clock_advance_minutes(db_, cfg_, minutes);
+        changed = true;
+    }
+    if (body.is_object() && jbool(body, "sync_real", false)) {
+        envtime::clock_set_ms(db_, cfg_, envtime::real_now_ms());
+        changed = true;
+    }
+    if (!changed) throw ApiError(400, "bad_request", "provide set, advance_minutes or sync_real");
+    json env = surroundings_locked(true);
+    return json{{"ok", true}, {"time", env["time"]}, {"environment", env}};
 }
 
 json PersonHub::maintenance_tools() {
@@ -407,14 +675,331 @@ json PersonHub::maintenance_tools() {
         {{"name", "register_prop"}, {"description", "动态注册场景道具（非固定锚点，如特定物件）。"}, {"params", json::array({"id", "name", "location", "kind"})}},
         {{"name", "take_item"}, {"description", "拿起房间物件（书/鱼/锅等）。"}, {"params", json::array({"target"})}},
         {{"name", "put_item"}, {"description", "放下房间物件（默认放回书桌/锅）。"}, {"params", json::array({"target", "container"})}},
+        {{"name", "advance_time"}, {"description", "让世界时间流逝若干分钟（维护层/测试/UI 用；不产生睡眠事件）。"}, {"params", json::array({"minutes"})}},
+        {{"name", "sync_weather"}, {"description", "立即从网络同步今日天气并缓存（Open-Meteo 兼容）。"}, {"params", json::array()}},
+        {{"name", "set_clock"}, {"description", "设置模拟世界时钟（测试/回放/调试；格式 YYYY-MM-DD HH:MM）。"}, {"params", json::array({"datetime"})}},
     });
     return json{{"ok", true}, {"tools", tools}, {"count", tools.size()},
-                {"note", "维护层工具：意识层看不到也不能调用；只由维护层根据 doing 使用。维护层校验连续性，失败时返回场景描述且不改环境。"}};
+                {"note", "维护层工具：意识层看不到也不能调用；只由维护层根据 doing 使用。维护层校验连续性，失败时返回场景描述且不改环境。sleep 成功后维护层会进入待机循环（到次日早上；可能因打雷/手机响/失眠概率性唤醒并更新世界）。"}};
 }
 
 // ---------------------------------------------------------------------------
 // Maintenance execution: plan → continuity precheck → tools → environment
 // ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// Maintenance standby loop (sleep → standby until morning, probabilistic wake)
+// ---------------------------------------------------------------------------
+//
+// The consciousness layer decided "睡觉" and the maintenance layer verified the
+// continuity preconditions. The maintenance layer now decides the loop:
+//   * night sleep (19:00–07:00): standby until next 07:00; daytime sleep: 2h nap;
+//   * step the night in 15-minute ticks and evaluate grounded wake events:
+//       - thunder: only when network-synced weather says thunder today;
+//       - phone: only when unanswered/pending phone notifications are waiting
+//         (more waiting notifications → higher probability; never leaks content
+//         or count into the prompt);
+//       - insomnia: base probability + today's behavior (daytime naps, late
+//         phone use, re-sleeping right after a night wake);
+//   * wake early → still in bed, `awake_reason` = thunder|phone|insomnia;
+//     otherwise natural morning wake → out of bed at 07:00;
+//   * all decisions/evidence go into the `standby_loop` event and `sleep` kv.
+//
+// The loop runs when the sleep tool executes (deterministic, testable) and
+// changes world state exactly as an asynchronous wake would: clock, body,
+// `sleep.last`, `today.last_night`, events, and the returned world_update.
+
+namespace {
+
+struct StandbyEvent {
+    std::string type;
+    int tick = 0;
+    double prob = 0.0;
+    bool on = false;
+    json evidence = json::array();
+    std::string desc;
+};
+
+std::string clamp_hm(const std::string& dt) { return dt.size() >= 16 ? dt.substr(11, 5) : dt; }
+
+double round3(double v) { return std::round(v * 1000.0) / 1000.0; }
+
+}  // namespace
+
+json PersonHub::standby_sleep_locked(const std::string& thread_id, bool roleplay,
+                                     std::vector<std::string>& event_ids) {
+    const Config& cfg = cfg_;
+    int64_t start_ms = envtime::clock_now_ms(db_, cfg);
+    envtime::LocalTime lt = envtime::local_time(start_ms, cfg.timezone_offset_min);
+    json sleep_kv = envtime::kv_get(db_, "sleep").value_or(json::object());
+    if (!sleep_kv.is_object()) sleep_kv = json::object();
+    json prev_last = (sleep_kv.contains("last") && sleep_kv["last"].is_object()) ? sleep_kv["last"] : json::object();
+    std::string prev_reason = jstr(prev_last, "awake_reason", "");
+    json daylog = daylog_load(db_, cfg);
+    json weather = envtime::weather_info(db_, cfg, true);
+    bool weather_synced = jbool(weather, "synced", false);
+    bool thunder_weather = weather_synced && jbool(weather, "thunder", false);
+    bool rain_weather = weather_synced && jbool(weather, "rain", false);
+    bool snow_weather = weather_synced && jbool(weather, "snow", false);
+    int phone_waiting = static_cast<int>(
+        db_.scalar_int("SELECT COUNT(*) AS n FROM phone_messages WHERE status IN ('pending','delivered')"));
+
+    // ---- standby window: night → next 07:00; daytime → 2h nap -----------------
+    bool day_sleep = !(lt.hour >= 19 || lt.hour < 7);
+    int64_t wake_ms = 0;
+    if (!day_sleep) {
+        if (lt.hour < 7) {
+            wake_ms = envtime::local_to_ms(lt.year, lt.month, lt.day, 7, 0, cfg.timezone_offset_min);
+            if (wake_ms <= start_ms) wake_ms += 86400000LL;
+        } else {
+            envtime::LocalTime tm = envtime::local_time(start_ms + 86400000LL, cfg.timezone_offset_min);
+            wake_ms = envtime::local_to_ms(tm.year, tm.month, tm.day, 7, 0, cfg.timezone_offset_min);
+        }
+    } else {
+        wake_ms = start_ms + 120 * 60000LL;
+    }
+    int total_min = static_cast<int>(std::max<int64_t>(1, (wake_ms - start_ms) / 60000LL));
+    int ticks = std::max(1, (total_min + 14) / 15);
+    auto tick_ms = [&](int ti) {
+        int64_t off = std::min<int64_t>(total_min, static_cast<int64_t>(ti + 1) * 15);
+        return start_ms + off * 60000LL;
+    };
+
+    // ---- grounded probabilities ----------------------------------------------
+    json counts = daylog.value("counts", json::object());
+    if (!counts.is_object()) counts = json::object();
+    int naps = jint(counts, "naps", 0);
+    int late_phone = jint(counts, "late_phone", 0);
+    bool resleep = (prev_reason == "thunder" || prev_reason == "phone" || prev_reason == "insomnia");
+    // Daytime naps do not evaluate night wake events (the night loop is for
+    // overnight standby); probabilities are 0 so `considered` stays honest.
+    double thunder_prob = (thunder_weather && !day_sleep) ? cfg.standby_thunder_prob : 0.0;
+    double msg_prob = 0.0;
+    if (!day_sleep) {
+        if (phone_waiting >= 2) {
+            msg_prob = std::min(0.95, cfg.standby_message_prob + 0.08 * std::min(phone_waiting - 2, 4));
+        } else if (phone_waiting == 1) {
+            msg_prob = cfg.standby_message_prob * 0.3;
+        }
+    }
+    double ins_prob = 0.0;
+    if (!day_sleep) {
+        ins_prob = cfg.standby_insomnia_prob + 0.14 * std::min(naps, 2) + 0.08 * std::min(late_phone, 2) +
+                   (resleep ? 0.20 : 0.0);
+        if (ins_prob > 0.9) ins_prob = 0.9;
+    }
+
+    std::vector<StandbyEvent> evs;
+    if (!day_sleep && ticks >= 3) {
+        int last_ok = std::min(ticks - 2, 999);  // leave the final tick(s) for waking
+        auto pick_tick = [&](int hi) {
+            hi = std::min(hi, last_ok);
+            if (hi < 0) hi = 0;
+            int n = hi + 1;
+            double r = rng_double(db_, cfg);
+            int pick = static_cast<int>(std::floor(r * n));
+            if (pick >= n) pick = n - 1;
+            return pick;
+        };
+        {
+            StandbyEvent e;
+            e.type = "thunder";
+            e.prob = thunder_prob;
+            e.evidence = json::array({std::string("weather=") + jstr(weather, "condition", "?"),
+                                      std::string("thunder=") + (thunder_weather ? "true" : "false")});
+            e.desc = "外面的雷一直打，把你吵醒了。你睁开眼，窗外一道闪电，雨点噼里啪啦砸在玻璃上，雷声一阵接一阵。";
+            if (e.prob > 0.0 && rng_double(db_, cfg) < e.prob) {
+                e.on = true;
+                e.tick = pick_tick(std::min(12, ticks - 2));  // within first ~3h
+            }
+            evs.push_back(e);
+        }
+        {
+            StandbyEvent e;
+            e.type = "phone";
+            e.prob = msg_prob;
+            e.evidence = json::array({phone_waiting >= 2 ? "睡前手机有未处理通知（持续震响）" : "睡前手机有一条未处理通知"});
+            e.desc = "手机在书桌上一直震、屏幕亮了又亮，把你吵醒了。你还没拿手机，看不到是谁发的、有什么消息。";
+            if (e.prob > 0.0 && rng_double(db_, cfg) < e.prob) {
+                e.on = true;
+                e.tick = pick_tick(std::min(10, ticks - 2));  // within first ~2.5h
+            }
+            evs.push_back(e);
+        }
+        {
+            StandbyEvent e;
+            e.type = "insomnia";
+            e.prob = ins_prob;
+            e.evidence = json::array({"基础概率", "今日作息/行为推断"});
+            if (naps > 0) e.evidence.push_back("今天白天休息过（不困）");
+            if (late_phone > 0) e.evidence.push_back("今天深夜用过手机（脑子还兴奋）");
+            if (resleep) e.evidence.push_back("刚被吵醒又尝试入睡");
+            e.desc = "你在床上翻来覆去，越想睡越睡不着——失眠了。屋里很静，脑子却清醒得很。";
+            if (e.prob > 0.0 && rng_double(db_, cfg) < e.prob) {
+                e.on = true;
+                e.tick = pick_tick(std::min(6, ticks - 2));  // within first ~1.5h
+            }
+            evs.push_back(e);
+        }
+    }
+
+    int chosen = -1;
+    for (size_t i = 0; i < evs.size(); ++i) {
+        if (!evs[i].on) continue;
+        if (chosen < 0 || evs[i].tick < evs[chosen].tick) chosen = static_cast<int>(i);
+    }
+    bool woke_early = chosen >= 0;
+    int64_t end_ms = woke_early ? tick_ms(evs[chosen].tick) : wake_ms;
+    if (woke_early && end_ms >= wake_ms) {
+        end_ms = std::max(start_ms + 60000LL, wake_ms - 60000LL);
+    }
+    int slept_min = static_cast<int>(std::max<int64_t>(1, (end_ms - start_ms) / 60000LL));
+
+    std::string start_dt = envtime::local_datetime(start_ms, cfg.timezone_offset_min);
+    std::string end_dt = envtime::local_datetime(end_ms, cfg.timezone_offset_min);
+    std::string wake_dt = envtime::local_datetime(wake_ms, cfg.timezone_offset_min);
+    std::string start_hm = clamp_hm(start_dt);
+    std::string end_hm = clamp_hm(end_dt);
+
+    std::string wake_reason;
+    std::string quality;
+    std::string world_update;
+    if (woke_early) {
+        const StandbyEvent& e = evs[chosen];
+        wake_reason = e.type;
+        quality = e.type;
+        if (e.type == "insomnia") {
+            world_update = "你 " + start_hm + " 躺下，躺了 " + std::to_string(slept_min) +
+                           " 分钟，翻来覆去、越想睡越睡不着——失眠了，还醒着躺在床上。";
+        } else {
+            world_update = "你 " + start_hm + " 躺下睡了。夜里 " + end_hm + "，" + e.desc +
+                           "你还在床上，没下床。";
+        }
+    } else if (day_sleep) {
+        wake_reason = "nap";
+        quality = "nap";
+        world_update = "你 " + start_hm + " 躺下睡了个午觉，" + end_hm + " 自然醒了。";
+    } else {
+        wake_reason = "morning";
+        quality = "morning";
+        world_update = "你 " + start_hm + " 躺下睡了，一觉睡到早上 " + end_hm + " 自然醒。天亮了，新的一天开始了。";
+        if (snow_weather) world_update += "窗外飘着雪。";
+        else if (rain_weather) world_update += "窗外还下着雨。";
+        else if (thunder_weather) world_update += "窗外天阴着，像是下过雷雨。";
+    }
+
+    // ---- apply state: clock, body, sleep kv, daylog, events ------------------
+    json events_json = json::array();
+    for (const auto& e : evs) {
+        if (!e.on) continue;
+        events_json.push_back({{"type", e.type},
+                               {"at", envtime::local_datetime(tick_ms(e.tick), cfg.timezone_offset_min)},
+                               {"probability", round3(e.prob)},
+                               {"evidence", e.evidence},
+                               {"description", e.desc}});
+    }
+    bool in_bed_after = woke_early;
+    json body = load_body(db_);
+    body["in_bed"] = in_bed_after;
+    body["asleep"] = false;
+    body["awake_reason"] = wake_reason;
+    body["last_tool"] = "sleep";
+    auto row = db_.one("SELECT scene FROM env_agent WHERE id=1");
+    std::string scene = row ? jstr(*row, "scene", "home") : "home";
+    save_agent(db_, scene, "bedroom", body);
+
+    json last = {{"started_at", start_dt},
+                 {"woke_at", end_dt},
+                 {"planned_wake_at", wake_dt},
+                 {"awake_reason", wake_reason},
+                 {"quality", quality},
+                 {"woke_early", woke_early},
+                 {"sleep_minutes", slept_min},
+                 {"day_sleep", day_sleep},
+                 {"events", events_json},
+                 {"description", world_update},
+                 {"weather", {{"synced", weather_synced}, {"condition", jstr(weather, "condition", "")},
+                              {"thunder", thunder_weather}, {"rain", rain_weather}, {"snow", snow_weather}}},
+                 {"today_before", daylog_summary(daylog)}};
+    sleep_kv["asleep"] = false;
+    sleep_kv["in_bed"] = in_bed_after;
+    sleep_kv["awake_reason"] = wake_reason;
+    sleep_kv["last"] = last;
+    sleep_kv["updated_at"] = now_iso();
+    envtime::kv_set(db_, "sleep", sleep_kv);
+
+    envtime::clock_set_ms(db_, cfg, end_ms);
+    daylog_after_wake(db_, cfg, last);
+
+    json evidence_summary = json::array();
+    for (const auto& e : evs) {
+        if (!e.on) continue;
+        evidence_summary.push_back({{"type", e.type}, {"probability", round3(e.prob)}, {"evidence", e.evidence}});
+    }
+    EventInput se;
+    se.topic = "standby_loop";
+    se.producer = "maintenance";
+    se.thread_id = thread_id;
+    se.roleplay = roleplay;
+    se.payload = {{"started_at", start_dt},
+                  {"planned_wake_at", wake_dt},
+                  {"woke_at", end_dt},
+                  {"woke_early", woke_early},
+                  {"awake_reason", wake_reason},
+                  {"quality", quality},
+                  {"sleep_minutes", slept_min},
+                  {"ticks", ticks},
+                  {"events", events_json},
+                  {"considered", {{"thunder_prob", round3(thunder_prob)}, {"message_prob", round3(msg_prob)},
+                                  {"insomnia_prob", round3(ins_prob)}}},
+                  {"weather", last["weather"]},
+                  {"behavior", {{"naps_today", naps > 0}, {"late_phone_today", late_phone > 0},
+                                {"resleep_after_wake", resleep}, {"day_sleep", day_sleep},
+                                {"summary", daylog_summary(daylog)}}},
+                  {"world_update", world_update}};
+    json sev = events_.append(se);
+    event_ids.push_back(sev["id"]);
+
+    json effects = {{"in_bed", in_bed_after},
+                    {"asleep", false},
+                    {"sleep_quality", quality},
+                    {"wake_reason", wake_reason},
+                    {"woke_at", end_dt},
+                    {"woke_early", woke_early},
+                    {"sleep_minutes", slept_min}};
+    json standby_info = {{"ran", true}, {"from", start_dt}, {"to", end_dt}, {"planned_wake_at", wake_dt},
+                         {"woke_early", woke_early}, {"quality", quality}, {"awake_reason", wake_reason},
+                         {"ticks", ticks}, {"events", events_json},
+                         {"considered", {{"thunder_prob", round3(thunder_prob)}, {"message_prob", round3(msg_prob)},
+                                         {"insomnia_prob", round3(ins_prob)}}},
+                         {"event_id", sev["id"]}};
+    envtime::kv_set(db_, "standby", standby_info);
+    json considered_out = {{"thunder_prob", round3(thunder_prob)}, {"message_prob", round3(msg_prob)},
+                           {"insomnia_prob", round3(ins_prob)}};
+    json behavior_out = {{"naps_today", naps > 0}, {"late_phone_today", late_phone > 0},
+                         {"resleep_after_wake", resleep}, {"day_sleep", day_sleep},
+                         {"summary", daylog_summary(daylog)}};
+    return json{{"ok", true},
+                {"ran", true},
+                {"world_update", world_update},
+                {"quality", quality},
+                {"sleep_quality", quality},
+                {"awake_reason", wake_reason},
+                {"woke_early", woke_early},
+                {"woke_at", end_dt},
+                {"started_at", start_dt},
+                {"from", start_dt},
+                {"to", end_dt},
+                {"planned_wake_at", wake_dt},
+                {"sleep_minutes", slept_min},
+                {"events", events_json},
+                {"considered", considered_out},
+                {"behavior", behavior_out},
+                {"weather", last["weather"]},
+                {"effects", effects},
+                {"standby", standby_info},
+                {"last", last}};
+}
 
 json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const std::string& thought,
                                            const std::string& thread_id, bool roleplay,
@@ -439,6 +1024,72 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
     json prop_ids = json::array();
     std::string world_update;
     std::string scene_description;
+    json sleep_info = json(nullptr);
+    auto reload_agent = [&]() {
+        auto r = db_.one("SELECT * FROM env_agent WHERE id=1");
+        if (r) {
+            scene = jstr(*r, "scene", scene);
+            location = jstr(*r, "location", location);
+        }
+        body = load_body(db_);
+        phone_held = jstr(phone_object(db_), "location", "") == "held";
+    };
+    // Roleplay is simulation only: snapshot the layered environment (agent,
+    // props, env_kv clock/weather/sleep/daylog/rng, plus phone object state) so
+    // a roleplay maintenance turn never mutates the real environment, time,
+    // weather, sleep record or phone screen. World actions already run through
+    // the roleplay path in WorldStore; this covers the maintenance-owned tables
+    // and phone state written by maintenance tools.
+    auto take_env_snapshot = [&]() -> json {
+        json snap = json::object();
+        if (auto r = db_.one("SELECT * FROM env_agent WHERE id=1")) snap["agent"] = *r;
+        json props = json::array();
+        for (const auto& r : db_.query("SELECT * FROM env_props ORDER BY id", json::array())) props.push_back(r);
+        snap["props"] = props;
+        json kv = json::array();
+        for (const auto& r : db_.query("SELECT * FROM env_kv ORDER BY key", json::array())) kv.push_back(r);
+        snap["kv"] = kv;
+        if (auto r = db_.one("SELECT location, state_json FROM world_objects WHERE id='phone'")) {
+            snap["phone"] = *r;
+        }
+        return snap;
+    };
+    auto restore_env_snapshot = [&](const json& snap) {
+        if (!snap.is_object()) return;
+        db_.exec("DELETE FROM env_agent");
+        if (snap.contains("agent") && snap["agent"].is_object()) {
+            const json& a = snap["agent"];
+            db_.exec("INSERT INTO env_agent(id,scene,location,body_json,updated_at) VALUES(1,?,?,?,?)",
+                     json::array({jstr(a, "scene", "home"), jstr(a, "location", "room"),
+                                  jstr(a, "body_json", "{}"), jstr(a, "updated_at", now_iso())}));
+        } else {
+            ensure_agent(db_);
+        }
+        db_.exec("DELETE FROM env_props");
+        for (const auto& p : snap.value("props", json::array())) {
+            if (!p.is_object()) continue;
+            db_.exec("INSERT OR REPLACE INTO env_props(id,scene,location,name,kind,fixed,state_json,registered_by,created_at,updated_at) "
+                     "VALUES(?,?,?,?,?,?,?,?,?,?)",
+                     json::array({jstr(p, "id", ""), jstr(p, "scene", "home"), jstr(p, "location", ""),
+                                  jstr(p, "name", ""), jstr(p, "kind", "prop"), jint(p, "fixed", 0),
+                                  jstr(p, "state_json", "{}"), jstr(p, "registered_by", "maintenance"),
+                                  jstr(p, "created_at", now_iso()), jstr(p, "updated_at", now_iso())}));
+        }
+        db_.exec("DELETE FROM env_kv");
+        for (const auto& kv : snap.value("kv", json::array())) {
+            if (!kv.is_object()) continue;
+            db_.exec("INSERT OR REPLACE INTO env_kv(key,value_json,updated_at) VALUES(?,?,?)",
+                     json::array({jstr(kv, "key", ""), jstr(kv, "value_json", "{}"),
+                                  jstr(kv, "updated_at", now_iso())}));
+        }
+        if (snap.contains("phone") && snap["phone"].is_object()) {
+            const json& ph = snap["phone"];
+            db_.exec("UPDATE world_objects SET location=?, state_json=? WHERE id='phone'",
+                     json::array({jstr(ph, "location", "desk"), jstr(ph, "state_json", "{}")}));
+        }
+        reload_agent();
+    };
+    const json rp_snapshot = roleplay ? take_env_snapshot() : json(nullptr);
     bool blocked = false;
     bool unhandled = false;
     json missing = json::array();
@@ -471,7 +1122,9 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
     const bool teeth_brushed = jbool(body, "teeth_brushed", false);
     const bool door_open = jbool(body, "door_open", false);
 
-    auto is_sleep = has_any(dlow, {"睡觉", "晚安", "睡了", "去睡", "上床睡", "睡吧", "想睡", "直接睡", "先睡", "睡一觉", "sleep", "go to bed", "goodnight", "bedtime"});
+    auto is_sleep = has_any(dlow, {"睡觉", "晚安", "睡了", "去睡", "上床睡", "睡吧", "想睡", "直接睡", "先睡", "睡一觉",
+                                   "继续睡", "再睡", "接着睡", "回去睡", "睡回笼觉", "补觉",
+                                   "sleep", "go to bed", "goodnight", "bedtime"});
     auto is_get_up = has_any(dlow, {"起床", "下床", "起来", "get up", "wake up", "get out of bed"});
     auto is_walk = has_any(dlow, {"散步", "走路", "走在路上", "在路上走", "去路上", "压马路", "走走", "逛逛", "walk", "stroll"});
     auto is_go_out = has_any(dlow, {"出门", "出去", "上街", "去外面", "到外面", "go out", "leave home", "outside"});
@@ -491,15 +1144,30 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
     auto is_cook = has_any(dlow, {"做饭", "煮饭", "下厨", "做点吃", "cook"});
     auto is_rest = has_any(dlow, {"休息", "歇会", "歇一下", "躺下", "小憩", "rest"});
     auto is_look = has_any(dlow, {"环顾", "看看四周", "看看周围", "观察", "四处看看", "look around"});
-    auto is_send = has_any(dlow, {"发消息", "发给", "告诉", "通知", "回他", "回她", "回复", "回消息", "回一句", "send message", "reply"});
+    auto is_send = has_any(dlow, {"发消息", "发给", "告诉", "通知", "回他", "回她", "回应他", "回应她", "回复", "回消息", "回一句", "send message", "reply"});
+    // Neutral / answer-only `doing` phrases real models emit for pure questions
+    // ("回答用户", "待在房间里回答", "看一眼时间", "望向窗外"): they must not move
+    // the body or send a message; treat as noop with an explanatory observation.
+    // Explicit message verbs or a "：" payload keep the send path.
+    const bool has_msg_verb = has_any(dlow, {"发消息", "发给", "告诉", "通知", "回他", "回她", "回消息", "回一句", "send message", "reply"});
+    const bool has_payload = dlow.find("：") != std::string::npos || dlow.find(":") != std::string::npos;
+    const bool is_answer_only = has_any(dlow, {"回答", "解答", "回应"}) && !has_payload && !has_msg_verb;
+    const bool is_neutral = has_any(dlow, {"待在", "待着", "待一会", "待会儿", "留在", "站在原地", "看时间", "看看时间",
+                                           "看一眼时间", "查看时间", "想想", "思考", "想事情", "聊天", "说说话", "陪着你",
+                                           // literal "do nothing" phrases models sometimes emit as doing
+                                           "noop", "none", "nothing", "无动作", "不做动作", "什么都不做", "什么也不做",
+                                           "保持不动", "没事做"}) ||
+                            (has_any(dlow, {"回复用户", "回复问题", "回复一下"}) && !has_payload);
 
     if (is_get_up) {
         if (!in_bed) add("noop", "", json{{"observation", "你已经不在床上了。"}});
         else add("get_up");
     } else if (is_sleep) {
-        if (in_bed) {
-            add("noop", "", json{{"observation", "你已经躺在床上了，盖好被子准备睡吧。"}});
+        if (jbool(body, "asleep", false)) {
+            add("noop", "", json{{"observation", "你已经睡着了（待机中）。"}});
         } else {
+            // `in_bed` may be true while awake (woken by thunder/phone/insomnia or
+            // after `休息`): trying to sleep again is allowed once preconditions pass.
             std::vector<std::string> miss;
             if (scene != "home") miss.push_back("回家");
             else {
@@ -618,6 +1286,15 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
     } else if (is_rest) {
         if (scene != "home") set_blocked("你还在外面，先回家再到卧室休息。", {"回家"});
         else { add("move_to", "", json{{"location", "bedroom"}}); add("rest"); }
+    } else if (is_answer_only || (is_neutral && !has_msg_verb && !(is_answer_only && has_payload))) {
+        std::string note = "你回应着，没有做改变环境的动作。";
+        if (has_any(dlow, {"noop", "none", "nothing", "无动作", "不做动作", "什么都不做", "什么也不做", "保持不动", "没事做"})) {
+            note = "你没有做改变环境的动作。";
+        } else if (has_any(dlow, {"待在", "待着", "留在", "站在原地"})) note = "你待在原地，没有走动。";
+        else if (has_any(dlow, {"时间"})) note = "你留意了一下时间，环境没有变化。";
+        else if (has_any(dlow, {"天气"})) note = "你留意了一下天气，环境没有变化。";
+        else if (has_any(dlow, {"聊天", "说说话", "陪着你"})) note = "你陪着对方说话，没有改变环境。";
+        add("noop", "", json{{"observation", note}});
     } else if (is_send) {
         json params = {{"content", after_colon(doing)}};
         if (has_any(dlow, {"qq", "qq上", "扣扣"})) params["channel"] = "qq";
@@ -656,6 +1333,15 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
         if (has_any(dlow, {"锅", "pot"})) p["container"] = "pot";
         else p["container"] = "desk";
         add("put_item", target, p);
+    } else if (has_any(dlow, {"窗外", "window"})) {
+        // Harmless attention/observation phrases real models often emit ("望向窗外").
+        add("noop", "", json{{"observation", in_bed ? "你躺在床上，望向窗外看了一会儿。" : "你望向窗外看了一会儿。"}});
+    } else if (has_any(dlow, {"躺在床上", "躺着", "继续躺", "躺一会", "躺会儿", "赖床"})) {
+        if (in_bed) add("noop", "", json{{"observation", "你正躺在床上，没有起身。"}});
+        else if (scene == "home") { add("move_to", "", json{{"location", "bedroom"}}); add("rest"); }
+        else set_blocked("你还在外面，不能躺下；先回家到卧室。", {"回家", "走到卧室"});
+    } else if (has_any(dlow, {"发呆", "愣神", "出神", "走神"})) {
+        add("noop", "", json{{"observation", "你发了会儿呆，什么也没做。"}});
     } else if (has_any(dlow, {"注册道具", "注册"})) {
         add("register_prop", "", json{{"name", after_colon(doing)}, {"location", location}});
     } else {
@@ -675,7 +1361,8 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
         action_results.push_back(blocked_action);
         warnings.push_back("maintenance_blocked");
         world_update = scene_description;
-        json env_now = surroundings_locked();
+        json env_now = surroundings_locked(false);
+        if (roleplay) restore_env_snapshot(rp_snapshot);  // viewing env may materialize anchors
         EventInput me;
         me.topic = "maintenance_result";
         me.producer = "maintenance";
@@ -683,16 +1370,18 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
         me.roleplay = roleplay;
         me.payload = {{"thought", utf8_truncate(thought, 600)}, {"doing", utf8_truncate(doing, 200)},
                       {"blocked", true}, {"unhandled", false}, {"missing", missing},
-                      {"tools", json::array()}, {"world_update", world_update},
+                      {"simulated", roleplay}, {"tools", json::array()}, {"world_update", world_update},
                       {"scene_description", scene_description},
-                      {"environment", {{"position", env_now["position"]}, {"summary", env_now["summary"]}}},
+                      {"environment", {{"position", env_now["position"]}, {"summary", env_now["summary"]},
+                                       {"time", env_now.value("time", json(nullptr))}}},
                       {"action_ids", json::array()}, {"prop_ids", json::array()}};
         json mev = events_.append(me);
         event_ids.push_back(mev["id"]);
         maintenance_out = {{"ok", false}, {"blocked", true}, {"unhandled", false}, {"doing", doing},
                            {"thought", thought}, {"missing", missing}, {"tools", json::array()},
                            {"world_update", world_update}, {"scene_description", scene_description},
-                           {"event_id", mev["id"]}, {"environment", env_now}};
+                           {"event_id", mev["id"]}, {"environment", env_now},
+                           {"simulated", roleplay}, {"roleplay", roleplay}};
         return maintenance_out;
     }
 
@@ -750,7 +1439,8 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
                                   {"observation", obs}, {"error", error}, {"action_id", act["id"]},
                                   {"ledger_status", status}, {"tool", tool_name}, {"kind", "world"}});
         executed_actions.push_back({{"intent", intent}, {"target", target}, {"params", params},
-                                    {"kind", "world"}, {"tool", tool_name}});
+                                    {"kind", "world"}, {"tool", tool_name},
+                                    {"simulated", jbool(result, "simulated", false) || roleplay}});
         if (!ok) {
             ++actions_failed;
             warnings.push_back("action_failed:" + intent);
@@ -760,6 +1450,8 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
 
     auto run_world = [&](const std::string& tool_name, const std::string& intent, const std::string& target,
                          const json& params) -> json {
+        // Roleplay: WorldStore returns a simulated result and does not mutate the
+        // world/phone tables; maintenance snapshots/restores its own env tables.
         json r = execute_action_locked(intent, target, params, thread_id, "maintenance", roleplay);
         for (const auto& e : r.value("delivered_event_ids", json::array())) {
             if (e.is_string()) event_ids.push_back(e.get<std::string>());
@@ -788,12 +1480,12 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
         json mev = events_.append(me);
         event_ids.push_back(mev["id"]);
         action_results.push_back({{"index", idx}, {"intent", tool}, {"target", target}, {"ok", ok},
-                                  {"status", ok ? "executed" : "failed"}, {"simulated", false},
+                                  {"status", ok ? "executed" : "failed"}, {"simulated", roleplay},
                                   {"roleplay", roleplay}, {"effects", effects}, {"observation", observation},
                                   {"error", error}, {"action_id", act["id"]}, {"ledger_status", ok ? "executed" : "failed"},
                                   {"tool", tool}, {"kind", "maintenance"}});
         executed_actions.push_back({{"intent", tool}, {"target", target}, {"params", params},
-                                    {"kind", "maintenance"}, {"tool", tool}});
+                                    {"kind", "maintenance"}, {"tool", tool}, {"simulated", roleplay}});
         return res;
     };
 
@@ -833,6 +1525,11 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
                 ok = false; obs = "没有这个地方：" + to;
             } else {
                 location = to;
+                if (jbool(body, "in_bed", false)) {
+                    // Getting up/moving around means leaving the bed.
+                    body["in_bed"] = false;
+                    body["awake_reason"] = "";
+                }
                 obs = "走到了" + place_name(scene, location) + "。";
                 effects = {{"location", location}};
             }
@@ -1022,16 +1719,26 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
             if (!ready) {
                 ok = false;
                 obs = "睡前准备还没完成：需要在家、换鞋、洗脸、刷牙、关门并走到卧室床边。";
+                add_maint_result("sleep", "bed", t.params, false, json::object(), obs, obs);
             } else {
+                // Consciousness decided sleep; maintenance layer now owns the loop:
+                // stand by until morning, evaluate grounded night events, update world.
                 location = "bedroom";
                 body["in_bed"] = true;
-                run_world("rest", "rest", "bed", json::object());
-                obs = "走到床边躺下，盖好被子，准备睡觉。";
-                effects = {{"in_bed", true}, {"location", "bedroom"}};
+                body["asleep"] = true;
+                body["awake_reason"] = "";
+                save_agent(db_, scene, location, body);
+                daylog_record(db_, cfg_, "sleep", "躺下睡觉");
+                sleep_info = standby_sleep_locked(thread_id, roleplay, event_ids);
+                obs = jstr(sleep_info, "world_update", "");
+                effects = sleep_info.value("effects", json::object());
+                add_maint_result("sleep", "bed", t.params, true, effects, obs);
+                reload_agent();
             }
-            add_maint_result("sleep", "bed", t.params, ok, effects, obs, ok ? "" : obs);
         } else if (t.name == "get_up") {
             body["in_bed"] = false;
+            body["asleep"] = false;
+            body["awake_reason"] = "";
             location = "bedroom";
             obs = "从床上起来，走到床边。";
             effects = {{"in_bed", false}};
@@ -1079,6 +1786,12 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
             std::string content = trim(jstr(t.params, "content", ""));
             if (content.empty()) content = "好的";
             std::string channel = jstr(t.params, "channel", "web");
+            if (roleplay) {
+                // Simulation only: do not enqueue real Outbox items.
+                obs = "（角色扮演模拟）会把消息发到 " + channel + "：" + utf8_truncate(content, 40) + "（不真正入 Outbox）。";
+                effects = {{"simulated", true}, {"channel", channel}};
+                add_maint_result("send_message", channel, t.params, true, effects, obs);
+            } else {
             bool replied = false;
             if (phone_held && has_any(dlow, {"回", "reply"}) && !has_any(dlow, {"发给", "告诉", "通知"})) {
                 // Reply to the latest delivered external message via phone_reply → Outbox.
@@ -1135,6 +1848,7 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
                     add_maint_result("send_message", channel, t.params, false, json::object(), "发消息失败。", e.what());
                 }
             }
+            }  // !roleplay
         } else if (t.name == "register_prop") {
             std::string name = jstr(t.params, "name", "道具");
             std::string loc = jstr(t.params, "location", location);
@@ -1175,7 +1889,20 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
         json tr = {{"tool", t.name}, {"ok", ok}, {"observation", obs}};
         trace.push_back(tr);
         if (!ok) { tool_failed = true; break; }
+        // Coherence: lying in bed only holds while in the bedroom. Moving to
+        // another place (bathroom/kitchen/door/street) means getting out of bed
+        // and clears the "awake in bed" reason.
+        if (t.name != "sleep" && t.name != "rest" && location != "bedroom" && jbool(body, "in_bed", false)) {
+            body["in_bed"] = false;
+            body["awake_reason"] = "";
+        }
         save_agent(db_, scene, location, body);
+        if (t.name != "sleep") {
+            // Time passes with each real action; record it in today's behavior log.
+            daylog_record(db_, cfg_, t.name, obs);
+            int mins = tool_minutes(t.name);
+            if (mins > 0) envtime::clock_advance_minutes(db_, cfg_, mins);
+        }
         // refresh held flag for later tools
         phone_held = jstr(phone_object(db_), "location", "") == "held";
         body = load_body(db_);
@@ -1184,12 +1911,18 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
     // Persist final agent state (even if a sequence ended early).
     save_agent(db_, scene, location, body);
 
+    // Roleplay is simulation only: roll back the layered environment (agent,
+    // props, clock/weather/sleep/daylog/rng, phone state) so nothing in the
+    // real world changed; world_update still describes the simulated result.
+    if (roleplay) restore_env_snapshot(rp_snapshot);
+
     // ---- world update + maintenance_result event --------------------------
     std::string joined = join_obs(observations);
     // For an unhandled phrase, keep the explanatory "环境没有变化" description as
     // the visible world_update; scene_description carries the current env summary.
     world_update = (unhandled && !scene_description.empty()) ? scene_description : (joined.empty() ? "环境没有明显变化。" : joined);
-    json env_now = surroundings_locked();
+    json env_now = surroundings_locked(roleplay ? false : true);
+    if (roleplay) restore_env_snapshot(rp_snapshot);  // env reads materialize anchors/clock; keep DB pristine
     scene_description = env_now.value("summary", "");
     EventInput me;
     me.topic = "maintenance_result";
@@ -1198,10 +1931,13 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
     me.roleplay = roleplay;
     me.payload = {{"thought", utf8_truncate(thought, 600)}, {"doing", utf8_truncate(doing, 200)},
                   {"blocked", false}, {"unhandled", unhandled},
-                  {"missing", json::array()}, {"tools", tool_list_json(tools)},
+                  {"missing", json::array()}, {"simulated", roleplay},
+                  {"tools", tool_list_json(tools)},
                   {"world_update", world_update}, {"scene_description", scene_description},
-                  {"environment", {{"position", env_now["position"]}, {"summary", env_now["summary"]}}},
+                  {"environment", {{"position", env_now["position"]}, {"summary", env_now["summary"]},
+                                   {"time", env_now["time"]}}},
                   {"action_ids", action_ids}, {"prop_ids", prop_ids}};
+    if (sleep_info.is_object()) me.payload["sleep"] = sleep_info;
     json mev = events_.append(me);
     event_ids.push_back(mev["id"]);
     if (unhandled) warnings.push_back("maintenance_unhandled");
@@ -1210,7 +1946,11 @@ json PersonHub::maintenance_execute_locked(const std::string& doing_raw, const s
                        {"doing", doing}, {"thought", thought}, {"missing", json::array()},
                        {"tools", tool_list_json(tools)}, {"world_update", world_update},
                        {"scene_description", scene_description}, {"event_id", mev["id"]},
-                       {"environment", env_now}};
+                       {"environment", env_now}, {"simulated", roleplay}, {"roleplay", roleplay}};
+    if (sleep_info.is_object()) {
+        sleep_info["simulated"] = roleplay;
+        maintenance_out["sleep"] = sleep_info;
+    }
     return maintenance_out;
 }
 
@@ -1221,8 +1961,9 @@ json PersonHub::maintenance_act(const json& body) {
     if (jbool(body, "reset", false)) {
         db_.exec("DELETE FROM env_props");
         db_.exec("DELETE FROM env_agent");
+        db_.exec("DELETE FROM env_kv");
         ensure_agent(db_);
-        return json{{"ok", true}, {"reset", true}, {"environment", surroundings_locked()}};
+        return json{{"ok", true}, {"reset", true}, {"environment", surroundings_locked(true)}};
     }
     auto bs = [&](const char* k) -> std::string {
         if (!body.is_object() || !body.contains(k) || !body[k].is_string()) return "";
@@ -1231,6 +1972,31 @@ json PersonHub::maintenance_act(const json& body) {
     std::string doing = bs("doing");
     std::string tool = bs("tool");
     json params = body.contains("params") && body["params"].is_object() ? body["params"] : json::object();
+    // Maintenance-level time/weather control tools (direct calls only; the
+    // consciousness planner never emits these).
+    if (tool == "advance_time" || tool == "sync_weather" || tool == "set_clock") {
+        json tbody = json::object();
+        if (tool == "advance_time") {
+            int minutes = static_cast<int>(std::lround(jnum(params, "minutes", 0.0)));
+            if (minutes < 0) throw ApiError(400, "bad_request", "minutes must be >= 0");
+            if (minutes > 7 * 24 * 60) minutes = 7 * 24 * 60;
+            envtime::clock_advance_minutes(db_, cfg_, minutes);
+            json env = surroundings_locked(true);
+            return json{{"ok", true}, {"tool", tool}, {"minutes", minutes},
+                        {"time", env["time"]}, {"environment", env}};
+        }
+        if (tool == "set_clock") {
+            std::string dt = jstr(params, "datetime", "");
+            if (!envtime::clock_set(db_, cfg_, dt)) {
+                throw ApiError(400, "bad_request", "invalid datetime; expected 'YYYY-MM-DD HH:MM'");
+            }
+            json env = surroundings_locked(true);
+            return json{{"ok", true}, {"tool", tool}, {"time", env["time"]}, {"environment", env}};
+        }
+        json w = envtime::weather_refresh(db_, cfg_);
+        json env = surroundings_locked(false);
+        return json{{"ok", jbool(w, "synced", false)}, {"tool", tool}, {"weather", w}, {"environment", env}};
+    }
     if (doing.empty() && !tool.empty()) {
         static const std::map<std::string, std::string> map = {
             {"take_phone", "拿起手机"}, {"use_phone", "看手机"}, {"put_phone", "放下手机"},
@@ -1275,6 +2041,8 @@ json PersonHub::maintenance_act(const json& body) {
                 {"environment", res.value("environment", json::object())},
                 {"actions", executed_actions}, {"action_results", action_results},
                 {"outbox", outbox_items}, {"warnings", warnings}, {"event_ids", eids},
+                {"time", res.value("environment", json::object()).value("time", json(nullptr))},
+                {"sleep", res.value("sleep", json(nullptr))},
                 {"maintenance", res}};
 }
 

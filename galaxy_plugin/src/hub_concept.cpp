@@ -26,6 +26,7 @@ std::string event_epistemic(const json& e) {
         return "executed";
     }
     if (topic == "prop_registered") return "observed";
+    if (topic == "standby_loop") return roleplay ? "roleplay" : "executed";
     if (topic == "maintenance_action") {
         if (roleplay) return "roleplay";
         return jbool(p, "ok", true) ? "executed" : "failed";
@@ -99,6 +100,11 @@ std::string event_summary(const json& e) {
         }
         return "注册场景道具（" + jstr(p, "scene", "") + "）：" + utf8_truncate(join(names, "、"), 100);
     }
+    if (topic == "standby_loop") {
+        std::string s = jbool(p, "woke_early", false) ? "待机唤醒：" : "待机到早上：";
+        s += utf8_truncate(jstr(p, "world_update", ""), 130);
+        return s;
+    }
     if (topic == "phone_message_received") {
         return "手机消息待查看：" + jstr(p, "platform", "") + (jstr(p, "sender", "").empty() ? "" : " " + jstr(p, "sender", "")) +
                "：" + utf8_truncate(jstr(p, "content", ""), 70);
@@ -161,6 +167,12 @@ json event_delta(const json& e) {
              {"effects", p.value("effects", json::object())}, {"observation", utf8_truncate(jstr(p, "observation", ""), 200)}};
     } else if (topic == "prop_registered") {
         d = {{"scene", jstr(p, "scene", "")}, {"reason", jstr(p, "reason", "")}, {"props", p.value("props", json::array())}};
+    } else if (topic == "standby_loop") {
+        d = {{"started_at", jstr(p, "started_at", "")}, {"planned_wake_at", jstr(p, "planned_wake_at", "")},
+             {"woke_at", jstr(p, "woke_at", "")}, {"woke_early", jbool(p, "woke_early", false)},
+             {"awake_reason", jstr(p, "awake_reason", "")}, {"quality", jstr(p, "quality", "")},
+             {"sleep_minutes", jint(p, "sleep_minutes", 0)}, {"events", p.value("events", json::array())},
+             {"world_update", utf8_truncate(jstr(p, "world_update", ""), 400)}};
     } else if (topic == "phone_message_received" || topic == "phone_message_delivered") {
         d = {{"message_id", p.value("message_id", json(nullptr))}, {"platform", p.value("platform", "")},
              {"sender", p.value("sender", "")}, {"content", utf8_truncate(jstr(p, "content", ""), 200)},

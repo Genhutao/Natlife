@@ -559,6 +559,13 @@ int run_server(Config cfg) {
     POST("/api/maintenance/act", [&hub](const httplib::Request& req, httplib::Response& res) {
         send_json(res, 200, hub.maintenance_act(parse_body(req)));
     });
+    // In-world time (simulated clock) and network-synced weather.
+    POST("/api/maintenance/time", [&hub](const httplib::Request& req, httplib::Response& res) {
+        send_json(res, 200, hub.maintenance_time(parse_body(req)));
+    });
+    POST("/api/weather/refresh", [&hub](const httplib::Request&, httplib::Response& res) {
+        send_json(res, 200, hub.weather_refresh());
+    });
     GET("/api/actions", [&hub](const httplib::Request& req, httplib::Response& res) {
         send_json(res, 200, hub.actions(qp(req, "thread_id"), qint(req, "limit", 50)));
     });

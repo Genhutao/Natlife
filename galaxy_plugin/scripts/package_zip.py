@@ -36,6 +36,7 @@ OUR_TEST_FILES = [
     "galaxy_test_servers.py",
     "test_galaxy_plugin.py",
     "test_layered_mind.py",
+    "test_time_weather_standby.py",
     "test_l4_gate.py",
     "test_phone_gate.py",
     "test_capability_details.py",
@@ -60,11 +61,11 @@ FULL_README = f"""# Galaxy Person Hub · 插件包 {VERSION}
 │  ├─ src/ scripts/ third_party/   C++ 源码、构建脚本、内置依赖（SQLite/httplib/json）
 │  ├─ docs/                        CONCEPT_MAP / INTERNAL_ARCHITECTURE / LAYERED_MIND / 截图
 │  ├─ API.md / README.md           完整 API 契约与模块说明
-├─ dsh-galaxy-person/              DSH 插件（默认 21 工具 / layered 11 工具 + 面板 + 周围环境/手机/默契贴片）
+├─ dsh-galaxy-person/              DSH 插件（默认 21 工具 / layered 11 工具 + 面板 + 周围环境/时间天气/手机/默契贴片）
 │  ├─ bin/galaxy_person.exe        随包后端（零配置 autoStart）
 │  ├─ bin/web/index.html           随包独立 UI（DSH 后端 18083 也可直接打开）
 │  └─ README.md / docs/DETAIL.md
-├─ tests/                          回归测试（112 项 pytest + 26 项 DSH mock）
+├─ tests/                          回归测试（121 项 pytest + 26 项 DSH mock）
 └─ docs/                           ACCEPTANCE / CAPABILITY_AUDIT / 架构计划
 ```
 
@@ -95,7 +96,7 @@ python -m pytest tests -q --disable-warnings
 node --test tests/test_dsh_plugin.mjs
 ```
 
-预期：selftest 13 组 ALL PASSED；pytest 112 passed；DSH 26 passed。
+预期：selftest 13 组 ALL PASSED；pytest 121 passed；DSH 26 passed。
 （需要 Python 3.10+ / Node 20+；Windows 上 pytest 依赖 `requests`、`playwright` 仅 UI 截图脚本使用，测试不依赖浏览器。）
 
 ## 4. 安全与边界说明
@@ -191,14 +192,14 @@ galaxy_plugin\\build\\galaxy_person.exe --home .galaxy-person --port 18083
 REM 1) C++ 内置自测（13 组；隔离 .tmp 临时 home）
 galaxy_plugin\\build\\galaxy_person.exe --selftest
 
-REM 2) 插件 HTTP/架构/手机/L4/能力/分层测试（112 项）
+REM 2) 插件 HTTP/架构/手机/L4/能力/分层/时间天气待机测试（121 项）
 python -m pytest tests -q --disable-warnings
 
 REM 3) DSH mock（26 项）
 node --test tests/test_dsh_plugin.mjs
 ```
 
-预期：`ALL PASSED`；`112 passed`；`26 passed, 0 failed`。
+预期：`ALL PASSED`；`121 passed`；`26 passed, 0 failed`。
 （完整验收记录见 `docs/GALAXY_PLUGIN_ACCEPTANCE.md`；能力边界见 `docs/GALAXY_PLUGIN_CAPABILITY_AUDIT.md`。）
 
 ## 5. 常见问题
@@ -337,7 +338,7 @@ SHA256SUMS.txt            文件校验和
 galaxy_person.exe --selftest
 ```
 
-预期 13 组 ALL PASSED（隔离 `.tmp` 临时 home）。完整 112 项 pytest / 26 项 DSH 测试与源码在完整包
+预期 13 组 ALL PASSED（隔离 `.tmp` 临时 home）。完整 121 项 pytest / 26 项 DSH 测试与源码在完整包
 `galaxy-person-plugin-{VERSION}.zip` 中；本运行时包只含运行所需文件。
 
 ## 安全说明
@@ -538,7 +539,7 @@ def main() -> int:
 
 | 文件 | 用途 | 大小 |
 |---|---|---|
-| `{built[0].name}` | **完整包**：独立 C++ Hub（exe+源码+Web）+ DSH 插件 + 112 项 pytest + 26 项 DSH mock + 文档 | {built[0].stat().st_size / 1048576:.1f} MiB |
+| `{built[0].name}` | **完整包**：独立 C++ Hub（exe+源码+Web）+ DSH 插件 + 121 项 pytest + 26 项 DSH mock + 文档 | {built[0].stat().st_size / 1048576:.1f} MiB |
 | `{built[1].name}` | **DSH 插件包**：`dsh-galaxy-person/`（默认 21 / layered 11 工具+面板+随包后端）+ `API.md` + DSH mock 测试 + INSTALL | {built[1].stat().st_size / 1048576:.1f} MiB |
 | `{built[2].name}` | **独立运行包（Windows x64）**：`galaxy_person.exe` + Web UI + API/文档，无需源码/测试 | {built[2].stat().st_size / 1048576:.1f} MiB |
 

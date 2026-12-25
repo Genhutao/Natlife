@@ -126,6 +126,15 @@ CREATE TABLE IF NOT EXISTS env_props (
 );
 CREATE INDEX IF NOT EXISTS idx_env_props_scene ON env_props(scene, location);
 
+-- Layered environment key/value state: in-world clock, cached network weather,
+-- sleep/standby record, today's behavior log, RNG state (see envtime.cpp /
+-- maintenance.cpp). Kept separate from persona/memory/events tables.
+CREATE TABLE IF NOT EXISTS env_kv (
+  key TEXT PRIMARY KEY,
+  value_json TEXT NOT NULL DEFAULT '{}',
+  updated_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS actions (
   id TEXT PRIMARY KEY, idempotency_key TEXT UNIQUE, thread_id TEXT,
   actor TEXT NOT NULL DEFAULT 'Galaxy v0.1', kind TEXT NOT NULL DEFAULT 'action',

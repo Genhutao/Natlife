@@ -38,9 +38,10 @@
 | L4 门控 | `src/l4_gate.cpp` | 线索热度联动；L3 恢复层→L4 绑定层渐开；低/高功耗过思考回路；绑定持久化/衰减；话题切换回落；`l4_gate`/`l4_bindings`/`l4_cue_heat` |
 | 手机/外部消息 | `src/phone.cpp` | 外部平台（QQ/Bilibili/微信/Telegram/Discord/Slack/SMS/群聊…）消息先入手机 `phone_messages` 收件箱；AI 拿到手机（`take phone`/`phone_look`）后才可见/触发；`phone_reply`→Outbox；放回手机重新排队；`look` 让未注意观察入上下文 |
 | 世界/动作 | `src/world.cpp` | 房间对象与容器；动作校验/执行；ActionLedger + SelfActionState；统一 Outbox |
-| 分层意识/维护层 | `src/maintenance.cpp` | 意识层无工具（想/做分开）；维护层 25 工具：自然语言 `doing` 规划、连续性校验（门口/街上直接睡觉拦截并返回场景描述）、固定锚点 + 动态道具注册（走在路上注册路面/电线杆/路灯/斑马线）、位置/身体/手机屏幕维护；`/api/environment`、`/api/maintenance/*` |
+| 分层意识/维护层 | `src/maintenance.cpp` | 意识层无工具（想/做分开）；维护层 28 工具：自然语言 `doing` 规划（含中性回答/观察 noop）、连续性校验（门口/街上直接睡觉拦截并返回场景描述）、固定锚点 + 动态道具注册（走在路上注册路面/电线杆/路灯/斑马线）、位置/身体/手机屏幕维护；睡眠待机循环（打雷/手机响/失眠概率性提前醒）；`/api/environment`、`/api/maintenance/*`（`time/tools/act`） |
+| 世界时间/天气 | `src/envtime.cpp` | 模拟世界时钟（`GALAXY_CLOCK_START` 或真实时间起步，随行动/待机推进、跨日、`第 N 天`）；Open-Meteo 兼容今日天气网络同步/缓存/失败回退（不编造）；`env_kv` 通用状态；`/api/maintenance/time`、`/api/weather/refresh` |
 | Provider/Worker | `src/providers.cpp` | WinHTTP 上游客户端；MockProvider（可脚本）；OpenAICompat；ProviderRouter 回退；LocalWorker 六类任务 |
-| 提示词 | `src/prompt.cpp` | 输出契约解析（含 layered 的 thought/doing）；PromptCompiler（persona/role/relationship/self_core/thread_cues/world/**surroundings**/actions/memory/l4/constraints/output_contract/extra_system）；layered 时输出契约切换为分层契约；预算/裁剪/哈希/版本；世界模型推演 |
+| 提示词 | `src/prompt.cpp` | 输出契约解析（含 layered 的 thought/doing）；PromptCompiler（persona/role/relationship/self_core/thread_cues/world/**surroundings**（【当前时间】【今日天气】【睡眠】【今天】+固定/动态）/actions/memory/l4/constraints/output_contract/extra_system）；layered 时输出契约切换为分层契约（含时间/待机规则）；默认预算 11000；预算/裁剪/哈希/版本；世界模型推演 |
 | 中枢 | `src/hub.cpp`, `src/hub_chat.cpp` | 所有业务：chat（含 layered 意识→维护→执行）/ingress/v1/DSH/人格/世界/动作/记忆/Outbox/反馈/本地 Worker/上下文 |
 | 概念投影 | `src/hub_concept.cpp` | `/api/self-core`、`/api/timeline`、`/api/world/model`、`/api/pulse`、`/api/extensions`、`/api/ext/world` |
 | HTTP/API | `src/api.cpp` | 路由、认证、CORS、静态 UI、OpenAI 兼容（含 SSE）、错误形状 |
@@ -137,6 +138,7 @@ export GALAXY_MAIN_PROVIDER=auto   # auto|upstream|local|mock；local 可让本�
 `GALAXY_LOCAL_TIMEOUT`、`GALAXY_MAIN_PROVIDER`、`GALAXY_PLUGIN_CORS_ORIGINS`、`GALAXY_PLUGIN_PROMPT_MAX_CHARS`、
 `GALAXY_PLUGIN_STRICT_ROLEPLAY_ISOLATION`、`GALAXY_PLUGIN_AUTO_CONSOLIDATE`、`GALAXY_KB_*`、
 `GALAXY_MOCK_SCRIPT`、`GALAXY_PLUGIN_WEB_DIR`、`GALAXY_LOG_REQUESTS`、`GALAXY_LAYERED_MIND`（`1` 全局启用分层意识/维护层；默认关闭；也可按请求 `layered:true`）。
+分层世界扩展：`GALAXY_CLOCK_START`（`YYYY-MM-DD HH:MM`，固定世界时钟起点；不设则取真实时间）、`GALAXY_TIMEZONE_OFFSET_MIN`（默认 480）、`GALAXY_TIMEZONE`、`GALAXY_WEATHER_ENABLED`（默认 1）、`GALAXY_WEATHER_URL`、`GALAXY_WEATHER_LAT/LON/CITY`、`GALAXY_WEATHER_TIMEOUT`、`GALAXY_WEATHER_TTL_SEC`、`GALAXY_STANDBY_THUNDER_PROB`（默认 0.8）、`GALAXY_STANDBY_MESSAGE_PROB`（默认 0.6）、`GALAXY_STANDBY_INSOMNIA_PROB`（默认 0.12）、`GALAXY_STANDBY_SEED`（0=随机，非 0 可复现）、`GALAXY_PLUGIN_PROMPT_MAX_CHARS`（默认 11000）。
 
 > 预留/未激活：`GALAXY_KB_*`（外部知识库 kbmem 接口，默认关闭，当前不注入提示词）；`GALAXY_PLUGIN_AUTO_CONSOLIDATE`（默认 false；巩固目前手动 `POST /api/memory/consolidate`）。`strict_roleplay_isolation` 已接线（false 时角色扮演记忆/历史可进入普通检索/历史，默认 true 隔离）。详见 `GALAXY_PLUGIN_CAPABILITY_AUDIT.md`。
 
@@ -165,7 +167,7 @@ export GALAXY_MAIN_PROVIDER=auto   # auto|upstream|local|mock；local 可让本�
 - **人格**：9 组槽位、待确认提案确认/拒绝、历史回滚、长期角色晋升、核心提案/非核心更新。
 - **事件**：分类/主题/线程/q/limit 筛选；完整载荷、cues、evidence、状态；点击行看详情。
 - **线索**：cue 聚合与事件反查。
-- **世界**：**周围环境（维护层）卡**（固定环境/锚点、位置、鞋/脸/牙/门/床/饭/手里、手机屏幕内容、附近与已注册道具、最近变化）；对象/容器/观察 + 动作执行与结果；角色扮演模拟；**手机与外部消息卡**（位置/held/screen/未读/待回复、平台来源与状态、门控说明、收件箱列表）。
+- **世界**：**周围环境（维护层）卡**（当前时间、今日天气+刷新天气按钮、睡眠、今天、固定环境/锚点、位置、鞋/脸/牙/门/床/饭/手里、手机屏幕内容、附近与已注册道具、最近变化）；对象/容器/观察 + 动作执行与结果；角色扮演模拟；**手机与外部消息卡**（位置/held/screen/未读/待回复、平台来源与状态、门控说明、收件箱列表）。
 - **动作**：账本、SelfActionState、失败/待发详情。
 - **记忆**：列表/搜索/添加/更正/遗忘/巩固；角色/线程隔离提示。
 - **Outbox**：入队、投递成功/失败、回执、重试。
@@ -179,8 +181,8 @@ export GALAXY_MAIN_PROVIDER=auto   # auto|upstream|local|mock；local 可让本�
 # 1) C++ 自测（隔离工作区临时 home；13 组，含 L4 门控/默契贴片/嵌套事务/cook-after-put）
 ./galaxy_plugin/build/galaxy_person.exe --selftest
 
-# 2) HTTP/API 回归（插件 80 + 分层意识/维护层 9 + L4 5 + 手机门控 6 + 能力细节 6 + 架构 6 = 112；自动启动 exe + mock 上游/本地服务）
-python -m pytest tests/test_galaxy_plugin.py tests/test_layered_mind.py tests/test_l4_gate.py tests/test_phone_gate.py tests/test_capability_details.py tests/test_architecture.py -q
+# 2) HTTP/API 回归（插件 80 + 分层意识/维护层 11 + 世界时间/天气/待机 7 + L4 5 + 手机门控 6 + 能力细节 6 + 架构 6 = 121；自动启动 exe + mock 上游/本地服务/本地天气服务）
+python -m pytest tests/test_galaxy_plugin.py tests/test_layered_mind.py tests/test_time_weather_standby.py tests/test_l4_gate.py tests/test_phone_gate.py tests/test_capability_details.py tests/test_architecture.py -q
 
 # 3) DSH 插件 mock 测试（26 项；默认 21 工具 + layered 11 工具）
 node --test tests/test_dsh_plugin.mjs
@@ -197,7 +199,8 @@ python -m pytest tests -q --disable-warnings
 
 - 不做 3D 渲染/物理/具身控制；`/api/ext/world` 是扩展钩子，不是完整 3D 引擎。
 - 世界模型是确定性分支投影，不是完整规划器/仿真器；预测分支不直接改世界。
-- 分层模式（`layered`，默认关闭以保持旧契约）的维护层是**关键词规则 planner**：覆盖看手机/吃饭/出门/走路/回家/换鞋/洗漱/睡觉/发消息/拿放/注册道具等；未匹配的 doing 会 `unhandled` 并保持环境不变；不是通用规划器/多智能体/完整室内地图/真实手机 OS。详见 `docs/LAYERED_MIND.md` §8。
+- 分层模式（`layered`，默认关闭以保持旧契约）的维护层是**关键词规则 planner**：覆盖看手机/吃饭/出门/走路/回家/换鞋/洗漱/睡觉/发消息/拿放/注册道具，以及真实模型常说的“回答用户/待在…/看一眼时间/望向窗外/躺在床上/发呆”等中性 noop；未匹配的 doing 会 `unhandled` 并保持环境不变；不是通用规划器/多智能体/完整室内地图/真实手机 OS。详见 `docs/LAYERED_MIND.md` §8。
+- 世界时间是模拟时钟（随行动/待机推进，非真实流逝墙钟；`/api/maintenance/time` 可控）；天气依赖 Open-Meteo（可换 URL/关闭；离线显示“天气尚未同步”，失败缓存 5 分钟，不阻塞 `/api/state`/`/api/dsh/prepare`）；睡眠待机为 `sleep` 工具内同步一次计算（非后台真实线程），唤醒概率/时长/失眠权重为手写规则（`GALAXY_STANDBY_*`）；睡眠/天气只用于环境事实与待机唤醒，不影响聊天安全边界。
 - POSIX 构建的上游 HTTPS 未内置（Windows 已用 WinHTTP 验证真实 HTTPS 调用能力；回归用本地 mock 上游验证协议）。
 - 本地 LLM 的可选主生成依赖外部本地端点；未启用时启发式/上游/mock 正常工作。
 - 不宣称意识/主观体验；不训练模型权重；不内置激素/生理仿真。

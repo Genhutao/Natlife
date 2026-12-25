@@ -319,7 +319,8 @@ json PersonHub::context_impl_locked(const json& body, bool ensure_thread) {
     json links = json::array();
     if (!thread_id.empty()) for (const auto& l : threads_.links(thread_id)) links.push_back(l);
     json l4 = worker_.l4_heuristic(text, search["items"], ss, world, gate_state, proj);
-    json env = surroundings_locked();
+    // Roleplay turns are simulations: do not trigger a network weather sync.
+    json env = surroundings_locked(!roleplay);
     bool layered = bhas(body, "layered") ? jbool(body, "layered", false)
                                          : (to_lower_ascii(bstr(body, "mode", "")) == "layered" || cfg_.layered_mind);
 
@@ -534,7 +535,7 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
     pi.persona = proj;
     pi.persistent_roles = roles;
     pi.world = world;
-    pi.surroundings = surroundings_locked();
+    pi.surroundings = surroundings_locked(!roleplay);
     pi.layered = layered;
     pi.phone = phone_prompt_locked(tid);
     pi.self_state = ss;
@@ -1040,8 +1041,16 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
 
     json event_ids_json = json::array();
     for (const auto& e : event_ids) event_ids_json.push_back(e);
-    json env_now = surroundings_locked();
+    json env_now = surroundings_locked(!roleplay);
     json missing_out = maintenance_info.value("missing", json::array());
+    // Top-level `sleep`: when the maintenance layer ran the standby loop this
+    // turn, expose the standby record (from/to/wake reason/events); otherwise the
+    // current sleep view. `environment.sleep` always remains the sleep view.
+    json sleep_out = env_now.value("sleep", json(nullptr));
+    if (maintenance_info.is_object() && maintenance_info.contains("sleep") &&
+        maintenance_info["sleep"].is_object()) {
+        sleep_out = maintenance_info["sleep"];
+    }
 
     return json{
         {"ok", true},
@@ -1063,6 +1072,9 @@ json PersonHub::chat_impl_locked(const ChatParams& p) {
         {"missing", missing_out},
         {"maintenance", maintenance_info},
         {"environment", env_now},
+        {"time", env_now.value("time", json(nullptr))},
+        {"weather", env_now.value("weather", json(nullptr))},
+        {"sleep", sleep_out},
         {"internal_notes", parsed.internal_notes},
         {"roleplay", roleplay},
         {"role", role},

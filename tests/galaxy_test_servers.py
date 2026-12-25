@@ -1119,6 +1119,9 @@ class GalaxyServer:
             "GALAXY_PLUGIN_HOME": str(self.home),
             "GALAXY_PLUGIN_HOST": "127.0.0.1",
             "GALAXY_PLUGIN_PORT": str(self.port),
+            # Tests must stay hermetic: no outbound network weather fetch unless a
+            # test explicitly enables it (e.g. against a local mock weather server).
+            "GALAXY_WEATHER_ENABLED": "0",
         })
         env.update(self.extra_env)
         return env

@@ -39,8 +39,20 @@ Outbox 和事件日志由 Hub 统一保存，插件只做适配与展示。
   `actions_recent`/`persona_get`）。不注册 `galaxy_chat`、`galaxy_world_act`、`galaxy_outbox_send`、
   `galaxy_mem_save`、`galaxy_persona_confirm/update/promote_role`、`galaxy_ext_world` 等写/动作工具；
   prompt 契约切为 `【分层意识/维护层契约】`，`galaxy_mind_turn` 输出
-  `【想】【做】【世界变化】/【维护层拦截】+缺少步骤【周围环境】【维护层执行】【回应】`。
+  `【想】【做】【世界变化】/【维护层拦截】+缺少步骤【时间】【天气】【睡眠待机】【周围环境】【维护层执行】【回应】`。
   默认模式行为不变（旧 `【工具契约】` + 21 工具）。详见 `../../galaxy_plugin/docs/LAYERED_MIND.md`。
+- **周围环境 + 时间/天气/睡眠/今天**：prompt 块 `【周围环境】`（所有模式）由 `prepare.environment` 渲染：
+  `时间：…；天气：…；睡眠：…；今天：…；位置：…；固定：…；动态：…`（含鞋/脸/牙/门/床/手机屏幕收敛），
+  上限 300 字，整块 ≤2600。`galaxy_environment` 额外分行输出 `当前时间 / 今日天气 / 睡眠 / 今天` 与
+  固定锚点/附近道具/最近变化，并会在缺失/过期时触发天气缓存刷新；`/api/dsh/prepare` 与 `/api/state`
+  不联网，未同步天气显示“尚未同步”（不编造）。
+- **睡眠待机循环**（维护层）：`doing` 为“睡觉/继续睡/再睡…”且连续性通过后，维护层待机到次日 07:00
+  （白天约 2h 小睡），可能因打雷（仅网络同步天气 `thunder=true`）、手机未处理通知（不泄露内容/发送者）、
+  或失眠（基础 + 今日白天休息/深夜看手机/再睡）概率性提前醒来；`galaxy_mind_turn` 会显示
+  `【睡眠待机】from → to（原因，提前醒来，还在床上；睡了 N 分钟）` 与 `夜间事件：thunder(1)`，
+  `world_update` 说明原因与当前时间；下一轮 prompt 的 `【当前时间】【今日天气】【睡眠】【今天】` 同步更新，
+  便于 agent 如实回答“刚才怎么了/现在几点”。真实模型在“晚安”同轮的 `speech` 仍是睡前那句，醒来的事实以
+  `【世界变化】/【睡眠待机】` 与下一轮为准。
 - **每一步前准备**：`agent/pre-step` 取当前轮真实用户消息（优先用本轮 claim 的消息，其次回溯
   `agent.session` 的 `user/message`，过滤插件/系统注入），以
   `thr_dsh_<sha256(sessionId)[:12]>` 线程和 `dsh:<sessionId>:<seq>` 幂等键调用
@@ -144,6 +156,8 @@ Outbox 和事件日志由 Hub 统一保存，插件只做适配与展示。
 | `prepareTimeoutMs` | — | pre-step 准备超时，默认 `900` |
 | `sectionOrder` | — | 系统提示段顺序，默认 `10360`（在部署人格后缀 `10200` 之后） |
 
+分层世界扩展由 **Hub 侧环境变量**控制（插件自动启动的子进程只继承 OS 必需项 + `GALAXY_*`，因此可从 DSH 进程环境传入）：`GALAXY_CLOCK_START`（固定世界时钟起点，`YYYY-MM-DD HH:MM`）、`GALAXY_TIMEZONE_OFFSET_MIN`/`GALAXY_TIMEZONE`、`GALAXY_WEATHER_ENABLED`/`GALAXY_WEATHER_URL`/`GALAXY_WEATHER_LAT`/`LON`/`CITY`/`TIMEOUT`/`TTL_SEC`、`GALAXY_STANDBY_THUNDER_PROB`/`MESSAGE_PROB`/`INSOMNIA_PROB`/`SEED`。详见 `../../galaxy_plugin/API.md` 与 `../../galaxy_plugin/docs/LAYERED_MIND.md`。
+
 自动启动的候选顺序：显式的 `binaryPath` / `GALAXY_PERSON_BIN`（二者任一存在时只用它）；
 否则 `bin/galaxy_person.exe`、`bin/galaxy_person`、`../galaxy_plugin/build/galaxy_person.exe`、
 `../galaxy_plugin/build/Release/galaxy_person.exe`、对应无扩展名路径。**不再搜索 `PATH`**。
@@ -171,9 +185,11 @@ Outbox 和事件日志由 Hub 统一保存，插件只做适配与展示。
   已在真实二进制上实测自动启动（发现 `bin` 或 `../galaxy_plugin/build`、`--home <repo>/.galaxy-person`、
   `--port`、`cwd` 为仓库根、`/health` 就绪后重试工具）及真实 API/面板渲染冒烟；安装/激活、
   自动启动与真实 `pre-step`/`observe` 曾在本机 DSH 上由安装方验证（见验收报告）。**分层意识/维护层
-  版本**通过了 26 项 mock 与后端 112 项测试（含 9 项分层专项），并用真实 `deepseek-flash` + 真实浏览器
-  验证了想/做→手机屏幕/回复/吃饭、走在路上注册街道道具、门口/街上直接睡觉被拦截返回场景描述、
-  环境卡与分层回执；真实 DSH 面板视觉/主题与安装后的实景复核仍待登录态验证。`autoStart` 默认仍为 `true`，但只自动运行哈希固定的内置二进制（或用户显式配置的路径）；
+  版本**通过了 26 项 mock 与后端 121 项测试（含 11 项分层专项 + 7 项世界时间/天气/待机专项），并用真实
+  `deepseek-flash` + 真实浏览器验证了想/做→手机屏幕/回复/吃饭、走在路上注册街道道具、门口/街上直接睡觉
+  被拦截返回场景描述、环境卡与分层回执；第二轮扩展验证了真实 Open-Meteo 天气与真实模型问答、打雷提前醒
+  →下一轮如实回答“刚才怎么了/现在几点”、`【今天】` 行为回顾、真实浏览器环境卡（时间/天气/睡眠/今天 +
+  刷新天气）与 `睡眠待机` 回执；真实 DSH 面板视觉/主题与安装后的实景复核仍待登录态验证。`autoStart` 默认仍为 `true`，但只自动运行哈希固定的内置二进制（或用户显式配置的路径）；
   二进制由完整包/仓库源码构建并固定 SHA-256。二进制路径/参数以 `galaxy_plugin/API.md` 的 CLI 为准。
 - **概念图是投影，不是新主体**：`self_core`/时间河/世界模型是对同一 Hub 的轻量投影，不宣称
   意识或独立人格；`predicted` 分支是推演、不是事实；角色扮演/模拟动作不入现实。
@@ -229,19 +245,28 @@ Outbox 和事件日志由 Hub 统一保存，插件只做适配与展示。
   `/api/galaxy` 代理（服务端）不需要 CORS 白名单，直连回退才需要。回环单用户场景 API Key 仍为
   可选；共享机器/LAN 暴露请设 `GALAXY_PLUGIN_API_KEY`。`--host 0.0.0.0` 时 Host 白名单放宽
   （LAN 模式），请自行配 Key。
-- **面板未在真实浏览器 + 已安装 DSH 中做视觉验收**；本包提供 24 项 mock 测试、语法检查、
+- **面板未在真实浏览器 + 已安装 DSH 中做视觉验收**；本包提供 26 项 mock 测试、语法检查、
   真实后端工具/自动启动冒烟与最小渲染器下的 11 个页签渲染冒烟，安装后的图标/详情页/主题
   渲染由 DSH 安装方验证。
+- **时间/天气/待机的 DSH 边界**：`/api/dsh/prepare` 不联网，所以首次进入 DSH 且尚未有任何
+  layered chat/`galaxy_environment`/`/api/environment` 调用前，`【周围环境】` 的天气是“尚未同步”
+  （真实不编造）；一次 `galaxy_mind_turn`（layered `/api/chat`）或 `galaxy_environment` 会触发
+  缓存同步。世界时钟随维护层动作/待机推进，不会按真实墙钟自动走；`GALAXY_STANDBY_*` 概率/
+  种子与 `GALAXY_WEATHER_*`/`GALAXY_CLOCK_START` 为 Hub 侧环境变量（§配置）。
 
 ## English summary
 
 `dsh-galaxy-person` is a thin DSH adapter over the local Galaxy Person Hub (default
-`http://127.0.0.1:18083`). It registers 20 `galaxy_*` tools — chat/state/context, memory, world,
-actions, persona, outbox, plus concept-map projections (`galaxy_self_core`, `galaxy_timeline`,
-`galaxy_world_model`), the L4 memory-gate reader (`galaxy_l4_gate`), the phone inbox
-(`galaxy_phone_inbox`) and the external-world hook (`galaxy_ext_world`) — calls `/api/dsh/prepare`
+`http://127.0.0.1:18083`). It registers 21 `galaxy_*` tools by default (the legacy 20 plus the
+read-only `galaxy_environment`), and only 11 in layered mode (`galaxy_mind_turn` + 10 read-only
+projections — no action/phone/world-write/persona-write/memory-write/outbox tools) — covering
+chat/state/context, memory, world/actions, persona, outbox, plus concept-map projections
+(`galaxy_self_core`, `galaxy_timeline`, `galaxy_world_model`), the L4 memory-gate reader
+(`galaxy_l4_gate`), the phone inbox (`galaxy_phone_inbox`), surroundings (`galaxy_environment`) and
+the external-world hook (`galaxy_ext_world`) — calls `/api/dsh/prepare`
 before each agent step, injects a compact `【Galaxy 人格中枢】` system-prompt section (≈2600 chars)
 including `self_core` (我/忆/脑/觉/识 + emotion/values/time-river/world-model/pulse),
+`【周围环境】` (fixed layout/anchors + dynamic body/phone + 时间/天气/睡眠/今天),
 `【手机与外部消息】` (phone-gated external messages: location/gating when the phone is away;
 delivered messages + `phone_reply`/outbox guidance when held; “没拿手机时不要声称看到/回复外部
 消息”), `【L4 记忆入口】` (low-power surface / high-power deliberation circuit, openness, stage,
@@ -264,4 +289,12 @@ replies) are only delivered by a channel adapter, and there is **no built-in 3D 
 (3D/embodiment adapters connect through `POST /api/ext/world`; list hooks with
 `GET /api/extensions`). The concept-map faculties are projections over the same Hub, not separate
 agents or a consciousness claim; the low/high-power circuit is an overthinking/memory-entry model,
-not a content safety gate. See `README.md` for the file map and test command.
+not a content safety gate. In layered mode (`layered: true`) the agent is the tool-less
+consciousness layer (想/做) and `galaxy_mind_turn` is the only channel that advances the world:
+the maintenance layer registers scene props, validates continuity (blocked actions return a scene
+description), updates the surroundings (in-world simulated clock, network-synced daily weather,
+sleep/standby state with grounded probabilistic early wake on thunder/phone/insomnia, today's
+behavior log) and the phone screen; the prompt section adds 时间/天气/睡眠/今天 and the layered
+contract, and the world panel shows the surroundings card (当前时间/今日天气/睡眠/今天). Roleplay
+layered turns are simulations that leave environment/clock/Outbox untouched. See `README.md` for
+the file map and test command.

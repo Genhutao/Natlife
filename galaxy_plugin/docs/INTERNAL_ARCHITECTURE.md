@@ -12,7 +12,8 @@ api.cpp (HTTP/SSE/静态 UI/鉴权/CORS/安全头)
         ├─ hub_chat.cpp    chat/context/ingress/channels/v1/dsh/local worker 编排
         ├─ hub_concept.cpp self-core/timeline/world-model/pulse/ext-world/extensions
         ├─ phone.cpp       手机收件箱、外部消息门控、phone_* 动作
-        ├─ maintenance.cpp 分层环境：固定锚点/动态道具、位置/身体/手机屏幕、doing 规划、连续性校验、25 维护工具、/api/environment、/api/maintenance/*
+        ├─ maintenance.cpp 分层环境：固定锚点/动态道具、位置/身体/手机屏幕、doing 规划（含中性 noop）、连续性校验、28 维护工具、睡眠待机循环（打雷/手机响/失眠）、/api/environment、/api/maintenance/*
+        ├─ envtime.cpp     模拟世界时钟（GALAXY_CLOCK_START/时区/行动推进/跨日）、Open-Meteo 兼容天气同步/缓存/失败回退、env_kv
         ├─ l4_gate.cpp     L3→L4 记忆入口、线索热度、高低功耗回路、绑定/衰减
         ├─ prompt.cpp      提示词 14 段编译（含 surroundings；layered 时切分层契约）、预算/裁剪元数据、输出契约解析、世界模型预测
         ├─ providers.cpp   MockProvider / OpenAICompatProvider(WinHTTP) / ProviderRouter / LocalWorker
@@ -52,7 +53,7 @@ api.cpp (HTTP/SSE/静态 UI/鉴权/CORS/安全头)
 
 ## 4. 提示词编译与解析细节
 
-- **14 段**：persona、role（有角色/角色扮演时）、relationship、self_core、thread_cues、world、**surroundings**（固定位置 + 动态变化；所有模式注入）、phone、actions、memory、l4、constraints、output_contract（layered 时为分层契约 `thought/doing`，禁 actions/outbox/state_updates）、extra_system（调用方 system）。每段 `{name,title,text,chars,hash}`；`chars` 为 Unicode 码点；`hash` 为段文本短哈希。`surroundings` 在裁剪顺序中保留 160 字符；layered 契约规定“没有工具”，并要求不能跳步（门口/外面不能直接睡觉）。
+- **14 段**：persona、role（有角色/角色扮演时）、relationship、self_core、thread_cues、world、**surroundings**（固定位置 + 动态变化；所有模式注入）、phone、actions、memory、l4、constraints、output_contract（layered 时为分层契约 `thought/doing`，禁 actions/outbox/state_updates）、extra_system（调用方 system）。每段 `{name,title,text,chars,hash}`；`chars` 为 Unicode 码点；`hash` 为段文本短哈希。`surroundings` 在裁剪顺序中保留 160 字符；layered 契约规定“没有工具”，并要求不能跳步（门口/外面不能直接睡觉）；时间/待机循环规则也写入分层契约。`surroundings` 开头依次是 `【当前时间】【今日天气】【睡眠】【今天】`，再是固定/动态环境；默认预算 11000。
 - **预算/裁剪**：默认 9000 字符（`GALAXY_PLUGIN_PROMPT_MAX_CHARS` 可调）；超预算按 `trim_order` 逐步缩短段文本（每次约 3/4，保留 `min_keep`），再丢最旧历史、缩短当前用户消息、最后硬截断；`truncated` 标志 + `warnings: prompt_truncated`。**本轮新增 `truncated_sections`**（数组：被缩短的段名，以及 `history`/`current_user` 伪段名），写入 `prompt_versions.metrics`、`prompt_compiled` 事件、`/api/context`、chat 的 `prompt` 与 `/api/prompts/{id}`，便于定位“哪段被截了”。
 - **解析**：`extract_json_object` 支持裸 JSON、```json 围栏、前后说明文字；未知顶层键丢弃；`speech/reply/text/message/content` 兼容；actions 最多 8、memory 8、outbox 5、state_updates 6；动作经 `normalize_action` 归一化；`citations` 校验合法 ID，未知进 `unknown_citations` + warning。
 - **回退**：纯文本 → `plain_text_fallback`（speech=原文）；畸形 JSON → `invalid_json_fallback`（speech=去围栏原文，便于审计）；**空 JSON 容器 `{}`/`[]` 本轮特判**：不把字面 `{}` 当回复，speech=""，warnings `invalid_json_fallback`+`empty_json_fallback`+`empty_speech`；空 speech+actions 为空 → `empty_speech`。真实模型偶发 `{}` 时 Provider 先重试（见 §5），仍空才落到此。
@@ -73,7 +74,8 @@ api.cpp (HTTP/SSE/静态 UI/鉴权/CORS/安全头)
 
 ### 6.1 分层意识 / 维护层 / 执行层（`maintenance.cpp`，详见 `LAYERED_MIND.md`）
 
-- **数据**：`env_agent`（scene/location/body：shoes_on/face_washed/teeth_brushed/door_open/in_bed/holding/ate）+ `env_props`（固定锚点 fixed=1 + 动态道具；家 10 锚点、街道 7 锚点；旧 world 对象合并进环境视图，不改旧表计数）。`surroundings_locked()` 组装位置/固定布局/锚点/动态身体/手机屏幕（仅 held 暴露内容）/附近道具/最近变化；供 prompt、`/api/environment`、`/api/state`、`/api/context`、`/api/dsh/prepare`、`/api/chat` 复用。
+- **数据**：`env_agent`（scene/location/body：shoes_on/face_washed/teeth_brushed/door_open/in_bed/asleep/awake_reason/holding/ate）+ `env_props`（固定锚点 fixed=1 + 动态道具；家 10 锚点、街道 7 锚点；旧 world 对象合并进环境视图，不改旧表计数）+ `env_kv`（`clock/weather/sleep/daylog/daylog_history/rng/standby`）。`surroundings_locked(allow_weather_sync)` 组装位置/固定布局/锚点/动态身体/手机屏幕（仅 held 暴露内容）/附近道具/最近变化 + 时间/天气/睡眠/今天/最近待机；供 prompt、`/api/environment`、`/api/state`、`/api/context`、`/api/dsh/prepare`、`/api/chat` 复用（chat/context/environment 可触发天气缓存刷新，state/dsh_prepare 不联网）。
+- **时间/天气/待机**：`envtime.cpp` 负责时钟（`GALAXY_CLOCK_START` 或真实时间起步、时区、`day0`→第 N 天、`clock_info`）与天气（Open-Meteo URL/解析/缓存 TTL/失败 300s 退避/旧好缓存 stale 回退/关闭）；`maintenance.cpp` 负责 `tool_minutes` 加时、`daylog_record`（看手机/深夜看手机/白天休息/吃饭/出门/洗漱/换鞋/走动/看书计数与 3 天归档）、`rng_double`（splitmix64 + `GALAXY_STANDBY_SEED`）、`standby_sleep_locked`（夜间 19–07 到 07:00/白天 2h、15 分钟 tick、thunder/phone/insomnia 三类有依据事件、最早 tick 提前醒、自然醒、记录 `standby_loop`/`sleep`/`daylog`、挂 `last_night` 到跨日新一天）。`in_bed` 只在一在卧室时成立，离开卧室自动清。`reset` 清 `env_agent/env_props/env_kv`。
 - **意识层**：layered `/api/chat` 用 `build_layered_contract_text()`；解析 `thought/doing`；`actions/outbox/state_updates` 被忽略并 warning；`mind_thought` 事件；记忆写入/引用/L4/自核/人格局照旧。`doing` 为空时按 actions 推导或默认“看看周围”。
 - **维护层**：`maintenance_execute_locked(doing, thought, ...)`：关键词优先级规划 → 连续性 precheck（睡觉/吃饭/出门/床上等；不通过则 blocked 不改任何状态，生成场景描述）→ 顺序执行维护工具 → `execute_action_locked` 复用世界/手机动作 + 账本 + `world_action/world_observed` → 维护环境动作写 `maintenance_action` + 账本 kind=maintenance → 必要时 `prop_registered` → 保存 env_agent → 产出 `world_update`/`scene_description`/`actions`/`action_results`/`outbox` → `maintenance_result`。`blocked` 时可见 `speech` 用场景描述覆盖（原 `speech` 存 `consciousness_speech`）。`maintenance_act` 支持 `{doing}`、`{tool,params}`、`{reset:true}` 直调。
 - **事件/时间线**：`events.cpp` 分类与 `all_known_topics`、`hub_concept.cpp` epistemic/summary/delta 均覆盖 `mind_thought`（expressed）、`maintenance_result`（executed/pending/record）、`maintenance_action`（executed/failed）、`prop_registered`（observed）。
@@ -97,7 +99,8 @@ api.cpp (HTTP/SSE/静态 UI/鉴权/CORS/安全头)
 |---|---|---|
 | C++ 内置（13 组） | `src/selftest.cpp` | cues/parser/prompt/persona/memory/world/mock/scripted/DSH/local/L4 gate/**storage nested tx**/budget |
 | 插件 HTTP（80） | `tests/test_galaxy_plugin.py` | 健康/配置/状态/UI 契约/事件/线程/线索/人格/记忆/世界/Outbox/反馈/上下文/提示词/代理/ingress/手机门控/上游/本地 Worker/DSH 桥/并发 |
-| 分层意识/维护层（9） | `tests/test_layered_mind.py` | 固定/动态环境与工具；想/做→手机屏幕→吃饭→回复 Outbox；走在路上动态注册街道道具；街上/门口睡觉拦截与场景描述；完整睡前流程；意识层 actions/outbox/state_updates 被忽略；未匹配/注册道具；发消息/phone_reply；全局 env/reset；旧模式兼容；prompt surroundings+分层契约 |
+| 分层意识/维护层（11） | `tests/test_layered_mind.py` | 固定/动态环境与工具；想/做→手机屏幕→吃饭→回复 Outbox；走在路上动态注册街道道具；街上/门口睡觉拦截与场景描述；夜间待机到早上；意识层 actions/outbox/state_updates 被忽略；未匹配/注册道具；发消息/phone_reply；中性回答/观察 noop 不误发消息；全局 env/reset；旧模式兼容；prompt surroundings+分层契约；角色扮演分层模拟不改环境/时间/道具/Outbox |
+| 时间/天气/待机（7） | `tests/test_time_weather_standby.py` | 世界时钟起点/时区/动作耗时(2/5/1/20…)/跨日/时间 API/28 工具/reset；本地 mock 天气同步/URL 参数/缓存/刷新/失败 503 与恢复；自然早醒 07:00+跨日+次日；打雷提前醒+晴天无雷+床上拦截出门+起床；手机响提前醒 0.95 且不泄露内容/发送者、无通知不触发、门控与看手机揭示；失眠 0.42/0.62 与今日行为证据；白天小睡 2h 不评估夜间事件+多夜 seed 42 混合 |
 | L4 专项（5） | `tests/test_l4_gate.py` | 渐开/高低功耗/线索热度/绑定/切题/预览只读/接口/cook/默契贴片 |
 | 手机门控（6） | `tests/test_phone_gate.py` | 排队不触发/未拿手机不泄露/take 送达/put 重排/held ingress/phone_reply 路由/auto_outbox 去重/direct/noticed+look |
 | 能力细节（6） | `tests/test_capability_details.py` | 反馈列表/隔离开关/死信/预留开关/角色门控/look |

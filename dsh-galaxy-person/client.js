@@ -1824,6 +1824,10 @@ window.__ModuleLoader__.load({
       const envDyn = environment && isObj(environment.dynamic) ? environment.dynamic : {}
       const envBody = envDyn && isObj(envDyn.body) ? envDyn.body : {}
       const envPhone = envDyn && isObj(envDyn.phone) ? envDyn.phone : {}
+      const envTime = environment && isObj(environment.time) ? environment.time : {}
+      const envWeather = environment && isObj(environment.weather) ? environment.weather : {}
+      const envSleep = environment && isObj(environment.sleep) ? environment.sleep : {}
+      const envToday = environment && isObj(environment.today) ? environment.today : {}
       const phoneHeld = Boolean(phone && phone.held === true)
       const phoneState = phone && isObj(phone.state) ? phone.state : {}
       const phoneMessages = asArray(phone && phone.messages)
@@ -1939,6 +1943,11 @@ window.__ModuleLoader__.load({
                 h(Badge, { tone: 'ok' }, `${envPos.scene_name || envPos.scene || '?'}·${envPos.place || envPos.location || '?'}`),
                 h(Badge, { tone: envPhone.held ? 'ok' : 'warn' }, `手机 ${envPhone.held ? '在手上' : '不在手上'}`),
                 h(Badge, null, `屏幕 ${envPhone.screen_text || '?'}`))),
+            h('div', { className: 'gp-row' },
+              h(Badge, { tone: 'info' }, `当前时间 ${envTime.brief || envTime.now || '—'}`),
+              h(Badge, { tone: envWeather.synced ? 'ok' : 'warn' }, `今日天气 ${shortText(envWeather.description || '尚未同步', 60)}`),
+              h(Badge, { tone: envSleep.asleep ? 'warn' : '' }, `睡眠 ${shortText(envSleep.brief || '还没睡过', 46)}`),
+              envToday.summary ? h(Badge, null, `今天 ${shortText(envToday.summary, 46)}`) : null),
             h('p', { className: 'gp-muted gp-preline' }, `固定环境：${envFixed.layout || '—'}`),
             h('div', { className: 'gp-row' },
               h(Badge, null, `鞋 ${envBody.shoes_on ? '穿着' : '没穿'}`),

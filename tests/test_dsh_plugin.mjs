@@ -262,37 +262,65 @@ function environmentFixture() {
     },
     props: [{ id: 'door', name: '门', kind: 'door', location: 'door', fixed: true, scene: 'home' }],
     phone: { held: false, location: 'desk', screen: 'home', app: '', screen_text: '未拿在手上（看不到屏幕内容）', screen_lines: [], unread: 0, unanswered: 0 },
-    summary: '家·房间；手机：未拿在手上（看不到屏幕内容）；鞋=没穿，脸=没洗，牙=没刷，门=关着',
+    time: { now: '2026-12-21 22:30', date: '2026-12-21', time: '22:30', period: '晚上', weekday: '周一', day: 1, brief: '2026-12-21 22:30（周一，晚上；第 1 天）', timezone: '北京时间（UTC+08:00）' },
+    weather: { enabled: true, synced: true, stale: false, city: '北京', condition: '晴', temp_c: -2, temp_min: -6, temp_max: 1, thunder: false, description: '北京：晴，-6~1℃，当前 -2℃（网络同步 22:29）' },
+    sleep: { asleep: false, in_bed: false, awake_reason: '', brief: '还没睡过', last: {} },
+    today: { date: '2026-12-21', day: 1, summary: '看手机 1 次、走动 2 次', counts: { phone_uses: 1, late_phone: 0, naps: 0, meals: 0, outings: 0, sleeps: 0 } },
+    summary: '家·房间；2026-12-21 22:30（晚上）；北京 晴；手机：未拿在手上（看不到屏幕内容）；鞋=没穿，脸=没洗，牙=没刷，门=关着',
     updated_at: '2026-12-20T10:00:00.000Z',
   }
 }
 
 function layeredChatResponse(body) {
-  const blocked = String(body.text || '').includes('睡觉')
+  const text = String(body.text || '')
+  const standby = text.includes('睡到天亮')
+  const blocked = !standby && text.includes('睡觉')
   const threadId = body.thread_id || 'thr_layered_1'
+  const env = environmentFixture()
+  if (standby) {
+    env.position = { scene: 'home', scene_name: '家', location: 'bedroom', place: '卧室' }
+    env.dynamic.body = { ...env.dynamic.body, in_bed: true, asleep: false, awake_reason: 'thunder' }
+    env.time = { ...env.time, now: '2026-12-21 23:45', time: '23:45', brief: '2026-12-21 23:45（周一，深夜；第 1 天）' }
+    env.weather = { ...env.weather, condition: '雷阵雨', thunder: true, description: '北京：雷阵雨，-4~1℃，当前 -1℃（网络同步 22:29），有雷电' }
+    env.sleep = { asleep: false, in_bed: true, awake_reason: 'thunder', brief: '夜里 22:30 睡下，23:45 被雷声吵醒，还躺在床上没起来', last: { started_at: '2026-12-21 22:30', woke_at: '2026-12-21 23:45', awake_reason: 'thunder', woke_early: true, sleep_minutes: 75 } }
+    env.summary = '家·卧室；2026-12-21 23:45（深夜）；北京 雷阵雨；手机：未拿在手上（看不到屏幕内容）；鞋=没穿，脸=洗过，牙=刷过，门=关着，在床上醒着'
+  }
+  const worldUpdate = standby
+    ? '你 22:30 躺下睡了。夜里 23:45，外面的雷一直打，把你吵醒了。你睁开眼，窗外一道闪电，雨点噼里啪啦砸在玻璃上，雷声一阵接一阵。你还在床上，没下床。'
+    : (blocked
+      ? '你行动的过程中突然发现自己还没换鞋、洗脸刷牙，连卧室都还没进——现在还在门口，不能直接躺下睡觉。'
+      : '环顾四周，房间里一切如常。')
+  const sleepInfo = standby
+    ? { ran: true, from: '2026-12-21 22:30', to: '2026-12-21 23:45', planned_wake_at: '2026-12-22 07:00', woke_early: true, quality: 'thunder', awake_reason: 'thunder', sleep_minutes: 75, events: [{ type: 'thunder', probability: 1, evidence: ['weather=雷阵雨', 'thunder=true'], at: '2026-12-21 23:45' }], world_update: worldUpdate }
+    : env.sleep
   return {
     ok: true,
     thread_id: threadId,
     layered: true,
-    thought: blocked ? '天晚了，直接睡吧' : '我想先看看周围，再决定做什么',
-    doing: blocked ? '睡觉' : '看看四周',
-    speech: blocked
-      ? '你行动的过程中突然发现自己还没换鞋、洗脸刷牙，连卧室都还没进——现在还在门口，不能直接躺下睡觉。'
-      : '我先看看周围。',
-    consciousness_speech: blocked ? '晚安。' : '我先看看周围。',
-    world_update: blocked
-      ? '你行动的过程中突然发现自己还没换鞋、洗脸刷牙，连卧室都还没进——现在还在门口，不能直接躺下睡觉。'
-      : '环顾四周，房间里一切如常。',
-    scene_description: blocked ? '你行动的过程中突然发现自己还没换鞋、洗脸刷牙，连卧室都还没进——现在还在门口，不能直接躺下睡觉。' : '家·房间；鞋=没穿，脸=没洗，牙=没刷，门=关着',
+    thought: standby ? '困了，先睡吧' : (blocked ? '天晚了，直接睡吧' : '我想先看看周围，再决定做什么'),
+    doing: (blocked || standby) ? '睡觉' : '看看四周',
+    speech: standby
+      ? ''
+      : (blocked
+        ? '你行动的过程中突然发现自己还没换鞋、洗脸刷牙，连卧室都还没进——现在还在门口，不能直接躺下睡觉。'
+        : '我先看看周围。'),
+    consciousness_speech: standby ? '晚安。' : (blocked ? '晚安。' : '我先看看周围。'),
+    world_update: worldUpdate,
+    scene_description: blocked ? '你行动的过程中突然发现自己还没换鞋、洗脸刷牙，连卧室都还没进——现在还在门口，不能直接躺下睡觉。' : env.summary,
     blocked,
     unhandled: false,
     missing: blocked ? ['换鞋', '洗脸', '刷牙', '走到卧室床边'] : [],
-    actions: blocked ? [] : [{ intent: 'look', target: 'room', params: {}, kind: 'world', tool: 'look' }],
+    actions: blocked ? [] : (standby ? [{ intent: 'sleep', target: 'bed', params: {}, kind: 'maintenance', tool: 'sleep' }] : [{ intent: 'look', target: 'room', params: {}, kind: 'world', tool: 'look' }]),
     action_results: blocked
       ? [{ index: 0, intent: 'blocked', target: '', ok: false, status: 'blocked', blocked: true, missing: ['换鞋', '洗脸', '刷牙', '走到卧室床边'], observation: '你行动的过程中突然发现自己还没换鞋、洗脸刷牙，连卧室都还没进——现在还在门口，不能直接躺下睡觉。', error: '', effects: {} }]
-      : [{ index: 0, intent: 'look', target: 'room', ok: true, status: 'executed', effects: { looked: true }, observation: '环顾四周，房间里一切如常。', error: '', tool: 'look', kind: 'world' }],
-    maintenance: { ok: !blocked, blocked, unhandled: false, world_update: '', missing: blocked ? ['换鞋', '洗脸', '刷牙', '走到卧室床边'] : [] },
-    environment: environmentFixture(),
+      : (standby
+        ? [{ index: 0, intent: 'sleep', target: 'bed', ok: true, status: 'executed', simulated: false, roleplay: false, effects: { in_bed: true, asleep: false, wake_reason: 'thunder', woke_early: true }, observation: worldUpdate, error: '', tool: 'sleep', kind: 'maintenance' }]
+        : [{ index: 0, intent: 'look', target: 'room', ok: true, status: 'executed', effects: { looked: true }, observation: '环顾四周，房间里一切如常。', error: '', tool: 'look', kind: 'world' }]),
+    maintenance: { ok: !blocked, blocked, unhandled: false, world_update: '', missing: blocked ? ['换鞋', '洗脸', '刷牙', '走到卧室床边'] : [], ...(standby ? { sleep: sleepInfo } : {}) },
+    sleep: sleepInfo,
+    time: standby ? env.time : env.time,
+    weather: env.weather,
+    environment: env,
     memory_writes: [], memory_skipped: [], outbox: [], state_updates: [], citations: [], citation_details: [], unknown_citations: [],
     provider: { mode: 'mock', model: 'mock-galaxy', fallback: false, fallback_from: null, latency_ms: 3, prompt_tokens: 10, completion_tokens: 8 },
     local_worker: { l4: { worker: 'heuristic', summary: '想先看看周围', candidates: [], job_id: 'job_l4' } },
@@ -2763,6 +2791,10 @@ test('layered mode exposes only mind-turn + read-only tools; prompt has surround
     assert.ok(section.includes('【周围环境】'), 'surroundings prompt block')
     assert.ok(section.includes('固定：') && section.includes('动态：'), 'fixed + dynamic surroundings')
     assert.ok(section.includes('手机=') && section.includes('门='), 'body/phone state in surroundings')
+    assert.ok(section.includes('时间：2026-12-21 22:30'), 'in-world clock in surroundings')
+    assert.ok(section.includes('天气：北京：晴'), 'synced weather in surroundings')
+    assert.ok(section.includes('睡眠：还没睡过'), 'sleep state in surroundings')
+    assert.ok(section.includes('今天：看手机 1 次'), 'today log in surroundings')
     assert.ok(section.includes('【分层意识/维护层契约】'), 'layered contract block')
     assert.ok(section.includes('galaxy_mind_turn'), 'layered contract points at mind-turn')
     assert.ok(!section.includes('【工具契约】'), 'legacy tool contract must not be used in layered mode')
@@ -2777,9 +2809,23 @@ test('layered mode exposes only mind-turn + read-only tools; prompt has surround
     assert.ok(text.includes('【想】') && text.includes('我想先看看周围'))
     assert.ok(text.includes('【做】看看四周'))
     assert.ok(text.includes('【世界变化】') && text.includes('环顾四周'))
+    assert.ok(text.includes('【时间】2026-12-21 22:30'))
+    assert.ok(text.includes('【天气】北京：晴'))
     assert.ok(text.includes('【周围环境】') && text.includes('家·房间'))
     assert.ok(text.includes('【回应】我先看看周围。'))
     assert.ok(text.includes('【维护层执行】look'))
+
+    // Sleep → maintenance standby loop wakes early because of thunder (weather
+    // synced) → next turn surfaces sleep record, wake reason, evidential event.
+    text = await mock.tools.get('galaxy_mind_turn').execute({ text: '困了，睡到天亮吧' }, exec)
+    assert.ok(text.includes('【想】困了，先睡吧') && text.includes('【做】睡觉'))
+    assert.ok(text.includes('【世界变化】') && text.includes('雷') && text.includes('吵醒'))
+    assert.ok(text.includes('【睡眠待机】2026-12-21 22:30 → 2026-12-21 23:45（被雷声吵醒，提前醒来，还在床上；睡了 75 分钟）'))
+    assert.ok(text.includes('夜间事件：thunder(1)'))
+    assert.ok(text.includes('【时间】2026-12-21 23:45'))
+    assert.ok(text.includes('【天气】北京：雷阵雨'))
+    assert.ok(text.includes('【周围环境】') && text.includes('家·卧室'))
+    assert.ok(!text.includes('【维护层拦截】'), 'standby wake is not a blocked turn')
 
     // At the door → 睡觉: maintenance blocks; the tool surfaces the scene description
     // and missing steps instead of pretending sleep succeeded.
@@ -2795,6 +2841,10 @@ test('layered mode exposes only mind-turn + read-only tools; prompt has surround
     // galaxy_environment: read-only surroundings projection.
     text = await mock.tools.get('galaxy_environment').execute({}, exec)
     assert.ok(text.startsWith('【周围环境】'))
+    assert.ok(text.includes('当前时间：2026-12-21 22:30（周一，晚上；第 1 天）'))
+    assert.ok(text.includes('今日天气：北京：晴'))
+    assert.ok(text.includes('睡眠：还没睡过'))
+    assert.ok(text.includes('今天：看手机 1 次、走动 2 次'))
     assert.ok(text.includes('位置：家·房间'))
     assert.ok(text.includes('固定：家：玄关'))
     assert.ok(text.includes('固定锚点：') && text.includes('门@door'))
@@ -2821,6 +2871,7 @@ test('default mode keeps legacy 21 tools and still adds surroundings to the prom
     assert.equal(prepReq.body.layered, false)
     const section = sectionFrom(mock).text({ agent })
     assert.ok(section.includes('【周围环境】'))
+    assert.ok(section.includes('时间：2026-12-21 22:30') && section.includes('天气：北京：晴'))
     assert.ok(section.includes('【工具契约】'))
     assert.ok(!section.includes('【分层意识/维护层契约】'))
     assert.ok(section.length <= 2600, `legacy prompt block ${section.length} <= 2600`)
@@ -2997,7 +3048,8 @@ test('client.js loads through mock __ModuleLoader__, requires only react, and re
   for (const marker of ['默契贴片', '潜意识贴片', '画面 ·', '感受 ·', '联想 ·', '不是动机指令', '可如实说明', '自然接住/秒懂']) {
     assert.ok(source.includes(marker), `tacit panel should include ${marker}`)
   }
-  for (const marker of ['周围环境（维护层）', '固定位置 + 动态变化', '固定环境', '手机屏幕', 'api(\'environment\')']) {
+  for (const marker of ['周围环境（维护层）', '固定位置 + 动态变化', '固定环境', '手机屏幕', 'api(\'environment\')',
+    '当前时间', '今日天气', '睡眠', '今天', 'envTime', 'envWeather', 'envSleep', 'envToday']) {
     assert.ok(source.includes(marker), `surroundings panel should include ${marker}`)
   }
   assert.ok(source.includes('approved'), 'confirm/reject API payloads')

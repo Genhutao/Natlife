@@ -9,7 +9,7 @@ The contract lives in [`../galaxy_plugin/API.md`](../galaxy_plugin/API.md).
 |---|---|
 | `package.json` | bundle manifest: `dsh.bundle.patch`, `dsh.client` (web, immediately, layout/sidebar/locale inject), exports `.`, `./client`, `./locale/*.json`, `./icon` |
 | `cordis.patch.yml` | inserts row `id: galaxy-person`, `name: dsh-galaxy-person`, config `{backendUrl, autoStart, binaryPath, home, layered:false}` |
-| `index.js` | Host plugin: `inject = ['tools']`, `apply(ctx, config)`; backend client (`X-Galaxy-Key`), auto-start, `/api/galaxy` prefix proxy, `agent/pre-step` prepare cache (passes `layered`), `systemPrompt.section` (incl. `【周围环境】`; layered contract when `layered:true`), `assistant/message` + `session/event` observe, **21** default `galaxy_*` tools (legacy 20 + read-only `galaxy_environment`); **11** in layered mode (`galaxy_mind_turn` + 10 read-only; no action/phone/world/persona/memory/outbox writes) |
+| `index.js` | Host plugin: `inject = ['tools']`, `apply(ctx, config)`; backend client (`X-Galaxy-Key`), auto-start, `/api/galaxy` prefix proxy, `agent/pre-step` prepare cache (passes `layered`), `systemPrompt.section` (incl. `【周围环境】` with 时间/天气/睡眠/今天; layered contract when `layered:true`), `assistant/message` + `session/event` observe, **21** default `galaxy_*` tools (legacy 20 + read-only `galaxy_environment`); **11** in layered mode (`galaxy_mind_turn` + 10 read-only; no action/phone/world/persona/memory/outbox writes) |
 | `client.js` | Client module (`window.__ModuleLoader__.load`, React via `require('react')`): `sidebar.panellist` icon + `main` keyed page with 11 sub-tabs (总览 / 自我核心 / 对话 / 人格 / 事件 / 线索 / 世界 / 动作 / 记忆 / Outbox / 本地 Worker), host `--dsw-alias-*` tokens, polling, proxy→direct fallback; 自我核心 tab includes the L4 记忆入口 · 过思考回路 card; 世界 tab includes the 手机与外部消息 card + phone action presets |
 | `locale/en.json`, `locale/zh.json` | `meta.title`, `meta.description`, `meta.detail` (`docs/DETAIL.md`) |
 | `docs/DETAIL.md` | usage, features, limitations |
@@ -114,6 +114,17 @@ persona-write tools are registered. `galaxy_mind_turn` renders `【想】【做�
 【周围环境】【维护层执行】【回应】`, so a blocked action (e.g. at the door → sleep) visibly returns the
 maintenance scene description instead of pretending success. See `../galaxy_plugin/docs/LAYERED_MIND.md`.
 
+`galaxy_mind_turn` renders `【想】【做】【世界变化】/【维护层拦截】+缺少步骤【时间】【天气】【睡眠待机】（本轮
+维护层运行待机循环时：from→to、原因、是否提前、夜间事件；如被雷声/手机响/失眠提前叫醒）【周围环境】
+【维护层执行】（过滤 noop）【回应】`. `galaxy_environment` renders `当前时间 / 今日天气 / 睡眠 / 今天`
+plus fixed/dynamic surroundings; it triggers a weather cache refresh when missing/stale. Pre-step
+(`/api/dsh/prepare`) never blocks on network weather sync, so unsynced weather stays “尚未同步” until a
+layered chat / `galaxy_environment` / `/api/environment` syncs it. In-world clock advances with
+actions and with the sleep standby loop; a `睡觉` doing that passes continuity may wake early on
+thunder (only if synced weather says thunder), phone notifications (content/sender never leaked), or
+insomnia (today's naps/late phone/re-sleep), otherwise wakes naturally at 07:00 (daytime sleep = 2h nap).
+See `../galaxy_plugin/docs/LAYERED_MIND.md`.
+
 The concept-map tools expose the Hub's lightweight 忆·脑·觉·识·我 projections: `galaxy_self_core`
 (自我核心) renders 我/忆/脑/觉/识 + emotion/values/time-river/world-model/pulse + feedback loop,
 the **L4 记忆入口** (circuit 低功耗表层/高功耗深思, openness, stage, persistence, intensity,
@@ -173,8 +184,8 @@ a mock Cordis context (tools, effects, inject, systemPrompt, webServer, event li
 `/api/galaxy` proxy (GET/POST/DELETE/health/query/body/502/errors, **same-origin guard rejecting
 cross-origin Origin/Referer**, `X-Galaxy-Admin` forwarding without synthesis), pre-step caching and
 prompt section (including `self_core`, the L4 memory-gate block, the L4 tacit 默契贴片 block with
-transparent-when-asked wording, the phone gating block, `【周围环境】` fixed+dynamic surroundings, and
-role-mask isolation), assistant observe
+transparent-when-asked wording, the phone gating block, `【周围环境】` fixed+dynamic surroundings with
+`时间：/天气：/睡眠：/今天：`, and role-mask isolation), assistant observe
 dedupe, auto-start failure tolerance and **binary SHA-256 pin refusal/acceptance**, all 21 default tools
 including the concept-map endpoints (with `galaxy_self_core` tacit render, phone pulse masking, and
 gate-only `galaxy_l4_gate`), the `galaxy_l4_gate` circuit/binding/no-record paths, the phone-gated
@@ -184,10 +195,12 @@ refused without a backend call; `confirmed:true` never forwarded by update/promo
 allowed), manifest/locale/icon/docs checks, `engines.dsh` compatibility and bundled-binary hash pin,
 `node --check` on runtime files, and loading `client.js` with a mock `__ModuleLoader__` and React
 stub to assert sidebar/main slot registration, the 11 panel tabs and the surroundings card markers.
-Layered-mode tests (2) assert the 11-tool read-only surface, no legacy contract, `【周围环境】` +
-`【分层意识/维护层契约】`, `galaxy_mind_turn` thought/doing/world_update and blocked scene-description
-rendering, and `galaxy_environment`; default-mode tests assert the legacy 21-tool surface still keeps
-`【工具契约】` plus the additive `【周围环境】` block.
+Layered-mode tests (2) assert the 11-tool read-only surface, no legacy contract, `【周围环境】` (incl.
+时间/天气/睡眠/今天) + `【分层意识/维护层契约】`, `galaxy_mind_turn` thought/doing/world_update, blocked
+scene-description rendering, thunder standby wake rendering (`【睡眠待机】`/`夜间事件`/`【时间】`/`【天气】`),
+and `galaxy_environment` (`当前时间/今日天气/睡眠/今天`); default-mode tests assert the legacy 21-tool
+surface still keeps `【工具契约】` plus the additive `【周围环境】` block. The prompt block stays ≤2600
+chars (surroundings cap 300).
 
 Additional manual checks performed while building the bundle (not part of the mock suite):
 

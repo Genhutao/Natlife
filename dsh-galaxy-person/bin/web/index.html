@@ -2129,7 +2129,7 @@ body.drawer-open { overflow: hidden; }
     dsh_prepare: 'DSH 准备', dsh_observe: 'DSH 观察',
     phone_message_received: '手机消息到达', phone_message_delivered: '手机消息送达',
     mind_thought: '分层意识（想/做）', maintenance_result: '维护层结果', maintenance_action: '维护动作',
-    prop_registered: '场景道具注册'
+    prop_registered: '场景道具注册', standby_loop: '睡眠待机循环'
   };
 
   var TOPIC_CATEGORY = {
@@ -2143,7 +2143,7 @@ body.drawer-open { overflow: hidden; }
     memory_consolidated: 'memory', world_action: 'world', world_observed: 'world',
     phone_message_received: 'world', phone_message_delivered: 'world',
     mind_thought: 'conversation', maintenance_result: 'world', maintenance_action: 'world',
-    prop_registered: 'world',
+    prop_registered: 'world', standby_loop: 'world',
     action_recorded: 'actions', outbox_enqueued: 'outbox', outbox_delivered: 'outbox',
     local_worker_job: 'local', feedback: 'feedback'
   };
@@ -2402,7 +2402,12 @@ body.drawer-open { overflow: hidden; }
       }
       if (event.topic === 'maintenance_result') {
         var prefix = p.blocked ? '维护层拦截：' : (p.unhandled ? '维护层未匹配：' : '维护层：');
-        return prefix + fmtVal(p.world_update || p.scene_description || '', 92) + (Array.isArray(p.missing) && p.missing.length ? '（缺：' + p.missing.join('、') + '）' : '');
+        return prefix + fmtVal(p.world_update || p.scene_description || '', 92) + (Array.isArray(p.missing) && p.missing.length ? '（缺：' + p.missing.join('、') + '）' : '') + (p.simulated ? '（角色扮演模拟）' : '');
+      }
+      if (event.topic === 'standby_loop') {
+        var sleepReason = { thunder: '被雷声吵醒', phone: '被手机响吵醒', insomnia: '失眠', morning: '自然醒', nap: '小睡醒' };
+        var sr = sleepReason[p.awake_reason] || p.awake_reason || '';
+        return (p.woke_early ? '待机提前醒来' : '待机到早上') + (sr ? '（' + sr + '）' : '') + '：' + fmtVal(p.world_update || '', 92);
       }
       if (event.topic === 'maintenance_action') {
         return '维护动作 ' + (p.tool || '—') + (p.target ? ' → ' + p.target : '') + ' · ' + (p.status || '?') + (p.observation ? '：' + fmtVal(p.observation, 60) : '');
@@ -3549,15 +3554,35 @@ body.drawer-open { overflow: hidden; }
     r = r || {};
     if (!(r.layered || r.thought || r.doing || r.world_update || r.blocked)) return '';
     var out = ['<div class="receipt-section"><div class="receipt-section-title">分层意识 / 维护层 <span class="muted small">想 · 做 · 世界变化</span></div>'];
+    var time = isObj(r.time) ? r.time : (isObj(r.environment) && isObj(r.environment.time) ? r.environment.time : {});
+    var weather = isObj(r.weather) ? r.weather : (isObj(r.environment) && isObj(r.environment.weather) ? r.environment.weather : {});
+    var sleepInfo = isObj(r.sleep) ? r.sleep : null;
+    var sleepRan = sleepInfo && (sleepInfo.ran === true || sleepInfo.quality);
     if (r.thought) out.push(`<div class="tacit-row"><span class="tacit-tag">想</span><span class="tacit-text">${esc(r.thought)}</span></div>`);
     if (r.doing) out.push(`<div class="tacit-row"><span class="tacit-tag">做</span><span class="tacit-text">${esc(r.doing)}</span></div>`);
+    if (time.now) {
+      var envLine = `时间 ${time.now}${time.period ? '（' + time.period + '）' : ''} · 天气 ${weather.description || (weather.synced ? weather.condition : '尚未同步')}`;
+      out.push(`<div class="hint">${esc(envLine)}</div>`);
+    }
+    if (sleepRan) {
+      var sleepReasons = { thunder: '被雷声吵醒', phone: '被手机响吵醒', insomnia: '失眠还醒着', morning: '睡到早上自然醒', nap: '小睡后自然醒' };
+      var reason = sleepReasons[sleepInfo.awake_reason] || sleepInfo.awake_reason || '醒来';
+      var sl = `睡眠待机 ${sleepInfo.from || '?'} → ${sleepInfo.to || '?'}（${reason}${sleepInfo.woke_early ? '，提前醒来，还在床上' : ''}；睡了 ${sleepInfo.sleep_minutes !== undefined ? sleepInfo.sleep_minutes : '?'} 分钟）`;
+      out.push(`<div class="tacit-row"><span class="tacit-tag">睡眠待机</span><span class="tacit-text">${esc(sl)}</span></div>`);
+      if (arr(sleepInfo.events).length) {
+        out.push(`<div class="hint">夜间事件：${esc(arr(sleepInfo.events).map(function (e) { return (e.type || '?') + '(' + (e.probability !== undefined ? e.probability : '?') + ')'; }).join('、'))}</div>`);
+      }
+    }
     if (r.blocked) {
       out.push(`<div class="warn-strip">维护层拦截：${esc(r.scene_description || r.world_update || '')}${arr(r.missing).length ? '（缺少步骤：' + esc(arr(r.missing).join('、')) + '；环境未改变）' : ''}</div>`);
     } else if (r.world_update) {
       out.push(`<div class="tacit-row"><span class="tacit-tag">世界变化</span><span class="tacit-text">${esc(r.world_update)}</span></div>`);
     }
     if (r.unhandled) out.push('<div class="hint">维护层没有匹配到需要改变环境的动作；环境保持不变。</div>');
-    if (arr(r.actions).length) out.push(`<div class="hint">维护层执行：${esc(arr(r.actions).map(function (a) { return a.tool || a.intent || '?'; }).join('、'))}</div>`);
+    if (r.roleplay && r.layered) out.push('<div class="hint">角色扮演模拟：不改世界/时间/环境/Outbox；世界变化仅为模拟结果。</div>');
+    var realActions = arr(r.actions).filter(function (a) { return (a.tool || a.intent) !== 'noop'; });
+    if (realActions.length) out.push(`<div class="hint">维护层执行：${esc(realActions.map(function (a) { return (a.tool || a.intent || '?') + (a.simulated ? '（模拟）' : ''); }).join('、'))}</div>`);
+    else if (arr(r.actions).length) out.push('<div class="hint">维护层执行：无环境动作（noop）</div>');
     if (isObj(r.environment) && r.environment.summary) out.push(`<div class="hint">周围环境：${esc(r.environment.summary)}</div>`);
     out.push('</div>');
     return out.join('');
@@ -5087,10 +5112,20 @@ body.drawer-open { overflow: hidden; }
     var props = arr(env.props);
     var nearby = arr(dyn.nearby);
     var recent = arr(dyn.recent_changes);
+    var time = isObj(env.time) ? env.time : {};
+    var weather = isObj(env.weather) ? env.weather : {};
+    var sleep = isObj(env.sleep) ? env.sleep : {};
+    var today = isObj(env.today) ? env.today : {};
     function yn(v, a, b) { return v ? a : b; }
+    var weatherChip = weather.synced
+      ? '天气 ' + (weather.city || '') + ' ' + (weather.condition || '') + (weather.temp_c !== undefined && weather.temp_c !== null ? ' ' + weather.temp_c + '℃' : '')
+      : '天气 ' + (weather.enabled === false ? '未启用' : '尚未同步');
     var chips = [
       badge(pos.scene_name || pos.scene || '?', 'info'),
       badge('位置 ' + (pos.place || pos.location || '?'), 'neutral'),
+      badge('时间 ' + (time.now || '?'), 'info'),
+      badge(weatherChip, weather.synced ? 'success' : 'warn'),
+      badge('睡眠 ' + (sleep.asleep ? '待机中' : (sleep.in_bed ? '在床上' : '醒着')), sleep.asleep ? 'warn' : 'neutral'),
       badge('手机 ' + (phone.held ? '在手上' : '不在手上'), phone.held ? 'success' : 'warn'),
       badge('屏幕 ' + (phone.screen_text || '?'), 'neutral')
     ].join('');
@@ -5108,9 +5143,13 @@ body.drawer-open { overflow: hidden; }
     }).join(' ') : '<span class="muted small">—</span>';
     return `<section class="card env-card">
       <div class="card-head"><div><div class="card-title">周围环境（维护层） <span class="group-raw">surroundings</span></div>
-      <div class="card-sub">固定位置 + 动态变化 · GET /api/environment · 意识层无工具，由维护层随行动更新</div></div>
-      <div class="chip-row">${chips}</div></div>
-      <div class="hint">固定环境：${esc(fixed.layout || '—')}</div>
+      <div class="card-sub">固定位置 + 动态变化 + 时间/天气/睡眠/今天 · GET /api/environment · 意识层无工具，由维护层随行动更新</div></div>
+      <div class="chip-row">${chips}<button type="button" class="btn ghost xs" data-act="env-weather-refresh" title="POST /api/weather/refresh：立即从网络同步今日天气（Open-Meteo 兼容）并刷新环境">刷新天气</button></div></div>
+      <div class="hint">当前时间：${esc(time.brief || time.now || '—')}</div>
+      <div class="hint mt-6">今日天气：${esc(weather.description || (weather.enabled === false ? '天气同步已关闭' : '天气尚未同步'))}</div>
+      <div class="hint mt-6">睡眠：${esc(sleep.brief || '还没睡过')}${sleep.asleep ? '（维护层待机中）' : ''}</div>
+      <div class="hint mt-6">今天：${esc(today.summary || '今天还没做什么特别的事')}</div>
+      <div class="hint mt-6">固定环境：${esc(fixed.layout || '—')}</div>
       <div class="chip-row mt-6">${bodyPairs.map(function (x) { return `<span class="chip">${esc(x[0])}: ${esc(x[1])}</span>`; }).join('')}</div>
       <div class="hint mt-6">手机屏幕：${esc(phone.screen_text || '—')}${arr(phone.screen_lines).length ? ' · ' + esc(arr(phone.screen_lines).slice(0, 4).join(' / ')) : ''}</div>
       <div class="hint mt-6">附近可见/可交互道具：${nearbyHtml}</div>
@@ -7306,6 +7345,20 @@ body.drawer-open { overflow: hidden; }
       case 'persona-rollback': await rollbackPersona(el.dataset.version); break;
       case 'persona-cancel-edit': cancelPersonaEdit(el); break;
       case 'world-preset': applyWorldPreset(el.dataset.intent || 'look', el.dataset.target || '', el.dataset.params || '{}'); break;
+      case 'env-weather-refresh': {
+        try {
+          setBusy(el, true, '同步中…');
+          var wr = await api('/api/weather/refresh', { method: 'POST', body: {}, timeout: 20000 });
+          if (wr && wr.ok) toast('天气已同步：' + ((wr.weather && wr.weather.description) || ''), 'success');
+          else toast('天气同步失败：' + ((wr && wr.weather && wr.weather.description) || '网络不可达'), 'warn');
+        } catch (e) {
+          toast('天气同步失败：' + errMessage(e), 'error');
+        } finally {
+          setBusy(el, false);
+        }
+        try { await refreshWorld(); } catch (e2) { /* keep previous env */ }
+        break;
+      }
       case 'world-refresh': await refreshActive({ silent: false }); break;
       case 'phone-refresh': await refreshActive({ silent: false }); break;
       case 'action-open': openActionDetail(el.dataset.id); break;

@@ -75,12 +75,16 @@ non-roleplay world action with a non-empty observation; payload `{action_id,inte
 `assistant_message`, `chat_completed`, `ingress_received`, `dsh_prepare`, `dsh_observe`,
 `mind_thought` (layered consciousness 想/做), `maintenance_result` (maintenance plan result /
 blocked scene description), `maintenance_action` (maintenance environment tool), `prop_registered`
-(dynamic scene prop registration; payload `{scene,reason,props}`).
+(dynamic scene prop registration; payload `{scene,reason,props}`), `standby_loop` (sleep standby
+cycle: night → 07:00 / daytime nap; probabilistic grounded early wake; payload
+`{started_at,planned_wake_at,woke_at,woke_early,awake_reason,quality,sleep_minutes,ticks,events,
+considered,weather,behavior,world_update}`; timeline epistemic `executed` or `roleplay`; summary
+`待机到早上：…` / `待机唤醒：…`).
 Event categories for `GET /api/events?category=`:
 - `conversation`: user_message, assistant_message, thread_created, thread_renamed, thread_linked, role_set, role_cleared, prompt_compiled, chat_completed, ingress_received, dsh_prepare, dsh_observe, mind_thought
 - `persona`: persona_proposed, persona_updated, persona_confirmed, persona_rejected, persona_rollback, role_promoted
 - `memory`: memory_written, memory_forgotten, memory_corrected, memory_consolidated
-- `world`: world_action, world_observed, phone_message_received, phone_message_delivered, maintenance_action, maintenance_result, prop_registered
+- `world`: world_action, world_observed, phone_message_received, phone_message_delivered, maintenance_action, maintenance_result, prop_registered, standby_loop
 - `actions`: action_recorded
 - `outbox`: outbox_enqueued, outbox_delivered
 - `local`: local_worker_job
@@ -241,11 +245,19 @@ default (`auto|upstream|local|mock`).
 - `POST /api/outbox/{id}/deliver` `{success?:true,receipt?,error?,actor?}` → `{ok:<success>,already_final?,item,action?,event_id?}`. `ok` reflects delivery success; already final returns `{ok:true,already_final:true,item}`. Five failed deliveries move the item to `status:"dead"` (dead-letter; final like `sent`, further deliveries return `already_final`); `by_status.dead` counts them.
 
 ### Layered environment / maintenance layer (`docs/LAYERED_MIND.md`)
-- `GET /api/environment` → `{ok,scene:{id,name},position:{scene,scene_name,location,place},fixed:{layout,anchors:[{id,name,kind,location}]},dynamic:{body:{shoes_on,face_washed,teeth_brushed,door_open,in_bed,holding,ate,...},phone:{held,location,screen,app,screen_text,screen_lines,unread,unanswered},nearby:[...],recent_changes:[{topic,summary,at}]},props:[{id,name,kind,location,fixed,scene}],phone:{...},summary,updated_at,note}`. Fixed anchors exist for home (door/shoe_rack/shoes/sink/mirror/toothbrush/towel/dining_table/bowl/chopsticks + legacy desk/bed/phone/book/pot/fridge/fish) and street (road/sidewalk/utility_pole_1/2/streetlight_1/crosswalk/curb). Dynamic props are registered on demand (walking on the road registers the street set; `register_prop` adds non-fixed props). Phone screen content is only exposed when the phone is held. This is the observer/debug view; the AI gets the same structure through the `surroundings` prompt section / `galaxy_environment` / `galaxy_mind_turn`.
-- `GET /api/maintenance/tools` → `{ok,tools:[{name,description,params}],count,note}` — the maintenance layer's 25 tools (never exposed to the consciousness layer).
-- `POST /api/maintenance/act` `{doing}` or `{tool,params}` or `{reset:true}` → maintenance layer direct call (UI/tests/human debugging): `{ok,blocked,unhandled,doing,missing,tools,world_update,scene_description,environment,actions,action_results,outbox,warnings,event_ids,maintenance}`. `reset:true` clears `env_agent`/`env_props` and re-seeds the default home state (legacy world/phone tables are not reset).
-- Continuity examples: at the door/at home without shoes-off/face/teeth/bedroom, `{doing:"睡觉"}` returns `blocked:true`, `missing:["换鞋","洗脸","刷牙","走到卧室床边"]`, `actions:[]`, `scene_description:"你行动的过程中突然发现自己还没换鞋、洗脸刷牙，走进卧室——现在还站在玄关/门口，不能直接躺下睡觉……"`, and changes nothing. At the street, sleep is blocked with `["回家","换鞋","洗脸","刷牙","走到卧室床边"]`. Unmatched phrases (`unhandled:true`) change nothing and explain that no environment action matched.
-- New events: `mind_thought` (`{thought,doing,speech}`, epistemic `expressed`), `maintenance_result` (`{blocked,unhandled,missing,tools,world_update,scene_description,environment,...}`, epistemic `executed|pending|record`), `maintenance_action` (`{tool,target,status,effects,observation}`, epistemic `executed|failed`), `prop_registered` (`{scene,reason,props}`, epistemic `observed`). Legacy `world_action`/`world_observed`/`action_recorded` still carry maintenance-executed world actions (with `tool`), and the action ledger records maintenance env actions with `kind:"maintenance"`.
+- `GET /api/environment` → `{ok,scene:{id,name},position:{scene,scene_name,location,place},fixed:{layout,anchors:[{id,name,kind,location}]},dynamic:{body:{shoes_on,face_washed,teeth_brushed,door_open,in_bed,asleep,awake_reason,holding,ate,...},phone:{held,location,screen,app,screen_text,screen_lines,unread,unanswered},nearby:[...],recent_changes:[{topic,summary,at}]},props:[{id,name,kind,location,fixed,scene}],phone:{...},time:{now,date,time,weekday,period,day,epoch_ms,offset_min,timezone,source,brief},weather:{enabled,synced,stale,city,condition,temp_c,temp_min,temp_max,thunder,rain,snow,description,error?},sleep:{asleep,in_bed,awake_reason,brief,last:{started_at,woke_at,planned_wake_at,awake_reason,quality,woke_early,sleep_minutes,description,today_before,events}},today:{date,day,summary,counts:{phone_uses,late_phone,naps,meals,outings,sleeps}},standby:{...}|null,summary,updated_at,note}`. Fixed anchors exist for home (door/shoe_rack/shoes/sink/mirror/toothbrush/towel/dining_table/bowl/chopsticks + legacy desk/bed/phone/book/pot/fridge/fish) and street (road/sidewalk/utility_pole_1/2/streetlight_1/crosswalk/curb). Dynamic props are registered on demand (walking on the road registers the street set; `register_prop` adds non-fixed props). Phone screen content is only exposed when the phone is held. This is the observer/debug view (weathered sync allowed); the AI gets the same structure through the `surroundings` prompt section / `galaxy_environment` / `galaxy_mind_turn`.
+- **In-world clock**: simulated clock seeded on first use from real local time or `GALAXY_CLOCK_START` (`GALAXY_TIMEZONE_OFFSET_MIN`/`GALAXY_TIMEZONE`; default Asia/Shanghai +480); `第 N 天` counts from initialization day; advances with successful maintenance tools (look 2min, walk_road 15min, eat 20min, rest 30min, …) and with the standby sleep loop; `reset` clears `env_kv` and re-seeds.
+- `POST /api/maintenance/time` `{set:"YYYY-MM-DD HH:MM"}` or `{advance_minutes:N}` (0..10080) or `{sync_real:true}` → `{ok,time,environment}`; 400 `bad_request` on invalid/missing input. Direct maintenance tools: `advance_time {minutes}`, `set_clock {datetime}`, `sync_weather`.
+- **Network-synced daily weather** (Open-Meteo compatible): `GALAXY_WEATHER_ENABLED` (default true), `GALAXY_WEATHER_URL` (default `https://api.open-meteo.com/v1/forecast`), `GALAXY_WEATHER_LAT`/`LON` (default Beijing 39.9042/116.4074), `GALAXY_WEATHER_CITY` (default 北京), `GALAXY_WEATHER_TIMEOUT` (default 6s), `GALAXY_WEATHER_TTL_SEC` (default 1800). Success cache TTL `weather_ttl_sec`; failure backoff 300s; on refresh failure an older good cache is returned with `stale:true` + `error`. `POST /api/weather/refresh` → `{ok,weather,environment}`; `GET /api/environment.weather` shows `synced/stale/description`. Unsynced/disabled states are explicit (`天气尚未同步（…）` / `天气同步已关闭`), never fabricated. `/api/state` and `/api/dsh/prepare` do not trigger network sync.
+- `GET /api/maintenance/tools` → `{ok,tools:[{name,description,params}],count,note}` — the maintenance layer's **28** tools (never exposed to the consciousness layer): 25 world/phone/action tools + `advance_time`, `sync_weather`, `set_clock`.
+- `POST /api/maintenance/act` `{doing}` or `{tool,params}` or `{reset:true}` → maintenance layer direct call (UI/tests/human debugging): `{ok,blocked,unhandled,doing,missing,tools,world_update,scene_description,environment,actions,action_results,outbox,warnings,event_ids,time,sleep,maintenance}`. `reset:true` clears `env_agent`/`env_props`/`env_kv` and re-seeds the default home state + clock (legacy world/phone tables are not reset). `sleep` is the standby record if this call ran the standby loop, else null; `environment.sleep` is always the sleep view. `roleplay:true` runs the whole maintenance layer as a simulation (env/time/weather/sleep/daylog/phone/Outbox unchanged; `simulated:true`).
+- Continuity examples: at the door/at home without shoes-off/face/teeth/bedroom, `{doing:"睡觉"}` returns `blocked:true`, `missing:["换鞋","洗脸","刷牙","走到卧室床边"]`, `actions:[]`, `scene_description:"你行动的过程中突然发现自己还没换鞋、洗脸刷牙，走进卧室——现在还站在玄关/门口，不能直接躺下睡觉……"`, and changes nothing. At the street, sleep is blocked with `["回家","换鞋","洗脸","刷牙","走到卧室床边"]`. Unmatched phrases (`unhandled:true`) change nothing and explain that no environment action matched. Neutral/answer/observation phrases (`回答用户`, `待在房间里回答`, `看一眼时间`, `望向窗外`, `躺在床上`, `发呆`, …) are `noop` with an explanatory `world_update` (no movement, no message, no unhandled warning); only explicit message verbs or a `：` payload go through `send_message`.
+- **Sleep standby loop** (after a continuity-checked `睡觉`): night (19:00–07:00) → standby until next 07:00; daytime → ~2h nap (`nap`; night wake events are not evaluated). Night ticks every 15 min; each grounded wake event is rolled once:
+  - `thunder`: only when synced weather has `thunder`; `GALAXY_STANDBY_THUNDER_PROB` (default 0.8); within ~3h; evidence `weather=…`/`thunder=true`.
+  - `phone`: only when `pending`/`delivered` phone notifications exist; `min(0.95, prob+0.08*min(n-2,4))` for n≥2 or `0.3*prob` for 1 (`GALAXY_STANDBY_MESSAGE_PROB`, default 0.6); within ~2.5h; never leaks content/sender/platform/count into `world_update` or prompt.
+  - `insomnia`: `GALAXY_STANDBY_INSOMNIA_PROB` (default 0.12) + 0.14 per daytime nap (cap 2) + 0.08 per late (21:00–02:00) phone use (cap 2) + 0.20 if re-sleeping after a night wake; cap 0.9; within ~1.5h; evidence lists the matched behavior terms.
+  Earliest triggered event → `woke_early:true`, `quality`/`awake_reason` = event type, still `in_bed`, clock at that tick, `world_update` describes the grounded cause. No event → natural wake at 07:00 (`morning`, out of bed) with weather-aware line; daytime → `nap`. `GALAXY_STANDBY_SEED` (0=random, non-zero=reproducible splitmix64). Records `standby_loop` event + `sleep.last` + `today.counts.sleeps` + `today.last_night` (attached to the new day across midnight). `继续睡`/`再睡` can re-enter standby (resleep term); `起床` clears `in_bed`/`awake_reason`.
+- New events: `mind_thought` (`{thought,doing,speech}`, epistemic `expressed`), `maintenance_result` (`{blocked,unhandled,missing,simulated,tools,world_update,scene_description,environment,sleep?,...}`, epistemic `executed|pending|record`), `maintenance_action` (`{tool,target,status,effects,observation}`, epistemic `executed|failed`), `prop_registered` (`{scene,reason,props}`, epistemic `observed`), `standby_loop` (see event list above). Legacy `world_action`/`world_observed`/`action_recorded` still carry maintenance-executed world actions (with `tool`), and the action ledger records maintenance env actions with `kind:"maintenance"`.
 
 ### Memory
 - `GET /api/memory?thread_id=&limit=100&include_deleted=false&kind=` → `{ok:true,items:[...newest first...],count}`. With `thread_id`, returns that thread + global (`thread_id IS NULL`) rows.
@@ -308,6 +320,7 @@ default (`auto|upstream|local|mock`).
  "layered":false,"thought":"","doing":"","world_update":"","scene_description":"",
  "blocked":false,"unhandled":false,"consciousness_speech":"","missing":[],
  "maintenance":{},"environment":{...},
+ "time":{...},"weather":{...},"sleep":{...},
  "roleplay":false,"role":null,
  "cues":[...],"ignored_cues":[...],
  "actions":[{"intent":"cook","target":"pot","params":{}}],
@@ -339,12 +352,20 @@ default (`auto|upstream|local|mock`).
   `consciousness_state_updates_ignored`). The maintenance layer plans `doing` into maintenance tools,
   validates continuity, executes world/phone actions, registers scene props, updates body/phone screen
   and returns `world_update` (or a blocked `scene_description` + `missing`), `actions` (executed tools),
-  `action_results`, `environment`. Response fields: `thought`, `doing`, `world_update`,
-  `scene_description`, `blocked`, `unhandled`, `missing`, `maintenance`, `environment`,
-  `consciousness_speech` (the consciousness's original speech; when `blocked`, `speech` becomes the
-  maintenance scene description so the visible result never claims a blocked action happened).
-  `prompt` includes the dedicated `surroundings` section (`周围环境（固定位置 + 动态变化）`) and the
-  layered output contract. See `docs/LAYERED_MIND.md`.
+  `action_results`, `environment`, `time`, `weather`, `sleep`. `sleep` is the standby record when the
+  maintenance layer ran the standby loop this turn (`ran/from/to/woke_early/quality/awake_reason/
+  sleep_minutes/events/considered/behavior/simulated`), otherwise the current sleep view
+  (`asleep/in_bed/awake_reason/brief/last`); `environment.sleep` is always the sleep view.
+  `consciousness_speech` keeps the consciousness's original speech; when `blocked`, `speech` becomes
+  the maintenance scene description so the visible result never claims a blocked action happened.
+  When the action succeeds but the maintenance layer produces an unexpected world change (e.g.
+  thunder wakes the agent after it said “晚安”), `speech` stays the pre-action line and
+  `world_update`/`sleep` carry the wake fact; the next turn's surroundings show 【睡眠】/【当前时间】
+  so the consciousness responds truthfully. `prompt` includes the dedicated `surroundings` section
+  (`周围环境（固定位置 + 动态变化）`, with 【当前时间】【今日天气】【睡眠】【今天】+ fixed/dynamic) and
+  the layered output contract (time/nap/standby rules included). Roleplay layered turns simulate
+  without mutating environment/time/weather/sleep/phone/Outbox (`simulated:true`, events roleplay).
+  See `docs/LAYERED_MIND.md`.
 - Provider fallback: `provider:auto` chooses upstream when an API key is configured, else local
   when local worker is enabled, else mock. On failure it falls back to local (if configured) then
   mock, with `provider.fallback:true`, `fallback_from`, a `provider_fallback:<from>-><to>` warning,
@@ -492,7 +513,7 @@ hook is provided for 3D/embodiment/external-world adapters.
   - `action` with `executed:true`: adapter reports an already-executed external action; recorded in the ledger and `world_action` with `external:true`, `mode:"report"`, without mutating the built-in room; optional observation row. Response `{ok,kind:"action",mode:"report",external:true,source,thread_id,intent,target,effects,observation,error,action_id,action,event_id,observation_row,event_ids,self_state}`.
   - Invalid kind/missing intent → 400. Unknown source is sanitized to a short id.
 
-Prompt section names (for `/api/context`, `/api/dsh/prepare`, chat prompt): `persona`, `role` (when role or roleplay), `relationship`, `self_core`, `thread_cues`, `world`, `phone`, `actions`, `memory`, `l4`, `constraints`, `output_contract`, plus `extra_system` when caller system messages exist. `phone` is the device-gated inbox projection: while the phone is not held it only says "手机在desk（未拿在手上）…看不到消息内容" (no message content/unread count); while held it lists delivered/replied messages and tells the model to reply via `phone_reply`/outbox. `world` masks phone unread/screen when not held and only includes `noticed` observations; `constraints` carries the device/perception gating rule. `self_core` projects 我/忆/脑/觉/识 + emotion/values/time-river/world-model/pulse; `world` includes observed facts plus predicted branches; `actions` includes self-state and arbitration rules. All section objects carry `{name,title,text,chars,hash}` with `chars` = Unicode code points.
+Prompt section names (for `/api/context`, `/api/dsh/prepare`, chat prompt): `persona`, `role` (when role or roleplay), `relationship`, `self_core`, `thread_cues`, `world`, **`surroundings`** (title `周围环境（固定位置 + 动态变化）`; fixed layout/anchors + dynamic body/phone + 【当前时间】【今日天气】【睡眠】【今天】; injected in all modes), `phone`, `actions`, `memory`, `l4`, `constraints`, `output_contract` (layered mode switches title/text to `分层输出契约`), plus `extra_system` when caller system messages exist. `surroundings` keeps at least 160 chars in the trim order. `phone` is the device-gated inbox projection: while the phone is not held it only says "手机在desk（未拿在手上）…看不到消息内容" (no message content/unread count); while held it lists delivered/replied messages and tells the model to reply via `phone_reply`/outbox. `world` masks phone unread/screen when not held and only includes `noticed` observations; `constraints` carries the device/perception gating rule. `self_core` projects 我/忆/脑/觉/识 + emotion/values/time-river/world-model/pulse; `world` includes observed facts plus predicted branches; `actions` includes self-state and arbitration rules. All section objects carry `{name,title,text,chars,hash}` with `chars` = Unicode code points.
 
 `GET /api/state` additionally includes `self_core` (same projection; compact limits).
 
@@ -542,8 +563,15 @@ Env: `GALAXY_PLUGIN_HOME`, `GALAXY_PLUGIN_HOST`, `GALAXY_PLUGIN_PORT`,
 `GALAXY_UPSTREAM_TIMEOUT`, `GALAXY_UPSTREAM_TEMPERATURE`, `GALAXY_UPSTREAM_MAX_TOKENS`,
 `GALAXY_LOCAL_ENABLED`, `GALAXY_LOCAL_BASE_URL`, `GALAXY_LOCAL_API_KEY`,
 `GALAXY_LOCAL_MODEL`, `GALAXY_LOCAL_TIMEOUT`, `GALAXY_MAIN_PROVIDER`,
-`GALAXY_PLUGIN_API_KEY`, `GALAXY_PLUGIN_CORS_ORIGINS`, `GALAXY_PLUGIN_PROMPT_MAX_CHARS`,
+`GALAXY_PLUGIN_API_KEY`, `GALAXY_PLUGIN_CORS_ORIGINS`, `GALAXY_PLUGIN_PROMPT_MAX_CHARS` (default
+**11000**; 9000 before the time/weather/sleep surroundings additions), `GALAXY_LAYERED_MIND`,
 `GALAXY_MOCK_SCRIPT`, `GALAXY_PLUGIN_WEB_DIR`, `GALAXY_LOG_REQUESTS`.
+Layered-world extension env: `GALAXY_CLOCK_START`, `GALAXY_TIMEZONE_OFFSET_MIN` (default 480),
+`GALAXY_TIMEZONE` (default Asia/Shanghai), `GALAXY_WEATHER_ENABLED` (default true),
+`GALAXY_WEATHER_URL`, `GALAXY_WEATHER_LAT`/`LON`/`CITY`, `GALAXY_WEATHER_TIMEOUT`,
+`GALAXY_WEATHER_TTL_SEC`, `GALAXY_STANDBY_THUNDER_PROB`, `GALAXY_STANDBY_MESSAGE_PROB`,
+`GALAXY_STANDBY_INSOMNIA_PROB`, `GALAXY_STANDBY_SEED` (0=random). `/api/config` exposes them as
+`time` / `weather` / `standby` objects.
 Defaults: home `~/.galaxy-person`, host `127.0.0.1`, port `18083`, upstream
 `https://api.deepseek.com/v1` + `deepseek-chat`, local disabled with
 `http://127.0.0.1:18081/v1` + `galaxy-v0.1`, main provider `auto`.
@@ -580,8 +608,10 @@ Defaults: home `~/.galaxy-person`, host `127.0.0.1`, port `18083`, upstream
     tolerated, never blocks the turn);
   - `systemPrompt.section`: emit `【Galaxy 人格中枢】` block (persona/relationship/world/actions/
     surroundings `【周围环境】`/memory/L4/contract) from the cached prepare result; not added to chat
-    history; `【周围环境】` renders fixed layout + dynamic position/body/phone from `prepare.environment`
-    (all modes); in layered mode the contract is `【分层意识/维护层契约】`;
+    history; `【周围环境】` renders 时间/天气/睡眠/今天 + fixed layout + dynamic position/body/phone
+    from `prepare.environment` (all modes); in layered mode the contract is `【分层意识/维护层契约】`;
+    note `/api/dsh/prepare` never blocks on network weather sync (unsynced weather stays “尚未同步”
+    until a layered chat / `galaxy_environment` / `/api/environment` / refresh syncs it);
   - `assistant/message` listener: call `/api/dsh/observe` to record the DSH reply in the Hub;
   - tools (default, 21): `galaxy_chat`, `galaxy_state`, `galaxy_context`, `galaxy_environment`,
     `galaxy_mem_save`, `galaxy_memory_search`, `galaxy_world_look`, `galaxy_world_act`,
@@ -590,10 +620,13 @@ Defaults: home `~/.galaxy-person`, host `127.0.0.1`, port `18083`, upstream
     `galaxy_outbox_send`, `galaxy_phone_inbox`, `galaxy_self_core`, `galaxy_l4_gate`,
     `galaxy_timeline`, `galaxy_world_model`, `galaxy_ext_world`;
   - tools (layered, 11): `galaxy_mind_turn` (calls layered `/api/chat`, the only way to advance
-    world/phone/actions) + read-only `galaxy_environment`, `galaxy_state`, `galaxy_context`,
-    `galaxy_self_core`, `galaxy_timeline`, `galaxy_world_model`, `galaxy_l4_gate`,
-    `galaxy_phone_inbox`, `galaxy_actions_recent`, `galaxy_persona_get`; no action/phone/world-write/
-    persona-write/memory-write/outbox tools are registered with the agent;
+    world/phone/actions; renders `【想】【做】【世界变化/维护层拦截】【时间】【天气】【睡眠待机】【周围环境】
+    【维护层执行】【回应】`, with sleep standby wake reason/events when the loop ran) + read-only
+    `galaxy_environment` (renders 当前时间/今日天气/睡眠/今天 + surroundings; triggers weather cache
+    refresh), `galaxy_state`, `galaxy_context`, `galaxy_self_core`, `galaxy_timeline`,
+    `galaxy_world_model`, `galaxy_l4_gate`, `galaxy_phone_inbox`, `galaxy_actions_recent`,
+    `galaxy_persona_get`; no action/phone/world-write/persona-write/memory-write/outbox tools are
+    registered with the agent;
   - auto-start backend if unreachable (`autoStart`): find binary from `binaryPath`,
     `GALAXY_PERSON_BIN`, package `bin/galaxy_person(.exe)`, or repo build dirs (no `PATH` search);
     verify bundled exe SHA-256; spawn detached with `--home` and a minimal env; wait for `/health`.

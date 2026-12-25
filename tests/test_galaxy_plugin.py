@@ -910,9 +910,14 @@ class TestHealthConfigState:
         # Layered consciousness/maintenance markers: surroundings card, 想/做 receipt,
         # blocked scene description, layered-mode toggle.
         for marker in ("周围环境（维护层）", "env-root", "固定环境", "手机屏幕", "chat-layered",
-                       "分层意识/维护层", "世界变化", "维护层拦截", "layeredReceiptHtml", "envHtml"):
+                       "分层意识/维护层", "世界变化", "维护层拦截", "layeredReceiptHtml", "envHtml",
+                       # in-world time / weather / sleep standby loop / today log
+                       "当前时间", "今日天气", "睡眠待机", "睡眠待机循环", "夜间事件",
+                       "待机提前醒来", "待机到早上", "standby_loop", "天气尚未同步"):
             assert marker in html, f"layered UI marker missing: {marker}"
         assert "/api/environment" in html, "UI does not reference /api/environment"
+        assert "/api/weather/refresh" in html, "UI does not reference /api/weather/refresh"
+        assert "env-weather-refresh" in html, "UI weather refresh button missing"
         assert re.search(r"本地\s*Worker", html), "sidebar label missing: 本地 Worker"
         for view_id in ("view-overview", "view-chat", "view-persona", "view-events",
                         "view-cues", "view-world", "view-actions", "view-memory",

@@ -43,7 +43,10 @@ struct Config {
     int max_history_chars = 1600;
     int memory_limit = 5;
     int action_limit = 6;
-    int prompt_max_chars = 9000;
+    // Default budget raised from 9000 → 11000 to fit the surroundings section
+    // (time/weather/sleep/today) and the time/standby rules without trimming the
+    // memory evidence section on ordinary turns.
+    int prompt_max_chars = 11000;
 
     // auto_consolidate is reserved for a future automatic consolidation policy;
     // consolidation is currently explicit via POST /api/memory/consolidate.
@@ -56,6 +59,23 @@ struct Config {
     // GALAXY_LAYERED_MIND=1. Consciousness outputs thought/doing only; the
     // maintenance layer executes tools and maintains the environment.
     bool layered_mind = false;
+    // In-world clock (simulated; seeded from real time at first use so sleep /
+    // standby can advance it), timezone, and network-synced daily weather.
+    int timezone_offset_min = 480;  // default Asia/Shanghai (+08:00)
+    std::string timezone_name = "Asia/Shanghai";
+    std::string clock_start;  // optional "YYYY-MM-DD HH:MM" initial in-world time (tests/replay)
+    bool weather_enabled = true;
+    std::string weather_url = "https://api.open-meteo.com/v1/forecast";
+    double weather_lat = 39.9042;
+    double weather_lon = 116.4074;
+    std::string weather_city = "北京";
+    double weather_timeout = 6.0;
+    int weather_ttl_sec = 1800;
+    // Maintenance standby loop wake probabilities (0..1) and reproducible seed.
+    double standby_thunder_prob = 0.8;
+    double standby_message_prob = 0.6;
+    double standby_insomnia_prob = 0.12;
+    int64_t standby_seed = 0;
     std::string default_thread_kind = "conversation";
 
     std::string mock_script_path;
