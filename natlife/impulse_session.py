@@ -52,6 +52,7 @@ class Flow:
     actions: tuple = ()
     notions: tuple = ()
     support: tuple = ()
+    cast: object = None
     # Single volatile L1 slot for a delivered follow-up. Never passed to a prompt or profile.
     last_send: tuple = ()
     send_refs: tuple = ()
@@ -251,6 +252,10 @@ def observe(model, flow, c, day, out, now):
         flow = replace(flow, spoken=(*flow.spoken, reader.trace(out["text"]))[-4:])
     if not out.get("tick"):
         context = read(c, day, out)
+        if getattr(c.system, "role_follow", None):
+            from .role_follow_session import observe as scene
+
+            flow = replace(flow, cast=scene(flow, c, context, out, now))
         if getattr(c.system, "reception", None) is not None:
             from .reception_binding import observe as bind
             from .reception_session import marker
@@ -271,6 +276,10 @@ def observe(model, flow, c, day, out, now):
         )
         return step(model, f, now, writing=True)
     if out.get("text") and out.get("voluntary"):
+        if getattr(c.system, "role_follow", None):
+            from .role_follow_session import delivered
+
+            flow = replace(flow, cast=delivered(flow.cast, out))
         if getattr(c.system, "inquiry", None):
             line = out["text"]
             valid = out.get("ended") and not out.get("corrected") and len(line) <= 384

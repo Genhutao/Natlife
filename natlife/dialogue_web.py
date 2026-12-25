@@ -165,9 +165,12 @@ def create_app(
     adjustment=False,
     reception=False,
     sharing=False,
+    role_follow=False,
 ):
     if reception and not (adjustment and (affective or "").startswith("n1_affective_temporal")):
         raise ValueError("reception requires adjustment and temporal affect")
+    if role_follow and not (sharing and autonomy):
+        raise ValueError("role follow requires sharing and autonomy")
     if sharing and not (word_use and growth):
         raise ValueError("sharing requires word_use and growth")
     if adjustment and not word_use:
@@ -485,6 +488,10 @@ def create_app(
                         from .word_focus import Speech as WordVoice
 
                         app.state.network.word_use = Words.load(components["word_use"])
+                        if role_follow:
+                            from .role_follow import Follow
+
+                            app.state.network.role_follow = Follow.load(components["role_follow"])
                         if sharing:
                             from .word_inquiry import Inquiry
                             from .word_sharing_binding import load as load_sharing
@@ -690,6 +697,8 @@ def create_app(
         if sharing:
             components["inquiry"] = "n1_word_inquiry_transfer"
             components["addresses"] = "n1_word_inquiry_addresses"
+            if role_follow:
+                components["role_follow"] = "n1_role_follow"
             components["sharing"] = "n1_word_sharing_commit"
             components["sharing_earlier"] = "n1_word_sharing_context"
         if adjustment:
@@ -1383,6 +1392,7 @@ if __name__ == "__main__":
     parser.add_argument("--adjustment", action="store_true")
     parser.add_argument("--reception", action="store_true")
     parser.add_argument("--sharing", action="store_true")
+    parser.add_argument("--role-follow", action="store_true")
     parser.add_argument("--outcomes")
     parser.add_argument("--frames")
     parser.add_argument("--resumption")
@@ -1474,6 +1484,7 @@ if __name__ == "__main__":
             adjustment=args.adjustment,
             reception=args.reception,
             sharing=args.sharing,
+            role_follow=args.role_follow,
             resumption=args.resumption,
             quantities=args.quantities,
             motives=args.motives,

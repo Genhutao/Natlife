@@ -90,6 +90,7 @@ class InitiativeSystem:
     reception: object = None
     inquiry: object = None
     sharing: object = None
+    role_follow: object = None
     appraisal: object = None
     relationships: object = None
     role_entry: object = None
@@ -1610,6 +1611,15 @@ class InitiatedConversation(Conversation):
                     out["text"], out["ended"] = render(lambda: regular(self, pending, out))
                 else:
                     out["text"], out["ended"] = render(lambda: Conversation._vocalize(self, *pending))
+        elif (act == "idle" and event is None and getattr(self.system, "role_follow", None)
+                and self.active_role in ROLES[1:]
+                and (speech in ROLES[1:] or (
+                    (speech in ("quiet", "reply", "share") or speech.startswith(("warm_", "step_")))
+                    and addition is None and change is None and not self.subject and self.simulation is None
+                ))):
+            from .role_follow_session import express as on_stage
+
+            mode, pace = on_stage(self, day.toordinal(), out, time.monotonic())
         elif speech == "quiet" or (act == "idle" and speech == "reply"):
             out.update(text="", ended=True, channel="quiet", style="quiet", source=None, sources=[])
         elif speech != "reply":
@@ -1654,6 +1664,10 @@ class InitiatedConversation(Conversation):
             pending_focus=self.subject is not None
             or bool(self.acquired is not None and self.acquired.attention.candidate),
         )
+        if (out.get("operation") or {}).get("event") == "role_follow":
+            out["delivery"] = out["operation"]["willingness"]
+        elif out.get("role_review"):
+            out["delivery"] = 0.0
         if act == "idle" and self.live_flow is not None and self.system.continuity is not None:
             from .invite_session import revisit
 

@@ -210,6 +210,10 @@ def describe(before, after, text, day, out):
     )
     summary = ""
     op = out.get("operation") or {}
+    if op.get("event") == "role_follow":
+        from .role_follow_session import describe as role_summary
+
+        summary = role_summary(op, checks)
     if out.get("style") == "reverie":
         if not op["available"]:
             summary = (
