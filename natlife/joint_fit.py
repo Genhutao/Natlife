@@ -78,6 +78,49 @@ def language(model, b, pad):
     return loss
 
 
+def recall_loss(model, data, rival):
+    """Retain each write's recurrent state but recompute block internals in backward."""
+    if model.training or model.gradient_checkpointing or model.config.dropout != 0:
+        raise ValueError("requires deterministic Adhara forward")
+    model.train()
+    model.gradient_checkpointing = True
+    try:
+        return episodic_loss(model, data, rival)
+    finally:
+        model.gradient_checkpointing = False
+        model.eval()
+
+
+# Only the previous deterministic writer can cross this storage-only transition.
+# Every other source, the base, curriculum, hyperparameters and optimizer still
+# have to match. No checkpoint or manifest is rewritten in place.
+DIRECT_WRITER = "ebcf478e982999909ac9909f515f22e4a354a2e3cde30f0b0fdf0e8ff6fb00c5"
+
+
+def continuation(state, spec):
+    """Return the exact expected input spec and the next checkpoint's provenance."""
+    planned = dict(spec, recall_recompute_from=0)
+    if not state.exists():
+        return planned, planned
+    saved = torch.load(state, weights_only=True, map_location="cpu", mmap=True)
+    cursor = len(saved["trace"])
+    older = saved["spec"]
+    if "recall_recompute_from" in older:
+        pos = older["recall_recompute_from"]
+        if type(pos) is not int or not 0 <= pos <= cursor:
+            raise ValueError("invalid recomputation boundary")
+        planned["recall_recompute_from"] = pos
+        if pos:
+            planned["direct_writer"] = DIRECT_WRITER
+        return planned, planned
+    old_code = dict(spec["code"])
+    old_code["natlife/joint_fit.py"] = DIRECT_WRITER
+    expected = dict(spec, code=old_code)
+    if older != expected:
+        raise ValueError("unsupported direct writer or changed curriculum")
+    return expected, dict(spec, recall_recompute_from=cursor, direct_writer=DIRECT_WRITER)
+
+
 def update(model, groups, opt, b, pad):
     opt.zero_grad(set_to_none=True)
     margins = []
@@ -86,7 +129,7 @@ def update(model, groups, opt, b, pad):
             raise ValueError("not a controlled experience intervention")
         value = 0.0
         for i, item in enumerate(b.inputs):
-            loss, margin = episodic_loss(model, item, b.inputs[1 - i][2])
+            loss, margin = recall_loss(model, item, b.inputs[1 - i][2])
             value += float(loss.detach()) * 0.5
             (loss * 0.5).backward()
             margins.append(margin)
@@ -263,7 +306,8 @@ def train(
         curriculum=summary,
         code=version(),
     )
-    trace, elapsed = recover(state, spec, params, opt, sequence)
+    expected, spec = continuation(state, spec)
+    trace, elapsed = recover(state, expected, params, opt, sequence)
     cursor = len(trace)
     print("training", tag, cursor, len(sequence), spec["trainable"], flush=True)
     start = monotonic()

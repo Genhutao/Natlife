@@ -13,3 +13,5 @@
 [语言开发集评测](natlife/breadth_eval.py)在同一份冻结数据上比较 403 段自然对话的逐词元、逐回答与逐段平均负对数似然。16 对干预各有保留、置换和擦除视图，只在第一处不同的词元之前提供共同前缀，另算整句条件概率。只有 2 对在改变处和末句之间隔了其他轮次。该分数不能替代开放多轮生成和长程记忆能力测试。分别用 `python -B -m natlife.breadth_eval --name studio208 --tag hold83old` 和 `python -B -m natlife.breadth_eval --name studio224 --tag hold83new` 运行。
 
 [联合课程](natlife/breadth_course.py)将 360 对独立生成的多日经历分别通过原文和临时权重训练。保留旧情境、缺少依据、因果替换和多轮语言。可用 `python -B -m natlife.fork_archive --tag language83 --through 47199 --language-only` 在已有本地原始材料时重建首份语言快照。合并快照对应 `python -B -m natlife.fork_archive --tag wide83 --through 52479`。用 `python -B -m natlife.breadth_fit --tag studio224 --archive wide83` 从父模型继续。用 `python -B -m natlife.visit_eval --name studio208 --tag vis82` 复核基线。报告和模型标签均拒绝覆盖。蒸馏只使用原创的合成场景，并使用同一事务账本累计输入、输出和未结算请求。
+
+秩 224 的第一轮在第 1450 步的日志之后，反向传播因内存不足中断。第 1375 步的完整断点包含优化器和随机状态。从该点恢复时，经历写入和召回的前向只保留跨块状态，反向再计算各块内部激活，限定在零 dropout 配置。只允许已知旧写入器的摘要与当前版本衔接，其他输入仍逐项校验。恢复后的第 1380 至 1450 步共 8 个日志点，任务和打印出的五位小数损失均与旧运行相同，且已越过中断处。这项检查只验证恢复路径，不代表能力提升。
