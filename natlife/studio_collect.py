@@ -323,7 +323,19 @@ def query(auth, t, quiet=True):
         answer = record["message"]["content"]
         if not isinstance(answer, str) or key in answer:
             return "invalid", usage, None
-        if t.version == "judge_cross2":
+        if t.version == "narrative2":
+            from .native_pattern_narrative import extract as extract_narratives
+
+            result = extract_narratives(t, answer)
+        elif t.version == "judge_narrative3":
+            from .native_pattern_narrative import parse_review as parse_narrative_review
+
+            result = parse_narrative_review(t, answer)
+        elif t.version == "surface1":
+            from .native_pattern_teacher import extract as extract_surfaces
+
+            result = extract_surfaces(t, answer)
+        elif t.version == "judge_cross2":
             from .studio_forks import consistent
 
             result = consistent(t, answer)
@@ -427,8 +439,11 @@ def run(args):
         args.judge or getattr(args, "verify", False)
         or getattr(args, "clue_test", False) or getattr(args, "fork_test", False)
         or getattr(args, "fork_cross", False)
+        or getattr(args, "narrative_test", False)
     ):
-        if getattr(args, "fork_cross", False):
+        if getattr(args, "narrative_test", False):
+            from .native_pattern_narrative import reviews as tasks
+        elif getattr(args, "fork_cross", False):
             from .studio_forks import crosses as tasks
         elif getattr(args, "fork_test", False):
             from .studio_forks import tasks
@@ -446,6 +461,10 @@ def run(args):
 
         args.start = 0
         args.count = len(review)
+    elif getattr(args, "narratives", False):
+        from .native_pattern_narrative import form_task as task
+    elif getattr(args, "surfaces", False):
+        from .native_pattern_teacher import form_task as task
     elif getattr(args, "shared", False):
         from .studio_forks import shared_task as task
     elif getattr(args, "forks", False):
@@ -501,6 +520,9 @@ def main():
     group.add_argument("--clue-test", action="store_true")
     group.add_argument("--forks", action="store_true")
     group.add_argument("--shared", action="store_true")
+    group.add_argument("--surfaces", action="store_true")
+    group.add_argument("--narratives", action="store_true")
+    group.add_argument("--narrative-test", action="store_true")
     group.add_argument("--fork-test", action="store_true")
     group.add_argument("--fork-cross", action="store_true")
     ap.add_argument("--reason", action="store_true")
