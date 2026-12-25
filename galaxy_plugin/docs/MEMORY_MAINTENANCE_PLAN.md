@@ -1,6 +1,6 @@
 # Galaxy 记忆—维护层—精神面貌全面计划
 
-> 文档：`MEMORY_MAINTENANCE_PLAN.md` ｜ 版本：v1.1 计划稿（2026-12-25）｜ 状态：**计划，不含代码实现** ｜ 含与既有架构评估对照：重合点 O1–O10 / 矛盾与修改点 C1–C15 / 兼容位置矩阵 / 被改写旧表述（§2.3–2.8）
+> 文档：`MEMORY_MAINTENANCE_PLAN.md` ｜ 版本：v1.2 计划稿（2026-12-25）｜ 状态：**计划，不含代码实现** ｜ 含与既有架构评估对照：重合点 O1–O10 / 矛盾与修改点 C1–C15 / 兼容位置矩阵 / 被改写旧表述（§2.3–2.8）
 > 关联现状：[PROGRAM_DETAIL_REGRESSION.md](PROGRAM_DETAIL_REGRESSION.md)、[LAYERED_MIND.md](LAYERED_MIND.md)、[INTERNAL_ARCHITECTURE.md](INTERNAL_ARCHITECTURE.md)、[GALAXY_PLUGIN_ACCEPTANCE.md](../../GALAXY_PLUGIN_ACCEPTANCE.md)、[GALAXY_PLUGIN_CAPABILITY_AUDIT.md](../../GALAXY_PLUGIN_CAPABILITY_AUDIT.md)
 > 写法约定：每个设计小点末尾都有**小点自检**，固定回答四问——① 能否完全满足需求？② 是否需要多路径优化？③ 当前制作是否合适？④ 是否需要额外功能/算法辅助？所有“默认参数”均为可配置初始值，实施时以回归与实测调参。
 
@@ -1421,3 +1421,28 @@ Main Hub（单一写者：SQLite WAL + 递归锁 + 事务/幂等 + 事件/账本
 - **下一步**：按 §5.23 从 **P0（知识卡/线索图/混合检索/旧账+兼容）** 开始；P0 完成测试与 fixture（讲解石四路径）后再进入 P1 时间层生命周期；每完成一个小点按四问自检并回写文档/验收；阶段可独立验收/回退。
 - **需要用户做的事**：运行期不需要确认；仅在设计阶段如要调整 §5.22 的默认参数/开放项，直接说；否则按默认推进。用户仍保留事后查看、纠正、遗忘、回滚与手动 admin 治理。
 
+
+---
+
+## 8. 总目标与分目标（执行追踪）
+
+> 本节为实现期的执行看板：总目标 1 个，分目标 G0–G6；每轮实施后在“状态/证据”列更新；与 §5.23 阶段一一对应。**当前状态：G0 完成，G1 进行中；代码/测试/包尚未变更（旧基线 140 后端+27 DSH+14 selftest 保持）。**
+
+**总目标（Goal）**：按本计划及 §2.3–2.8 既有架构对照，把 Galaxy 插件升级为完整的新一代“时间轴 L1–L4 + 空间轴低/高功耗激活 + 永久线索/向量知识库 + 多 agent 维护层/Manager/留言板/经验 + 精神面貌/情绪/视野模糊/酒/联想配额 + 运行期零用户确认 + core 自动改写严格内部审批”系统；保持旧模式/旧 API/旧基线兼容与安全、审计、可回滚；完成自动化/真实模型/真实浏览器/解压包验收；最终提交推送并如实记录未完成/未验证项。
+
+| 分目标 | 对应阶段 | 核心交付/验收（DoD） | 状态/证据 |
+|---|---|---|---|
+| **G0 目标与治理基线** | 计划 §0/§2.3–2.8/§8 | 总目标+分目标入文档；任务板；验收/回滚/四问自检口径；旧基线不变 | ✅ 完成（本文件 §8 + 任务板；提交见 git log） |
+| **G1 知识库/线索图/混合检索（P0）** | §4.1/§5.4/§5.19/§5.23-P0/§2.5-C5 | `mm_knowledge_cards/mm_cue_entities/mm_cue_relations/mm_card_cues/mm_embeddings/mm_card_audit`；KB store/upsert/merge/forget/backfill/rebuild；线索归一/别名/关系；混合检索（cue/关系/向量/词法/RRF/无向量降级）；embedding 抽象（none/hash/local_openai + fake/mock）；`/api/knowledge/*`、`/api/memory/search?hybrid=1`；旧 `l4_gate` 加 `axis:"space"`+旧账修复；`讲解石` 四路径 fixture；旧 140+27+14 全过；新测试+四问自检；flag/兼容/回滚 | ⏳ 进行中 |
+| **G2 时间层生命周期（P1）** | §4.2/§5.1–5.3/§5.8/§5.19/§5.23-P1 | L1 跨天滚动（不按日清）；L2 出窗一句话（LLM/模板降级、生成日）；L3 当天概念/事件/候选；当天检索只查当天 L2/L3；日切冻结→KB/L4→丢弃/staging/重试/TTL/多日跳/回拨/重启；L1 不受影响；Day1→Day2 E2E；旧基线全过；无用户确认 | ⬜ 待开始 |
+| **G3 多 agent/Manager/board/经验/KB 归纳（P2）** | §4.4/§5.7/§5.8/§5.10–5.11/§5.18/§5.23-P2 | MaintenanceRuntime/队列/租约/钩子/恢复；Manager 规则+可选 LLM、预算/冲突/派发；Context/KB/L4/Mind agent 权限白名单；`mm_agent_tasks/board/experience/runs`；board request/need/dispatch/result；KB 归纳 agent 调 `kb.*` 从 L2/L3 入库（讲解石卡）；经验写入/检索/共享/防投毒；日切闭环；无用户确认；旧基线全过 | ⬜ 待开始 |
+| **G4 L4 灵魂核心与 core 自动审批（P3）** | §4.3/§5.5–5.6/§5.17/§5.23-P3 | `mm_l4_core/versions/core_change_requests/core_reviews/core_approval_audit`；独立 L4 Core Agent 只吸灵魂核心；硬门槛+证据评分+3 独立 reviewer 全票+Manager 终审+观察期/自动回滚+审计；零用户确认/无 admin/无 pending user；外部手动 admin 保留；知识不进 L4；L4 prompt 常驻/不裁/检索加权；旧 core 测试拆层；注入/自证/共谋/超幅/超频拒绝；旧基线全过 | ⬜ 待开始 |
+| **G5 空间门控/精神/情绪/视野/酒/配额（P4）** | §4.5/§5.9/§5.12–5.14/§5.23-P4 | 空间门控改名/兼容/工作集/旧账；`mm_mind_state/history/hourly_reviews/mind_requests`；规则引擎+Mind/Emotion Regulator；小时桶/跳时/幂等/bounds/恢复；酒→烦躁/模糊；vision blur 请求→Manager→Executor→prompt/UI/恢复；`bandwidth`→tacit/gate/topK/跳数/噪声/保底；角色扮演不污染真实状态；安全底线；旧基线全过 | ⬜ 待开始 |
+| **G6 面板/DSH/可观测/真实验收/发布（P5）** | §5.15–5.16/§5.20–5.21/§5.23-P5 | Web 面板/回执/模糊；DSH 只读工具/prompt 段/client；只读/审计/回放/重建/清理/删除传播；真实模型多轮（梗/旧知识/L1 跨天/L3 丢弃/精神/酒/审批无确认/经验）；Playwright Chromium 0 pageerror；全仓/插件/DSH/selftest/解压包全过；文档/计数/哈希/验收同步；默认开关决策；未解决项如实记录 | ⬜ 待开始 |
+
+**执行规则**
+1. 每轮/每阶段按 G1→G6 顺序推进；可并行但共享 schema 先冻结；阶段独立提交、验收、回退；未验收不默认开启 flag。
+2. 每完成一个设计小点，按“四问自检”复核并回写对应 §5 小点/§8 状态；偏离计划须写明原因/影响/回退。
+3. 旧基线 140 后端 + 27 DSH + 14 selftest 为每阶段硬门；新增测试、安全/零确认/角色扮演/回滚用例必须通过；不含未验证宣称。
+4. 运行期零用户确认、core 严格审批、安全不变量、旧兼容为不可谈判门；外部/手动 admin 保留。
+5. 最终交付：代码/测试/文档/验收/回归/包/提交推送；未完成/未验证项如实列出并保留在 §5.22/§8。
