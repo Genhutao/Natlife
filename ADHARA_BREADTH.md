@@ -8,4 +8,8 @@
 
 [经历基线](natlife/results/visits_vis82.json)覆盖放松、口味、体力、地点和倾听。相同问法和末条事件下，改变先前的经历，或把跨三日出现的三次确认压成同日重复。60 对中熟悉和陌生表述各半。秩 208 输入原文答对 49/120，11 对两边都对。单靠真实写入后的矩阵答对 6/120，没有一对两边都对。120 次写入全有非零变化，60 次清空后都能重现原答案。模拟的日期没有经历实际时间流逝。仍未通过持续学习验收。
 
+[跨日重算](natlife/results/visit_effect_vis82.json)依据封存的逐项输出，先核验问题、两侧事件及目标。原评测只从回复去掉末尾标点，参考答案中的句号可能漏计。两边统一后，空白答对从 2 改为 5，其余汇总不变。单用矩阵时，按原字串和归一化口径均为 6/120，只有 5/60 对因历史变化而答出不同的文字。首个差异词元的偏好中，59/60 对的共同偏向大于交换经历造成的变化。不能把写入量或相对空白的变化当成正确的经验调用。原报告保留供对照。可运行 `python -B -m natlife.visit_effect --tag vis82` 计算，已有报告时会拒绝覆盖。
+
+[语言开发集评测](natlife/breadth_eval.py)在同一份冻结数据上比较 403 段自然对话的逐词元、逐回答与逐段平均负对数似然。16 对干预各有保留、置换和擦除视图，只在第一处不同的词元之前提供共同前缀，另算整句条件概率。只有 2 对在改变处和末句之间隔了其他轮次。该分数不能替代开放多轮生成和长程记忆能力测试。分别用 `python -B -m natlife.breadth_eval --name studio208 --tag hold83old` 和 `python -B -m natlife.breadth_eval --name studio224 --tag hold83new` 运行。
+
 [联合课程](natlife/breadth_course.py)将 360 对独立生成的多日经历分别通过原文和临时权重训练。保留旧情境、缺少依据、因果替换和多轮语言。可用 `python -B -m natlife.fork_archive --tag language83 --through 47199 --language-only` 在已有本地原始材料时重建首份语言快照。合并快照对应 `python -B -m natlife.fork_archive --tag wide83 --through 52479`。用 `python -B -m natlife.breadth_fit --tag studio224 --archive wide83` 从父模型继续。用 `python -B -m natlife.visit_eval --name studio208 --tag vis82` 复核基线。报告和模型标签均拒绝覆盖。蒸馏只使用原创的合成场景，并使用同一事务账本累计输入、输出和未结算请求。

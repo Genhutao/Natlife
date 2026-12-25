@@ -102,8 +102,9 @@ def compare(fw, twins, *, repeat=1, parity=False):
 def summarize(rows):
     table = Counter()
     for r in rows:
-        y = r["targets"]
-        if y[0] == y[1]:
+        # Apply the same normalization to both sides, including abstention labels.
+        y = [strict(v) for v in r["targets"]]
+        if len(y) != 2 or not all(y) or y[0] == y[1]:
             raise ValueError("ambiguous labels")
 
         def exact(branch):
