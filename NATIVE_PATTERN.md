@@ -131,3 +131,32 @@ python -B -m natlife.native_pattern_eval --name studio224 --reader days6 --gate 
 ```
 
 固定经历对照中，[days5](natlife/results/pattern_eval_v89f.json)与 [days6](natlife/results/pattern_eval_v89g.json)均为 101/120，两侧都对从 49/60 到 48/60。两个版本在模拟 24 日后各对 101 条，在 180 日后 120 次全部返回未知，恢复和清空检验通过。新训练没有在每组任务上同时进步。
+
+## 跨天使用同一段经历
+
+[聊天端读写](natlife/day_memory.py)把每个档案的经验保存在稀疏的 W1 和 W2 矩阵里。每个使用中的块占 4,096 个浮点数，最多 256 块。写入时给出当时的日历日期。查询只给当前问题。检查来源、撤回和重载时可用每块最近 12 个不同日期的轮次编号。此模块不持久化原句、提示词或 KV 缓存，网页的聊天日志和其他专家有各自的存储。
+
+一次经历可以用来回答最近一次。习惯由跨日累积的学习门控判定。对同一天的输入，保留每块一个来源，重复出现不等于跨天确认。每天推进经过时间，用学习到的遗忘概率淘汰条目。读写时独占共享模型，结束即清空临时矩阵。档案只在版本和权重签名匹配时重载。这里更新的是个人临时权重，未把个人对话写入共用基座。按关系类型学习的五类事件是放松、口味、省力、找回物品和倾听。确认语由 [day_voice](natlife/day_voice.py) 学习选择，表达范围有限。
+
+| 版本和父版本 | 开发完整匹配 /2721 | 无关输入误记为事件 /831 | 自然表达 /80 | 竞争线索 /80 | 固定经历 /120 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| days6 ← 5 | 2606 | 5 | 73 | 64 | 101 |
+| [days7](natlife/results/pattern_fit_days7.json) ← 6 | 2505 | 81 | — | — | — |
+| [days8](natlife/results/pattern_fit_days8.json) ← 6 | 2618 | 7 | 70 | 66 | — |
+| [days9](natlife/results/pattern_fit_days9.json) ← 8 | 2612 | 10 | 72 | 67 | — |
+| [days10](natlife/results/pattern_fit_days10.json) ← 9 | 2634 | 7 | 74 | 59 | — |
+| [days11](natlife/results/pattern_fit_days11.json) ← 9 | 2630 | 5 | 73 | 65 | [108](natlife/results/pattern_eval_v89k.json) |
+| [days12](natlife/results/pattern_fit_days12.json) ← 11 | 2626 | 3 | [73](natlife/results/pattern_blind_v89l.json) | [69](natlife/results/pattern_compete_r99l.json) | [104](natlife/results/pattern_eval_v89l.json) |
+
+表中各套题已经反复使用，均按回归报告。空格标记未列结果。开发完整匹配检查角色、字段和跨度。误记为事件只统计跳过样本中的事件预测，不能代表其他所有误操作。days9 引入否认、限定撤回与更正。days10 让同一事实在有日期和无日期时都可学习。days11 从 days9 另行训练，保留 days6 在训练材料上判断正确的部分输出。days12 让软跨度形成的地址更接近标注位置应产生的方向。早期试验的源码摘要对应各自训练时的脚本，未改写旧报告。当前脚本对应 days12。
+
+在 days12 上，自然表达两侧均答对 35/40 对，竞争线索为 32/40 对。在固定经历上，首次尚不能确认习惯 120/120，模拟 24 日后仍答对 104/120，模拟 180 日后回答未知 120/120。重载一致 120/120，复位一致 60/60。固定经历准确数相对 days11 下降 4。实际网页用独立测试档案完成 [写入、切换、重载和模拟衰减](natlife/day_profile_browser.py)。书柜与围巾相关的改写能够合并，部分撤回仍会被误解，复杂转交和跨容器问题也有失败。
+
+~~~powershell
+python -B -m natlife.native_pattern_learn --tag days12 --parent days11 --anchor days6 --archive narrative2400 --steps 3200 --seed 958460 --contrast --rehearse --dialogue --mixed --corrections --temporal --invariant
+python -B -m natlife.native_pattern_blind seal --name studio224 --reader days12 --gate d1 --tag v89l
+python -B -m natlife.native_pattern_compete --name studio224 --reader days12 --tag r99l
+python -B -m natlife.native_pattern_eval --name studio224 --reader days12 --gate d1 --tag v89l --threads 1
+~~~
+
+这些命令需要本机父权重与存档，使用已有标签时会拒绝覆盖。启用跨日记忆时，在具有 growth 和 proactive 功能的网页服务上加 `--day-memory days12`。需要持久档案时再加 `--profiles`。网页测试仅在一次性测试目录中运行。

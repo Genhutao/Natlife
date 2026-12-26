@@ -175,7 +175,20 @@ def validate(tok, net, rows):
 
 
 def train(
-    tag, archive, steps, width, parent, seed, contrast=False, rehearse=False, dialogue=False, mixed=False
+    tag,
+    archive,
+    steps,
+    width,
+    parent,
+    seed,
+    contrast=False,
+    rehearse=False,
+    dialogue=False,
+    mixed=False,
+    corrections=False,
+    temporal=False,
+    anchor=None,
+    invariant=False,
 ):
     sampler = draw
     if contrast:
@@ -200,6 +213,30 @@ def train(
         if not dialogue:
             raise ValueError("mixed mode needs dialogue")
         sampler = mixed_dialogue
+    if corrections:
+        from .day_corrections import draw as corrective_draw
+
+        if not mixed:
+            raise ValueError("correction contrast requires the mixed lessons")
+        sampler = corrective_draw
+    if temporal:
+        from .day_corrections import temporal_draw
+
+        if not corrections:
+            raise ValueError("date contrast requires corrections")
+        sampler = temporal_draw
+    if anchor:
+        from .day_rehearsal import distill, replay
+
+        if not temporal:
+            raise ValueError("anchored updates require date contrast")
+        sampler = replay
+    if invariant:
+        from .day_invariance import geometry, invariant_draw
+
+        if not anchor:
+            raise ValueError("invariant lessons require teacher replay")
+        sampler = invariant_draw
     if not tag.isalnum() or steps < 1 or width < 8:
         raise ValueError("invalid fit")
     target = STORE / f"pattern_{tag}.pt"
@@ -216,6 +253,13 @@ def train(
             raise ValueError(f"missing training family {key}")
     tok, net, _ = base(PhaseTrace)
     net, _, info, ledger = components(net, parent, "d1")
+    if anchor:
+        from copy import deepcopy
+
+        teacher, _, anchor_info, prior_ids = components(deepcopy(net), anchor, "d1")
+        if not prior_ids.issubset(ledger):
+            raise ValueError("anchor is outside this training history")
+        del prior_ids
     inherited = len(ledger)
     protected = excluded()
     from .pattern_blind import cases
@@ -251,7 +295,9 @@ def train(
             not in {"frame_gain", "shift", "relations", "cue_gain", "sensitivity", "empty"}
         )
     opt = torch.optim.AdamW(
-        [p for p in net.parameters() if p.requires_grad], lr=0.00031, weight_decay=0.005
+        [p for p in net.parameters() if p.requires_grad],
+        lr=0.00013 if anchor else 0.00031,
+        weight_decay=0.005,
     )
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps, eta_min=0.000018)
     counts = Counter()
@@ -266,6 +312,10 @@ def train(
         out = net(item)
         primary, correct = loss_fn(out, rows)
         loss = primary + 0.15 * matches(out.cue, ng)
+        if anchor:
+            loss = loss + 0.52 * distill(teacher, item, out, rows)
+        if invariant:
+            loss = loss + 0.65 * geometry(net, item, out, rows)
         if rehearse:
             loss = loss + 0.16 * rehearsal(net, item, out, rows)
         opt.zero_grad(set_to_none=True)
@@ -308,7 +358,18 @@ def train(
             "role_description_eval.py",
             "role_entry_intent.py",
         )
+    if corrections:
+        files += ("day_corrections.py",)
+    if anchor:
+        files += ("day_rehearsal.py",)
+    if invariant:
+        files += ("day_invariance.py",)
     saved = dict(
+        invariant=invariant,
+        anchor=anchor,
+        anchor_sha256=anchor_info["reader"] if anchor else None,
+        corrections=corrections,
+        temporal=temporal,
         dialogue=dialogue,
         mixed=mixed,
         rehearse=rehearse,
@@ -350,4 +411,8 @@ if __name__ == "__main__":
     cli.add_argument("--rehearse", action="store_true")
     cli.add_argument("--dialogue", action="store_true")
     cli.add_argument("--mixed", action="store_true")
+    cli.add_argument("--corrections", action="store_true")
+    cli.add_argument("--temporal", action="store_true")
+    cli.add_argument("--anchor")
+    cli.add_argument("--invariant", action="store_true")
     train(**vars(cli.parse_args()))

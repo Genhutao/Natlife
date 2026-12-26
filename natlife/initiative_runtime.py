@@ -46,6 +46,9 @@ class InitiativeSystem:
     verbatim: object = None
     affective: object = None
     resumption: object = None
+    voice_return: object = None
+    referent_share: object = None
+    day_reader: object = None
     claims: object = None
     places: object = None
     situational: object = None
@@ -112,12 +115,14 @@ class InitiativeSystem:
             agent = load_agency()
         return cls(base, load_controller(), network.eval(), voice.eval(), agent, version)
 
-    def perceive(self, text):
+    def perceive(self, text, invitation=None):
         logits = self.sensor(*batch_text([text]))[0]
         if getattr(self.floor, "coupled", False):
             # The correction shares its encoder with the floor controller.
             # Only this turn is read. Pending tasks retain their recurrent state.
             logits = logits + self.floor.readouts([text])[1]
+        if invitation is not None:
+            logits = invitation
         weights = logits.softmax(1)
         if weights.argmax() == 0:
             return "plain", None
@@ -167,6 +172,8 @@ class InitiatedConversation(Conversation):
         self.subject = None
         self.cast_weights = self.third_party = None
         self.description_state = None
+        self.day_memory = None
+        self.share_trace = None
         self.impressions = None
         self.book = None
         self.acquired = None
@@ -295,6 +302,7 @@ class InitiatedConversation(Conversation):
             and getattr(self.system, "outcomes", None) is None
             and getattr(self.system, "practical", None) is None
             and getattr(self.system, "occasions", None) is None
+            and getattr(self.system, "day_reader", None) is None
         ):
             return self._converse(text, day, ablate=ablate, variant=variant)
         from .verbatim import Tape
@@ -393,6 +401,27 @@ class InitiatedConversation(Conversation):
                     witness(self, reading, text)
         actor = getattr(self.system, "role_entry", None)
         performing = self.description_state and self.description_state.valid(now, self.turn + 1)
+        native = self.day_memory
+        reader = getattr(self.system, "day_reader", None)
+        # A short-lived preference and a slower acquired tendency may both
+        # observe this turn. Neither gets to treat a quotation as an event.
+        short = reading.report() if style == "word_use" and reading is not None else {}
+        move = short.get("move") if short.get("intent") == "link" else None
+        joint = move in ("like", "change", "avoid", "erase", "missing", "recall", "ask")
+        if (reader is not None and (reading is None or joint) and not copy and not tape.mode and not ablate
+                and self.simulation is None and not performing and self.active_role == "none"
+                and not self.suspended and not self.delayed and self.floor_action in ("pass", "single")):
+            context = getattr(getattr(self, "live_flow", None), "context", None)
+            native, learned = reader.turn(
+                native, text, day, self.turn + 1,
+                move=move, origin=short.get("origin", 0), variant=phrasing,
+                mood=getattr(context, "mood", None),
+            )
+            # Keep listening to the short channel for a direct assertion
+            # and for a witnessed episodic reply before a habit has formed.
+            if learned is not None and (not joint or move == "missing"
+                    or (move in ("recall", "ask") and learned.report().get("selected"))):
+                reading, style = learned, "day_memory"
         if reading is None and social is not None and not performing:
             reading = social
             style = reading.report()["event"]
@@ -559,6 +588,7 @@ class InitiatedConversation(Conversation):
             "conversation",
             "interaction",
             "role_prompt",
+            "day_memory",
             "imitation",
             "word_use",
         ) or (style == "action_follow" and reading is not None and reading.intent == "again")
@@ -663,6 +693,13 @@ class InitiatedConversation(Conversation):
             self.description_state = None
         if result.get("style") != "interaction":
             self.interaction_review = None
+        if (result.get("role", "none") == "none" and
+                result.get("style") not in ("role_prompt", "verbatim", "request")):
+            self.day_memory = native
+        if getattr(self.system, "referent_share", None) is not None and not ablate:
+            from .referent_share_session import observe as observe_share
+
+            self.share_trace = observe_share(self, text, now, result, time.monotonic())
         self.frame_state, self.quantity_state = trace, counts
         if self.tape is not None:
             self.tape = tape.record(text, result.get("text", ""), now, self.turn, copy)
@@ -678,10 +715,16 @@ class InitiatedConversation(Conversation):
             return expert
         return self.system.floor
 
+    def _hear_floor(self, text):
+        advisor = getattr(self.system, "voice_return", None)
+        if advisor is not None and text is not None:
+            return advisor.consider(self, text)
+        return self._floor_model().sense(text, self.floor_state), None
+
     def _projection(self, text, *, single=False, directed=False, yielding=False, inquiry=False):
         if (inquiry and self.floor_action == "quiet" and not self.suspended
                 and self.delayed is None and self._floor_model() is not None):
-            decision = self._floor_model().sense(text, self.floor_state)
+            decision = self._hear_floor(text)[0]
             return decision if decision[1] == "pass" and decision[0] in ("ordinary", "release") else None
         if yielding:
             # A temporary pause may end only with a learned release. Keep the
@@ -691,14 +734,14 @@ class InitiatedConversation(Conversation):
             floor = self._floor_model()
             if floor is None:
                 return None
-            decision = floor.sense(text, self.floor_state)
+            decision = self._hear_floor(text)[0]
             return decision if decision[:2] == ("release", "pass") else None
         if self.delayed is not None or self.floor_action in ("quiet", "defer"):
             return None
         floor = self._floor_model()
         if floor is None:
             return "ordinary", "pass", None
-        choice = floor.sense(text, self.floor_state)
+        choice = self._hear_floor(text)[0]
         cue, action, _ = choice
         if (
             directed
@@ -805,10 +848,10 @@ class InitiatedConversation(Conversation):
             from .social_read import SocialRead
 
             social_read = SocialRead.infer(self.system.stance, text)
+        invitation = None
         if self.system.floor is not None:
-            self.floor_cue, self.floor_action, self.floor_state = self._floor_model().sense(
-                text, self.floor_state
-            )
+            decision, invitation = self._hear_floor(text)
+            self.floor_cue, self.floor_action, self.floor_state = decision
         affect = trace = None
         addressed = None
         self_view = getattr(self.system, "self_view", None)
@@ -865,7 +908,9 @@ class InitiatedConversation(Conversation):
             )
         seeking = finding is not None and memory_event == "lookup"
         if text is not None:
-            special, contribution = self.system.perceive(text)
+            special, contribution = (
+                self.system.perceive(text, invitation) if invitation is not None else self.system.perceive(text)
+            )
             floor_takes_turn = self.floor_action == "listen" or (
                 self.floor_cue == "release" and (self.suspended is not None or self.delayed is not None)
             )

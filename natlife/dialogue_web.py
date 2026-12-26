@@ -7,6 +7,7 @@ import time
 from contextlib import asynccontextmanager, suppress
 from datetime import date, timedelta
 from functools import partial
+from pathlib import Path
 from typing import Literal
 
 import torch
@@ -167,12 +168,21 @@ def create_app(
     sharing=False,
     role_follow=False,
     role_description=None,
+    day_memory=None,
     turn_link=None,
+    voice_return=None,
+    referent_share=None,
 ):
     if reception and not (adjustment and (affective or "").startswith("n1_affective_temporal")):
         raise ValueError("reception requires adjustment and temporal affect")
+    if voice_return and (not turn_taking or floor_name != "n1_voice_coupled" or resumption != "n1_resumption_boundaries"):
+        raise ValueError("voice return requires coupled timing and learned resumption")
+    if referent_share and not sharing:
+        raise ValueError("referent sharing requires the sharing model")
     if turn_link and not (sharing and autonomy):
         raise ValueError('turn linkage needs speech delivery and focus')
+    if day_memory and not (growth and proactive):
+        raise ValueError("day memory requires growth and proactive mode")
     if role_description and not (reference and theatre):
         raise ValueError("descriptive roles require reference and theatre")
     if role_follow and not (sharing and autonomy):
@@ -272,6 +282,11 @@ def create_app(
             from .initiative_runtime import InitiativeSystem
 
             app.state.network = InitiativeSystem.load(app.state.network, devices=True)
+            if day_memory:
+                from .day_memory import DayMemory
+                from .day_voice import Resonance
+
+                app.state.network.day_reader = DayMemory.trained(day_memory, Resonance.load("v2"))
             if turn_taking:
                 from .turntaking import load_floor
 
@@ -290,6 +305,10 @@ def create_app(
                     ):
                         raise ValueError("resumption GRU differs from the active floor model")
                     app.state.network.resumption = alternate
+                if voice_return:
+                    from .voice_return import VoiceReturn
+
+                    app.state.network.voice_return = VoiceReturn.load(voice_return)
             if places:
                 from .place_runtime import Places
 
@@ -511,6 +530,10 @@ def create_app(
                             app.state.network.sharing = load_sharing(
                                 components["sharing"], components["sharing_earlier"]
                             )
+                            if referent_share:
+                                from .referent_share import Reader as ShareReader
+
+                                app.state.network.referent_share = ShareReader.load(referent_share)
                         if adjustment:
                             from .word_adjustment_session import load as load_adjustment
 
@@ -645,6 +668,9 @@ def create_app(
             if topic in ("n1_redirect", "n1_meaning", "n1_discourse_depth")
             else None,
         )
+    if day_memory:
+        components.update(day_memory="pattern_" + day_memory, day_gate="pattern_gate_d1",
+                          day_adapter="studio224", day_voice="day_voice_v2")
     if retention:
         components["retention"] = retention
     if imprint:
@@ -767,6 +793,10 @@ def create_app(
         components["motive_policy"] = motive_policy or "n1_role_goal_policy"
     if resumption:
         components["resumption"] = resumption
+    if voice_return:
+        components["voice_return"] = voice_return
+    if referent_share:
+        components["referent_share"] = referent_share
     if self_view:
         components["self_view"] = self_view
     if cast_view:
@@ -864,6 +894,11 @@ def create_app(
 
         async def deliver(payload):
             nonlocal profile
+            if day_memory and payload["type"] in ("ready", "step", "profile", "day", "reset", "undo"):
+                from .day_memory import statistics
+
+                c.day_memory = c.system.day_reader.advance(c.day_memory, day.toordinal())
+                payload["day_memory"] = statistics(c.day_memory)
             if interaction and payload["type"] in ("ready", "step", "profile", "day", "reset", "undo"):
                 from .interaction_session import metric
 
@@ -1410,7 +1445,10 @@ if __name__ == "__main__":
     parser.add_argument("--adjustment", action="store_true")
     parser.add_argument("--reception", action="store_true")
     parser.add_argument("--sharing", action="store_true")
+    parser.add_argument("--voice-return", choices=("n1_voice_return",))
+    parser.add_argument("--referent-share", choices=("n1_referent_share",))
     parser.add_argument("--turn-link", choices=("n1_turn_link_final",))
+    parser.add_argument("--day-memory", choices=("days9", "days10", "days11", "days12"))
     parser.add_argument("--role-follow", action="store_true")
     parser.add_argument("--role-description", choices=("n1_role_description_g",))
     parser.add_argument("--outcomes")
@@ -1420,6 +1458,7 @@ if __name__ == "__main__":
     parser.add_argument("--motives")
     parser.add_argument("--motive-policy")
     parser.add_argument("--profiles", action="store_true")
+    parser.add_argument("--profile-folder", type=Path, help="Use an isolated profile directory")
     parser.add_argument(
         "--topic",
         choices=(
@@ -1504,14 +1543,18 @@ if __name__ == "__main__":
             adjustment=args.adjustment,
             reception=args.reception,
             sharing=args.sharing,
+            voice_return=args.voice_return,
+            referent_share=args.referent_share,
             role_follow=args.role_follow,
             role_description=args.role_description,
+            day_memory=args.day_memory,
             turn_link=args.turn_link,
             resumption=args.resumption,
             quantities=args.quantities,
             motives=args.motives,
             motive_policy=args.motive_policy,
             profiles=args.profiles,
+            profile_folder=args.profile_folder,
             topic=args.topic,
             policy=args.policy,
         ),

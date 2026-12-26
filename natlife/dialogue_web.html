@@ -337,6 +337,11 @@ textarea{font-size:16px}
   <div class="metric" id="conceptMetric" hidden><span>其中概念参数</span><b id="conceptCount">0 个</b></div>
   <div class="metric" id="draftMetric" hidden><span>积累中 · 独立日期</span><b id="draftCount">0 · 0</b></div>
   <div class="metric" id="durableMetric" hidden><span>跨日固化 · 参数</span><b id="durableCount">0 · 0</b></div>
+  <div id="nativePanel" hidden>
+   <div class="metric"><span>原生记忆 · 跨日重复</span><b id="nativeCount">0 组 · 0 组</b></div>
+   <div class="metric"><span>记忆权重 · 记录日期</span><b id="nativeSize">0 个 · 0 天</b></div>
+   <details><summary>哪些经历会留下来？</summary><p>目前试验覆盖放松方式、口味、省力的活动、找回物品和倾听。遇到相符经历时，模型更新临时权重。跨日重复只计不同日期留下过记录的组数。记录会逐渐消退，实际能否想起还取决于问题和证据。</p></details>
+  </div>
   <div id="occasionPanel" hidden>
    <div class="metric"><span>近期经历 · 跨日规律</span><b id="occasionCount">0 条 · 0 项</b></div>
    <div class="metric"><span>情节参数 · 其中长期</span><b id="occasionWeights">0 · 0</b></div>
@@ -667,9 +672,9 @@ function activityEvent(r){
   case 'error':if(pendingActivity)recordActivity('cancel',pendingActivity.label+'未完成');pendingActivity=null;break
  }
 }
-let conceptParameters=0,choiceParameters=0,occasionParameters=0,interactionParameters=0;
+let conceptParameters=0,choiceParameters=0,occasionParameters=0,interactionParameters=0,nativeParameters=0;
 function displayExperience(){
- txt('weightCount',(conceptParameters+choiceParameters+occasionParameters+interactionParameters)+' 个');
+ txt('weightCount',(conceptParameters+choiceParameters+occasionParameters+interactionParameters+nativeParameters)+' 个');
  txt('conceptCount',conceptParameters+' 个');
  $('conceptMetric').hidden=$('outcomePanel').hidden
 }
@@ -829,6 +834,12 @@ function receive(r){
   const tone=({play:'偶尔开玩笑',direct:'偏向直接',unknown:'尚不确定'})[m.choice];
   txt('interactionDates',m.days+' 天'+(m.split?' · 今天有分歧':m.pending?' · 今天待合并':''));
   txt('interactionWeights',tone+' · '+m.parameters);
+ }
+ if(r.day_memory){
+  const m=r.day_memory;
+  $('nativePanel').hidden=false;nativeParameters=m.parameters;displayExperience();
+  txt('nativeCount',m.blocks+' 组 · '+m.supported+' 组');
+  txt('nativeSize',m.parameters.toLocaleString('zh-CN')+' 个 · '+m.dates+' 天');
  }
  if(r.occasions){
   const m=r.occasions;

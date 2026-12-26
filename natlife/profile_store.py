@@ -31,6 +31,9 @@ def signature(config):
         for k in ("version", "policy", "language", "cursor", "experience", "stance", "retention", "outcomes", "utility", "outcome_voice")
         if config.get(k)
     }
+    if config.get("day_memory"):
+        for k in ("day_memory", "day_gate", "day_adapter"):
+            hashes[k] = digest(ROOT / "adapters" / (config[k] + ".pt"))
     if config.get("interaction"):
         for k in ("interaction", "influence", "evaluation"):
             hashes[k] = digest(ROOT / "adapters" / (config[k] + ".pt"))
@@ -75,6 +78,9 @@ def pack(c, day):
         from .occasion_state import dump
 
         data["diary"] = dump(c.system.occasions, diary)
+    native = getattr(c, "day_memory", None)
+    if native is not None:
+        data["day_memory"] = native.packed()
     f = io.BytesIO()
     torch.save(data, f)
     if f.tell() > LIMIT:
@@ -132,6 +138,16 @@ def install(c, blob, now):
         c.diary = load(model, state["diary"], stamp.toordinal(), turn)
     elif hasattr(c,"diary"):
         c.diary = None
+    if state.get("day_memory") is not None:
+        from .day_memory import History
+
+        reader = getattr(getattr(c, "system", None), "day_reader", None)
+        if reader is None:
+            raise ValueError("native weights have no matching reader")
+        prior = History.unpack(state["day_memory"], stamp.toordinal(), turn)
+        c.day_memory = reader.advance(prior, day.toordinal())
+    elif hasattr(c, "day_memory"):
+        c.day_memory = None
     c.acquired = Acquired(memory, tastes=tastes)
     c.turn = turn
     a, b = state["adaptation"]

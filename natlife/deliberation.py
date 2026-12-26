@@ -515,6 +515,20 @@ def describe(before, after, text, day, out):
             summary = "目前的数量或归属信息还不够明确。"
         if op["committed"]:
             checks.append("本轮数量已写入短时记忆。")
+    if out.get("style") == "day_memory":
+        if op.get("action") == "withdraw":
+            summary = ("这次撤回只移除了与这件事对应的经历。" if op["changed"]
+                       else "你收回了这个说法，当前没有找到与它对应的记忆。")
+        elif op.get("action") == "replace":
+            summary = "这次更正会取代相同线索下的旧说法。"
+        elif op.get("action") == "event":
+            summary = ("不同日期的经历都指向了这件事。" if op["repeated"]
+                       else "这是一次具体的经历，还不能确定它是不是习惯。")
+        elif op["selected"]:
+            summary = "我从积累的记忆权重中找到了相符的经历。"
+            checks.append(f"匹配到 {op['candidates']} 组线索，选中的经历有 {len(refs)} 个记录日期。")
+        else:
+            summary = "找到了相关线索，但还不能从这些经历中确定唯一的答案。"
     if out.get("style") == "role_prompt":
         summary = {
             "cast": "这轮设定了要扮演的人物，人物特征和名字分开记录。",

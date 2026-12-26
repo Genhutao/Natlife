@@ -215,7 +215,7 @@ def propose(c, text, day, variant, now=None):
     if c.suspended or c.floor_action not in ("pass", "single"):
         return
     if getattr(c.system, "sharing", None) is not None:
-        from .word_sharing_session import propose as share
+        from .referent_share_session import propose as share
 
         response = share(c, text, day, variant, at)
         if response:
@@ -310,7 +310,7 @@ def describe(op, checks):
 
         return evaluation(op, checks)
     if op["intent"] == "sharing":
-        from .word_sharing_session import describe as explain
+        from .referent_share_session import describe as explain
 
         return explain(op, checks)
     if op["intent"] == "support":
