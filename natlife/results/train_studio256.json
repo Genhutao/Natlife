@@ -1,0 +1,172 @@
+{
+  "tag": "studio256",
+  "rank": 256,
+  "alpha": 512,
+  "threads": 4,
+  "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+  "parent": "studio224.pt",
+  "parent_sha256": "b1970e314798ccfadcffb0a7f7c787dd16d4715ddeffabd3b810a0a1323d9ca9",
+  "trainable": 152473600,
+  "modules": 220,
+  "rates": {
+    "write": 9e-05,
+    "read": 1.2e-05,
+    "general": 5e-06
+  },
+  "seed": 514299,
+  "torch": "2.15.0+cpu",
+  "curriculum": {
+    "archive": "wave102a",
+    "sha256": "8036e0e4a64b4e42222850f7568732686e0f281828b4b17e0080aaac8ba766f7",
+    "prior": "d9c7c7180bd111a6638b81c8a043716f86c2d0b060d54bb7621aa3a616c3ed39",
+    "steps": 2806,
+    "visits": {
+      "count": 360,
+      "reserved": "b3d4bbe424ef305dc90e90305d902c5b2c639e316ed23a521b5866d0cc58342f",
+      "fitted": "ecc1954b7fcc951d516557de7bebd475653da166d53afddf45c21e06e8098ef1"
+    },
+    "groups": {
+      "language": {
+        "steps": 1667,
+        "answers": 9776,
+        "positions": 535428,
+        "targets": 286894,
+        "contrasts": 0
+      },
+      "links": {
+        "steps": 216,
+        "answers": 432,
+        "positions": 33785,
+        "targets": 1364
+      },
+      "selected": {
+        "steps": 108,
+        "answers": 648,
+        "positions": 24375,
+        "targets": 2044,
+        "contrasts": 0
+      },
+      "reference": {
+        "steps": 360,
+        "answers": 720,
+        "positions": 75228,
+        "targets": 2030,
+        "contrasts": 360
+      },
+      "weights": {
+        "steps": 360,
+        "answers": 720,
+        "positions": 75228,
+        "targets": 2030
+      },
+      "fork": {
+        "steps": 62,
+        "answers": 366,
+        "positions": 14024,
+        "targets": 6095,
+        "contrasts": 62
+      },
+      "missing": {
+        "steps": 33,
+        "answers": 195,
+        "positions": 4201,
+        "targets": 1302,
+        "contrasts": 0
+      }
+    },
+    "fingerprint": "9377c8519f737d8ab330572573ca444c3cfe57df732234b34313aa58b33cd57c"
+  },
+  "code": {
+    "natlife/joint_fit.py": "da5d76e18be15e110975ae55aabac0a5c538e36fb31b552a74e72ce641c4bef8",
+    "natlife/joint_course.py": "b85ad80aa5edc5943f20764361d5c9e4efd505b444da0368510e0b002c14b94e",
+    "natlife/joint_scenes.py": "527f753d394806bd07ed81ea1b69ddb0825671b779b3a582fa79a27ab39f7c6f",
+    "natlife/native_train.py": "36d7aecd454efb07519ce31c7e15de8663e5ed530dd0ef73f1bff2c2ec3a71f8",
+    "natlife/native_encounter.py": "f392a77e1b607c92f1e33202fd806f4955f36d2d6aa010245b30f8b1626bfbcf",
+    "natlife/scene_batch.py": "6668455d2316f65dd182d15b998e85cef7a33e9a9e40d01521e727f9b1fbd889",
+    "natlife/continual.py": "b1bf2b45952f6cbebd230e616db9bdc6374a53cbfea6ba7df8e531ad460c31af",
+    "natlife/adhara_lora.py": "574b8048a42ad53f826588d151d7197366dbe7796a82aa1604947a9541628614",
+    "natlife/native_isolation.py": "e4eaf0ab9913100e75462e40f2bf5375d9bbad90e34faf492145a9097726160b",
+    "natlife/choice_lesson.py": "35200e1e9209eda79af813172b2f6c471b5adbef90681ea3b0107d854413e197",
+    "natlife/distill.py": "34b7f6c4707082176f3c26507df2a9bdef177475d20422b8502c462194e450e9",
+    "natlife/reading_train.py": "4637e15ee03c24f9e7ae98eb0fb4f2a920123e78fb7529604ef7a3b45f68f212",
+    "external/Adhara2/neural/model.py": "823fa4b5d253e680d4e8b0c08ec8376727ad3bbd225399b7a5aa5650d51fdcb2",
+    "external/Adhara2/neural/memory_layer.py": "9dff14d4367a0014ede051c148cfcd03788bcb374f2c3c952cc60f607c11843b",
+    "external/Adhara2/neural/tokenizer.py": "601702f1c0b82aa9088fecb4230704c97c69a77957ace64693a807ba685cd96f",
+    "natlife/breadth_fit.py": "306d060f64fc99134e5baa0e6d874efc3b7b5196db56246b38c0e680ac4d076c",
+    "natlife/breadth_course.py": "1cec9da9eb7b1ee21efe9869d85386be08bb5d3cf23d3dfec5577c00e2c9d1f5",
+    "natlife/fork_archive.py": "32760aae63b4a5e78a68130ebc41187b6971ce4fef774487c4beaf81b665d95f",
+    "natlife/studio_forks.py": "ec6a4423d5c38a7e572e42c7ff252e04a7958b465932f1c78059812d31ef373b",
+    "natlife/visit_course.py": "461335e8008ee7375274d658975b754c2f5123793b5a0c9218dcdd5ad98279e2",
+    "natlife/visit_eval.py": "fbb6bcb6859dfc13827c50c2200f4d0c1c7e31a4c930a8868f6f092469c89f3a"
+  },
+  "recall_recompute_from": 0,
+  "metrics": {
+    "language": {
+      "steps": 1667,
+      "loss": 2.5296819341096897,
+      "write_updates": 213,
+      "two_positive_margins": 0,
+      "pairs": 0
+    },
+    "links": {
+      "steps": 216,
+      "loss": 2.011558350175619,
+      "write_updates": 216,
+      "two_positive_margins": 43,
+      "pairs": 216
+    },
+    "selected": {
+      "steps": 108,
+      "loss": 0.0005269527776329562,
+      "write_updates": 0,
+      "two_positive_margins": 0,
+      "pairs": 0
+    },
+    "reference": {
+      "steps": 360,
+      "loss": 0.21387116756132957,
+      "write_updates": 0,
+      "two_positive_margins": 0,
+      "pairs": 0
+    },
+    "weights": {
+      "steps": 360,
+      "loss": 1.3255700477288985,
+      "write_updates": 360,
+      "two_positive_margins": 154,
+      "pairs": 360
+    },
+    "fork": {
+      "steps": 62,
+      "loss": 3.302293415992491,
+      "write_updates": 0,
+      "two_positive_margins": 0,
+      "pairs": 0
+    },
+    "missing": {
+      "steps": 33,
+      "loss": 0.3875800615007227,
+      "write_updates": 0,
+      "two_positive_margins": 0,
+      "pairs": 0
+    }
+  },
+  "before": {
+    "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+    "memory": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_tensors": 100,
+    "base_tensors": 471,
+    "lora_factors": 440
+  },
+  "after": {
+    "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+    "memory": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_tensors": 100,
+    "base_tensors": 471,
+    "lora_factors": 440
+  },
+  "resumed_at": 0,
+  "elapsed": 16505.83,
+  "scope": "Offline language, selected events and differentiated temporary writes. Margins and losses are training diagnostics. The active chat service is unchanged.",
+  "sha256": "db10c0077170fb6b85d6b7ea7e9b1ef6d1d3534b8ab0713619080fdfcb553c1d"
+}
