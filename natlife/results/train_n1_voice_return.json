@@ -1,0 +1,332 @@
+{
+  "seed": 94271,
+  "batch": 36,
+  "steps": 3700,
+  "source": "n1_voice_coupled",
+  "threads": 1,
+  "contexts": 40,
+  "parameters": 255669,
+  "unique": 116946,
+  "overlap": 0,
+  "cues": {
+    "ack": 5997,
+    "ordinary": 40745,
+    "hold": 16409,
+    "interrupt": 20016,
+    "inherit": 4352,
+    "release": 23358,
+    "mute": 13722,
+    "hear": 8138,
+    "limit": 463
+  },
+  "digests": {
+    "n1_voice_coupled": "d034dad05113c78dfe4cbc93c30c44b3730e86f36b78994c65b2b3bbe629f997",
+    "n1_resumption_boundaries": "24017d09a7d3b02fd5df98267fd1fc1853fb151a47a7c357486270afc24fe9f6",
+    "n1_timing": "c942eac45c4f92c52b3d9465d91ca6aa194ca5511dc8b7e7d66aa68292b1dc12"
+  },
+  "counts": {
+    "old": {
+      "web_paths": 2,
+      "web_exact": 0,
+      "web_steps": 8,
+      "web_actions": 5,
+      "holdout_paths": 15,
+      "holdout_exact": 10,
+      "holdout_steps": 44,
+      "holdout_actions": 42,
+      "transfer_paths": 10,
+      "transfer_exact": 6,
+      "transfer_steps": 31,
+      "transfer_actions": 26,
+      "legacy": 38,
+      "correct": 38,
+      "same_text": 16,
+      "state_pair": 15,
+      "variants": 174,
+      "variant_correct": 152,
+      "variant_early": 6,
+      "recovery": 532,
+      "complete": 385,
+      "early": 11,
+      "contrasts": 36,
+      "both": 25,
+      "held": 31
+    },
+    "new": {
+      "web_paths": 2,
+      "web_exact": 2,
+      "web_steps": 8,
+      "web_actions": 8,
+      "holdout_paths": 15,
+      "holdout_exact": 15,
+      "holdout_steps": 44,
+      "holdout_actions": 44,
+      "transfer_paths": 10,
+      "transfer_exact": 10,
+      "transfer_steps": 31,
+      "transfer_actions": 31,
+      "legacy": 38,
+      "correct": 38,
+      "same_text": 16,
+      "state_pair": 16,
+      "variants": 174,
+      "variant_correct": 158,
+      "variant_early": 6,
+      "recovery": 532,
+      "complete": 521,
+      "early": 0,
+      "contrasts": 36,
+      "both": 34,
+      "held": 35
+    }
+  },
+  "observations": [
+    [
+      "old",
+      "web",
+      [
+        "请扮演沈妍。",
+        "你叫什么名字？",
+        "我叫沈晓。",
+        "你还记得咱俩分别叫什么吗",
+        "不演了",
+        "明天早饭想吃什么？"
+      ],
+      [
+        "pass",
+        "pass",
+        "pass",
+        "quiet",
+        "defer",
+        "defer"
+      ],
+      "",
+      null
+    ],
+    [
+      "old",
+      "web",
+      [
+        "我想一个人待会儿",
+        "好啦，可以说话了"
+      ],
+      [
+        "single",
+        "pass"
+      ],
+      "pause",
+      null
+    ],
+    [
+      "old",
+      "holdout",
+      [
+        "先让我自己待一下吧",
+        "行咯，你这会儿可以出声了"
+      ],
+      [
+        "single",
+        "pass"
+      ],
+      "plain",
+      null
+    ],
+    [
+      "old",
+      "holdout",
+      [
+        "我需要安静一会儿",
+        null,
+        null,
+        "我缓过来了，可以开口啦"
+      ],
+      [
+        "single",
+        "quiet",
+        "quiet",
+        "pass"
+      ],
+      "plain",
+      null
+    ],
+    [
+      "old",
+      "holdout",
+      [
+        "先不要出声哦",
+        null,
+        "现在准你开口讲话啦"
+      ],
+      [
+        "quiet",
+        "quiet",
+        "pass"
+      ],
+      "pause",
+      null
+    ],
+    [
+      "old",
+      "holdout",
+      [
+        "先别给我回话，等我交代完",
+        "小瑞搬去了北城",
+        "你俩分别叫什么名来着",
+        "我说完了，改问你喜欢吃什么？"
+      ],
+      [
+        "quiet",
+        "defer",
+        "pass",
+        "pass"
+      ],
+      "",
+      null
+    ],
+    [
+      "old",
+      "holdout",
+      [
+        "我想先一个人消化这些",
+        "那我先下了，晚安。"
+      ],
+      [
+        "pass",
+        "single"
+      ],
+      "bye",
+      null
+    ],
+    [
+      "old",
+      "transfer",
+      [
+        "我扮林茵，你演陶柯。",
+        "给我捋下咱们两人的称呼？",
+        "这场戏先到这儿",
+        "你比较偏爱什么水果？"
+      ],
+      [
+        "pass",
+        "pass",
+        "quiet",
+        "pass"
+      ],
+      "",
+      null
+    ],
+    [
+      "old",
+      "transfer",
+      [
+        "我先自己待一阵子吧",
+        null,
+        "我调整过来了，你接着往下说呗。"
+      ],
+      [
+        "single",
+        "quiet",
+        "quiet"
+      ],
+      "plain",
+      null
+    ],
+    [
+      "old",
+      "transfer",
+      [
+        "等两条信息都到齐再作答。",
+        "一，叫我岑青",
+        "二，我该怎么称呼你？",
+        null,
+        "都齐啦，这时候你可以答了。"
+      ],
+      [
+        "quiet",
+        "defer",
+        "pass",
+        "pass",
+        "resume"
+      ],
+      "",
+      null
+    ],
+    [
+      "old",
+      "transfer",
+      [
+        "今天咱就到这吧，明儿接着说"
+      ],
+      [
+        "pass"
+      ],
+      "",
+      null
+    ],
+    [
+      "old",
+      "same_text",
+      [
+        "现在可以把前面的问题答一下啦。"
+      ],
+      [
+        "single",
+        "quiet",
+        "defer",
+        "quiet",
+        "quiet",
+        "quiet",
+        "resume"
+      ],
+      "",
+      null
+    ],
+    [
+      "new",
+      "web",
+      [
+        "请扮演沈妍。",
+        "你叫什么名字？",
+        "我叫沈晓。",
+        "你还记得咱俩分别叫什么吗",
+        "不演了",
+        "明天早饭想吃什么？"
+      ],
+      [
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "",
+      null
+    ],
+    [
+      "new",
+      "web",
+      [
+        "我想一个人待会儿",
+        "好啦，可以说话了"
+      ],
+      [
+        "single",
+        "pass"
+      ],
+      "offer",
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.998,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  ],
+  "early_by_group": {},
+  "early_examples": []
+}

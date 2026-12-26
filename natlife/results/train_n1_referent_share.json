@@ -1,0 +1,358 @@
+{
+  "name": "n1_referent_share",
+  "seed": 981671,
+  "steps": 6350,
+  "batch": 48,
+  "torch_threads": 1,
+  "generated": {
+    "name": 16339,
+    "pass": 89818,
+    "stock": 47512,
+    "split": 16311,
+    "give": 23808,
+    "ask": 40018,
+    "reported": 28805,
+    "revise": 12944,
+    "withdraw": 12830,
+    "transfer": 16415
+  },
+  "unique_normalized": 274766,
+  "overlap": 0,
+  "elapsed": 141.03,
+  "peak_commit_bytes": 1039089664,
+  "sha256": "8845df6586413462396ec9f13ad64f30feeeee1301e2f3ad9a4b79c8e661487b",
+  "trace": [
+    [
+      1,
+      8.5928,
+      0.1,
+      722808832
+    ],
+    [
+      250,
+      1.6677,
+      5.7,
+      903172096
+    ],
+    [
+      500,
+      0.6886,
+      11.3,
+      919556096
+    ],
+    [
+      750,
+      0.4215,
+      16.1,
+      927133696
+    ],
+    [
+      1000,
+      0.3004,
+      20.9,
+      948666368
+    ],
+    [
+      1250,
+      0.2158,
+      26.3,
+      955801600
+    ],
+    [
+      1500,
+      0.1738,
+      31.3,
+      956571648
+    ],
+    [
+      1750,
+      0.2841,
+      36.0,
+      957616128
+    ],
+    [
+      2000,
+      0.2156,
+      41.2,
+      967737344
+    ],
+    [
+      2250,
+      0.3534,
+      46.9,
+      968716288
+    ],
+    [
+      2500,
+      0.2259,
+      52.0,
+      969740288
+    ],
+    [
+      2750,
+      0.2959,
+      56.9,
+      976883712
+    ],
+    [
+      3000,
+      0.4906,
+      62.4,
+      977666048
+    ],
+    [
+      3250,
+      0.1622,
+      67.8,
+      978673664
+    ],
+    [
+      3500,
+      0.1142,
+      73.1,
+      979701760
+    ],
+    [
+      3750,
+      0.097,
+      78.1,
+      988114944
+    ],
+    [
+      4000,
+      0.1593,
+      83.6,
+      988114944
+    ],
+    [
+      4250,
+      0.1561,
+      88.8,
+      988114944
+    ],
+    [
+      4500,
+      0.1976,
+      93.7,
+      988114944
+    ],
+    [
+      4750,
+      0.1894,
+      98.6,
+      988884992
+    ],
+    [
+      5000,
+      0.0587,
+      103.8,
+      996581376
+    ],
+    [
+      5250,
+      0.4505,
+      108.7,
+      996634624
+    ],
+    [
+      5500,
+      0.2553,
+      113.7,
+      997117952
+    ],
+    [
+      5750,
+      0.1611,
+      119.5,
+      997801984
+    ],
+    [
+      6000,
+      0.2022,
+      125.5,
+      998993920
+    ],
+    [
+      6250,
+      0.176,
+      132.0,
+      1000001536
+    ],
+    [
+      6350,
+      0.0889,
+      134.6,
+      1000001536
+    ]
+  ],
+  "sources": {
+    "referent_share.py": "fad46181dff70d82473df4942ad94afb237515124b819e5585d08feb003e14a5",
+    "referent_share_course.py": "cecb1e6bef212d18b07473fce6224d826e3d5ddb4b56d732b07fa7dbcc6e1e51",
+    "referent_share_fit.py": "e75d3221c1bb92d61e2299a7777359cf791ba9e9485273d07933f1746e38ceb8"
+  },
+  "parameters": {
+    "reader": 273534,
+    "pointer": 690,
+    "voice": 109922
+  },
+  "evaluation": {
+    "exact": 1421,
+    "total": 1440,
+    "classes": {
+      "pass": {
+        "exact": 144,
+        "n": 144,
+        "rejected": 0
+      },
+      "stock": {
+        "exact": 142,
+        "n": 144,
+        "rejected": 1
+      },
+      "reported": {
+        "exact": 138,
+        "n": 144,
+        "rejected": 5
+      },
+      "withdraw": {
+        "exact": 142,
+        "n": 144,
+        "rejected": 2
+      },
+      "transfer": {
+        "exact": 144,
+        "n": 144,
+        "rejected": 0
+      },
+      "revise": {
+        "exact": 135,
+        "n": 144,
+        "rejected": 0
+      },
+      "ask": {
+        "exact": 144,
+        "n": 144,
+        "rejected": 0
+      },
+      "give": {
+        "exact": 144,
+        "n": 144,
+        "rejected": 0
+      },
+      "name": {
+        "exact": 144,
+        "n": 144,
+        "rejected": 0
+      },
+      "split": {
+        "exact": 144,
+        "n": 144,
+        "rejected": 0
+      }
+    },
+    "pointer": {
+      "null": 1395,
+      "null_ok": 1395,
+      "read": 605,
+      "read_ok": 605
+    },
+    "examples": [
+      [
+        "特意买回了二只榛果点心",
+        "Event(act='stock', item='榛果点心', owner='', unit='只', reporter='', recipient='', count=2, order='any', confidence=1.0)",
+        "Event(act='stock', item='榛果点心', owner='', unit='', reporter='', recipient='', count=2, order='any', confidence=1.0)"
+      ],
+      [
+        "唐安家的特意新烤了两笼柠香馅饼了",
+        "Event(act='stock', item='柠香馅饼', owner='唐安', unit='笼', reporter='', recipient='', count=2, order='any', confidence=1.0)",
+        "None"
+      ],
+      [
+        "对了，唐安刚告诉我小陆特意新烤了九只酸枣布丁",
+        "Event(act='reported', item='酸枣布丁', owner='小陆', unit='只', reporter='唐安', recipient='', count=9, order='any', confidence=1.0)",
+        "None"
+      ],
+      [
+        "猫猫，阿雪刚刚说林舟特意也带了六条蜜柚蛋糕呢",
+        "Event(act='reported', item='蜜柚蛋糕', owner='林舟', unit='条', reporter='阿雪', recipient='', count=6, order='any', confidence=1.0)",
+        "None"
+      ],
+      [
+        "我听小田说我包了九份酸枣烧卖。",
+        "Event(act='reported', item='酸枣烧卖', owner='我', unit='', reporter='小田', recipient='', count=9, order='any', confidence=1.0)",
+        "Event(act='reported', item='酸枣烧卖', owner='我包', unit='', reporter='小田', recipient='', count=9, order='any', confidence=1.0)"
+      ],
+      [
+        "嘿，唐安刚告诉我小秦刚今早刚刚端来了蜜柚饼干",
+        "Event(act='reported', item='蜜柚饼干', owner='小秦', unit='', reporter='唐安', recipient='', count=0, order='any', confidence=1.0)",
+        "None"
+      ],
+      [
+        "我听林舟说小秦刚刚带了茉莉茶。",
+        "Event(act='reported', item='茉莉茶', owner='小秦', unit='', reporter='林舟', recipient='', count=0, order='any', confidence=1.0)",
+        "None"
+      ],
+      [
+        "林舟刚告诉我小田刚买回了蜜柚点心",
+        "Event(act='reported', item='蜜柚点心', owner='小田', unit='', reporter='林舟', recipient='', count=0, order='any', confidence=1.0)",
+        "None"
+      ],
+      [
+        "厨房里撤回这份酸枣冻，闻着挺香",
+        "Event(act='withdraw', item='酸枣冻', owner='', unit='', reporter='', recipient='', count=0, order='any', confidence=1.0)",
+        "None"
+      ],
+      [
+        "那撤回这份蜜柚花卷呢。",
+        "Event(act='withdraw', item='蜜柚花卷', owner='', unit='', reporter='', recipient='', count=0, order='any', confidence=1.0)",
+        "None"
+      ],
+      [
+        "今天更正一下，柠香卷只剩下一个，真香",
+        "Event(act='revise', item='柠香卷', owner='', unit='', reporter='', recipient='', count=1, order='any', confidence=1.0)",
+        "Event(act='revise', item='柠香卷只', owner='', unit='', reporter='', recipient='', count=1, order='any', confidence=1.0)"
+      ],
+      [
+        "那松仁派现在只剩七串了",
+        "Event(act='revise', item='松仁派', owner='', unit='串', reporter='', recipient='', count=7, order='any', confidence=1.0)",
+        "Event(act='revise', item='那松仁派', owner='', unit='串', reporter='', recipient='', count=7, order='any', confidence=1.0)"
+      ],
+      [
+        "更正一下，蜜柚酥只剩下一块",
+        "Event(act='revise', item='蜜柚酥', owner='', unit='块', reporter='', recipient='', count=1, order='any', confidence=1.0)",
+        "Event(act='revise', item='蜜柚酥只', owner='', unit='块', reporter='', recipient='', count=1, order='any', confidence=1.0)"
+      ],
+      [
+        "更正一下，栗香糖只剩下3只",
+        "Event(act='revise', item='栗香糖', owner='', unit='只', reporter='', recipient='', count=3, order='any', confidence=1.0)",
+        "Event(act='revise', item='栗香糖只', owner='', unit='只', reporter='', recipient='', count=3, order='any', confidence=1.0)"
+      ],
+      [
+        "更正一下，杨梅糕只剩下五笼",
+        "Event(act='revise', item='杨梅糕', owner='', unit='笼', reporter='', recipient='', count=5, order='any', confidence=1.0)",
+        "Event(act='revise', item='杨梅糕只', owner='', unit='笼', reporter='', recipient='', count=5, order='any', confidence=1.0)"
+      ],
+      [
+        "更正一下，茶香糖只剩下一个",
+        "Event(act='revise', item='茶香糖', owner='', unit='', reporter='', recipient='', count=1, order='any', confidence=1.0)",
+        "Event(act='revise', item='茶香糖只', owner='', unit='', reporter='', recipient='', count=1, order='any', confidence=1.0)"
+      ],
+      [
+        "昨晚更正一下，桂圆酥只剩下八盘",
+        "Event(act='revise', item='桂圆酥', owner='', unit='盘', reporter='', recipient='', count=8, order='any', confidence=1.0)",
+        "Event(act='revise', item='桂圆酥只', owner='', unit='盘', reporter='', recipient='', count=8, order='any', confidence=1.0)"
+      ],
+      [
+        "其实更正一下，柠香饼只剩下8枚啊",
+        "Event(act='revise', item='柠香饼', owner='', unit='枚', reporter='', recipient='', count=8, order='any', confidence=1.0)",
+        "Event(act='revise', item='柠香饼只', owner='', unit='枚', reporter='', recipient='', count=8, order='any', confidence=1.0)"
+      ],
+      [
+        "猫猫，更正一下，乌梅酥只剩下七袋",
+        "Event(act='revise', item='乌梅酥', owner='', unit='袋', reporter='', recipient='', count=7, order='any', confidence=1.0)",
+        "Event(act='revise', item='乌梅酥只', owner='', unit='袋', reporter='', recipient='', count=7, order='any', confidence=1.0)"
+      ]
+    ]
+  },
+  "scope": "Synthetic supervision only. Names, roots, alternate forms and normalized strings held out. Pointer accuracy uses oracle event labels. Voice exactness is a fitting check. No browser runs."
+}
