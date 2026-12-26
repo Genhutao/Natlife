@@ -1,0 +1,128 @@
+{
+  "models": {
+    "revision": {
+      "questions": 26,
+      "samples": 1040,
+      "status": {
+        "small_cases_passed": 26
+      },
+      "passed": 26,
+      "samples_passed": 1040,
+      "exact_training_program": 0,
+      "structural_training_match": 0,
+      "exact_training_program_passes": 0,
+      "no_overlap_programs": 26,
+      "no_overlap_samples_passed": 1040,
+      "independent_pass_upper_bound": 26
+    },
+    "draft": {
+      "questions": 26,
+      "samples": 1040,
+      "status": {
+        "small_cases_passed": 26
+      },
+      "passed": 26,
+      "samples_passed": 1040,
+      "exact_training_program": 0,
+      "structural_training_match": 0,
+      "exact_training_program_passes": 0,
+      "no_overlap_programs": 26,
+      "no_overlap_samples_passed": 1040,
+      "independent_pass_upper_bound": 26
+    },
+    "plan_off": {
+      "questions": 26,
+      "samples": 1040,
+      "status": {
+        "small_cases_passed": 11,
+        "wrong": 15
+      },
+      "passed": 11,
+      "samples_passed": 582,
+      "exact_training_program": 0,
+      "structural_training_match": 15,
+      "exact_training_program_passes": 0,
+      "no_overlap_programs": 11,
+      "no_overlap_samples_passed": 440,
+      "independent_pass_upper_bound": 11
+    }
+  },
+  "difference": {
+    "revision_vs_draft": {
+      "pilot": {
+        "total": 26,
+        "changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "both": 26
+      }
+    },
+    "draft_vs_plan_off": {
+      "pilot": {
+        "total": 26,
+        "changed": 15,
+        "gained": 15,
+        "lost": 0,
+        "both": 11
+      }
+    },
+    "revision_vs_plan_off": {
+      "pilot": {
+        "total": 26,
+        "changed": 15,
+        "gained": 15,
+        "lost": 0,
+        "both": 11
+      }
+    }
+  },
+  "judgments": {
+    "program_reason_p1_pilot_part000.json": "00c10562b5285e74853cf1b184921703f4e6ae6eb4205cc170492389564bd69c",
+    "program_reason_p1_pilot_part001.json": "222525a719ff76562a87f778ccfe2b7e212856aa35ef5223d918cf0c5bb08a75"
+  },
+  "vectors": "af2e78ad5645ce0eac563755af358d809c0235d36606d9c211a6600f1f21be39",
+  "protocol": "Each method emits one sealed answer. Revision uses one internal draft and no execution feedback. No pooling. Challenge differences count independent new shapes. Pilot and development differences count functional passes. Tests cannot certify complexity.",
+  "attempts": 1,
+  "pyodide": "0.27.7",
+  "complexity_checked": false,
+  "seal": "de00070e9ea9e6428bc93b940d144e855f90353d87d8260cf4cb4f53f3f5fb36",
+  "manifest": {
+    "suite": "pilot",
+    "tag": "p1",
+    "queries": "baf4e0b553dab4a7df0966ba77e5cbe35cb539649091970dc0923aaed6e02a5a",
+    "identity": "dee980ea278b4cfb50c549fc60b6d01d77dab0bc9d6e2fb65ce94e1ebc8344f9",
+    "model": "abdd25f5e9d9de90d620144cc48dd5c78abcad71ffab74c46189b60edf79d1a6",
+    "training": "d6c8bc9ec771240a8d72b2be2ef2c1e1aa801a38ce1fdd647ce7752fae4e9d25",
+    "variants": [
+      "revision",
+      "draft",
+      "plan_off"
+    ],
+    "sources": {
+      "program_binder_run.py": "000bf70442cbda4bf6e250529a9f2a3427c3017bfb29340f5780937e2ff2a08c",
+      "program_binder.py": "adccdc076a36cd8772c7eef253b6c35453a41b5c758696fcade7b2794833baa9",
+      "program_binder_fit.py": "0d2c992d79a5dbcc365d05a66cfbbf1a104748f3d6b328c00576deebd6aa6218",
+      "program_actions.py": "badc85f686fb04b2f92461d9be4c9f38cbae96abb654bd42bb6616c8f2934d8e",
+      "program_actions_run.py": "ed11160cda469b81a20ebe17847df47a47f4592e2702c9dbbbe645787f1d3a23",
+      "typed_actions_course.py": "4e64c0b20c2cb55225305b064b8266c1130689a0fbf2f2f226b035b011f4170e",
+      "program_recall.py": "b4d166840bfd2db5966e93ec48531b47f56632f04a9b93afd51fe9c5b7e6a73c",
+      "order_verify.py": "0737152f06b2a69926f53a791f7c5e1140b01f9a5eabf072fe2ae15c858ef27b",
+      "order_course.py": "5c8d18c679e53edcdb54ebcc20210f632cc74f320ee11f12522503fff99f09ba",
+      "order_program.py": "a3dd97f841ff3fe5aeef2d940b1b6cc9a2f2b9b2400fa0a47a690ae47418ce09",
+      "construct_eval.py": "087214b1a1363a45d8c79deabf2577953063a6ec8d7a6439acdcdc5415139b51",
+      "construct_flow.py": "0ccc2a0329d9129cad58efa71c20e1a33c3910e71a2591c13cffef882b122e56",
+      "induction_audit.py": "de32b8b442843ad6871097d4a52e16da24b7a2573ea035e5dad74220711e6ed4",
+      "compositional_trajectory_transfer.py": "906fe0fceb39f421480f1b8d953ceecd34c6c33a60621e2e78795aac90efb244",
+      "wasm_judge.py": "ac77662425622248edf19c78a14b4491aab7bddf50a93a1fbfe6c3bcf65afcef",
+      "program_provenance.py": "b7240c9a91fe2b77335bb77d9c08b6321ded416f01d1fc436469faf959a3ff65",
+      "graph_lessons.py": "35eace88a7db4017612ca1961b6770cf1f102db761f20d723c40e7f32214392b",
+      "structured_lessons.py": "c6ed9245d976e49626f2b5d2df9ee1a18452e1d6f81590730e62f64af703a4c1",
+      "sequence_curriculum.py": "f70abd9627d8ae7a7c86531bc132b211dba169b40b34b4ffd3604c6179ded645",
+      "compositional_stage_course.py": "f8a070399e4bc03954ccc25bfc4e85c3bbdcd24f234a14dddce0dc8bad41c386",
+      "compositional_trajectory_windows.py": "23eafa821f4eb2e09569f34cf9de3a57a960201646e6a0446894dfc7ab1ad226",
+      "program_reason_run.py": "06795ead0f0fcf8b269341293260813b4718f5096ca38480b0803ea615519777",
+      "program_contract_run.py": "5f30beba35f2a8e706bcd46d7312d2e438e411ce58b82a39f48a5e4641a1e456",
+      "induction_evidence.py": "68a5018d99c08c041d5e240e4d2e03980e01a761f523d73bc345d6b498815a44"
+    }
+  }
+}
