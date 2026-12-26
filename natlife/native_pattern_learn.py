@@ -174,7 +174,7 @@ def validate(tok, net, rows):
     return dict(counts)
 
 
-def train(tag, archive, steps, width, parent, seed, contrast=False, rehearse=False):
+def train(tag, archive, steps, width, parent, seed, contrast=False, rehearse=False, dialogue=False):
     sampler = draw
     if contrast:
         from .native_pattern_contrast import paired_draw
@@ -186,6 +186,12 @@ def train(tag, archive, steps, width, parent, seed, contrast=False, rehearse=Fal
         if not contrast:
             raise ValueError("rehearsal requires the contrast curriculum")
         sampler = draw_rehearsal
+    if dialogue:
+        from .day_lessons import sample_dialogue
+
+        if not rehearse:
+            raise ValueError("dialogue requires rehearsal")
+        sampler = sample_dialogue
     if not tag.isalnum() or steps < 1 or width < 8:
         raise ValueError("invalid fit")
     target = STORE / f"pattern_{tag}.pt"
@@ -224,6 +230,10 @@ def train(tag, archive, steps, width, parent, seed, contrast=False, rehearse=Fal
             if key not in ledger and key not in protected and len(x.text) < CAP:
                 protected.add(key)
                 valid.append(x)
+    if dialogue:
+        from .role_description_eval import held
+
+        protected.update(fingerprint(text) for text in held() if fingerprint(text) not in ledger)
     before = validate(tok, net, valid)
     print("before", before, flush=True)
     net.train()
@@ -283,7 +293,15 @@ def train(tag, archive, steps, width, parent, seed, contrast=False, rehearse=Fal
         files += ("native_pattern_contrast.py",)
     if rehearse:
         files += ("native_pattern_rehearse.py", "native_plastic.py", "native_pattern_compete.py")
+    if dialogue:
+        files += (
+            "day_lessons.py",
+            "role_description_data.py",
+            "role_description_eval.py",
+            "role_entry_intent.py",
+        )
     saved = dict(
+        dialogue=dialogue,
         rehearse=rehearse,
         contrast=contrast,
         tag=tag,
@@ -321,4 +339,5 @@ if __name__ == "__main__":
     cli.add_argument("--seed", type=int, default=946521)
     cli.add_argument("--contrast", action="store_true")
     cli.add_argument("--rehearse", action="store_true")
+    cli.add_argument("--dialogue", action="store_true")
     train(**vars(cli.parse_args()))
