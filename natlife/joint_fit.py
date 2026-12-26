@@ -121,7 +121,7 @@ def continuation(state, spec):
     return expected, dict(spec, recall_recompute_from=cursor, direct_writer=DIRECT_WRITER)
 
 
-def update(model, groups, opt, b, pad):
+def update(model, groups, opt, b, pad, episode_objective=recall_loss):
     opt.zero_grad(set_to_none=True)
     margins = []
     if b.kind in ("weights", "links"):
@@ -129,7 +129,7 @@ def update(model, groups, opt, b, pad):
             raise ValueError("not a controlled experience intervention")
         value = 0.0
         for i, item in enumerate(b.inputs):
-            loss, margin = recall_loss(model, item, b.inputs[1 - i][2])
+            loss, margin = episode_objective(model, item, b.inputs[1 - i][2])
             value += float(loss.detach()) * 0.5
             (loss * 0.5).backward()
             margins.append(margin)
@@ -243,6 +243,7 @@ def train(
     course=schedule,
     extra_sources=(),
     rates=None,
+    episode_objective=recall_loss,
 ):
     """Use one trainer for both fixed-cohort and broader curriculum runs."""
     if not parent_tag.isalnum():
@@ -306,13 +307,15 @@ def train(
         curriculum=summary,
         code=version(),
     )
+    if episode_objective is not recall_loss:
+        spec["episode_objective"] = episode_objective.__qualname__
     expected, spec = continuation(state, spec)
     trace, elapsed = recover(state, expected, params, opt, sequence)
     cursor = len(trace)
     print("training", tag, cursor, len(sequence), spec["trainable"], flush=True)
     start = monotonic()
     for pos, b in enumerate(sequence[cursor:], cursor + 1):
-        item = update(model, groups, opt, b, PAD_ID)
+        item = update(model, groups, opt, b, PAD_ID, episode_objective)
         trace.append(item)
         seconds = elapsed + monotonic() - start
         if pos <= 3 or pos % 10 == 0:
