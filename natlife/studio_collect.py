@@ -323,7 +323,20 @@ def query(auth, t, quiet=True):
         answer = record["message"]["content"]
         if not isinstance(answer, str) or key in answer:
             return "invalid", usage, None
-        if t.version == "narrative2":
+        if t.version in ("release_voice1", "judge_release_voice2"):
+            from .day_release import REVIEW, extract
+            from .day_release import parse_review as review_release
+
+            result = review_release(t, answer) if t.version == REVIEW else extract(t, answer)
+        elif t.version == "judge_resonate2":
+            from .resonance_teacher import parse_review as parse_resonance_review
+
+            result = parse_resonance_review(t, answer)
+        elif t.version == "resonate2":
+            from .resonance_teacher import extract as extract_responses
+
+            result = extract_responses(t, answer)
+        elif t.version == "narrative2":
             from .native_pattern_narrative import extract as extract_narratives
 
             result = extract_narratives(t, answer)
@@ -439,9 +452,13 @@ def run(args):
         args.judge or getattr(args, "verify", False)
         or getattr(args, "clue_test", False) or getattr(args, "fork_test", False)
         or getattr(args, "fork_cross", False)
-        or getattr(args, "narrative_test", False)
+        or getattr(args, "narrative_test", False) or getattr(args, "resonance_test", False)
     ):
-        if getattr(args, "narrative_test", False):
+        if getattr(args, "release_and_grade", False):
+            from .day_release import reviews as tasks
+        elif getattr(args, "resonance_test", False):
+            from .resonance_teacher import reviews as tasks
+        elif getattr(args, "narrative_test", False):
             from .native_pattern_narrative import reviews as tasks
         elif getattr(args, "fork_cross", False):
             from .studio_forks import crosses as tasks
@@ -461,6 +478,10 @@ def run(args):
 
         args.start = 0
         args.count = len(review)
+    elif getattr(args, "release_and_grade", False):
+        from .day_release import form_task as task
+    elif getattr(args, "resonance", False):
+        from .resonance_teacher import form_task as task
     elif getattr(args, "narratives", False):
         from .native_pattern_narrative import form_task as task
     elif getattr(args, "surfaces", False):
@@ -496,6 +517,7 @@ def run(args):
     finally:
         print("finished", args.batch, ledger.stats(args.batch), flush=True)
         ledger.close()
+    return stop.is_set()
 
 
 def main():
@@ -513,6 +535,8 @@ def main():
     group = ap.add_mutually_exclusive_group()
     group.add_argument("--long", action="store_true")
     group.add_argument("--judge", action="store_true")
+    group.add_argument("--generate-and-grade", action="store_true",
+                       help="Synthesize studio dialogues and independently grade each chunk under one cap")
     group.add_argument("--prose", action="store_true")
     group.add_argument("--pairs", action="store_true")
     group.add_argument("--verify", action="store_true")
@@ -522,6 +546,9 @@ def main():
     group.add_argument("--shared", action="store_true")
     group.add_argument("--surfaces", action="store_true")
     group.add_argument("--narratives", action="store_true")
+    group.add_argument("--release-and-grade", action="store_true")
+    group.add_argument("--resonance", action="store_true")
+    group.add_argument("--resonance-test", action="store_true")
     group.add_argument("--narrative-test", action="store_true")
     group.add_argument("--fork-test", action="store_true")
     group.add_argument("--fork-cross", action="store_true")
@@ -533,7 +560,30 @@ def main():
         or args.start < 0
     ):
         ap.error("invalid range")
-    run(args)
+    if args.generate_and_grade or args.release_and_grade:
+        synthesize_and_grade(args)
+    else:
+        run(args)
+
+
+def synthesize_and_grade(args, width=200):
+    """A finite pass over ranges. Both stages reserve against the same batch.
+
+    A failed or budget-limited stage cannot fan out into more chunks.
+    Reusing the original serials, seed and batch allows exact resumption.
+    """
+    if width < 1:
+        raise ValueError("invalid chunk width")
+    end = args.start + args.count
+    for lower in range(args.start, end, width):
+        for judge in (False, True):
+            part = argparse.Namespace(**vars(args))
+            part.start, part.count = lower, min(width, end - lower)
+            part.judge = judge
+            print("chunk", lower, part.count, "review" if judge else "dialogue", flush=True)
+            if run(part):
+                print("halted at", lower, flush=True)
+                return
 
 
 if __name__ == "__main__":
