@@ -1,0 +1,199 @@
+{
+  "checkpoint": "natlife/adapters/episode_graph_v1.pt",
+  "checkpoint_sha256": "e719f96b91a0b20e98ca83f35254b1c00c21f31a37249e539b145cb3e0e6561c",
+  "checkpoint_bytes": 713219,
+  "code_sha256": {
+    "natlife/episode_graph.py": "37d60ef75b9192a840e548e86931243397813c94ddf8d6bf8d06e4b31b750acd",
+    "natlife/episode_graph_alias.py": "ff3447d62975b0afa4c2df6c8f73b9aa45b739982410d68f7af16a8a001d2f68",
+    "natlife/episode_graph_course.py": "0f6ef162603d362ab667128002e97d48e90dc6261fe44027d3cb974eb2f107e3",
+    "natlife/episode_graph_eval.py": "cffe5f6ac21b111fa11e392341b91f8e7f3a4a71e706f50e09466b079dff1541",
+    "natlife/episode_graph_reader.py": "dd1b4140ee8c4eacaad1cd9cfc6a1832cca03db16dfae6f20cfb1d2af1df7336",
+    "natlife/episode_graph_train.py": "b5718422cc97d69a74dcf1d457ad0517f3eabc0f17c594c8772cd7a66ffbe103",
+    "tests/test_episode_graph.py": "d6f9bcba5f3bf68ba8331208aad63aba91b345c5103639c9ca2757b5b1a09c01",
+    "natlife/quantity_net.py": "4b235da0336f0a25906785bbf5e4eefaf11304760cfb809384c381b6c3326c98"
+  },
+  "training": {
+    "steps": 3800,
+    "batch": 48,
+    "seed": 39317,
+    "examples": 182400,
+    "extra_steps": 720,
+    "extra_examples": 34560,
+    "extra_max_lr": 0.0007,
+    "extra_seed": 39318,
+    "device": "cpu",
+    "threads": 1,
+    "max_lr": 0.003,
+    "optimizer": "AdamW",
+    "schedule": "OneCycleLR"
+  },
+  "audit": {
+    "corpus_sha256": "742e8e16c13b3976698913061f94860fc474499dbfd6ea7ad271240955abfaa4",
+    "extra_sha256": "cf429ec19ac5654dbf5cfa610b234d68246ea1134dac53db99847ac523fc252e",
+    "held_out_distinct_inputs": 59,
+    "exact_training_overlap": [],
+    "object_count": 7,
+    "object_training_overlap": []
+  },
+  "threshold": 0.82,
+  "development": {
+    "metrics": {
+      "write_accepted": {
+        "pass": 22,
+        "fail": 0,
+        "total": 22
+      },
+      "query_where": {
+        "pass": 9,
+        "fail": 0,
+        "total": 9
+      },
+      "query_holder": {
+        "pass": 3,
+        "fail": 0,
+        "total": 3
+      },
+      "query_actor": {
+        "pass": 3,
+        "fail": 0,
+        "total": 3
+      },
+      "query_content": {
+        "pass": 1,
+        "fail": 0,
+        "total": 1
+      },
+      "query_container": {
+        "pass": 1,
+        "fail": 0,
+        "total": 1
+      },
+      "negative_indirect": {
+        "pass": 9,
+        "fail": 0,
+        "total": 9
+      },
+      "negative_non_assertion": {
+        "pass": 12,
+        "fail": 0,
+        "total": 12
+      },
+      "negative_topic_change": {
+        "pass": 17,
+        "fail": 0,
+        "total": 17
+      }
+    },
+    "failures": [],
+    "setup_retried_with_punctuation": [
+      "丝绒袋在琴房"
+    ],
+    "pass": 77,
+    "total": 77
+  },
+  "independent": {
+    "metrics": {
+      "write_accepted": {
+        "pass": 16,
+        "fail": 1,
+        "total": 17
+      },
+      "query_where": {
+        "pass": 6,
+        "fail": 0,
+        "total": 6
+      },
+      "query_container": {
+        "pass": 2,
+        "fail": 0,
+        "total": 2
+      },
+      "query_holder": {
+        "pass": 2,
+        "fail": 1,
+        "total": 3
+      },
+      "query_actor": {
+        "pass": 0,
+        "fail": 2,
+        "total": 2
+      },
+      "query_content": {
+        "pass": 1,
+        "fail": 0,
+        "total": 1
+      },
+      "negative_indirect": {
+        "pass": 8,
+        "fail": 0,
+        "total": 8
+      },
+      "negative_non_assertion": {
+        "pass": 8,
+        "fail": 0,
+        "total": 8
+      },
+      "negative_topic_change": {
+        "pass": 12,
+        "fail": 0,
+        "total": 12
+      }
+    },
+    "failures": [
+      {
+        "category": "query_actor",
+        "group": "roles",
+        "text": "那班徽是谁转交的呢",
+        "expected": [
+          "actor",
+          "吴楚",
+          [
+            2
+          ]
+        ],
+        "actual": null
+      },
+      {
+        "category": "write_accepted",
+        "group": "roles",
+        "text": "她又递给了古杉"
+      },
+      {
+        "category": "query_holder",
+        "group": "roles",
+        "text": "那枚班徽给了谁呀",
+        "expected": [
+          "holder",
+          "古杉",
+          [
+            5
+          ]
+        ],
+        "actual": [
+          "holder",
+          "苏茜",
+          [
+            2
+          ]
+        ]
+      },
+      {
+        "category": "query_actor",
+        "group": "inverse",
+        "text": "谁把花名册放进了防水袋呀",
+        "expected": [
+          "actor",
+          "顾菲",
+          [
+            1
+          ]
+        ],
+        "actual": null
+      }
+    ],
+    "setup_retried_with_punctuation": [],
+    "pass": 55,
+    "total": 59
+  },
+  "protocol": "Synthetic utterances. Query success requires exact value, relation, ordered evidence ids and source. A negative requires both no reply and unchanged live and archived edges."
+}

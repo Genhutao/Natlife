@@ -49,6 +49,7 @@ class InitiativeSystem:
     voice_return: object = None
     referent_share: object = None
     day_reader: object = None
+    episode_graph: object = None
     claims: object = None
     places: object = None
     situational: object = None
@@ -173,6 +174,7 @@ class InitiatedConversation(Conversation):
         self.cast_weights = self.third_party = None
         self.description_state = None
         self.day_memory = None
+        self.episodes = None
         self.share_trace = None
         self.impressions = None
         self.book = None
@@ -303,6 +305,7 @@ class InitiatedConversation(Conversation):
             and getattr(self.system, "practical", None) is None
             and getattr(self.system, "occasions", None) is None
             and getattr(self.system, "day_reader", None) is None
+            and getattr(self.system, "episode_graph", None) is None
         ):
             return self._converse(text, day, ablate=ablate, variant=variant)
         from .verbatim import Tape
@@ -422,6 +425,16 @@ class InitiatedConversation(Conversation):
             if learned is not None and (not joint or move == "missing"
                     or (move in ("recall", "ask") and learned.report().get("selected"))):
                 reading, style = learned, "day_memory"
+        episodes = getattr(self, "episodes", None)
+        graph = getattr(self.system, "episode_graph", None)
+        if (graph is not None and reading is None and not copy and not tape.mode and not ablate
+                and self.simulation is None and not performing and not self.suspended and not self.delayed
+                and self.floor_action in ("pass", "single")):
+            from .episode_session import propose as trace_episode
+
+            episodes, grounded = trace_episode(self, text, now, phrasing, time.monotonic())
+            if grounded is not None:
+                reading, style = grounded, "episode"
         if reading is None and social is not None and not performing:
             reading = social
             style = reading.report()["event"]
@@ -589,6 +602,7 @@ class InitiatedConversation(Conversation):
             "interaction",
             "role_prompt",
             "day_memory",
+            "episode",
             "imitation",
             "word_use",
         ) or (style == "action_follow" and reading is not None and reading.intent == "again")
@@ -696,6 +710,10 @@ class InitiatedConversation(Conversation):
         if (result.get("role", "none") == "none" and
                 result.get("style") not in ("role_prompt", "verbatim", "request")):
             self.day_memory = native
+        if graph is not None and not ablate:
+            from .episode_session import accept as accept_episode
+
+            self.episodes = accept_episode(self, episodes, result)
         if getattr(self.system, "referent_share", None) is not None and not ablate:
             from .referent_share_session import observe as observe_share
 

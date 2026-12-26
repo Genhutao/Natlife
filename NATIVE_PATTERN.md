@@ -160,3 +160,11 @@ python -B -m natlife.native_pattern_eval --name studio224 --reader days12 --gate
 ~~~
 
 这些命令需要本机父权重与存档，使用已有标签时会拒绝覆盖。启用跨日记忆时，在具有 growth 和 proactive 功能的网页服务上加 `--day-memory days12`。需要持久档案时再加 `--profiles`。网页测试仅在一次性测试目录中运行。
+
+## 撤回和引用同一句话
+
+[第 13 版课程](natlife/day_scope.py)在第 12 版基础上追加 3,200 步。训练时给同一条经历配上原句、撤回或引用语境，再对齐有无日期的两个版本。读写及遗忘阈值沿用原值。[训练报告](natlife/results/pattern_fit_days13.json)的开发完整匹配仍为 2,626/2,721，误记无关事件从 3/831 降至 2/831。
+
+[对照](natlife/day_scope_eval.py)从同一组临时权重分别撤回最近的一条，或只要求翻译撤回指令。核对另一个取值是否仍在，引用前后两张矩阵是否逐项相同，并核对习惯和最近一次问题的答案及来源。结果从 [14/24](natlife/results/scope_eval_s101v12.json) 提高到 [17/24](natlife/results/scope_eval_s101v13.json)。各有三组含已见句子，按回归处理。新版在 12 组地点中完整通过 9 组，12 组口味中通过 8 组。剩余失败中，有六组把间接撤回理解成再次陈述。
+
+同版[自然表达](natlife/results/pattern_blind_v89m.json)为 72/80，[竞争线索](natlife/results/pattern_compete_r99m.json)为 63/80，[固定经历](natlife/results/pattern_eval_v89m.json)为 103/120。三组相对第 12 版分别下降 1、6、1 条。保留第 12 版作比较，先隔离说话意图与记忆地址的更新，避免一项改进牵连另一项。命令沿用第 12 版的训练参数，并将标签换为 days13，父版本换为 days12，种子换为 983615，增加 `--scoped`。撤回检查可运行 `python -B -m natlife.day_scope_eval --reader days13 --tag s101v13`。已有结果时用新标签。

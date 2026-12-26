@@ -515,6 +515,15 @@ def describe(before, after, text, day, out):
             summary = "目前的数量或归属信息还不够明确。"
         if op["committed"]:
             checks.append("本轮数量已写入短时记忆。")
+    if out.get("style") == "episode":
+        if op["relation"] == "observation":
+            summary = "这轮更新了物品和位置之间的关系。"
+        else:
+            summary = f"这次回答用到了 {len(op['edges'])} 条有来源的关系。"
+        checks.extend(
+            f"第 {edge['turn']} 轮更新了第 {edge['replaces']} 轮的记录。"
+            for edge in op["edges"] if edge["replaces"]
+        )
     if out.get("style") == "day_memory":
         if op.get("action") == "withdraw":
             summary = ("这次撤回只移除了与这件事对应的经历。" if op["changed"]

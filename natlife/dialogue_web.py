@@ -169,6 +169,7 @@ def create_app(
     role_follow=False,
     role_description=None,
     day_memory=None,
+    episode_graph=False,
     turn_link=None,
     voice_return=None,
     referent_share=None,
@@ -181,6 +182,8 @@ def create_app(
         raise ValueError("referent sharing requires the sharing model")
     if turn_link and not (sharing and autonomy):
         raise ValueError('turn linkage needs speech delivery and focus')
+    if episode_graph and not proactive:
+        raise ValueError("episode graph requires proactive mode")
     if day_memory and not (growth and proactive):
         raise ValueError("day memory requires growth and proactive mode")
     if role_description and not (reference and theatre):
@@ -282,6 +285,10 @@ def create_app(
             from .initiative_runtime import InitiativeSystem
 
             app.state.network = InitiativeSystem.load(app.state.network, devices=True)
+            if episode_graph:
+                from .episode_graph import EpisodeGraph
+
+                app.state.network.episode_graph = EpisodeGraph.load()
             if day_memory:
                 from .day_memory import DayMemory
                 from .day_voice import Resonance
@@ -668,6 +675,8 @@ def create_app(
             if topic in ("n1_redirect", "n1_meaning", "n1_discourse_depth")
             else None,
         )
+    if episode_graph:
+        components.update(episode_graph="episode_graph_v1")
     if day_memory:
         components.update(day_memory="pattern_" + day_memory, day_gate="pattern_gate_d1",
                           day_adapter="studio224", day_voice="day_voice_v2")
@@ -1448,7 +1457,8 @@ if __name__ == "__main__":
     parser.add_argument("--voice-return", choices=("n1_voice_return",))
     parser.add_argument("--referent-share", choices=("n1_referent_share",))
     parser.add_argument("--turn-link", choices=("n1_turn_link_final",))
-    parser.add_argument("--day-memory", choices=("days9", "days10", "days11", "days12"))
+    parser.add_argument("--episode-graph", action="store_true")
+    parser.add_argument("--day-memory", choices=("days9", "days10", "days11", "days12", "days13"))
     parser.add_argument("--role-follow", action="store_true")
     parser.add_argument("--role-description", choices=("n1_role_description_g",))
     parser.add_argument("--outcomes")
@@ -1548,6 +1558,7 @@ if __name__ == "__main__":
             role_follow=args.role_follow,
             role_description=args.role_description,
             day_memory=args.day_memory,
+            episode_graph=args.episode_graph,
             turn_link=args.turn_link,
             resumption=args.resumption,
             quantities=args.quantities,

@@ -189,6 +189,7 @@ def train(
     temporal=False,
     anchor=None,
     invariant=False,
+    scoped=False,
 ):
     sampler = draw
     if contrast:
@@ -237,6 +238,12 @@ def train(
         if not anchor:
             raise ValueError("invariant lessons require teacher replay")
         sampler = invariant_draw
+    if scoped:
+        from .day_scope import draw as scoped_draw
+
+        if not invariant:
+            raise ValueError("scoped pairs require invariant replay")
+        sampler = scoped_draw
     if not tag.isalnum() or steps < 1 or width < 8:
         raise ValueError("invalid fit")
     target = STORE / f"pattern_{tag}.pt"
@@ -364,7 +371,10 @@ def train(
         files += ("day_rehearsal.py",)
     if invariant:
         files += ("day_invariance.py",)
+    if scoped:
+        files += ("day_scope.py",)
     saved = dict(
+        scoped=scoped,
         invariant=invariant,
         anchor=anchor,
         anchor_sha256=anchor_info["reader"] if anchor else None,
@@ -415,4 +425,5 @@ if __name__ == "__main__":
     cli.add_argument("--temporal", action="store_true")
     cli.add_argument("--anchor")
     cli.add_argument("--invariant", action="store_true")
+    cli.add_argument("--scoped", action="store_true")
     train(**vars(cli.parse_args()))
