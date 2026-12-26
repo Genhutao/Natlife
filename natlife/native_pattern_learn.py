@@ -174,7 +174,9 @@ def validate(tok, net, rows):
     return dict(counts)
 
 
-def train(tag, archive, steps, width, parent, seed, contrast=False, rehearse=False, dialogue=False):
+def train(
+    tag, archive, steps, width, parent, seed, contrast=False, rehearse=False, dialogue=False, mixed=False
+):
     sampler = draw
     if contrast:
         from .native_pattern_contrast import paired_draw
@@ -192,6 +194,12 @@ def train(tag, archive, steps, width, parent, seed, contrast=False, rehearse=Fal
         if not rehearse:
             raise ValueError("dialogue requires rehearsal")
         sampler = sample_dialogue
+    if mixed:
+        from .day_lessons import mixed_dialogue
+
+        if not dialogue:
+            raise ValueError("mixed mode needs dialogue")
+        sampler = mixed_dialogue
     if not tag.isalnum() or steps < 1 or width < 8:
         raise ValueError("invalid fit")
     target = STORE / f"pattern_{tag}.pt"
@@ -302,6 +310,7 @@ def train(tag, archive, steps, width, parent, seed, contrast=False, rehearse=Fal
         )
     saved = dict(
         dialogue=dialogue,
+        mixed=mixed,
         rehearse=rehearse,
         contrast=contrast,
         tag=tag,
@@ -340,4 +349,5 @@ if __name__ == "__main__":
     cli.add_argument("--contrast", action="store_true")
     cli.add_argument("--rehearse", action="store_true")
     cli.add_argument("--dialogue", action="store_true")
+    cli.add_argument("--mixed", action="store_true")
     train(**vars(cli.parse_args()))

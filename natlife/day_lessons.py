@@ -126,6 +126,30 @@ def example(r, data):
     return build(mode, k, lead + question + p("||？|？|呀|呢|来着|来着？|吗？|吗|呢？|啊|啊？|?"), s)
 
 
+def mixed_dialogue(r, data, protected, width):
+    """Preserve the old pair losses, including actual teacher nulls and corrections."""
+    from .native_pattern_learn import lesson
+    from .native_pattern_rehearse import draw_rehearsal
+
+    if width < 32 or width % 16:
+        raise ValueError("expected multiples of 16 above 31")
+    rows, groups = draw_rehearsal(r, data, protected, width)
+    offset = groups * 4
+    end = width - 4 * (width // 8)
+    # Replay half the old middle examples, including competing and non-events.
+    # The initial dialogue-only experiment replaced all of them.
+    indices = r.sample(range(offset, end), (end - offset) // 2)
+    for pos, i in enumerate(indices):
+        for _ in range(256):
+            row = lesson(r, data, -1, "skip") if pos == 0 else example(r, data)
+            if 0 < len(row.text) < CAP and fingerprint(row.text) not in protected:
+                rows[i] = row
+                break
+        else:
+            raise RuntimeError("no admissible dialogue draw")
+    return rows, groups
+
+
 def sample_dialogue(r, data, protected, width):
     from .native_pattern_rehearse import draw_rehearsal
 
