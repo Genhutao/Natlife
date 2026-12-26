@@ -10,7 +10,7 @@ from torch.nn import functional as F
 
 from .day_scope import draw
 from .day_scope_eval import cases as retractions
-from .day_speech import VERSION, Scoped
+from .day_speech import GATED, VERSION, Scoped
 from .day_speech_course import fresh
 from .native_pattern_archive import read
 from .native_pattern_compete import contrasts
@@ -92,8 +92,18 @@ def objective(net, item, rows, old):
     with torch.no_grad():
         prior = net.reader(item).role
     delta = net.speech(item, net.reader.features)
-    logits = prior + delta
+    logits = net.combine(prior, delta)
     targets = torch.tensor([KINDS.index(x.intent) for x in rows])
+    if net.version == GATED:
+        # Rehearsed cases normally defer to the prior. Give explicit outer
+        # supervision to retractions and to the paired mention controls.
+        select = targets.clone()
+        delegate = (select != KINDS.index("withdraw")) & (torch.arange(len(rows)) < old)
+        delegate |= targets == KINDS.index("event")
+        select[delegate] = len(KINDS)
+        loss = F.cross_entropy(delta, select)
+        loss += 0.22 * F.nll_loss(logits[~delegate], targets[~delegate])
+        return loss, int(logits.argmax(-1).eq(targets).sum())
     loss = F.cross_entropy(logits, targets)
     # Retain the previous belief distribution where speech-act labels are unchanged.
     dist = F.kl_div(
@@ -103,7 +113,7 @@ def objective(net, item, rows, old):
     return loss + 0.5 * dist + 0.003 * stability, int(logits.argmax(-1).eq(targets).sum())
 
 
-def train(tag, parent, archive, steps, seed):
+def train(tag, parent, archive, steps, seed, gated=False):
     if not tag.isalnum() or steps < 1:
         raise ValueError("bad arguments")
     target = STORE / f"pattern_{tag}.pt"
@@ -122,7 +132,7 @@ def train(tag, parent, archive, steps, seed):
     valid, protected, extra = reserve(buckets, ledger)
     already = extra & ledger
     avoid = protected | already
-    net = Scoped(reader)
+    net = Scoped(reader, GATED if gated else VERSION)
     before = validate(tok, net, valid)
     print("before", before, flush=True)
     old = 32
@@ -161,7 +171,7 @@ def train(tag, parent, archive, steps, seed):
         tag=tag,
         source=parent,
         parent=ident["reader"],
-        speech=VERSION,
+        speech=net.version,
         archive=archive,
         archive_sha256=meta["sha256"],
         counts=dict(counts),
@@ -176,7 +186,7 @@ def train(tag, parent, archive, steps, seed):
         sources={f + ".py": digest(ROOT / (f + ".py")) for f in FILES},
         ledger=sha256("".join(sorted(ledger)).encode()).hexdigest(),
         log=history,
-        scope="Only the additive speech-act branch changes. Frozen prior produces all dates, cue, field and content. History suites are regression tests.",
+        scope="Only the outer speech-act branch changes. Frozen prior produces all dates, cue, field and content. History suites are regression tests.",
     )
     with target.open("xb") as stream:
         torch.save(dict(info=saved, state=net.state_dict(), ledger=sorted(ledger)), stream)
@@ -191,4 +201,5 @@ if __name__ == "__main__":
     cli.add_argument("--parent", default="days12")
     cli.add_argument("--seed", type=int, default=719851)
     cli.add_argument("--steps", type=int, default=1900)
+    cli.add_argument("--gated", action="store_true")
     train(**vars(cli.parse_args()))

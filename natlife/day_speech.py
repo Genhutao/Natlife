@@ -9,6 +9,7 @@ from torch.nn import functional as F
 from .native_trace import WIDTH, Mixer, Predictions
 
 VERSION = "acts1"
+GATED = "acts2"
 
 
 class Speech(nn.Module):
@@ -42,10 +43,13 @@ class Speech(nn.Module):
 class Scoped(nn.Module):
     """The stored base keeps producing all memory coordinates, including dates."""
 
-    def __init__(self, reader):
+    def __init__(self, reader, version=VERSION):
         super().__init__()
         self.reader = reader.requires_grad_(False).eval()
-        self.speech = Speech(reader.role.out_features)
+        if version not in (VERSION, GATED):
+            raise ValueError("unrecognized architecture")
+        self.version = version
+        self.speech = Speech(reader.role.out_features + (version == GATED))
 
     def train(self, mode=True):
         super().train(mode)
@@ -59,7 +63,15 @@ class Scoped(nn.Module):
     def values(self, *args, **kwargs):
         return self.reader.values(*args, **kwargs)
 
+    def combine(self, prior, predicted):
+        if self.version == VERSION:
+            return prior + predicted
+        # The final class delegates to the calibrated prior. New evidence
+        # need not overcome unbounded logits from a confident prior error.
+        choice = predicted.log_softmax(-1)
+        return torch.logaddexp(choice[:, :-1], choice[:, -1:] + prior.log_softmax(-1))
+
     def forward(self, item):
         base = self.reader(item)
         residual = self.speech(item, self.reader.features)
-        return Predictions(base.role + residual, base.field, base.spans, base.cue)
+        return Predictions(self.combine(base.role, residual), base.field, base.spans, base.cue)

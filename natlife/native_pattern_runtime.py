@@ -57,15 +57,15 @@ def components(net, reader, gate):
         raise ValueError("invalid model tag")
     r, a = verified("pattern_" + reader, "pattern_fit_" + reader)
     g, b = verified("pattern_gate_" + gate, "pattern_gate_" + gate)
-    from .day_speech import VERSION, Scoped
+    from .day_speech import GATED, VERSION, Scoped
 
     if isinstance(net, Scoped):
         net = net.reader
     net.role = nn.Linear(WIDTH, len(INTENTS))
     if a.get("speech") is not None:
-        if a["speech"] != VERSION or r["info"].get("speech") != VERSION:
+        if a["speech"] not in (VERSION, GATED) or r["info"].get("speech") != a["speech"]:
             raise ValueError("incompatible speech-act branch")
-        net = Scoped(net)
+        net = Scoped(net, a["speech"])
     net.load_state_dict(r["state"], strict=True)
     update = Evidence()
     update.load_state_dict(g["state"], strict=True)

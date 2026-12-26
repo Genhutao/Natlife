@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import torch
 from torch import nn
 
-from natlife.day_speech import Scoped
+from natlife.day_speech import GATED, Scoped
 from natlife.day_speech_course import contrast, fresh
 from natlife.native_trace import WIDTH, Predictions
 from natlife.native_trace_fit import fingerprint
@@ -49,6 +49,18 @@ class Outer(unittest.TestCase):
                 self.assertTrue(torch.equal(getattr(c, k), getattr(a, k)))
             padded = SimpleNamespace(context=item.context[:1, :4], parts=item.parts[:1, :4])
             torch.testing.assert_close(net(padded).role, c.role[:1], rtol=1e-5, atol=1e-5)
+
+    def test_gated_mixture(self):
+        net = Scoped(Toy(), GATED)
+        prior = torch.tensor([[60.0, -80.0, -70.0, -70.0, -100.0, 90.0]])
+        vote = torch.tensor([[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 50.0]])
+        torch.testing.assert_close(net.combine(prior, vote).softmax(-1), prior.softmax(-1))
+        override = vote.roll(-2, dims=-1).requires_grad_()
+        mixed = net.combine(prior, override)
+        self.assertEqual(int(mixed.argmax(-1)), 4)
+        torch.testing.assert_close(mixed.exp().sum(-1), torch.ones(1))
+        mixed.sum().backward()
+        self.assertTrue(torch.isfinite(override.grad).all())
 
     def test_cosurface(self):
         rng = Random(841)
