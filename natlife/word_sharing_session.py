@@ -15,6 +15,11 @@ from .word_use_session import Proposal
 def offered(c, out, now):
     if not out.get("outgoing") or not out.get("text") or not out.get("ended") or out.get("corrected"):
         return
+    actor = getattr(c.system, "role_entry", None)
+    if hasattr(actor, "scene_portion"):
+        staged = actor.scene_portion(c, out, now)
+        if staged is not None:
+            return staged
     op = out.get("operation") or {}
     if out.get("style") == "word_use" and op.get("intent") == "sharing":
         saved = getattr(c, "witness", None)

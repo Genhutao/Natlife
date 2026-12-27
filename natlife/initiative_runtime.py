@@ -50,6 +50,8 @@ class InitiativeSystem:
     referent_share: object = None
     day_reader: object = None
     episode_graph: object = None
+    utterance_scope: object = None
+    listening: object = None
     claims: object = None
     places: object = None
     situational: object = None
@@ -98,6 +100,10 @@ class InitiativeSystem:
     appraisal: object = None
     relationships: object = None
     role_entry: object = None
+    grounded_voice: object = None
+    basis_reader: object = None
+    affect_follow: object = None
+    stage_view: object = None
 
     @classmethod
     def load(cls, base, devices=False, version="n1_timing"):
@@ -176,6 +182,12 @@ class InitiatedConversation(Conversation):
         self.day_memory = None
         self.episodes = None
         self.share_trace = None
+        self.scene_focus = None
+        self.recall_basis = None
+        self.affect_follow_trace = None
+        self.stage_view_state = None
+        self.opening_seed = self.opening_count = 0
+        self.listening_state = None
         self.impressions = None
         self.book = None
         self.acquired = None
@@ -211,6 +223,11 @@ class InitiatedConversation(Conversation):
         if getattr(self, "acquired", None) is not None:
             self.acquired = self.acquired.clear()
         if new_day:
+            self.episodes = self.share_trace = self.scene_focus = None
+            self.recall_basis = None
+            self.affect_follow_trace = None
+            self.stage_view_state = None
+            self.listening_state = None
             self.occasion_ready = None
             self.impulse_offer = None
             if getattr(self, "diary", None) is not None:
@@ -274,6 +291,33 @@ class InitiatedConversation(Conversation):
 
     @torch.inference_mode()
     def step(self, text, day, *, ablate="", variant=None, idea=None):
+        if text and not ablate and getattr(self.system, "utterance_scope", None) is not None:
+            from .scoped_turn import step
+
+            self.witness = self.delivery_option = None
+            out = step(self, text, day, variant, idea)
+        else:
+            out = self._read_turn(text, day, ablate=ablate, variant=variant, idea=idea)
+        if getattr(self.system, "basis_reader", None) is not None:
+            from .recall_basis import after
+
+            self.recall_basis = after(self, out, day.toordinal(), forget=bool(ablate))
+        if getattr(self.system, "affect_follow", None) is not None:
+            from .affect_follow import accept
+
+            if ablate or out.get("corrected") or self.active_role != "none":
+                self.affect_follow_trace = None
+            elif text is not None or out.get("outgoing") or out.get("text"):
+                self.affect_follow_trace = accept(self, out, day.toordinal(), time.monotonic())
+        if getattr(self.system, "stage_view", None) is not None:
+            from .stage_view import accept as stage_accept
+
+            self.stage_view_state = None if ablate else stage_accept(
+                self, out, day.toordinal(), time.monotonic()
+            )
+        return out
+
+    def _read_turn(self, text, day, *, ablate="", variant=None, idea=None):
         self.witness = None
         self.delivery_option = None
         if (text and variant is None and not ablate and getattr(self.system, "adjustment", None)
@@ -338,9 +382,85 @@ class InitiatedConversation(Conversation):
         plans = None
         phrasing = self.turn if variant is None else variant
         style = "participants"
+        occasion_checked = False
         tasks = getattr(self.system, "tasks", None)
         social = None
-        if (getattr(self.system, "turn_link", None) is not None and copy is None and not tape.mode
+        # A live, attributed location can answer a focused source question
+        # before a discourse reader treats a short "who" as a new speaker.
+        # Candidate states stay immutable and still need the floor projection.
+        without = "memory" if ablate == "focus" else ""
+        if (getattr(self, "recall_basis", None) and not ablate and copy is None and not tape.mode
+                and not self.description_state):
+            from .recall_basis import propose as cite_recollection
+
+            reading = cite_recollection(self, text, now, phrasing)
+            if reading is not None:
+                style = "word_use"
+        if (
+            reading is None and place_trace is not None
+            and getattr(getattr(places, "view", None), "location_reader", False)
+            and copy is None and not tape.mode and not ablate
+            and (idea is None or idea[1] is None)
+            and self.active_role == "none" and not self.description_state
+            and self.simulation is None and not self.delayed and not self.suspended
+            and self.floor_action in ("pass", "single")
+        ):
+            if getattr(self, "acquired", None) is not None:
+                from .place_bridge import ConceptLink
+
+                link = ConceptLink(self.system.learning.graph, self.acquired.memory, ablate)
+            place_trace, reading = places.anchored(
+                place_trace, text, self.turn + 1, now, variant=phrasing, link=link
+            )
+            if reading is not None:
+                style = "place"
+        # Consult the actor's short-lived scene before the generic echo and
+        # gesture readers. An explicit copy or a held floor takes precedence.
+        actor = getattr(self.system, "role_entry", None)
+        if (reading is None and getattr(self.system, "stage_view", None) is not None
+                and copy is None and not tape.mode and not ablate):
+            from .stage_view import propose as in_scene
+
+            reading = in_scene(self, text, now, phrasing, time.monotonic())
+            if reading is not None:
+                style = "role_prompt" if reading.details.get("release") else "word_use"
+        if (reading is None and hasattr(actor, "propose_scene")
+                and self.active_role != "none"
+                and copy is None and not tape.mode and not ablate
+                and self.simulation is None and not self.delayed and not self.suspended
+                and self.floor_action in ("pass", "single")):
+            recalled = actor.propose_scene(self, text, now, phrasing, time.monotonic())
+            if recalled is not None:
+                reading, style = recalled, "word_use"
+        # A complete witnessed event must be offered to the episode reader
+        # before a short preference/link reader can turn one food mention into
+        # a lasting taste claim. The occasion reader remains optional and has
+        # no effect when the utterance is not an admissible event or query.
+        occasions = getattr(self.system, "occasions", None)
+        if (reading is None and occasions is not None and copy is None and not tape.mode
+                and not ablate and self.active_role == "none"):
+            from .occasion_dialogue import hear
+
+            background = getattr(self, "defer_occasion", False) and self.simulation is None
+            priority = None
+            if getattr(occasions, "context_reader", None) is not None:
+                from .trace_context_priority import propose as priority_propose
+
+                priority = priority_propose(
+                    occasions, getattr(self, "diary", None), text, now, self.turn + 1,
+                    available=True, forget=False, background=background,
+                )
+            if priority is not None:
+                self.diary, option = priority
+            else:
+                self.diary, option = getattr(occasions, "hear", hear)(
+                    occasions, getattr(self, "diary", None), text, now, self.turn + 1,
+                    available=True, forget=ablate == "focus", background=background,
+                )
+            occasion_checked = True
+            if option is not None:
+                reading, style = option, "occasion"
+        if (reading is None and getattr(self.system, "turn_link", None) is not None and copy is None and not tape.mode
                 and not ablate and self.simulation is None and not self.delayed and not self.suspended
                 and self.floor_action in ("pass", "single")):
             from .turn_link_session import propose as link_reply
@@ -348,6 +468,13 @@ class InitiatedConversation(Conversation):
             linked = link_reply(self, text, now, phrasing, time.monotonic())
             if linked is not None:
                 reading, style = linked, "word_use"
+        if (reading is None and getattr(self.system, "affect_follow", None) is not None
+                and copy is None and not tape.mode and not ablate and self.active_role == "none"):
+            from .affect_follow import propose as affect_reply
+
+            response = affect_reply(self, text, now, phrasing, time.monotonic())
+            if response is not None:
+                reading, style = response, "word_use"
         # Address lookup competes with starting an echo, never with a running
         # tape, an explicit span, a pending task or a suspended conversation.
         if (reading is None and getattr(self.system, "inquiry", None) and not tape.mode and not ablate
@@ -402,7 +529,6 @@ class InitiatedConversation(Conversation):
                     from .purpose_session import witness
 
                     witness(self, reading, text)
-        actor = getattr(self.system, "role_entry", None)
         performing = self.description_state and self.description_state.valid(now, self.turn + 1)
         native = self.day_memory
         reader = getattr(self.system, "day_reader", None)
@@ -485,7 +611,6 @@ class InitiatedConversation(Conversation):
             and self.active_role == "none"
             and (not entry or entry.kind in ("pass", "block"))
         ):
-            without = "memory" if ablate == "focus" else ""
             if idea and ablate != "focus":
                 reader, displayed = idea
                 reading = reader.answer(text, displayed)
@@ -560,11 +685,10 @@ class InitiatedConversation(Conversation):
                 if reading is None and option is not None:
                     reading = option
                     style = "practical"
-        occasions = getattr(self.system, "occasions", None)
-        if occasions is not None:
+        if occasions is not None and not occasion_checked and short.get("intent") != "recall_basis":
             from .occasion_dialogue import hear
 
-            self.diary, option = hear(
+            self.diary, option = getattr(occasions, "hear", hear)(
                 occasions,
                 getattr(self, "diary", None),
                 text,
@@ -710,14 +834,21 @@ class InitiatedConversation(Conversation):
         if (result.get("role", "none") == "none" and
                 result.get("style") not in ("role_prompt", "verbatim", "request")):
             self.day_memory = native
+        if ablate == "focus":
+            self.episodes = self.share_trace = self.scene_focus = None
+            self.listening_state = None
         if graph is not None and not ablate:
             from .episode_session import accept as accept_episode
 
-            self.episodes = accept_episode(self, episodes, result)
+            self.episodes = accept_episode(self, episodes, result, day=now)
         if getattr(self.system, "referent_share", None) is not None and not ablate:
             from .referent_share_session import observe as observe_share
 
-            self.share_trace = observe_share(self, text, now, result, time.monotonic())
+            stamp = time.monotonic()
+            self.share_trace = observe_share(self, text, now, result, stamp)
+            actor = getattr(self.system, "role_entry", None)
+            if hasattr(actor, "seed_sharing"):
+                self.share_trace = actor.seed_sharing(self, text, now, result, stamp, self.share_trace)
         self.frame_state, self.quantity_state = trace, counts
         if self.tape is not None:
             self.tape = tape.record(text, result.get("text", ""), now, self.turn, copy)
@@ -736,6 +867,12 @@ class InitiatedConversation(Conversation):
     def _hear_floor(self, text):
         advisor = getattr(self.system, "voice_return", None)
         if advisor is not None and text is not None:
+            listener = getattr(self.system, "listening", None)
+            proposer = getattr(getattr(listener, "reader", None), "suggest", None)
+            if proposer is not None:
+                proposed = proposer(self, text)
+                if proposed is not None:
+                    return proposed, None
             return advisor.consider(self, text)
         return self._floor_model().sense(text, self.floor_state), None
 
@@ -812,6 +949,8 @@ class InitiatedConversation(Conversation):
         signal = F.one_hot(torch.tensor([SIGNALS.index(cue)]), len(SIGNALS)).float()
         row = self._decide(None, day, signal, torch.zeros_like(self.person), ablate, variant)
         self.pending_voice = None
+        if self.active_role != row["role"]:
+            self.scene_focus = None
         self.active_role = row["role"]
         self.sequence += 1
         self.open = False
@@ -1280,6 +1419,11 @@ class InitiatedConversation(Conversation):
         )
         if staging:
             spoken["stage"] = dict(kind=entry.kind, confidence=round(entry.confidence, 6))
+            if not ablate and getattr(self.system, "grounded_voice", None) is not None:
+                from .grounded_voice import SAMPLES, opening
+
+                seed = self.opening_seed + (2 * SAMPLES + 1) * self.opening_count
+                opening(self, text, spoken, seed if variant is None else variant)
         if self_view and text:
             from .social_subject import Focus as ExchangeFocus
 
@@ -1294,6 +1438,10 @@ class InitiatedConversation(Conversation):
     def correct(self, turn, intent):
         edited, row = super().correct(turn, intent)
         edited.subject = None
+        edited.episodes = edited.share_trace = edited.scene_focus = None
+        edited.recall_basis = None
+        edited.affect_follow_trace = None
+        edited.stage_view_state = None
         edited.book = self.book
         if edited.acquired is not None:
             edited.acquired = edited.acquired.clear()
@@ -1335,6 +1483,7 @@ class InitiatedConversation(Conversation):
         if self.active_role != out["role"]:
             self.request_record = self.disposition = None
             self.interaction_review = None
+            self.scene_focus = None
         self.active_role = out["role"]
         work = "none"
         work_mode = "wait"

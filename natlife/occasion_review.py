@@ -49,7 +49,8 @@ def inspect(item, frame, system, level):
     job = frame.episode
     state = job.origin
     steps = {"deep": 3, "normal": 2, "low": 1}[level]
-    out, cursor = walk(system.occasions, state, state.focus, cursor=job.cursor, batch=3, budget=steps)
+    resume = getattr(system.occasions, "resume_walk", walk)
+    out, cursor = resume(system.occasions, state, state.focus, cursor=job.cursor, batch=3, budget=steps)
     if cursor and cursor.count >= 15:
         cursor = None
     update = replace(job, cursor=cursor, finding=out if cursor is None else None)

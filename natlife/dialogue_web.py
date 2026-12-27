@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager, suppress
 from datetime import date, timedelta
 from functools import partial
 from pathlib import Path
-from typing import Literal
+from typing import ClassVar, Literal
 
 import torch
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
@@ -29,6 +29,7 @@ CAPACITY = 12
 
 
 class Event(BaseModel):
+    extended: ClassVar[bool] = False
     model_config = ConfigDict(strict=True, extra="forbid", str_strip_whitespace=True)
     action: Literal[
         "say",
@@ -78,9 +79,14 @@ class Event(BaseModel):
             raise ValueError("feedback not expected")
         if (self.action in ("feedback", "undo")) != bool(self.turn):
             raise ValueError("invalid feedback turn")
-        if len(list(symbols(self.text))) > 94:
+        if not self.extended and len(list(symbols(self.text))) > 94:
             raise ValueError("too many symbols")
         return self
+
+
+class ScopedEvent(Event):
+    extended: ClassVar[bool] = True
+    text: str = Field(default="", max_length=384)
 
 
 def infer(c, text, day, *, idea=None, defer_occasion=False, flow=None, allow_speech=False):
@@ -170,18 +176,45 @@ def create_app(
     role_description=None,
     day_memory=None,
     episode_graph=False,
+    utterance_scope=None,
     turn_link=None,
     voice_return=None,
+    listening=None,
     referent_share=None,
+    trace_context=None,
+    grounded_voice=None,
+    basis_reader=None,
+    affect_follow=None,
+    episode_reader=None,
+    stage_view=None,
 ):
+    if stage_view and not (role_description and role_description.startswith("n1_role_focus_")
+                           and referent_share and sharing and theatre):
+        raise ValueError("scene perspective requires a role focus and a shared, attributed scene")
+    if affect_follow and not (affective and reception and turn_link and verbatim):
+        raise ValueError("affect follow-up needs temporal affect, reception, last speech and tape")
+    if episode_reader and not episode_graph:
+        raise ValueError("a transition reader needs the episode graph")
+    if grounded_voice and not proactive:
+        raise ValueError("grounded voice needs the active dialogue model")
+    if basis_reader and not (grounded_voice and (occasions or places)):
+        raise ValueError("basis questions require a voice and an evidence reader")
+    if trace_context and (not occasions or not trace_context.startswith("n1_trace_context_")
+                          or not trace_context.removeprefix("n1_trace_context_").isalnum()):
+        raise ValueError("trace context needs an episode bank and a trained context reader")
     if reception and not (adjustment and (affective or "").startswith("n1_affective_temporal")):
         raise ValueError("reception requires adjustment and temporal affect")
+    if listening and (not utterance_scope or not voice_return or
+                      not listening.startswith("n1_listen_") or not listening[10:].isalnum()):
+        raise ValueError("listening requires scoped input, a learned floor and a valid checkpoint")
     if voice_return and (not turn_taking or floor_name != "n1_voice_coupled" or resumption != "n1_resumption_boundaries"):
         raise ValueError("voice return requires coupled timing and learned resumption")
     if referent_share and not sharing:
         raise ValueError("referent sharing requires the sharing model")
     if turn_link and not (sharing and autonomy):
         raise ValueError('turn linkage needs speech delivery and focus')
+    if utterance_scope and not (day_memory and proactive):
+        raise ValueError("scope decoding requires an active day language model")
     if episode_graph and not proactive:
         raise ValueError("episode graph requires proactive mode")
     if day_memory and not (growth and proactive):
@@ -285,15 +318,44 @@ def create_app(
             from .initiative_runtime import InitiativeSystem
 
             app.state.network = InitiativeSystem.load(app.state.network, devices=True)
+            if grounded_voice:
+                from .grounded_voice import Voice as GroundedVoice
+
+                app.state.network.grounded_voice = GroundedVoice.load(grounded_voice)
+            if basis_reader:
+                from .citation import Citation
+
+                app.state.network.basis_reader = Citation.load(basis_reader)
+            if affect_follow:
+                from .affect_follow import Reader as AffectFollow
+
+                app.state.network.affect_follow = AffectFollow.load(affect_follow)
+            if stage_view:
+                from .stage_view import Reader as StageReader
+
+                app.state.network.stage_view = StageReader.load(stage_view)
             if episode_graph:
                 from .episode_graph import EpisodeGraph
 
-                app.state.network.episode_graph = EpisodeGraph.load()
+                if episode_reader:
+                    from .episode_transition_load import load as load_graph
+
+                    app.state.network.episode_graph = load_graph(episode_reader)
+                else:
+                    app.state.network.episode_graph = EpisodeGraph.load()
             if day_memory:
                 from .day_memory import DayMemory
                 from .day_voice import Resonance
 
                 app.state.network.day_reader = DayMemory.trained(day_memory, Resonance.load("v2"))
+            if utterance_scope:
+                from .scoped_turn import load_scope
+
+                app.state.network.utterance_scope = load_scope(utterance_scope)
+                if listening:
+                    from .listening_attending import load as load_listener
+
+                    app.state.network.listening = load_listener(listening)
             if turn_taking:
                 from .turntaking import load_floor
 
@@ -317,9 +379,12 @@ def create_app(
 
                     app.state.network.voice_return = VoiceReturn.load(voice_return)
             if places:
-                from .place_runtime import Places
+                if place_view.startswith("n1_place_survey"):
+                    from .place_alignment import AlignedSurvey as PlaceReader
+                else:
+                    from .place_runtime import Places as PlaceReader
 
-                app.state.network.places = Places.load(places, place_view)
+                app.state.network.places = PlaceReader.load(places, place_view)
             if situational:
                 from .place_voice import PlaceVoice
                 from .situational import Situational
@@ -364,6 +429,12 @@ def create_app(
                 from .occasion_link import load as load_episodes
 
                 app.state.network.occasions = load_episodes(capacity=72, verify=True)
+                if trace_context:
+                    from .trace_context import TraceBank
+
+                    app.state.network.occasions = TraceBank.from_bank(
+                        app.state.network.occasions, reader=trace_context
+                    )
             if motives:
                 if motives.startswith("role_continuity_"):
                     from .role_continuity import Continuity as Motives
@@ -573,9 +644,12 @@ def create_app(
                     app.state.network.moment = Moment.load(components["moment"])
                     app.state.network.moment_voice = MomentVoice.load(components["moment_voice"])
                 if role_description:
-                    from .role_description import RoleDescription
+                    if role_description.startswith("n1_role_focus_"):
+                        from .role_focus import RoleFocus as SceneReader
+                    else:
+                        from .role_description import RoleDescription as SceneReader
 
-                    app.state.network.role_entry = RoleDescription.load(components["role_entry"])
+                    app.state.network.role_entry = SceneReader.load(components["role_entry"])
                 else:
                     app.state.network.role_entry = RoleEntry.load(components["role_entry"])
 
@@ -675,8 +749,10 @@ def create_app(
             if topic in ("n1_redirect", "n1_meaning", "n1_discourse_depth")
             else None,
         )
+    if utterance_scope:
+        components.update(utterance_scope=utterance_scope)
     if episode_graph:
-        components.update(episode_graph="episode_graph_v1")
+        components.update(episode_graph=episode_reader or "episode_graph_v1")
     if day_memory:
         components.update(day_memory="pattern_" + day_memory, day_gate="pattern_gate_d1",
                           day_adapter="studio224", day_voice="day_voice_v2")
@@ -732,6 +808,8 @@ def create_app(
             occasion_retention="n1_durability",
             occasion_imprint="n1_incremental",
         )
+        if trace_context:
+            components["trace_context"] = trace_context
     if outcomes:
         components.update(
             outcomes=outcomes, utility="n1_outcome_update_trace", outcome_voice="n1_outcome_voice"
@@ -804,6 +882,16 @@ def create_app(
         components["resumption"] = resumption
     if voice_return:
         components["voice_return"] = voice_return
+    if listening:
+        components["listening"] = listening
+    if grounded_voice:
+        components["grounded_voice"] = grounded_voice
+    if basis_reader:
+        components["basis_reader"] = basis_reader
+    if affect_follow:
+        components["affect_follow"] = affect_follow
+    if stage_view:
+        components["stage_view"] = stage_view
     if referent_share:
         components["referent_share"] = referent_share
     if self_view:
@@ -822,7 +910,14 @@ def create_app(
         if proactive:
             from .initiative_runtime import InitiatedConversation
 
-            return InitiatedConversation(app.state.network)
+            candidate = InitiatedConversation(app.state.network)
+            if grounded_voice:
+                from secrets import randbelow
+
+                from .grounded_voice import SAMPLES
+
+                candidate.opening_seed = randbelow(SAMPLES * SAMPLES)
+            return candidate
         return Conversation(app.state.network)
 
     def next_tick(output):
@@ -847,8 +942,11 @@ def create_app(
 
     @app.get("/")
     def home():
+        html = (ROOT / "dialogue_web.html").read_text(encoding="utf8")
+        if utterance_scope:
+            html = html.replace('maxlength="94"', 'maxlength="384"').replace(" / 94", " / 384")
         return HTMLResponse(
-            (ROOT / "dialogue_web.html").read_text(encoding="utf8"),
+            html,
             headers={
                 "Cache-Control": "no-store",
                 "Referrer-Policy": "no-referrer",
@@ -978,7 +1076,7 @@ def create_app(
                 while True:
                     packet = await ws.receive_text()
                     try:
-                        item = Event.model_validate_json(packet)
+                        item = (ScopedEvent if utterance_scope else Event).model_validate_json(packet)
                     except ValidationError:
                         item = None
                     if stream and item and item.action not in ("auto", "journal", "discard_log"):
@@ -1074,7 +1172,8 @@ def create_app(
                     await deliver(
                         dict(
                             type="error",
-                            message="这条输入无法处理。请分成更短的句子，每次不超过 94 个编码符号。",
+                            message=("这条输入无法处理。每次最多 384 个字符。" if utterance_scope else
+                                     "这条输入无法处理。请分成更短的句子，每次不超过 94 个编码符号。"),
                         )
                     )
                     continue
@@ -1437,12 +1536,20 @@ if __name__ == "__main__":
     parser.add_argument("--place-view", default="n1_place_view")
     parser.add_argument(
         "--places",
-        choices=("statement_source_refined", "statement_source_composed", "statement_source_spans"),
+        choices=("statement_source_refined", "statement_source_composed", "statement_source_spans",
+                 "statement_source_motion", "statement_source_spatiala", "statement_source_observedb",
+                 "statement_source_observedc"),
     )
     parser.add_argument("--situational")
     parser.add_argument("--practical", action="store_true")
     parser.add_argument("--practical-v2", action="store_true")
     parser.add_argument("--occasions", action="store_true")
+    parser.add_argument("--trace-context", help="Optional learned habit and dated-episode reader")
+    parser.add_argument("--grounded-voice", choices=("n1_grounded_voice_b",))
+    parser.add_argument("--basis-reader", choices=("n1_recall_basis_a", "n1_recall_basis_b"))
+    parser.add_argument("--affect-follow", choices=("n1_affect_follow_a", "n1_affect_follow_c"))
+    parser.add_argument("--episode-reader")
+    parser.add_argument("--stage-view", choices=("n1_stage_view_a", "n1_stage_view_b"))
     parser.add_argument("--interaction", action="store_true")
     parser.add_argument("--choices", action="store_true")
     parser.add_argument("--reference", action="store_true")
@@ -1454,13 +1561,19 @@ if __name__ == "__main__":
     parser.add_argument("--adjustment", action="store_true")
     parser.add_argument("--reception", action="store_true")
     parser.add_argument("--sharing", action="store_true")
-    parser.add_argument("--voice-return", choices=("n1_voice_return",))
+    parser.add_argument("--listening")
+    parser.add_argument("--voice-return", choices=("n1_voice_return", "n1_voice_return_continuity"))
     parser.add_argument("--referent-share", choices=("n1_referent_share",))
     parser.add_argument("--turn-link", choices=("n1_turn_link_final",))
     parser.add_argument("--episode-graph", action="store_true")
-    parser.add_argument("--day-memory", choices=("days9", "days10", "days11", "days12", "days13"))
+    parser.add_argument("--utterance-scope", choices=("utterance_scope", "utterance_scope_v2", "utterance_scope_v3", "utterance_scope_v4", "utterance_scope_v6"))
+    parser.add_argument("--day-memory", choices=("days9", "days10", "days11", "days12", "days13", "days14", "days15", "days16"))
     parser.add_argument("--role-follow", action="store_true")
-    parser.add_argument("--role-description", choices=("n1_role_description_g",))
+    parser.add_argument("--role-description", choices=(
+        "n1_role_description_g", "n1_role_focus_a", "n1_role_focus_c", "n1_role_focus_d",
+        "n1_role_focus_g", "n1_role_focus_h", "n1_role_focus_i", "n1_role_focus_j", "n1_role_focus_k",
+        "n1_role_focus_l",
+    ))
     parser.add_argument("--outcomes")
     parser.add_argument("--frames")
     parser.add_argument("--resumption")
@@ -1542,6 +1655,12 @@ if __name__ == "__main__":
             practical=args.practical,
             practical_v2=args.practical_v2,
             occasions=args.occasions,
+            trace_context=args.trace_context,
+            grounded_voice=args.grounded_voice,
+            basis_reader=args.basis_reader,
+            affect_follow=args.affect_follow,
+            episode_reader=args.episode_reader,
+            stage_view=args.stage_view,
             interaction=args.interaction,
             choices=args.choices,
             reference=args.reference,
@@ -1554,11 +1673,13 @@ if __name__ == "__main__":
             reception=args.reception,
             sharing=args.sharing,
             voice_return=args.voice_return,
+            listening=args.listening,
             referent_share=args.referent_share,
             role_follow=args.role_follow,
             role_description=args.role_description,
             day_memory=args.day_memory,
             episode_graph=args.episode_graph,
+            utterance_scope=args.utterance_scope,
             turn_link=args.turn_link,
             resumption=args.resumption,
             quantities=args.quantities,

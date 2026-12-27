@@ -188,6 +188,11 @@ def propose(c, text, day, variant, now):
     rows = _rows(c, day, c.turn, now)
     events = net.read(text)
     if not events:
+        actor = getattr(c.system, "role_entry", None)
+        if rows and hasattr(actor, "continued_request"):
+            picked = actor.continued_request(c, text, day, variant, now, rows)
+            if picked is not None:
+                return picked
         return _prior(c, text, day, variant, now, rows)
     e = events[0]
     if len(events) == 2:

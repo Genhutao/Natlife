@@ -210,6 +210,26 @@ def describe(before, after, text, day, out):
     )
     summary = ""
     op = out.get("operation") or {}
+    if op.get("event") == "listening_edit":
+        summary = {
+            "correct": "这次把你后来的更正和先前的结果对照，按新结果回答。",
+            "clarify": "你对之前的理解提出了异议，结果还有待确认。",
+            "recap": "我重新提取了你刚才确认的结果。",
+        }.get(op.get("move"), "")
+        if op.get("revised"):
+            checks.append("较早那条标明改的是什么，不能继续当成现状。")
+    if op.get("event") == "listening_cancel":
+        summary = "你撤回了刚讲的内容，这次回应只引用撤回那一条。"
+        checks.append("这次倾听不再沿用先前的事件和感受。")
+    if op.get("event") == "listening":
+        seen = op.get("positions", ())
+        summary = "我在你刚讲的经历里找到了事情的结果。"
+        if len(seen) == 3 and seen[0]:
+            summary = "我把前面的投入和后来的结果联系起来了。"
+        if len(seen) == 3 and seen[2]:
+            summary += "心情按你后来亲口说的来理解。"
+            checks.append("用户明确说过感受，优先于对结果的猜测。")
+        checks.append("临时倾听记录只保留类别、时长和来源，未回放整段原文。")
     if op.get("event") == "role_follow":
         from .role_follow_session import describe as role_summary
 
@@ -569,6 +589,12 @@ def describe(before, after, text, day, out):
             summary = f"还缺少足够的线索来确定{relation}。"
         if op["edit"] in ("join", "invert", "edit"):
             checks.append("用这一轮的补充更新了短时人物关系。")
+    if out.get("style") == "language":
+        summary = "本轮只读取当前文字，未把里面的内容写入经历。"
+        if op.get("extended"):
+            checks.append("这条输入较长，由本机语言模型直接处理。")
+        if op.get("model"):
+            checks.append(f"本机 Adhara2 输入 {op['input_tokens']} 个词元，生成 {op['output_tokens']} 个词元。")
     if out.get("style") == "verbatim":
         count = op["count"]
         if op["operation"] == "span":
@@ -672,6 +698,9 @@ def describe(before, after, text, day, out):
                 if not contrast.response or contrast.response.style != f.get("style"):
                     summary += f"这句还承接了第{prior.source}轮的话题。"
                     checks.append("清空短期专注后，模型选择了不同的回答方式。")
+    scope = out.get("utterance_scope") or {}
+    if scope.get("kind") == "mixed":
+        checks.append("这句话包含不同用途的片段，已分开判断哪些内容能作为经历。")
     if out.get("corrected"):
         summary = "我按你刚才的纠正更新了这一轮的判断。" + summary
         checks.append("已用更新后的参数核对意图，未重复写入这条消息。")

@@ -297,6 +297,15 @@ def propose(c, text, day, variant, now=None):
 
 
 def describe(op, checks):
+    if op["intent"] in ("affect_follow", "stage_view"):
+        return op.get("explanation", "")
+    if op["intent"] == "recall_basis":
+        from .occasion_dialogue import NAMES
+
+        labels = "、".join(NAMES.get(k, "消息来源") for k in op["fields"])
+        return f"回查了上一条回答所用的{labels}和原始来源。"
+    if op["intent"] == "scene_reference":
+        return op.get("explanation", "")
     if op["intent"] == "link":
         from .turn_link_session import describe as link
 
