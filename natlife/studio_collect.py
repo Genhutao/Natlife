@@ -323,7 +323,11 @@ def query(auth, t, quiet=True):
         answer = record["message"]["content"]
         if not isinstance(answer, str) or key in answer:
             return "invalid", usage, None
-        if t.version in ("release_voice1", "judge_release_voice2"):
+        if t.version in ("listen1", "judge_listen1"):
+            from .listening_teacher import grade, read
+
+            result = (read if t.version == "listen1" else grade)(t, answer)
+        elif t.version in ("release_voice1", "judge_release_voice2"):
             from .day_release import REVIEW, extract
             from .day_release import parse_review as review_release
 
@@ -454,7 +458,9 @@ def run(args):
         or getattr(args, "fork_cross", False)
         or getattr(args, "narrative_test", False) or getattr(args, "resonance_test", False)
     ):
-        if getattr(args, "release_and_grade", False):
+        if getattr(args, "listening_and_grade", False):
+            from .listening_teacher import reviews as tasks
+        elif getattr(args, "release_and_grade", False):
             from .day_release import reviews as tasks
         elif getattr(args, "resonance_test", False):
             from .resonance_teacher import reviews as tasks
@@ -478,6 +484,8 @@ def run(args):
 
         args.start = 0
         args.count = len(review)
+    elif getattr(args, "listening_and_grade", False):
+        from .listening_teacher import form_task as task
     elif getattr(args, "release_and_grade", False):
         from .day_release import form_task as task
     elif getattr(args, "resonance", False):
@@ -547,6 +555,7 @@ def main():
     group.add_argument("--surfaces", action="store_true")
     group.add_argument("--narratives", action="store_true")
     group.add_argument("--release-and-grade", action="store_true")
+    group.add_argument("--listening-and-grade", action="store_true")
     group.add_argument("--resonance", action="store_true")
     group.add_argument("--resonance-test", action="store_true")
     group.add_argument("--narrative-test", action="store_true")
@@ -560,7 +569,7 @@ def main():
         or args.start < 0
     ):
         ap.error("invalid range")
-    if args.generate_and_grade or args.release_and_grade:
+    if args.generate_and_grade or args.release_and_grade or args.listening_and_grade:
         synthesize_and_grade(args)
     else:
         run(args)
