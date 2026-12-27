@@ -2,7 +2,7 @@
 
 > **2026-12-27 复测入口** · 当前隔离聊天入口为 [18296](http://127.0.0.1:18296/?transient)。该实例显式载入 `n1_role_focus_m`、`n1_stage_view_g`、`n1_referent_share`、`n1_program_sketch_factors`、`statement_source_observedc` 与 `n1_place_surveyc`。转述主体与替人请求见 [STAGE_RELATION.md](STAGE_RELATION.md)，入门程序入口与边界见 [PROGRAM_ENTRY.md](PROGRAM_ENTRY.md)。公开仓库未包含个人档案、原始私聊、教师密钥或权重。
 
-> 最新整仓 Python 回归为 **2113 passed、3 skipped、1 warning、10352 subtests passed**，`python -B -u -m natlife.dialogue_chain --foreground-slots 1` 为 **57/57**。当前网页实测已通过饭菜经历与三日习惯区分、位置传闻与亲眼核实（分开陈述时）、倾听静默，以及角色交叉代词与替人请求。`她说他想吃锅贴，但我只是替她要一口` 现在是同时保存转述意愿与替人请求的双事实；它仍只支持短时限定场景，不代表通用理解。开放容器多跳仍保留不确定性，高难独立编程仍未达到 90%，持续思考展示仍是可核验活动和状态，不宣称为完整隐藏思维文本。
+> 最新整仓 Python 回归为 **2113 passed、3 skipped、1 warning、10352 subtests passed**，`python -B -u -m natlife.dialogue_chain --foreground-slots 1` 为 **57/57**。当前网页实测已通过饭菜经历与三日习惯区分、位置传闻与亲眼核实（包含单句多子句）、倾听静默，以及角色交叉代词与替人请求。`她说他想吃锅贴，但我只是替她要一口` 现在是同时保存转述意愿与替人请求的双事实；它仍只支持短时限定场景，不代表通用理解。开放容器多跳仍保留不确定性，高难独立编程仍未达到 90%，持续思考展示仍是可核验活动和状态，不宣称为完整隐藏思维文本。
 
 > **2026-12-26 最新接手入口 · [完整目标、实测差距与分阶段计划](HANDOVER_PLAN.md)**
 > [安静、倾听与开口实验](N1_VOICE_SCOPE.md)能区分部分双重否定，旧短语和名字识别有回退，未替换默认配置。

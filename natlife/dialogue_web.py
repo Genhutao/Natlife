@@ -399,7 +399,9 @@ def create_app(
                 else:
                     from .place_runtime import Places as PlaceReader
 
-                app.state.network.places = PlaceReader.load(places, place_view)
+                from .place_dialogue import CompoundPlaces
+
+                app.state.network.places = CompoundPlaces(PlaceReader.load(places, place_view))
             if situational:
                 from .place_voice import PlaceVoice
                 from .situational import Situational
