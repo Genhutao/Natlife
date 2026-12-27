@@ -30,6 +30,8 @@ ACTIONS = (
 )
 LABELS = (ACTIONS, ("unbound", "object", "person", "both"), ("other", "write", "read"))
 SCHEMA = (*LABELS, ("object", "person", "reserved"))
+BOUND_SCHEMA = (*LABELS, ("object", "person", "location"))
+SOURCE_ACTS = ("outer", "nearest", "relayers", "agent")
 
 
 @dataclass(frozen=True)
@@ -38,18 +40,21 @@ class View:
     entity: str = ""
     person: str = ""
     confidence: float = 1.0
+    location: str = ""
 
 
 class Lens(ClaimReader):
     def __init__(self):
         super().__init__(labels=LABELS)
+        self.location_reader = False
 
     @classmethod
     def load(cls, name="n1_place_view"):
         ck = restore(name)
-        if ck["schema"] != SCHEMA:
+        if ck["schema"] not in (SCHEMA, BOUND_SCHEMA):
             raise ValueError("invalid place-view schema")
         reader = cls()
+        reader.location_reader = ck["schema"] == BOUND_SCHEMA
         reader.load_state_dict(ck["model"])
         return reader.eval()
 
@@ -81,7 +86,7 @@ class Lens(ClaimReader):
             if (
                 intent == "skip"
                 or len(values) != 3
-                or values[-1]
+                or (values[-1] and (not self.location_reader or intent not in SOURCE_ACTS))
                 or conf < 0.82
                 or (bool(values[0]) + 2 * bool(values[1])) != int(labels[1][i])
                 or int(labels[2][i]) != phase
@@ -89,5 +94,5 @@ class Lens(ClaimReader):
             ):
                 seen.append(None)
                 continue
-            seen.append(View(intent, *values[:2], min(conf, float(scores[-1][i].min()))))
+            seen.append(View(intent, *values[:2], min(conf, float(scores[-1][i].min())), values[2]))
         return seen

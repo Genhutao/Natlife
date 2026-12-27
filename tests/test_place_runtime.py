@@ -151,7 +151,9 @@ def test_release_only_when_the_current_floor_is_open_and_no_pending_message():
             delayed=delayed,
             suspended=suspended,
             _floor_model=lambda: floor,
+            system=SimpleNamespace(voice_return=None),
         )
+        policy._hear_floor = lambda text: InitiatedConversation._hear_floor(policy, text)
         return InitiatedConversation._projection(policy, "anything")
 
     assert choose("pass", "pass") == ("release", "pass", 42)

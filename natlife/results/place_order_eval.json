@@ -1,0 +1,664 @@
+{
+  "scope": "Synthetic component tests. Reused source regression, new chronological speaker swaps. Overlap measured against the latest fit only.",
+  "matched": 0,
+  "unique": 97,
+  "stream": "db3a64294722cd3eff8e692f638ca2a93b96d6f6d68fa20934295eba63d56f33",
+  "checkpoint": "5acc916c0979137d2a86e46a4c6dc31947c53db1fb0be5efa7b0fafd073d6553",
+  "code": {
+    "place_runtime.py": "cd0873faaed9bfa605d24adcdc47f05901d1e57dfcccdf8836885c7166ac6fe0",
+    "conversation_transfer_eval.py": "1491e590df28d56b3f42193d789ab9fdf4f05a600814b944069003316b28ee86",
+    "place_order_eval.py": "edec0103b7a56307c820797b4b1fdcec9adf3ce9248d5f84dd447808e817e8ed"
+  },
+  "models": {
+    "n1_place_view_focus": {
+      "previous": {
+        "model": "n1_place_view_focus",
+        "source": "statement_source_motion",
+        "counts": {
+          "multiple": 16,
+          "other": 16,
+          "unseen": 16,
+          "implicit": 16,
+          "paraphrase": 16,
+          "indirect": 16,
+          "truth": 16,
+          "closure": 16
+        },
+        "passed": {
+          "multiple": 14,
+          "other": 13,
+          "unseen": 14,
+          "implicit": 16,
+          "paraphrase": 0,
+          "indirect": 0,
+          "truth": 14,
+          "closure": 16
+        },
+        "complete_pairs": 43,
+        "pairs": 64,
+        "correct": 87,
+        "total": 128,
+        "misses": [
+          {
+            "scene": 0,
+            "arm": false,
+            "kind": "paraphrase",
+            "expected": [
+              2
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 0,
+            "arm": false,
+            "kind": "indirect",
+            "expected": [
+              1
+            ],
+            "actual": [
+              1,
+              3
+            ],
+            "status": "closest"
+          },
+          {
+            "scene": 0,
+            "arm": true,
+            "kind": "paraphrase",
+            "expected": [
+              1
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 0,
+            "arm": true,
+            "kind": "indirect",
+            "expected": [
+              2
+            ],
+            "actual": [
+              2,
+              3
+            ],
+            "status": "closest"
+          },
+          {
+            "scene": 1,
+            "arm": false,
+            "kind": "paraphrase",
+            "expected": [
+              2
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 1,
+            "arm": false,
+            "kind": "indirect",
+            "expected": [
+              1
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 1,
+            "arm": true,
+            "kind": "paraphrase",
+            "expected": [
+              1
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 1,
+            "arm": true,
+            "kind": "indirect",
+            "expected": [
+              2
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 2,
+            "arm": false,
+            "kind": "multiple",
+            "expected": [
+              1,
+              3
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 2,
+            "arm": false,
+            "kind": "other",
+            "expected": [
+              2
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 2,
+            "arm": false,
+            "kind": "unseen",
+            "expected": [],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 2,
+            "arm": false,
+            "kind": "paraphrase",
+            "expected": [
+              2
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 2,
+            "arm": false,
+            "kind": "indirect",
+            "expected": [
+              1
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 2,
+            "arm": false,
+            "kind": "truth",
+            "expected": [
+              4
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 2,
+            "arm": true,
+            "kind": "multiple",
+            "expected": [
+              2,
+              3
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 2,
+            "arm": true,
+            "kind": "other",
+            "expected": [
+              1
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 2,
+            "arm": true,
+            "kind": "unseen",
+            "expected": [],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 2,
+            "arm": true,
+            "kind": "paraphrase",
+            "expected": [
+              1
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 2,
+            "arm": true,
+            "kind": "indirect",
+            "expected": [
+              2
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 2,
+            "arm": true,
+            "kind": "truth",
+            "expected": [
+              4
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 3,
+            "arm": false,
+            "kind": "paraphrase",
+            "expected": [
+              2
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 3,
+            "arm": false,
+            "kind": "indirect",
+            "expected": [
+              1
+            ],
+            "actual": [
+              1,
+              3
+            ],
+            "status": "closest"
+          },
+          {
+            "scene": 3,
+            "arm": true,
+            "kind": "paraphrase",
+            "expected": [
+              1
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 3,
+            "arm": true,
+            "kind": "indirect",
+            "expected": [
+              2
+            ],
+            "actual": [
+              2,
+              3
+            ],
+            "status": "closest"
+          },
+          {
+            "scene": 4,
+            "arm": false,
+            "kind": "paraphrase",
+            "expected": [
+              2
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 4,
+            "arm": false,
+            "kind": "indirect",
+            "expected": [
+              1
+            ],
+            "actual": [
+              1,
+              3
+            ],
+            "status": "closest"
+          },
+          {
+            "scene": 4,
+            "arm": true,
+            "kind": "paraphrase",
+            "expected": [
+              1
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 4,
+            "arm": true,
+            "kind": "indirect",
+            "expected": [
+              2
+            ],
+            "actual": [
+              2,
+              3
+            ],
+            "status": "closest"
+          },
+          {
+            "scene": 5,
+            "arm": false,
+            "kind": "other",
+            "expected": [
+              2
+            ],
+            "actual": [],
+            "status": "no_chain"
+          },
+          {
+            "scene": 5,
+            "arm": false,
+            "kind": "paraphrase",
+            "expected": [
+              2
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 5,
+            "arm": false,
+            "kind": "indirect",
+            "expected": [
+              1
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 5,
+            "arm": true,
+            "kind": "paraphrase",
+            "expected": [
+              1
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 5,
+            "arm": true,
+            "kind": "indirect",
+            "expected": [
+              2
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 6,
+            "arm": false,
+            "kind": "paraphrase",
+            "expected": [
+              2
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 6,
+            "arm": false,
+            "kind": "indirect",
+            "expected": [
+              1
+            ],
+            "actual": [
+              1,
+              3
+            ],
+            "status": "closest"
+          },
+          {
+            "scene": 6,
+            "arm": true,
+            "kind": "paraphrase",
+            "expected": [
+              1
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 6,
+            "arm": true,
+            "kind": "indirect",
+            "expected": [
+              2
+            ],
+            "actual": [
+              2,
+              3
+            ],
+            "status": "closest"
+          },
+          {
+            "scene": 7,
+            "arm": false,
+            "kind": "paraphrase",
+            "expected": [
+              2
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 7,
+            "arm": false,
+            "kind": "indirect",
+            "expected": [
+              1
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 7,
+            "arm": true,
+            "kind": "paraphrase",
+            "expected": [
+              1
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 7,
+            "arm": true,
+            "kind": "indirect",
+            "expected": [
+              2
+            ],
+            "actual": null,
+            "status": null
+          }
+        ]
+      },
+      "timing": {
+        "hits": {
+          "early": 0,
+          "late": 0,
+          "all": 14,
+          "absent": 8,
+          "truth": 14
+        },
+        "counts": {
+          "early": 16,
+          "late": 16,
+          "all": 16,
+          "absent": 16,
+          "truth": 16
+        },
+        "both": 18,
+        "pairs": 40
+      }
+    },
+    "n1_place_order": {
+      "previous": {
+        "model": "n1_place_order",
+        "source": "statement_source_motion",
+        "counts": {
+          "multiple": 16,
+          "other": 16,
+          "unseen": 16,
+          "implicit": 16,
+          "paraphrase": 16,
+          "indirect": 16,
+          "truth": 16,
+          "closure": 16
+        },
+        "passed": {
+          "multiple": 14,
+          "other": 13,
+          "unseen": 14,
+          "implicit": 16,
+          "paraphrase": 13,
+          "indirect": 16,
+          "truth": 14,
+          "closure": 16
+        },
+        "complete_pairs": 57,
+        "pairs": 64,
+        "correct": 116,
+        "total": 128,
+        "misses": [
+          {
+            "scene": 1,
+            "arm": false,
+            "kind": "paraphrase",
+            "expected": [
+              2
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 1,
+            "arm": true,
+            "kind": "paraphrase",
+            "expected": [
+              1
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 2,
+            "arm": false,
+            "kind": "multiple",
+            "expected": [
+              1,
+              3
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 2,
+            "arm": false,
+            "kind": "other",
+            "expected": [
+              2
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 2,
+            "arm": false,
+            "kind": "unseen",
+            "expected": [],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 2,
+            "arm": false,
+            "kind": "truth",
+            "expected": [
+              4
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 2,
+            "arm": true,
+            "kind": "multiple",
+            "expected": [
+              2,
+              3
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 2,
+            "arm": true,
+            "kind": "other",
+            "expected": [
+              1
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 2,
+            "arm": true,
+            "kind": "unseen",
+            "expected": [],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 2,
+            "arm": true,
+            "kind": "truth",
+            "expected": [
+              4
+            ],
+            "actual": null,
+            "status": null
+          },
+          {
+            "scene": 5,
+            "arm": false,
+            "kind": "other",
+            "expected": [
+              2
+            ],
+            "actual": [],
+            "status": "no_chain"
+          },
+          {
+            "scene": 5,
+            "arm": false,
+            "kind": "paraphrase",
+            "expected": [
+              2
+            ],
+            "actual": [],
+            "status": "no_chain"
+          }
+        ]
+      },
+      "timing": {
+        "hits": {
+          "early": 14,
+          "late": 14,
+          "all": 14,
+          "absent": 16,
+          "truth": 14
+        },
+        "counts": {
+          "early": 16,
+          "late": 16,
+          "all": 16,
+          "absent": 16,
+          "truth": 16
+        },
+        "both": 36,
+        "pairs": 40
+      }
+    }
+  }
+}

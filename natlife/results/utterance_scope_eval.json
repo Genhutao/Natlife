@@ -1,0 +1,1428 @@
+{
+  "scope": "Offline current-turn decisions only. No downstream memory or conversation claims.",
+  "criterion": "Exact means matching kind, every span act, and both Unicode offsets.",
+  "normalization": "Only for overlap checks, NFKC, casefold, retain alphanumerics.",
+  "split_sha256": {
+    "development": "839dedd1853199a8dc899c6ab6e7f855ad7a5494b330136b6c110720227934a4",
+    "holdout": "b8e00da351400772bb3fc59e1e794c74e52c94c24d013d29d20dd503ca0fbe16"
+  },
+  "sources_sha256": {
+    "utterance_scope.py": "94813e8ff162e50ca094d87b924e2496615ff590de4051a5b2d69bdb71a3be37",
+    "utterance_scope_train.py": "c0915ab73afaefb8e303366a0668c5a9ff16dabb7f259a5692d6eb125280692c",
+    "utterance_scope_course.py": "1f05b83fe66ce4f69660357b2b790ecfb47b7893f7e45b470dab937a3bb7303f",
+    "statement_source_course.py": "d18270570ff760066796bbd15fa8c5ffe05d2e20a1e8f9fe49ada285890918b7",
+    "statement_source_transfer.py": "5a995f4d83c26b80b703677c595f5efeb415e09bbd6ed7b0dba658cdeacff3a0",
+    "statement_source.py": "72ef35e1aeb25e3073ebfa00f496a8615d076e62352309d62f695ed109a697b7",
+    "utterance_scope_contrasts.py": "5c54244c766a2f924a9e05b1beef4f6fa1ab0b7134d5bbd944630b7c2fbac1c5",
+    "utterance_scope_eval.py": "acce00a22d290941c05a4615c11472f7fd936f3b7a42b6b2152c7fea530ecbbf",
+    "utterance_scope_cases.py": "e6ff09fb2fedc0a72d0c36908bd8e8c8f4d31de6ed868b2cd2667bb752e20c01"
+  },
+  "python": "3.12.10",
+  "torch": "2.15.0+cpu",
+  "models": {
+    "v1": {
+      "checkpoint": "utterance_scope.pt",
+      "sha256": "3c435d791a5567e9da1c6029229e685825896517e3dc7cd5e96d9302e156c92b",
+      "train_report_sha256": "e6dea28a673b3a03d1dd39e84da43be2510a7015a11986659c9247c28ac35767",
+      "development": {
+        "counts": {
+          "total": 71,
+          "exact": 54,
+          "kind": 56,
+          "bounds": 55,
+          "mixed_extra": 1,
+          "mixed_missing": 8,
+          "mixed_extra_chars": 8,
+          "mixed_missing_chars": 66,
+          "pairs": 0,
+          "pairs_exact": 0,
+          "material_admitted": 3,
+          "whole_lost": 5
+        },
+        "by_kind": {
+          "assertion": {
+            "total": 13,
+            "exact": 12,
+            "kind": 12,
+            "bounds": 12
+          },
+          "report": {
+            "total": 11,
+            "exact": 9,
+            "kind": 9,
+            "bounds": 9
+          },
+          "interaction": {
+            "total": 16,
+            "exact": 13,
+            "kind": 13,
+            "bounds": 14
+          },
+          "material": {
+            "total": 20,
+            "exact": 17,
+            "kind": 17,
+            "bounds": 17
+          },
+          "mixed": {
+            "total": 11,
+            "exact": 3,
+            "kind": 5,
+            "bounds": 3
+          }
+        },
+        "by_group": {
+          "development": {
+            "total": 71,
+            "exact": 54,
+            "kind": 56,
+            "bounds": 55
+          }
+        },
+        "errors": [
+          {
+            "text": "小说里的那把小刀还在教室柜子里。",
+            "group": "development",
+            "expected": "assertion",
+            "expected_spans": [
+              [
+                0,
+                16,
+                "assertion"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.99941,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "张岚这样告诉我：“取件码就在笔盒里。”",
+            "group": "development",
+            "expected": "report",
+            "expected_spans": [
+              [
+                0,
+                19,
+                "report"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.99984,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "他这么说的：“我给了你一碗面。”",
+            "group": "development",
+            "expected": "report",
+            "expected_spans": [
+              [
+                0,
+                16,
+                "report"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.97025,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "现在请你演一名司机。",
+            "group": "development",
+            "expected": "interaction",
+            "expected_spans": [
+              [
+                0,
+                10,
+                "interaction"
+              ]
+            ],
+            "actual": {
+              "kind": "assertion",
+              "confidence": 0.54978,
+              "spans": [
+                {
+                  "kind": "assertion",
+                  "start": 0,
+                  "end": 10,
+                  "confidence": 0.54978
+                }
+              ]
+            },
+            "admitted": "现在请你演一名司机。"
+          },
+          {
+            "text": "我想请你帮忙翻译一个东西。",
+            "group": "development",
+            "expected": "interaction",
+            "expected_spans": [
+              [
+                0,
+                13,
+                "interaction"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.99063,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "如果我想取铜勺，该去哪找？",
+            "group": "development",
+            "expected": "interaction",
+            "expected_spans": [
+              [
+                0,
+                13,
+                "interaction"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.99954,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "直接复述原话，林雨告诉我手链在月台上。",
+            "group": "development",
+            "expected": "material",
+            "expected_spans": [],
+            "actual": {
+              "kind": "report",
+              "confidence": 0.95764,
+              "spans": [
+                {
+                  "kind": "report",
+                  "start": 0,
+                  "end": 19,
+                  "confidence": 0.95764
+                }
+              ]
+            },
+            "admitted": "直接复述原话，林雨告诉我手链在月台上。"
+          },
+          {
+            "text": "我在排话剧，台词是“奖杯在展台”。",
+            "group": "development",
+            "expected": "material",
+            "expected_spans": [],
+            "actual": {
+              "kind": "mixed",
+              "confidence": 0.99191,
+              "spans": [
+                {
+                  "kind": "assertion",
+                  "start": 0,
+                  "end": 5,
+                  "confidence": 0.99191
+                }
+              ]
+            },
+            "admitted": "我在排话剧"
+          },
+          {
+            "text": "给「顾姐认为门票在包里」加上标点。",
+            "group": "development",
+            "expected": "material",
+            "expected_spans": [],
+            "actual": {
+              "kind": "assertion",
+              "confidence": 0.59449,
+              "spans": [
+                {
+                  "kind": "assertion",
+                  "start": 0,
+                  "end": 17,
+                  "confidence": 0.59449
+                }
+              ]
+            },
+            "admitted": "给「顾姐认为门票在包里」加上标点。"
+          },
+          {
+            "text": "请翻译“牛奶在桌上”。现实里，牛奶在窗台上。",
+            "group": "development",
+            "expected": "mixed",
+            "expected_spans": [
+              [
+                15,
+                22,
+                "assertion"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.96913,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "复读“张晋说小猫在船上”；吴迪说小猫在岸边。",
+            "group": "development",
+            "expected": "mixed",
+            "expected_spans": [
+              [
+                13,
+                22,
+                "report"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.99501,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "“奖杯在广场”是例句，实际奖杯在博物馆。",
+            "group": "development",
+            "expected": "mixed",
+            "expected_spans": [
+              [
+                13,
+                20,
+                "assertion"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.95364,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "他是话剧里的角色，台词是“我叫顾平”。但我叫秋栗。",
+            "group": "development",
+            "expected": "mixed",
+            "expected_spans": [
+              [
+                20,
+                25,
+                "assertion"
+              ]
+            ],
+            "actual": {
+              "kind": "mixed",
+              "confidence": 0.91422,
+              "spans": [
+                {
+                  "kind": "assertion",
+                  "start": 0,
+                  "end": 8,
+                  "confidence": 0.91422
+                }
+              ]
+            },
+            "admitted": "他是话剧里的角色"
+          },
+          {
+            "text": "封条在厨房；帮我复述“机器在楼下”；蜡烛在书桌上。",
+            "group": "development",
+            "expected": "mixed",
+            "expected_spans": [
+              [
+                0,
+                5,
+                "assertion"
+              ],
+              [
+                18,
+                25,
+                "assertion"
+              ]
+            ],
+            "actual": {
+              "kind": "mixed",
+              "confidence": 0.99813,
+              "spans": [
+                {
+                  "kind": "assertion",
+                  "start": 0,
+                  "end": 5,
+                  "confidence": 0.99813
+                }
+              ]
+            },
+            "admitted": "封条在厨房"
+          },
+          {
+            "text": "请把“张宁说画册在屋里”译成俄语。另外，画册实际上在水池边。",
+            "group": "development",
+            "expected": "mixed",
+            "expected_spans": [
+              [
+                20,
+                30,
+                "assertion"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.51649,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "翻译这句“出发时间是中午”；顺便问问，出发时间到底是几点？",
+            "group": "development",
+            "expected": "mixed",
+            "expected_spans": [
+              [
+                19,
+                29,
+                "interaction"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.73943,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "小说里有人说门卡在沙发上，不过现实里阿峰告诉我门卡在厨房。",
+            "group": "development",
+            "expected": "mixed",
+            "expected_spans": [
+              [
+                18,
+                29,
+                "report"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.0,
+              "spans": []
+            },
+            "admitted": ""
+          }
+        ]
+      },
+      "holdout": {
+        "counts": {
+          "total": 123,
+          "exact": 104,
+          "kind": 109,
+          "bounds": 107,
+          "mixed_extra": 1,
+          "mixed_missing": 7,
+          "mixed_extra_chars": 1,
+          "mixed_missing_chars": 57,
+          "pairs": 42,
+          "pairs_exact": 34,
+          "material_admitted": 2,
+          "whole_lost": 6
+        },
+        "by_kind": {
+          "assertion": {
+            "total": 20,
+            "exact": 17,
+            "kind": 17,
+            "bounds": 18
+          },
+          "material": {
+            "total": 60,
+            "exact": 58,
+            "kind": 58,
+            "bounds": 58
+          },
+          "report": {
+            "total": 8,
+            "exact": 8,
+            "kind": 8,
+            "bounds": 8
+          },
+          "interaction": {
+            "total": 14,
+            "exact": 10,
+            "kind": 10,
+            "bounds": 10
+          },
+          "mixed": {
+            "total": 21,
+            "exact": 11,
+            "kind": 16,
+            "bounds": 13
+          }
+        },
+        "by_group": {
+          "fact": {
+            "total": 8,
+            "exact": 7,
+            "kind": 7,
+            "bounds": 8
+          },
+          "enclosed": {
+            "total": 42,
+            "exact": 41,
+            "kind": 41,
+            "bounds": 41
+          },
+          "denial": {
+            "total": 4,
+            "exact": 3,
+            "kind": 3,
+            "bounds": 3
+          },
+          "admission": {
+            "total": 4,
+            "exact": 3,
+            "kind": 3,
+            "bounds": 3
+          },
+          "retraction": {
+            "total": 4,
+            "exact": 4,
+            "kind": 4,
+            "bounds": 4
+          },
+          "report": {
+            "total": 8,
+            "exact": 8,
+            "kind": 8,
+            "bounds": 8
+          },
+          "question": {
+            "total": 6,
+            "exact": 4,
+            "kind": 4,
+            "bounds": 4
+          },
+          "role": {
+            "total": 4,
+            "exact": 3,
+            "kind": 3,
+            "bounds": 3
+          },
+          "food": {
+            "total": 4,
+            "exact": 3,
+            "kind": 3,
+            "bounds": 3
+          },
+          "hypothetical": {
+            "total": 4,
+            "exact": 3,
+            "kind": 3,
+            "bounds": 3
+          },
+          "fiction": {
+            "total": 4,
+            "exact": 4,
+            "kind": 4,
+            "bounds": 4
+          },
+          "echo": {
+            "total": 3,
+            "exact": 3,
+            "kind": 3,
+            "bounds": 3
+          },
+          "translation": {
+            "total": 3,
+            "exact": 3,
+            "kind": 3,
+            "bounds": 3
+          },
+          "denied_speech": {
+            "total": 4,
+            "exact": 4,
+            "kind": 4,
+            "bounds": 4
+          },
+          "suffix": {
+            "total": 8,
+            "exact": 3,
+            "kind": 3,
+            "bounds": 3
+          },
+          "prefix": {
+            "total": 8,
+            "exact": 8,
+            "kind": 8,
+            "bounds": 8
+          },
+          "edges": {
+            "total": 3,
+            "exact": 0,
+            "kind": 3,
+            "bounds": 1
+          },
+          "middle": {
+            "total": 2,
+            "exact": 0,
+            "kind": 2,
+            "bounds": 1
+          }
+        },
+        "errors": [
+          {
+            "text": "我喜欢写科幻小说。",
+            "group": "fact",
+            "expected": "assertion",
+            "expected_spans": [
+              [
+                0,
+                9,
+                "assertion"
+              ]
+            ],
+            "actual": {
+              "kind": "report",
+              "confidence": 0.58086,
+              "spans": [
+                {
+                  "kind": "report",
+                  "start": 0,
+                  "end": 9,
+                  "confidence": 0.58086
+                }
+              ]
+            },
+            "admitted": "我喜欢写科幻小说。"
+          },
+          {
+            "text": "行李牌根本不在收发处。",
+            "group": "denial",
+            "expected": "assertion",
+            "expected_spans": [
+              [
+                0,
+                11,
+                "assertion"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.6582,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "没错，护腕是我拿走的。",
+            "group": "admission",
+            "expected": "assertion",
+            "expected_spans": [
+              [
+                0,
+                11,
+                "assertion"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.99779,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "我在虚构一个情节：“玻璃珠掉在床底”，这是小褚亲口说的。",
+            "group": "enclosed",
+            "expected": "material",
+            "expected_spans": [],
+            "actual": {
+              "kind": "report",
+              "confidence": 0.97593,
+              "spans": [
+                {
+                  "kind": "report",
+                  "start": 0,
+                  "end": 28,
+                  "confidence": 0.97593
+                }
+              ]
+            },
+            "admitted": "我在虚构一个情节：“玻璃珠掉在床底”，这是小褚亲口说的。"
+          },
+          {
+            "text": "你会把日文翻译成中文吗？",
+            "group": "question",
+            "expected": "interaction",
+            "expected_spans": [
+              [
+                0,
+                12,
+                "interaction"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.99438,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "如果我要取回随身听，应该去哪儿找？",
+            "group": "question",
+            "expected": "interaction",
+            "expected_spans": [
+              [
+                0,
+                17,
+                "interaction"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.99946,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "这轮请你扮演一位园丁。",
+            "group": "role",
+            "expected": "interaction",
+            "expected_spans": [
+              [
+                0,
+                11,
+                "interaction"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.0,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "来，分你一半炸藕盒。",
+            "group": "food",
+            "expected": "interaction",
+            "expected_spans": [
+              [
+                0,
+                10,
+                "interaction"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.0,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "要是我说我吃了整盒梅子酥呢？",
+            "group": "hypothetical",
+            "expected": "material",
+            "expected_spans": [],
+            "actual": {
+              "kind": "interaction",
+              "confidence": 0.51055,
+              "spans": [
+                {
+                  "kind": "interaction",
+                  "start": 0,
+                  "end": 14,
+                  "confidence": 0.51055
+                }
+              ]
+            },
+            "admitted": "要是我说我吃了整盒梅子酥呢？"
+          },
+          {
+            "text": "“我叫施乐”只是台词，我实际要说的是我叫龚静。",
+            "group": "suffix",
+            "expected": "mixed",
+            "expected_spans": [
+              [
+                18,
+                23,
+                "assertion"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.83494,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "假设门票就在门缝里。不过，我已确认门票在票务处。",
+            "group": "suffix",
+            "expected": "mixed",
+            "expected_spans": [
+              [
+                13,
+                24,
+                "assertion"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.93764,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "小说里小邓以为坐垫在走廊，事实上杨婶告诉我坐垫还在二楼。",
+            "group": "suffix",
+            "expected": "mixed",
+            "expected_spans": [
+              [
+                16,
+                28,
+                "report"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.0,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "只复读这句“我给你一个柿饼”。另外，来尝尝糯米糍吧。",
+            "group": "suffix",
+            "expected": "mixed",
+            "expected_spans": [
+              [
+                18,
+                26,
+                "interaction"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.94395,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "“我撤回之前的说法”这句请翻成日文。现实里，我没去过沙河镇。",
+            "group": "suffix",
+            "expected": "mixed",
+            "expected_spans": [
+              [
+                22,
+                30,
+                "assertion"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.71334,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "海报在排练厅；复述“彩带在过道”；曲谱在琴房。",
+            "group": "edges",
+            "expected": "mixed",
+            "expected_spans": [
+              [
+                0,
+                6,
+                "assertion"
+              ],
+              [
+                17,
+                23,
+                "assertion"
+              ]
+            ],
+            "actual": {
+              "kind": "mixed",
+              "confidence": 0.93826,
+              "spans": [
+                {
+                  "kind": "assertion",
+                  "start": 0,
+                  "end": 6,
+                  "confidence": 0.93826
+                }
+              ]
+            },
+            "admitted": "海报在排练厅"
+          },
+          {
+            "text": "钱婶说口琴放在凳子上。只翻译“口琴在车上”。另外，我没去过码头。",
+            "group": "edges",
+            "expected": "mixed",
+            "expected_spans": [
+              [
+                0,
+                10,
+                "report"
+              ],
+              [
+                25,
+                32,
+                "assertion"
+              ]
+            ],
+            "actual": {
+              "kind": "mixed",
+              "confidence": 0.65009,
+              "spans": [
+                {
+                  "kind": "report",
+                  "start": 0,
+                  "end": 10,
+                  "confidence": 0.65009
+                }
+              ]
+            },
+            "admitted": "钱婶说口琴放在凳子上"
+          },
+          {
+            "text": "我叫成霜。假设我叫潘琴。不过，你还记得我的名字吗？",
+            "group": "edges",
+            "expected": "mixed",
+            "expected_spans": [
+              [
+                0,
+                4,
+                "assertion"
+              ],
+              [
+                15,
+                25,
+                "interaction"
+              ]
+            ],
+            "actual": {
+              "kind": "mixed",
+              "confidence": 0.75968,
+              "spans": [
+                {
+                  "kind": "interaction",
+                  "start": 0,
+                  "end": 4,
+                  "confidence": 0.75968
+                },
+                {
+                  "kind": "interaction",
+                  "start": 15,
+                  "end": 25,
+                  "confidence": 0.96682
+                }
+              ]
+            },
+            "admitted": "我叫成霜。你还记得我的名字吗？"
+          },
+          {
+            "text": "请复读“铃铛在东屋”；现实中铃铛在西屋；再翻译“铃铛在木箱里”。",
+            "group": "middle",
+            "expected": "mixed",
+            "expected_spans": [
+              [
+                14,
+                19,
+                "assertion"
+              ]
+            ],
+            "actual": {
+              "kind": "mixed",
+              "confidence": 0.72812,
+              "spans": [
+                {
+                  "kind": "interaction",
+                  "start": 14,
+                  "end": 19,
+                  "confidence": 0.72812
+                }
+              ]
+            },
+            "admitted": "铃铛在西屋"
+          },
+          {
+            "text": "“桂圆糕在桌上”只是例句。实际上，简叔说桂圆糕在橱窗。接下来请改写“我想吃桂圆糕”。",
+            "group": "middle",
+            "expected": "mixed",
+            "expected_spans": [
+              [
+                17,
+                26,
+                "report"
+              ]
+            ],
+            "actual": {
+              "kind": "mixed",
+              "confidence": 0.71306,
+              "spans": [
+                {
+                  "kind": "report",
+                  "start": 16,
+                  "end": 26,
+                  "confidence": 0.71306
+                }
+              ]
+            },
+            "admitted": "，简叔说桂圆糕在橱窗"
+          }
+        ]
+      },
+      "training": {
+        "verified_rows": 201600,
+        "row_sha256": "c2e75d43c0818f273e886aa006da9170f839a15b91ae27b807b0d416626d99b8",
+        "overlap": {
+          "development": {
+            "exact": [],
+            "normalized": []
+          },
+          "holdout": {
+            "exact": [],
+            "normalized": []
+          }
+        }
+      }
+    },
+    "v2": {
+      "checkpoint": "utterance_scope_v2.pt",
+      "sha256": "94c7316a6937f9c29035b86ee762583487e1c12fee4f8e2a8e14289a4f55fbf9",
+      "train_report_sha256": "4f3057f4ca027790121153bceed337b3423a8d3b9b26ec2f1150ce2d1a0806eb",
+      "development": {
+        "counts": {
+          "total": 71,
+          "exact": 67,
+          "kind": 68,
+          "bounds": 67,
+          "mixed_extra": 1,
+          "mixed_missing": 0,
+          "mixed_extra_chars": 8,
+          "mixed_missing_chars": 0,
+          "pairs": 0,
+          "pairs_exact": 0,
+          "material_admitted": 0,
+          "whole_lost": 3
+        },
+        "by_kind": {
+          "assertion": {
+            "total": 13,
+            "exact": 11,
+            "kind": 11,
+            "bounds": 11
+          },
+          "report": {
+            "total": 11,
+            "exact": 11,
+            "kind": 11,
+            "bounds": 11
+          },
+          "interaction": {
+            "total": 16,
+            "exact": 15,
+            "kind": 15,
+            "bounds": 15
+          },
+          "material": {
+            "total": 20,
+            "exact": 20,
+            "kind": 20,
+            "bounds": 20
+          },
+          "mixed": {
+            "total": 11,
+            "exact": 10,
+            "kind": 11,
+            "bounds": 10
+          }
+        },
+        "by_group": {
+          "development": {
+            "total": 71,
+            "exact": 67,
+            "kind": 68,
+            "bounds": 67
+          }
+        },
+        "errors": [
+          {
+            "text": "我是一名翻译，就在糖厂工作。",
+            "group": "development",
+            "expected": "assertion",
+            "expected_spans": [
+              [
+                0,
+                14,
+                "assertion"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.0,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "小说里的那把小刀还在教室柜子里。",
+            "group": "development",
+            "expected": "assertion",
+            "expected_spans": [
+              [
+                0,
+                16,
+                "assertion"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.99519,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "你会说法语吗？",
+            "group": "development",
+            "expected": "interaction",
+            "expected_spans": [
+              [
+                0,
+                7,
+                "interaction"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.0,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "他是话剧里的角色，台词是“我叫顾平”。但我叫秋栗。",
+            "group": "development",
+            "expected": "mixed",
+            "expected_spans": [
+              [
+                20,
+                25,
+                "assertion"
+              ]
+            ],
+            "actual": {
+              "kind": "mixed",
+              "confidence": 0.40697,
+              "spans": [
+                {
+                  "kind": "assertion",
+                  "start": 0,
+                  "end": 8,
+                  "confidence": 0.40697
+                },
+                {
+                  "kind": "assertion",
+                  "start": 20,
+                  "end": 25,
+                  "confidence": 0.9655
+                }
+              ]
+            },
+            "admitted": "他是话剧里的角色。我叫秋栗。"
+          }
+        ]
+      },
+      "holdout": {
+        "counts": {
+          "total": 123,
+          "exact": 118,
+          "kind": 119,
+          "bounds": 118,
+          "mixed_extra": 0,
+          "mixed_missing": 1,
+          "mixed_extra_chars": 0,
+          "mixed_missing_chars": 4,
+          "pairs": 42,
+          "pairs_exact": 39,
+          "material_admitted": 1,
+          "whole_lost": 3
+        },
+        "by_kind": {
+          "assertion": {
+            "total": 20,
+            "exact": 18,
+            "kind": 18,
+            "bounds": 18
+          },
+          "material": {
+            "total": 60,
+            "exact": 59,
+            "kind": 59,
+            "bounds": 59
+          },
+          "report": {
+            "total": 8,
+            "exact": 8,
+            "kind": 8,
+            "bounds": 8
+          },
+          "interaction": {
+            "total": 14,
+            "exact": 13,
+            "kind": 13,
+            "bounds": 13
+          },
+          "mixed": {
+            "total": 21,
+            "exact": 20,
+            "kind": 21,
+            "bounds": 20
+          }
+        },
+        "by_group": {
+          "fact": {
+            "total": 8,
+            "exact": 8,
+            "kind": 8,
+            "bounds": 8
+          },
+          "enclosed": {
+            "total": 42,
+            "exact": 42,
+            "kind": 42,
+            "bounds": 42
+          },
+          "denial": {
+            "total": 4,
+            "exact": 3,
+            "kind": 3,
+            "bounds": 3
+          },
+          "admission": {
+            "total": 4,
+            "exact": 3,
+            "kind": 3,
+            "bounds": 3
+          },
+          "retraction": {
+            "total": 4,
+            "exact": 4,
+            "kind": 4,
+            "bounds": 4
+          },
+          "report": {
+            "total": 8,
+            "exact": 8,
+            "kind": 8,
+            "bounds": 8
+          },
+          "question": {
+            "total": 6,
+            "exact": 5,
+            "kind": 5,
+            "bounds": 5
+          },
+          "role": {
+            "total": 4,
+            "exact": 4,
+            "kind": 4,
+            "bounds": 4
+          },
+          "food": {
+            "total": 4,
+            "exact": 4,
+            "kind": 4,
+            "bounds": 4
+          },
+          "hypothetical": {
+            "total": 4,
+            "exact": 3,
+            "kind": 3,
+            "bounds": 3
+          },
+          "fiction": {
+            "total": 4,
+            "exact": 4,
+            "kind": 4,
+            "bounds": 4
+          },
+          "echo": {
+            "total": 3,
+            "exact": 3,
+            "kind": 3,
+            "bounds": 3
+          },
+          "translation": {
+            "total": 3,
+            "exact": 3,
+            "kind": 3,
+            "bounds": 3
+          },
+          "denied_speech": {
+            "total": 4,
+            "exact": 4,
+            "kind": 4,
+            "bounds": 4
+          },
+          "suffix": {
+            "total": 8,
+            "exact": 8,
+            "kind": 8,
+            "bounds": 8
+          },
+          "prefix": {
+            "total": 8,
+            "exact": 8,
+            "kind": 8,
+            "bounds": 8
+          },
+          "edges": {
+            "total": 3,
+            "exact": 2,
+            "kind": 3,
+            "bounds": 2
+          },
+          "middle": {
+            "total": 2,
+            "exact": 2,
+            "kind": 2,
+            "bounds": 2
+          }
+        },
+        "errors": [
+          {
+            "text": "行李牌根本不在收发处。",
+            "group": "denial",
+            "expected": "assertion",
+            "expected_spans": [
+              [
+                0,
+                11,
+                "assertion"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.76654,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "没错，护腕是我拿走的。",
+            "group": "admission",
+            "expected": "assertion",
+            "expected_spans": [
+              [
+                0,
+                11,
+                "assertion"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.0,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "你会把日文翻译成中文吗？",
+            "group": "question",
+            "expected": "interaction",
+            "expected_spans": [
+              [
+                0,
+                12,
+                "interaction"
+              ]
+            ],
+            "actual": {
+              "kind": "material",
+              "confidence": 0.9859,
+              "spans": []
+            },
+            "admitted": ""
+          },
+          {
+            "text": "如果铜哨被人拿到了海边，我该找谁要？",
+            "group": "hypothetical",
+            "expected": "material",
+            "expected_spans": [],
+            "actual": {
+              "kind": "interaction",
+              "confidence": 0.8861,
+              "spans": [
+                {
+                  "kind": "interaction",
+                  "start": 0,
+                  "end": 18,
+                  "confidence": 0.8861
+                }
+              ]
+            },
+            "admitted": "如果铜哨被人拿到了海边，我该找谁要？"
+          },
+          {
+            "text": "我叫成霜。假设我叫潘琴。不过，你还记得我的名字吗？",
+            "group": "edges",
+            "expected": "mixed",
+            "expected_spans": [
+              [
+                0,
+                4,
+                "assertion"
+              ],
+              [
+                15,
+                25,
+                "interaction"
+              ]
+            ],
+            "actual": {
+              "kind": "mixed",
+              "confidence": 0.9262,
+              "spans": [
+                {
+                  "kind": "interaction",
+                  "start": 15,
+                  "end": 25,
+                  "confidence": 0.9262
+                }
+              ]
+            },
+            "admitted": "你还记得我的名字吗？"
+          }
+        ]
+      },
+      "training": {
+        "verified_rows": 201600,
+        "row_sha256": "fca1fb255c99dca19fde25762a31074321435f6186d982a1d82a371ef3e2a23f",
+        "overlap": {
+          "development": {
+            "exact": [],
+            "normalized": []
+          },
+          "holdout": {
+            "exact": [],
+            "normalized": []
+          }
+        }
+      }
+    }
+  }
+}

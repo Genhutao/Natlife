@@ -61,6 +61,18 @@ def resolve(trace, view, turn):
     if view.entity:
         explicit = ("thing", view.entity, "position")
         return explicit if any(r.key == explicit for r in trace.rows) else ()
+    if view.location:
+        observed = tuple(
+            dict.fromkeys(
+                row.key
+                for row in trace.rows
+                if row.value == view.location and (not view.person or row.speaker == view.person)
+            )
+        )
+        if len(observed) == 1:
+            return observed[0]
+        if len(observed) > 1 and trace.focus not in observed:
+            return ()
     keys = tuple(dict.fromkeys(r.key for r in trace.rows if view.person and r.speaker == view.person))
     if len(keys) == 1:
         return keys[0]
@@ -92,9 +104,29 @@ def project(view, slots):
         return kind, support, dict(V=v, W=w, K=_pronoun(k), S=s), known, conflict
 
     if act in ("relayers", "outer", "nearest"):
-        sources = [r for r in slots["via"] if r.chain]
+        sources = [
+            r for r in slots["via"] if r.chain and (not view.location or r.value == view.location)
+        ]
         if not sources:
             return say("no_chain")
+        order = getattr(view, "order", "ordinary")
+        if order in ("first", "last"):
+            # Compare report events after binding to the requested value.
+            # Equal-turn reports are simultaneous, retain all their evidence.
+            boundary = min if order == "first" else max
+            turn = boundary(row.turn for row in sources)
+            sources = [row for row in sources if row.turn == turn]
+        if (view.location or order != "ordinary") and act in ("outer", "nearest"):
+            # The source-role model selected testimony, not direct observations.
+            # Keep every turn about the requested proposition, even if a speaker
+            # repeated the claim. Only the spoken names are unique.
+            index = 0 if act == "outer" else -1
+            names = dict.fromkeys(_pronoun(row.chain[index]) for row in sources)
+            return say(
+                "source" if act == "outer" else "closest",
+                tuple(sources),
+                k="、".join(names) if len(names) > 1 else sources[0].chain[index],
+            )
         via = sources[-1]
         links = [_pronoun(p) for p in via.chain]
         if act == "outer":
@@ -111,8 +143,18 @@ def project(view, slots):
         witnesses = [
             r
             for r in slots["witness"]
-            if r.observer and not r.chain and r.mode in ("verified", "corrected")
+            if r.observer
+            and not r.chain
+            and r.mode in ("verified", "corrected")
+            and (not view.location or r.value == view.location)
         ]
+        if witnesses and view.location:
+            names = dict.fromkeys(_pronoun(row.observer) for row in witnesses)
+            return say(
+                "verifier",
+                tuple(witnesses),
+                k="、".join(names) if len(names) > 1 else witnesses[0].observer,
+            )
         return (
             say("verifier", narrow(witnesses), k=witnesses[-1].observer)
             if witnesses
@@ -202,23 +244,54 @@ class Places:
             "statement_source_refined",
             "statement_source_composed",
             "statement_source_spans",
+            "statement_source_motion",
         ):
             raise ValueError("unsupported statement source")
+        from .place_order import NAME, OrderedLens
+
         return cls(
-            Lens.load(lens),
+            OrderedLens.load(lens) if lens == NAME else Lens.load(lens),
             StatementReader.load(CHECKPOINT.with_name(source + ".pt")),
             Dynamics.load(),
             Attach.load(),
             PlaceVoice.load("n1_claims_voice_place"),
         )
 
-    def step(self, state, text, turn, day, *, variant=0, without="", link=None):
+    def anchored(self, state, text, turn, day, *, variant=0, link=None):
+        """Propose a read of the same live ledger before unrelated experts.
+
+        An implicit anchor needs a value or an immediately preceding focus.
+        Writes cannot open a new topic here. They can clarify an existing
+        reported object. The caller owns the actual commit.
+        """
+        if not text or len(text) > 94 or not state.rows:
+            return state, None
+        trace = state.live(turn, day)
+        if not trace.rows:
+            return state, None
+        view = self.view.read([text])[0]
+        if view is None:
+            return state, None
+        if view.act != "assert":
+            if not (view.entity or view.person or view.location or trace.pointed == turn - 1):
+                return state, None
+            key = resolve(trace, view, turn)
+            if not any(row.key == key and row.mode in CONTEXTUAL for row in trace.rows):
+                return state, None
+        proposed, reading = self.step(state, text, turn, day, variant=variant, link=link, view=view)
+        if reading is None or not any(
+            row.key == proposed.focus and row.mode in CONTEXTUAL for row in trace.rows
+        ):
+            return state, None
+        return proposed, reading
+
+    def step(self, state, text, turn, day, *, variant=0, without="", link=None, view=None):
         if not text or len(text) > 384:
             return state, None
         trace = Ledger(day=day) if state is None or without == "memory" else state.live(turn, day)
         statement = None
         if len(text) <= 94:
-            view = self.view.read([text])[0]
+            view = view or self.view.read([text])[0]
             if view is None:
                 return state, None
         else:
