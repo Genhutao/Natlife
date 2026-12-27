@@ -69,5 +69,48 @@
     "voluntary": true,
     "reply": "我有点好奇，最近有什么小事让你觉得日子还挺有趣？"
   },
-  "scope": "Synthetic local WebSocket checks only. No personal profile, real conversation, secret, chat database or trained weights are included."
+  "scope": "Synthetic local WebSocket checks only. No personal profile, real conversation, secret, chat database or trained weights are included.",
+  "stage_view_multi_fact": {
+    "prompt": "请扮演一只抱着锅贴的小猫。",
+    "input": "她说他想吃锅贴，我替她要一口，也替阿澈留一点锅贴。",
+    "move": "linked",
+    "performed": false,
+    "facts": [
+      [
+        "reported",
+        "他",
+        "",
+        "锅贴"
+      ],
+      [
+        "addressed",
+        "她",
+        "一口",
+        "锅贴"
+      ],
+      [
+        "addressed",
+        "阿澈",
+        "一点",
+        "锅贴"
+      ]
+    ],
+    "followups": [
+      {
+        "input": "她本人想吃吗？",
+        "move": "unknown_want",
+        "reply": "我只听到你替她要锅贴，她自己想不想吃还不清楚。"
+      },
+      {
+        "input": "阿澈本人想吃吗？",
+        "move": "unknown_want",
+        "reply": "你让我给阿澈留锅贴。阿澈自己想不想吃，我还不知道。"
+      },
+      {
+        "input": "到底是谁想吃？",
+        "move": "want",
+        "reply": "你说他想尝锅贴。"
+      }
+    ]
+  }
 }

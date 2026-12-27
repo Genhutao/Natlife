@@ -1,7 +1,7 @@
 {
   "name": "n1_stage_view_o",
-  "total": 19,
-  "ok": 18,
+  "total": 23,
+  "ok": 22,
   "rows": [
     {
       "group": "linked",
@@ -101,6 +101,57 @@
         1,
         2,
         4
+      ],
+      "ok": true
+    },
+    {
+      "group": "multi_fact",
+      "text": "她说他想吃锅贴，我替她要一口，也替阿澈留一点锅贴。",
+      "expected": "linked",
+      "actual": "linked",
+      "reply": "（尾巴尖晃了一下）听你这么说，他也馋锅贴了。好，一口锅贴给她留着。我给阿澈留一点锅贴，好不好？",
+      "sources": [
+        1,
+        2
+      ],
+      "ok": true
+    },
+    {
+      "group": "multi_fact",
+      "text": "她本人想吃吗？",
+      "expected": "unknown_want",
+      "actual": "unknown_want",
+      "reply": "我只听到你替她要锅贴，她自己想不想吃还不清楚。",
+      "sources": [
+        1,
+        2,
+        3
+      ],
+      "ok": true
+    },
+    {
+      "group": "multi_fact",
+      "text": "阿澈本人想吃吗？",
+      "expected": "unknown_want",
+      "actual": "unknown_want",
+      "reply": "你让我给阿澈留锅贴。阿澈自己想不想吃，我还不知道。",
+      "sources": [
+        1,
+        2,
+        4
+      ],
+      "ok": true
+    },
+    {
+      "group": "multi_fact",
+      "text": "到底是谁想吃？",
+      "expected": "want",
+      "actual": "want",
+      "reply": "你说他想尝锅贴。",
+      "sources": [
+        1,
+        2,
+        5
       ],
       "ok": true
     },

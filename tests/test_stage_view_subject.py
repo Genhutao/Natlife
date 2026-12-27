@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 import torch
 
+from natlife.stage_view import StageFacts
 from natlife.stage_view_model import Reader
 from natlife.stage_view_session import enter, respond, system
 
@@ -79,3 +80,30 @@ def test_query_reader_learns_short_party_spans(text, peer):
     reader = Reader.load("n1_stage_view_o")
     reading = reader.encoder.scan(text, ("playing", "reported", True))
     assert reading.intent == "whose_desire" and reading.peer == peer
+
+def test_one_utterance_can_bind_three_distinct_scene_facts(net):
+    c = enter(net, "请扮演一只抱着锅贴的小猫。")
+    out = respond(c, "她说他想吃锅贴，我替她要一口，也替阿澈留一点锅贴。", variant=0)
+    assert out["operation"]["move"] == "linked"
+    assert isinstance(c.witness, StageFacts)
+    assert [(x.kind, x.peer, x.amount) for x in c.witness.items] == [
+        ("reported", "他", ""), ("addressed", "她", "一口"), ("addressed", "阿澈", "一点")
+    ]
+    assert not out["operation"].get("performed")
+    for query, move, names in (
+        ("她本人想吃吗？", "unknown_want", ("她",)),
+        ("阿澈本人想吃吗？", "unknown_want", ("阿澈",)),
+        ("到底是谁想吃？", "want", ("他",)),
+    ):
+        reply = respond(c, query, variant=c.turn)
+        assert reply["operation"]["move"] == move
+        assert all(name in reply["text"] for name in names)
+
+
+def test_later_refusal_in_the_same_scene_rebinds_the_reported_party(net):
+    c = enter(net, "请扮演一只抱着锅贴的小猫。")
+    out = respond(c, "她说他想吃锅贴，我替她要一口，他不想吃。", variant=0)
+    assert out["operation"]["move"] == "linked"
+    assert [x.kind for x in c.witness.items] == ["reported", "addressed", "refused"]
+    reply = respond(c, "他想吃吗？", variant=c.turn)
+    assert reply["operation"]["move"] == "no_desire" and "他" in reply["text"]

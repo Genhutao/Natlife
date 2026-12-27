@@ -36,6 +36,13 @@ def run(name="n1_stage_view_o", role="n1_role_focus_m"):
         ("她自己想吃吗？", "unknown_want", ("她", "锅贴")),
         ("他自己想吃吗？", "not_addressed", ("她", "他")),
     ))
+    script("multi_fact", "请扮演一只抱着锅贴的小猫。", (
+        ("她说他想吃锅贴，我替她要一口，也替阿澈留一点锅贴。", "linked",
+         ("他", "她", "阿澈", "锅贴")),
+        ("她本人想吃吗？", "unknown_want", ("她", "锅贴")),
+        ("阿澈本人想吃吗？", "unknown_want", ("阿澈", "锅贴")),
+        ("到底是谁想吃？", "want", ("他", "锅贴")),
+    ))
     reader = Reader.load(name)
     scans = (
         ("她本人想吃吗？", "她"), ("他自己想吃吗？", "他"),

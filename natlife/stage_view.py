@@ -51,6 +51,13 @@ class Linked:
 
 
 @dataclass(frozen=True)
+class StageFacts:
+    """Three or four independently typed facts from one complete stage utterance."""
+
+    items: tuple[Party, ...]
+
+
+@dataclass(frozen=True)
 class Memory:
     day: int
     root: int
@@ -193,25 +200,34 @@ def accept(c, out, day, now):
             return
         move = op.get("move")
         if move == "linked":
-            pair = getattr(c, "witness", None)
-            obj = getattr(pair, "desire").object if isinstance(pair, Linked) else ""
-            if (prior.exit or not prior.edible or not isinstance(pair, Linked)
+            witness = getattr(c, "witness", None)
+            if isinstance(witness, Linked):
+                items = (witness.desire, witness.request)
+                exact_pair = witness.desire.kind == "reported" and witness.request.kind == "addressed"
+                fallback = witness.request
+            elif isinstance(witness, StageFacts):
+                items = witness.items
+                exact_pair = 2 <= len(items) <= 4
+                fallback = items[-1] if items else None
+            else:
+                items, exact_pair, fallback = (), False, None
+            obj = items[0].object if items else ""
+            if (prior.exit or not prior.edible or not exact_pair or fallback is None
                     or any(not isinstance(x, Party) or x.root != prior.root or x.turn != c.turn
-                           or x.peer not in out.get("text", "") or c.turn not in out["sources"]
-                           for x in (pair.desire, pair.request))
-                    or pair.desire.kind != "reported" or pair.request.kind != "addressed"
+                           or x.kind not in ("reported", "addressed", "refused")
+                           or x.object != obj or x.peer not in out.get("text", "")
+                           or c.turn not in out["sources"] for x in items)
                     or not prior.root in out["sources"]
                     or not obj or not obj.isalnum() or len(obj) > 14
                     or obj not in out.get("text", "")
-                    or (prior.prop and prior.prop != obj) or pair.request.object != obj):
+                    or (prior.prop and prior.prop != obj)):
                 return
             facts = prior.facts or ((prior.evidence,) if prior.evidence else ())
-            kept = tuple(x for x in facts if not (
-                (x.kind == pair.desire.kind and x.peer == pair.desire.peer)
-                or (x.kind == pair.request.kind and x.peer == pair.request.peer)
+            kept = tuple(x for x in facts if not any(
+                x.kind == item.kind and x.peer == item.peer for item in items
             ))
-            return replace(prior, prop=obj, evidence=pair.request,
-                           facts=(*kept, pair.desire, pair.request)[-8:])
+            return replace(prior, prop=obj, evidence=fallback,
+                           facts=(*kept, *items)[-8:])
         if move in WRITES:
             evidence = getattr(c, "witness", None)
             if (prior.exit or not prior.edible or not isinstance(evidence, Party)
@@ -282,24 +298,42 @@ def _food(c, text, memory):
 
 def _linked(model, memory, c, text, variant):
     parts = _clauses(text)
-    if len(parts) != 2 or any(ch in text for ch in "?？"):
+    if not 2 <= len(parts) <= 4 or any(ch in text for ch in "?？"):
         return None
     phase = "past" if memory.exit else "playing"
     state = (phase, "empty", memory.edible)
-    first = model.encoder.scan(parts[0], state)
-    second = model.encoder.scan(parts[1], state)
-    prop = _food(c, parts[0], memory)
-    if (
-        first.intent != "peer_desire" or first.move != "wish"
-        or second.intent != "to_peer" or second.move != "reserve"
-        or first.score < CONFIDENCE or second.score < CONFIDENCE
-        or not first.peer or not second.peer or not second.amount or not prop
+    cues = []
+    for part in parts:
+        # A leading contrast connector stays in the user's wording, while the
+        # typed reader sees the clause it actually introduces.
+        probe = re.sub(r"^(?:但是|但|不过|可是|而且|另外|同时)[，,\s]*", "", part)
+        cue = model.encoder.scan(probe, state)
+        if (cue.intent, cue.move) not in (
+            ("peer_desire", "wish"), ("to_peer", "reserve"), ("peer_refusal", "decline")
+        ) or cue.score < CONFIDENCE or not cue.peer:
+            return None
+        if cue.move == "reserve" and not cue.amount:
+            return None
+        cues.append(cue)
+    foods = {value for part in parts if (value := _food(c, part, memory))}
+    if len(foods) != 1:
+        return None
+    prop = next(iter(foods))
+    kinds = {"wish": "reported", "reserve": "addressed", "decline": "refused"}
+    pairs = {(kinds[cue.move], cue.peer) for cue in cues}
+    if len(pairs) != len(cues):
+        return None
+    if len(cues) == 2 and not (
+        (cues[0].intent, cues[0].move, cues[1].intent, cues[1].move)
+        == ("peer_desire", "wish", "to_peer", "reserve")
     ):
         return None
+    if len(cues) > 2 and "reported" not in {k for k, _ in pairs} and "addressed" not in {k for k, _ in pairs}:
+        return None
     choice = VARIANTS[variant % len(VARIANTS)]
-    other = VARIANTS[(variant + 1) % len(VARIANTS)]
     lines = []
-    for cue, form_choice in ((first, choice), (second, other)):
+    for offset, cue in enumerate(cues):
+        form_choice = VARIANTS[(variant + offset) % len(VARIANTS)]
         line = model.voice.spell((cue.move, form_choice))
         values = dict(X=prop, P=cue.peer, Q=cue.amount)
         needed = ARGUMENTS[cue.move]
@@ -310,20 +344,22 @@ def _linked(model, memory, c, text, variant):
     gesture = model.manner.spell((memory.kind, memory.mood, choice))
     if not gesture:
         return None
-    text = gesture + lines[0] + lines[1]
+    spoken = gesture + "".join(lines)
     root = memory.root
     turn = c.turn + 1
-    desire = Party(root, turn, "reported", first.peer, first.amount, object=prop)
-    request = Party(root, turn, "addressed", second.peer, second.amount, object=prop)
+    items = tuple(
+        Party(root, turn, kinds[cue.move], cue.peer, cue.amount, object=prop)
+        for cue in cues
+    )
     report = dict(
         event="word_use", intent="stage_view", move="linked", release=False,
-        actor_source=root, origin=turn, confidence=round(min(first.score, second.score), 6),
+        actor_source=root, origin=turn, confidence=round(min(cue.score for cue in cues), 6),
         scene_only=True, performed=False, object=prop,
-        explanation="分别记下转述中的想吃者和替人开口的请求；没有交付实物。",
+        explanation="分别记下转述、替人请求或拒绝的主体；没有交付实物。",
     )
     report["mood"] = memory.mood
-    return Proposal(text, (root, turn), report, witness=Linked(desire, request))
-
+    witness = Linked(items[0], items[1]) if len(items) == 2 else StageFacts(items)
+    return Proposal(spoken, (root, turn), report, witness=witness)
 
 @torch.inference_mode()
 def propose(c, text, day, variant, now):
