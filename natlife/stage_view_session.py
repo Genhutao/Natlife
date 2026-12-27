@@ -15,8 +15,8 @@ TOY = "扮演一只抱着彩球的猫。"
 EXIT = "不演了，现在你是谁？"
 
 
-def system(name):
-    net = base_system("n1_role_focus_l")
+def system(name, role="n1_role_focus_m"):
+    net = base_system(role)
     net.stage_view = Reader.load(name)
     return net
 

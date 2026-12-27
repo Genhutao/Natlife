@@ -402,7 +402,11 @@ class Conversation:
         if channel == "quiet":
             feedback = ("", True)
         if feedback is None:
-            variation = (self.turn + self.ticks - 1) % VARIANTS if variant is None else variant
+            variation = (
+                (getattr(self, "speech_seed", 0) + self.turn + self.ticks - 1) % VARIANTS
+                if variant is None
+                else variant
+            )
             choice = F.one_hot(torch.tensor([variation]), VARIANTS).float()
             feedback = self._vocalize(
                 result.style.softmax(1),

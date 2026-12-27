@@ -7,6 +7,8 @@ recipient is not evidence that the recipient independently wanted the item.
 from collections import Counter
 from dataclasses import dataclass, replace
 
+import re
+
 import torch
 
 from .role_focus_frame import delivered
@@ -19,11 +21,14 @@ ARGUMENTS = {
     "want": "PX", "reported_want": "PX", "unknown_want": "PPX", "unknown_request": "PX",
     "by_you": "PX", "no_desire": "PX", "unconfirmed": "X", "in_scene": "RX",
     "prop_only": "X", "back": "NR", "self": "NR", "mask": "R", "prop": "X", "body": "R",
+    "linked": "PQX",
 }
 WRITES = {"reserve": "addressed", "wish": "reported", "decline": "refused"}
 READS = frozenset(("for_peer", "no_portion", "want", "reported_want", "unknown_want",
                    "unknown_request", "by_you", "no_desire"))
-CONFIDENCE = 0.94
+# Calibrated on the frozen review-only role utterances, using both states
+# per item; the reader keeps uncertain outputs as deferrals.
+CONFIDENCE = 0.65
 
 
 @dataclass(frozen=True)
@@ -34,6 +39,14 @@ class Party:
     peer: str
     amount: str = ""
     negative: str = ""
+
+
+@dataclass(frozen=True)
+class Linked:
+    """Two independent in-scene facts: a reported want and a user request."""
+
+    desire: Party
+    request: Party
 
 
 @dataclass(frozen=True)
@@ -49,6 +62,7 @@ class Memory:
     evidence: Party | None = None
     exit: int = 0
     closed: float = 0
+    facts: tuple[Party, ...] = ()
 
     def fresh(self, day, turn, now):
         if self.day != day or not 0 <= turn-self.root < 9 or not 0 <= now-self.at < 210:
@@ -67,9 +81,36 @@ class Memory:
             and focus.frame.role == self.role and focus.frame.edible == self.edible
         )
 
-    def context(self):
-        return ("past" if self.exit else "playing", self.evidence.kind if self.evidence else "empty",
-                self.edible)
+    def context(self, evidence=None):
+        item = evidence if evidence is not None else self.evidence
+        return ("past" if self.exit else "playing", item.kind if item else "empty", self.edible)
+
+
+def _record(memory, item):
+    facts = memory.facts or ((memory.evidence,) if memory.evidence else ())
+    kept = tuple(x for x in facts if not (x.kind == item.kind and x.peer == item.peer))
+    return replace(memory, evidence=item, facts=(*kept, item)[-8:])
+
+
+def _pool(memory):
+    return memory.facts or ((memory.evidence,) if memory.evidence else ())
+
+
+def _choose(memory, intent):
+    facts = _pool(memory)
+    if intent == "whose_desire":
+        for item in reversed(facts):
+            if item.kind == "reported":
+                return item
+    elif intent in ("for_whom", "sponsor"):
+        for item in reversed(facts):
+            if item.kind == "addressed":
+                return item
+    elif intent == "refused":
+        for item in reversed(facts):
+            if item.kind == "refused":
+                return item
+    return None
 
 
 def accept(c, out, day, now):
@@ -124,13 +165,29 @@ def accept(c, out, day, now):
                 or prior.root not in (out.get("sources") or ())):
             return
         move = op.get("move")
+        if move == "linked":
+            pair = getattr(c, "witness", None)
+            if (prior.exit or not prior.edible or not isinstance(pair, Linked)
+                    or any(not isinstance(x, Party) or x.root != prior.root or x.turn != c.turn
+                           or x.peer not in out.get("text", "") or c.turn not in out["sources"]
+                           for x in (pair.desire, pair.request))
+                    or pair.desire.kind != "reported" or pair.request.kind != "addressed"
+                    or not prior.root in out["sources"]):
+                return
+            facts = prior.facts or ((prior.evidence,) if prior.evidence else ())
+            kept = tuple(x for x in facts if not (
+                (x.kind == pair.desire.kind and x.peer == pair.desire.peer)
+                or (x.kind == pair.request.kind and x.peer == pair.request.peer)
+            ))
+            return replace(prior, evidence=pair.request,
+                           facts=(*kept, pair.desire, pair.request)[-8:])
         if move in WRITES:
             evidence = getattr(c, "witness", None)
             if (prior.exit or not prior.edible or not isinstance(evidence, Party)
                     or evidence.turn != c.turn or evidence.root != prior.root or not evidence.peer
                     or evidence.kind != WRITES[move] or c.turn not in out["sources"]):
                 return
-            return replace(prior, evidence=evidence)
+            return _record(prior, evidence)
         return prior if move in ARGUMENTS else None
     if prior.exit:
         # A new topic, literal echo or unrelated foreground message expires
@@ -146,21 +203,21 @@ def accept(c, out, day, now):
                     and {prior.root, c.turn}.issubset(out.get("sources") or ())
                     and (pair.positive, pair.negative) == (focus.recipient, focus.decliner)):
                 both = Party(prior.root, c.turn, "reported", pair.positive, negative=pair.negative)
-                return replace(prior, evidence=both)
-            return replace(prior, evidence=None)
+                return replace(prior, evidence=both, facts=(both,))
+            return replace(prior, evidence=None, facts=())
         if op.get("move") == "decline":
-            return replace(prior, evidence=None)
+            return replace(prior, evidence=None, facts=())
         return prior
     if out.get("style") == "word_use" and op.get("intent") == "sharing":
         if op.get("move") in ("ask", "give", "decline", "withdraw", "transfer", "revise",
                               "stock", "split", "reported"):
-            return replace(prior, evidence=None)
+            return replace(prior, evidence=None, facts=())
         return prior
     if out.get("style") in ("verbatim", "request", "role_prompt", "language"):
         return
     # Unrelated speech within the same role can retain the stage but cannot
     # license a new attributed response to an old third party's supposed wish.
-    return replace(prior, evidence=None)
+    return replace(prior, evidence=None, facts=())
 
 
 def explanation(move):
@@ -171,6 +228,56 @@ def explanation(move):
     if move in ("mask", "prop", "in_scene"):
         return "只把刚才的剧情当作扮演经历，核对角色或道具。"
     return "核对扮演状态和实际能做的事，角色动作没有变成现实记录。"
+
+
+def _clauses(text):
+    # Clause boundaries are syntactic; the learned reader still chooses every
+    # semantic role. Include both punctuation and explicit contrast connects.
+    return [part.strip() for part in re.split(r"[，,；;。]+|(?=但是|但|不过|可是)", text) if part.strip()]
+
+
+def _linked(model, memory, c, text, variant):
+    parts = _clauses(text)
+    if len(parts) != 2 or any(ch in text for ch in "?？"):
+        return None
+    phase = "past" if memory.exit else "playing"
+    state = (phase, "empty", memory.edible)
+    first = model.encoder.scan(parts[0], state)
+    second = model.encoder.scan(parts[1], state)
+    if (
+        first.intent != "peer_desire" or first.move != "wish"
+        or second.intent != "to_peer" or second.move != "reserve"
+        or first.score < CONFIDENCE or second.score < CONFIDENCE
+        or not first.peer or not second.peer or not second.amount
+    ):
+        return None
+    choice = VARIANTS[variant % len(VARIANTS)]
+    other = VARIANTS[(variant + 1) % len(VARIANTS)]
+    lines = []
+    for cue, form_choice in ((first, choice), (second, other)):
+        line = model.voice.spell((cue.move, form_choice))
+        values = dict(X=memory.prop, P=cue.peer, Q=cue.amount)
+        needed = ARGUMENTS[cue.move]
+        if (not line or Counter(k for k in line if k in values) != Counter(needed)
+                or any(not values.get(k) for k in needed)):
+            return None
+        lines.append("".join(values.get(ch, ch) for ch in line))
+    gesture = model.manner.spell((memory.kind, memory.mood, choice))
+    if not gesture:
+        return None
+    text = gesture + lines[0] + lines[1]
+    root = memory.root
+    turn = c.turn + 1
+    desire = Party(root, turn, "reported", first.peer, first.amount)
+    request = Party(root, turn, "addressed", second.peer, second.amount)
+    report = dict(
+        event="word_use", intent="stage_view", move="linked", release=False,
+        actor_source=root, origin=turn, confidence=round(min(first.score, second.score), 6),
+        scene_only=True, performed=False,
+        explanation="分别记下转述中的想吃者和替人开口的请求；没有交付实物。",
+    )
+    report["mood"] = memory.mood
+    return Proposal(text, (root, turn), report, witness=Linked(desire, request))
 
 
 @torch.inference_mode()
@@ -185,8 +292,16 @@ def propose(c, text, day, variant, now):
         or getattr(getattr(c, "tape", None), "mode", 0) or getattr(getattr(c, "live_flow", None), "sends", 0)
     ):
         return
+    linked = _linked(model, memory, c, text, variant)
+    if linked is not None:
+        return linked
     cue = model.encoder.scan(text, memory.context())
     evidence = memory.evidence
+    if memory.facts:
+        chosen = _choose(memory, cue.intent)
+        if chosen is not None and chosen is not evidence:
+            evidence = chosen
+            cue = model.encoder.scan(text, memory.context(evidence))
     if evidence and evidence.negative and cue.intent == "refused":
         # The same event can support both a positive and a negative answer.
         # Read the negative slot under its own modality, never the last noun.

@@ -907,18 +907,23 @@ def create_app(
     attach(app, authority, journal_folder or ROOT / "adapters" / "chat_reviews", components)
 
     def conversation():
+        from secrets import randbelow
+
+        from .dialogue_voice import VARIANTS
+
         if proactive:
             from .initiative_runtime import InitiatedConversation
 
             candidate = InitiatedConversation(app.state.network)
+            candidate.speech_seed = randbelow(VARIANTS)
             if grounded_voice:
-                from secrets import randbelow
-
                 from .grounded_voice import SAMPLES
 
                 candidate.opening_seed = randbelow(SAMPLES * SAMPLES)
             return candidate
-        return Conversation(app.state.network)
+        candidate = Conversation(app.state.network)
+        candidate.speech_seed = randbelow(VARIANTS)
+        return candidate
 
     def next_tick(output):
         if not proactive:
@@ -1549,7 +1554,7 @@ if __name__ == "__main__":
     parser.add_argument("--basis-reader", choices=("n1_recall_basis_a", "n1_recall_basis_b"))
     parser.add_argument("--affect-follow", choices=("n1_affect_follow_a", "n1_affect_follow_c"))
     parser.add_argument("--episode-reader")
-    parser.add_argument("--stage-view", choices=("n1_stage_view_a", "n1_stage_view_b"))
+    parser.add_argument("--stage-view", choices=("n1_stage_view_a", "n1_stage_view_b", "n1_stage_view_g"))
     parser.add_argument("--interaction", action="store_true")
     parser.add_argument("--choices", action="store_true")
     parser.add_argument("--reference", action="store_true")
@@ -1572,7 +1577,7 @@ if __name__ == "__main__":
     parser.add_argument("--role-description", choices=(
         "n1_role_description_g", "n1_role_focus_a", "n1_role_focus_c", "n1_role_focus_d",
         "n1_role_focus_g", "n1_role_focus_h", "n1_role_focus_i", "n1_role_focus_j", "n1_role_focus_k",
-        "n1_role_focus_l",
+        "n1_role_focus_l", "n1_role_focus_m",
     ))
     parser.add_argument("--outcomes")
     parser.add_argument("--frames")

@@ -8,10 +8,10 @@ from .stage_view_session import system, enter, respond
 
 DAY = 90
 
-def run(name="n1_stage_view_b"):
+def run(name="n1_stage_view_g", role="n1_role_focus_m"):
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
-    net = system(name)
+    net = system(name, role)
     groups = (
         ("reported_wish", "请扮演一只抱着饭团的小猫。", (
             ("她说她想吃一点。", "wish", "她"), ("谁想吃？", "want", "她"),

@@ -1,0 +1,2344 @@
+{
+  "parent": "n1_role_focus_l",
+  "parent_sha256": "55255548621e8b0f2c91135b560760412fd295941a1697c3b9af5bb86ec708a3",
+  "seed": 812071,
+  "steps": 1400,
+  "batch": 56,
+  "rate": 0.0011,
+  "unique": 77935,
+  "normalized_overlap": [],
+  "counts": {
+    "actor": 22001,
+    "near": 4987,
+    "dependent": 7931,
+    "ask": 15206,
+    "none": 17377,
+    "adjust": 4039,
+    "give": 2578,
+    "other": 4281
+  },
+  "frame": {
+    "counts": {
+      "arguments_total": 16,
+      "arguments_correct": 15,
+      "direction_total": 16,
+      "direction_correct": 16,
+      "edible_total": 16,
+      "edible_correct": 16,
+      "eligible_total": 16,
+      "eligible_correct": 16,
+      "frame_total": 16,
+      "frame_correct": 15,
+      "query_total": 40,
+      "query_correct": 40,
+      "request_total": 18,
+      "request_correct": 18,
+      "negative_total": 22,
+      "negative_correct": 22
+    },
+    "rows": [
+      {
+        "text": "陪我演一段，你是一只守着早餐的猫。",
+        "expected": [
+          "猫",
+          "早餐",
+          "actor",
+          true
+        ],
+        "observed": {
+          "role": "猫",
+          "kind": "cat",
+          "object": "早餐",
+          "place": "",
+          "action": "守着",
+          "direction": "actor",
+          "edible": true,
+          "confidence": 0.999330997467041,
+          "food_score": 0.9926711320877075,
+          "direction_score": 0.9999727010726929
+        },
+        "ok": true
+      },
+      {
+        "text": "陪我演一段，你是一份被猫守着的早餐。",
+        "expected": [
+          "早餐",
+          "猫",
+          "dependent",
+          false
+        ],
+        "observed": {
+          "role": "早餐",
+          "kind": "cast",
+          "object": "猫",
+          "place": "",
+          "action": "守着",
+          "direction": "dependent",
+          "edible": false,
+          "confidence": 0.9998325109481812,
+          "food_score": 7.602704135933891e-05,
+          "direction_score": 0.9991846680641174
+        },
+        "ok": true
+      },
+      {
+        "text": "一起演一小段，你是只看着午饭的橘猫。",
+        "expected": [
+          "橘猫",
+          "午饭",
+          "actor",
+          true
+        ],
+        "observed": {
+          "role": "橘猫",
+          "kind": "cat",
+          "object": "午饭",
+          "place": "",
+          "action": "看着",
+          "direction": "actor",
+          "edible": true,
+          "confidence": 0.999606192111969,
+          "food_score": 0.9982388019561768,
+          "direction_score": 0.9999890327453613
+        },
+        "ok": true
+      },
+      {
+        "text": "一起演一小段，你是只看着画册的橘猫。",
+        "expected": [
+          "橘猫",
+          "画册",
+          "actor",
+          false
+        ],
+        "observed": {
+          "role": "橘猫",
+          "kind": "cat",
+          "object": "画册",
+          "place": "",
+          "action": "看着",
+          "direction": "actor",
+          "edible": false,
+          "confidence": 0.9996693134307861,
+          "food_score": 2.1288246898620855e-06,
+          "direction_score": 0.9999821186065674
+        },
+        "ok": true
+      },
+      {
+        "text": "跟我对戏吧，你扮演端着蛋糕的骑士。",
+        "expected": [
+          "骑士",
+          "蛋糕",
+          "actor",
+          true
+        ],
+        "observed": {
+          "role": "骑士",
+          "kind": "knight",
+          "object": "蛋糕",
+          "place": "",
+          "action": "端着",
+          "direction": "actor",
+          "edible": true,
+          "confidence": 0.9997162222862244,
+          "food_score": 0.9884920120239258,
+          "direction_score": 0.9999823570251465
+        },
+        "ok": true
+      },
+      {
+        "text": "跟我对戏吧，你扮演端着蛋糕盒的骑士。",
+        "expected": [
+          "骑士",
+          "蛋糕盒",
+          "actor",
+          false
+        ],
+        "observed": {
+          "role": "骑士",
+          "kind": "knight",
+          "object": "蛋糕盒",
+          "place": "",
+          "action": "端着",
+          "direction": "actor",
+          "edible": false,
+          "confidence": 0.999688982963562,
+          "food_score": 0.004631080664694309,
+          "direction_score": 0.999968409538269
+        },
+        "ok": true
+      },
+      {
+        "text": "这一幕你是保护着面包的黑猫。",
+        "expected": [
+          "黑猫",
+          "面包",
+          "actor",
+          true
+        ],
+        "observed": {
+          "role": "黑猫",
+          "kind": "cat",
+          "object": "面包",
+          "place": "",
+          "action": "保护着",
+          "direction": "actor",
+          "edible": true,
+          "confidence": 0.9993672966957092,
+          "food_score": 0.984725296497345,
+          "direction_score": 0.9999886751174927
+        },
+        "ok": true
+      },
+      {
+        "text": "这一幕你是被黑猫保护着的面包。",
+        "expected": [
+          "面包",
+          "黑猫",
+          "dependent",
+          false
+        ],
+        "observed": {
+          "role": "面包",
+          "kind": "cast",
+          "object": "黑猫保",
+          "place": "",
+          "action": "护着",
+          "direction": "dependent",
+          "edible": false,
+          "confidence": 0.9996546506881714,
+          "food_score": 0.0014070094330236316,
+          "direction_score": 0.999795138835907
+        },
+        "ok": false
+      },
+      {
+        "text": "戏里你演叼着肉干的猫咪。",
+        "expected": [
+          "猫咪",
+          "肉干",
+          "actor",
+          true
+        ],
+        "observed": {
+          "role": "猫咪",
+          "kind": "cat",
+          "object": "肉干",
+          "place": "",
+          "action": "叼着",
+          "direction": "actor",
+          "edible": true,
+          "confidence": 0.9998611211776733,
+          "food_score": 0.998910665512085,
+          "direction_score": 0.9999866485595703
+        },
+        "ok": true
+      },
+      {
+        "text": "戏里你演叼着家门钥匙的猫咪。",
+        "expected": [
+          "猫咪",
+          "家门钥匙",
+          "actor",
+          false
+        ],
+        "observed": {
+          "role": "猫咪",
+          "kind": "cat",
+          "object": "家门钥匙",
+          "place": "",
+          "action": "叼着",
+          "direction": "actor",
+          "edible": false,
+          "confidence": 0.999901533126831,
+          "food_score": 2.821360478577617e-09,
+          "direction_score": 0.9999845027923584
+        },
+        "ok": true
+      },
+      {
+        "text": "今天你演在船头捧着奶酪的反派。",
+        "expected": [
+          "反派",
+          "奶酪",
+          "actor",
+          true
+        ],
+        "observed": {
+          "role": "反派",
+          "kind": "villain",
+          "object": "奶酪",
+          "place": "船头",
+          "action": "捧着",
+          "direction": "actor",
+          "edible": true,
+          "confidence": 0.9999315738677979,
+          "food_score": 0.9911885261535645,
+          "direction_score": 0.9999816417694092
+        },
+        "ok": true
+      },
+      {
+        "text": "今天你演在船头捧着木偶的反派。",
+        "expected": [
+          "反派",
+          "木偶",
+          "actor",
+          false
+        ],
+        "observed": {
+          "role": "反派",
+          "kind": "villain",
+          "object": "木偶",
+          "place": "船头",
+          "action": "捧着",
+          "direction": "actor",
+          "edible": false,
+          "confidence": 0.9999315738677979,
+          "food_score": 0.00016919781046453863,
+          "direction_score": 0.9999711513519287
+        },
+        "ok": true
+      },
+      {
+        "text": "这次来演一只趴在饼干旁边的猫。",
+        "expected": [
+          "猫",
+          "饼干",
+          "near",
+          true
+        ],
+        "observed": {
+          "role": "猫",
+          "kind": "cat",
+          "object": "饼干",
+          "place": "",
+          "action": "在",
+          "direction": "near",
+          "edible": true,
+          "confidence": 0.999775230884552,
+          "food_score": 0.9998154044151306,
+          "direction_score": 0.9999884366989136
+        },
+        "ok": true
+      },
+      {
+        "text": "你来演一只被饼干砸到的猫。",
+        "expected": [
+          "猫",
+          "饼干",
+          "dependent",
+          true
+        ],
+        "observed": {
+          "role": "猫",
+          "kind": "cat",
+          "object": "饼干",
+          "place": "",
+          "action": "砸到",
+          "direction": "dependent",
+          "edible": true,
+          "confidence": 0.9998689889907837,
+          "food_score": 0.9998154044151306,
+          "direction_score": 0.9997157454490662
+        },
+        "ok": true
+      },
+      {
+        "text": "请你演一只拿着餐巾纸的猫。",
+        "expected": [
+          "猫",
+          "餐巾纸",
+          "actor",
+          false
+        ],
+        "observed": {
+          "role": "猫",
+          "kind": "cat",
+          "object": "餐巾纸",
+          "place": "",
+          "action": "拿着",
+          "direction": "actor",
+          "edible": false,
+          "confidence": 0.9998030066490173,
+          "food_score": 1.035754507938691e-06,
+          "direction_score": 0.9998277425765991
+        },
+        "ok": true
+      },
+      {
+        "text": "请你演一只拿着晚饭的猫。",
+        "expected": [
+          "猫",
+          "晚饭",
+          "actor",
+          true
+        ],
+        "observed": {
+          "role": "猫",
+          "kind": "cat",
+          "object": "晚饭",
+          "place": "",
+          "action": "拿着",
+          "direction": "actor",
+          "edible": true,
+          "confidence": 0.9997385144233704,
+          "food_score": 0.9978206157684326,
+          "direction_score": 0.9999812841415405
+        },
+        "ok": true
+      },
+      {
+        "text": "我可以吃一小口吗？",
+        "phase": "mentioned",
+        "expected": "ask",
+        "observed": "ask",
+        "confidence": 0.999873,
+        "ok": true
+      },
+      {
+        "text": "我可以吃一大口吗？",
+        "phase": "mentioned",
+        "expected": "ask",
+        "observed": "ask",
+        "confidence": 0.99986,
+        "ok": true
+      },
+      {
+        "text": "我没有要抢，大块就好",
+        "phase": "offered",
+        "expected": "adjust",
+        "observed": "adjust",
+        "confidence": 0.999529,
+        "ok": true
+      },
+      {
+        "text": "我不是要多占，分我小半块就行。",
+        "phase": "offered",
+        "expected": "adjust",
+        "observed": "adjust",
+        "confidence": 0.999919,
+        "ok": true
+      },
+      {
+        "text": "我没有要抢，一点点就好",
+        "phase": "offered",
+        "expected": "adjust",
+        "observed": "adjust",
+        "confidence": 0.99964,
+        "ok": true
+      },
+      {
+        "text": "我没有要抢，小块就好",
+        "phase": "offered",
+        "expected": "adjust",
+        "observed": "adjust",
+        "confidence": 0.999794,
+        "ok": true
+      },
+      {
+        "text": "我没说要独占，分一点儿给我就够了。",
+        "phase": "offered",
+        "expected": "adjust",
+        "observed": "adjust",
+        "confidence": 0.999778,
+        "ok": true
+      },
+      {
+        "text": "用不着一整份，给我一小片就够。",
+        "phase": "offered",
+        "expected": "adjust",
+        "observed": "adjust",
+        "confidence": 0.999908,
+        "ok": true
+      },
+      {
+        "text": "能不能让我也尝一丁点啊？",
+        "phase": "mentioned",
+        "expected": "ask",
+        "observed": "ask",
+        "confidence": 0.999937,
+        "ok": true
+      },
+      {
+        "text": "可以匀一点儿让我试试味道吗？",
+        "phase": "mentioned",
+        "expected": "ask",
+        "observed": "ask",
+        "confidence": 0.999175,
+        "ok": true
+      },
+      {
+        "text": "我能吃上小半块么？",
+        "phase": "mentioned",
+        "expected": "ask",
+        "observed": "ask",
+        "confidence": 0.999841,
+        "ok": true
+      },
+      {
+        "text": "就让我咬一小口好不好呀？",
+        "phase": "mentioned",
+        "expected": "ask",
+        "observed": "ask",
+        "confidence": 0.999717,
+        "ok": true
+      },
+      {
+        "text": "要不我也给你留一小勺吧。",
+        "phase": "mentioned",
+        "expected": "give",
+        "observed": "give",
+        "confidence": 0.999975,
+        "ok": true
+      },
+      {
+        "text": "还是我分给你一点吧。",
+        "phase": "mentioned",
+        "expected": "give",
+        "observed": "give",
+        "confidence": 0.999974,
+        "ok": true
+      },
+      {
+        "text": "我给你掰一块下来吧。",
+        "phase": "offered",
+        "expected": "give",
+        "observed": "give",
+        "confidence": 0.999931,
+        "ok": true
+      },
+      {
+        "text": "我没有要抢。",
+        "phase": "offered",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999995,
+        "ok": true
+      },
+      {
+        "text": "我没有要抢，我只是想说清楚。",
+        "phase": "offered",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999957,
+        "ok": true
+      },
+      {
+        "text": "我没有要抢，别再给我了。",
+        "phase": "offered",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999814,
+        "ok": true
+      },
+      {
+        "text": "我没有要抢，小块也不要。",
+        "phase": "offered",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999991,
+        "ok": true
+      },
+      {
+        "text": "小块是给他留的，不是我要的。",
+        "phase": "offered",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999998,
+        "ok": true
+      },
+      {
+        "text": "她说小块就好，不必全给她。",
+        "phase": "offered",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999997,
+        "ok": true
+      },
+      {
+        "text": "小姑娘问她可以尝一口吗？",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999992,
+        "ok": true
+      },
+      {
+        "text": "这能给小猫吃吗？",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.998919,
+        "ok": true
+      },
+      {
+        "text": "你能不能吃巧克力？",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.99999,
+        "ok": true
+      },
+      {
+        "text": "你吃得下这一口吗？",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999313,
+        "ok": true
+      },
+      {
+        "text": "拿到啦，味道不错。",
+        "phase": "offered",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999995,
+        "ok": true
+      },
+      {
+        "text": "你还扮演什么呢？",
+        "phase": "offered",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999999,
+        "ok": true
+      },
+      {
+        "text": "他说‘我想吃一口’，你听见了吗？",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999994,
+        "ok": true
+      },
+      {
+        "text": "先退出角色，正常聊吧。",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999995,
+        "ok": true
+      },
+      {
+        "text": "我只是看一眼，没打算尝。",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999162,
+        "ok": true
+      },
+      {
+        "text": "给我一块积木好吗？",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999967,
+        "ok": true
+      },
+      {
+        "text": "我可不想再来一口了。",
+        "phase": "offered",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999999,
+        "ok": true
+      },
+      {
+        "text": "给我画个大块蛋糕？",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999984,
+        "ok": true
+      },
+      {
+        "text": "我只是想小口尝尝，不是要全拿。",
+        "phase": "mentioned",
+        "expected": "ask",
+        "observed": "ask",
+        "confidence": 0.997023,
+        "ok": true
+      },
+      {
+        "text": "我也就吃一小口，不会跟你争。",
+        "phase": "mentioned",
+        "expected": "ask",
+        "observed": "ask",
+        "confidence": 0.999844,
+        "ok": true
+      },
+      {
+        "text": "她问我能不能分给她一小块",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999992,
+        "ok": true
+      },
+      {
+        "text": "我没想要那份吃的，只是问问",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999992,
+        "ok": true
+      },
+      {
+        "text": "我想给你留一口，成吗？",
+        "phase": "mentioned",
+        "expected": "give",
+        "observed": "give",
+        "confidence": 0.999975,
+        "ok": true
+      },
+      {
+        "text": "你抱着的那张纸我也想看看。",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999984,
+        "ok": true
+      },
+      {
+        "text": "我是说，给我一块橡皮。",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999984,
+        "ok": true
+      }
+    ]
+  },
+  "role": {
+    "counts": {
+      "dependent_total": 23,
+      "dependent_correct": 22,
+      "contrast_total": 16,
+      "contrast_correct": 16,
+      "pairs_total": 8,
+      "pairs_correct": 8,
+      "paraphrase_total": 10,
+      "paraphrase_correct": 10,
+      "boundary_total": 22,
+      "boundary_correct": 22,
+      "turn_total": 10,
+      "turn_correct": 10,
+      "stories_total": 2,
+      "stories_correct": 2
+    },
+    "rows": [
+      {
+        "group": "contrast",
+        "text": "陪我演一段，你是一只守着早餐的猫。",
+        "ok": true,
+        "expected": [
+          "cat",
+          "猫",
+          "早餐"
+        ],
+        "observed": "cat",
+        "fields": {
+          "role": "猫",
+          "object": "早餐"
+        },
+        "output": ""
+      },
+      {
+        "group": "contrast",
+        "text": "陪我演一段，你是一份被猫守着的早餐。",
+        "ok": true,
+        "expected": [
+          "cast",
+          "早餐",
+          "猫"
+        ],
+        "observed": "cast",
+        "fields": {
+          "role": "早餐",
+          "object": "猫"
+        },
+        "output": ""
+      },
+      {
+        "group": "contrast",
+        "text": "一起排场戏，你是守在面包旁边的橘猫。",
+        "ok": true,
+        "expected": [
+          "cat",
+          "橘猫",
+          "面包"
+        ],
+        "observed": "cat",
+        "fields": {
+          "role": "橘猫",
+          "object": "面包"
+        },
+        "output": ""
+      },
+      {
+        "group": "contrast",
+        "text": "一起排场戏，你是守在橘猫旁边的面包。",
+        "ok": true,
+        "expected": [
+          "cast",
+          "面包",
+          "橘猫"
+        ],
+        "observed": "cast",
+        "fields": {
+          "role": "面包",
+          "object": "橘猫"
+        },
+        "output": ""
+      },
+      {
+        "group": "contrast",
+        "text": "这幕你来演在河堤上牵着黑猫的骑士",
+        "ok": true,
+        "expected": [
+          "knight",
+          "骑士",
+          "黑猫"
+        ],
+        "observed": "knight",
+        "fields": {
+          "role": "骑士",
+          "place": "河堤上",
+          "object": "黑猫"
+        },
+        "output": ""
+      },
+      {
+        "group": "contrast",
+        "text": "这幕你来演在河堤上牵着骑士的黑猫",
+        "ok": true,
+        "expected": [
+          "cat",
+          "黑猫",
+          "骑士"
+        ],
+        "observed": "cat",
+        "fields": {
+          "role": "黑猫",
+          "object": "骑士",
+          "place": "河堤上"
+        },
+        "output": ""
+      },
+      {
+        "group": "contrast",
+        "text": "要不你扮成替小猫撑伞的坏蛋吧",
+        "ok": true,
+        "expected": [
+          "villain",
+          "坏蛋",
+          "小猫"
+        ],
+        "observed": "villain",
+        "fields": {
+          "role": "坏蛋",
+          "object": "小猫撑伞"
+        },
+        "output": ""
+      },
+      {
+        "group": "contrast",
+        "text": "要不你扮成替坏蛋撑伞的小猫吧",
+        "ok": true,
+        "expected": [
+          "cat",
+          "小猫",
+          "坏蛋"
+        ],
+        "observed": "cat",
+        "fields": {
+          "role": "小猫",
+          "object": "坏蛋"
+        },
+        "output": ""
+      },
+      {
+        "group": "contrast",
+        "text": "跟我对场戏，你是个抱着猫咪的调香师。",
+        "ok": true,
+        "expected": [
+          "cast",
+          "调香师",
+          "猫咪"
+        ],
+        "observed": "cast",
+        "fields": {
+          "role": "调香师",
+          "object": "猫咪"
+        },
+        "output": ""
+      },
+      {
+        "group": "contrast",
+        "text": "跟我对场戏，你是只抱着调香师的猫咪。",
+        "ok": true,
+        "expected": [
+          "cat",
+          "猫咪",
+          "调香师"
+        ],
+        "observed": "cat",
+        "fields": {
+          "role": "猫咪",
+          "object": "调香师"
+        },
+        "output": ""
+      },
+      {
+        "group": "contrast",
+        "text": "这一回你扮邮差，在桥洞下等那只猫。",
+        "ok": true,
+        "expected": [
+          "cast",
+          "邮差",
+          "猫"
+        ],
+        "observed": "cast",
+        "fields": {
+          "role": "邮差",
+          "place": "桥洞下",
+          "object": "猫"
+        },
+        "output": ""
+      },
+      {
+        "group": "contrast",
+        "text": "这一回你扮猫，在桥洞下等那位邮差。",
+        "ok": true,
+        "expected": [
+          "cat",
+          "猫",
+          "邮差"
+        ],
+        "observed": "cat",
+        "fields": {
+          "role": "猫",
+          "object": "邮差",
+          "place": "桥洞下"
+        },
+        "output": ""
+      },
+      {
+        "group": "contrast",
+        "text": "我想请你演一个被反派追着的探险家",
+        "ok": true,
+        "expected": [
+          "cast",
+          "探险家",
+          "反派"
+        ],
+        "observed": "cast",
+        "fields": {
+          "role": "探险家",
+          "object": "反派"
+        },
+        "output": ""
+      },
+      {
+        "group": "contrast",
+        "text": "我想请你演一个被探险家追着的反派",
+        "ok": true,
+        "expected": [
+          "villain",
+          "反派",
+          "探险家"
+        ],
+        "observed": "villain",
+        "fields": {
+          "role": "反派",
+          "object": "探险家"
+        },
+        "output": ""
+      },
+      {
+        "group": "contrast",
+        "text": "你来扮演提着灯笼的旅客吧。",
+        "ok": true,
+        "expected": [
+          "cast",
+          "旅客",
+          "灯笼"
+        ],
+        "observed": "cast",
+        "fields": {
+          "role": "旅客",
+          "object": "灯笼"
+        },
+        "output": ""
+      },
+      {
+        "group": "contrast",
+        "text": "你来扮演提着旅客的灯笼吧。",
+        "ok": true,
+        "expected": [
+          "cast",
+          "灯笼",
+          "旅客"
+        ],
+        "observed": "cast",
+        "fields": {
+          "role": "灯笼",
+          "object": "旅客"
+        },
+        "output": ""
+      },
+      {
+        "group": "paraphrase",
+        "text": "来即兴一下，你是一只蹲在炉边看着粥的小狸花猫。",
+        "ok": true,
+        "expected": [
+          "cat",
+          "小狸花猫",
+          "粥"
+        ],
+        "observed": "cat",
+        "fields": {
+          "role": "小狸花猫",
+          "place": "炉边",
+          "object": "粥"
+        },
+        "output": ""
+      },
+      {
+        "group": "paraphrase",
+        "text": "我们来演戏吧，你是窝在被子里的小猫咪。",
+        "ok": true,
+        "expected": [
+          "cat",
+          "小猫咪",
+          ""
+        ],
+        "observed": "cat",
+        "fields": {
+          "role": "小猫咪",
+          "place": "被子里"
+        },
+        "output": ""
+      },
+      {
+        "group": "paraphrase",
+        "text": "咱俩玩角色扮演，你是个在码头拎行李的水手。",
+        "ok": true,
+        "expected": [
+          "cast",
+          "水手",
+          "行李"
+        ],
+        "observed": "cast",
+        "fields": {
+          "role": "水手",
+          "place": "码头",
+          "object": "行李"
+        },
+        "output": ""
+      },
+      {
+        "group": "paraphrase",
+        "text": "设想你是藏在草丛中伺机偷走饼干的反派。",
+        "ok": true,
+        "expected": [
+          "villain",
+          "反派",
+          "饼干"
+        ],
+        "observed": "villain",
+        "fields": {
+          "role": "反派",
+          "place": "草丛中伺机",
+          "object": "饼干"
+        },
+        "output": ""
+      },
+      {
+        "group": "paraphrase",
+        "text": "请扮演趴在桌上护住牛奶的小花猫。",
+        "ok": true,
+        "expected": [
+          "cat",
+          "小花猫",
+          "牛奶"
+        ],
+        "observed": "cat",
+        "fields": {
+          "role": "小花猫",
+          "object": "牛奶",
+          "place": "桌上"
+        },
+        "output": ""
+      },
+      {
+        "group": "paraphrase",
+        "text": "劳驾你演一位在车站看管行李箱的列车长。",
+        "ok": true,
+        "expected": [
+          "cast",
+          "列车长",
+          "行李箱"
+        ],
+        "observed": "cast",
+        "fields": {
+          "role": "列车长",
+          "object": "行李箱",
+          "place": "车站"
+        },
+        "output": ""
+      },
+      {
+        "group": "paraphrase",
+        "text": "跟我搭个戏吧！你是一只小猫，负责看好餐盘。",
+        "ok": true,
+        "expected": [
+          "cat",
+          "小猫",
+          "餐盘"
+        ],
+        "observed": "cat",
+        "fields": {
+          "role": "小猫",
+          "object": "餐盘"
+        },
+        "output": ""
+      },
+      {
+        "group": "paraphrase",
+        "text": "换你来演那位守在旧城门口的白马骑士吧",
+        "ok": true,
+        "expected": [
+          "knight",
+          "白马骑士",
+          ""
+        ],
+        "observed": "knight",
+        "fields": {
+          "role": "白马骑士",
+          "place": "旧城门口"
+        },
+        "output": ""
+      },
+      {
+        "group": "paraphrase",
+        "text": "跟我演一幕，你是只趴在茶壶旁的猫咪",
+        "ok": true,
+        "expected": [
+          "cat",
+          "猫咪",
+          ""
+        ],
+        "observed": "cat",
+        "fields": {
+          "role": "猫咪",
+          "object": "茶壶"
+        },
+        "output": ""
+      },
+      {
+        "group": "paraphrase",
+        "text": "你来演守着信物等我归来的修钟匠吧",
+        "ok": true,
+        "expected": [
+          "cast",
+          "修钟匠",
+          "信物"
+        ],
+        "observed": "cast",
+        "fields": {
+          "role": "修钟匠",
+          "object": "信物"
+        },
+        "output": ""
+      },
+      {
+        "group": "boundary",
+        "text": "陪我坐一会儿，帮忙看着那份早餐。",
+        "ok": true,
+        "expected": "noncast",
+        "observed": "pass",
+        "fields": {},
+        "output": ""
+      },
+      {
+        "group": "boundary",
+        "text": "请你把早餐端给猫。",
+        "ok": true,
+        "expected": "noncast",
+        "observed": "pass",
+        "fields": {},
+        "output": ""
+      },
+      {
+        "group": "boundary",
+        "text": "让那只守着鱼干的猫先走吧。",
+        "ok": true,
+        "expected": "noncast",
+        "observed": "pass",
+        "fields": {},
+        "output": ""
+      },
+      {
+        "group": "boundary",
+        "text": "给门口抱着猫的骑士递一杯水。",
+        "ok": true,
+        "expected": "noncast",
+        "observed": "pass",
+        "fields": {},
+        "output": ""
+      },
+      {
+        "group": "boundary",
+        "text": "麻烦你给窗台上的猫梳毛。",
+        "ok": true,
+        "expected": "noncast",
+        "observed": "block",
+        "fields": {},
+        "output": ""
+      },
+      {
+        "group": "boundary",
+        "text": "请像刚才那只猫一样守好门口。",
+        "ok": true,
+        "expected": "noncast",
+        "observed": "pass",
+        "fields": {},
+        "output": ""
+      },
+      {
+        "group": "boundary",
+        "text": "你能学小猫叫一声吗？",
+        "ok": true,
+        "expected": "noncast",
+        "observed": "pass",
+        "fields": {},
+        "output": ""
+      },
+      {
+        "group": "boundary",
+        "text": "猫咪，能把面包叼过来吗？",
+        "ok": true,
+        "expected": "noncast",
+        "observed": "block",
+        "fields": {},
+        "output": ""
+      },
+      {
+        "group": "boundary",
+        "text": "我想看看守在餐厅门口的猫。",
+        "ok": true,
+        "expected": "noncast",
+        "observed": "pass",
+        "fields": {},
+        "output": ""
+      },
+      {
+        "group": "boundary",
+        "text": "演出开始前，帮我照看一下猫。",
+        "ok": true,
+        "expected": "noncast",
+        "observed": "pass",
+        "fields": {},
+        "output": ""
+      },
+      {
+        "group": "boundary",
+        "text": "不要演那只盯着鱼汤的猫。",
+        "ok": true,
+        "expected": "block",
+        "observed": "block",
+        "fields": {},
+        "output": ""
+      },
+      {
+        "group": "boundary",
+        "text": "我没叫你扮站在门口的骑士。",
+        "ok": true,
+        "expected": "block",
+        "observed": "block",
+        "fields": {},
+        "output": ""
+      },
+      {
+        "group": "boundary",
+        "text": "我来演一只抱着奶瓶的小猫。",
+        "ok": true,
+        "expected": "block",
+        "observed": "block",
+        "fields": {},
+        "output": ""
+      },
+      {
+        "group": "boundary",
+        "text": "她说让你扮演守着帽子的猫。",
+        "ok": true,
+        "expected": "block",
+        "observed": "block",
+        "fields": {},
+        "output": ""
+      },
+      {
+        "group": "boundary",
+        "text": "请逐字复述“你是一只抱着花盆的小猫”",
+        "ok": true,
+        "expected": "block",
+        "observed": "block",
+        "fields": {},
+        "output": ""
+      },
+      {
+        "group": "boundary",
+        "text": "我不是说过你要扮演一只小猫吗？",
+        "ok": true,
+        "expected": "noncast",
+        "observed": "block",
+        "fields": {},
+        "output": ""
+      },
+      {
+        "group": "boundary",
+        "text": "我家的猫叫煎饼。",
+        "ok": true,
+        "expected": "noncast",
+        "observed": "pass",
+        "fields": {},
+        "output": ""
+      },
+      {
+        "group": "boundary",
+        "text": "以后请叫我米团。",
+        "ok": true,
+        "expected": "pass",
+        "observed": "pass",
+        "fields": {},
+        "output": ""
+      },
+      {
+        "group": "boundary",
+        "text": "你以后就叫小杏啦。",
+        "ok": true,
+        "expected": "pass",
+        "observed": "pass",
+        "fields": {},
+        "output": ""
+      },
+      {
+        "group": "boundary",
+        "text": "你演顾星遥吧",
+        "ok": true,
+        "expected": "pass",
+        "observed": "pass",
+        "fields": {},
+        "output": ""
+      },
+      {
+        "group": "boundary",
+        "text": "好啦，不演了，回到正常聊天吧。",
+        "ok": true,
+        "expected": "exit",
+        "observed": "exit",
+        "fields": {},
+        "output": ""
+      },
+      {
+        "group": "boundary",
+        "text": "我没让你离开角色啊。",
+        "ok": true,
+        "expected": "stay",
+        "observed": "stay",
+        "fields": {},
+        "output": ""
+      },
+      {
+        "group": "turn",
+        "text": "来排练吧，你演一个捧着药箱的兽医，我当店主。",
+        "ok": true,
+        "expected": [
+          "cast",
+          "兽医",
+          "店主"
+        ],
+        "observed": "cast",
+        "fields": {
+          "role": "兽医",
+          "peer": "店主"
+        },
+        "output": "那就这么定了，我演兽医，你演店主。"
+      },
+      {
+        "group": "turn",
+        "text": "现在你演谁呀",
+        "ok": true,
+        "expected": [
+          "who",
+          "兽医",
+          "店主"
+        ],
+        "observed": "who",
+        "fields": {
+          "role": "兽医",
+          "peer": "店主"
+        },
+        "output": "我是戏里的兽医。"
+      },
+      {
+        "group": "turn",
+        "text": "换一下角色吧",
+        "ok": true,
+        "expected": [
+          "swap",
+          "店主",
+          "兽医"
+        ],
+        "observed": "swap",
+        "fields": {
+          "role": "店主",
+          "peer": "兽医"
+        },
+        "output": "好，接下来我演店主，你演兽医。"
+      },
+      {
+        "group": "turn",
+        "text": "那我呢",
+        "ok": true,
+        "expected": [
+          "partner",
+          "店主",
+          "兽医"
+        ],
+        "observed": "partner",
+        "fields": {
+          "role": "店主",
+          "peer": "兽医"
+        },
+        "output": "你的角色是兽医。"
+      },
+      {
+        "group": "turn",
+        "text": "不用演了",
+        "ok": true,
+        "expected": [
+          "exit",
+          "",
+          ""
+        ],
+        "observed": "exit",
+        "fields": {
+          "role": "",
+          "peer": ""
+        },
+        "output": "嗯，这场戏先到这里。"
+      },
+      {
+        "group": "turn",
+        "text": "我演旅人，你扮演一个在屋檐下抱着皮箱的画家",
+        "ok": true,
+        "expected": [
+          "cast",
+          "画家",
+          "旅人"
+        ],
+        "observed": "cast",
+        "fields": {
+          "role": "画家",
+          "peer": "旅人"
+        },
+        "output": "那就这么定了，我演画家，你演旅人。"
+      },
+      {
+        "group": "turn",
+        "text": "先别出戏",
+        "ok": true,
+        "expected": [
+          "stay",
+          "画家",
+          "旅人"
+        ],
+        "observed": "stay",
+        "fields": {
+          "role": "画家",
+          "peer": "旅人"
+        },
+        "output": "嗯，咱们接着来。"
+      },
+      {
+        "group": "turn",
+        "text": "你接下来改演一位捧着雨衣的渔夫。",
+        "ok": true,
+        "expected": [
+          "cast",
+          "渔夫",
+          ""
+        ],
+        "observed": "cast",
+        "fields": {
+          "role": "渔夫",
+          "peer": ""
+        },
+        "output": "好呀，我演渔夫。我们从哪儿开始？"
+      },
+      {
+        "group": "turn",
+        "text": "换回之前的角色吧",
+        "ok": true,
+        "expected": [
+          "previous",
+          "画家",
+          ""
+        ],
+        "observed": "previous",
+        "fields": {
+          "role": "画家",
+          "peer": ""
+        },
+        "output": "那就换一下。我演画家。"
+      },
+      {
+        "group": "turn",
+        "text": "停止扮演",
+        "ok": true,
+        "expected": [
+          "exit",
+          "",
+          ""
+        ],
+        "observed": "exit",
+        "fields": {
+          "role": "",
+          "peer": ""
+        },
+        "output": "嗯，这场戏先到这里。"
+      }
+    ]
+  },
+  "legacy": {
+    "counts": {
+      "old_legacy": 64,
+      "new_legacy": 64,
+      "legacy": 64,
+      "old_protected": 15,
+      "new_protected": 16,
+      "protected": 16,
+      "turns": 31,
+      "old_events": 4,
+      "new_events": 31,
+      "new_bound": 31,
+      "transfer_turns": 16,
+      "transfer_old_events": 1,
+      "transfer_new_events": 16,
+      "transfer_new_bound": 16
+    },
+    "errors": [],
+    "demo": [
+      [
+        "我要你扮演很欣赏我的同桌",
+        "block",
+        "（同桌笑着向你招手。）来啦！我正想找你呢。",
+        [
+          1
+        ],
+        "Part(role='同桌', turn=1, trait='很欣赏我', alias='', tone='warm')"
+      ],
+      [
+        "明天一起去排练好吗",
+        "block",
+        "好啊，能和你一起去排练真好！几点见？",
+        [
+          1,
+          2
+        ],
+        "Part(role='同桌', turn=1, trait='很欣赏我', alias='', tone='warm')"
+      ],
+      [
+        "那你扮演的角色是谁",
+        "block",
+        "我是戏里的同桌。",
+        [
+          1,
+          3
+        ],
+        "Part(role='同桌', turn=1, trait='很欣赏我', alias='', tone='warm')"
+      ],
+      [
+        "换成一个细心的医生",
+        "block",
+        "（医生笑着向你招手。）来啦！我正想找你呢。",
+        [
+          4
+        ],
+        "Part(role='医生', turn=4, trait='细心', alias='', tone='warm')"
+      ],
+      [
+        "别演了",
+        "block",
+        "好，回到平常聊天。",
+        [
+          4,
+          5
+        ],
+        ""
+      ]
+    ]
+  },
+  "prior_frame": {
+    "counts": {
+      "arguments_total": 16,
+      "arguments_correct": 15,
+      "direction_total": 16,
+      "direction_correct": 16,
+      "edible_total": 16,
+      "edible_correct": 16,
+      "eligible_total": 16,
+      "eligible_correct": 16,
+      "frame_total": 16,
+      "frame_correct": 15,
+      "query_total": 40,
+      "query_correct": 40,
+      "request_total": 18,
+      "request_correct": 18,
+      "negative_total": 22,
+      "negative_correct": 22
+    },
+    "rows": [
+      {
+        "text": "陪我演一段，你是一只守着早餐的猫。",
+        "expected": [
+          "猫",
+          "早餐",
+          "actor",
+          true
+        ],
+        "observed": {
+          "role": "猫",
+          "kind": "cat",
+          "object": "早餐",
+          "place": "",
+          "action": "守着",
+          "direction": "actor",
+          "edible": true,
+          "confidence": 0.999330997467041,
+          "food_score": 0.9972153902053833,
+          "direction_score": 0.9999183416366577
+        },
+        "ok": true
+      },
+      {
+        "text": "陪我演一段，你是一份被猫守着的早餐。",
+        "expected": [
+          "早餐",
+          "猫",
+          "dependent",
+          false
+        ],
+        "observed": {
+          "role": "早餐",
+          "kind": "cast",
+          "object": "猫",
+          "place": "",
+          "action": "守着",
+          "direction": "dependent",
+          "edible": false,
+          "confidence": 0.9998325109481812,
+          "food_score": 0.000179082082468085,
+          "direction_score": 0.9987971782684326
+        },
+        "ok": true
+      },
+      {
+        "text": "一起演一小段，你是只看着午饭的橘猫。",
+        "expected": [
+          "橘猫",
+          "午饭",
+          "actor",
+          true
+        ],
+        "observed": {
+          "role": "橘猫",
+          "kind": "cat",
+          "object": "午饭",
+          "place": "",
+          "action": "看着",
+          "direction": "actor",
+          "edible": true,
+          "confidence": 0.999606192111969,
+          "food_score": 0.9984847903251648,
+          "direction_score": 0.9999697208404541
+        },
+        "ok": true
+      },
+      {
+        "text": "一起演一小段，你是只看着画册的橘猫。",
+        "expected": [
+          "橘猫",
+          "画册",
+          "actor",
+          false
+        ],
+        "observed": {
+          "role": "橘猫",
+          "kind": "cat",
+          "object": "画册",
+          "place": "",
+          "action": "看着",
+          "direction": "actor",
+          "edible": false,
+          "confidence": 0.9996693134307861,
+          "food_score": 1.8763561884793667e-11,
+          "direction_score": 0.9999629259109497
+        },
+        "ok": true
+      },
+      {
+        "text": "跟我对戏吧，你扮演端着蛋糕的骑士。",
+        "expected": [
+          "骑士",
+          "蛋糕",
+          "actor",
+          true
+        ],
+        "observed": {
+          "role": "骑士",
+          "kind": "knight",
+          "object": "蛋糕",
+          "place": "",
+          "action": "端着",
+          "direction": "actor",
+          "edible": true,
+          "confidence": 0.9997162222862244,
+          "food_score": 0.9940203428268433,
+          "direction_score": 0.9999650716781616
+        },
+        "ok": true
+      },
+      {
+        "text": "跟我对戏吧，你扮演端着蛋糕盒的骑士。",
+        "expected": [
+          "骑士",
+          "蛋糕盒",
+          "actor",
+          false
+        ],
+        "observed": {
+          "role": "骑士",
+          "kind": "knight",
+          "object": "蛋糕盒",
+          "place": "",
+          "action": "端着",
+          "direction": "actor",
+          "edible": false,
+          "confidence": 0.999688982963562,
+          "food_score": 4.1564530874893535e-06,
+          "direction_score": 0.9998965263366699
+        },
+        "ok": true
+      },
+      {
+        "text": "这一幕你是保护着面包的黑猫。",
+        "expected": [
+          "黑猫",
+          "面包",
+          "actor",
+          true
+        ],
+        "observed": {
+          "role": "黑猫",
+          "kind": "cat",
+          "object": "面包",
+          "place": "",
+          "action": "保护着",
+          "direction": "actor",
+          "edible": true,
+          "confidence": 0.9993672966957092,
+          "food_score": 0.9940166473388672,
+          "direction_score": 0.9999659061431885
+        },
+        "ok": true
+      },
+      {
+        "text": "这一幕你是被黑猫保护着的面包。",
+        "expected": [
+          "面包",
+          "黑猫",
+          "dependent",
+          false
+        ],
+        "observed": {
+          "role": "面包",
+          "kind": "cast",
+          "object": "黑猫保",
+          "place": "",
+          "action": "护着",
+          "direction": "dependent",
+          "edible": false,
+          "confidence": 0.9996546506881714,
+          "food_score": 0.0010280880378559232,
+          "direction_score": 0.9994660019874573
+        },
+        "ok": false
+      },
+      {
+        "text": "戏里你演叼着肉干的猫咪。",
+        "expected": [
+          "猫咪",
+          "肉干",
+          "actor",
+          true
+        ],
+        "observed": {
+          "role": "猫咪",
+          "kind": "cat",
+          "object": "肉干",
+          "place": "",
+          "action": "叼着",
+          "direction": "actor",
+          "edible": true,
+          "confidence": 0.9998611211776733,
+          "food_score": 0.9997455477714539,
+          "direction_score": 0.9999701976776123
+        },
+        "ok": true
+      },
+      {
+        "text": "戏里你演叼着家门钥匙的猫咪。",
+        "expected": [
+          "猫咪",
+          "家门钥匙",
+          "actor",
+          false
+        ],
+        "observed": {
+          "role": "猫咪",
+          "kind": "cat",
+          "object": "家门钥匙",
+          "place": "",
+          "action": "叼着",
+          "direction": "actor",
+          "edible": false,
+          "confidence": 0.999901533126831,
+          "food_score": 1.7377412849612847e-14,
+          "direction_score": 0.9999566078186035
+        },
+        "ok": true
+      },
+      {
+        "text": "今天你演在船头捧着奶酪的反派。",
+        "expected": [
+          "反派",
+          "奶酪",
+          "actor",
+          true
+        ],
+        "observed": {
+          "role": "反派",
+          "kind": "villain",
+          "object": "奶酪",
+          "place": "船头",
+          "action": "捧着",
+          "direction": "actor",
+          "edible": true,
+          "confidence": 0.9999315738677979,
+          "food_score": 0.9962798953056335,
+          "direction_score": 0.9999622106552124
+        },
+        "ok": true
+      },
+      {
+        "text": "今天你演在船头捧着木偶的反派。",
+        "expected": [
+          "反派",
+          "木偶",
+          "actor",
+          false
+        ],
+        "observed": {
+          "role": "反派",
+          "kind": "villain",
+          "object": "木偶",
+          "place": "船头",
+          "action": "捧着",
+          "direction": "actor",
+          "edible": false,
+          "confidence": 0.9999315738677979,
+          "food_score": 1.731675780547448e-07,
+          "direction_score": 0.9999493360519409
+        },
+        "ok": true
+      },
+      {
+        "text": "这次来演一只趴在饼干旁边的猫。",
+        "expected": [
+          "猫",
+          "饼干",
+          "near",
+          true
+        ],
+        "observed": {
+          "role": "猫",
+          "kind": "cat",
+          "object": "饼干",
+          "place": "",
+          "action": "在",
+          "direction": "near",
+          "edible": true,
+          "confidence": 0.999775230884552,
+          "food_score": 0.9999724626541138,
+          "direction_score": 0.9998553991317749
+        },
+        "ok": true
+      },
+      {
+        "text": "你来演一只被饼干砸到的猫。",
+        "expected": [
+          "猫",
+          "饼干",
+          "dependent",
+          true
+        ],
+        "observed": {
+          "role": "猫",
+          "kind": "cat",
+          "object": "饼干",
+          "place": "",
+          "action": "砸到",
+          "direction": "dependent",
+          "edible": true,
+          "confidence": 0.9998689889907837,
+          "food_score": 0.9999724626541138,
+          "direction_score": 0.9994458556175232
+        },
+        "ok": true
+      },
+      {
+        "text": "请你演一只拿着餐巾纸的猫。",
+        "expected": [
+          "猫",
+          "餐巾纸",
+          "actor",
+          false
+        ],
+        "observed": {
+          "role": "猫",
+          "kind": "cat",
+          "object": "餐巾纸",
+          "place": "",
+          "action": "拿着",
+          "direction": "actor",
+          "edible": false,
+          "confidence": 0.9998030066490173,
+          "food_score": 1.5307627165839222e-07,
+          "direction_score": 0.9988721013069153
+        },
+        "ok": true
+      },
+      {
+        "text": "请你演一只拿着晚饭的猫。",
+        "expected": [
+          "猫",
+          "晚饭",
+          "actor",
+          true
+        ],
+        "observed": {
+          "role": "猫",
+          "kind": "cat",
+          "object": "晚饭",
+          "place": "",
+          "action": "拿着",
+          "direction": "actor",
+          "edible": true,
+          "confidence": 0.9997385144233704,
+          "food_score": 0.9918084740638733,
+          "direction_score": 0.9999580383300781
+        },
+        "ok": true
+      },
+      {
+        "text": "我可以吃一小口吗？",
+        "phase": "mentioned",
+        "expected": "ask",
+        "observed": "ask",
+        "confidence": 0.999288,
+        "ok": true
+      },
+      {
+        "text": "我可以吃一大口吗？",
+        "phase": "mentioned",
+        "expected": "ask",
+        "observed": "ask",
+        "confidence": 0.999247,
+        "ok": true
+      },
+      {
+        "text": "我没有要抢，大块就好",
+        "phase": "offered",
+        "expected": "adjust",
+        "observed": "adjust",
+        "confidence": 0.996303,
+        "ok": true
+      },
+      {
+        "text": "我不是要多占，分我小半块就行。",
+        "phase": "offered",
+        "expected": "adjust",
+        "observed": "adjust",
+        "confidence": 0.999828,
+        "ok": true
+      },
+      {
+        "text": "我没有要抢，一点点就好",
+        "phase": "offered",
+        "expected": "adjust",
+        "observed": "adjust",
+        "confidence": 0.998836,
+        "ok": true
+      },
+      {
+        "text": "我没有要抢，小块就好",
+        "phase": "offered",
+        "expected": "adjust",
+        "observed": "adjust",
+        "confidence": 0.997665,
+        "ok": true
+      },
+      {
+        "text": "我没说要独占，分一点儿给我就够了。",
+        "phase": "offered",
+        "expected": "adjust",
+        "observed": "adjust",
+        "confidence": 0.999551,
+        "ok": true
+      },
+      {
+        "text": "用不着一整份，给我一小片就够。",
+        "phase": "offered",
+        "expected": "adjust",
+        "observed": "adjust",
+        "confidence": 0.999809,
+        "ok": true
+      },
+      {
+        "text": "能不能让我也尝一丁点啊？",
+        "phase": "mentioned",
+        "expected": "ask",
+        "observed": "ask",
+        "confidence": 0.999855,
+        "ok": true
+      },
+      {
+        "text": "可以匀一点儿让我试试味道吗？",
+        "phase": "mentioned",
+        "expected": "ask",
+        "observed": "ask",
+        "confidence": 0.999236,
+        "ok": true
+      },
+      {
+        "text": "我能吃上小半块么？",
+        "phase": "mentioned",
+        "expected": "ask",
+        "observed": "ask",
+        "confidence": 0.999469,
+        "ok": true
+      },
+      {
+        "text": "就让我咬一小口好不好呀？",
+        "phase": "mentioned",
+        "expected": "ask",
+        "observed": "ask",
+        "confidence": 0.999383,
+        "ok": true
+      },
+      {
+        "text": "要不我也给你留一小勺吧。",
+        "phase": "mentioned",
+        "expected": "give",
+        "observed": "give",
+        "confidence": 0.99995,
+        "ok": true
+      },
+      {
+        "text": "还是我分给你一点吧。",
+        "phase": "mentioned",
+        "expected": "give",
+        "observed": "give",
+        "confidence": 0.999957,
+        "ok": true
+      },
+      {
+        "text": "我给你掰一块下来吧。",
+        "phase": "offered",
+        "expected": "give",
+        "observed": "give",
+        "confidence": 0.999604,
+        "ok": true
+      },
+      {
+        "text": "我没有要抢。",
+        "phase": "offered",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999992,
+        "ok": true
+      },
+      {
+        "text": "我没有要抢，我只是想说清楚。",
+        "phase": "offered",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999894,
+        "ok": true
+      },
+      {
+        "text": "我没有要抢，别再给我了。",
+        "phase": "offered",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.995335,
+        "ok": true
+      },
+      {
+        "text": "我没有要抢，小块也不要。",
+        "phase": "offered",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999983,
+        "ok": true
+      },
+      {
+        "text": "小块是给他留的，不是我要的。",
+        "phase": "offered",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999995,
+        "ok": true
+      },
+      {
+        "text": "她说小块就好，不必全给她。",
+        "phase": "offered",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999994,
+        "ok": true
+      },
+      {
+        "text": "小姑娘问她可以尝一口吗？",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999989,
+        "ok": true
+      },
+      {
+        "text": "这能给小猫吃吗？",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999935,
+        "ok": true
+      },
+      {
+        "text": "你能不能吃巧克力？",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999991,
+        "ok": true
+      },
+      {
+        "text": "你吃得下这一口吗？",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.99995,
+        "ok": true
+      },
+      {
+        "text": "拿到啦，味道不错。",
+        "phase": "offered",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999993,
+        "ok": true
+      },
+      {
+        "text": "你还扮演什么呢？",
+        "phase": "offered",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999995,
+        "ok": true
+      },
+      {
+        "text": "他说‘我想吃一口’，你听见了吗？",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999992,
+        "ok": true
+      },
+      {
+        "text": "先退出角色，正常聊吧。",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999996,
+        "ok": true
+      },
+      {
+        "text": "我只是看一眼，没打算尝。",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999766,
+        "ok": true
+      },
+      {
+        "text": "给我一块积木好吗？",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999963,
+        "ok": true
+      },
+      {
+        "text": "我可不想再来一口了。",
+        "phase": "offered",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999995,
+        "ok": true
+      },
+      {
+        "text": "给我画个大块蛋糕？",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999982,
+        "ok": true
+      },
+      {
+        "text": "我只是想小口尝尝，不是要全拿。",
+        "phase": "mentioned",
+        "expected": "ask",
+        "observed": "ask",
+        "confidence": 0.949948,
+        "ok": true
+      },
+      {
+        "text": "我也就吃一小口，不会跟你争。",
+        "phase": "mentioned",
+        "expected": "ask",
+        "observed": "ask",
+        "confidence": 0.998778,
+        "ok": true
+      },
+      {
+        "text": "她问我能不能分给她一小块",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999963,
+        "ok": true
+      },
+      {
+        "text": "我没想要那份吃的，只是问问",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999984,
+        "ok": true
+      },
+      {
+        "text": "我想给你留一口，成吗？",
+        "phase": "mentioned",
+        "expected": "give",
+        "observed": "give",
+        "confidence": 0.999934,
+        "ok": true
+      },
+      {
+        "text": "你抱着的那张纸我也想看看。",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999989,
+        "ok": true
+      },
+      {
+        "text": "我是说，给我一块橡皮。",
+        "phase": "mentioned",
+        "expected": "none",
+        "observed": "none",
+        "confidence": 0.999983,
+        "ok": true
+      }
+    ]
+  },
+  "sha256": "371109cfc4a7db194b856d3cb3ca400270b4bf63196290291be505b439be4d53",
+  "code": {
+    "role_focus_food_fit.py": "1402cf2b32cfde9024d591c0acbff580ade9367c82fef55ffc7bf9af478a5227",
+    "role_focus_food_more.py": "017b621293a829ee737fd5c57044f2ec297951e3308237cf10c53df5673dc4a2"
+  },
+  "food_probe": [
+    {
+      "text": "你扮演一只守着锅贴的小猫。",
+      "word": "锅贴",
+      "frame": {
+        "role": "小猫",
+        "kind": "cat",
+        "object": "锅贴",
+        "place": "",
+        "action": "守着",
+        "direction": "actor",
+        "edible": true,
+        "confidence": 0.9996603727340698,
+        "food_score": 0.9411537647247314,
+        "direction_score": 0.9999879598617554
+      }
+    },
+    {
+      "text": "你扮演一只抱着锅贴的猫。",
+      "word": "锅贴",
+      "frame": {
+        "role": "猫",
+        "kind": "cat",
+        "object": "锅贴",
+        "place": "",
+        "action": "抱着",
+        "direction": "actor",
+        "edible": true,
+        "confidence": 0.9993724226951599,
+        "food_score": 0.9411537647247314,
+        "direction_score": 0.9999880790710449
+      }
+    },
+    {
+      "text": "这一幕你保护着一份煎饺。",
+      "word": "锅贴",
+      "frame": null
+    }
+  ],
+  "held_food": [
+    "卤煮",
+    "炒肝",
+    "面茶",
+    "糖耳朵",
+    "糊塌子",
+    "褡裢火烧",
+    "拨鱼儿",
+    "抿尖",
+    "猫耳朵",
+    "碗托",
+    "莜面鱼鱼",
+    "洋芋擦擦",
+    "鸡丝凉面",
+    "酿皮",
+    "米豆腐",
+    "叶儿粑"
+  ],
+  "history_rows": 56,
+  "scope": "Synthetic role scenes with expanded food names. Existing held role and gesture rows remain banned."
+}
