@@ -1,9 +1,11 @@
 """Small checks for the optional trained program-sketch conversation expert."""
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import torch
 
+from natlife.deliberation import describe
 from natlife.program_sketch_session import Programming
 
 ROOT = Path(__file__).resolve().parents[1] / "natlife" / "adapters"
@@ -49,3 +51,15 @@ def test_unrelated_turn_moves_code_into_earlier_slot(program):
     _, state = program.step("用Python写个helloworld")
     reply, state = program.step("今天天气不错", state)
     assert reply is None and state == ("python", "hello", "one", "earlier")
+
+
+def test_program_deliberation_is_explicitly_unverified(program):
+    reply, _ = program.step("用Python写个helloworld")
+    data = describe(
+        None, SimpleNamespace(turn=1),
+        "用Python写个helloworld", "2026-12-28",
+        {"style": "program", "text": reply.text, "sources": [1],
+         "operation": reply.report, "signal": "other", "role": "none"},
+    )
+    assert "尚未运行验证" in data["summary"]
+    assert any("没有执行或编译" in x for x in data["checks"])

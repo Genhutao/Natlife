@@ -333,6 +333,20 @@ def describe(before, after, text, day, out):
             summary = "你为什么提出请求，还没有足够依据。"
         if op["kind"] == "math":
             checks.append("这次只核对之前的请求，没有重新计算。")
+    if out.get("style") == "program":
+        act = op.get("act")
+        if act == "write":
+            summary = "程序读头识别了语言、任务和次数；冻结的神经写入器生成了代码草稿，尚未运行验证。"
+        elif act == "identify":
+            summary = "回查了刚才那段程序在短期状态中记录的语言。"
+        elif act == "untested":
+            summary = "把已生成的代码和实际运行结果分开核对。"
+        elif act == "limited":
+            summary = "这道题超出了当前入门程序任务集合，没有假装能够独立完成。"
+        elif act in ("need_task", "need_language", "missing"):
+            summary = "当前程序状态不足以写出结果，保留了需要补充的字段。"
+        checks.append("程序请求、语言、任务和次数来自 n1_program_sketch_factors。")
+        checks.append("本轮没有执行或编译代码，不能把草稿当成验证结果。")
     if out.get("style") == "word_use":
         from .word_use_session import describe
 

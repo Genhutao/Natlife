@@ -12,7 +12,8 @@
 - `n1_stage_view_reader_d` 使用已有 `stage_view_link` 课程继续训练，使跟在意念动词后的人成为参数；`d` 的交叉代词正确但置信度偏低。
 - `n1_stage_view_g` 从 `d` 继续，加入 50% 旧课程回放和 50% 带具体食物宾语的转述/替人课程。固定独立场景评测为 **14/14**，与 `b` 持平，并修正“她说他想吃”指向“他”、“他说她想吃”指向“她”。
 - `stage_view` 的时刻状态现在可以同时保存多个剧情事实：`reported` 记录被转述想吃的人，`addressed` 记录你替谁开口。追问“谁想吃”取转述者所说的主体，追问“谁替她要的”取请求的受益人。
-- 网页服务需要显式配置 `--role-description n1_role_focus_m --stage-view n1_stage_view_g --referent-share n1_referent_share`。未配置时，旧入口不会被自动替换。
+- `n1_food_span_a` 是新增的小型食物跨度读头，输入“她说他想吃锅贴”时抽出 `锅贴`。它的合成验证为 240/240；未参与训练的食物集为 184/200，说明部分字符能迁移，不能当作开放世界食物理解。没有道具的“请扮演一只小猫”现在也建立空白短时场景；后续食物句会补上该场景的食物，并同时保存转述意愿与替人请求。
+- 网页服务需要显式配置 `--role-description n1_role_focus_m --stage-view n1_stage_view_g --food-span n1_food_span_a --referent-share n1_referent_share`。未配置时，旧入口不会被自动替换。
 
 本机实测：
 
@@ -43,6 +44,7 @@ python -B -m natlife.role_focus_food_fit food1 --save n1_role_focus_m --steps 14
 python -B -m natlife.stage_view_refit d --parent b --course link --steps 2200 --batch 64 --seed 415701 --rate .00112
 python -B -m natlife.stage_view_refit g --parent d --course linkfoodx --steps 2200 --batch 64 --seed 415704 --rate .00065
 python -B -m natlife.stage_view_bundle g --steps 1250
+python -B -m natlife.stage_food_span_fit a --steps 1700 --batch 64 --seed 56901
 python -B -u -m natlife.stage_view_eval
 python -B -m pytest -q tests/test_stage_view_links.py
 ```
