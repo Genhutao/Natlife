@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-28",
+  "endpoint": "http://127.0.0.1:18297/?transient",
+  "synthetic_only": true,
+  "stage_view_explicit_party": {
+    "model": "n1_stage_view_o",
+    "prompt": "请扮演一只抱着锅贴的小猫。",
+    "input": "她说他想吃锅贴，但我只是替她要一口。",
+    "move": "linked",
+    "performed": false,
+    "followups": [
+      {
+        "input": "她本人想吃吗？",
+        "move": "unknown_want",
+        "reply": "我只听到你替她要锅贴，她自己想不想吃还不清楚。"
+      },
+      {
+        "input": "他想吃吗？",
+        "move": "want",
+        "reply": "按你刚才说的，是他想吃锅贴。"
+      },
+      {
+        "input": "小娴本人想吃吗？",
+        "move": "not_reported",
+        "reply": "按我听到的只有他那一头，小娴自己有没有想吃锅贴并没有依据。"
+      }
+    ],
+    "exit_input": "不演了，现在你是谁？",
+    "exit_reply": "好，先出戏。我是N1，小猫是我演的角色。"
+  },
+  "stage_view_addressed_only": {
+    "input": "给她留一口锅贴。",
+    "move": "reserve",
+    "reply": "（尾巴尖晃了一下）那就先给她留一口锅贴吧。",
+    "self_question": {
+      "input": "她自己想吃吗？",
+      "move": "unknown_want"
+    },
+    "other_question": {
+      "input": "他自己想吃吗？",
+      "move": "not_addressed"
+    }
+  },
+  "trace_context_rephrased_habit": {
+    "inputs": [
+      "我今天中午在文化宫跟何芳吃了锅贴。",
+      "今天中午我又在文化宫跟何芳吃了锅贴。",
+      "今天中午还是在文化宫跟何芳吃锅贴。"
+    ],
+    "day_offsets": [
+      0,
+      2,
+      4
+    ],
+    "writes": [
+      "这次我记下了「何芳、文化宫、锅贴、中午」。",
+      "这次我记下了「何芳、文化宫、锅贴、中午」。",
+      "这次我记下了「何芳、文化宫、锅贴、中午」。"
+    ],
+    "habit_query": "我平时跟何芳在文化宫吃什么？",
+    "reply": "几次提到的都是锅贴。",
+    "period_query": "我中午一般吃什么？",
+    "period_reply": "几次提到的都是锅贴。"
+  },
+  "autonomous_speak": {
+    "input": "我一个人在家有点无聊，你愿意主动陪我说说话吗？",
+    "initial_reply": "好啊，你来找我时，咱们可以聊聊日常。",
+    "elapsed_seconds_without_new_input": 13.27,
+    "voluntary": true,
+    "reply": "我有点好奇，最近有什么小事让你觉得日子还挺有趣？"
+  },
+  "scope": "Synthetic local WebSocket checks only. No personal profile, real conversation, secret, chat database or trained weights are included."
+}

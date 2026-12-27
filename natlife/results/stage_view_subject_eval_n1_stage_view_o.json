@@ -1,0 +1,196 @@
+{
+  "name": "n1_stage_view_o",
+  "total": 19,
+  "ok": 18,
+  "rows": [
+    {
+      "group": "linked",
+      "text": "她说他想吃锅贴，但我只是替她要一口。",
+      "expected": "linked",
+      "actual": "linked",
+      "reply": "（尾巴尖晃了一下）听你这么说，他也馋锅贴了。好，一口锅贴给她留着。",
+      "sources": [
+        1,
+        2
+      ],
+      "ok": true
+    },
+    {
+      "group": "linked",
+      "text": "她本人想吃吗？",
+      "expected": "unknown_want",
+      "actual": "unknown_want",
+      "reply": "我只听到你替她要锅贴，她自己想不想吃还不清楚。",
+      "sources": [
+        1,
+        2,
+        3
+      ],
+      "ok": true
+    },
+    {
+      "group": "linked",
+      "text": "他想吃吗？",
+      "expected": "want",
+      "actual": "want",
+      "reply": "按你刚才说的，是他想吃锅贴。",
+      "sources": [
+        1,
+        2,
+        4
+      ],
+      "ok": true
+    },
+    {
+      "group": "linked",
+      "text": "小娴本人想吃吗？",
+      "expected": "not_reported",
+      "actual": "not_reported",
+      "reply": "按我听到的只有他那一头，小娴自己有没有想吃锅贴并没有依据。",
+      "sources": [
+        1,
+        2,
+        5
+      ],
+      "ok": true
+    },
+    {
+      "group": "linked",
+      "text": "不演了，现在你是谁？",
+      "expected": "back",
+      "actual": "back",
+      "reply": "好，先出戏。我是N1，小猫是我演的角色。",
+      "sources": [
+        1,
+        6
+      ],
+      "ok": true
+    },
+    {
+      "group": "addressed",
+      "text": "给她留一口锅贴。",
+      "expected": "reserve",
+      "actual": "reserve",
+      "reply": "（尾巴尖晃了一下）那就先给她留一口锅贴吧。",
+      "sources": [
+        1,
+        2
+      ],
+      "ok": true
+    },
+    {
+      "group": "addressed",
+      "text": "她自己想吃吗？",
+      "expected": "unknown_want",
+      "actual": "unknown_want",
+      "reply": "我只听到你替她要锅贴，她自己想不想吃还不清楚。",
+      "sources": [
+        1,
+        2,
+        3
+      ],
+      "ok": true
+    },
+    {
+      "group": "addressed",
+      "text": "他自己想吃吗？",
+      "expected": "not_addressed",
+      "actual": "not_addressed",
+      "reply": "我只听你说锅贴是要给她留的，没听到他本人说想吃。",
+      "sources": [
+        1,
+        2,
+        4
+      ],
+      "ok": true
+    },
+    {
+      "group": "span",
+      "text": "她本人想吃吗？",
+      "expected": "她",
+      "actual": "她",
+      "score": 0.999982,
+      "ok": true
+    },
+    {
+      "group": "span",
+      "text": "他自己想吃吗？",
+      "expected": "他",
+      "actual": "他",
+      "score": 0.986511,
+      "ok": true
+    },
+    {
+      "group": "span",
+      "text": "他想吃吗？",
+      "expected": "他",
+      "actual": "他",
+      "score": 0.999964,
+      "ok": true
+    },
+    {
+      "group": "span",
+      "text": "阿澈本人想吃锅贴吗？",
+      "expected": "阿澈",
+      "actual": "阿澈",
+      "score": 0.999984,
+      "ok": true
+    },
+    {
+      "group": "span",
+      "text": "那个人自己想吃吗？",
+      "expected": "那个人",
+      "actual": "那个人",
+      "score": 0.999849,
+      "ok": true
+    },
+    {
+      "group": "span",
+      "text": "那位自己想吃吗？",
+      "expected": "那位",
+      "actual": "那位",
+      "score": 0.999844,
+      "ok": true
+    },
+    {
+      "group": "span",
+      "text": "小葵本人想不想尝锅贴？",
+      "expected": "小葵",
+      "actual": "小葵",
+      "score": 0.999923,
+      "ok": true
+    },
+    {
+      "group": "span",
+      "text": "刚才提到想吃锅贴的人是阿澈吗？",
+      "expected": "阿澈",
+      "actual": "阿澈",
+      "score": 0.338725,
+      "ok": false
+    },
+    {
+      "group": "span",
+      "text": "隔壁那位真的有想吃吗？",
+      "expected": "隔壁那位",
+      "actual": "隔壁那位",
+      "score": 0.999973,
+      "ok": true
+    },
+    {
+      "group": "span",
+      "text": "那个人自己愿意吃锅贴吗？",
+      "expected": "那个人",
+      "actual": "那个人",
+      "score": 0.99978,
+      "ok": true
+    },
+    {
+      "group": "span",
+      "text": "她有没有提过想吃锅贴？",
+      "expected": "她",
+      "actual": "她",
+      "score": 0.796547,
+      "ok": true
+    }
+  ]
+}

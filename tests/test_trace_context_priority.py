@@ -50,3 +50,14 @@ def test_unavailable_and_forget_never_call_or_write():
     text = "昨天我跟何芳在文化宫吃了炒面。"
     assert propose(bank, None, text, 730015, 1, available=False) is None
     assert propose(bank, None, text, 730015, 1, forget=True) is None
+
+def test_transparent_discourse_filler_keeps_both_event_readers_grounded():
+    torch.set_num_threads(1)
+    bank = TraceBank.from_bank(load(capacity=24, verify=True), reader="n1_trace_context_a")
+    text = "今天中午还是在文化宫跟何芳吃锅贴。"
+    pair = inspect(bank, text)
+    assert pair is not None
+    assert pair[0].words[:3] == ("何芳", "文化宫", "锅贴")
+    diary, reply = propose(bank, None, text, 730015, 1)
+    assert reply.details["event"] == "record" and reply.sources == (1,)
+    assert tuple(bank.decode(diary.rows[-1].get(k)) for k in ("person", "place", "food")) == pair[0].words[:3]

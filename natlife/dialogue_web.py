@@ -1580,7 +1580,7 @@ if __name__ == "__main__":
     parser.add_argument("--basis-reader", choices=("n1_recall_basis_a", "n1_recall_basis_b"))
     parser.add_argument("--affect-follow", choices=("n1_affect_follow_a", "n1_affect_follow_c"))
     parser.add_argument("--episode-reader")
-    parser.add_argument("--stage-view", choices=("n1_stage_view_a", "n1_stage_view_b", "n1_stage_view_g"))
+    parser.add_argument("--stage-view", choices=("n1_stage_view_a", "n1_stage_view_b", "n1_stage_view_g", "n1_stage_view_k", "n1_stage_view_o"))
     parser.add_argument("--program-sketch", choices=("n1_program_sketch_factors",))
     parser.add_argument("--speech-variation", action="store_true")
     parser.add_argument("--food-span", choices=("n1_food_span_a",))

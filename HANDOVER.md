@@ -1,8 +1,8 @@
 # Galaxy v0.1 交接记录
 
-> **2026-12-27 复测入口** · 当前聊天入口为 [18297](http://127.0.0.1:18297/)，它的隔离复测入口是 [18297?transient](http://127.0.0.1:18297/?transient)。18296 保留为未启用 `n1_trace_context_a` 的对照。18297 显式载入 `n1_trace_context_a` 与 `n1_role_focus_m`、`n1_stage_view_g`、`n1_referent_share`、`n1_program_sketch_factors`、`statement_source_observedc` 与 `n1_place_surveyc`。转述主体与替人请求见 [STAGE_RELATION.md](STAGE_RELATION.md)，入门程序入口与边界见 [PROGRAM_ENTRY.md](PROGRAM_ENTRY.md)。公开仓库未包含个人档案、原始私聊、教师密钥或权重。
+> **2026-12-27 复测入口** · 当前聊天入口为 [18297](http://127.0.0.1:18297/)，它的隔离复测入口是 [18297?transient](http://127.0.0.1:18297/?transient)。18296 保留为未启用 `n1_trace_context_a` 的对照。18297 显式载入 `n1_trace_context_a` 与 `n1_role_focus_m`、`n1_stage_view_o`、`n1_referent_share`、`n1_program_sketch_factors`、`statement_source_observedc` 与 `n1_place_surveyc`。转述主体、替人请求和逐人追问见 [STAGE_RELATION.md](STAGE_RELATION.md)，入门程序入口与边界见 [PROGRAM_ENTRY.md](PROGRAM_ENTRY.md)。公开仓库未包含个人档案、原始私聊、教师密钥或权重。
 
-> 最新整仓 Python 回归为 **2113 passed、3 skipped、1 warning、10352 subtests passed**，`python -B -u -m natlife.dialogue_chain --foreground-slots 1` 为 **57/57**。当前网页实测已通过饭菜经历与多日习惯区分、位置传闻与亲眼核实（包含单句多子句）、倾听静默，以及角色交叉代词与替人请求。`她说他想吃锅贴，但我只是替她要一口` 现在是同时保存转述意愿与替人请求的双事实；它仍只支持短时限定场景，不代表通用理解。开放容器多跳仍保留不确定性，高难独立编程仍未达到 90%，持续思考展示仍是可核验活动和状态，不宣称为完整隐藏思维文本。
+> 上一轮整仓 Python 回归为 **2113 passed、3 skipped、1 warning、10352 subtests passed**，当时 `dialogue_chain` 为 **57/57**；本轮改动后定向回归为 **103 passed**，后续仍需再跑整仓。当前网页实测已通过逐人追问、饭菜经历与跨 0/2/4 天三种写法的习惯区分、位置传闻与亲眼核实、倾听静默和入门程序边界。静置主动发言曾在没有新输入 13.27 秒后产生 `voluntary=true` 的消息。`她说他想吃锅贴，但我只是替她要一口` 继续保存两个事实；`n1_stage_view_o` 能回答“她本人意愿未知”“他本人想吃”“第三个人没有依据”。这仍只覆盖短句和有限改写。开放容器多跳、高难独立编程和自我意识尚未达标，目标继续保持 active。
 
 > **2026-12-26 最新接手入口 · [完整目标、实测差距与分阶段计划](HANDOVER_PLAN.md)**
 > [安静、倾听与开口实验](N1_VOICE_SCOPE.md)能区分部分双重否定，旧短语和名字识别有回退，未替换默认配置。

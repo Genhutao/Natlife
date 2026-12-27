@@ -21,11 +21,11 @@ ARGUMENTS = {
     "want": "PX", "reported_want": "PX", "unknown_want": "PPX", "unknown_request": "PX",
     "by_you": "PX", "no_desire": "PX", "unconfirmed": "X", "in_scene": "RX",
     "prop_only": "X", "back": "NR", "self": "NR", "mask": "R", "prop": "X", "body": "R",
-    "linked": "PQX",
+    "linked": "PQX", "not_reported": "PQX", "not_addressed": "PQX",
 }
 WRITES = {"reserve": "addressed", "wish": "reported", "decline": "refused"}
 READS = frozenset(("for_peer", "no_portion", "want", "reported_want", "unknown_want",
-                   "unknown_request", "by_you", "no_desire"))
+                   "unknown_request", "by_you", "no_desire", "not_reported", "not_addressed"))
 # Calibrated on the frozen review-only role utterances, using both states
 # per item; the reader keeps uncertain outputs as deferrals.
 CONFIDENCE = 0.65
@@ -105,12 +105,23 @@ def _pool(memory):
     return memory.facts or ((memory.evidence,) if memory.evidence else ())
 
 
-def _choose(memory, intent):
+def _choose(memory, intent, peer=""):
     facts = _pool(memory)
     if intent == "whose_desire":
+        if peer:
+            # A concrete inquiry follows that party through both an attributed
+            # desire and a request made on their behalf. A request is not a
+            # substitute for hearing that person's own preference.
+            for item in reversed(facts):
+                if item.peer == peer and item.kind in ("reported", "addressed", "refused"):
+                    return item
         for item in reversed(facts):
             if item.kind == "reported":
                 return item
+        if peer:
+            for item in reversed(facts):
+                if item.kind in ("addressed", "refused"):
+                    return item
     elif intent in ("for_whom", "sponsor"):
         for item in reversed(facts):
             if item.kind == "addressed":
@@ -247,6 +258,8 @@ def explanation(move):
         return "回查发出请求的人和请求所指的人，分开核对有没有本人意愿的依据。"
     if move in ("mask", "prop", "in_scene"):
         return "只把刚才的剧情当作扮演经历，核对角色或道具。"
+    if move in ("not_reported", "not_addressed"):
+        return "逐个核对被问的人和已有事实；替人请求或另一人的转述不等于本人意愿。"
     return "核对扮演状态和实际能做的事，角色动作没有变成现实记录。"
 
 
@@ -330,7 +343,7 @@ def propose(c, text, day, variant, now):
     cue = model.encoder.scan(text, memory.context())
     evidence = memory.evidence
     if memory.facts:
-        chosen = _choose(memory, cue.intent)
+        chosen = _choose(memory, cue.intent, cue.peer if cue.intent == "whose_desire" else "")
         if chosen is not None and chosen is not evidence:
             evidence = chosen
             cue = model.encoder.scan(text, memory.context(evidence))
@@ -370,11 +383,24 @@ def propose(c, text, day, variant, now):
         score = min(score, entry.confidence)
     if move in ("mask", "prop", "self") and not memory.exit:
         return
+    if cue.intent == "whose_desire" and cue.peer and evidence:
+        # The typed state contains a concrete person. Answer about that person,
+        # rather than silently substituting whichever fact happened to be last.
+        if evidence.peer != cue.peer:
+            move = "not_addressed" if evidence.kind == "addressed" else "not_reported"
+        elif evidence.kind == "addressed":
+            move = "unknown_want"
+        elif evidence.kind == "reported":
+            move = "want"
+        elif evidence.kind == "refused":
+            move = "no_desire"
     choice = VARIANTS[variant % len(VARIANTS)]
     line = model.voice.spell((move, choice))
     values = dict(N=getattr(c.system, "public_name", None) or "N1", R=memory.role,
                   X=prop or memory.prop,
-                  P=evidence.peer if evidence else "", Q=evidence.amount if evidence else "")
+                  P=evidence.peer if evidence else "",
+                  Q=(cue.peer if move in ("not_reported", "not_addressed") else
+                     evidence.amount if evidence else ""))
     needed = ARGUMENTS[move]
     if (not line or Counter(k for k in line if k in values) != Counter(needed)
             or any(not isinstance(values[k], str) or not values[k] for k in needed)):

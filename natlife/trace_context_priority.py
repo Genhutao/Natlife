@@ -7,6 +7,8 @@ actually admits the current self-report.
 
 from __future__ import annotations
 
+import re
+
 from .occasion_dialogue import Recall
 from .trace_context_dialogue import hear as context_hear
 
@@ -59,6 +61,13 @@ def _blocked(bank, text):
     return False
 
 
+def _event_view(text):
+    # Only transparent fillers immediately before a location/companion
+    # expression are dropped. Questions, alternatives and negation remain
+    # untouched and are rejected by the surrounding arbitration.
+    return re.sub(r"还是(?=(?:在|去|到|跟|和|与|同))", "", text)
+
+
 def _same(a, b):
     fields = ("action", "target", "days_ago", "period", "weather", "words")
     return all(getattr(a, key, None) == getattr(b, key, None) for key in fields)
@@ -73,7 +82,10 @@ def inspect(bank, text):
     if _blocked(bank, text):
         return None
     primary = _frame(getattr(bank, "reader", None), text)
-    clause = _frame(getattr(bank, "clause", None), text)
+    # The clause reader is trained on "在/去/跟..." clauses and can reject a
+    # discourse filler immediately before one. Remove only transparent event
+    # fillers here; the original utterance still reaches the real write path.
+    clause = _frame(getattr(bank, "clause", None), _event_view(text))
     if primary is None or clause is None or not _same(primary, clause):
         return None
     return primary, clause
@@ -106,7 +118,7 @@ def propose(
     state, out = context_hear(
         bank,
         diary,
-        text,
+        _event_view(text),
         day,
         turn,
         available=True,

@@ -29,11 +29,12 @@ ACTIONS = (
     "defer", "reserve", "wish", "decline", "for_peer", "no_portion", "want",
     "reported_want", "unknown_want", "unknown_request", "by_you", "no_desire",
     "unconfirmed", "in_scene", "prop_only", "back", "self", "mask", "prop", "body",
+    "not_reported", "not_addressed",
 )
 PERSONAS = ("cat", "knight", "villain")
 FORM = (ACTIONS[1:], VARIANTS)
 EMOTE = (PERSONAS, MOODS, VARIANTS)
-SCHEMA = ("role-view-1", CONTEXT, INTENTS, ACTIONS, FORM, EMOTE)
+SCHEMA = ("role-view-2", CONTEXT, INTENTS, ACTIONS, FORM, EMOTE)
 MAX_LEN = 86
 
 
@@ -49,8 +50,9 @@ class Reading:
 class Encoder(nn.Module):
     """Shared current-language features, typed attention and a state-conditioned decision."""
 
-    def __init__(self):
+    def __init__(self, actions=None):
         super().__init__()
+        self.actions = len(ACTIONS) if actions is None else actions
         self.embed = nn.Embedding(8193, 48, padding_idx=0)
         self.pos = nn.Linear(4, 48)
         self.convs = nn.ModuleList(nn.Conv1d(48, 48, 3, padding=d, dilation=d)
@@ -62,7 +64,7 @@ class Encoder(nn.Module):
         self.context = nn.Linear(sum(map(len, CONTEXT)), 64)
         self.describe = nn.Linear(144, 64)
         self.choose = nn.Sequential(nn.Linear(64*3, 112), nn.SiLU(), nn.LayerNorm(112),
-                                    nn.Linear(112, len(ACTIONS)))
+                                    nn.Linear(112, self.actions))
         self.boundary = nn.Linear(48, 4)
         self.null = nn.Linear(144, 4)
 
@@ -93,12 +95,27 @@ class Encoder(nn.Module):
         q, selected = output[0].softmax(-1).max(0)
         score = min(float(p), float(q))
         intent, move = INTENTS[int(mode)], ACTIONS[int(selected)]
-        if move not in ("reserve", "wish", "decline"):
+        question = intent == "whose_desire"
+        if move not in ("reserve", "wish", "decline") and not question:
             return Reading(intent, move, score)
         confidence, where = bounds[0].softmax(-1).max(-1)
+        pairs = where.view(2, 2).tolist()
+        if question:
+            # A concrete query such as "她本人想吃吗" selects one party.
+            # Generic "谁想吃" questions retain a null span and no peer.
+            a, b = pairs[0]
+            if a == b == 0:
+                return Reading(intent, move, score)
+            if not 1 <= a <= b <= len(text) or b - a >= 8:
+                return Reading(intent, "defer", 0.0)
+            word = text[a-1:b]
+            if not word.isalnum():
+                return Reading(intent, "defer", 0.0)
+            score = min(score, float(confidence[:2].min()))
+            return Reading(intent, move, score, word)
         score = min(score, float(confidence.min()))
         parts, taken = [], set()
-        for a, b in where.view(2, 2).tolist():
+        for a, b in pairs:
             if a == b == 0:
                 parts.append("")
                 continue
@@ -115,17 +132,24 @@ class Encoder(nn.Module):
 
 
 class Reader(nn.Module):
-    def __init__(self, words, signs):
+    def __init__(self, words, signs, actions=None):
         super().__init__()
-        self.encoder = Encoder()
-        self.voice = Speller(FORM, *words)
+        self.encoder = Encoder(actions)
+        count = self.encoder.actions
+        self.voice = Speller((ACTIONS[1:count], VARIANTS), *words)
         self.manner = Speller(EMOTE, *signs)
 
     @classmethod
     def load(cls, name):
         data = restore(name)
-        if data.get("schema") != SCHEMA:
+        weights = data["model"]
+        choose_key = "encoder.choose.3.weight" if "encoder.choose.3.weight" in weights else "choose.3.weight"
+        actions = int(weights[choose_key].shape[0])
+        schema = data.get("schema")
+        compatible = schema == SCHEMA or (
+            isinstance(schema, tuple) and schema and schema[0] == "role-view-1" and actions == 20)
+        if not compatible or not 1 <= actions <= len(ACTIONS):
             raise ValueError("unexpected perspective weights")
-        net = cls(data["words"], data["signs"])
+        net = cls(data["words"], data["signs"], actions)
         net.load_state_dict(data["model"])
         return net.eval()
