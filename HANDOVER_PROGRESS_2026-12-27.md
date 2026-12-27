@@ -46,4 +46,4 @@
 - 透明话语词归一化后，真实网页 18297 的三次跨日改写都写入同一经历，习惯和时段查询均回答“几次提到的都是锅贴”。
 - 静置主动发言真实复测：用户说完“我一个人在家有点无聊，你愿意主动陪我说说话吗？”后没有新输入，**13.27 秒**时出现 `voluntary=true` 的主动消息“我有点好奇，最近有什么小事让你觉得日子还挺有趣？”。这证明持续活动能产生发言，不等同主观意识。
 - 当前 18297 显式加载 `--stage-view n1_stage_view_o`。`studio320` 和教师蒸馏 `listen123` 仍在后台运行，结果未出，不把它记作已完成。
-- 最终整仓回归 `python -B -m pytest -q tests`：**2131 passed、3 skipped、1 warning、10352 subtests passed**；`dialogue_chain --tag candidate`：**57/57**，15 组完整。
+- 最终整仓回归 `python -B -m pytest -q tests`：**2133 passed、3 skipped、1 warning、10352 subtests passed**；`dialogue_chain --tag candidate`：**57/57**，15 组完整。

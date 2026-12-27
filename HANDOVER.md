@@ -2,7 +2,7 @@
 
 > **2026-12-27 复测入口** · 当前聊天入口为 [18297](http://127.0.0.1:18297/)，它的隔离复测入口是 [18297?transient](http://127.0.0.1:18297/?transient)。18296 保留为未启用 `n1_trace_context_a` 的对照。18297 显式载入 `n1_trace_context_a` 与 `n1_role_focus_m`、`n1_stage_view_o`、`n1_referent_share`、`n1_program_sketch_factors`、`statement_source_observedc` 与 `n1_place_surveyc`。转述主体、替人请求和逐人追问见 [STAGE_RELATION.md](STAGE_RELATION.md)，入门程序入口与边界见 [PROGRAM_ENTRY.md](PROGRAM_ENTRY.md)。公开仓库未包含个人档案、原始私聊、教师密钥或权重。
 
-> 最新整仓 Python 回归为 **2131 passed、3 skipped、1 warning、10352 subtests passed**，`python -B -u -m natlife.dialogue_chain --foreground-slots 1 --tag candidate` 为 **57/57、15/15 组完整**；本轮相关定向回归为 **103 passed**。当前网页实测已通过逐人追问、饭菜经历与跨 0/2/4 天三种写法的习惯区分、位置传闻与亲眼核实、倾听静默和入门程序边界。静置主动发言曾在没有新输入 13.27 秒后产生 `voluntary=true` 的消息。`她说他想吃锅贴，但我只是替她要一口` 继续保存两个事实；`n1_stage_view_o` 能回答“她本人意愿未知”“他本人想吃”“第三个人没有依据”，并允许同一幕的复合句保存三名主体的转述/替人请求。这仍只覆盖短句和有限改写。开放容器多跳、高难独立编程和自我意识尚未达标，目标继续保持 active。
+> 最新整仓 Python 回归为 **2133 passed、3 skipped、1 warning、10352 subtests passed**，`python -B -u -m natlife.dialogue_chain --foreground-slots 1 --tag candidate` 为 **57/57、15/15 组完整**；本轮相关定向回归为 **103 passed**。当前网页实测已通过逐人追问、饭菜经历与跨 0/2/4 天三种写法的习惯区分、位置传闻与亲眼核实、倾听静默和入门程序边界。静置主动发言曾在没有新输入 13.27 秒后产生 `voluntary=true` 的消息。`她说他想吃锅贴，但我只是替她要一口` 继续保存两个事实；`n1_stage_view_o` 能回答“她本人意愿未知”“他本人想吃”“第三个人没有依据”，并允许同一幕的复合句保存三名主体的转述/替人请求。这仍只覆盖短句和有限改写。开放容器多跳、高难独立编程和自我意识尚未达标，目标继续保持 active。
 
 > **2026-12-26 最新接手入口 · [完整目标、实测差距与分阶段计划](HANDOVER_PLAN.md)**
 > [安静、倾听与开口实验](N1_VOICE_SCOPE.md)能区分部分双重否定，旧短语和名字识别有回退，未替换默认配置。
