@@ -1,0 +1,1033 @@
+{
+  "model": "studio288",
+  "sha256": "1e599abb0712b086d1df0667eb91774064e244b79ec1ebe3e90e204e59d6732f",
+  "training": "wave102b",
+  "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+  "folded": "11773a0af181e43d5d0c88b00845103c363360ae14fea055d3f7a611a972b1d9",
+  "archive": "wave102b",
+  "archive_sha256": "6fe43ef3631d04f7e0d6739f671ae3b9afa2340c6afc1e7c55dd3a059becf595",
+  "development": "5dbda12945db7107e4540e7a41dd66e46c8994157d27000c48f38a22d90c550b",
+  "tokenizer": "5c905a185ada9bf686926cb34845af966015ca1c63b4d7e2dce5af743f156bcf",
+  "sources": {
+    "wave_eval.py": "fdd58f74b518e72642e99fab7674ede1faa39e50ea1b68e6ffeddf3ad0b70c07",
+    "breadth_eval.py": "7e47f3a24f9767e08ade5a2089be87e4738c72e3195b75e17483d22369783764",
+    "fork_archive.py": "32760aae63b4a5e78a68130ebc41187b6971ce4fef774487c4beaf81b665d95f",
+    "wave_archive.py": "dc5faa9652652f0a905ccaaacdf595b7797af7d08d68aa009ea603c13d9c2e16",
+    "joint_scenes.py": "527f753d394806bd07ed81ea1b69ddb0825671b779b3a582fa79a27ab39f7c6f",
+    "scene_batch.py": "6668455d2316f65dd182d15b998e85cef7a33e9a9e40d01521e727f9b1fbd889",
+    "distill.py": "34b7f6c4707082176f3c26507df2a9bdef177475d20422b8502c462194e450e9",
+    "adhara_lora.py": "574b8048a42ad53f826588d151d7197366dbe7796a82aa1604947a9541628614"
+  },
+  "threads": 3,
+  "torch": "2.15.0+cpu",
+  "groups": {
+    "all": {
+      "all": {
+        "dialogues": 890,
+        "answers": 4034,
+        "targets": 117506,
+        "positions": 220656,
+        "max_positions": 1946,
+        "nll_sum": 272598.99416183966,
+        "per_token": 2.3198729780763507,
+        "per_answer": 2.594923202905992,
+        "per_dialogue": 2.556818298422812
+      },
+      "by_family": {
+        "relations": {
+          "dialogues": 42,
+          "answers": 202,
+          "targets": 4996,
+          "positions": 12689,
+          "max_positions": 1097,
+          "nll_sum": 10149.22165587216,
+          "per_token": 2.031469506779856,
+          "per_answer": 1.8094711586119487,
+          "per_dialogue": 1.7494647442712474
+        },
+        "evidence": {
+          "dialogues": 47,
+          "answers": 216,
+          "targets": 5924,
+          "positions": 10520,
+          "max_positions": 682,
+          "nll_sum": 17063.423031927,
+          "per_token": 2.8803887629856515,
+          "per_answer": 2.8147074203997358,
+          "per_dialogue": 2.8288658414603898
+        },
+        "pragmatics": {
+          "dialogues": 45,
+          "answers": 212,
+          "targets": 4655,
+          "positions": 9538,
+          "max_positions": 581,
+          "nll_sum": 15063.79380695629,
+          "per_token": 3.236045930602855,
+          "per_answer": 3.255258105676878,
+          "per_dialogue": 3.2539061773960234
+        },
+        "premise": {
+          "dialogues": 48,
+          "answers": 251,
+          "targets": 4783,
+          "positions": 13133,
+          "max_positions": 935,
+          "nll_sum": 12829.893378383851,
+          "per_token": 2.6823946013765108,
+          "per_answer": 2.631367581121641,
+          "per_dialogue": 2.6428278859889973
+        },
+        "reason": {
+          "dialogues": 43,
+          "answers": 180,
+          "targets": 2971,
+          "positions": 7387,
+          "max_positions": 768,
+          "nll_sum": 7009.311878309824,
+          "per_token": 2.359243311447265,
+          "per_answer": 2.05868488678907,
+          "per_dialogue": 2.028365385558668
+        },
+        "empathy": {
+          "dialogues": 48,
+          "answers": 224,
+          "targets": 4679,
+          "positions": 9815,
+          "max_positions": 542,
+          "nll_sum": 14814.788030572665,
+          "per_token": 3.166229542759706,
+          "per_answer": 3.165042616356331,
+          "per_dialogue": 3.1932891735825755
+        },
+        "metacognition": {
+          "dialogues": 47,
+          "answers": 208,
+          "targets": 4409,
+          "positions": 8920,
+          "max_positions": 856,
+          "nll_sum": 10577.770073155887,
+          "per_token": 2.3991313388877042,
+          "per_answer": 2.2567330188680472,
+          "per_dialogue": 2.25231356963723
+        },
+        "role": {
+          "dialogues": 38,
+          "answers": 184,
+          "targets": 4042,
+          "positions": 7880,
+          "max_positions": 561,
+          "nll_sum": 13345.236492374888,
+          "per_token": 3.301641883318874,
+          "per_answer": 3.2541760903461805,
+          "per_dialogue": 3.2425966900909224
+        },
+        "history": {
+          "dialogues": 40,
+          "answers": 165,
+          "targets": 3770,
+          "positions": 7242,
+          "max_positions": 518,
+          "nll_sum": 9636.758876455944,
+          "per_token": 2.5561694632509138,
+          "per_answer": 2.545357464709985,
+          "per_dialogue": 2.522005893374184
+        },
+        "topic": {
+          "dialogues": 47,
+          "answers": 218,
+          "targets": 4667,
+          "positions": 10485,
+          "max_positions": 866,
+          "nll_sum": 14755.47665237604,
+          "per_token": 3.1616620210790747,
+          "per_answer": 3.09323809279286,
+          "per_dialogue": 3.102348644536154
+        },
+        "fragments": {
+          "dialogues": 46,
+          "answers": 181,
+          "targets": 3459,
+          "positions": 7222,
+          "max_positions": 608,
+          "nll_sum": 9896.438085792986,
+          "per_token": 2.861069119917024,
+          "per_answer": 2.81804845184812,
+          "per_dialogue": 2.805766498821458
+        },
+        "coding": {
+          "dialogues": 43,
+          "answers": 157,
+          "targets": 28312,
+          "positions": 32965,
+          "max_positions": 1946,
+          "nll_sum": 31832.990951193413,
+          "per_token": 1.124363907572528,
+          "per_answer": 1.4774136376503557,
+          "per_dialogue": 1.3473286276699545
+        },
+        "scope": {
+          "dialogues": 43,
+          "answers": 181,
+          "targets": 5309,
+          "positions": 10035,
+          "max_positions": 890,
+          "nll_sum": 10264.826017428073,
+          "per_token": 1.933476364179332,
+          "per_answer": 1.9460304305436926,
+          "per_dialogue": 1.9239285245130189
+        },
+        "instruction": {
+          "dialogues": 45,
+          "answers": 210,
+          "targets": 4533,
+          "positions": 9690,
+          "max_positions": 383,
+          "nll_sum": 8070.373465144881,
+          "per_token": 1.7803603496900244,
+          "per_answer": 1.803643950528449,
+          "per_dialogue": 1.763377355554144
+        },
+        "explain": {
+          "dialogues": 46,
+          "answers": 226,
+          "targets": 6653,
+          "positions": 12600,
+          "max_positions": 676,
+          "nll_sum": 21584.652685858266,
+          "per_token": 3.2443488179555486,
+          "per_answer": 3.256889276595598,
+          "per_dialogue": 3.2658046502116473
+        },
+        "everyday": {
+          "dialogues": 48,
+          "answers": 264,
+          "targets": 7415,
+          "positions": 13821,
+          "max_positions": 705,
+          "nll_sum": 22381.09623873607,
+          "per_token": 3.018354179195694,
+          "per_answer": 2.944043881732551,
+          "per_dialogue": 3.0093072435994617
+        },
+        "nested": {
+          "dialogues": 38,
+          "answers": 151,
+          "targets": 3780,
+          "positions": 8818,
+          "max_positions": 719,
+          "nll_sum": 6973.1218809256,
+          "per_token": 1.8447412383401058,
+          "per_answer": 1.7866669268832756,
+          "per_dialogue": 1.7862514242455567
+        },
+        "creative": {
+          "dialogues": 42,
+          "answers": 199,
+          "targets": 4268,
+          "positions": 8483,
+          "max_positions": 666,
+          "nll_sum": 14358.589916957095,
+          "per_token": 3.3642431857912594,
+          "per_answer": 3.319655401092872,
+          "per_dialogue": 3.3180065187355856
+        },
+        "analogy": {
+          "dialogues": 46,
+          "answers": 211,
+          "targets": 4794,
+          "positions": 10919,
+          "max_positions": 784,
+          "nll_sum": 11433.743217387988,
+          "per_token": 2.385011100831871,
+          "per_answer": 2.3396371167006236,
+          "per_dialogue": 2.3217135372113504
+        },
+        "multilingual": {
+          "dialogues": 48,
+          "answers": 194,
+          "targets": 4087,
+          "positions": 8494,
+          "max_positions": 714,
+          "nll_sum": 10557.487826030763,
+          "per_token": 2.5831876256498076,
+          "per_answer": 2.533335516226854,
+          "per_dialogue": 2.537483742299419
+        }
+      },
+      "by_length": {
+        "over640": {
+          "dialogues": 47,
+          "answers": 241,
+          "targets": 26031,
+          "positions": 41587,
+          "max_positions": 1946,
+          "nll_sum": 39164.51856528589,
+          "per_token": 1.5045337699391454,
+          "per_answer": 2.2673023380799666,
+          "per_dialogue": 2.086949195689533
+        },
+        "short": {
+          "dialogues": 843,
+          "answers": 3793,
+          "targets": 91475,
+          "positions": 179069,
+          "max_positions": 637,
+          "nll_sum": 233434.4755965538,
+          "per_token": 2.5518936933211673,
+          "per_answer": 2.615739609028606,
+          "per_dialogue": 2.583015033687894
+        }
+      }
+    },
+    "prior": {
+      "all": {
+        "dialogues": 613,
+        "answers": 2817,
+        "targets": 80484,
+        "positions": 150569,
+        "max_positions": 1946,
+        "nll_sum": 187335.67466174733,
+        "per_token": 2.3276138693622004,
+        "per_answer": 2.5974287621357046,
+        "per_dialogue": 2.5574933067305063
+      },
+      "by_family": {
+        "relations": {
+          "dialogues": 29,
+          "answers": 143,
+          "targets": 3369,
+          "positions": 8471,
+          "max_positions": 1097,
+          "nll_sum": 6787.716134879799,
+          "per_token": 2.014756941193173,
+          "per_answer": 1.8665882333664914,
+          "per_dialogue": 1.832530794321457
+        },
+        "evidence": {
+          "dialogues": 32,
+          "answers": 144,
+          "targets": 3923,
+          "positions": 7025,
+          "max_positions": 672,
+          "nll_sum": 11287.331537787435,
+          "per_token": 2.8772193570704654,
+          "per_answer": 2.8042166373262685,
+          "per_dialogue": 2.8281510150125575
+        },
+        "pragmatics": {
+          "dialogues": 31,
+          "answers": 141,
+          "targets": 3289,
+          "positions": 6883,
+          "max_positions": 581,
+          "nll_sum": 10553.64554813456,
+          "per_token": 3.2087703095574827,
+          "per_answer": 3.2566299759605957,
+          "per_dialogue": 3.254672220073176
+        },
+        "premise": {
+          "dialogues": 33,
+          "answers": 175,
+          "targets": 3272,
+          "positions": 8673,
+          "max_positions": 740,
+          "nll_sum": 8689.221233253204,
+          "per_token": 2.655629961263204,
+          "per_answer": 2.602247837580836,
+          "per_dialogue": 2.620193562538802
+        },
+        "reason": {
+          "dialogues": 29,
+          "answers": 128,
+          "targets": 2299,
+          "positions": 5587,
+          "max_positions": 768,
+          "nll_sum": 5624.021233846385,
+          "per_token": 2.4462902278583667,
+          "per_answer": 2.201733975931656,
+          "per_dialogue": 2.2011734494860065
+        },
+        "empathy": {
+          "dialogues": 32,
+          "answers": 154,
+          "targets": 3193,
+          "positions": 6513,
+          "max_positions": 527,
+          "nll_sum": 9760.53630377451,
+          "per_token": 3.0568544640696866,
+          "per_answer": 3.102726913103084,
+          "per_dialogue": 3.1535557159761574
+        },
+        "metacognition": {
+          "dialogues": 33,
+          "answers": 140,
+          "targets": 2824,
+          "positions": 5797,
+          "max_positions": 572,
+          "nll_sum": 6564.069775259284,
+          "per_token": 2.324387314185299,
+          "per_answer": 2.178697352310388,
+          "per_dialogue": 2.2063033128130196
+        },
+        "role": {
+          "dialogues": 27,
+          "answers": 131,
+          "targets": 2834,
+          "positions": 5634,
+          "max_positions": 561,
+          "nll_sum": 9176.296503841208,
+          "per_token": 3.2379310175868765,
+          "per_answer": 3.180439480246121,
+          "per_dialogue": 3.1606587120041616
+        },
+        "history": {
+          "dialogues": 28,
+          "answers": 118,
+          "targets": 2772,
+          "positions": 5487,
+          "max_positions": 518,
+          "nll_sum": 6930.924449810762,
+          "per_token": 2.500333495602728,
+          "per_answer": 2.4943798523049585,
+          "per_dialogue": 2.4633873630356233
+        },
+        "topic": {
+          "dialogues": 32,
+          "answers": 152,
+          "targets": 3161,
+          "positions": 6675,
+          "max_positions": 866,
+          "nll_sum": 10173.305639378053,
+          "per_token": 3.218382043460314,
+          "per_answer": 3.1306804773664525,
+          "per_dialogue": 3.123283060935582
+        },
+        "fragments": {
+          "dialogues": 32,
+          "answers": 125,
+          "targets": 2394,
+          "positions": 4966,
+          "max_positions": 470,
+          "nll_sum": 6898.806992133505,
+          "per_token": 2.8817071813423163,
+          "per_answer": 2.8061081134155033,
+          "per_dialogue": 2.7859123749695107
+        },
+        "coding": {
+          "dialogues": 29,
+          "answers": 101,
+          "targets": 18627,
+          "positions": 21395,
+          "max_positions": 1946,
+          "nll_sum": 20944.363638787316,
+          "per_token": 1.124408849454411,
+          "per_answer": 1.4496081720091716,
+          "per_dialogue": 1.2734412151088825
+        },
+        "scope": {
+          "dialogues": 30,
+          "answers": 129,
+          "targets": 3613,
+          "positions": 7098,
+          "max_positions": 890,
+          "nll_sum": 6750.817990936885,
+          "per_token": 1.8684799310647342,
+          "per_answer": 1.898059172736626,
+          "per_dialogue": 1.8889278433382202
+        },
+        "instruction": {
+          "dialogues": 31,
+          "answers": 149,
+          "targets": 3223,
+          "positions": 6889,
+          "max_positions": 383,
+          "nll_sum": 5972.553973007116,
+          "per_token": 1.8531039320530922,
+          "per_answer": 1.8907276086014368,
+          "per_dialogue": 1.8438261715789706
+        },
+        "explain": {
+          "dialogues": 33,
+          "answers": 168,
+          "targets": 4666,
+          "positions": 8644,
+          "max_positions": 676,
+          "nll_sum": 15286.775921763017,
+          "per_token": 3.276205726910205,
+          "per_answer": 3.2744711662634978,
+          "per_dialogue": 3.291640430528969
+        },
+        "everyday": {
+          "dialogues": 32,
+          "answers": 194,
+          "targets": 5291,
+          "positions": 9518,
+          "max_positions": 675,
+          "nll_sum": 15750.54461934499,
+          "per_token": 2.976855909912113,
+          "per_answer": 2.918240069514451,
+          "per_dialogue": 2.981728895582103
+        },
+        "nested": {
+          "dialogues": 28,
+          "answers": 109,
+          "targets": 2686,
+          "positions": 6462,
+          "max_positions": 719,
+          "nll_sum": 5121.980003147916,
+          "per_token": 1.90691735039014,
+          "per_answer": 1.8736166759139552,
+          "per_dialogue": 1.8401837297987338
+        },
+        "creative": {
+          "dialogues": 28,
+          "answers": 135,
+          "targets": 2947,
+          "positions": 5857,
+          "max_positions": 567,
+          "nll_sum": 9945.541667811409,
+          "per_token": 3.3748020589791006,
+          "per_answer": 3.3469890289945567,
+          "per_dialogue": 3.3473545962861597
+        },
+        "analogy": {
+          "dialogues": 31,
+          "answers": 146,
+          "targets": 3290,
+          "positions": 7329,
+          "max_positions": 784,
+          "nll_sum": 7751.9482535277475,
+          "per_token": 2.356215274628495,
+          "per_answer": 2.3229087776436357,
+          "per_dialogue": 2.3012020544556395
+        },
+        "multilingual": {
+          "dialogues": 33,
+          "answers": 135,
+          "targets": 2811,
+          "positions": 5666,
+          "max_positions": 490,
+          "nll_sum": 7365.273241322218,
+          "per_token": 2.6201612384639694,
+          "per_answer": 2.5551690936359934,
+          "per_dialogue": 2.5573090901501865
+        }
+      },
+      "by_length": {
+        "over640": {
+          "dialogues": 30,
+          "answers": 139,
+          "targets": 16188,
+          "positions": 25761,
+          "max_positions": 1946,
+          "nll_sum": 24202.461305761968,
+          "per_token": 1.4950865644775122,
+          "per_answer": 2.2309967867108806,
+          "per_dialogue": 2.02454657865053
+        },
+        "short": {
+          "dialogues": 583,
+          "answers": 2678,
+          "targets": 64296,
+          "positions": 124808,
+          "max_positions": 637,
+          "nll_sum": 163133.21335598535,
+          "per_token": 2.5372218078260755,
+          "per_answer": 2.616448196259697,
+          "per_dialogue": 2.584917666666011
+        }
+      }
+    },
+    "new": {
+      "all": {
+        "dialogues": 277,
+        "answers": 1217,
+        "targets": 37022,
+        "positions": 70087,
+        "max_positions": 1635,
+        "nll_sum": 85263.31950009236,
+        "per_token": 2.3030446626355237,
+        "per_answer": 2.5891235641631005,
+        "per_dialogue": 2.5553245074747384
+      },
+      "by_family": {
+        "explain": {
+          "dialogues": 13,
+          "answers": 58,
+          "targets": 1987,
+          "positions": 3956,
+          "max_positions": 650,
+          "nll_sum": 6297.8767640952465,
+          "per_token": 3.1695403946126053,
+          "per_answer": 3.2059624237644413,
+          "per_dialogue": 3.200221515559983
+        },
+        "pragmatics": {
+          "dialogues": 14,
+          "answers": 71,
+          "targets": 1366,
+          "positions": 2655,
+          "max_positions": 440,
+          "nll_sum": 4510.1482588217295,
+          "per_token": 3.301719076736259,
+          "per_answer": 3.2525336872261152,
+          "per_dialogue": 3.252209940039471
+        },
+        "scope": {
+          "dialogues": 13,
+          "answers": 52,
+          "targets": 1696,
+          "positions": 2937,
+          "max_positions": 560,
+          "nll_sum": 3514.0080264911885,
+          "per_token": 2.0719386948650875,
+          "per_answer": 2.065036050872761,
+          "per_dialogue": 2.004699327224092
+        },
+        "empathy": {
+          "dialogues": 16,
+          "answers": 70,
+          "targets": 1486,
+          "positions": 3302,
+          "max_positions": 542,
+          "nll_sum": 5054.251726798153,
+          "per_token": 3.401246114938192,
+          "per_answer": 3.3021371635134744,
+          "per_dialogue": 3.272756088795411
+        },
+        "everyday": {
+          "dialogues": 16,
+          "answers": 70,
+          "targets": 2124,
+          "positions": 4303,
+          "max_positions": 705,
+          "nll_sum": 6630.551619391081,
+          "per_token": 3.1217286343649158,
+          "per_answer": 3.015557304165572,
+          "per_dialogue": 3.064463939634178
+        },
+        "relations": {
+          "dialogues": 13,
+          "answers": 59,
+          "targets": 1627,
+          "positions": 4218,
+          "max_positions": 987,
+          "nll_sum": 3361.5055209923594,
+          "per_token": 2.066075919479016,
+          "per_answer": 1.6710348587831427,
+          "per_dialogue": 1.5641635556977036
+        },
+        "premise": {
+          "dialogues": 15,
+          "answers": 76,
+          "targets": 1511,
+          "positions": 4460,
+          "max_positions": 935,
+          "nll_sum": 4140.672145130649,
+          "per_token": 2.740352180761515,
+          "per_answer": 2.698419622169548,
+          "per_dialogue": 2.692623397579427
+        },
+        "fragments": {
+          "dialogues": 14,
+          "answers": 56,
+          "targets": 1065,
+          "positions": 2256,
+          "max_positions": 608,
+          "nll_sum": 2997.6310936594814,
+          "per_token": 2.8146770832483394,
+          "per_answer": 2.844700992992354,
+          "per_dialogue": 2.8511473533401954
+        },
+        "nested": {
+          "dialogues": 10,
+          "answers": 42,
+          "targets": 1094,
+          "positions": 2356,
+          "max_positions": 556,
+          "nll_sum": 1851.1418777776835,
+          "per_token": 1.6920858114969684,
+          "per_answer": 1.5610116258274636,
+          "per_dialogue": 1.6352409686966614
+        },
+        "evidence": {
+          "dialogues": 15,
+          "answers": 72,
+          "targets": 2001,
+          "positions": 3495,
+          "max_positions": 682,
+          "nll_sum": 5776.091494139562,
+          "per_token": 2.8866024458468575,
+          "per_answer": 2.8356889865466695,
+          "per_dialogue": 2.8303908045490997
+        },
+        "reason": {
+          "dialogues": 14,
+          "answers": 52,
+          "targets": 672,
+          "positions": 1800,
+          "max_positions": 226,
+          "nll_sum": 1385.290644463439,
+          "per_token": 2.061444411403927,
+          "per_answer": 1.7065640519765517,
+          "per_dialogue": 1.670405824566325
+        },
+        "analogy": {
+          "dialogues": 15,
+          "answers": 65,
+          "targets": 1504,
+          "positions": 3590,
+          "max_positions": 586,
+          "nll_sum": 3681.7949638602404,
+          "per_token": 2.4480019706517555,
+          "per_answer": 2.377211539813243,
+          "per_dialogue": 2.3641039349064856
+        },
+        "creative": {
+          "dialogues": 14,
+          "answers": 64,
+          "targets": 1321,
+          "positions": 2626,
+          "max_positions": 666,
+          "nll_sum": 4413.048249145686,
+          "per_token": 3.3406875466659245,
+          "per_answer": 3.261998529737755,
+          "per_dialogue": 3.2593103636344396
+        },
+        "metacognition": {
+          "dialogues": 14,
+          "answers": 68,
+          "targets": 1585,
+          "positions": 3123,
+          "max_positions": 856,
+          "nll_sum": 4013.700297896603,
+          "per_token": 2.5323030270641027,
+          "per_answer": 2.4173946853102866,
+          "per_dialogue": 2.3607663178657257
+        },
+        "multilingual": {
+          "dialogues": 15,
+          "answers": 59,
+          "targets": 1276,
+          "positions": 2828,
+          "max_positions": 714,
+          "nll_sum": 3192.214584708545,
+          "per_token": 2.5017355679534052,
+          "per_answer": 2.48337733062967,
+          "per_dialogue": 2.493867977027731
+        },
+        "coding": {
+          "dialogues": 14,
+          "answers": 56,
+          "targets": 9685,
+          "positions": 11570,
+          "max_positions": 1635,
+          "nll_sum": 10888.627312406097,
+          "per_token": 1.1242774715958799,
+          "per_answer": 1.52756278103892,
+          "per_dialogue": 1.5003811251178896
+        },
+        "instruction": {
+          "dialogues": 14,
+          "answers": 61,
+          "targets": 1310,
+          "positions": 2801,
+          "max_positions": 333,
+          "nll_sum": 2097.8194921377653,
+          "per_token": 1.601388925296004,
+          "per_answer": 1.590931408678036,
+          "per_dialogue": 1.5852406914991712
+        },
+        "topic": {
+          "dialogues": 15,
+          "answers": 66,
+          "targets": 1506,
+          "positions": 3810,
+          "max_positions": 788,
+          "nll_sum": 4582.171012997987,
+          "per_token": 3.042610234394414,
+          "per_answer": 3.0070071465021604,
+          "per_dialogue": 3.0576885562173737
+        },
+        "role": {
+          "dialogues": 11,
+          "answers": 53,
+          "targets": 1208,
+          "positions": 2246,
+          "max_positions": 494,
+          "nll_sum": 4168.939988533681,
+          "per_token": 3.4511092620311925,
+          "per_answer": 3.4364307304048176,
+          "per_dialogue": 3.4437171817584256
+        },
+        "history": {
+          "dialogues": 12,
+          "answers": 47,
+          "targets": 998,
+          "positions": 1755,
+          "max_positions": 323,
+          "nll_sum": 2705.8344266451822,
+          "per_token": 2.711256940526235,
+          "per_answer": 2.6733438107481358,
+          "per_dialogue": 2.6587824641641586
+        }
+      },
+      "by_length": {
+        "over640": {
+          "dialogues": 17,
+          "answers": 102,
+          "targets": 9843,
+          "positions": 15826,
+          "max_positions": 1635,
+          "nll_sum": 14962.057259523926,
+          "per_token": 1.520070838110731,
+          "per_answer": 2.3167775502397996,
+          "per_dialogue": 2.19707146105248
+        },
+        "short": {
+          "dialogues": 260,
+          "answers": 1115,
+          "targets": 27179,
+          "positions": 54261,
+          "max_positions": 611,
+          "nll_sum": 70301.26224056844,
+          "per_token": 2.5866022385138687,
+          "per_answer": 2.6140377286655005,
+          "per_dialogue": 2.578748745125424
+        }
+      }
+    }
+  },
+  "forks": {
+    "all": {
+      "first": {
+        "pairs": 16,
+        "sides": 32,
+        "a_correct": 6,
+        "b_correct": 11,
+        "both_correct": 1,
+        "both_wrong": 0,
+        "unchanged_choice": 15,
+        "any_tie": 0,
+        "erased_prefers_a": 6,
+        "erased_prefers_b": 10,
+        "erased_tie": 0,
+        "mean_a_minus_b_on_a": -1.1667935997247696,
+        "mean_a_minus_b_on_b": -2.461820974946022,
+        "mean_a_minus_b_erased": -1.4092608615756035,
+        "mean_history_shift": 1.2950273752212524,
+        "positive_shift": 14,
+        "no_shift": 0,
+        "both_improve_vs_erased": 7,
+        "mean_a_gain_vs_erased": 0.2424672618508339,
+        "mean_b_gain_vs_erased": 1.0525601133704185,
+        "mean_nll": {
+          "history_a": {
+            "candidate_a": 6.779611315578222,
+            "candidate_b": 5.612817674875259
+          },
+          "history_b": {
+            "candidate_a": 7.444268852472305,
+            "candidate_b": 4.982448019087315
+          },
+          "erased": {
+            "candidate_a": 7.440273612737656,
+            "candidate_b": 6.031012699007988
+          }
+        }
+      },
+      "full": {
+        "pairs": 16,
+        "sides": 32,
+        "a_correct": 11,
+        "b_correct": 11,
+        "both_correct": 6,
+        "both_wrong": 0,
+        "unchanged_choice": 10,
+        "any_tie": 0,
+        "erased_prefers_a": 7,
+        "erased_prefers_b": 9,
+        "erased_tie": 0,
+        "mean_a_minus_b_on_a": 0.3032680216636682,
+        "mean_a_minus_b_on_b": -0.2565939055259223,
+        "mean_a_minus_b_erased": 0.04865845625250839,
+        "mean_history_shift": 0.5598619271895904,
+        "positive_shift": 16,
+        "no_shift": 0,
+        "both_improve_vs_erased": 10,
+        "mean_a_gain_vs_erased": 0.25460956541115976,
+        "mean_b_gain_vs_erased": 0.3052523617784307,
+        "mean_nll": {
+          "history_a": {
+            "candidate_a": 3.010366609947714,
+            "candidate_b": 3.313634631611382
+          },
+          "history_b": {
+            "candidate_a": 3.2650850235242395,
+            "candidate_b": 3.008491117998317
+          },
+          "erased": {
+            "candidate_a": 3.664326046784672,
+            "candidate_b": 3.7129845030371804
+          }
+        }
+      }
+    },
+    "shared_reply_prefix": 5,
+    "by_distance": {
+      "adjacent": {
+        "first": {
+          "pairs": 14,
+          "sides": 28,
+          "a_correct": 4,
+          "b_correct": 11,
+          "both_correct": 1,
+          "both_wrong": 0,
+          "unchanged_choice": 13,
+          "any_tie": 0,
+          "erased_prefers_a": 4,
+          "erased_prefers_b": 10,
+          "erased_tie": 0,
+          "mean_a_minus_b_on_a": -1.628388558115278,
+          "mean_a_minus_b_on_b": -3.0968247992651805,
+          "mean_a_minus_b_erased": -1.9197281002998352,
+          "mean_history_shift": 1.4684362411499023,
+          "positive_shift": 13,
+          "no_shift": 0,
+          "both_improve_vs_erased": 7,
+          "mean_a_gain_vs_erased": 0.2913395421845572,
+          "mean_b_gain_vs_erased": 1.177096698965345,
+          "mean_nll": {
+            "history_a": {
+              "candidate_a": 7.0297355098383765,
+              "candidate_b": 5.401346921920776
+            },
+            "history_b": {
+              "candidate_a": 7.791536237512316,
+              "candidate_b": 4.6947115915162225
+            },
+            "erased": {
+              "candidate_a": 7.817109942436218,
+              "candidate_b": 5.897381833621433
+            }
+          }
+        },
+        "full": {
+          "pairs": 14,
+          "sides": 28,
+          "a_correct": 9,
+          "b_correct": 10,
+          "both_correct": 5,
+          "both_wrong": 0,
+          "unchanged_choice": 9,
+          "any_tie": 0,
+          "erased_prefers_a": 6,
+          "erased_prefers_b": 8,
+          "erased_tie": 0,
+          "mean_a_minus_b_on_a": 0.24467833060483055,
+          "mean_a_minus_b_on_b": -0.2990241492629878,
+          "mean_a_minus_b_erased": 0.0178380177734114,
+          "mean_history_shift": 0.5437024798678184,
+          "positive_shift": 14,
+          "no_shift": 0,
+          "both_improve_vs_erased": 9,
+          "mean_a_gain_vs_erased": 0.22684031283141914,
+          "mean_b_gain_vs_erased": 0.31686216703639924,
+          "mean_nll": {
+            "history_a": {
+              "candidate_a": 2.94923619782794,
+              "candidate_b": 3.1939145284327712
+            },
+            "history_b": {
+              "candidate_a": 3.1924549897800287,
+              "candidate_b": 2.8934308405170412
+            },
+            "erased": {
+              "candidate_a": 3.6368463753330538,
+              "candidate_b": 3.654684393106465
+            }
+          }
+        }
+      },
+      "intervening": {
+        "first": {
+          "pairs": 2,
+          "sides": 4,
+          "a_correct": 2,
+          "b_correct": 0,
+          "both_correct": 0,
+          "both_wrong": 0,
+          "unchanged_choice": 2,
+          "any_tie": 0,
+          "erased_prefers_a": 2,
+          "erased_prefers_b": 0,
+          "erased_tie": 0,
+          "mean_a_minus_b_on_a": 2.064371109008789,
+          "mean_a_minus_b_on_b": 1.983205795288086,
+          "mean_a_minus_b_erased": 2.1640098094940186,
+          "mean_history_shift": 0.08116531372070312,
+          "positive_shift": 1,
+          "no_shift": 0,
+          "both_improve_vs_erased": 0,
+          "mean_a_gain_vs_erased": -0.09963870048522949,
+          "mean_b_gain_vs_erased": 0.18080401420593262,
+          "mean_nll": {
+            "history_a": {
+              "candidate_a": 5.028741955757141,
+              "candidate_b": 7.093112945556641
+            },
+            "history_b": {
+              "candidate_a": 5.01339715719223,
+              "candidate_b": 6.996603012084961
+            },
+            "erased": {
+              "candidate_a": 4.802419304847717,
+              "candidate_b": 6.966428756713867
+            }
+          }
+        },
+        "full": {
+          "pairs": 2,
+          "sides": 4,
+          "a_correct": 2,
+          "b_correct": 1,
+          "both_correct": 1,
+          "both_wrong": 0,
+          "unchanged_choice": 1,
+          "any_tie": 0,
+          "erased_prefers_a": 1,
+          "erased_prefers_b": 1,
+          "erased_tie": 0,
+          "mean_a_minus_b_on_a": 0.7133958590755314,
+          "mean_a_minus_b_on_b": 0.040417800633536505,
+          "mean_a_minus_b_erased": 0.26440152560618735,
+          "mean_history_shift": 0.6729780584419949,
+          "positive_shift": 2,
+          "no_shift": 0,
+          "both_improve_vs_erased": 1,
+          "mean_a_gain_vs_erased": 0.44899433346934403,
+          "mean_b_gain_vs_erased": 0.22398372497265084,
+          "mean_nll": {
+            "history_a": {
+              "candidate_a": 3.4382794947861264,
+              "candidate_b": 4.151675353861657
+            },
+            "history_b": {
+              "candidate_a": 3.7734952597337132,
+              "candidate_b": 3.81391306036725
+            },
+            "erased": {
+              "candidate_a": 3.8566837469459996,
+              "candidate_b": 4.121085272552187
+            }
+          }
+        }
+      }
+    },
+    "max_prefix_error": 6.67572021484375e-06
+  },
+  "details": "0424cdc7abc5caeb1dfd6ddc19a33a70230d95f0bfe1ab64b07982b98840a3cb",
+  "elapsed": 807.03,
+  "scope": "Held-out teacher-forced NLL with EOS. Prior development cohorts retain their records. New means absent from earlier development cohorts. Semantic overlap remains possible. No free-running ability inferred."
+}

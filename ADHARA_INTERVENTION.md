@@ -34,3 +34,29 @@
 python -B -m natlife.cue_fit --tag studio288 --archive wave102b --parent studio256 --rank 288 --threads 4 --seed 538642 --interval 80
 python -B -m pytest -q -p no:cacheprovider tests/test_cue_course.py tests/test_breadth_course.py tests/test_joint_recompute.py
 ~~~
+
+## 秩 288 实测
+
+[训练记录](natlife/results/train_studio288.json)显示 4,302 步已完成，用时 23,434 秒，220 个模块，171,532,800 个可训练参数。冻结基座检查一致。下一轮[同一故事的不同结局](STORY_WRITE.md)使用这个检查点作为父模型。
+
+| 核验项 | 秩 256 | 秩 288 |
+|---|---:|---:|
+| [短事件](natlife/results/joint_eval110.json)，可读原文 | 100/108 | 100/108 |
+| 短事件，只读临时权重 | 6/108 | 11/108 |
+| 短事件，两个结局都正确 | 0/54 | 0/54 |
+| [多次访问](natlife/results/visits_vis110.json)，空白 | 16/120 | 15/120 |
+| 多次访问，可读原文 | 85/120 | 87/120 |
+| 多次访问，只读临时权重 | 31/120 | 39/120 |
+| 多次访问，两个结局都正确 | 4/60 | 11/60 |
+| 短问撤去证据后退回不确定 | 123/162 | 126/162 |
+
+两次多次访问实验的样本摘要相同。这里的跨日指合成的多次观察，并没有经过现实中的连续几天。[状态回放](natlife/results/native_signal_vis110.json)恢复后 120 次都重现了原输出。虽然 60 对的最终矩阵都不同，[行为检查](natlife/results/visit_effect_vis110.json)发现仅有 24 对生成不同，45 对的候选分差向应有方向移动。即使状态形成了差异，读出仍然是难点。
+
+[同一开发集](natlife/results/wave_eval_r288a110.json)的 890 段对话里，[配对比较](natlife/results/wave_delta_r256a107_r288a110.json)有 550 段平均负对数似然降低，340 段升高。平均下降 0.00943，对话级重采样 95% 区间为下降 0.00688 至 0.01193。新增 277 段有 171 段改善。逐条复核另外 12 组开放对话的 37 次真实生成后，仍能看见把通过面试的人说反、把嫌慢理解成要求更慢、收到复述要求却没有照说等问题。
+
+[显卡核验](natlife/results/joint_gpu_gpu110.json)在 RX 5500 XT 上独立生成 12 轮，共 107 个输出词元，与 CPU 完全相同。各轮首步分数的最大绝对误差为 0.00002337。生成内容仍有错误，例如要求保持顺序去重时写成了求下一个更大元素。这里只证明了两条推理路径的数值一致性。系统 Python 直接导入 DirectML 失败，复测使用仓库已有的 Torch 2.4.1 隔离目录。
+
+~~~powershell
+$env:PYTHONPATH=(Resolve-Path .tools/torch241).Path
+python -B -m natlife.joint_gpu --name studio288 --tag gpu110repeat
+~~~

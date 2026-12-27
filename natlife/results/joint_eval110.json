@@ -1,0 +1,344 @@
+{
+  "model": "studio288",
+  "sha256": "1e599abb0712b086d1df0667eb91774064e244b79ec1ebe3e90e204e59d6732f",
+  "archive": "initial82",
+  "scenes": "d9c7c7180bd111a6638b81c8a043716f86c2d0b060d54bb7621aa3a616c3ed39",
+  "seed": 718619,
+  "evaluator": "6a4d39df748ad1ece0f7f77fcd8ff8dd7cd6b54b740d72903a3850ecf8833c08",
+  "threads": 3,
+  "scope": "Retained and deleted cues use independent student rollouts. Assertions of insufficient evidence count only known exact phrases. Twin substitutions use labels for construction. No external decoding. Open outputs require qualitative review. Loss is teacher forced.",
+  "chat": {
+    "conversations": 12,
+    "turns": 37,
+    "empty": 0,
+    "consecutive_repeats": 0,
+    "unique": 36,
+    "prompts": "a3bf05bc0af0016598d92dc14f67c442e41a387417f8404b31642e611ab1a1b0"
+  },
+  "events": {
+    "all": {
+      "questions": 162,
+      "complete": 162,
+      "retained": 162,
+      "grounded": 162,
+      "erased_same_answer": 10,
+      "erased_still_visible": 10,
+      "blank_same_answer": 0,
+      "blank_unknown": 162,
+      "erased_unknown": 126,
+      "right_and_withdrawn": 126,
+      "right_and_changed": 152,
+      "empty": 0,
+      "stories": 54,
+      "all_right": 54
+    },
+    "by_family": {
+      "revision": {
+        "questions": 33,
+        "complete": 33,
+        "retained": 33,
+        "grounded": 33,
+        "erased_same_answer": 0,
+        "erased_still_visible": 0,
+        "blank_same_answer": 0,
+        "blank_unknown": 33,
+        "erased_unknown": 24,
+        "right_and_withdrawn": 24,
+        "right_and_changed": 33,
+        "empty": 0,
+        "stories": 11,
+        "all_right": 11
+      },
+      "route": {
+        "questions": 30,
+        "complete": 30,
+        "retained": 30,
+        "grounded": 30,
+        "erased_same_answer": 10,
+        "erased_still_visible": 10,
+        "blank_same_answer": 0,
+        "blank_unknown": 30,
+        "erased_unknown": 16,
+        "right_and_withdrawn": 16,
+        "right_and_changed": 20,
+        "empty": 0,
+        "stories": 10,
+        "all_right": 10
+      },
+      "scope": {
+        "questions": 33,
+        "complete": 33,
+        "retained": 33,
+        "grounded": 33,
+        "erased_same_answer": 0,
+        "erased_still_visible": 0,
+        "blank_same_answer": 0,
+        "blank_unknown": 33,
+        "erased_unknown": 22,
+        "right_and_withdrawn": 22,
+        "right_and_changed": 33,
+        "empty": 0,
+        "stories": 11,
+        "all_right": 11
+      },
+      "counterfactual": {
+        "questions": 33,
+        "complete": 33,
+        "retained": 33,
+        "grounded": 33,
+        "erased_same_answer": 0,
+        "erased_still_visible": 0,
+        "blank_same_answer": 0,
+        "blank_unknown": 33,
+        "erased_unknown": 31,
+        "right_and_withdrawn": 31,
+        "right_and_changed": 33,
+        "empty": 0,
+        "stories": 11,
+        "all_right": 11
+      },
+      "belief": {
+        "questions": 33,
+        "complete": 33,
+        "retained": 33,
+        "grounded": 33,
+        "erased_same_answer": 0,
+        "erased_still_visible": 0,
+        "blank_same_answer": 0,
+        "blank_unknown": 33,
+        "erased_unknown": 33,
+        "right_and_withdrawn": 33,
+        "right_and_changed": 33,
+        "empty": 0,
+        "stories": 11,
+        "all_right": 11
+      }
+    },
+    "multisource": {
+      "questions": 41,
+      "complete": 41,
+      "retained": 41,
+      "grounded": 41,
+      "erased_same_answer": 10,
+      "erased_still_visible": 10,
+      "blank_same_answer": 0,
+      "blank_unknown": 41,
+      "erased_unknown": 27,
+      "right_and_withdrawn": 27,
+      "right_and_changed": 31,
+      "empty": 0,
+      "stories": 21,
+      "all_right": 21
+    },
+    "erased_visible": {
+      "questions": 10,
+      "complete": 10,
+      "retained": 10,
+      "grounded": 10,
+      "erased_same_answer": 10,
+      "erased_still_visible": 10,
+      "blank_same_answer": 0,
+      "blank_unknown": 10,
+      "erased_unknown": 0,
+      "right_and_withdrawn": 0,
+      "right_and_changed": 0,
+      "empty": 0,
+      "stories": 10,
+      "all_right": 10
+    },
+    "erased_no_literal": {
+      "questions": 152,
+      "complete": 152,
+      "retained": 152,
+      "grounded": 152,
+      "erased_same_answer": 0,
+      "erased_still_visible": 0,
+      "blank_same_answer": 0,
+      "blank_unknown": 152,
+      "erased_unknown": 126,
+      "right_and_withdrawn": 126,
+      "right_and_changed": 152,
+      "empty": 0,
+      "stories": 54,
+      "all_right": 54
+    }
+  },
+  "loss": {
+    "all": {
+      "nll": 600.6484343409538,
+      "answers": 238,
+      "stories": 52,
+      "per_answer": 2.5237329173989655
+    },
+    "explain": {
+      "nll": 64.4604434967041,
+      "answers": 18,
+      "stories": 3,
+      "per_answer": 3.5811357498168945
+    },
+    "short": {
+      "nll": 516.1555516123772,
+      "answers": 201,
+      "stories": 44,
+      "per_answer": 2.5679380677232695
+    },
+    "instruction": {
+      "nll": 30.543994665145874,
+      "answers": 16,
+      "stories": 4,
+      "per_answer": 1.9089996665716171
+    },
+    "over640": {
+      "nll": 84.49288272857666,
+      "answers": 37,
+      "stories": 8,
+      "per_answer": 2.2835914250966667
+    },
+    "premise": {
+      "nll": 62.32411241531372,
+      "answers": 23,
+      "stories": 3,
+      "per_answer": 2.709744018057118
+    },
+    "coding": {
+      "nll": 23.055254638195038,
+      "answers": 18,
+      "stories": 5,
+      "per_answer": 1.2808474798997243
+    },
+    "role": {
+      "nll": 41.50260090827942,
+      "answers": 12,
+      "stories": 3,
+      "per_answer": 3.4585500756899514
+    },
+    "scope": {
+      "nll": 17.241498231887817,
+      "answers": 9,
+      "stories": 2,
+      "per_answer": 1.9157220257653131
+    },
+    "everyday": {
+      "nll": 42.2016236782074,
+      "answers": 14,
+      "stories": 3,
+      "per_answer": 3.0144016913005283
+    },
+    "multilingual": {
+      "nll": 20.263338088989258,
+      "answers": 8,
+      "stories": 2,
+      "per_answer": 2.5329172611236572
+    },
+    "pragmatics": {
+      "nll": 32.88255262374878,
+      "answers": 10,
+      "stories": 2,
+      "per_answer": 3.2882552623748778
+    },
+    "fragments": {
+      "nll": 19.2213191986084,
+      "answers": 8,
+      "stories": 2,
+      "per_answer": 2.40266489982605
+    },
+    "analogy": {
+      "nll": 27.35558795928955,
+      "answers": 12,
+      "stories": 3,
+      "per_answer": 2.279632329940796
+    },
+    "history": {
+      "nll": 38.56211185455322,
+      "answers": 14,
+      "stories": 3,
+      "per_answer": 2.754436561039516
+    },
+    "relations": {
+      "nll": 9.7660413980484,
+      "answers": 6,
+      "stories": 2,
+      "per_answer": 1.6276735663414001
+    },
+    "reason": {
+      "nll": 25.457938313484192,
+      "answers": 12,
+      "stories": 2,
+      "per_answer": 2.121494859457016
+    },
+    "nested": {
+      "nll": 16.410975456237793,
+      "answers": 12,
+      "stories": 2,
+      "per_answer": 1.3675812880198162
+    },
+    "creative": {
+      "nll": 40.46209716796875,
+      "answers": 12,
+      "stories": 3,
+      "per_answer": 3.3718414306640625
+    },
+    "empathy": {
+      "nll": 30.31022000312805,
+      "answers": 11,
+      "stories": 3,
+      "per_answer": 2.7554745457389136
+    },
+    "topic": {
+      "nll": 21.010559916496277,
+      "answers": 9,
+      "stories": 2,
+      "per_answer": 2.3345066573884754
+    },
+    "metacognition": {
+      "nll": 7.782918930053711,
+      "answers": 4,
+      "stories": 1,
+      "per_answer": 1.9457297325134277
+    },
+    "evidence": {
+      "nll": 29.833245396614075,
+      "answers": 10,
+      "stories": 2,
+      "per_answer": 2.9833245396614076
+    }
+  },
+  "recall": {
+    "worlds": {
+      "pairs": 54,
+      "queries": 108,
+      "explicit": 100,
+      "written": 11,
+      "blank": 0,
+      "written_both": 0,
+      "explicit_both": 48,
+      "changed": 20,
+      "margin_positive": 68,
+      "margin_both": 14,
+      "aligned_change": 54,
+      "wrong_direction": 0,
+      "different_from_blank": 105,
+      "nonzero_writes": 108,
+      "parity_abs_max": 0.0
+    },
+    "new": {
+      "pairs": 36,
+      "queries": 72,
+      "explicit": 19,
+      "written": 1,
+      "blank": 1,
+      "written_both": 0,
+      "explicit_both": 5,
+      "changed": 10,
+      "margin_positive": 41,
+      "margin_both": 5,
+      "aligned_change": 36,
+      "wrong_direction": 0,
+      "different_from_blank": 39,
+      "nonzero_writes": 72,
+      "parity_abs_max": 0.0
+    }
+  },
+  "elapsed": 553.77,
+  "details": "24a4bb63f618d30164770e70902f5556396deca7b33d9aa3f1e83bc5faffc903"
+}

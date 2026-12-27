@@ -1,0 +1,39 @@
+{
+  "reports": {
+    "r256a107": "763f74d614d5d392ad2595bba7d21bee2ffeb5c2fe75a75a14e003044ef05678",
+    "r288a110": "656995d5463f3e7cd259cf42b6f053e9e23a0a9688c41f18d888edf11d69ac37"
+  },
+  "difference": {
+    "all": {
+      "n": 890,
+      "mean": -0.009431491224693521,
+      "improved": 550,
+      "worse": 340,
+      "lower": -0.011929863858588635,
+      "upper": -0.006878785451246177,
+      "seed": 33429,
+      "resamples": 2000
+    },
+    "prior": {
+      "n": 613,
+      "mean": -0.009203569483184586,
+      "improved": 379,
+      "worse": 234,
+      "lower": -0.01219331674875464,
+      "upper": -0.006306615329947941,
+      "seed": 33429,
+      "resamples": 2000
+    },
+    "new": {
+      "n": 277,
+      "mean": -0.009935881215830625,
+      "improved": 171,
+      "worse": 106,
+      "lower": -0.014916158653285203,
+      "upper": -0.0049182085683880565,
+      "seed": 33429,
+      "resamples": 2000
+    }
+  },
+  "scope": "Second minus first, each dialogue contributes the mean of its per-answer token NLLs. Negative favors second. Percentile bootstrap by dialogue, not a test of semantic equivalence."
+}
