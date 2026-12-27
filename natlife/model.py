@@ -34,7 +34,7 @@ if str(ADHARA2_ROOT) not in sys.path:
 
 from neural.config import NeuralBrainConfig  # type: ignore  # noqa: E402
 from neural.model import (  # type: ignore  # noqa: E402
-    CausalSelfAttention, RMSNorm, _build_rope_cache, _get_rope_sign,
+    CausalSelfAttention, RMSNorm, _build_rope_cache, _get_rope_sign, _ROPE_SIGN_CACHE,
 )
 from neural.tokenizer import ByteBPETokenizer  # type: ignore  # noqa: E402
 
@@ -175,10 +175,19 @@ class NatlifeModel(nn.Module):
         x = self.tok_emb(input_ids)
         # The shared Adhara2 rotation cache outlives this call. A tensor first
         # allocated in inference mode cannot be saved by a later training pass.
-        if torch.is_inference_mode_enabled() and x.device.type != "privateuseone":
-            with torch.inference_mode(False):
-                dtype = x.dtype if x.device.type == "npu" else torch.float32
-                _get_rope_sign(self.attn_config.head_dim, x.device, dtype)
+        if x.device.type != "privateuseone":
+            dtype = x.dtype if x.device.type == "npu" else torch.float32
+            key = (str(x.device), self.attn_config.head_dim, dtype)
+            sign = _ROPE_SIGN_CACHE.get(key)
+            if sign is None or sign.is_inference():
+                # Another Adhara client may already have initialized this
+                # process-wide entry under inference_mode. Replace only this
+                # constant, without invalidating any model's weights or KV.
+                with torch.inference_mode(False):
+                    if sign is None:
+                        sign = _get_rope_sign(self.attn_config.head_dim, x.device, dtype)
+                    if sign.is_inference():
+                        _ROPE_SIGN_CACHE[key] = sign.clone()
         cos, sin = self._rope(seq_len, x.device)
         if state_vec is None:
             state_mods: list[tuple[torch.Tensor, torch.Tensor] | None] = [None] * len(self.blocks)

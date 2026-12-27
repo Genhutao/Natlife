@@ -2,6 +2,7 @@
 
 from datetime import date
 from types import SimpleNamespace
+from unittest.mock import Mock
 
 from natlife.initiative_runtime import InitiatedConversation
 from natlife.participant_frame import Read
@@ -9,13 +10,17 @@ from natlife.verbatim import Tape
 
 
 def branch():
-    c = InitiatedConversation.__new__(InitiatedConversation)
-    c.frame_state = None
-    c.floor_state = c.delayed = c.tape = None
-    c.floor_action = "pass"
-    c.turn = 0
-    c.active_role = "none"
-    c.system = SimpleNamespace(floor=None, resumption=None, frames=None)
+    # Use the real branch initializer, including optional memories introduced
+    # after these tests. Only the expensive base components are stubs.
+    import torch
+
+    base = Mock()
+    base.encoder = SimpleNamespace(
+        events=0, pool=SimpleNamespace(weight=torch.zeros(1)), config=SimpleNamespace(d_model=8)
+    )
+    c = InitiatedConversation(
+        SimpleNamespace(base=base, learning=None, reader=None, floor=None, resumption=None, frames=None)
+    )
     c._converse = lambda *a, **k: {"text": "plain"}
     c._operate = lambda day, value, style, report, refs, *a: {
         "text": value,
