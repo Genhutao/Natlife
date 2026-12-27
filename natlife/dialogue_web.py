@@ -187,6 +187,9 @@ def create_app(
     affect_follow=None,
     episode_reader=None,
     stage_view=None,
+    program_sketch=None,
+    speech_variation=False,
+    food_span=None,
 ):
     if stage_view and not (role_description and role_description.startswith("n1_role_focus_")
                            and referent_share and sharing and theatre):
@@ -197,6 +200,10 @@ def create_app(
         raise ValueError("a transition reader needs the episode graph")
     if grounded_voice and not proactive:
         raise ValueError("grounded voice needs the active dialogue model")
+    if program_sketch and not proactive:
+        raise ValueError("program sketch needs the active dialogue model")
+    if food_span and not stage_view:
+        raise ValueError("food span requires the scene-view reader")
     if basis_reader and not (grounded_voice and (occasions or places)):
         raise ValueError("basis questions require a voice and an evidence reader")
     if trace_context and (not occasions or not trace_context.startswith("n1_trace_context_")
@@ -318,6 +325,14 @@ def create_app(
             from .initiative_runtime import InitiativeSystem
 
             app.state.network = InitiativeSystem.load(app.state.network, devices=True)
+            if food_span:
+                from .stage_food_span import Reader as FoodReader
+
+                app.state.network.food_span = FoodReader.load(food_span)
+            if program_sketch:
+                from .program_sketch_session import Programming
+
+                app.state.network.program_sketch = Programming.load(program_sketch)
             if grounded_voice:
                 from .grounded_voice import Voice as GroundedVoice
 
@@ -892,6 +907,10 @@ def create_app(
         components["affect_follow"] = affect_follow
     if stage_view:
         components["stage_view"] = stage_view
+    if program_sketch:
+        components["program_sketch"] = program_sketch
+    if food_span:
+        components["food_span"] = food_span
     if referent_share:
         components["referent_share"] = referent_share
     if self_view:
@@ -907,22 +926,27 @@ def create_app(
     attach(app, authority, journal_folder or ROOT / "adapters" / "chat_reviews", components)
 
     def conversation():
-        from secrets import randbelow
+        seed = 0
+        if speech_variation:
+            from secrets import randbelow
 
-        from .dialogue_voice import VARIANTS
+            from .dialogue_voice import VARIANTS
 
+            seed = randbelow(VARIANTS)
         if proactive:
             from .initiative_runtime import InitiatedConversation
 
             candidate = InitiatedConversation(app.state.network)
-            candidate.speech_seed = randbelow(VARIANTS)
+            candidate.speech_seed = seed
             if grounded_voice:
+                from secrets import randbelow
+
                 from .grounded_voice import SAMPLES
 
                 candidate.opening_seed = randbelow(SAMPLES * SAMPLES)
             return candidate
         candidate = Conversation(app.state.network)
-        candidate.speech_seed = randbelow(VARIANTS)
+        candidate.speech_seed = seed
         return candidate
 
     def next_tick(output):
@@ -1555,6 +1579,9 @@ if __name__ == "__main__":
     parser.add_argument("--affect-follow", choices=("n1_affect_follow_a", "n1_affect_follow_c"))
     parser.add_argument("--episode-reader")
     parser.add_argument("--stage-view", choices=("n1_stage_view_a", "n1_stage_view_b", "n1_stage_view_g"))
+    parser.add_argument("--program-sketch", choices=("n1_program_sketch_factors",))
+    parser.add_argument("--speech-variation", action="store_true")
+    parser.add_argument("--food-span", choices=("n1_food_span_a",))
     parser.add_argument("--interaction", action="store_true")
     parser.add_argument("--choices", action="store_true")
     parser.add_argument("--reference", action="store_true")
@@ -1666,6 +1693,9 @@ if __name__ == "__main__":
             affect_follow=args.affect_follow,
             episode_reader=args.episode_reader,
             stage_view=args.stage_view,
+            program_sketch=args.program_sketch,
+            speech_variation=args.speech_variation,
+            food_span=args.food_span,
             interaction=args.interaction,
             choices=args.choices,
             reference=args.reference,

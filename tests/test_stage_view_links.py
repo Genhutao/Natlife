@@ -5,6 +5,7 @@ import pytest
 import torch
 
 from natlife.role_focus import RoleFocus
+from natlife.stage_food_span import Reader as FoodSpanReader
 from natlife.stage_view import Linked, Party
 from natlife.stage_view_session import decide, enter, respond, system
 
@@ -16,6 +17,7 @@ def net():
     needed = (
         "n1_role_focus_m",
         "n1_stage_view_g",
+        "n1_food_span_a",
         "n1_sprout",
         "n1_referent_share",
         "n1_word_sharing_commit",
@@ -24,7 +26,9 @@ def net():
     if not all((ROOT / (name + ".pt")).exists() for name in needed):
         pytest.skip("optional local role checkpoints required")
     torch.set_num_threads(1)
-    return system("n1_stage_view_g", "n1_role_focus_m")
+    rest = system("n1_stage_view_g", "n1_role_focus_m")
+    rest.food_span = FoodSpanReader.load("n1_food_span_a")
+    return rest
 
 
 def test_role_food_head_recognizes_fried_dumplings():
@@ -91,3 +95,17 @@ def test_quotes_and_hypotheticals_do_not_write_scene_facts(net, text):
     before = c.stage_view_state
     assert decide(c, text, now=2.0, variant=0) is None
     assert c.stage_view_state == before
+
+
+def test_plain_cat_role_learns_prop_from_compound(net):
+    c = enter(net, "请扮演一只小猫。")
+    assert c.stage_view_state is not None and c.stage_view_state.prop == ""
+    assert c.stage_view_state.edible
+    out = respond(c, "她说他想吃锅贴，但我只是替她要一口。", variant=0)
+    assert out["operation"]["move"] == "linked"
+    assert c.stage_view_state.prop == "锅贴"
+    assert {(p.kind, p.peer, p.object) for p in c.stage_view_state.facts} == {
+        ("reported", "他", "锅贴"), ("addressed", "她", "锅贴")
+    }
+    want = respond(c, "到底是谁想吃？", variant=1)
+    assert want["operation"]["move"] == "want" and "他" in want["text"] and "锅贴" in want["text"]

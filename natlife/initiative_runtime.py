@@ -104,6 +104,7 @@ class InitiativeSystem:
     basis_reader: object = None
     affect_follow: object = None
     stage_view: object = None
+    program_sketch: object = None
 
     @classmethod
     def load(cls, base, devices=False, version="n1_timing"):
@@ -186,6 +187,7 @@ class InitiatedConversation(Conversation):
         self.recall_basis = None
         self.affect_follow_trace = None
         self.stage_view_state = None
+        self.program_sketch_state = None
         self.opening_seed = self.opening_count = 0
         self.listening_state = None
         self.impressions = None
@@ -227,6 +229,7 @@ class InitiatedConversation(Conversation):
             self.recall_basis = None
             self.affect_follow_trace = None
             self.stage_view_state = None
+            self.program_sketch_state = None
             self.listening_state = None
             self.occasion_ready = None
             self.impulse_offer = None
@@ -320,6 +323,20 @@ class InitiatedConversation(Conversation):
     def _read_turn(self, text, day, *, ablate="", variant=None, idea=None):
         self.witness = None
         self.delivery_option = None
+        program = getattr(self.system, "program_sketch", None)
+        if (
+            program is not None and text is not None and not ablate
+            and self.active_role == "none" and self.delayed is None and self.suspended is None
+            and self.simulation is None and self.floor_action in ("pass", "single")
+            and not getattr(getattr(self, "tape", None), "mode", 0)
+        ):
+            reply, self.program_sketch_state = program.step(
+                text, getattr(self, "program_sketch_state", None)
+            )
+            if reply is not None:
+                return self._operate(
+                    day, reply.text, "program", reply.report, (self.turn + 1,), ablate, variant
+                )
         if (text and variant is None and not ablate and getattr(self.system, "adjustment", None)
                 and self.live_flow is not None and self.floor_action == "pass"):
             from .word_adjustment_session import preference
@@ -1442,6 +1459,7 @@ class InitiatedConversation(Conversation):
         edited.recall_basis = None
         edited.affect_follow_trace = None
         edited.stage_view_state = None
+        edited.program_sketch_state = None
         edited.book = self.book
         if edited.acquired is not None:
             edited.acquired = edited.acquired.clear()

@@ -39,6 +39,7 @@ class Party:
     peer: str
     amount: str = ""
     negative: str = ""
+    object: str = ""
 
 
 @dataclass(frozen=True)
@@ -75,8 +76,13 @@ class Memory:
         if self.exit:
             return c.active_role == "none" and getattr(c, "scene_focus", None) is None
         focus = getattr(c, "scene_focus", None)
+        if focus is None:
+            return bool(
+                self.edible and c.active_role == self.kind
+                and getattr(c, "_origin", lambda _: None)("actor") == self.root
+            )
         return bool(
-            focus and focus.live(c, day, now) and focus.root == self.root
+            focus.live(c, day, now) and focus.root == self.root
             and focus.frame.kind == self.kind and focus.frame.object == self.prop
             and focus.frame.role == self.role and focus.frame.edible == self.edible
         )
@@ -89,7 +95,10 @@ class Memory:
 def _record(memory, item):
     facts = memory.facts or ((memory.evidence,) if memory.evidence else ())
     kept = tuple(x for x in facts if not (x.kind == item.kind and x.peer == item.peer))
-    return replace(memory, evidence=item, facts=(*kept, item)[-8:])
+    prop = memory.prop
+    if not prop and getattr(item, "object", ""):
+        prop = item.object
+    return replace(memory, prop=prop, evidence=item, facts=(*kept, item)[-8:])
 
 
 def _pool(memory):
@@ -129,8 +138,16 @@ def accept(c, out, day, now):
     if out.get("role") != c.active_role:
         return
     if delivered(c, out):
+        mood = out.get("mood", "neutral")
         stage = getattr(c, "scene_focus", None)
-        if not stage or stage.root != c.turn or not stage.live(c, day, now):
+        if stage is None:
+            kind = out.get("stage", {}).get("kind")
+            if kind in PERSONAS and kind == c.active_role:
+                label = {"cat": "小猫", "knight": "骑士", "villain": "反派"}[kind]
+                return Memory(day, c.turn, now, kind, label, "", True,
+                              mood if mood in MOODS else "neutral")
+            return
+        if stage.root != c.turn or not stage.live(c, day, now):
             return
         frame = stage.frame
         if (
@@ -140,7 +157,6 @@ def accept(c, out, day, now):
             or not 0 < len(frame.object) <= 14 or not frame.object.isalnum()
         ):
             return
-        mood = out.get("mood", "neutral")
         return Memory(day, c.turn, now, frame.kind, frame.role, frame.object, frame.edible,
                       mood if mood in MOODS else "neutral")
     if not prior:
@@ -167,19 +183,22 @@ def accept(c, out, day, now):
         move = op.get("move")
         if move == "linked":
             pair = getattr(c, "witness", None)
+            obj = getattr(pair, "desire").object if isinstance(pair, Linked) else ""
             if (prior.exit or not prior.edible or not isinstance(pair, Linked)
                     or any(not isinstance(x, Party) or x.root != prior.root or x.turn != c.turn
                            or x.peer not in out.get("text", "") or c.turn not in out["sources"]
                            for x in (pair.desire, pair.request))
                     or pair.desire.kind != "reported" or pair.request.kind != "addressed"
-                    or not prior.root in out["sources"]):
+                    or not prior.root in out["sources"]
+                    or not obj or not obj.isalnum() or len(obj) > 14
+                    or (prior.prop and prior.prop != obj) or pair.request.object != obj):
                 return
             facts = prior.facts or ((prior.evidence,) if prior.evidence else ())
             kept = tuple(x for x in facts if not (
                 (x.kind == pair.desire.kind and x.peer == pair.desire.peer)
                 or (x.kind == pair.request.kind and x.peer == pair.request.peer)
             ))
-            return replace(prior, evidence=pair.request,
+            return replace(prior, prop=obj, evidence=pair.request,
                            facts=(*kept, pair.desire, pair.request)[-8:])
         if move in WRITES:
             evidence = getattr(c, "witness", None)
@@ -236,6 +255,17 @@ def _clauses(text):
     return [part.strip() for part in re.split(r"[，,；;。]+|(?=但是|但|不过|可是)", text) if part.strip()]
 
 
+def _food(c, text, memory):
+    """Use a stored prop or the learned locator when the role began without one."""
+    if memory.prop:
+        return memory.prop
+    reader = getattr(c.system, "food_span", None)
+    if reader is None:
+        return ""
+    found = reader.scan(text)
+    return found.text if found else ""
+
+
 def _linked(model, memory, c, text, variant):
     parts = _clauses(text)
     if len(parts) != 2 or any(ch in text for ch in "?？"):
@@ -244,11 +274,12 @@ def _linked(model, memory, c, text, variant):
     state = (phase, "empty", memory.edible)
     first = model.encoder.scan(parts[0], state)
     second = model.encoder.scan(parts[1], state)
+    prop = _food(c, parts[0], memory)
     if (
         first.intent != "peer_desire" or first.move != "wish"
         or second.intent != "to_peer" or second.move != "reserve"
         or first.score < CONFIDENCE or second.score < CONFIDENCE
-        or not first.peer or not second.peer or not second.amount
+        or not first.peer or not second.peer or not second.amount or not prop
     ):
         return None
     choice = VARIANTS[variant % len(VARIANTS)]
@@ -256,7 +287,7 @@ def _linked(model, memory, c, text, variant):
     lines = []
     for cue, form_choice in ((first, choice), (second, other)):
         line = model.voice.spell((cue.move, form_choice))
-        values = dict(X=memory.prop, P=cue.peer, Q=cue.amount)
+        values = dict(X=prop, P=cue.peer, Q=cue.amount)
         needed = ARGUMENTS[cue.move]
         if (not line or Counter(k for k in line if k in values) != Counter(needed)
                 or any(not values.get(k) for k in needed)):
@@ -268,12 +299,12 @@ def _linked(model, memory, c, text, variant):
     text = gesture + lines[0] + lines[1]
     root = memory.root
     turn = c.turn + 1
-    desire = Party(root, turn, "reported", first.peer, first.amount)
-    request = Party(root, turn, "addressed", second.peer, second.amount)
+    desire = Party(root, turn, "reported", first.peer, first.amount, object=prop)
+    request = Party(root, turn, "addressed", second.peer, second.amount, object=prop)
     report = dict(
         event="word_use", intent="stage_view", move="linked", release=False,
         actor_source=root, origin=turn, confidence=round(min(first.score, second.score), 6),
-        scene_only=True, performed=False,
+        scene_only=True, performed=False, object=prop,
         explanation="分别记下转述中的想吃者和替人开口的请求；没有交付实物。",
     )
     report["mood"] = memory.mood
@@ -319,10 +350,14 @@ def propose(c, text, day, variant, now):
             # The sharing expert has a more specific accepted request state.
             return
     action = move in WRITES
+    prop = memory.prop
     if action:
         if memory.exit or not memory.edible or not cue.peer:
             return
-        evidence = Party(memory.root, c.turn+1, WRITES[move], cue.peer, cue.amount)
+        prop = _food(c, text, memory)
+        if not prop:
+            return
+        evidence = Party(memory.root, c.turn+1, WRITES[move], cue.peer, cue.amount, object=prop)
     if move in READS and (not evidence or evidence.root != memory.root or evidence.turn > c.turn):
         return
     if move == "back":
@@ -336,7 +371,8 @@ def propose(c, text, day, variant, now):
         return
     choice = VARIANTS[variant % len(VARIANTS)]
     line = model.voice.spell((move, choice))
-    values = dict(N=getattr(c.system, "public_name", None) or "N1", R=memory.role, X=memory.prop,
+    values = dict(N=getattr(c.system, "public_name", None) or "N1", R=memory.role,
+                  X=prop or memory.prop,
                   P=evidence.peer if evidence else "", Q=evidence.amount if evidence else "")
     needed = ARGUMENTS[move]
     if (not line or Counter(k for k in line if k in values) != Counter(needed)
@@ -366,6 +402,7 @@ def propose(c, text, day, variant, now):
                   confidence=round(score, 6), scene_only=True, performed=False, explanation=explanation(move))
     if action:
         report["mood"] = mood
+        report["object"] = prop
     return Proposal(line, tuple(sorted(sources)), report, witness=evidence if action else None)
 
 
