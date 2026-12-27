@@ -191,6 +191,7 @@ def accept(c, out, day, now):
                     or pair.desire.kind != "reported" or pair.request.kind != "addressed"
                     or not prior.root in out["sources"]
                     or not obj or not obj.isalnum() or len(obj) > 14
+                    or obj not in out.get("text", "")
                     or (prior.prop and prior.prop != obj) or pair.request.object != obj):
                 return
             facts = prior.facts or ((prior.evidence,) if prior.evidence else ())

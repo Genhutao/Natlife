@@ -159,3 +159,15 @@ def test_device_equations_and_sample_rng_are_local():
         first = net.make("neutral", seed=951)
         assert net.make("neutral", seed=951) == first and len(first) == 4
         assert torch.equal(torch.random.get_rng_state(), before)
+
+
+def test_after_conversation_cue_free_imagery_is_not_published():
+    ctx = replace(frame(), turn=1)
+    calls = []
+    composer = SimpleNamespace(make=lambda mood, recent: calls.append((mood, recent)) or "海底书店")
+    same, response, decision = reflect(
+        None, ctx, None, "auto", fixed("wander"), composer, Pulse(0, 0), 31
+    )
+    assert same is ctx and not calls
+    assert response["kind"] == "quiet" and not response["summary"]
+    assert decision.action == "rest"

@@ -651,10 +651,17 @@ def reflect(model, frame, system, setting, tempo, composer, state, now, joining=
             result = review(system, flow) if flow is not None else None
             if result:
                 event.update(result)
-            else:
-                # No chat text, profile, evidence or user identifiers reach the composer.
+            elif frame.turn == 0:
+                # Only a page with no conversation may use cue-free imagery.
+                # It is explicitly fictional and carries no observations.
                 brief = composer.make(frame.mood, state.recent)
                 event.update(kind="wander", title="自由联想", summary=brief, details=dict(fiction=True))
+            else:
+                # After a user turn, unrelated generated imagery must not be
+                # presented as the current thought. Stay in attention instead.
+                event.update(kind="quiet", title="维持关注", summary="", details=dict(grounded=False))
+                action = "rest"
+                choice = replace(choice, action="rest")
     if event is not None:
         event.update(
             effective="normal" if event["kind"] == "resonance" else action,
