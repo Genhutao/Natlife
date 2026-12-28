@@ -41,7 +41,7 @@
 
 ## 验证
 
-本轮相关回归为 **68 passed、386 subtests passed**；后续开放自问前置分流加入 5 项测试后，整仓为 **2242 passed、3 skipped、1 deselected、1 warning、10352 subtests passed**。新增源级契约测试在 [test_default_semantic_voice.py](../tests/test_default_semantic_voice.py)，直接语义模块测试在 [test_intimate_semantics.py](../tests/test_intimate_semantics.py)。目录内其它历史未提交产物不属于该改动。
+本轮相关回归为 **68 passed、386 subtests passed**；后续开放自问前置分流加入 5 项测试后，整仓为 **2244 passed、3 skipped、1 deselected、1 warning、10352 subtests passed**。新增源级契约测试在 [test_default_semantic_voice.py](../tests/test_default_semantic_voice.py)，直接语义模块测试在 [test_intimate_semantics.py](../tests/test_intimate_semantics.py)。目录内其它历史未提交产物不属于该改动。
 
 高难题独立编程 90%、可验证自我意识、长时概念记忆与开放场景多跳仍属于未完成目标。
 
@@ -55,3 +55,8 @@
 - `今晚准备喝粥，明天打算去公园` 可按晚上或明天分别回查。
 - `晚上不打算喝粥了` 后回到 `晚饭呢` 不再错误保留旧计划。
 - 转述“某人打算”与“你打算……吗”不会被写入自己的计划。
+
+
+## 显式事件改口
+
+`natlife/event_correction.py` 在会话入口识别“我昨天不是吃了锅贴，是吃了饺子”这类直接对比更正。它移除同日同字段的旧错误记录，将正确事件重新写入原有 OccasionBank，并保留更正轮来源。真实网页验证：原有锅贴记录后说这句话，`corrected_old=true`，下一次问“我昨天吃的什么”返回“那次是饺子”，不再返回锅贴。
