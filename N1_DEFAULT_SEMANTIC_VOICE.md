@@ -41,7 +41,7 @@
 
 ## 验证
 
-本轮相关回归为 **68 passed、386 subtests passed**；后续开放自问前置分流加入 5 项测试后，整仓为 **2259 passed、3 skipped、1 deselected、1 warning、10352 subtests passed**。新增源级契约测试在 [test_default_semantic_voice.py](../tests/test_default_semantic_voice.py)，直接语义模块测试在 [test_intimate_semantics.py](../tests/test_intimate_semantics.py)。目录内其它历史未提交产物不属于该改动。
+本轮相关回归为 **68 passed、386 subtests passed**；后续开放自问前置分流加入 5 项测试后，整仓为 **2264 passed、3 skipped、1 deselected、1 warning、10352 subtests passed**。新增源级契约测试在 [test_default_semantic_voice.py](../tests/test_default_semantic_voice.py)，直接语义模块测试在 [test_intimate_semantics.py](../tests/test_intimate_semantics.py)。目录内其它历史未提交产物不属于该改动。
 
 高难题独立编程 90%、可验证自我意识、长时概念记忆与开放场景多跳仍属于未完成目标。
 
@@ -65,3 +65,8 @@
 ## 嵌套转述与指代歧义
 
 [nested_pronoun.py](natlife/nested_pronoun.py) 会显式拆开转述者、持有观点的人和被谈到的对象，并把被转述的判断标记为 `believed_not_observed`。真实网页验证“小明说小红觉得小刚会迟到，他自己却没迟到。谁可能迟到？”时，回答指向小刚是小红看法中的可能，不当作已确认事实。追问“『他自己』可能指谁？”返回小明与小刚两个候选并声明无法唯一消歧，不再武断答小明。
+
+
+## 自然习惯问句
+
+[occasion_dialogue.py](natlife/occasion_dialogue.py) 识别“最常吃、经常去、通常和谁、常做什么”等自然习惯问法，并交给既有 TraceBank/OccasionBank 习惯记忆，不再让定义头把“我最常吃的是什么”解释成概念定义。真实网页间隔两天重复三次牛肉面后，“我最常吃的是什么”和“我常吃什么”均返回“几次提到的都是牛肉面”，`habit=true`，来源为三次经历。
