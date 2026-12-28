@@ -103,3 +103,11 @@ def test_export_can_combine_separately_verified_batches(tmp_path):
     rows, report = code_archive.build_rows([first, second], protected=[])
     assert report["accepted"] == 20 and len(report["snapshots"]) == 2
     assert len({row["meta"]["problem_uid"] for row in rows}) == 20
+
+
+def test_code_eval_report_tag_is_separate_from_heldout_dataset():
+    from natlife.code_eval import report_path
+
+    assert report_path("code4").name == "code_eval_code4.json"
+    assert report_path("code4", "code4_base304").name == "code_eval_code4_base304.json"
+    assert report_path("code4", "studio400code") != report_path("code4", "code4_base304")

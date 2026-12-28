@@ -71,9 +71,15 @@ def load_dev(tag: str) -> list[dict]:
     return [row for row in rows if row["meta"].get("part") == "dev"]
 
 
-def evaluate(weights: Path, tag: str, *, threads: int = 4, limit: int = 768,
+def report_path(data_tag: str, tag: str | None = None) -> Path:
+    """Keep the held-out dataset name separate from a specific evaluated build."""
+    return RESULTS / f"code_eval_{tag or data_tag}.json"
+
+
+def evaluate(weights: Path, data_tag: str, *, tag: str | None = None,
+             threads: int = 4, limit: int = 768,
              db_path: Path = DEFAULT_DB) -> dict:
-    rows = load_dev(tag)
+    rows = load_dev(data_tag)
     if not rows:
         raise ValueError("no development rows")
     from fusion.frozen import FrozenAdhara
@@ -138,14 +144,15 @@ def evaluate(weights: Path, tag: str, *, threads: int = 4, limit: int = 768,
         con.close()
     report = {
         "protocol": "single greedy held-out generation per unseen synthetic problem; two independent test sets; offline Pyodide only",
-        "tag": tag, "weights": weights.name, "weights_sha256": digest(weights), "lora": lora,
+        "tag": tag or data_tag, "data_tag": data_tag,
+        "weights": weights.name, "weights_sha256": digest(weights), "lora": lora,
         "threads": threads, "max_new_tokens": limit, "dev_cases": len(cases),
         "passed": sum(case["status"] == "passed" for case in cases),
         "parsed": sum(case["parsed"] == "requires_judge" for case in cases),
         "elapsed": round(time.monotonic() - started, 2), "cases": cases,
         "complexity_checked": False,
     }
-    out = RESULTS / f"code_eval_{tag}.json"
+    out = report_path(data_tag, tag)
     if out.exists():
         raise FileExistsError(out)
     write_once(out, (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode())
@@ -162,7 +169,8 @@ def main():
     args = parser.parse_args()
     if args.threads < 1 or not 64 <= args.limit <= 1500:
         parser.error("invalid evaluation limit")
-    report = evaluate(args.weights, args.data_tag, threads=args.threads, limit=args.limit)
+    report = evaluate(args.weights, args.data_tag, tag=args.tag,
+                      threads=args.threads, limit=args.limit)
     print(json.dumps({k: report[k] for k in ("tag", "dev_cases", "passed", "parsed", "elapsed")}, ensure_ascii=False))
 
 
