@@ -306,13 +306,20 @@ class InitiatedConversation(Conversation):
     @torch.inference_mode()
     def step(self, text, day, *, ablate="", variant=None, idea=None):
         phrasing = self.seeded_variant(self.turn) if variant is None else variant
-        plan_reading = correction_reading = nested_reading = None
+        plan_reading = correction_reading = nested_reading = forget_reading = None
         if (
             text and not ablate and self.active_role == "none"
             and not getattr(getattr(self, "tape", None), "mode", 0)
             and self.simulation is None and self.delayed is None and self.suspended is None
             and self.floor_action in ("pass", "single")
         ):
+            if getattr(self.system, "occasions", None) is not None and self.diary is not None:
+                from .memory_forget import apply as forget_memory
+
+                self.diary, forget_reading = forget_memory(
+                    self.system.occasions, self.diary, text, day.toordinal(),
+                    self.turn + 1, phrasing,
+                )
             from .nested_pronoun import step as nested_turn
 
             self.nested_pronoun_state, nested_reading = nested_turn(
@@ -330,7 +337,13 @@ class InitiatedConversation(Conversation):
                 self.diary, correction_reading = correct_event(
                     occasions, self.diary, text, day.toordinal(), self.turn + 1, phrasing
                 )
-        if nested_reading is not None:
+        if forget_reading is not None:
+            self.witness = self.delivery_option = None
+            out = self._operate(
+                day, forget_reading.text, "forget", forget_reading.report(),
+                forget_reading.sources, ablate, phrasing,
+            )
+        elif nested_reading is not None:
             self.witness = self.delivery_option = None
             out = self._operate(
                 day, nested_reading.text, "nested", nested_reading.report(),
@@ -520,8 +533,15 @@ class InitiatedConversation(Conversation):
                     )
                     self.diary = state
                     answered = present_occasion(self.system.occasions, state, outcome)
-                    if answered is not None:
-                        reading, style = answered, "occasion"
+                    if answered is None:
+                        from .occasion_dialogue import Recall
+
+                        answered = Recall(
+                            "眼下没有足够的习惯记录，我不能把某个单次经历当成长期习惯。",
+                            (), dict(event="missing", field=habit_field, habit=False,
+                                     verified=True, confidence=1.0),
+                        )
+                    reading, style = answered, "occasion"
                     occasion_checked = True
                 elif salient_memory.statement(text):
                     from .occasion_dialogue import hear as hear_occasion

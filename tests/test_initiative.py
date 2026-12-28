@@ -202,3 +202,23 @@ def test_nested_pronoun_enters_before_broad_discourse_heads(system):
     assert follow["operation"]["action"] == "resolve_reference"
     assert follow["operation"]["resolved"] is False
     assert follow["sources"] == [1]
+
+
+def test_natural_forget_clears_spaced_habit_and_all_sources(system, monkeypatch):
+    from natlife.occasion_link import load as load_episodes
+
+    monkeypatch.setattr(system, "occasions", load_episodes(capacity=72, verify=True))
+    c = InitiatedConversation(system)
+    c.step("我中午吃了牛肉面。", DAY)
+    c.step("我中午吃了牛肉面。", date.fromordinal(DAY.toordinal() + 2))
+    c.step("我中午吃了牛肉面。", date.fromordinal(DAY.toordinal() + 4))
+    before = c.step("我最常吃的是什么？", date.fromordinal(DAY.toordinal() + 4))
+    assert before["operation"]["habit"] is True
+    forgotten = c.step("把牛肉面那几次都忘掉。", date.fromordinal(DAY.toordinal() + 4))
+    assert forgotten["style"] == "forget"
+    assert forgotten["operation"]["event"] == "forget"
+    assert forgotten["operation"]["removed_rows"] == 3
+    assert forgotten["operation"]["removed_habits"] >= 1
+    after = c.step("我最常吃的是什么？", date.fromordinal(DAY.toordinal() + 4))
+    assert after["operation"].get("habit") is not True
+    assert "牛肉面" not in after["text"]
