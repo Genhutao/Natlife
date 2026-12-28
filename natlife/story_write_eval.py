@@ -33,8 +33,8 @@ TAKE = 1024
 THROUGH = 88053
 
 
-def cohort(sealed):
-    rows = list(read_pairs(24, TAKE, CORPUS, THROUGH))
+def cohort(sealed, stop=TAKE, through=THROUGH):
+    rows = list(read_pairs(24, stop, CORPUS, through))
     _, info = partition(rows)
     data = [(i, r) for i, r in rows if split(i, CORPUS) == (0 if sealed else 1)]
     if not data:
@@ -85,20 +85,44 @@ def metrics(rows):
 
 
 @torch.inference_mode()
-def run(name, tag, threads, sealed):
+def run(name, tag, threads, sealed, eval_stop=TAKE, eval_through=THROUGH,
+        witness_stop=None, witness_through=None):
     if not tag.isalnum() or not name.isalnum() or threads < 1:
         raise ValueError("invalid options")
+    if not 24 < eval_stop <= CORPUS or eval_through < 1:
+        raise ValueError("invalid evaluation cohort")
     out = ROOT / "results" / ("story_write_" + tag + ".json")
     local = STORE / ("story_write_" + tag + ".details.json")
     if out.exists() or local.exists():
         raise FileExistsError(tag)
-    data, info = cohort(sealed)
+    data, info = cohort(sealed, eval_stop, eval_through)
     train = json.loads((ROOT / "results" / ("train_" + name + ".json")).read_text("utf8"))
     path = STORE / (name + ".pt")
     if digest(path) != train["sha256"]:
         raise ValueError("adapter changed")
     witness = train["curriculum"].get("listening", {})
-    if witness and (witness["sha256"] != info["sha256"] or witness["histories"] != info["histories"]):
+    ws = witness.get("stop", TAKE) if witness_stop is None else witness_stop
+    wt = witness.get("through", THROUGH) if witness_through is None else witness_through
+    archive_ok = True
+    if witness:
+        if eval_stop > ws or eval_through > wt:
+            archive_ok = False
+        elif (ws, wt) != (eval_stop, eval_through):
+            full = list(read_pairs(24, ws, CORPUS, wt))
+            _, archive = partition(full)
+            subset = list(read_pairs(24, eval_stop, CORPUS, eval_through))
+            by_serial = {i: pair for i, pair in full}
+            archive_ok = (
+                archive["sha256"] == witness["sha256"]
+                and archive["histories"] == witness["histories"]
+                and all(by_serial.get(i) == pair for i, pair in subset)
+            )
+        else:
+            archive_ok = (
+                info["sha256"] == witness["sha256"]
+                and info["histories"] == witness["histories"]
+            )
+    if not archive_ok:
         raise ValueError("different paired training archive")
     begin = monotonic()
     fw = client_for(str(path), threads=threads).fw
@@ -121,6 +145,8 @@ def run(name, tag, threads, sealed):
         model=name,
         weights=train["sha256"],
         archive=info["sha256"],
+        evaluation_cohort=dict(start=24, stop=eval_stop, through=eval_through),
+        witness_cohort=dict(start=24, stop=ws, through=wt),
         details=digest(local),
         sealed=sealed,
         threads=threads,
@@ -151,4 +177,8 @@ if __name__ == "__main__":
     p.add_argument("tag")
     p.add_argument("--threads", type=int, default=2)
     p.add_argument("--sealed", action="store_true")
+    p.add_argument("--eval-stop", type=int, default=TAKE)
+    p.add_argument("--eval-through", type=int, default=THROUGH)
+    p.add_argument("--witness-stop", type=int)
+    p.add_argument("--witness-through", type=int)
     run(**vars(p.parse_args()))

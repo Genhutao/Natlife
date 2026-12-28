@@ -4,9 +4,10 @@ from pathlib import Path
 import pytest
 import torch
 
+from natlife.stage_food_span import Reader as FoodSpanReader
 from natlife.stage_view import StageFacts
 from natlife.stage_view_model import Reader
-from natlife.stage_view_session import enter, respond, system
+from natlife.stage_view_session import decide, enter, respond, system
 
 ROOT = Path(__file__).resolve().parents[1] / "natlife" / "adapters"
 
@@ -14,13 +15,13 @@ ROOT = Path(__file__).resolve().parents[1] / "natlife" / "adapters"
 @pytest.fixture(scope="module")
 def net():
     needed = (
-        "n1_stage_view_o", "n1_role_focus_m", "n1_sprout",
+        "n1_stage_view_u", "n1_role_focus_m", "n1_sprout",
         "n1_referent_share", "n1_word_sharing_commit", "n1_word_sharing_context",
     )
     if not all((ROOT / (name + ".pt")).exists() for name in needed):
         pytest.skip("optional local role checkpoints required")
     torch.set_num_threads(1)
-    return system("n1_stage_view_o", "n1_role_focus_m")
+    return system("n1_stage_view_u", "n1_role_focus_m")
 
 
 @pytest.fixture
@@ -77,7 +78,7 @@ def test_addressed_party_self_preference_remains_unknown(net):
     ),
 )
 def test_query_reader_learns_short_party_spans(text, peer):
-    reader = Reader.load("n1_stage_view_o")
+    reader = Reader.load("n1_stage_view_u")
     reading = reader.encoder.scan(text, ("playing", "reported", True))
     assert reading.intent == "whose_desire" and reading.peer == peer
 
@@ -107,3 +108,26 @@ def test_later_refusal_in_the_same_scene_rebinds_the_reported_party(net):
     assert [x.kind for x in c.witness.items] == ["reported", "addressed", "refused"]
     reply = respond(c, "他想吃吗？", variant=c.turn)
     assert reply["operation"]["move"] == "no_desire" and "他" in reply["text"]
+
+def test_plain_cat_can_enter_scene_with_unseen_food_word(net):
+    worker = system("n1_stage_view_u", "n1_role_focus_m")
+    worker.food_span = FoodSpanReader.load("n1_food_span_c")
+    c = enter(worker, "请扮演一只小猫。")
+    out = respond(c, "她说他想吃三明治，但我只是替她要一口。", variant=0)
+    assert out["operation"]["move"] == "linked"
+    assert c.stage_view_state.prop == "三明治"
+    assert not out["operation"].get("performed")
+    follow = respond(c, "到底是谁想吃？", variant=c.turn)
+    assert follow["operation"]["move"] == "want" and "三明治" in follow["text"]
+
+@pytest.mark.parametrize(
+    "text",
+    ("转述一遍：她说她想吃三明治。", "如果她说她想吃芝士怎么办？", "她说披萨在车里。"),
+)
+def test_new_food_forms_do_not_turn_quotes_or_hypotheticals_into_facts(net, text):
+    worker = system("n1_stage_view_u", "n1_role_focus_m")
+    worker.food_span = FoodSpanReader.load("n1_food_span_c")
+    c = enter(worker, "请扮演一只小猫。")
+    before = c.stage_view_state
+    assert decide(c, text, now=2.0, variant=0) is None
+    assert c.stage_view_state == before

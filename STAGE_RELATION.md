@@ -69,3 +69,22 @@ python -B -m natlife.stage_view_bundle o --seed 606629 --steps 3000
 python -B -m natlife.stage_view_subject_eval
 python -B -m pytest -q tests/test_stage_view_subject.py tests/test_stage_view_links.py
 ```
+
+
+## 2026-12-28 多长度未见对象与反事实边界
+
+`n1_food_span_a` 在 7 条人工未见食物表达上只能读对 1 条，190 个参考留出中错 16 条，错误集中于把“三明治”读成“治”、把“芝士”读成“士”。`b` 用不含原留出词的宽食物课程续训，参考留出升为 199/200，但人工 7 条仍只对 5 条。`c` 再加入不绑定具体词表的偶发汉字组合，只回放原句法，不把冻结留出词放进训练；结果为参考留出 **200/200**、新生成 400/400、人工 7 条 **7/7**。不过更开放的说法仍不能由这 7 条外推。
+
+`n1_stage_view_o` 对已知食物和逐人追问稳定，但对“她说他想吃三明治”等短句中的未知食物会拒绝。`r` 冻结词法与边界特征，只更新语义输出头，先恢复了新食物分类并保住人物跨度；再加入“转述、引用、如果、翻译、举例”与同一句式生成的正反对照后，最终 `u` 的固定独立角色场景保持 **14/14**，人物与关系 **22/23**，并能把芝士、三明治、披萨、鱼丸、虾滑完整接进同一短时场景。网页真实输入“她说他想吃三明治……”后得到“他也馋三明治了”，不再把对象截成“治”；随后问“到底是谁想吃”仍回到他。
+
+本机最终入口：
+
+```text
+python -B -m natlife.stage_food_span_chars_fit --tag c --parent b --steps 2800 --batch 64 --seed 991702 --rate .00065
+python -B -m natlife.stage_view_records_quoted_fit u --parent r --steps 4000 --batch 64 --seed 415718 --rate .001
+python -B -m natlife.stage_view_bundle u --seed 606629 --steps 3000
+python -B -m natlife.stage_food_span_eval
+python -B -m natlife.stage_view_subject_eval
+```
+
+父候选 `r` 和 `b` 只留在被忽略的本机权重目录；可公开报告为 `train_n1_food_span_b.json`、`train_n1_food_span_c.json`、`train_n1_stage_view_reader_r.json`、`train_n1_stage_view_reader_u.json`、`train_n1_stage_view_u.json` 与 `food_span_compare_2026_12_28.json`。网页显式参数改为 `--stage-view n1_stage_view_u --food-span n1_food_span_c`。

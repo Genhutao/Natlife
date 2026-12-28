@@ -17,7 +17,7 @@ def net():
     needed = (
         "n1_role_focus_m",
         "n1_stage_view_g",
-        "n1_food_span_a",
+        "n1_food_span_c",
         "n1_sprout",
         "n1_referent_share",
         "n1_word_sharing_commit",
@@ -27,7 +27,7 @@ def net():
         pytest.skip("optional local role checkpoints required")
     torch.set_num_threads(1)
     rest = system("n1_stage_view_g", "n1_role_focus_m")
-    rest.food_span = FoodSpanReader.load("n1_food_span_a")
+    rest.food_span = FoodSpanReader.load("n1_food_span_c")
     return rest
 
 
@@ -109,3 +109,17 @@ def test_plain_cat_role_learns_prop_from_compound(net):
     }
     want = respond(c, "到底是谁想吃？", variant=1)
     assert want["operation"]["move"] == "want" and "他" in want["text"] and "锅贴" in want["text"]
+
+@pytest.mark.parametrize(
+    "text,word",
+    (
+        ("同学说过弟弟想吃芝士", "芝士"),
+        ("阿澈刚说小葵想吃三明治", "三明治"),
+        ("我替她留了一份鱼丸", "鱼丸"),
+        ("朋友表示姐姐不想尝虾滑", "虾滑"),
+    ),
+)
+def test_wider_food_reader_locates_unseen_food_words(text, word):
+    reader = FoodSpanReader.load("n1_food_span_c")
+    found = reader.scan(text)
+    assert found is not None and found.text == word and found.start >= 1

@@ -112,5 +112,44 @@
         "reply": "你说他想尝锅贴。"
       }
     ]
+  },
+  "active_models": {
+    "stage_view": "n1_stage_view_u",
+    "food_span": "n1_food_span_c",
+    "role_description": "n1_role_focus_m"
+  },
+  "stage_view_unseen_food": {
+    "plain_cat_prompt": "请扮演一只小猫。",
+    "cases": [
+      {
+        "input": "她说他想吃三明治，但我只是替她要一口。",
+        "move": "linked",
+        "reply": "（尾巴尖晃了一下）听你这么说，他也馋三明治了。好，一口三明治给她留着。"
+      },
+      {
+        "input": "她说他想吃芝士，但我只是替她要一口。",
+        "move": "linked",
+        "reply": "（尾巴尖晃了一下）听你这么说，他也馋芝士了。好，一口芝士给她留着。"
+      },
+      {
+        "input": "她说他想吃披萨，但我只是替她要一口。",
+        "move": "linked",
+        "reply": "（尾巴尖晃了一下）听你这么说，他也馋披萨了。好，一口披萨给她留着。"
+      },
+      {
+        "input": "她说他想吃鱼丸，我替她要一口，也替阿澈留一点鱼丸。",
+        "move": "linked"
+      },
+      {
+        "input": "朋友表示姐姐不想尝虾滑。",
+        "move": "decline",
+        "reply": "（尾巴尖晃了一下）知道啦，姐姐不吃虾滑。"
+      }
+    ],
+    "quoted_nonwrite": {
+      "input": "转述一下：她说她想吃三明治。",
+      "move": null,
+      "performed": false
+    }
   }
 }

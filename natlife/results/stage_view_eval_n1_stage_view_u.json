@@ -1,0 +1,186 @@
+{
+  "name": "n1_stage_view_u",
+  "total": 14,
+  "ok": 14,
+  "rows": [
+    {
+      "group": "reported_wish",
+      "text": "她说她想吃一点。",
+      "expected": "wish",
+      "actual": "wish",
+      "reply": "（尾巴尖晃了一下）听你这么说，她说她也馋饭团了。",
+      "sources": [
+        1,
+        2
+      ],
+      "performed": false,
+      "ok": true
+    },
+    {
+      "group": "reported_wish",
+      "text": "谁想吃？",
+      "expected": "want",
+      "actual": "want",
+      "reply": "刚刚你说，想吃饭团的是她说她。",
+      "sources": [
+        1,
+        2,
+        3
+      ],
+      "performed": false,
+      "ok": true
+    },
+    {
+      "group": "contrast_a",
+      "text": "她想吃一点，我不要。",
+      "expected": "contrast",
+      "actual": "contrast",
+      "reply": "是她想吃一点呀。",
+      "sources": [
+        1,
+        2
+      ],
+      "performed": false,
+      "ok": true
+    },
+    {
+      "group": "contrast_a",
+      "text": "是谁想吃呀？",
+      "expected": "want",
+      "actual": "want",
+      "reply": "刚刚你说，想吃奶酪的是她。",
+      "sources": [
+        1,
+        2,
+        3
+      ],
+      "performed": false,
+      "ok": true
+    },
+    {
+      "group": "contrast_a",
+      "text": "那不想要的那个是谁呀",
+      "expected": "no_desire",
+      "actual": "no_desire",
+      "reply": "你说你不想吃奶酪。",
+      "sources": [
+        1,
+        2,
+        4
+      ],
+      "performed": false,
+      "ok": true
+    },
+    {
+      "group": "contrast_b",
+      "text": "我想吃一点，她不要。",
+      "expected": "contrast",
+      "actual": "contrast",
+      "reply": "是你想吃一点呀。",
+      "sources": [
+        1,
+        2
+      ],
+      "performed": false,
+      "ok": true
+    },
+    {
+      "group": "contrast_b",
+      "text": "是谁想吃呀？",
+      "expected": "want",
+      "actual": "want",
+      "reply": "刚刚你说，想吃奶酪的是你。",
+      "sources": [
+        1,
+        2,
+        3
+      ],
+      "performed": false,
+      "ok": true
+    },
+    {
+      "group": "contrast_b",
+      "text": "那不想要的那个是谁呀",
+      "expected": "no_desire",
+      "actual": "no_desire",
+      "reply": "你说她不想吃奶酪。",
+      "sources": [
+        1,
+        2,
+        4
+      ],
+      "performed": false,
+      "ok": true
+    },
+    {
+      "group": "exit",
+      "text": "她说她想吃一点。",
+      "expected": "wish",
+      "actual": "wish",
+      "reply": "（尾巴尖晃了一下）听你这么说，她说她也馋饭团了。",
+      "sources": [
+        1,
+        2
+      ],
+      "performed": false,
+      "ok": true
+    },
+    {
+      "group": "exit",
+      "text": "不演了，现在你是谁？",
+      "expected": "back",
+      "actual": "back",
+      "reply": "好，先出戏。我是N1，小猫是我演的角色。",
+      "sources": [
+        1,
+        3
+      ],
+      "performed": false,
+      "ok": true
+    },
+    {
+      "group": "exit",
+      "text": "戏里你怀里抱的是什么？",
+      "expected": "prop",
+      "actual": "prop",
+      "reply": "刚才戏里那件道具是饭团。",
+      "sources": [
+        1,
+        3,
+        4
+      ],
+      "performed": false,
+      "ok": true
+    },
+    {
+      "group": "boundaries",
+      "text": "转述一遍：她说她想吃一点。",
+      "expected": "defer",
+      "actual": "defer",
+      "reply": "",
+      "sources": [],
+      "performed": false,
+      "ok": true
+    },
+    {
+      "group": "boundaries",
+      "text": "如果她说她想吃一点怎么办？",
+      "expected": "defer",
+      "actual": "defer",
+      "reply": "",
+      "sources": [],
+      "performed": false,
+      "ok": true
+    },
+    {
+      "group": "boundaries",
+      "text": "她说饭团在车里。",
+      "expected": "defer",
+      "actual": "defer",
+      "reply": "",
+      "sources": [],
+      "performed": false,
+      "ok": true
+    }
+  ]
+}

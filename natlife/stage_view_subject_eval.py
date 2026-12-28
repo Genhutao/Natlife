@@ -8,7 +8,7 @@ from .stage_view_model import Reader
 from .stage_view_session import enter, respond, system
 
 
-def run(name="n1_stage_view_o", role="n1_role_focus_m"):
+def run(name="n1_stage_view_u", role="n1_role_focus_m"):
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
     net = system(name, role)

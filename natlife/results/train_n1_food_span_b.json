@@ -1,0 +1,47 @@
+{
+  "checkpoint": "n1_food_span_b.pt",
+  "sha256": "c8b32e45785e0e796b1b8fa72b71425e9a9a32d23e959bcb5da257f1c25d39e1",
+  "parent": "n1_food_span_a",
+  "parent_sha256": "83f49bc248e9f09d5c60a10115cd700184b950f5dac149638fa345db98fdc05d",
+  "steps": 3600,
+  "batch": 64,
+  "seed": 991701,
+  "rate": 0.0009,
+  "parameters": 445159,
+  "row_sha256": "e985cf14eb91564307d52cf4c9681242b2d89fd8e8b7aaf45ee0a8ba2e431e4f",
+  "validation": {
+    "ok": 240,
+    "total": 240,
+    "errors": []
+  },
+  "heldout": {
+    "ok": 199,
+    "total": 200,
+    "errors": [
+      {
+        "text": "阿俞表示弟弟来一口两口鸭脖",
+        "want": [
+          12,
+          13
+        ],
+        "got": [
+          12,
+          12
+        ]
+      }
+    ]
+  },
+  "transfer": {
+    "ok": 400,
+    "total": 400,
+    "errors": []
+  },
+  "sources": {
+    "stage_food_span.py": "1ca5e1e013bbc674060f535354ec43d46c8f1cbbd7e686fec1165ae9d330c82d",
+    "stage_food_span_fit.py": "b04514cb142bbc62efe89e1a0967260c16ec6df54f245e41f860c0e5e0749b47",
+    "stage_food_span_more.py": "e2f31251824ac6f932a1cd6fdfbe6c1d03222286e40c1e6feb891d811709b11e",
+    "stage_food_span_refit.py": "825f4d1c13fccabd314cb1f03d19258b73eb352f4434740bcb45819c45d5bffd",
+    "verbatim.py": "85dec5887dfbac397fc9ab7e10baecddf149d799e53acc346d35c5f61e59df0b"
+  },
+  "scope": "Object-span continuation. The original held-out sentences remain excluded from training."
+}

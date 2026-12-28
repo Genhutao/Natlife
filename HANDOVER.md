@@ -1,8 +1,8 @@
 # Galaxy v0.1 交接记录
 
-> **2026-12-27 复测入口** · 当前聊天入口为 [18297](http://127.0.0.1:18297/)，它的隔离复测入口是 [18297?transient](http://127.0.0.1:18297/?transient)。18296 保留为未启用 `n1_trace_context_a` 的对照。18297 显式载入 `n1_trace_context_a` 与 `n1_role_focus_m`、`n1_stage_view_o`、`n1_referent_share`、`n1_program_sketch_factors`、`statement_source_observedc` 与 `n1_place_surveyc`。转述主体、替人请求和逐人追问见 [STAGE_RELATION.md](STAGE_RELATION.md)，入门程序入口与边界见 [PROGRAM_ENTRY.md](PROGRAM_ENTRY.md)。公开仓库未包含个人档案、原始私聊、教师密钥或权重。
+> **2026-12-28 复测入口** · 当前聊天入口为 [18297](http://127.0.0.1:18297/)，它的隔离复测入口是 [18297?transient](http://127.0.0.1:18297/?transient)。18296 保留为未启用 `n1_trace_context_a` 的对照。18297 显式载入 `n1_trace_context_a` 与 `n1_role_focus_m`、`n1_stage_view_u`、`n1_food_span_c`、`n1_referent_share`、`n1_program_sketch_factors`、`statement_source_observedc` 与 `n1_place_surveyc`。转述主体、替人请求和逐人追问见 [STAGE_RELATION.md](STAGE_RELATION.md)，入门程序入口与边界见 [PROGRAM_ENTRY.md](PROGRAM_ENTRY.md)。公开仓库未包含个人档案、原始私聊、教师密钥或权重。
 
-> 最新整仓 Python 回归为 **2133 passed、3 skipped、1 warning、10352 subtests passed**，`python -B -u -m natlife.dialogue_chain --foreground-slots 1 --tag candidate` 为 **57/57、15/15 组完整**；本轮相关定向回归为 **103 passed**。当前网页实测已通过逐人追问、饭菜经历与跨 0/2/4 天三种写法的习惯区分、位置传闻与亲眼核实、倾听静默和入门程序边界。静置主动发言曾在没有新输入 13.27 秒后产生 `voluntary=true` 的消息。`她说他想吃锅贴，但我只是替她要一口` 继续保存两个事实；`n1_stage_view_o` 能回答“她本人意愿未知”“他本人想吃”“第三个人没有依据”，并允许同一幕的复合句保存三名主体的转述/替人请求。这仍只覆盖短句和有限改写。开放容器多跳、高难独立编程和自我意识尚未达标，目标继续保持 active。
+> 最新整仓 Python 回归为 **2141 passed、3 skipped、1 warning、10352 subtests passed**，`python -B -u -m natlife.dialogue_chain --foreground-slots 1 --tag candidate` 为 **57/57、15/15 组完整**；本轮相关定向回归为 **54 passed**。当前网页实测已通过逐人追问、饭菜经历与跨 0/2/4 天三种写法的习惯区分、位置传闻与亲眼核实、倾听静默和入门程序边界。静置主动发言曾在没有新输入 13.27 秒后产生 `voluntary=true` 的消息。`她说他想吃锅贴，但我只是替她要一口` 继续保存两个事实；`n1_stage_view_u` 能回答“她本人意愿未知”“他本人想吃”“第三个人没有依据”，允许同一幕的复合句保存三名主体的转述/替人请求，并能在真实网页中完整处理未见食物“三明治、芝士、披萨、鱼丸、虾滑”。食物跨度 `n1_food_span_c` 的原 200 条留出为 200/200，人工 7 条为 7/7；这仍只覆盖短句和有限改写。开放容器多跳、高难独立编程和自我意识尚未达标，目标继续保持 active。
 
 > **2026-12-26 最新接手入口 · [完整目标、实测差距与分阶段计划](HANDOVER_PLAN.md)**
 > [安静、倾听与开口实验](N1_VOICE_SCOPE.md)能区分部分双重否定，旧短语和名字识别有回退，未替换默认配置。
@@ -117,3 +117,6 @@ python -m natlife.galaxy_runtime
 ## 工程注意事项
 
 Adhara2 子模块与 `external/adhara2_hf_artifacts/hf_soul_full` 本地基座需分别准备。多轮编码末尾只去掉 EOS，不重复添加 AI_ID。计算 loss 时移位一位并遮蔽 prompt。旧低秩合并要考虑极窄层的 SVD 实际秩。升级系统提示需同步重测各基线。数据和模型的文件散列由验证器校对。训练和 GPU 验证请按 [手册](GALAXY_RUN.md) 指定的依赖环境执行。
+
+
+> 后台候选：`studio384`（秩 384、220 模块、228,710,400 可训练参数）已从 `studio320` 启动 5757 步训练，使用 9824 段扩展教师窗口；完成前不计入成果。当前聊天服务继续使用已验证的 N1 多专家，不替换为未通过联合/跨日评估的 Adhara 候选。
