@@ -41,6 +41,13 @@ def resolve(model, diary, text, day, turn, *, background=False):
         current = (model.advance(diary, day, turn) if diary is not None
                    else Diary(turn=turn, day=day))
         return replace(current, focus=None, previous=0, pending=None), None
+    from .salient_memory import statement as salient_statement
+
+    if salient_statement(text):
+        return model.step(
+            diary, text, day, turn, threshold=0.55, mode="walk",
+            batch=3, budget=1 if background else 12,
+        )
     intent, confidence = model.pivot.decide(text)
     current = model.advance(diary, day, turn)
     budget = 1 if background else 12

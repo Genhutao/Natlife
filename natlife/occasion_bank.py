@@ -20,6 +20,7 @@ from .imprint import Imprint
 from .native_projection import HORIZON, WIDTH
 from .occasion_model import FIELDS, PERIODS, WEATHER, OccasionReader, Reading
 from .refocus import NAME, Refocus, decide
+from . import salient_memory
 
 
 FOOD_CLAUSE = re.compile(
@@ -48,6 +49,31 @@ def supplement_food(item, text):
         words[2] = food
         return replace(item, words=tuple(words))
     return item
+
+
+SPECIFIC = frozenset(("person", "place", "activity", "feeling", "weather"))
+
+
+def retention_floor(focus):
+    """Specific multi-clue recall can recover a faint row before generic pruning."""
+    return 0.10 if any(c.field in SPECIFIC for c in focus.anchors) else 0.16
+
+
+def supplement_event(item, text):
+    """Add typed activity/feeling only for a committed high-impact statement."""
+    if item is None or item.action not in ("record", "append", "amend") or not salient_memory.statement(text):
+        return item
+    words = list(item.words)
+    person = salient_memory.person(text)
+    if person:
+        words[0] = person
+    if words[1] and salient_memory.activity(words[1]) == words[1]:
+        words[1] = ""
+    if not words[3]:
+        words[3] = salient_memory.activity(text)
+    if not words[4]:
+        words[4] = salient_memory.feeling(text)
+    return replace(item, words=tuple(words))
 
 
 def fingerprint(key):
@@ -419,9 +445,21 @@ class OccasionBank(nn.Module):
         state = self.advance(state, day, turn)
         clear = replace(state, focus=None, previous=0)
         item = parsed if parsed is not None else self.reader.read(text)
+        salient = salient_memory.statement(text)
+        if salient:
+            if item is None:
+                item = Reading("record", "none", 0, 0, 0, ("", "", "", "", ""), 0.92, ())
+            elif item.action in ("record", "append", "amend"):
+                item = replace(item, confidence=max(item.confidence, 0.92))
+            else:
+                item = replace(item, action="record", target="none",
+                               confidence=max(item.confidence, 0.92))
         if item is None or item.confidence < threshold:
             return clear, None
         item = supplement_food(item, text)
+        item = supplement_event(item, text)
+        if salient:
+            impact = max(impact, 0.92)
         try:
             if item.action in ("record", "append", "amend"):
                 ns, observed = self.store(state, item, impact)
@@ -472,9 +510,10 @@ class OccasionBank(nn.Module):
         hits = {c.field: (() if c.field in mask else state.postings.get(c.address, ())) for c in anchors}
         pool = sorted(set().union(*hits.values()))
         p = dict(zip(pool, self.retained([rows[i] for i in pool], state.day, state.turn), strict=True))
+        floor = retention_floor(focus)
         lists = {
             k: sorted(
-                (i for i in ids if p[i] >= 0.16),
+                (i for i in ids if p[i] >= floor),
                 key=lambda i: (p[i] * rows[i].reliability, rows[i].turn),
                 reverse=True,
             )

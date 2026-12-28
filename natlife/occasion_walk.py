@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 import torch
 
 from .refocus import decide
+from .occasion_bank import retention_floor
 
 
 @dataclass(frozen=True)
@@ -77,13 +78,14 @@ def visit(bank, state, focus, cursor, k, batch, mask):
             # retention head. Payloads stay inactive until their visit.
             rows = [state.rows[i] for i in ids]
             merits = bank.retained(rows, state.day, state.turn)
+            floor = retention_floor(focus)
             rem = tuple(
                 i
                 for _, i in sorted(
                     (
                         (score * e.reliability, i)
                         for i, e, score in zip(ids, rows, merits, strict=True)
-                        if score >= 0.16
+                        if score >= floor
                     ),
                     reverse=True,
                 )

@@ -439,6 +439,32 @@ class InitiatedConversation(Conversation):
                     )
                     if tease_result is not None:
                         reading, style = tease_result, "tease"
+            if reading is None and getattr(self.system, "occasions", None) is not None:
+                from . import salient_memory
+
+                if salient_memory.statement(text):
+                    from .occasion_dialogue import hear as hear_occasion
+
+                    self.diary, salient = hear_occasion(
+                        self.system.occasions, self.diary, text, now, self.turn + 1,
+                        available=True, background=False,
+                    )
+                    if salient is not None and salient.details.get("event") in (
+                        "record", "append", "amend"
+                    ):
+                        reading, style = salient, "occasion"
+                elif salient_memory.question(text):
+                    state, outcome = self.system.occasions.step(
+                        self.diary, text, now, self.turn + 1,
+                        threshold=0.55, mode="walk", budget=12,
+                    )
+                    self.diary = state
+                    if outcome is not None and outcome.status == "answer":
+                        from .occasion_dialogue import present as present_occasion
+
+                        answered = present_occasion(self.system.occasions, state, outcome)
+                        if answered is not None:
+                            reading, style = answered, "occasion"
             if reading is None and self.acquired is not None:
                 from .preference_dialogue import propose as preference_turn
 

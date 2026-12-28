@@ -203,3 +203,26 @@ def test_plain_food_phrase_is_recalled_by_same_day_and_period(net):
     for turn, text in enumerate(("昨天中午我和小林在河边吃面。", "昨天中午我吃了什么？"), 1):
         state, answer = hear(net, state, text, 740406, turn)
     assert answer is not None and "面" in answer.text and answer.sources == (1,)
+
+
+def test_high_impact_statement_is_recorded_before_affective_clarification(net):
+    state, answer = hear(
+        net, None, "今天我和小林彻底吵架到分手，心里非常难过。", 740406, 1
+    )
+    assert answer is not None and "小林" in answer.text and "吵架" in answer.text
+    assert answer.sources == (1,) and len(state.rows) == 1 and state.rows[0].impact >= 0.92
+    state, recalled = net.step(
+        state, "之前小林发生了什么让我非常难过？", 740430, 2,
+        threshold=0.55, mode="walk", budget=12,
+    )
+    assert recalled is not None and recalled.status == "answer"
+    assert recalled.field == "activity" and recalled.value == "吵架" and recalled.sources == (1,)
+
+
+def test_normal_lunch_fades_uncued_but_specific_clues_recover_after_24_days(net):
+    state, first = hear(net, None, "今天中午我在车站和小林吃面。", 740406, 1)
+    assert first is not None and state.rows
+    _, uncued = hear(net, state, "我以前中午吃了什么？", 740430, 2)
+    assert uncued is None or "面" not in uncued.text
+    _, cued = hear(net, state, "我想想，线索是车站和小林，那次中午吃了什么？", 740430, 3)
+    assert cued is not None and "面" in cued.text and cued.sources == (1,)
