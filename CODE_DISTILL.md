@@ -61,6 +61,12 @@
 
 [public_code_course.py](natlife/public_code_course.py) 将私有共识 `code4`、HumanEval 与 sanitized MBPP 合并。去重后共 579 个唯一提示，其中 464 道训练题、115 道开发题。真实 Adhara tokenizer 调度预览得到 464 道可训练题、186 个代码批次，重复 11 次共 2,046 个代码步，长样本跳过数为 0；配合 `wave107` 的 5,854 回放步，总课程为 7,900 步。相比 `code4` 的 25 题重复 81 次，更新仍约占三成，但题目和批次多样性显著增加。[public_code_fit.py](natlife/public_code_fit.py) 是从 studio 父模型启动扩展代码专用的入口。当前运行中的 `studio400code` 尚未结束，因此这些公开语料只完成导出与单元验证，尚未启动新训练，也不把公开题数当作能力提升。
 
+## 公开开发集独立评测
+
+[public_code_eval.py](natlife/public_code_eval.py) 从导出行加载 `dev` 分片，只把生成的 `solve` 代码与未进入模型输入的原题测试送入隔离 Pyodide Worker。HumanEval 的 `check(solve)` 与 MBPP 的断言会在 Worker 内执行，失败按语法、断言或运行时错误分类。沙盒对照已通过。
+
+在 `--limit 64 --max-tasks 1` 烟测下，`studio304` 对 HumanEval/157 生成语法错误，报告 0/1，耗时 19.3 秒，结果见 [public_code_eval_public_smoke304.json](natlife/results/public_code_eval_public_smoke304.json)。这是判题链路烟测，不是完整开发集基线。完整 109 道公开开发题评测尚未运行，不能从烟测推断通过率。
+
 ## 训练出口
 
 [代码快照导出](natlife/code_archive.py) 要求至少 20 道共识样本，按题面哈希划分训练/开发集，并筛查固定目标题目的文本重合。它输出 Message/Target JSONL，不包含测试。
