@@ -51,18 +51,26 @@
 
 
 
-## 运行中的 program110 执行验证批
+## program110 分批生成与执行验证
 
-2026-12-29 启动 `program110`，序号 1000–1199、种子 824714。该批继续把题面、两份实现和两套测试分到互不可见的请求中，使用 `.tools/` 中不提交的教师凭据，账本批上限 20,000,000 token。启动后的第一批 100 题已连续完成题面和两份独立实现阶段。题面阶段共 110 次请求，100 个有效，另有 10 个双重格式／结构／签名拒绝；两份实现阶段结束时累计 342 次请求，累计有效 295 个，扣除 100 个有效题面后得到 195 个有效实现响应，覆盖 200 个独立实现任务中的绝大多数。累计另有 24 个不完整、23 个格式／导入／危险构造拒绝，不能进入最终组合。随后完成 `program_audit` 第一批 100 题阶段并切换到序号 1100 的下一轮 `program_problem`。截至该边界三阶段共 576 次请求、486 个有效；扣除前两阶段 295 个有效，得到 191 个有效独立测试生成响应。其余包括 66 个双重格式／重复测试／值类型等拒绝及 24 个不完整响应，不能假装有效。此数仍只是生成层统计：两份实现必须随后在离线 WASM 中执行、逐输入一致、两套测试各自达到确认门槛，批未完成前不创建训练快照，也不计作新增可信代码题。
+2026-12-29 启动 `program110`，序号 1000–1199、种子 824714。该批继续把题面、两份实现和两套测试分到互不可见的请求中，使用 `.tools/` 中不提交的教师凭据，账本批上限 20,000,000 token。
 
-完成后的固定接续命令如下，现有文件存在时应由各入口拒绝覆盖，不能把多次运行写进同一快照：
+第一批 100 题已经完成全部生成阶段和离线 Pyodide／WASM 验收：
+
+- 题面阶段 110 次请求，100 个有效，10 个因双重格式、结构或签名拒绝。
+- 实现阶段结束时累计 342 次请求、295 个有效；扣除有效题面后得到 195 个有效实现响应。另累计 24 个不完整与 23 个格式／导入／危险构造拒绝。
+- 测试生成阶段结束时累计 576 次请求、486 个有效；扣除前两阶段后得到 191 个有效独立测试响应，另有 66 个格式／重复测试／值类型等拒绝及 24 个不完整响应。
+- 离线执行验收对 100 道题执行了 172 个候选实现，共覆盖 2,067 个测试输入。最终 **接受 19 道、拒绝 81 道**。拒绝构成为：两份实现行为分歧 42、独立测试确认不足 25、缺少必要部件 11、两份实现重复 3。
+- 接受题写入本机私有快照 `natlife/adapters/studio/code3program110_part1_verified.json`，其行哈希为 `2b57e7f3a3621f452cc57066d536c95e4aedca91eca2b98cdc5ab770632131b3`。公开脱敏统计见 [program110_part1_verification.json](natlife/results/program110_part1_verification.json)。
+
+第二个序号段 1100–1199 仍在生成。完成后只验证该段，不重复覆盖 part1：
 
 ```powershell
-python -B -m natlife.program_teacher verify --db natlife/adapters/studio/usage.sqlite3 --out natlife/adapters/studio/code3program110_verified_threshold.json --start 1000 --count 200 --seed 824714
-python -B -m natlife.code_archive natlife/adapters/studio/code3batch1_verified_threshold.json natlife/adapters/studio/code3batch2_verified_threshold.json natlife/adapters/studio/code3batch3_verified_threshold.json natlife/adapters/studio/code3program110_verified_threshold.json --tag code5
+python -B -m natlife.program_teacher verify --db natlife/adapters/studio/usage.sqlite3 --out natlife/adapters/studio/code3program110_part2_verified.json --start 1100 --count 100 --seed 824714
+python -B -m natlife.code_archive natlife/adapters/studio/code3batch1_verified_threshold.json natlife/adapters/studio/code3batch2_verified_threshold.json natlife/adapters/studio/code3batch3_verified_threshold.json natlife/adapters/studio/code3program110_part1_verified.json natlife/adapters/studio/code3program110_part2_verified.json --tag code5
 ```
 
-`code5` 的接受数、训练／开发划分、与固定保护题目的重叠屏、不能进入训练文本的测试材料及数据哈希都以 `code_archive` 报告为准。即使接受数增加，也必须重新跑固定高难题与公开开发题门控；训练损失或题目数量不替代独立编程成绩。
+`code5` 的接受数、训练／开发划分、与固定保护题目的重叠屏、不能进入训练文本的测试材料及数据哈希都以 `code_archive` 报告为准。19/100 是教师生成数据经执行门控的接受率，不是 Galaxy 的编程成绩；仍必须重新跑固定高难题与公开开发题门控。
 
 ## GitHub 公开代码题库扩展
 
