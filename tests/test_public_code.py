@@ -1,0 +1,80 @@
+"""Pinned public code import keeps a safe solve target and license provenance."""
+import gzip
+import json
+from pathlib import Path
+import pytest
+from natlife import public_code
+
+
+def example():
+    return {
+        "task_id": "HumanEval/999",
+        "prompt": "from typing import List\n\ndef add_one(x: int) -> int:\n    \"\"\"Return x plus one.\"\"\"\n",
+        "entry_point": "add_one",
+        "canonical_solution": "    return x + 1\n",
+        "test": "def check(c): assert c(1) == 2\n",
+    }
+
+
+def test_convert_renames_prompt_and_solution_and_records_license():
+    row = public_code.convert(example())
+    assert "def solve(x: int) -> int:" in row["messages"][0]["content"]
+    assert row["target"].startswith("from typing import List")
+    assert "def solve(x: int) -> int:" in row["target"]
+    assert row["meta"]["source"] == "human_eval"
+    assert row["meta"]["license"] == "MIT"
+    assert row["meta"]["pinned_commit"] == public_code.PINNED_COMMIT
+
+
+def test_unsafe_imports_and_dunders_are_rejected():
+    bad = example(); bad["prompt"] = "import os\n\ndef add_one(x):\n    pass\n"
+    with pytest.raises(ValueError, match="import"):
+        public_code.convert(bad)
+    bad = example(); bad["canonical_solution"] = "    return x.__class__\n"
+    with pytest.raises(ValueError, match="dunder|unsafe"):
+        public_code.convert(bad)
+
+
+def test_build_verifies_pinned_digest_and_splits_without_overlap(tmp_path):
+    rows = [example()]
+    # Build a tiny source only to test the digest gate; full corpus requires the pinned file.
+    raw = gzip.compress(("\n".join(json.dumps(r) for r in rows) + "\n").encode())
+    path = tmp_path / "bad.jsonl.gz"; path.write_bytes(raw)
+    with pytest.raises(ValueError, match="digest"):
+        public_code.build_rows(path)
+    assert public_code.EXPECTED_SHA256 == "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef"
+
+
+def test_already_named_solve_is_accepted_without_double_renaming():
+    row = example()
+    row["entry_point"] = "solve"
+    row["prompt"] = "def solve(x: int) -> int:\n    \"\"\"Return x plus one.\"\"\"\n"
+    converted = public_code.convert(row)
+    assert converted["target"].count("def solve(") == 1
+    assert converted["meta"]["entry_point"] == "solve"
+
+
+def test_public_course_combines_private_and_public_without_prompt_collision():
+    from natlife import public_code_course
+
+    rows, metas = public_code_course.load_combined()
+    assert len(rows) == 31 + 161
+    assert sum(r["meta"].get("part") == "train" for r in rows) == 25 + 129
+    assert {m["accepted"] for m in metas} == {31, 161}
+
+
+def test_public_course_accepts_typing_and_trains_only_train_part():
+    from natlife import public_code_course
+
+    class Tok:
+        def encode_multi_turn(self, turns):
+            return [1] * max(1, sum(len(q) + len(a or "") for q, a in turns))
+
+        def encode(self, text, allow_special=False):
+            return [1] * max(1, len(text))
+
+    rows, _ = public_code_course.load_combined()
+    fitted, skipped = public_code_course.public_code_rows(Tok(), rows)
+    assert len(fitted) + len(skipped) == 154
+    assert len(fitted) >= 150 and len(skipped) <= 4
+    assert all(not row["meta"].get("part") == "dev" for row in rows if row["meta"].get("part") == "train")

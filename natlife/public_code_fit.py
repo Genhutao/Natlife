@@ -1,0 +1,34 @@
+"""Train a code-specialized studio child on private consensus code plus public MIT HumanEval."""
+from __future__ import annotations
+
+import argparse
+
+from .joint_fit import train
+from .public_code_course import schedule
+
+MATERIALS = (
+    "public_code.py", "public_code_course.py", "public_code_fit.py",
+    "code_archive.py", "code_course.py", "code_fit.py", "program_teacher.py",
+    "breadth_course.py", "breadth_fit.py", "fork_archive.py", "studio_forks.py",
+    "visit_course.py", "visit_eval.py",
+)
+
+
+def run(tag, parent, rank, threads, interval, seed):
+    train(
+        tag, "code4", threads, rank, interval, 0, seed,
+        parent_tag=parent, course=schedule,
+        extra_sources=tuple(p + ".py" for p in MATERIALS),
+        rates=dict(write=0.00009, read=0.000012, general=0.000004),
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tag", required=True)
+    parser.add_argument("--parent", default="studio304")
+    parser.add_argument("--rank", type=int, default=400)
+    parser.add_argument("--threads", type=int, default=8)
+    parser.add_argument("--interval", type=int, default=100)
+    parser.add_argument("--seed", type=int, default=417293)
+    run(**vars(parser.parse_args()))

@@ -49,6 +49,16 @@
 
 25 条训练样本在当前 tokenizer 下长度范围为 639–3155，没有超过 3800 的安全过滤线。`studio304` 已在 `code4` 的 6 道开发题上完成独立基线，结果为 **0/6 完整通过、0/6 可解析**，耗时 525.64 秒，三题生成到上限后为语法错误、两题缺少 `solve`、一题在 432 token 处结束但语法无效。报告见 [code_eval_code4_base304.json](natlife/results/code_eval_code4_base304.json)。随后已启动 `studio400code`，从 `studio304` 提升到秩 400，25 道代码训练题重复 81 次共 2,025 个代码步，与 `wave107` 的 5,854 步广域回放混排，总计 7,879 步。训练尚未完成，不把训练步数或样本合格率当作程序能力提升。
 
+
+
+## GitHub 公开代码题库扩展
+
+2026-12-29 增加了公开 MIT 许可 HumanEval 的固定版本导入路径，来源为 `openai/human-eval` 提交 `b9453e8f1865df0a0057a1383767caa400acfbcf`，数据 blob `998d25196e17af24daf9b6cb3a975fe752528e46`。数据文件 SHA256 为 `b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef`，许可证全文保存在 [THIRD_PARTY_LICENSES/HumanEval-MIT.txt](THIRD_PARTY_LICENSES/HumanEval-MIT.txt)。
+
+新增 [public_code.py](natlife/public_code.py) 把 164 道公开题严格改写为统一 `solve` 入口，并只允许安全导入、函数定义、常量赋值与禁用调用审计。最终接受 161 道，拒绝 3 道：`HumanEval/91` 和 `/162` 使用未允许导入，`/160` 使用被禁用的反射调用。逐题在独立命名空间用原题测试执行标准解，161 道全部通过后导出；该本地验证不生成额外训练文本。保留 129 道训练、32 道公开开发。
+
+[public_code_course.py](natlife/public_code_course.py) 将私有共识 `code4` 的 25 道训练题与 HumanEval 的 129 道训练题合并，共 154 道训练题、38 道开发题，192 个提示全部唯一。课程仍使用 `wave107` 广域回放，代码批次按原约 2,048 步目标扩为更多不同题、更少重复。[public_code_fit.py](natlife/public_code_fit.py) 是从 studio 父模型启动扩展代码专用的入口。当前运行中的 `studio400code` 尚未结束，因此这一新语料只完成导出与单元验证，尚未启动新训练，也不把公开题数当作能力提升。
+
 ## 训练出口
 
 [代码快照导出](natlife/code_archive.py) 要求至少 20 道共识样本，按题面哈希划分训练/开发集，并筛查固定目标题目的文本重合。它输出 Message/Target JSONL，不包含测试。
