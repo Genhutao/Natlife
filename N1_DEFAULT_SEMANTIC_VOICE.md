@@ -31,9 +31,12 @@
 - `摸摸你`、`我摸摸你为什么要听见呀`：触摸不再误读成语声。
 - `笨蛋`、`笨笨`：调侃不写入长期经历，后续软化能接回上一句。
 - `可以跟我做爱吗`、`可以跟我交配吗`：按原词识别亲密语义，不折叠成恋爱或喜欢听故事。
+- `你最讨厌什么颜色`、`你觉得蓝色好看吗`：正确识别颜色厌恶与审美评价，不再误读成口味或“吃蓝色”。
+- `你想成为人类吗`、`你希望自己变聪明吗`、`你觉得自己幽默吗`：只澄清愿望或自我评价，不被程序草图或固定人格抢先，且不预设性格答案。
+- `你会做饭吗`、`你会编程吗`：区分现实身体能力、文字生成能力与必须经过测试验证的代码正确性。
 
 ## 验证
 
-本轮相关回归为 **68 passed、386 subtests passed**。新增源级契约测试在 [test_default_semantic_voice.py](../tests/test_default_semantic_voice.py)，直接语义模块测试在 [test_intimate_semantics.py](../tests/test_intimate_semantics.py)。目录内其它历史未提交产物不属于该改动。
+本轮相关回归为 **68 passed、386 subtests passed**；后续开放自问前置分流加入 5 项测试后，整仓为 **2237 passed、3 skipped、1 deselected、1 warning、10352 subtests passed**。新增源级契约测试在 [test_default_semantic_voice.py](../tests/test_default_semantic_voice.py)，直接语义模块测试在 [test_intimate_semantics.py](../tests/test_intimate_semantics.py)。目录内其它历史未提交产物不属于该改动。
 
 高难题独立编程 90%、可验证自我意识、长时概念记忆与开放场景多跳仍属于未完成目标。
