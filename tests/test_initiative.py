@@ -161,6 +161,42 @@ def test_comparison_question_is_understood_and_never_written_as_trait(system):
     assert follow["operation"]["answered"] is False and follow["operation"]["written"] is False
 
 
+def test_condition_is_typed_without_occasion_or_growth_write(system):
+    c = InitiatedConversation(system)
+    c.speech_seed = 0
+    first = c.step("如果明天不下雨，我就去公园。", DAY)
+    assert first["style"] == "condition"
+    assert first["operation"]["event"] == "condition" and first["operation"]["action"] == "store"
+    assert first["operation"]["conditional"] and not first["operation"]["written"]
+    assert first["recorded"] is False and not (first.get("growth") or {}).get("examples")
+    alt = c.step("要是下雨呢？", DAY)
+    assert alt["style"] == "condition" and alt["operation"]["action"] == "opposite_not_specified"
+    assert alt["sources"] == [1] and alt["operation"]["inferred"] is None
+    assert any(word in alt["text"] for word in ("没有说", "不能把", "缺一条", "不能推出"))
+    assert alt["recorded"] is False
+    certain = c.step("那明天一定去公园吗？", DAY)
+    assert certain["style"] == "condition" and certain["operation"]["action"] == "conditional_not_certain"
+    assert certain["sources"] == [1]
+    assert any(word in certain["text"] for word in ("不一定", "不能答成一定", "只有前提", "不是“无论"))
+
+
+def test_left_object_clue_survives_but_current_location_is_not_overclaimed(system):
+    c = InitiatedConversation(system)
+    c.speech_seed = 0
+    c.step("我昨天跟阿澈去了图书馆，借了一本讲星星的书。", DAY)
+    dropped = c.step("回家路上我把那本讲星星的书落在公交车上了。", DAY)
+    assert dropped["style"] == "object_trace"
+    assert dropped["operation"]["action"] == "remember_last_seen"
+    assert dropped["operation"]["object"] == "讲星星的书" and dropped["operation"]["place"] == "公交车"
+    assert dropped["recorded"] is False and not (dropped.get("growth") or {}).get("examples")
+    query = c.step("那本书现在可能在哪儿？", DAY)
+    assert query["style"] == "object_trace"
+    assert query["operation"]["action"] == "recall_last_known" and query["sources"] == [2]
+    assert query["operation"]["last_known"] == "公交车" and not query["operation"]["current_verified"]
+    assert "最后" in query["text"] and query["recorded"] is False
+    assert any(word in query["text"] for word in ("核实", "无法确认", "不能确认"))
+
+
 def test_ordinary_role_speech_and_own_decision_to_resume(system):
     c = InitiatedConversation(system)
     c.step("请你扮演一只小猫。", DAY)
@@ -222,6 +258,22 @@ def test_nested_pronoun_enters_before_broad_discourse_heads(system):
     assert follow["operation"]["action"] == "resolve_reference"
     assert follow["operation"]["resolved"] is False
     assert follow["sources"] == [1]
+
+
+def test_general_belief_report_preempts_literal_place_reader(system):
+    c = InitiatedConversation(system)
+    first = c.step("小红说小刚认为阿澈会把钥匙交给小雨。", DAY)
+    assert first["style"] == "nested"
+    assert first["operation"]["event"] == "nested_pronoun" and first["operation"]["action"] == "clarify"
+    assert first["operation"]["reporter"] == "小红" and first["operation"]["holder"] == "小刚"
+    assert first["operation"]["subject"] == "阿澈" and first["operation"]["observed"] is None
+    assert first["recorded"] is False
+    holder = c.step("谁认为钥匙会交给小雨？", DAY)
+    assert holder["style"] == "nested" and holder["operation"]["action"] == "resolve_holder"
+    assert holder["operation"]["holder"] == "小刚" and holder["sources"] == [1]
+    witness = c.step("小刚真的看见钥匙交出去了吗？", DAY)
+    assert witness["style"] == "nested" and witness["operation"]["action"] == "witness_unstated"
+    assert witness["operation"]["observed"] is None and witness["sources"] == [1]
 
 
 def test_natural_forget_clears_spaced_habit_and_all_sources(system, monkeypatch):

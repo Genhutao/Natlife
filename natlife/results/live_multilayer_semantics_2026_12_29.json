@@ -1,0 +1,551 @@
+{
+  "probe": "synthetic live multilayer semantics",
+  "sequences": [
+    [
+      {
+        "turn": 1,
+        "input": "如果明天不下雨，我就去公园。",
+        "text": "我听见的是：前提「明天不下雨」，后果或行动「去公园」。先记住这层依赖，不把它当无条件事实。",
+        "style": "condition",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "condition",
+          "action": "store",
+          "condition": "明天不下雨",
+          "action_original": "去公园",
+          "negative": true,
+          "conditional": true,
+          "certainty": false,
+          "written": false,
+          "confidence": 0.98
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 2,
+        "input": "要是下雨呢？",
+        "text": "「下雨」和原条件「明天不下雨」的成立方向相反，所以既不能推出仍会「去公园」，也不能推出一定不会。",
+        "style": "condition",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "condition",
+          "action": "opposite_not_specified",
+          "condition": "下雨",
+          "matched_condition": "明天不下雨",
+          "action_original": "去公园",
+          "relation": "opposite_polarity",
+          "inferred": null,
+          "written": false,
+          "confidence": 0.99
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 3,
+        "input": "那明天一定去公园吗？",
+        "text": "不一定。刚才原话是：如果「明天不下雨」，就「去公园」。它只在该条件下成立，并不是无条件保证。",
+        "style": "condition",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "condition",
+          "action": "conditional_not_certain",
+          "condition": "明天不下雨",
+          "action_original": "去公园",
+          "certainty": false,
+          "written": false,
+          "confidence": 0.99
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 4,
+        "input": "要是不下雨呢？",
+        "text": "如果条件写成「明天不下雨」，原话对应的行动是「去公园」。",
+        "style": "condition",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "condition",
+          "action": "same_condition",
+          "condition": "不下雨",
+          "matched_condition": "明天不下雨",
+          "action_original": "去公园",
+          "relation": "same_polarity",
+          "written": false,
+          "confidence": 0.98
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 5,
+        "input": "那如果下暴雨呢？",
+        "text": "你换成「下暴雨」后已经超出原条件。我不能把「去公园」无条件搬过去。",
+        "style": "condition",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "condition",
+          "action": "unrelated_condition",
+          "condition": "下暴雨",
+          "matched_condition": "明天不下雨",
+          "relation": "different_core",
+          "inferred": null,
+          "written": false,
+          "confidence": 0.98
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      }
+    ],
+    [
+      {
+        "turn": 1,
+        "input": "我昨天跟阿澈去了图书馆，借了一本讲星星的书。",
+        "text": "这次我记下了「阿澈、图书馆、借星星书」。",
+        "style": "occasion",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "record",
+          "field": "none",
+          "confidence": 0.8292955160140991,
+          "probes": [],
+          "visits": [],
+          "discovered": 0,
+          "trace": [],
+          "revised": [],
+          "habit": false
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 2,
+        "input": "回家路上我把那本讲星星的书落在公交车上了。",
+        "text": "你刚说把「讲星星的书」忘在「公交车」。这里记的是你说出的经历；现在是否仍在原处还需要新的观察。",
+        "style": "object_trace",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          2
+        ],
+        "operation": {
+          "event": "object_trace",
+          "action": "remember_last_seen",
+          "object": "讲星星的书",
+          "place": "公交车",
+          "epistemic": "reported_last_known",
+          "current_verified": false,
+          "written": false,
+          "confidence": 0.98
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 3,
+        "input": "那本书现在可能在哪儿？",
+        "text": "这条位置线索指向「公交车」，来源是你把它落下的那轮。它说明最后报告，不证明此刻实物就在那里。",
+        "style": "object_trace",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          2
+        ],
+        "operation": {
+          "event": "object_trace",
+          "action": "recall_last_known",
+          "object": "讲星星的书",
+          "last_known": "公交车",
+          "current_verified": false,
+          "confidence": 0.98
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 4,
+        "input": "它还在公交车上吗？",
+        "text": "不能确认现在一定在「公交车」。你最后报告的是「公交车」；之后它有没有移动或被归还，还没有核实。",
+        "style": "object_trace",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          2
+        ],
+        "operation": {
+          "event": "object_trace",
+          "action": "current_location_uncertain",
+          "object": "讲星星的书",
+          "last_known": "公交车",
+          "asked": "公交车",
+          "same_report": true,
+          "current_verified": false,
+          "confidence": 0.98
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      }
+    ],
+    [
+      {
+        "turn": 1,
+        "input": "小红说小刚认为阿澈会把钥匙交给小雨。",
+        "text": "我拆成观点层：小红转述了小刚的认为，小刚觉得阿澈可能会「把钥匙交给小雨」。这只说明小刚持有什么看法，没有确认事情已经发生。",
+        "style": "nested",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "nested_pronoun",
+          "action": "clarify",
+          "outer": "小红",
+          "believer": "小刚",
+          "target": "阿澈",
+          "claim": "把钥匙交给小雨",
+          "reporter": "小红",
+          "holder": "小刚",
+          "subject": "阿澈",
+          "relation": "把钥匙交给小雨",
+          "modality": "reported_belief",
+          "fact_status": "believed_not_observed",
+          "observed": null,
+          "answered": false,
+          "fixed_persona": false,
+          "confidence": 0.97
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 2,
+        "input": "谁认为钥匙会交给小雨？",
+        "text": "按原话，「把钥匙交给小雨」是小刚的看法，小红是转述者。两层身份不能混在一起。",
+        "style": "nested",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "nested_pronoun",
+          "action": "resolve_holder",
+          "holder": "小刚",
+          "reporter": "小红",
+          "subject": "阿澈",
+          "claim": "把钥匙交给小雨",
+          "relation": "把钥匙交给小雨",
+          "observed": null,
+          "fact_status": "believed_not_observed",
+          "confidence": 0.98
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 3,
+        "input": "小刚真的看见钥匙交出去了吗？",
+        "text": "“认为”不等于“看见”。原句没有给出小刚的观察记录，我不能用转述补成事实。",
+        "style": "nested",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "nested_pronoun",
+          "action": "witness_unstated",
+          "asked_witness": "小刚",
+          "holder": "小刚",
+          "reporter": "小红",
+          "claim": "把钥匙交给小雨",
+          "observed": null,
+          "fact_status": "believed_not_observed",
+          "confidence": 0.98
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 4,
+        "input": "谁说的？",
+        "text": "说这句话的外层说话人是小红，原话中的看法持有人是小刚，行动主体是阿澈。三者在原句里分工不同。",
+        "style": "nested",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "nested_pronoun",
+          "action": "resolve_speaker",
+          "reporter": "小红",
+          "holder": "小刚",
+          "subject": "阿澈",
+          "observed": null,
+          "confidence": 0.97
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      }
+    ],
+    [
+      {
+        "turn": 1,
+        "input": "如果周末阿澈来，我就做饭，不是每天都做。",
+        "text": "我听见的是：前提「周末阿澈来」，后果或行动「做饭，不是每天都做」。先记住这层依赖，不把它当无条件事实。",
+        "style": "condition",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "condition",
+          "action": "store",
+          "condition": "周末阿澈来",
+          "action_original": "做饭，不是每天都做",
+          "negative": false,
+          "conditional": true,
+          "certainty": false,
+          "written": false,
+          "confidence": 0.98
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 2,
+        "input": "那要是阿澈不来呢？",
+        "text": "「阿澈不来」和原条件「周末阿澈来」的成立方向相反，所以既不能推出仍会「做饭，不是每天都做」，也不能推出一定不会。",
+        "style": "condition",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "condition",
+          "action": "opposite_not_specified",
+          "condition": "阿澈不来",
+          "matched_condition": "周末阿澈来",
+          "action_original": "做饭，不是每天都做",
+          "relation": "opposite_polarity",
+          "inferred": null,
+          "written": false,
+          "confidence": 0.99
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 3,
+        "input": "那周末一定做饭吗？",
+        "text": "不一定。刚才原话是：如果「周末阿澈来」，就「做饭，不是每天都做」。它只在该条件下成立，并不是无条件保证。",
+        "style": "condition",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "condition",
+          "action": "conditional_not_certain",
+          "condition": "周末阿澈来",
+          "action_original": "做饭，不是每天都做",
+          "certainty": false,
+          "written": false,
+          "confidence": 0.99
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 4,
+        "input": "阿澈来的时候呢？",
+        "text": "如果条件写成「周末阿澈来」，原话对应的行动是「做饭，不是每天都做」。",
+        "style": "condition",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "condition",
+          "action": "same_condition",
+          "condition": "阿澈来",
+          "matched_condition": "周末阿澈来",
+          "action_original": "做饭，不是每天都做",
+          "relation": "same_polarity",
+          "written": false,
+          "confidence": 0.98
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      }
+    ]
+  ]
+}

@@ -191,6 +191,8 @@ class InitiatedConversation(Conversation):
         from .recent_plan import RecentPlan
 
         self.plan_state = RecentPlan()
+        self.conditional_state = None
+        self.object_trace_state = None
         self.nested_pronoun_state = None
         self.repair_state = None
         self.definition_state = None
@@ -306,7 +308,7 @@ class InitiatedConversation(Conversation):
     @torch.inference_mode()
     def step(self, text, day, *, ablate="", variant=None, idea=None):
         phrasing = self.seeded_variant(self.turn) if variant is None else variant
-        plan_reading = correction_reading = nested_reading = forget_reading = None
+        plan_reading = correction_reading = nested_reading = forget_reading = condition_reading = object_reading = None
         if (
             text and not ablate and self.active_role == "none"
             and not getattr(getattr(self, "tape", None), "mode", 0)
@@ -332,6 +334,16 @@ class InitiatedConversation(Conversation):
             self.plan_state, plan_reading = plan_turn(
                 self.plan_state, text, day.toordinal(), self.turn + 1, phrasing
             )
+            from .conditional_plan import step as condition_turn
+
+            self.conditional_state, condition_reading = condition_turn(
+                self.conditional_state, text, day.toordinal(), self.turn + 1, phrasing
+            )
+            from .object_trace import step as object_turn
+
+            self.object_trace_state, object_reading = object_turn(
+                self.object_trace_state, text, day.toordinal(), self.turn + 1, phrasing
+            )
             occasions = getattr(self.system, "occasions", None)
             if occasions is not None:
                 from .event_correction import apply as correct_event
@@ -350,6 +362,18 @@ class InitiatedConversation(Conversation):
             out = self._operate(
                 day, nested_reading.text, "nested", nested_reading.report(),
                 nested_reading.sources, ablate, phrasing,
+            )
+        elif condition_reading is not None:
+            self.witness = self.delivery_option = None
+            out = self._operate(
+                day, condition_reading.text, "condition", condition_reading.report(),
+                condition_reading.sources, ablate, phrasing,
+            )
+        elif object_reading is not None:
+            self.witness = self.delivery_option = None
+            out = self._operate(
+                day, object_reading.text, "object_trace", object_reading.report(),
+                object_reading.sources, ablate, phrasing,
             )
         elif correction_reading is not None:
             self.witness = self.delivery_option = None
@@ -1546,7 +1570,7 @@ class InitiatedConversation(Conversation):
         if addressed is not None and act != addressed.signal:
             addressed = None  # A supervised correction has precedence.
         if self.acquired is not None and text is not None:
-            if output.get("style") in ("preference", "definition", "repair", "comparison"):
+            if output.get("style") in ("preference", "definition", "repair", "comparison", "condition", "object_trace"):
                 change = None
                 output["growth"] = self.acquired.metrics()
             elif change is not None and (change.signal is None or change.signal == act):
