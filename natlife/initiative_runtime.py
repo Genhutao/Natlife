@@ -191,6 +191,7 @@ class InitiatedConversation(Conversation):
         from .recent_plan import RecentPlan
 
         self.plan_state = RecentPlan()
+        self.nested_pronoun_state = None
         self.repair_state = None
         self.definition_state = None
         self.tease_state = None
@@ -305,13 +306,18 @@ class InitiatedConversation(Conversation):
     @torch.inference_mode()
     def step(self, text, day, *, ablate="", variant=None, idea=None):
         phrasing = self.seeded_variant(self.turn) if variant is None else variant
-        plan_reading = correction_reading = None
+        plan_reading = correction_reading = nested_reading = None
         if (
             text and not ablate and self.active_role == "none"
             and not getattr(getattr(self, "tape", None), "mode", 0)
             and self.simulation is None and self.delayed is None and self.suspended is None
             and self.floor_action in ("pass", "single")
         ):
+            from .nested_pronoun import step as nested_turn
+
+            self.nested_pronoun_state, nested_reading = nested_turn(
+                self.nested_pronoun_state, text, self.turn + 1, phrasing
+            )
             from .recent_plan import step as plan_turn
 
             self.plan_state, plan_reading = plan_turn(
@@ -324,7 +330,13 @@ class InitiatedConversation(Conversation):
                 self.diary, correction_reading = correct_event(
                     occasions, self.diary, text, day.toordinal(), self.turn + 1, phrasing
                 )
-        if correction_reading is not None:
+        if nested_reading is not None:
+            self.witness = self.delivery_option = None
+            out = self._operate(
+                day, nested_reading.text, "nested", nested_reading.report(),
+                nested_reading.sources, ablate, phrasing,
+            )
+        elif correction_reading is not None:
             self.witness = self.delivery_option = None
             out = self._operate(
                 day, correction_reading.text, "correction", correction_reading.report(),

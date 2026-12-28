@@ -189,3 +189,16 @@ def test_explicit_event_correction_replaces_old_food_and_recalls_new(system, mon
     recalled = c.step("我昨天吃的什么？", DAY)
     assert "饺子" in recalled["text"]
     assert "锅贴" not in recalled["text"]
+
+
+def test_nested_pronoun_enters_before_broad_discourse_heads(system):
+    c = InitiatedConversation(system)
+    first = c.step("小明说小红觉得小刚会迟到，他自己却没迟到。谁可能迟到？", DAY)
+    assert first["style"] == "nested"
+    assert first["operation"]["event"] == "nested_pronoun"
+    assert first["operation"]["candidates"] == ["小明", "小刚"]
+    follow = c.step("“他自己”可能指谁？", DAY)
+    assert follow["style"] == "nested"
+    assert follow["operation"]["action"] == "resolve_reference"
+    assert follow["operation"]["resolved"] is False
+    assert follow["sources"] == [1]
