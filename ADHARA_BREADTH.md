@@ -58,3 +58,17 @@ python -B -m natlife.breadth_fit --tag studio256 --archive wave102a --parent stu
 - 训练集 481 段、开发集 130 段超过 640 词元，归档时逐段确认不超过 4096 词元。长度仅限制静态容量，不证明长程语义能力。
 
 公开仓库只保留汇总 [breadth_wave108.json](natlife/results/breadth_wave108.json)，不包含本机私有对话快照。
+
+
+## wave109 区分与归档
+
+`broad109` 完成后，以 `through=154160` 冻结 42000–53999 区间。归档链为 `wide83 → wave102a → wave102b → wave107 → wave108 → wave109`。冻结快照 SHA256 为 `b53c356f314522272c7714b5a216cbb37760e393fc54bfdc50521ee20e78343e`。
+
+- 区间内生成成功 11,969 条，取得同模型独立复核 11,881 条。
+- 区间内有 1,207 条片段，排除 1,273 条早于区间保留线的产物。
+- 复核拒绝 385 条，未完成复核 88 条，缺少有效复核 31 条。
+- 与旧开发题、旧结尾或旧提示重合而排除 1,731 条，去重或旧开头排除 25 条；新记录之间共享 54 种新表述。
+- 新记录分成训练 7,534 段、33,070 轮，开发 933 段、4,083 轮；训练侧 408 段、开发侧 56 段超过 640 词元，归档时逐段确认不超过 4096 词元。
+- 冻结快照保留训练 62 对、开发 16 对既有同末句干预，并继续重放旧语言与经历课程。新批次长度只说明静态容量，不证明长程语义能力。
+
+本机私有原始快照位于 ignored 的 `natlife/adapters/studio/wave109.breadth.jsonl`。公开仓库只提交汇总 [breadth_wave109.json](natlife/results/breadth_wave109.json)。冻结命令为 `python -B -m natlife.wave_archive --tag wave109 --prior wide83 wave102a wave102b wave107 wave108 --seed 27138 --start 42000 --end 54000 --through 154160`。
