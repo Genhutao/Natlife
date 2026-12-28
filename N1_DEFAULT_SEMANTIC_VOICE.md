@@ -35,6 +35,10 @@
 - `你想成为人类吗`、`你希望自己变聪明吗`、`你觉得自己幽默吗`：只澄清愿望或自我评价，不被程序草图或固定人格抢先，且不预设性格答案。
 - `你会做饭吗`、`你会编程吗`：区分现实身体能力、文字生成能力与必须经过测试验证的代码正确性。
 
+## DirectML 对照
+
+使用项目指定的独立依赖目录 `.tools/torch241` 在 Radeon RX 5500 XT 上运行 PyTorch 2.4.1 与 torch-directml 0.2.5.dev240914。完整 [growth_gpu](natlife/results/gpu_n1_growth.json) 15 个模型、[depth_gpu](natlife/results/gpu_n1_depth_heads.json) 8 个模型、[choices_gpu](natlife/results/gpu_choices_semanticvoice.json) 8 个模型和 [reactivation_gpu](natlife/results/gpu_semanticview.json) 8 个模型全部通过。新训练的头 `n1_preference_voice`、`n1_orientation_voice`、`n1_intention_voice`、`n1_joint_voice_witness`、`n1_depth_voice`、`n1_social_subject_voice` 在 GPU 与 CPU 上的全部选择一致，最大绝对误差低于 0.0024 且低于 0.01 门限。该证据只证明前向数值与决策一致，不代表整机训练或端到端网页已在 GPU 运行。
+
 ## 验证
 
 本轮相关回归为 **68 passed、386 subtests passed**；后续开放自问前置分流加入 5 项测试后，整仓为 **2237 passed、3 skipped、1 deselected、1 warning、10352 subtests passed**。新增源级契约测试在 [test_default_semantic_voice.py](../tests/test_default_semantic_voice.py)，直接语义模块测试在 [test_intimate_semantics.py](../tests/test_intimate_semantics.py)。目录内其它历史未提交产物不属于该改动。
