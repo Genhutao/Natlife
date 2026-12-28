@@ -39,6 +39,20 @@ FIELD_QUERY = (
     ("weather", re.compile(r"天气|下雨还是|晴天还是|下雪还是|什么天气")),
 )
 FIELD_LABEL = dict(person="同伴", place="地点", food="食物", activity="活动", feeling="感受", weather="天气")
+HABIT_QUERY = (
+    ("food", re.compile(r"我(?:最常|常常|经常|通常|总是|老是|习惯|常|平时(?:常|多)?)(?:吃|选|点|爱吃的?|喜欢吃的?)?(?:的)?(?:是)?(?:什么|啥)")),
+    ("place", re.compile(r"我(?:最常|常常|经常|通常|总是|平时|老是|常)(?:去|到)(?:的)?(?:是)?(?:哪里|哪儿|哪)")),
+    ("person", re.compile(r"我(?:最常|常常|经常|通常|总是|平时|老是|常)(?:和|跟)(?:谁|哪些人)(?:一起)?(?:吃|去|玩)?")),
+    ("activity", re.compile(r"我(?:最常|常常|经常|通常|总是|平时|老是|常)(?:做|干|玩)(?:的)?(?:是)?(?:什么|啥)")),
+    ("feeling", re.compile(r"我(?:通常|一般|常常|经常)(?:的)?(?:心情|感受)(?:是)?(?:什么|怎么样)")),
+)
+
+
+def habit_request(text):
+    for field, pattern in HABIT_QUERY:
+        if pattern.search(text or ""):
+            return field
+    return None
 
 
 def requested_fields(text):

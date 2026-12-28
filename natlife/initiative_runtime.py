@@ -508,8 +508,22 @@ class InitiatedConversation(Conversation):
                             reading, style = self_question_result, "self_question"
             if reading is None and getattr(self.system, "occasions", None) is not None:
                 from . import salient_memory
+                from .occasion_dialogue import habit_request
 
-                if salient_memory.statement(text):
+                habit_field = habit_request(text)
+                if habit_field is not None and self.diary is not None:
+                    from .occasion_dialogue import present as present_occasion
+
+                    state, outcome = self.system.occasions.step(
+                        self.diary, text, now, self.turn + 1,
+                        threshold=0.55, mode="walk", budget=12,
+                    )
+                    self.diary = state
+                    answered = present_occasion(self.system.occasions, state, outcome)
+                    if answered is not None:
+                        reading, style = answered, "occasion"
+                    occasion_checked = True
+                elif salient_memory.statement(text):
                     from .occasion_dialogue import hear as hear_occasion
 
                     self.diary, salient = hear_occasion(

@@ -96,3 +96,21 @@ def test_definition_followup_keeps_topic_instead_of_falling_into_food():
     assert "游戏" in follow.text and "蛋挞" not in follow.text
     assert any(word in follow.text for word in ("不知道", "没有把握", "缺少"))
     assert definition_follow(first.state, "那尝试用一句话说明。", 5, 0) is None
+
+
+def test_definition_head_does_not_hijack_personal_habit_questions():
+    assert definition("我最常吃的是什么？", 0, 2) is None
+    assert definition("我最喜欢的是什么？", 0, 1) is None
+    assert definition("你最擅长的是什么？", 0, 0) is None
+    assert definition("什么是游戏？", 0, 0) is not None
+
+
+def test_habit_request_maps_natural_synonyms_to_structured_fields():
+    from natlife.occasion_dialogue import habit_request
+
+    assert habit_request("我最常吃的是什么？") == "food"
+    assert habit_request("我经常去哪里？") == "place"
+    assert habit_request("我通常和谁一起去？") == "person"
+    assert habit_request("我常做什么？") == "activity"
+    assert habit_request("我最喜欢吃什么？") is None
+    assert habit_request("我打算吃什么？") is None
