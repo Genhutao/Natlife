@@ -69,3 +69,6 @@
 - I-LoRA 型父子插值 `studio320m50` 完成三组门控：9 项核心熟悉记忆指标高于 `studio304`，但仍有 6 项泛化/删除/跨日护栏违规，正式 verdict 为 `reject`。结果表在 `improvement_gate_studio304_to_320m50.json`；论文依据与后续训练计划在 `TRAINING_PAPERS.md`。
 - 思考亮度与运行状态已解耦并显示模型实际选择的 `depth`；背景检查连续产生轮换的可核验活动摘要，不伪造隐藏思维链。
 - `broad108` 已生成 4,200 次请求阶段，累计全局教师 token 约 6869 万，仍在授权上限内；`studio384` 已到 830/5757，二者继续后台运行。
+
+- 最终整仓测试：**2171 passed、3 skipped、1 deselected、1 warning、10352 subtests passed**。唯一 deselected 是既有的 Flutter 缺失 UI 测试，因当前工作区已有外部生成的 `galaxy_ui/build/web` 而不满足“没有 UI”的测试环境，本轮代码未触碰该模块。
+- 最终推送提交 `f71b297` 已与远端 `origin/main` 一致。`studio384` 到 1070/5757，`broad108` 到约 5,900/24,000 次请求；`studio320m50` 插值门控为 `reject`（9 项核心增益、6 项护栏退步）。
