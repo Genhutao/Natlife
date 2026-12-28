@@ -1,0 +1,235 @@
+{
+  "tag": "studio304_to_320m25",
+  "parent": "304",
+  "selected_baseline": "studio304",
+  "candidate": "320m25",
+  "files": {
+    "parent": {
+      "story": {
+        "path": "natlife\\results\\story_write_r304dev.json",
+        "sha256": "359ea3348a848fb96c9ab1b2f9af9bf904f0efa6af4ad357c4e9641b5c772fc4"
+      },
+      "joint": {
+        "path": "natlife\\results\\joint_eval304.json",
+        "sha256": "0ab8ea3e355a3ec93677dd7e46095e7b48cfd8f7fa00f185f55073577879fa12"
+      },
+      "visit": {
+        "path": "natlife\\results\\visits_vis304.json",
+        "sha256": "09f2155d905f816c310fc0df5f2eb38846559b7d05beeac2d984fb1aea793fe2"
+      }
+    },
+    "candidate": {
+      "story": {
+        "path": "natlife\\results\\story_write_r320m25dev.json",
+        "sha256": "2ef7324e470bd690687e283ca553c057b700e41dd05f2ab4cff048547c5aca5c"
+      },
+      "joint": {
+        "path": "natlife\\results\\joint_eval320m25.json",
+        "sha256": "461c458735ea39eb9589aa935cf8d4375f263fb6824518210f009473bb3f7083"
+      },
+      "visit": {
+        "path": "natlife\\results\\visits_vis320m25.json",
+        "sha256": "9266a212020a4c4641e9063499de72e37c1bfb499102c954e9771c47f5e4d446"
+      }
+    }
+  },
+  "decision": "reject",
+  "policy": {
+    "min_core_gains": 2,
+    "allowed_guard_drop": 0.0
+  },
+  "gains": [
+    "story.weight_only",
+    "story.weight_only_both",
+    "story.after_neutral",
+    "joint.familiar_weight",
+    "joint.familiar_weight_both",
+    "visit.weight_only",
+    "visit.weight_only_both",
+    "visit.familiar_weight",
+    "visit.familiar_weight_both"
+  ],
+  "core_losses": [],
+  "guardrail_violations": [
+    {
+      "metric": "joint.erased_unknown",
+      "delta": -3.0,
+      "required_at_least": 0.0
+    },
+    {
+      "metric": "joint.new_explicit",
+      "delta": -2.0,
+      "required_at_least": 0.0
+    },
+    {
+      "metric": "joint.new_wrong_direction",
+      "delta": -3.0,
+      "required_at_least": 0.0
+    },
+    {
+      "metric": "visit.explicit",
+      "delta": -2.0,
+      "required_at_least": 0.0
+    },
+    {
+      "metric": "visit.novel_explicit",
+      "delta": -2.0,
+      "required_at_least": 0.0
+    },
+    {
+      "metric": "visit.novel_wrong_direction",
+      "delta": -1.0,
+      "required_at_least": 0.0
+    }
+  ],
+  "metrics": {
+    "story.explicit": {
+      "parent": 47.0,
+      "candidate": 61.0,
+      "raw_change": 14.0,
+      "oriented_delta": 14.0,
+      "direction": "higher"
+    },
+    "story.weight_only": {
+      "parent": 9.0,
+      "candidate": 14.0,
+      "raw_change": 5.0,
+      "oriented_delta": 5.0,
+      "direction": "higher"
+    },
+    "story.weight_only_both": {
+      "parent": 0.0,
+      "candidate": 3.0,
+      "raw_change": 3.0,
+      "oriented_delta": 3.0,
+      "direction": "higher"
+    },
+    "story.after_neutral": {
+      "parent": 10.0,
+      "candidate": 15.0,
+      "raw_change": 5.0,
+      "oriented_delta": 5.0,
+      "direction": "higher"
+    },
+    "story.aligned_change": {
+      "parent": 58.0,
+      "candidate": 64.0,
+      "raw_change": 6.0,
+      "oriented_delta": 6.0,
+      "direction": "higher"
+    },
+    "story.wrong_direction": {
+      "parent": 8.0,
+      "candidate": 2.0,
+      "raw_change": -6.0,
+      "oriented_delta": 6.0,
+      "direction": "lower"
+    },
+    "joint.chat_repeats": {
+      "parent": 1.0,
+      "candidate": 0.0,
+      "raw_change": -1.0,
+      "oriented_delta": 1.0,
+      "direction": "lower"
+    },
+    "joint.erased_unknown": {
+      "parent": 131.0,
+      "candidate": 128.0,
+      "raw_change": -3.0,
+      "oriented_delta": -3.0,
+      "direction": "higher"
+    },
+    "joint.right_and_changed": {
+      "parent": 154.0,
+      "candidate": 154.0,
+      "raw_change": 0.0,
+      "oriented_delta": 0.0,
+      "direction": "higher"
+    },
+    "joint.loss_per_answer": {
+      "parent": 2.508719476832061,
+      "candidate": 2.5014796572573044,
+      "raw_change": -0.00723982,
+      "oriented_delta": 0.00723982,
+      "direction": "lower"
+    },
+    "joint.familiar_weight": {
+      "parent": 18.0,
+      "candidate": 24.0,
+      "raw_change": 6.0,
+      "oriented_delta": 6.0,
+      "direction": "higher"
+    },
+    "joint.familiar_weight_both": {
+      "parent": 0.0,
+      "candidate": 3.0,
+      "raw_change": 3.0,
+      "oriented_delta": 3.0,
+      "direction": "higher"
+    },
+    "joint.new_explicit": {
+      "parent": 18.0,
+      "candidate": 16.0,
+      "raw_change": -2.0,
+      "oriented_delta": -2.0,
+      "direction": "higher"
+    },
+    "joint.new_wrong_direction": {
+      "parent": 1.0,
+      "candidate": 4.0,
+      "raw_change": 3.0,
+      "oriented_delta": -3.0,
+      "direction": "lower"
+    },
+    "visit.explicit": {
+      "parent": 82.0,
+      "candidate": 80.0,
+      "raw_change": -2.0,
+      "oriented_delta": -2.0,
+      "direction": "higher"
+    },
+    "visit.weight_only": {
+      "parent": 49.0,
+      "candidate": 57.0,
+      "raw_change": 8.0,
+      "oriented_delta": 8.0,
+      "direction": "higher"
+    },
+    "visit.weight_only_both": {
+      "parent": 16.0,
+      "candidate": 21.0,
+      "raw_change": 5.0,
+      "oriented_delta": 5.0,
+      "direction": "higher"
+    },
+    "visit.familiar_weight": {
+      "parent": 42.0,
+      "candidate": 49.0,
+      "raw_change": 7.0,
+      "oriented_delta": 7.0,
+      "direction": "higher"
+    },
+    "visit.familiar_weight_both": {
+      "parent": 16.0,
+      "candidate": 21.0,
+      "raw_change": 5.0,
+      "oriented_delta": 5.0,
+      "direction": "higher"
+    },
+    "visit.novel_explicit": {
+      "parent": 22.0,
+      "candidate": 20.0,
+      "raw_change": -2.0,
+      "oriented_delta": -2.0,
+      "direction": "higher"
+    },
+    "visit.novel_wrong_direction": {
+      "parent": 13.0,
+      "candidate": 14.0,
+      "raw_change": 1.0,
+      "oriented_delta": -1.0,
+      "direction": "lower"
+    }
+  },
+  "scope": "Offline promotion audit over story write, joint semantics/open chat and repeated visits. Reject means model weights remain unselected; no runtime weights are modified."
+}
