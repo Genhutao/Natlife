@@ -359,20 +359,7 @@ class InitiatedConversation(Conversation):
             )
         if text is not None:
             self.occasion_ready = self.impulse_offer = None
-        if text is None or (
-            idea is None
-            and getattr(self, "tape", None) is None
-            and getattr(self.system, "frames", None) is None
-            and getattr(self.system, "claims", None) is None
-            and getattr(self.system, "places", None) is None
-            and getattr(self.system, "situational", None) is None
-            and getattr(self.system, "quantities", None) is None
-            and getattr(self.system, "outcomes", None) is None
-            and getattr(self.system, "practical", None) is None
-            and getattr(self.system, "occasions", None) is None
-            and getattr(self.system, "day_reader", None) is None
-            and getattr(self.system, "episode_graph", None) is None
-        ):
+        if text is None:
             return self._converse(text, day, ablate=ablate, variant=variant)
         from .verbatim import Tape
 

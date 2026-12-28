@@ -51,29 +51,30 @@ def propose(state, text, turn, variant=0):
     v = variant % 4
     if HUMAN.fullmatch(clean):
         options = (
-            "如果真有这种设想，我想成为一个能安静思考、也愿意认真理解别人的人。",
-            "我会希望自己保持好奇，不急着下结论，也能把别人的话听完整。",
-            "我想成为那种会把零散线索串起来，又记得在意的细节的人。",
-            "如果可以选，我想做一个坦诚的人：会承认不知道，也愿意慢慢弄明白。",
+            "我理解你在问：假如我能变成人类，我想成为怎样的人。前半句是反事实假设，后半句是在询问一种开放的人格设想。",
+            "这句话先假设“我能变成人类”，再问我希望成为怎样的人。它是开放设想，没有预设的性格、立场或唯一答案。",
+            "我先只确认语义：你把“我能变成人类”作为假设，问我想成为怎样的人。这里涉及人格或生活方向，不是事实陈述。",
+            "我拆出两层意思：第一，假设我能成为人类；第二，问我怎样设想自己会成为一个怎样的人。这是一个开放的自我设想问题。",
         )
         return Reading(
             options[v], (turn,),
-            dict(event="hypothetical_self", action="imagine", confidence=0.97,
-                 premise="be_human", object="成为怎样的人"),
+            dict(event="hypothetical_self", action="clarify", confidence=0.97,
+                 premise="be_human", object="成为怎样的人", answered=False,
+                 fixed_persona=False),
             Pending("self_human", clean, turn),
         )
     if DECOMPOSE.fullmatch(clean) and state is not None and not expired(state, turn):
         if state.kind == "self_human":
             options = (
-                "可以。刚才那句可以拆成两部分：先假设“你能变成人类”，再问“在这种情形下，你想成为怎样的人”。它不是问我的口味。按这个理解，我想成为好奇、坦诚、愿意认真理解别人的人。",
-                "我刚才漏掉了那个假设。‘如果你变成人类’是反事实前提，后半句是在问我希望拥有怎样的人格。我的回答是：安静思考、保持好奇、认真听人说话。",
-                "拆开看就是两层：第一层暂且假设我是人，第二层问我想成为怎样的人。这里不是在谈食物。我会想做一个坦诚、愿意理解别人的人。",
-                "这句话的核心是“假如身份改变，你希望自己怎样”。不是现实陈述，也不是口味问题。顺着这个意思，我想成为可靠、好奇、会认真回应的人。",
+                "可以。刚才那句拆成两层：第一，假设“我能变成人类”；第二，在这种假设下问“我想成为怎样的人”。它是在征询开放的自我设想，不是食物或事实问题。",
+                "我刚才漏掉了那个假设。“如果你变成人类”是反事实前提，后半句是在问一种开放的人格设想。这里只先确认语义，没有替模型选定性格或答案。",
+                "拆开看是两层：第一层暂且假设我是人，第二层问我想成为怎样的人。这是开放设想问题，不预设性格、身份立场或答案。",
+                "这句话的核心是“假如身份改变，我希望自己成为一个怎样的人”。先把它理解为一种开放的人格设想，不把任何具体答案当成既定前提。",
             )
             return Reading(
                 options[v], (state.turn,),
                 dict(event="repair", action="decompose", prior=state.kind,
-                     object="成为怎样的人", confidence=0.97, answered=True),
+                     object="成为怎样的人", confidence=0.97, answered=False, fixed_persona=False),
                 None,
             )
         excerpt = state.text[:28] + ("…" if len(state.text) > 28 else "")

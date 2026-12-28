@@ -122,6 +122,25 @@ def test_world_snapshot_outcomes_are_neither_shared_nor_overwritten(system):
     assert trial.simulation is None and c.simulation is not None
 
 
+def test_hypothetical_self_only_confirms_semantics(system):
+    c = InitiatedConversation(system)
+    c.speech_seed = 0
+    first = c.step("如果你变成人类你会想成为什么样", DAY)
+    assert first["style"] == "repair"
+    assert first["operation"]["event"] == "hypothetical_self"
+    assert first["operation"]["answered"] is False
+    assert first["operation"]["fixed_persona"] is False
+    assert "假设" in first["text"] and "成为" in first["text"]
+    assert all(word not in first["text"] for word in ("安静", "好奇", "坦诚", "可靠"))
+
+    follow = c.step("尝试拆解理解一下呢？", DAY)
+    assert follow["style"] == "repair" and follow["sources"] == [1]
+    assert follow["operation"]["answered"] is False
+    assert follow["operation"]["fixed_persona"] is False
+    assert "设想" in follow["text"]
+    assert all(word not in follow["text"] for word in ("安静", "好奇", "坦诚", "可靠", "蛋挞"))
+
+
 def test_ordinary_role_speech_and_own_decision_to_resume(system):
     c = InitiatedConversation(system)
     c.step("请你扮演一只小猫。", DAY)

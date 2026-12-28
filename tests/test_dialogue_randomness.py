@@ -65,10 +65,22 @@ def test_accept_does_not_force_observation_on_same_reply():
 
 def test_self_hypothetical_then_repair_uses_prior_utterance():
     original = "如果你变成人类你会想成为什么样"
-    first = repair(None, original, 1, 0)
-    assert first is not None and first.details["event"] == "hypothetical_self"
-    assert first.state and first.state.kind == "self_human"
-    follow = repair(first.state, "尝试拆解理解一下呢？", 2, 1)
-    assert follow is not None and follow.details["event"] == "repair"
-    assert "变成人类" in follow.text and "人格" in follow.text and "蛋挞" not in follow.text
-    assert follow.sources == (1,) and follow.state is None
+    forbidden = ("安静", "好奇", "坦诚", "可靠", "善良", "勇敢", "蛋挞")
+    for variant in range(4):
+        first = repair(None, original, 1, variant)
+        assert first is not None and first.details["event"] == "hypothetical_self"
+        assert first.details["action"] == "clarify"
+        assert first.details["answered"] is False
+        assert first.details["fixed_persona"] is False
+        assert "假设" in first.text and "成为" in first.text
+        assert all(word not in first.text for word in forbidden)
+        assert first.state and first.state.kind == "self_human"
+
+        follow = repair(first.state, "尝试拆解理解一下呢？", 2, variant)
+        assert follow is not None and follow.details["event"] == "repair"
+        assert follow.details["answered"] is False
+        assert follow.details["fixed_persona"] is False
+        assert ("假设" in follow.text or "假如" in follow.text)
+        assert "设想" in follow.text
+        assert all(word not in follow.text for word in forbidden)
+        assert follow.sources == (1,) and follow.state is None
