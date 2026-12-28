@@ -1,0 +1,296 @@
+{
+  "probe": "synthetic live ordered instruction semantics",
+  "sequences": [
+    [
+      {
+        "turn": 1,
+        "input": "先把窗户关上，再把灯关掉，最后锁门。",
+        "text": "我理解这是有序步骤：1. 把窗户关上 → 2. 把灯关掉 → 3. 锁门。顺序已经记住，当前还没有执行或完成回执。",
+        "style": "procedure",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "procedure",
+          "action": "store",
+          "steps": [
+            "把窗户关上",
+            "把灯关掉",
+            "锁门"
+          ],
+          "count": 3,
+          "executed": false,
+          "status": "unknown",
+          "written": false,
+          "confidence": 0.99
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 2,
+        "input": "哪件事最后做？",
+        "text": "最后一项是「锁门」。我能回查指令顺序，不能据此说它已经做完。",
+        "style": "procedure",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "procedure",
+          "action": "recall_last",
+          "step": "锁门",
+          "order": 3,
+          "executed": false,
+          "status": "unknown",
+          "written": false,
+          "confidence": 0.99
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 3,
+        "input": "窗户关了吗？",
+        "text": "我查到相同要求是「把窗户关上」。目前没有「已完成」的观察，所以回答只能是尚未确认。",
+        "style": "procedure",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "procedure",
+          "action": "requested_status_unknown",
+          "step": "把窗户关上",
+          "order": 1,
+          "executed": false,
+          "requested": true,
+          "status": "unknown",
+          "written": false,
+          "confidence": 0.99
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 4,
+        "input": "开窗了吗？",
+        "text": "不能确认你问的这项已完成。刚才保存的请求是「把窗户关上」，两者方向不同。",
+        "style": "procedure",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "procedure",
+          "action": "opposite_status_unknown",
+          "asked": [
+            "窗户",
+            "open"
+          ],
+          "requested": "把窗户关上",
+          "order": 1,
+          "executed": false,
+          "status": "unknown",
+          "written": false,
+          "confidence": 0.99
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 5,
+        "input": "吃饭了吗？",
+        "text": "嗯，我在听。你想从哪儿聊起？",
+        "style": "other",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          5
+        ],
+        "operation": null,
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      }
+    ],
+    [
+      {
+        "turn": 1,
+        "input": "先关窗再关灯最后锁门",
+        "text": "我拆成 3 项要求：1. 关窗 → 2. 关灯 → 3. 锁门。这只是指令理解，不会把“要求做”说成“已经做”。",
+        "style": "procedure",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "procedure",
+          "action": "store",
+          "steps": [
+            "关窗",
+            "关灯",
+            "锁门"
+          ],
+          "count": 3,
+          "executed": false,
+          "status": "unknown",
+          "written": false,
+          "confidence": 0.99
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 2,
+        "input": "第一件事是什么？",
+        "text": "第一步是「关窗」。我只理解了顺序，还没有执行反馈。",
+        "style": "procedure",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "procedure",
+          "action": "recall_first",
+          "step": "关窗",
+          "order": 1,
+          "executed": false,
+          "status": "unknown",
+          "written": false,
+          "confidence": 0.99
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 3,
+        "input": "灯关了吗？",
+        "text": "步骤包含「关灯」，来源是你刚才的指令。是否实际做过，需要通过结果或设备反馈核实。",
+        "style": "procedure",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "procedure",
+          "action": "requested_status_unknown",
+          "step": "关灯",
+          "order": 2,
+          "executed": false,
+          "requested": true,
+          "status": "unknown",
+          "written": false,
+          "confidence": 0.99
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 4,
+        "input": "顺序是什么？",
+        "text": "你给的顺序是：关窗 → 关灯 → 锁门。这是已理解的指令，不代表已经执行。",
+        "style": "procedure",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "procedure",
+          "action": "recall_order",
+          "steps": [
+            "关窗",
+            "关灯",
+            "锁门"
+          ],
+          "executed": false,
+          "status": "unknown",
+          "written": false,
+          "confidence": 0.99
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      }
+    ]
+  ]
+}

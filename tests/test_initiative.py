@@ -287,6 +287,27 @@ def test_nested_pronoun_enters_before_broad_discourse_heads(system):
     assert follow["sources"] == [1]
 
 
+def test_ordered_instruction_is_understood_but_not_claimed_as_executed(system):
+    c = InitiatedConversation(system)
+    c.speech_seed = 0
+    first = c.step("先把窗户关上，再把灯关掉，最后锁门。", DAY)
+    assert first["style"] == "procedure" and first["operation"]["event"] == "procedure"
+    assert first["operation"]["action"] == "store" and first["operation"]["count"] == 3
+    assert first["operation"]["executed"] is False and first["operation"]["status"] == "unknown"
+    assert first["recorded"] is False and not (first.get("growth") or {}).get("examples")
+    last = c.step("哪件事最后做？", DAY)
+    assert last["style"] == "procedure" and last["operation"]["step"] == "锁门"
+    assert last["operation"]["order"] == 3 and last["sources"] == [1]
+    assert last["operation"]["executed"] is False and last["recorded"] is False
+    closed = c.step("窗户关了吗？", DAY)
+    assert closed["style"] == "procedure"
+    assert closed["operation"]["action"] == "requested_status_unknown"
+    assert closed["operation"]["requested"] is True and closed["operation"]["executed"] is False
+    opened = c.step("开窗了吗？", DAY)
+    assert opened["operation"]["action"] == "opposite_status_unknown"
+    assert opened["operation"]["executed"] is False and opened["sources"] == [1]
+
+
 def test_general_belief_report_preempts_literal_place_reader(system):
     c = InitiatedConversation(system)
     first = c.step("小红说小刚认为阿澈会把钥匙交给小雨。", DAY)
