@@ -78,3 +78,20 @@ def test_public_course_accepts_typing_and_trains_only_train_part():
     assert len(fitted) + len(skipped) == 154
     assert len(fitted) >= 150 and len(skipped) <= 4
     assert all(not row["meta"].get("part") == "dev" for row in rows if row["meta"].get("part") == "train")
+
+
+def test_public_schedule_signature_and_mixed_groups(monkeypatch):
+    from natlife import breadth_course, code_course, public_code_course
+
+    class Tok:
+        def encode_multi_turn(self, turns):
+            return [1] * max(1, sum(len(q) + len(a or "") for q, a in turns))
+
+        def encode(self, text, allow_special=False):
+            return [1] * max(1, len(text))
+
+    monkeypatch.setattr(code_course, "CODE_STEP_TARGET", 4)
+    monkeypatch.setattr(breadth_course, "schedule", lambda *_: ([], {"steps": 0}))
+    sequence, summary = public_code_course.schedule(Tok(), "code4", 41)
+    assert summary["steps"] == len(sequence) == summary["code"]["code_steps"]
+    assert summary["groups"]["code"]["steps"] == len(sequence)
