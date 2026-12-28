@@ -15,11 +15,11 @@ MATERIALS = (
 )
 
 
-def run(tag, parent, rank, threads, interval, seed, wake):
+def run(tag, parent, rank, threads, interval, seed, wake, code_archive="code4"):
     if wake < 1 or wake > 128:
         raise ValueError("wake burst must be 1..128")
     train(
-        tag, "code4", threads, rank, interval, 0, seed,
+        tag, code_archive, threads, rank, interval, 0, seed,
         parent_tag=parent, course=lambda tok, archive, value: schedule(tok, archive, value),
         extra_sources=tuple(path + ".py" for path in MATERIALS),
         rates=dict(write=0.00009, read=0.000012, general=0.000004),
@@ -35,4 +35,5 @@ if __name__ == "__main__":
     parser.add_argument("--interval", type=int, default=100)
     parser.add_argument("--seed", type=int, default=417293)
     parser.add_argument("--wake", type=int, default=24)
+    parser.add_argument("--code-archive", default="code4", help="verified consensus archive tag, e.g. code5a")
     run(**vars(parser.parse_args()))

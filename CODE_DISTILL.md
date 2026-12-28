@@ -72,6 +72,8 @@ python -B -m natlife.code_archive natlife/adapters/studio/code3batch1_verified_t
 
 `code5` 的接受数、训练／开发划分、与固定保护题目的重叠屏、不能进入训练文本的测试材料及数据哈希都以 `code_archive` 报告为准。19/100 是教师生成数据经执行门控的接受率，不是 Galaxy 的编程成绩；仍必须重新跑固定高难题与公开开发题门控。
 
+`code5a` 已先把历史三批共识题与 program110 part1 合并，50 道接受题全部通过去重与保护题目重叠屏，划分 40 道训练、10 道开发，拒绝 0；数据集哈希为 `50abc28f16ccffe297389ec1e2f38fd33af934e12f060c2b4359de5675d3f18a`，公开报告见 [code_training_code5a.json](natlife/results/code_training_code5a.json)。`public_code_course.archive_tags` 已允许显式选择新的已核验私有存档，[public_code_fit.py](natlife/public_code_fit.py) 与 [sleep_public_fit.py](natlife/sleep_public_fit.py) 均支持 `--code-archive code5a`。真实 tokenizer 调度预览为 40+129+310 共 479 道训练题、200 个代码批次重复 10 次共 2,000 代码步、0 个长样本跳过，加 5,854 步回放，总 7,854 步。它尚未启动训练，不能计作模型编程成绩；第二序号段完成后再决定是否由 `code5a` 升级为合并两段的 `code5`。
+
 ## GitHub 公开代码题库扩展
 
 2026-12-29 增加了公开代码题库的固定版本导入路径。HumanEval 使用 MIT 许可，来源为 `openai/human-eval` 提交 `b9453e8f1865df0a0057a1383767caa400acfbcf`，数据 blob `998d25196e17af24daf9b6cb3a975fe752528e46`。数据文件 SHA256 为 `b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef`，许可证全文保存在 [THIRD_PARTY_LICENSES/HumanEval-MIT.txt](THIRD_PARTY_LICENSES/HumanEval-MIT.txt)。

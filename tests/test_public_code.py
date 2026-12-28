@@ -101,3 +101,22 @@ def test_public_course_reports_equivalent_duplicate_prompt_once():
     rows, metas, duplicates = __import__("natlife.public_code_course", fromlist=["_unique_combined"])._unique_combined()
     assert len(rows) == 579
     assert duplicates == [{"kept": ["mbpp", 71], "dropped": ["mbpp", 141]}]
+
+
+def test_verified_archive_selector_keeps_public_code_and_rejects_bad_tags():
+    from natlife.public_code_course import archive_tags
+    assert archive_tags() == ("code4", "humaneval", "mbpp")
+    assert archive_tags("code5a") == ("code5a", "humaneval", "mbpp")
+    with pytest.raises(ValueError):
+        archive_tags("../other")
+
+
+def test_public_and_sleep_fit_forward_selected_consensus_archive(monkeypatch):
+    from natlife import public_code_fit, sleep_public_fit
+    seen = []
+    monkeypatch.setattr(public_code_fit, "train", lambda *a, **k: seen.append(("public", a, k)))
+    public_code_fit.run("future_public", "studio400code", 400, 8, 100, 417293, code_archive="code5a")
+    assert seen[-1][1][1] == "code5a" and seen[-1][1][0] == "future_public"
+    monkeypatch.setattr(sleep_public_fit, "train", lambda *a, **k: seen.append(("sleep", a, k)))
+    sleep_public_fit.run("future_sleep", "studio400code", 400, 8, 100, 417293, 24, code_archive="code5a")
+    assert seen[-1][1][1] == "code5a" and seen[-1][1][0] == "future_sleep"

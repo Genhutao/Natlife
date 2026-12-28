@@ -18,6 +18,14 @@ REPLAY = code_course.REPLAY
 TRAIN_SEED = 417293
 
 
+def archive_tags(archive="combined"):
+    """Select the verified private consensus archive while retaining public code."""
+    if not isinstance(archive, str) or not archive.replace("_", "").isalnum():
+        raise ValueError("invalid code archive tag")
+    primary = "code4" if archive in ("combined", "code4") else archive
+    return primary, "humaneval", "mbpp"
+
+
 def _unique_combined(tags=("code4", "humaneval", "mbpp")):
     rows, metas, duplicates, seen = [], [], [], {}
     for tag in tags:
@@ -70,8 +78,8 @@ def public_code_batches(tok, rows, seed, *, repeat=None):
     }
 
 
-def schedule(tok, _archive: str = "combined", seed: int = TRAIN_SEED,
-             *, tags=("code4", "humaneval", "mbpp")):
+def schedule(tok, archive: str = "combined", seed: int = TRAIN_SEED, *, tags=None):
+    tags = archive_tags(archive) if tags is None else tags
     rows, metas, duplicates = _unique_combined(tags)
     batches, info = public_code_batches(tok, rows, seed)
     from .breadth_course import schedule as replay_schedule
