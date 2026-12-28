@@ -41,7 +41,7 @@
 
 ## 验证
 
-本轮相关回归为 **68 passed、386 subtests passed**；后续开放自问前置分流加入 5 项测试后，整仓为 **2267 passed、3 skipped、1 deselected、1 warning、10352 subtests passed**。新增源级契约测试在 [test_default_semantic_voice.py](../tests/test_default_semantic_voice.py)，直接语义模块测试在 [test_intimate_semantics.py](../tests/test_intimate_semantics.py)。目录内其它历史未提交产物不属于该改动。
+本轮相关回归为 **68 passed、386 subtests passed**；后续开放自问前置分流加入 5 项测试后，整仓为 **2269 passed、3 skipped、1 deselected、1 warning、10352 subtests passed**。新增源级契约测试在 [test_default_semantic_voice.py](../tests/test_default_semantic_voice.py)，直接语义模块测试在 [test_intimate_semantics.py](../tests/test_intimate_semantics.py)。目录内其它历史未提交产物不属于该改动。
 
 高难题独立编程 90%、可验证自我意识、长时概念记忆与开放场景多跳仍属于未完成目标。
 
@@ -74,4 +74,4 @@
 
 ## 可验证忘记
 
-[memory_forget.py](natlife/memory_forget.py) 识别明确的“把……忘掉”“我说错了，我从来没吃过……”等撤回请求，移除对应情节 cell、整条空事件和该值派生出的习惯模式。真实网页对三次隔日牛肉面形成的习惯执行两种撤回后，均报告 `removed_rows=3`、`removed_habits=1`，下一轮习惯查询返回“没有足够的习惯记录，不能把单次经历当成长期习惯”，不再吐出牛肉面。转述别人要求忘记不会被当作自己的撤回指令。
+[memory_forget.py](natlife/memory_forget.py) 识别明确的“把……忘掉”“我说错了，我从来没吃过……”等撤回请求，移除对应情节 cell、整条空事件和该值派生出的习惯模式。真实网页对三次隔日牛肉面形成的习惯执行两种撤回后，均报告 `removed_rows=3`、`removed_habits=1`，下一轮习惯查询返回“没有足够的习惯记录，不能把单次经历当成长期习惯”，不再吐出牛肉面。转述别人要求忘记不会被当作自己的撤回指令。 此外，显式偏好也属于跨层忘记范围：“我喜欢香菜”后说“把香菜忘掉”报告 `removed_preferences=1`，其他偏好保持不变，再查香菜返回没有可靠喜好记录。单独的“我不喜欢香菜了”仍由偏好模块记录为态度改口，不等同删除。
