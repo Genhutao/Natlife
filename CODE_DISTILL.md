@@ -53,26 +53,19 @@
 
 ## program110 分批生成与执行验证
 
-2026-12-29 启动 `program110`，序号 1000–1199、种子 824714。该批继续把题面、两份实现和两套测试分到互不可见的请求中，使用 `.tools/` 中不提交的教师凭据，账本批上限 20,000,000 token。
+2026-12-29 `program110` 覆盖序号 1000–1199、种子 824714，已完整退出。它把题面、两份实现和两套测试分到互不可见的请求中，使用 `.tools/` 中不提交的教师凭据，账本批上限 20,000,000 token。最终 1,163 次请求中 959 个有效生成响应，其他为格式、结构、签名、导入、危险构造、重复测试、值类型、测试数量、不完整或超时等显式拒绝。
 
-第一批 100 题已经完成全部生成阶段和离线 Pyodide／WASM 验收：
+两个 100 题段分别离线执行验证：
 
-- 题面阶段 110 次请求，100 个有效，10 个因双重格式、结构或签名拒绝。
-- 实现阶段结束时累计 342 次请求、295 个有效；扣除有效题面后得到 195 个有效实现响应。另累计 24 个不完整与 23 个格式／导入／危险构造拒绝。
-- 测试生成阶段结束时累计 576 次请求、486 个有效；扣除前两阶段后得到 191 个有效独立测试响应，另有 66 个格式／重复测试／值类型等拒绝及 24 个不完整响应。
-- 离线执行验收对 100 道题执行了 172 个候选实现，共覆盖 2,067 个测试输入。最终 **接受 19 道、拒绝 81 道**。拒绝构成为：两份实现行为分歧 42、独立测试确认不足 25、缺少必要部件 11、两份实现重复 3。
-- 接受题写入本机私有快照 `natlife/adapters/studio/code3program110_part1_verified.json`，其行哈希为 `2b57e7f3a3621f452cc57066d536c95e4aedca91eca2b98cdc5ab770632131b3`。公开脱敏统计见 [program110_part1_verification.json](natlife/results/program110_part1_verification.json)。
+- part1，序号 1000–1099：172 个候选实现、2,067 个测试输入，接受 19、拒绝 81。拒绝原因为实现分歧 42、测试确认不足 25、缺少部件 11、重复实现 3。行哈希 `2b57e7f3a3621f452cc57066d536c95e4aedca91eca2b98cdc5ab770632131b3`。
+- part2，序号 1100–1199：166 个候选实现、1,992 个测试输入，接受 22、拒绝 78。拒绝原因为实现分歧 38、测试确认不足 23、缺少部件 16、重复实现 1。行哈希 `fda88ccef7bc014641ca048137c68b0cd6633302366e17b43ea168451c2151d1`。
+- 两段合计 **41/200 接受，接受率 20.5%**；拒绝 159 道，构成为实现分歧 80、测试确认不足 48、缺少部件 27、重复实现 4。公开脱敏统计见 [program110_part1_verification.json](natlife/results/program110_part1_verification.json)、[program110_part2_verification.json](natlife/results/program110_part2_verification.json) 和 [program110_verification.json](natlife/results/program110_verification.json)。
 
-第二个序号段 1100–1199 仍在生成。完成后只验证该段，不重复覆盖 part1：
+最终 `code5` 合并历史三批共识题、program110 part1 和 part2：共 72 道接受题，58 道训练、14 道开发，去重与固定保护题目重叠拒绝 0；数据集哈希 `220e7718ed008ca95f89ae37e826857a47d72b33de79cc1a4fae947cdfc5ba0b`，公开报告见 [code_training_code5.json](natlife/results/code_training_code5.json)。私有训练文件保持 Git 忽略。
 
-```powershell
-python -B -m natlife.program_teacher verify --db natlife/adapters/studio/usage.sqlite3 --out natlife/adapters/studio/code3program110_part2_verified.json --start 1100 --count 100 --seed 824714
-python -B -m natlife.code_archive natlife/adapters/studio/code3batch1_verified_threshold.json natlife/adapters/studio/code3batch2_verified_threshold.json natlife/adapters/studio/code3batch3_verified_threshold.json natlife/adapters/studio/code3program110_part1_verified.json natlife/adapters/studio/code3program110_part2_verified.json --tag code5
-```
+`public_code_course.archive_tags` 允许显式选择已核验私有存档，`public_code_fit.py` 与 `sleep_public_fit.py` 均支持 `--code-archive code5`。真实 tokenizer 调度预览把 58+129+310 共 497 道训练题装成 218 个代码批次，重复 9 次共 1,962 代码步，0 个长样本跳过；加 5,854 步回放，总 7,816 步。此前较保守的 `code5a`（只合并 part1）为 50 接受、40 训练、10 开发、总计 7,854 步，保留作阶段对照，不再作为首选。
 
-`code5` 的接受数、训练／开发划分、与固定保护题目的重叠屏、不能进入训练文本的测试材料及数据哈希都以 `code_archive` 报告为准。19/100 是教师生成数据经执行门控的接受率，不是 Galaxy 的编程成绩；仍必须重新跑固定高难题与公开开发题门控。
-
-`code5a` 已先把历史三批共识题与 program110 part1 合并，50 道接受题全部通过去重与保护题目重叠屏，划分 40 道训练、10 道开发，拒绝 0；数据集哈希为 `50abc28f16ccffe297389ec1e2f38fd33af934e12f060c2b4359de5675d3f18a`，公开报告见 [code_training_code5a.json](natlife/results/code_training_code5a.json)。`public_code_course.archive_tags` 已允许显式选择新的已核验私有存档，[public_code_fit.py](natlife/public_code_fit.py) 与 [sleep_public_fit.py](natlife/sleep_public_fit.py) 均支持 `--code-archive code5a`。真实 tokenizer 调度预览为 40+129+310 共 479 道训练题、200 个代码批次重复 10 次共 2,000 代码步、0 个长样本跳过，加 5,854 步回放，总 7,854 步。它尚未启动训练，不能计作模型编程成绩；第二序号段完成后再决定是否由 `code5a` 升级为合并两段的 `code5`。
+41/200 是教师生成题通过执行门控的数据接受率，不是 Galaxy 独立编程成绩。`code5` 尚未启动训练，仍必须重新跑固定高难题与公开开发题门控；训练损失或题目数量不替代独立完成率。
 
 ## GitHub 公开代码题库扩展
 
