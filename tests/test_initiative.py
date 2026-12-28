@@ -152,3 +152,14 @@ def test_ordinary_role_speech_and_own_decision_to_resume(system):
     assert not c.step(None, DAY)["text"]
     c.step("现在想说就说", DAY)
     assert any(c.step(None, DAY)["voluntary"] for _ in range(3))
+
+
+def test_self_desire_question_preempts_program_sketch(system):
+    c = InitiatedConversation(system)
+    c.speech_seed = 0
+    result = c.step("你希望自己变聪明吗", DAY)
+    assert result["style"] == "self_question"
+    assert result["operation"]["event"] == "self_question"
+    assert result["operation"]["category"] == "desire"
+    assert result["operation"]["fixed_persona"] is False
+    assert "聪明" in result["text"]

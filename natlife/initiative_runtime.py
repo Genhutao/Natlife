@@ -355,9 +355,16 @@ class InitiatedConversation(Conversation):
             and self.simulation is None and self.floor_action in ("pass", "single")
             and not getattr(getattr(self, "tape", None), "mode", 0)
         ):
-            reply, self.program_sketch_state = program.step(
-                text, getattr(self, "program_sketch_state", None)
-            )
+            from .self_question_dialogue import propose as self_question_early
+
+            guard_variant = self.seeded_variant(self.turn) if variant is None else variant
+            clarify_self = self_question_early(text, self.turn + 1, guard_variant) is not None
+            if clarify_self:
+                reply = None
+            else:
+                reply, self.program_sketch_state = program.step(
+                    text, getattr(self, "program_sketch_state", None)
+                )
             if reply is not None:
                 return self._operate(
                     day, reply.text, "program", reply.report, (self.turn + 1,), ablate, variant
@@ -446,6 +453,12 @@ class InitiatedConversation(Conversation):
                         intimate_result = intimate_turn(text, self.turn + 1, phrasing)
                         if intimate_result is not None:
                             reading, style = intimate_result, "intimacy"
+                    if reading is None:
+                        from .self_question_dialogue import propose as self_question_turn
+
+                        self_question_result = self_question_turn(text, self.turn + 1, phrasing)
+                        if self_question_result is not None:
+                            reading, style = self_question_result, "self_question"
             if reading is None and getattr(self.system, "occasions", None) is not None:
                 from . import salient_memory
 

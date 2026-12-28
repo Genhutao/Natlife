@@ -1,0 +1,49 @@
+"""Open self questions are paraphrased before broad topic heads can hallucinate."""
+from natlife.self_question_dialogue import propose
+
+
+def test_negative_taste_and_aesthetic_questions_are_not_misread_as_food_action():
+    for index, text in enumerate(("你不喜欢吃什么", "你最讨厌什么颜色")):
+        r = propose(text, 3, index)
+        assert r and r.details["category"].startswith("negative_")
+        assert r.details["answered"] is False and r.details["fixed_persona"] is False
+    food = propose("你不喜欢吃什么", 3, 0)
+    color = propose("你最讨厌什么颜色", 3, 1)
+    assert "口味" in food.text or "反感" in food.text
+    assert color.details["category"] == "negative_color"
+    assert "颜色" in color.text and "口味" not in color.text
+    for index in range(4):
+        r = propose("你觉得蓝色好看吗", 4, index)
+        assert r and r.details["category"] == "judgement"
+        assert r.details["object"] == "蓝色" and r.details["dimension"] == "好看"
+        assert "蓝色" in r.text and "吃" not in r.text
+        assert r.details["fixed_persona"] is False
+
+
+def test_self_desire_and_trait_questions_do_not_invent_persona_answers():
+    for index, text in enumerate(("你想成为人类吗", "你希望自己变聪明吗")):
+        r = propose(text, 5, index)
+        assert r and r.details["category"] == "desire"
+        assert r.details["answered"] is False and r.details["fixed_persona"] is False
+        assert "愿望" in r.text or "方向" in r.text or "愿望" in r.text
+    r = propose("你觉得自己幽默吗", 6, 2)
+    assert r and r.details["category"] == "self_judgement"
+    assert r.details["object"] == "幽默" and "不能" in r.text
+
+
+def test_capability_questions_make_honest_distinctions():
+    cook = propose("你会做饭吗", 7, 0)
+    assert cook and cook.details["object"] == "做饭"
+    assert "实际" in cook.text and "没有" in cook.text
+    code = propose("你会编程吗", 8, 1)
+    assert code and code.details["object"] == "编程"
+    assert "正确性" in code.text and "不能保证" in code.text
+    physical = propose("你会游泳吗", 9, 2)
+    assert physical and physical.details["object"] == "游泳"
+    assert "身体" in physical.text and "不能" in physical.text
+
+
+def test_outer_scope_and_unrelated_questions_stay_out():
+    assert propose("她说你想成为人类吗", 1, 0) is None
+    assert propose("如果我想成为人类吗", 1, 0) is None
+    assert propose("你会记得我说了什么吗", 1, 0) is None
