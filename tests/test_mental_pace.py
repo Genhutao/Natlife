@@ -128,8 +128,8 @@ def test_display_receipt_has_original_sources_and_expires():
     assert IdeaRead(fact, 1.0, False).sources == (1,)
     assert lane.visible_idea(2, day) == (fact, None)
     lane.set_level("off")
+    assert lane.level == "low" and lane.visible_idea(1, day) == (fact, sketch)
     lane.set_level("auto")
-    assert lane.visible_idea(1, day) == (None, None)
     lane.reset(c, day)
     lane.record_public(lane.epoch - 1, public)
     assert lane.visible_idea(0, day) == (None, None)
@@ -169,5 +169,25 @@ def test_after_conversation_cue_free_imagery_is_not_published():
         None, ctx, None, "auto", fixed("wander"), composer, Pulse(0, 0), 31
     )
     assert same is ctx and not calls
-    assert response["kind"] == "quiet" and not response["summary"]
-    assert decision.action == "rest"
+    assert response["kind"] == "quiet"
+    assert response["summary"] and "海底书店" not in response["summary"] and not response["sources"]
+    assert decision.action == "rest" and response["depth"] in ("low", "normal", "deep")
+    _, later, _ = reflect(None, ctx, None, "auto", fixed("wander"), composer, Pulse(0, 0, quiet=1), 39)
+    assert later["summary"] != response["summary"] and not later["sources"]
+
+def test_accept_updates_frame_without_emitting_coupled_thought():
+    import asyncio
+    from natlife.attention_stream import Stream
+
+    async def exercise():
+        lane = Stream(None, None, lambda *_: None, tempo=fixed("rest"), composer=object())
+        conversation_state = conversation()
+        day = date.today()
+        lane.reset(conversation_state, day)
+        conversation_state.turn = 1
+        conversation_state.sequence = 1
+        result = await lane.accept(conversation_state, day, dict(tick=1, text="", ended=True))
+        assert result is None
+        assert lane.frame.turn == 1 and lane.ready and lane.wake.is_set()
+
+    asyncio.run(exercise())

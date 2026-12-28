@@ -68,7 +68,7 @@ python -B -m natlife.joint_gpu --name studio288 --tag gpu110repeat
 
 [秩 304 到 320 的门控结果](natlife/results/improvement_gate_studio304_to_320.json)为 **reject**：`studio320` 确实在 8 项熟悉经历/权重回忆指标上进步，包括故事仅权重 `9→23`、两侧都对 `0→4`、追加中性写入 `10→21`、熟悉跨日 `42→51` 与两侧都对 `16→23`；同时触发 7 项护栏违规：删除后主动不确定 `131→118`、熟悉短事件权重 `18→15`、新情景显式 `18→14`、新情景错向 `1→5`、跨日显式 `82→76`、新情景显式 `22→16`、新情景错向 `13→15`。
 
-因此“训练更多步、参数更大、熟悉经历答得更准”不足以自动升级。`studio320` 保留为分析候选，当前选定基线仍是 `studio304`；后续 `studio384` 必须与已选定基线按相同门控比较，而不能只和已经被拒绝的上一试验比较。
+因此“训练更多步、参数更大、熟悉经历答得更准”不足以自动升级。`studio320` 保留为分析候选，当前选定基线仍是 `studio304`；后续 `studio384` 必须与已选定基线按相同门控比较，而不能只和已经被拒绝的上一试验比较。`natlife/selected_models.json` 持久记录当前选定模型；门控会拒绝任何父标签不等于已选基线的调用，只有 `--promote-if-accepted` 且报告为 `accept` 时才会通过临时文件替换原子更新登记。
 
 ~~~powershell
 python -B -m natlife.model_improvement_gate --parent-tag 304 --candidate-tag 320 --tag studio304_to_320

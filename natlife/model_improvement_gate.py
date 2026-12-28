@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 ROOT = Path(__file__).resolve().parent / "results"
+SELECTION = Path(__file__).resolve().parent / "selected_models.json"
 
 
 def _get(data: dict, path: tuple[str, ...]):
@@ -133,13 +134,53 @@ def load(tag):
     return out, hashes
 
 
-def run(parent_tag, candidate_tag, tag):
-    parent, parent_files = load(parent_tag)
-    candidate, candidate_files = load(candidate_tag)
+def selected_tag(path=SELECTION):
+    data = json.loads(Path(path).read_text("utf8"))
+    if data.get("schema") != "natlife-selected-models-1":
+        raise ValueError("unexpected selection registry")
+    tag = data.get("adhara", {}).get("tag")
+    if not isinstance(tag, str) or not tag.isalnum():
+        raise ValueError("missing selected Adhara tag")
+    return tag
+
+
+def result_tag(tag):
+    return tag.removeprefix("studio") if tag.startswith("studio") else tag
+
+
+def require_selected_parent(parent_tag, path=SELECTION):
+    baseline = selected_tag(path)
+    if result_tag(parent_tag) != result_tag(baseline):
+        raise ValueError(
+            f"candidate must be compared with selected baseline {baseline}, not {parent_tag}"
+        )
+    return baseline
+
+
+def promote(candidate_tag, tag, report, path=SELECTION):
+    if report["decision"] != "accept":
+        raise ValueError("only an accepted candidate can be promoted")
+    data = json.loads(Path(path).read_text("utf8"))
+    require_selected_parent(report["parent"], path)
+    display = candidate_tag if candidate_tag.startswith("studio") else "studio" + candidate_tag
+    data["adhara"] = {"tag": display, "accepted_by": tag}
+    data.setdefault("history", []).append(
+        {"tag": tag, "candidate": candidate_tag, "decision": "accept"}
+    )
+    temp = Path(path).with_suffix(Path(path).suffix + ".tmp")
+    temp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+    temp.replace(path)
+
+
+def run(parent_tag, candidate_tag, tag, promote_if_accepted=False):
+    baseline = require_selected_parent(parent_tag)
+    parent, parent_files = load(result_tag(parent_tag))
+    candidate, candidate_files = load(result_tag(candidate_tag))
     result = decide(parent, candidate)
     report = dict(
         tag=tag,
         parent=parent_tag,
+        selected_baseline=baseline,
         candidate=candidate_tag,
         files=dict(parent=parent_files, candidate=candidate_files),
         **result,
@@ -154,6 +195,8 @@ def run(parent_tag, candidate_tag, tag):
     if path.exists():
         raise FileExistsError(path)
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+    if promote_if_accepted and result["decision"] == "accept":
+        promote(candidate_tag, tag, report)
     print(result["decision"], "gains", len(result["gains"]), "violations", len(result["guardrail_violations"]), flush=True)
     return report
 
@@ -163,5 +206,6 @@ if __name__ == "__main__":
     ap.add_argument("--parent-tag", required=True)
     ap.add_argument("--candidate-tag", required=True)
     ap.add_argument("--tag", required=True)
+    ap.add_argument("--promote-if-accepted", action="store_true")
     args = ap.parse_args()
-    run(args.parent_tag, args.candidate_tag, args.tag)
+    run(args.parent_tag, args.candidate_tag, args.tag, args.promote_if_accepted)

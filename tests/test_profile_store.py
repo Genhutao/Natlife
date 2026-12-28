@@ -34,6 +34,7 @@ def test_profile_reconnect_keeps_history_but_not_pending_speech(tmp_path):
         c.acquired = Acquired(
             attention=Attention(candidate=Cue((24,), "where", 3, day.toordinal())),
             tastes=((day.toordinal(), 1, 2),),
+            preferences=(("吃锅贴", True, day.toordinal(), 2),),
         )
         c.adaptation = Adaptation(torch.ones(1, 2), torch.ones(1, 3))
         p = store.save(first, c, day)
@@ -46,6 +47,7 @@ def test_profile_reconnect_keeps_history_but_not_pending_speech(tmp_path):
         assert stamp == day and restored == p and resumed.turn == 3
         assert resumed.acquired.attention == Attention()
         assert resumed.acquired.tastes == c.acquired.tastes
+        assert resumed.acquired.preferences == c.acquired.preferences
         assert torch.equal(resumed.adaptation.delta, c.adaptation.delta)
         assert store.load(p.handle, fresh(), day + timedelta(days=2))[1] == day + timedelta(days=2)
         isolated = fresh()
@@ -75,3 +77,7 @@ def test_profile_rejects_out_of_bounds_values():
     c.acquired = Acquired(tastes=((now.toordinal() + 1, 0, 1),))
     with pytest.raises(ValueError):
         install(fresh(), pack(c, now), now)
+    bad = fresh()
+    bad.acquired = Acquired(preferences=(("吃锅贴", "yes", now.toordinal(), 1),))
+    with pytest.raises(ValueError):
+        install(fresh(), pack(bad, now), now)

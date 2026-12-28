@@ -219,6 +219,10 @@ class InitiatedConversation(Conversation):
 
             self.book = Book()
 
+    def seeded_variant(self, offset=0):
+        """Stateful surface variation; seed zero preserves deterministic tests."""
+        return (getattr(self, "speech_seed", 0) + offset) % VARIANTS
+
     def clear_plan(self, *, new_day=False):
         self.subject = None
         self.drive = self.preview = self.suspended = self.drive_source = self.story_source = None
@@ -397,8 +401,33 @@ class InitiatedConversation(Conversation):
         # the entire branch, including tentative changes of topic.
         earlier = getattr(self, "practical_state", None)
         plans = None
-        phrasing = self.turn if variant is None else variant
+        phrasing = self.seeded_variant(self.turn) if variant is None else variant
         style = "participants"
+        # Explicit preference statements and definition questions are kept
+        # distinct before the broad conversational-topic classifier. The
+        # former is a persistent typed value; the latter must never be
+        # mislabeled as an interest/preference question.
+        if (
+            reading is None and text is not None and self.active_role == "none"
+            and copy is None and not tape.mode and not ablate
+            and self.simulation is None and not self.delayed and not self.suspended
+            and self.floor_action in ("pass", "single")
+        ):
+            if self.acquired is not None:
+                from .preference_dialogue import propose as preference_turn
+
+                preference_result = preference_turn(
+                    self.acquired, text, now, self.turn + 1, phrasing
+                )
+                if preference_result is not None:
+                    self.acquired = preference_result.state
+                    reading, style = preference_result, "preference"
+            if reading is None:
+                from .definition_dialogue import propose as definition_turn
+
+                definition_result = definition_turn(text, phrasing)
+                if definition_result is not None:
+                    reading, style = definition_result, "definition"
         occasion_checked = False
         tasks = getattr(self.system, "tasks", None)
         social = None
@@ -662,7 +691,7 @@ class InitiatedConversation(Conversation):
                     self.turn + 1,
                     now,
                     without=without,
-                    variant=self.turn if variant is None else variant,
+                    variant=self.seeded_variant(self.turn) if variant is None else variant,
                 )
                 if reading is not None:
                     style = "claim"
@@ -693,7 +722,7 @@ class InitiatedConversation(Conversation):
                     self.turn + 1,
                     now,
                     without=without,
-                    variant=variant if variant is not None else self.turn % 4,
+                    variant=variant if variant is not None else self.seeded_variant(self.turn),
                 )
             if practical is not None:
                 plans, option = practical.step(
@@ -746,6 +775,8 @@ class InitiatedConversation(Conversation):
             "episode",
             "imitation",
             "word_use",
+            "preference",
+            "definition",
         ) or (style == "action_follow" and reading is not None and reading.intent == "again")
         projection = (
             self._projection(
@@ -1079,6 +1110,9 @@ class InitiatedConversation(Conversation):
                 without=ablate,
                 event=memory_event,
                 finding=finding,
+                variation=(
+                    self.seeded_variant(self.turn) if variant is None else variant
+                ),
             )
         seeking = finding is not None and memory_event == "lookup"
         if text is not None:
@@ -1296,7 +1330,10 @@ class InitiatedConversation(Conversation):
         if addressed is not None and act != addressed.signal:
             addressed = None  # A supervised correction has precedence.
         if self.acquired is not None and text is not None:
-            if change is not None and (change.signal is None or change.signal == act):
+            if output.get("style") in ("preference", "definition"):
+                change = None
+                output["growth"] = self.acquired.metrics()
+            elif change is not None and (change.signal is None or change.signal == act):
                 self.acquired = change.state
                 output["focus"] = change.describe()
                 if change.response is not None:
@@ -1402,7 +1439,7 @@ class InitiatedConversation(Conversation):
                 and not output.get("linked")
             ):
                 self.subject = Focus(
-                    view.reading.cue, self.turn, view.terse, variant=self.sequence % VARIANTS
+                    view.reading.cue, self.turn, view.terse, variant=self.seeded_variant(self.sequence)
                 )
         scene_reply = None
         motives = getattr(self.system, "motives", None)
@@ -1607,7 +1644,7 @@ class InitiatedConversation(Conversation):
             self.drive_source = deferred_turn or self.turn
             self.open = act not in ("silence", "listen", "pause", "bye")
         self.sequence += 1
-        variant = (self.sequence - 1) % VARIANTS
+        variant = self.seeded_variant(self.sequence - 1)
         # Keep a single realization across a story; a silent thought does not consume one.
         if speech == "spark":
             self.story_source = deferred_turn or self.turn

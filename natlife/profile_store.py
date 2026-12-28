@@ -59,6 +59,7 @@ def pack(c, day):
         day=day.toordinal(),
         observed=dump_experience(c.acquired.memory),
         tastes=c.acquired.tastes,
+        preferences=c.acquired.preferences,
         adaptation=(c.adaptation.directions, c.adaptation.delta),
         calendar=(calendar.weights, calendar.day.toordinal(), calendar.count) if calendar else None,
         cue=(c.cue[0], c.cue[1].toordinal(), c.cue[2]) if c.cue else None,
@@ -148,7 +149,16 @@ def install(c, blob, now):
         c.day_memory = reader.advance(prior, day.toordinal())
     elif hasattr(c, "day_memory"):
         c.day_memory = None
-    c.acquired = Acquired(memory, tastes=tastes)
+    preferences = state.get("preferences", ())
+    if len(preferences) > 64 or any(
+        not isinstance(item, tuple) or len(item) != 4
+        or not isinstance(item[0], str) or not 0 < len(item[0]) <= 24
+        or type(item[1]) is not bool
+        or not (0 <= item[2] <= state["day"] and 0 < item[3] <= turn)
+        for item in preferences
+    ):
+        raise ValueError("invalid preferences")
+    c.acquired = Acquired(memory, tastes=tastes, preferences=preferences)
     c.turn = turn
     a, b = state["adaptation"]
     if (

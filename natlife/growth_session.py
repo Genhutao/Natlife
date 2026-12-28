@@ -62,6 +62,7 @@ class Acquired:
     memory: Experience = Experience()
     attention: Attention = Attention()
     tastes: tuple = ()
+    preferences: tuple = ()
 
     def clear(self):
         return replace(self, attention=Attention())
@@ -89,6 +90,7 @@ class Acquired:
                 else {}
             ),
             habits=len(self.tastes),
+            preferences=len(self.preferences),
         )
 
 
@@ -315,7 +317,7 @@ class Learning:
         return replace(state, tastes=(*state.tastes, (day, idx, turn))[-48:])
 
     @torch.inference_mode()
-    def attend(self, state, text, turn, day, role, *, without="", event="", finding=None):
+    def attend(self, state, text, turn, day, role, *, without="", event="", finding=None, variation=None):
         a = state.attention
         if without == "focus":
             a = Attention()
@@ -504,8 +506,11 @@ class Learning:
                     recent = None
         choices = dict(a.choices)
         if out and out.evidence == "dialogue":
-            # Track surface choice by communicative act, independent of ticks or background tasks.
-            variant = (choices.get(out.style, turn - 2) + 1) % 4
+            # Track surface choice by communicative act. The first realization
+            # includes the conversation seed; later realizations advance only
+            # after an actually delivered dialogue response.
+            fallback = (turn if variation is None else variation) - 2
+            variant = (choices.get(out.style, fallback) + 1) % 4
             choices[out.style] = variant
             out = replace(out, variation=variant)
         keep = a.recall if out and out.evidence == "recalled" and mem is state.memory else None

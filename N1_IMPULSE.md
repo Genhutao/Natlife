@@ -41,3 +41,8 @@ python -B -m pytest tests/test_impulse.py tests/test_attention_stream.py tests/t
 ```
 
 在装有匹配的 Torch 和 torch-directml 的环境中运行 `python -B -m natlife.impulse_gpu`。网页测试含真实等待，不能用手动推进替代。测试端口的客户端数量上限为 12。
+
+
+## 2026-12-28 思考不再随发言同步触发
+
+`Stream.accept` 现在只更新当前状态并唤醒独立循环，不再在提交回复的同一次调用里强制产生一条 awareness。回复后的思考由自己的节拍继续，且网页不再提供停止思考选项；旧 `off` 输入按 `low` 持续运行。表达随机种子已传入成长/记忆回复、普通回应和角色场景，只改变同一个事实的表面实现，不改变来源与事实。真实结果见 `natlife/results/async_feedback_2026_12_28.json`。

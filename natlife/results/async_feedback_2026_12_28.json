@@ -1,0 +1,165 @@
+{
+  "endpoint": "http://127.0.0.1:18297/?transient",
+  "synthetic_only": true,
+  "decoupled_thought": {
+    "ready": {
+      "attention": "auto",
+      "autonomy": true,
+      "continuous": true
+    },
+    "step_has_attached_thought": false,
+    "step_style": "definition",
+    "step_text": "我明白你想知道「游戏」是什么，但我目前没有足够可靠的定义，先不乱猜。",
+    "later_thoughts": [
+      {
+        "kind": "quiet",
+        "number": 0,
+        "checks": 1,
+        "effective": "continuing",
+        "depth": "low",
+        "turn": 1,
+        "summary": "持续关注当前话题，没有形成新的可核验线索；本次不发言。"
+      },
+      {
+        "kind": "quiet",
+        "number": 0,
+        "checks": 2,
+        "effective": "continuing",
+        "depth": "low",
+        "turn": 1,
+        "summary": "仍在留意刚才的话题，暂时没有足够依据开口。"
+      },
+      {
+        "kind": "quiet",
+        "number": 0,
+        "checks": 3,
+        "effective": "continuing",
+        "depth": "low",
+        "turn": 1,
+        "summary": "继续想了一会儿，没有找到新的可靠线索，先保持安静。"
+      },
+      {
+        "kind": "quiet",
+        "number": 0,
+        "checks": 4,
+        "effective": "continuing",
+        "depth": "low",
+        "turn": 1,
+        "summary": "重新检查了现有线索，目前没有需要主动补说的内容。"
+      }
+    ],
+    "elapsed_seconds": 21.8
+  },
+  "surface_variation": {
+    "你知道游戏是什么吗？": {
+      "distinct": 4,
+      "counts": [
+        {
+          "count": 4,
+          "text": "我明白你想知道「游戏」是什么，但我目前没有足够可靠的定义，先不乱猜。"
+        },
+        {
+          "count": 3,
+          "text": "关于「游戏」是什么，我还缺可靠知识。你问的是概念本身，不是你或我的喜好。"
+        },
+        {
+          "count": 3,
+          "text": "我知道你在问「游戏」的含义；这个概念的定义我现在还没有把握，不能装作知道。"
+        },
+        {
+          "count": 2,
+          "text": "你是在问「游戏」这个概念是什么。我暂时没有学到它可靠的定义，不会把这个问题误当成你的爱好。"
+        }
+      ]
+    },
+    "我喜欢吃锅贴。": {
+      "distinct": 4,
+      "counts": [
+        {
+          "count": 5,
+          "text": "嗯，我记着：你喜欢吃锅贴。"
+        },
+        {
+          "count": 3,
+          "text": "好，以后聊到这件事，我会记得你喜欢吃锅贴。"
+        },
+        {
+          "count": 3,
+          "text": "记住了，你喜欢吃锅贴。"
+        },
+        {
+          "count": 1,
+          "text": "明白了，你喜欢吃锅贴。"
+        }
+      ]
+    },
+    "你平时喜欢做什么？": {
+      "distinct": 4,
+      "counts": [
+        {
+          "count": 5,
+          "text": "我喜欢听你讲新东西，再猜猜它跟以前听过的事有什么关系。"
+        },
+        {
+          "count": 4,
+          "text": "我偏爱解谜，尤其是从一条小线索想起另一件事。"
+        },
+        {
+          "count": 2,
+          "text": "我挺喜欢找联系，看看两件看起来无关的事怎么碰到一起。"
+        },
+        {
+          "count": 1,
+          "text": "我喜欢把零散的小线索串起来，像是一起解谜。"
+        }
+      ]
+    }
+  },
+  "preference_memory": [
+    {
+      "input": "我喜欢吃锅贴。",
+      "style": "preference",
+      "event": "preference",
+      "sources": [
+        1
+      ],
+      "reply": "嗯，我记着：你喜欢吃锅贴。"
+    },
+    {
+      "input": "我喜欢吃什么？",
+      "style": "preference",
+      "event": "preference",
+      "sources": [
+        1
+      ],
+      "reply": "按你告诉我的，你喜欢吃锅贴。"
+    },
+    {
+      "input": "我不喜欢吃锅贴。",
+      "style": "preference",
+      "event": "preference",
+      "sources": [
+        1
+      ],
+      "reply": "我记得你以前说喜欢吃锅贴，现在改记成不喜欢吃锅贴了。"
+    },
+    {
+      "input": "我喜欢吃什么？",
+      "style": "preference",
+      "event": "preference",
+      "sources": [
+        3
+      ],
+      "reply": "你还没有说过喜欢什么；目前只说过你不喜欢吃锅贴。"
+    },
+    {
+      "input": "我喜欢吃锅贴吗？",
+      "style": "preference",
+      "event": "preference",
+      "sources": [
+        3
+      ],
+      "reply": "我记得你的说法是：不喜欢吃锅贴。"
+    }
+  ]
+}

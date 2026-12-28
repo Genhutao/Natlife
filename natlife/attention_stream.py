@@ -663,8 +663,49 @@ def reflect(model, frame, system, setting, tempo, composer, state, now, joining=
                 action = "rest"
                 choice = replace(choice, action="rest")
     if event is not None:
+        if event["kind"] == "quiet" and not event.get("summary"):
+            unresolved = sum(
+                bool(getattr(item, "unresolved", False) and item not in frame.seen)
+                for item in frame.agenda
+            )
+            motive = getattr(flow, "choice", "stay") if flow is not None else "stay"
+            turn = getattr(state, "quiet", 0)
+            if motive != "stay":
+                variants = (
+                    "正在核对当前线索是否值得主动开口，尚未发出消息。",
+                    "我在重新判断现在是否适合接话；还没有发送。",
+                    "开口意愿正在变化，先继续观察当前线索，不急着发言。",
+                    "把刚才的线索又过了一遍，暂未决定主动发言。",
+                )
+            elif getattr(frame, "doing", "") or getattr(frame, "pending", None):
+                variants = (
+                    "仍有未完成事项占用专注，继续在后台核对；本次不发言。",
+                    "先保留没做完的线索，继续检查，不打断当前节奏。",
+                    "还有悬而未决的事项，我在后台接着想，暂不发言。",
+                )
+            elif unresolved:
+                variants = (
+                    f"保留 {unresolved} 条未完成线索，继续逐一核对；本次不发言。",
+                    f"还有 {unresolved} 条线索没有核实完，先继续想，不急着说。",
+                    f"正在回看尚未完成的 {unresolved} 条线索，当前保持安静。",
+                )
+            elif getattr(frame, "active_role", "none") != "none":
+                variants = (
+                    "角色场景仍在延续，继续留意上一句与可得线索；本次不发言。",
+                    "还留在刚才的角色和情境里，先接着观察，不抢话。",
+                    "角色语境保持连贯，继续核对上一幕留下的细节。",
+                )
+            else:
+                variants = (
+                    "持续关注当前话题，没有形成新的可核验线索；本次不发言。",
+                    "仍在留意刚才的话题，暂时没有足够依据开口。",
+                    "继续想了一会儿，没有找到新的可靠线索，先保持安静。",
+                    "重新检查了现有线索，目前没有需要主动补说的内容。",
+                )
+            event["summary"] = variants[turn % len(variants)]
         event.update(
             effective="normal" if event["kind"] == "resonance" else action,
+            depth=choice.level,
             next_seconds=round(choice.delay, 2),
             elapsed_ms=round((time.perf_counter() - t0) * 1000, 3),
         )
@@ -751,19 +792,11 @@ class Stream:
         self.wake.set()
 
     def set_level(self, level):
-        if level == "off" and self.impulse is not None:
+        # Thought is always resident. "off" is retained only as a legacy wire
+        # value and is interpreted as the lightest continuing cadence.
+        if level == "off":
             level = "low"
         self.interrupt()
-        if level == "off":
-            self.clear_ideas()
-            if self.frame and self.frame.episode:
-                self.frame = replace(
-                    self.frame,
-                    episode=None,
-                    agenda=tuple(x for x in self.frame.agenda if x.kind != "episode"),
-                )
-            if self.frame and self.frame.recall:
-                self.frame = replace(self.frame, recall=None)
         self.level = level
         self.ready = True
         self.wake.set()
@@ -782,8 +815,13 @@ class Stream:
         self.record_public(epoch, event)
 
     async def accept(self, c, day, out):
+        """Update the live frame without forcing a thought tied to this reply.
+
+        Input interrupts an in-flight read, changes the frame and wakes the
+        independent thinking loop. The next emitted awareness event therefore
+        belongs to its own cadence, never to the act of speaking.
+        """
         self.interrupt()
-        epoch = self.epoch
         now = time.monotonic()
         if self.frame is None or self.frame.day != day.toordinal() or out.get("corrected"):
             self.clear_ideas()
@@ -796,34 +834,9 @@ class Stream:
 
             self.flow = observe(self.impulse, self.flow, c, day.toordinal(), out, now)
             out["impulse"] = self.flow.public()
-        if self.level != "off" and not out.get("tick") and frame.agenda:
-            checked, event, decision = await run_in_threadpool(
-                reflect,
-                self.model,
-                frame,
-                self.system,
-                self.level,
-                self.tempo,
-                self.composer,
-                self.pulse,
-                now,
-                True,
-            )
-            if epoch != self.epoch:
-                return None
-            if event:
-                self.frame = checked
-                if decision:
-                    self.pulse = self.pulse.advance(time.monotonic(), decision.action, event["kind"])
-                self.count += 1
-                self.checks += 1
-                event.update(type="awareness", level=self.level, number=self.count, checks=self.checks)
-        else:
-            event = None
         self.ready = True
         self.wake.set()
-        return event
-
+        return None
     async def run(self):
         wait = 0.6
         while True:

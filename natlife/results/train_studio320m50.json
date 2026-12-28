@@ -1,0 +1,296 @@
+{
+  "tag": "studio320m50",
+  "rank": 320,
+  "alpha": 640.0,
+  "threads": 4,
+  "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+  "parent": "studio304.pt",
+  "parent_sha256": "57e04cf8de0ff822b935b4fb51584c524ac7fbab77c9b3c52d87918059c35182",
+  "trainable": 190592000,
+  "modules": 220,
+  "rates": {
+    "write": 0.00011,
+    "read": 3.2e-05,
+    "general": 6e-06
+  },
+  "seed": 517734,
+  "torch": "2.15.0+cpu",
+  "curriculum": {
+    "archive": "wave107",
+    "sha256": "579a877a5c92fbbf17194fab76648724ca0518fc0c8ca7e4d541a10bf9817a50",
+    "prior": "d9c7c7180bd111a6638b81c8a043716f86c2d0b060d54bb7621aa3a616c3ed39",
+    "steps": 5012,
+    "visits": {
+      "count": 238,
+      "reserved": "b3d4bbe424ef305dc90e90305d902c5b2c639e316ed23a521b5866d0cc58342f",
+      "fitted": "2b0ef9c330ea7d23e0bac01b1f6b341a258b20d7e61bc3dcc14912f0cc780644"
+    },
+    "groups": {
+      "language": {
+        "steps": 2500,
+        "answers": 14552,
+        "positions": 775387,
+        "targets": 410050,
+        "contrasts": 0
+      },
+      "intervention": {
+        "steps": 192,
+        "answers": 384,
+        "positions": 32075,
+        "targets": 5589,
+        "contrasts": 192
+      },
+      "reference": {
+        "steps": 598,
+        "answers": 1196,
+        "positions": 118611,
+        "targets": 5361,
+        "contrasts": 598
+      },
+      "support": {
+        "steps": 720,
+        "answers": 1440,
+        "positions": 189884,
+        "targets": 49768,
+        "contrasts": 0
+      },
+      "weights": {
+        "steps": 598,
+        "answers": 1196,
+        "positions": 118611,
+        "targets": 5361
+      },
+      "fork": {
+        "steps": 62,
+        "answers": 366,
+        "positions": 14024,
+        "targets": 6095,
+        "contrasts": 62
+      },
+      "links": {
+        "steps": 240,
+        "answers": 480,
+        "positions": 35658,
+        "targets": 1798
+      },
+      "selected": {
+        "steps": 80,
+        "answers": 480,
+        "positions": 18135,
+        "targets": 1514,
+        "contrasts": 0
+      },
+      "missing": {
+        "steps": 22,
+        "answers": 129,
+        "positions": 2781,
+        "targets": 890,
+        "contrasts": 0
+      }
+    },
+    "fingerprint": "c2273021ebccb65c99c480a942b65d180dbf5478d80a6865fabff3df31420061",
+    "interventions": {
+      "topics": [
+        "corroborate",
+        "recheck",
+        "transfer",
+        "chain",
+        "withdraw",
+        "responsibility",
+        "direction",
+        "perspective",
+        "tone",
+        "turn",
+        "motive",
+        "character",
+        "allowance",
+        "habit",
+        "instruction",
+        "scope"
+      ],
+      "per_topic": 12,
+      "write_pairs_per_topic": 5,
+      "unique_histories": 384,
+      "events_sha256": "ea3a7a564c3b9e06dd26b4aa34609d57e3d14dd61084e6d2cbb8fad8aa7bdc1a"
+    },
+    "listening": {
+      "counts": {
+        "dev": 397,
+        "eligible": 3421,
+        "test": 427,
+        "shared_surface": 2327,
+        "collision": 39
+      },
+      "sha256": "2048609c1e89c8ef71300dff279d910f208d0ef9765981d59b833b6dde0ed6e6",
+      "histories": "542cb3ed76f8bbebeb0acffe333413c7219db50ee2a076ba79149625f6ba5fc2",
+      "start": 24,
+      "stop": 5624,
+      "through": 97265,
+      "corpus": 936021,
+      "count": 720,
+      "writes": 360,
+      "coverage": {
+        "dismissed": 36,
+        "heard": 36,
+        "excluded": 36,
+        "included": 36,
+        "won": 36,
+        "lost": 36,
+        "blamed": 36,
+        "believed": 36,
+        "alone": 36,
+        "invited": 36,
+        "setback": 36,
+        "fixed": 36,
+        "showed_up": 36,
+        "stood_up": 36,
+        "replaced": 36,
+        "used": 36,
+        "stolen": 36,
+        "credited": 36,
+        "shared": 36,
+        "overload": 36
+      },
+      "selection": "34ae0744616d1d93d3fb4a47806d00ba67ed9a4794de441117a510da630de11e"
+    },
+    "language_available": {
+      "steps": 4701,
+      "answers": 27305,
+      "positions": 1498770,
+      "targets": 803513,
+      "contrasts": 0
+    },
+    "language_steps": 2500,
+    "original_fingerprint": "5542d1203e68a73bd4446333d8738bd4dfda3f4df9fac9be00bd0bf0eb85772a"
+  },
+  "code": {
+    "natlife/joint_fit.py": "a1d3bbf26b5dbb807f765febbf2ccfbf78ff497a56c6e29db414c7c60134fc5b",
+    "natlife/joint_course.py": "b85ad80aa5edc5943f20764361d5c9e4efd505b444da0368510e0b002c14b94e",
+    "natlife/joint_scenes.py": "527f753d394806bd07ed81ea1b69ddb0825671b779b3a582fa79a27ab39f7c6f",
+    "natlife/native_train.py": "36d7aecd454efb07519ce31c7e15de8663e5ed530dd0ef73f1bff2c2ec3a71f8",
+    "natlife/native_encounter.py": "f392a77e1b607c92f1e33202fd806f4955f36d2d6aa010245b30f8b1626bfbcf",
+    "natlife/scene_batch.py": "6668455d2316f65dd182d15b998e85cef7a33e9a9e40d01521e727f9b1fbd889",
+    "natlife/continual.py": "b1bf2b45952f6cbebd230e616db9bdc6374a53cbfea6ba7df8e531ad460c31af",
+    "natlife/adhara_lora.py": "574b8048a42ad53f826588d151d7197366dbe7796a82aa1604947a9541628614",
+    "natlife/native_isolation.py": "e4eaf0ab9913100e75462e40f2bf5375d9bbad90e34faf492145a9097726160b",
+    "natlife/choice_lesson.py": "35200e1e9209eda79af813172b2f6c471b5adbef90681ea3b0107d854413e197",
+    "natlife/distill.py": "34b7f6c4707082176f3c26507df2a9bdef177475d20422b8502c462194e450e9",
+    "natlife/reading_train.py": "4637e15ee03c24f9e7ae98eb0fb4f2a920123e78fb7529604ef7a3b45f68f212",
+    "external/Adhara2/neural/model.py": "823fa4b5d253e680d4e8b0c08ec8376727ad3bbd225399b7a5aa5650d51fdcb2",
+    "external/Adhara2/neural/memory_layer.py": "9dff14d4367a0014ede051c148cfcd03788bcb374f2c3c952cc60f607c11843b",
+    "external/Adhara2/neural/tokenizer.py": "601702f1c0b82aa9088fecb4230704c97c69a77957ace64693a807ba685cd96f",
+    "natlife/story_write_course.py": "b35ba4a2a13b0f45b4c62d0261b3f49b79301053bacf9b80229bb8d8b2dc7d26",
+    "natlife/story_write_fit.py": "88f3427aeb11443aff658583b0e5224a41aee3582560cffae2032e41b286b418",
+    "natlife/cue_dialogues.py": "1898b7becc93a7cb71e001c6a6013ffd54bfd15b33dab4942741d558214cff04",
+    "natlife/cue_course.py": "1876d0bbf52f45bd1e1536a35d2c68accb147a0078fb33235f8a5c149509f631",
+    "natlife/cue_fit.py": "68df980f837fb832d6a0d801c1d82f07bb5e60bb79f4e7058936bfee351c8e6b",
+    "natlife/breadth_course.py": "1cec9da9eb7b1ee21efe9869d85386be08bb5d3cf23d3dfec5577c00e2c9d1f5",
+    "natlife/fork_archive.py": "32760aae63b4a5e78a68130ebc41187b6971ce4fef774487c4beaf81b665d95f",
+    "natlife/studio_forks.py": "ec6a4423d5c38a7e572e42c7ff252e04a7958b465932f1c78059812d31ef373b",
+    "natlife/visit_course.py": "461335e8008ee7375274d658975b754c2f5123793b5a0c9218dcdd5ad98279e2",
+    "natlife/visit_eval.py": "fbb6bcb6859dfc13827c50c2200f4d0c1c7e31a4c930a8868f6f092469c89f3a",
+    "natlife/listening_teacher.py": "0a5d75de6d76c7b552a567bda7b57c839e14cdeda569b16772b96d585348947b",
+    "natlife/listening_course.py": "e8d317753c06f3a2ab2f1815f5ce0344b604a3899571ed62dd66ffea2deab1e5",
+    "natlife/listening.py": "fcdc41755371d0933d4e153b42cc986995f75429473546d6c9d8867592460d85",
+    "natlife/studio.py": "37448b0858ecc52ac7d52c427b33fdb59a3d2483897a3d6208e30c6b994f8f2c"
+  },
+  "episode_objective": "relative_loss",
+  "recall_recompute_from": 0,
+  "metrics": {
+    "language": {
+      "steps": 2500,
+      "loss": 2.416604172188044,
+      "write_updates": 297,
+      "two_positive_margins": 0,
+      "pairs": 0
+    },
+    "intervention": {
+      "steps": 192,
+      "loss": 0.015599730903659292,
+      "write_updates": 0,
+      "two_positive_margins": 0,
+      "pairs": 0
+    },
+    "reference": {
+      "steps": 598,
+      "loss": 0.14540150943093672,
+      "write_updates": 0,
+      "two_positive_margins": 0,
+      "pairs": 0
+    },
+    "support": {
+      "steps": 720,
+      "loss": 2.37235563132498,
+      "write_updates": 0,
+      "two_positive_margins": 0,
+      "pairs": 0
+    },
+    "weights": {
+      "steps": 598,
+      "loss": 2.3888719641116523,
+      "write_updates": 598,
+      "two_positive_margins": 288,
+      "pairs": 598
+    },
+    "fork": {
+      "steps": 62,
+      "loss": 2.436603744183817,
+      "write_updates": 0,
+      "two_positive_margins": 0,
+      "pairs": 0
+    },
+    "links": {
+      "steps": 240,
+      "loss": 2.267793507167153,
+      "write_updates": 240,
+      "two_positive_margins": 134,
+      "pairs": 240
+    },
+    "selected": {
+      "steps": 80,
+      "loss": 0.002696632308925473,
+      "write_updates": 0,
+      "two_positive_margins": 0,
+      "pairs": 0
+    },
+    "missing": {
+      "steps": 22,
+      "loss": 0.4002095853740519,
+      "write_updates": 0,
+      "two_positive_margins": 0,
+      "pairs": 0
+    }
+  },
+  "before": {
+    "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+    "memory": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_tensors": 100,
+    "base_tensors": 471,
+    "lora_factors": 440
+  },
+  "after": {
+    "base": "bc105b841ce98b2f85865aef0d74dfd83c9a16a693f7274089444396a6d5bcc1",
+    "memory": "064e57d75300c6b81e28ed8212c987968fca604fbc4031f3862671577c7aeb53",
+    "live_tensors": 100,
+    "base_tensors": 471,
+    "lora_factors": 440
+  },
+  "resumed_at": 80,
+  "elapsed": 24011.11,
+  "scope": "Derived LoRA factor interpolation between studio304 and studio320. Not a newly optimized run; evaluation metadata remains that of the source schedule.",
+  "sha256": "6aa0480066a58d20e6363e19a515c577bc5faf1ff7292e03959b76c5911bce57",
+  "blend": {
+    "tag": "studio320m50",
+    "path": "natlife\\adapters\\studio320m50.pt",
+    "sha256": "6aa0480066a58d20e6363e19a515c577bc5faf1ff7292e03959b76c5911bce57",
+    "rank": 320,
+    "alpha": 640.0,
+    "t": 0.5,
+    "parent": "I:\\AI-new-Fram\\natlife\\adapters\\studio304.pt",
+    "parent_sha256": "57e04cf8de0ff822b935b4fb51584c524ac7fbab77c9b3c52d87918059c35182",
+    "child": "I:\\AI-new-Fram\\natlife\\adapters\\studio320.pt",
+    "child_sha256": "e2745023f0b7a7666d10bf3c6eb7ebb9b246be56d8b3fb8c483b838fb3b13061",
+    "formula": "A_t=(1-t)A_parent+tA_child; B_t=(1-t)B_parent_scaled+tB_child",
+    "scope": "Two dead-weight checkpoints, no optimizer state. Factor interpolation, not interpolation of generated text."
+  }
+}
