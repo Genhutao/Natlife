@@ -41,7 +41,7 @@
 
 ## 验证
 
-本轮相关回归为 **68 passed、386 subtests passed**；后续开放自问前置分流加入 5 项测试后，整仓为 **2264 passed、3 skipped、1 deselected、1 warning、10352 subtests passed**。新增源级契约测试在 [test_default_semantic_voice.py](../tests/test_default_semantic_voice.py)，直接语义模块测试在 [test_intimate_semantics.py](../tests/test_intimate_semantics.py)。目录内其它历史未提交产物不属于该改动。
+本轮相关回归为 **68 passed、386 subtests passed**；后续开放自问前置分流加入 5 项测试后，整仓为 **2267 passed、3 skipped、1 deselected、1 warning、10352 subtests passed**。新增源级契约测试在 [test_default_semantic_voice.py](../tests/test_default_semantic_voice.py)，直接语义模块测试在 [test_intimate_semantics.py](../tests/test_intimate_semantics.py)。目录内其它历史未提交产物不属于该改动。
 
 高难题独立编程 90%、可验证自我意识、长时概念记忆与开放场景多跳仍属于未完成目标。
 
@@ -70,3 +70,8 @@
 ## 自然习惯问句
 
 [occasion_dialogue.py](natlife/occasion_dialogue.py) 识别“最常吃、经常去、通常和谁、常做什么”等自然习惯问法，并交给既有 TraceBank/OccasionBank 习惯记忆，不再让定义头把“我最常吃的是什么”解释成概念定义。真实网页间隔两天重复三次牛肉面后，“我最常吃的是什么”和“我常吃什么”均返回“几次提到的都是牛肉面”，`habit=true`，来源为三次经历。
+
+
+## 可验证忘记
+
+[memory_forget.py](natlife/memory_forget.py) 识别明确的“把……忘掉”“我说错了，我从来没吃过……”等撤回请求，移除对应情节 cell、整条空事件和该值派生出的习惯模式。真实网页对三次隔日牛肉面形成的习惯执行两种撤回后，均报告 `removed_rows=3`、`removed_habits=1`，下一轮习惯查询返回“没有足够的习惯记录，不能把单次经历当成长期习惯”，不再吐出牛肉面。转述别人要求忘记不会被当作自己的撤回指令。
