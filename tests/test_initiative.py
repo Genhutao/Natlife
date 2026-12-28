@@ -173,3 +173,19 @@ def test_recent_plan_survives_multi_turn_and_answers_ellipsis(system):
     assert answer["operation"]["event"] == "recent_plan"
     assert answer["sources"] == [1]
     assert "喝粥" in answer["text"]
+
+
+def test_explicit_event_correction_replaces_old_food_and_recalls_new(system, monkeypatch):
+    from natlife.occasion_link import load as load_episodes
+
+    monkeypatch.setattr(system, "occasions", load_episodes(capacity=72, verify=True))
+    c = InitiatedConversation(system)
+    c.step("我昨天吃了锅贴。", DAY)
+    fixed = c.step("我昨天不是吃了锅贴，是吃了饺子。", DAY)
+    assert fixed["style"] == "correction"
+    assert fixed["operation"]["event"] == "event_correction"
+    assert fixed["operation"]["negated"] == "锅贴"
+    assert fixed["operation"]["corrected"] == "饺子"
+    recalled = c.step("我昨天吃的什么？", DAY)
+    assert "饺子" in recalled["text"]
+    assert "锅贴" not in recalled["text"]

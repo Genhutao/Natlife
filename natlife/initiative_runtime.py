@@ -305,7 +305,7 @@ class InitiatedConversation(Conversation):
     @torch.inference_mode()
     def step(self, text, day, *, ablate="", variant=None, idea=None):
         phrasing = self.seeded_variant(self.turn) if variant is None else variant
-        plan_reading = None
+        plan_reading = correction_reading = None
         if (
             text and not ablate and self.active_role == "none"
             and not getattr(getattr(self, "tape", None), "mode", 0)
@@ -317,7 +317,20 @@ class InitiatedConversation(Conversation):
             self.plan_state, plan_reading = plan_turn(
                 self.plan_state, text, day.toordinal(), self.turn + 1, phrasing
             )
-        if plan_reading is not None:
+            occasions = getattr(self.system, "occasions", None)
+            if occasions is not None:
+                from .event_correction import apply as correct_event
+
+                self.diary, correction_reading = correct_event(
+                    occasions, self.diary, text, day.toordinal(), self.turn + 1, phrasing
+                )
+        if correction_reading is not None:
+            self.witness = self.delivery_option = None
+            out = self._operate(
+                day, correction_reading.text, "correction", correction_reading.report(),
+                correction_reading.sources, ablate, phrasing,
+            )
+        elif plan_reading is not None:
             self.witness = self.delivery_option = None
             out = self._operate(
                 day, plan_reading.text, "plan", plan_reading.report(),
