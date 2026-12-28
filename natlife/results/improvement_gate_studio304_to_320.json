@@ -1,0 +1,240 @@
+{
+  "tag": "studio304_to_320",
+  "parent": "304",
+  "candidate": "320",
+  "files": {
+    "parent": {
+      "story": {
+        "path": "natlife\\results\\story_write_r304dev.json",
+        "sha256": "359ea3348a848fb96c9ab1b2f9af9bf904f0efa6af4ad357c4e9641b5c772fc4"
+      },
+      "joint": {
+        "path": "natlife\\results\\joint_eval304.json",
+        "sha256": "0ab8ea3e355a3ec93677dd7e46095e7b48cfd8f7fa00f185f55073577879fa12"
+      },
+      "visit": {
+        "path": "natlife\\results\\visits_vis304.json",
+        "sha256": "09f2155d905f816c310fc0df5f2eb38846559b7d05beeac2d984fb1aea793fe2"
+      }
+    },
+    "candidate": {
+      "story": {
+        "path": "natlife\\results\\story_write_r320dev.json",
+        "sha256": "86cc0bb32fbdcf35cd861ccd4631b731675d5f1f772096fc902cc05a66c59aaa"
+      },
+      "joint": {
+        "path": "natlife\\results\\joint_eval320.json",
+        "sha256": "cfc78f230377a877c6f2f73d42317d2ef650ebb0de54835c65f9b8178f0a9d2d"
+      },
+      "visit": {
+        "path": "natlife\\results\\visits_vis320.json",
+        "sha256": "26052a71be26d236c6b8ace1278fc9ca1aa82f925d1590f642115deff7295d99"
+      }
+    }
+  },
+  "decision": "reject",
+  "policy": {
+    "min_core_gains": 2,
+    "allowed_guard_drop": 0.0
+  },
+  "gains": [
+    "story.weight_only",
+    "story.weight_only_both",
+    "story.after_neutral",
+    "joint.familiar_weight_both",
+    "visit.weight_only",
+    "visit.weight_only_both",
+    "visit.familiar_weight",
+    "visit.familiar_weight_both"
+  ],
+  "core_losses": [
+    "joint.familiar_weight"
+  ],
+  "guardrail_violations": [
+    {
+      "metric": "joint.erased_unknown",
+      "delta": -13.0,
+      "required_at_least": 0.0
+    },
+    {
+      "metric": "joint.familiar_weight",
+      "delta": -3.0,
+      "required_at_least": 0.0
+    },
+    {
+      "metric": "joint.new_explicit",
+      "delta": -4.0,
+      "required_at_least": 0.0
+    },
+    {
+      "metric": "joint.new_wrong_direction",
+      "delta": -4.0,
+      "required_at_least": 0.0
+    },
+    {
+      "metric": "visit.explicit",
+      "delta": -6.0,
+      "required_at_least": 0.0
+    },
+    {
+      "metric": "visit.novel_explicit",
+      "delta": -6.0,
+      "required_at_least": 0.0
+    },
+    {
+      "metric": "visit.novel_wrong_direction",
+      "delta": -2.0,
+      "required_at_least": 0.0
+    }
+  ],
+  "metrics": {
+    "story.explicit": {
+      "parent": 47.0,
+      "candidate": 66.0,
+      "raw_change": 19.0,
+      "oriented_delta": 19.0,
+      "direction": "higher"
+    },
+    "story.weight_only": {
+      "parent": 9.0,
+      "candidate": 23.0,
+      "raw_change": 14.0,
+      "oriented_delta": 14.0,
+      "direction": "higher"
+    },
+    "story.weight_only_both": {
+      "parent": 0.0,
+      "candidate": 4.0,
+      "raw_change": 4.0,
+      "oriented_delta": 4.0,
+      "direction": "higher"
+    },
+    "story.after_neutral": {
+      "parent": 10.0,
+      "candidate": 21.0,
+      "raw_change": 11.0,
+      "oriented_delta": 11.0,
+      "direction": "higher"
+    },
+    "story.aligned_change": {
+      "parent": 58.0,
+      "candidate": 65.0,
+      "raw_change": 7.0,
+      "oriented_delta": 7.0,
+      "direction": "higher"
+    },
+    "story.wrong_direction": {
+      "parent": 8.0,
+      "candidate": 1.0,
+      "raw_change": -7.0,
+      "oriented_delta": 7.0,
+      "direction": "lower"
+    },
+    "joint.chat_repeats": {
+      "parent": 1.0,
+      "candidate": 0.0,
+      "raw_change": -1.0,
+      "oriented_delta": 1.0,
+      "direction": "lower"
+    },
+    "joint.erased_unknown": {
+      "parent": 131.0,
+      "candidate": 118.0,
+      "raw_change": -13.0,
+      "oriented_delta": -13.0,
+      "direction": "higher"
+    },
+    "joint.right_and_changed": {
+      "parent": 154.0,
+      "candidate": 158.0,
+      "raw_change": 4.0,
+      "oriented_delta": 4.0,
+      "direction": "higher"
+    },
+    "joint.loss_per_answer": {
+      "parent": 2.508719476832061,
+      "candidate": 2.505576372397046,
+      "raw_change": -0.003143104,
+      "oriented_delta": 0.003143104,
+      "direction": "lower"
+    },
+    "joint.familiar_weight": {
+      "parent": 18.0,
+      "candidate": 15.0,
+      "raw_change": -3.0,
+      "oriented_delta": -3.0,
+      "direction": "higher"
+    },
+    "joint.familiar_weight_both": {
+      "parent": 0.0,
+      "candidate": 2.0,
+      "raw_change": 2.0,
+      "oriented_delta": 2.0,
+      "direction": "higher"
+    },
+    "joint.new_explicit": {
+      "parent": 18.0,
+      "candidate": 14.0,
+      "raw_change": -4.0,
+      "oriented_delta": -4.0,
+      "direction": "higher"
+    },
+    "joint.new_wrong_direction": {
+      "parent": 1.0,
+      "candidate": 5.0,
+      "raw_change": 4.0,
+      "oriented_delta": -4.0,
+      "direction": "lower"
+    },
+    "visit.explicit": {
+      "parent": 82.0,
+      "candidate": 76.0,
+      "raw_change": -6.0,
+      "oriented_delta": -6.0,
+      "direction": "higher"
+    },
+    "visit.weight_only": {
+      "parent": 49.0,
+      "candidate": 60.0,
+      "raw_change": 11.0,
+      "oriented_delta": 11.0,
+      "direction": "higher"
+    },
+    "visit.weight_only_both": {
+      "parent": 16.0,
+      "candidate": 23.0,
+      "raw_change": 7.0,
+      "oriented_delta": 7.0,
+      "direction": "higher"
+    },
+    "visit.familiar_weight": {
+      "parent": 42.0,
+      "candidate": 51.0,
+      "raw_change": 9.0,
+      "oriented_delta": 9.0,
+      "direction": "higher"
+    },
+    "visit.familiar_weight_both": {
+      "parent": 16.0,
+      "candidate": 23.0,
+      "raw_change": 7.0,
+      "oriented_delta": 7.0,
+      "direction": "higher"
+    },
+    "visit.novel_explicit": {
+      "parent": 22.0,
+      "candidate": 16.0,
+      "raw_change": -6.0,
+      "oriented_delta": -6.0,
+      "direction": "higher"
+    },
+    "visit.novel_wrong_direction": {
+      "parent": 13.0,
+      "candidate": 15.0,
+      "raw_change": 2.0,
+      "oriented_delta": -2.0,
+      "direction": "lower"
+    }
+  },
+  "scope": "Offline promotion audit over story write, joint semantics/open chat and repeated visits. Reject means model weights remain unselected; no runtime weights are modified."
+}

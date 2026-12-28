@@ -48,7 +48,7 @@ python -B -m natlife.story_write_eval studio304 r304dev
 
 相同故事上的真实权重写入首次出现更明显的进展：显式原文 47→66/132，仅权重 9→23/132，两侧都正确 0→4/66，追加中性写入 10→21/132，方向一致 58→65/66，错误方向 8→1/66。联合评估中开放聊天连续复读 1→0，teacher-forced 每答复损失 2.508719→2.505576，删除证据后仍被操作的比例 154→158；但删除后主动说不知道 131→118，熟悉情景权重正确 18→15，新情景显式 18→14 且错向 1→5。跨日访问中熟悉情景权重正确 42→51、两侧都对 16→23，但新情景显式 22→16。
 
-这说明更大参数与扩展经历确实能加强熟悉经历的内化，也带来泛化和删除不确定性的回退。它仍是候选基座，没有替换默认网页。结果见 `natlife/results/story_write_r320dev.json`、`joint_eval320.json`、`visits_vis320.json` 与 `train_studio320.json`。复现扩展见证池上的旧开发窗口评估：
+这说明更大参数与扩展经历确实能加强熟悉经历的内化，也带来泛化和删除不确定性的回退。它仍是候选基座，没有替换默认网页；[自我改进门控](natlife/results/improvement_gate_studio304_to_320.json)因其新情景和删除不确定性的回退正式判定为 `reject`，选定基线保持 `studio304`。结果见 `natlife/results/story_write_r320dev.json`、`joint_eval320.json`、`visits_vis320.json` 与 `train_studio320.json`。复现扩展见证池上的旧开发窗口评估：
 
 ```text
 python -B -m natlife.story_write_eval studio320 r320dev --threads 4 --witness-stop 5624 --witness-through 97265

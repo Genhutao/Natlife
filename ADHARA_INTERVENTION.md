@@ -60,3 +60,17 @@ python -B -m pytest -q -p no:cacheprovider tests/test_cue_course.py tests/test_b
 $env:PYTHONPATH=(Resolve-Path .tools/torch241).Path
 python -B -m natlife.joint_gpu --name studio288 --tag gpu110repeat
 ~~~
+
+
+## 参数增长必须通过自我改进门控
+
+`natlife.model_improvement_gate` 把独立的故事写入、联合语义/开放聊天和跨日访问结果转成可审计的晋升决策。门控只比较同一评测口径，不修改权重。候选必须在至少两项核心经历内化指标上进步，并且不能让显式回忆、删除后的不确定、新情景回忆或错误方向越过预设护栏。
+
+[秩 304 到 320 的门控结果](natlife/results/improvement_gate_studio304_to_320.json)为 **reject**：`studio320` 确实在 8 项熟悉经历/权重回忆指标上进步，包括故事仅权重 `9→23`、两侧都对 `0→4`、追加中性写入 `10→21`、熟悉跨日 `42→51` 与两侧都对 `16→23`；同时触发 7 项护栏违规：删除后主动不确定 `131→118`、熟悉短事件权重 `18→15`、新情景显式 `18→14`、新情景错向 `1→5`、跨日显式 `82→76`、新情景显式 `22→16`、新情景错向 `13→15`。
+
+因此“训练更多步、参数更大、熟悉经历答得更准”不足以自动升级。`studio320` 保留为分析候选，当前选定基线仍是 `studio304`；后续 `studio384` 必须与已选定基线按相同门控比较，而不能只和已经被拒绝的上一试验比较。
+
+~~~powershell
+python -B -m natlife.model_improvement_gate --parent-tag 304 --candidate-tag 320 --tag studio304_to_320
+python -B -m pytest -q tests/test_model_improvement_gate.py
+~~~
