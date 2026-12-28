@@ -51,6 +51,19 @@
 
 
 
+## 运行中的 program110 执行验证批
+
+2026-12-29 启动 `program110`，序号 1000–1199、种子 824714。该批继续把题面、两份实现和两套测试分到互不可见的请求中，使用 `.tools/` 中不提交的教师凭据，账本批上限 20,000,000 token。启动后的首批请求出现有效题面和格式拒绝；批未运行完、离线 WASM 验证未完成前，不创建训练快照，也不计作新增可信代码题。
+
+完成后的固定接续命令如下，现有文件存在时应由各入口拒绝覆盖，不能把多次运行写进同一快照：
+
+```powershell
+python -B -m natlife.program_teacher verify --db natlife/adapters/studio/usage.sqlite3 --out natlife/adapters/studio/code3program110_verified_threshold.json --start 1000 --count 200 --seed 824714
+python -B -m natlife.code_archive natlife/adapters/studio/code3batch1_verified_threshold.json natlife/adapters/studio/code3batch2_verified_threshold.json natlife/adapters/studio/code3batch3_verified_threshold.json natlife/adapters/studio/code3program110_verified_threshold.json --tag code5
+```
+
+`code5` 的接受数、训练／开发划分、与固定保护题目的重叠屏、不能进入训练文本的测试材料及数据哈希都以 `code_archive` 报告为准。即使接受数增加，也必须重新跑固定高难题与公开开发题门控；训练损失或题目数量不替代独立编程成绩。
+
 ## GitHub 公开代码题库扩展
 
 2026-12-29 增加了公开代码题库的固定版本导入路径。HumanEval 使用 MIT 许可，来源为 `openai/human-eval` 提交 `b9453e8f1865df0a0057a1383767caa400acfbcf`，数据 blob `998d25196e17af24daf9b6cb3a975fe752528e46`。数据文件 SHA256 为 `b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef`，许可证全文保存在 [THIRD_PARTY_LICENSES/HumanEval-MIT.txt](THIRD_PARTY_LICENSES/HumanEval-MIT.txt)。
