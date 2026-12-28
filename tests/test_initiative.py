@@ -231,6 +231,33 @@ def test_recent_plan_survives_multi_turn_and_answers_ellipsis(system):
     assert "喝粥" in answer["text"]
 
 
+def test_mistaken_occurrence_date_moves_row_and_old_date_stops_matching(system, monkeypatch):
+    from natlife.occasion_link import load as load_episodes
+
+    monkeypatch.setattr(system, "occasions", load_episodes(capacity=72, verify=True))
+    c = InitiatedConversation(system)
+    first = c.step("我昨天中午吃了牛肉面。", DAY)
+    assert first["style"] == "occasion" and first["recorded"] is False
+    old_rows = len(c.diary.rows)
+    fixed = c.step("等等，我记混了，是上前天中午吃的，不是昨天。", DAY)
+    assert fixed["style"] == "time_correction"
+    assert fixed["operation"]["event"] == "event_time_correction"
+    assert fixed["operation"]["action"] == "move_occurrence"
+    assert fixed["operation"]["old_day"] == "昨天" and fixed["operation"]["new_day"] == "上前天"
+    assert fixed["operation"]["old_removed"] is True and fixed["operation"]["duplicate_added"] is False
+    assert fixed["operation"]["habits_replayed"] is True and fixed["sources"] == [1, 2]
+    assert len(c.diary.rows) == old_rows
+    moved = next(row for row in c.diary.rows if row.turn == 2)
+    assert moved.happened == DAY.toordinal() - 3
+    assert moved.get("food") is not None and system.occasions.decode(moved.get("food")) == "牛肉面"
+    assert moved.get("period") is not None and system.occasions.decode(moved.get("period")) == "中午"
+
+    old = c.step("那昨天中午我吃了什么？", DAY)
+    assert "牛肉面" not in old["text"]
+    recalled = c.step("那上前天中午我吃了什么？", DAY)
+    assert "牛肉面" in recalled["text"], recalled
+
+
 def test_explicit_event_correction_replaces_old_food_and_recalls_new(system, monkeypatch):
     from natlife.occasion_link import load as load_episodes
 

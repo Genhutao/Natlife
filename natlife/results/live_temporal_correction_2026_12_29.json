@@ -1,0 +1,339 @@
+{
+  "probe": "synthetic live temporal correction",
+  "sequences": [
+    [
+      {
+        "turn": 1,
+        "input": "我昨天中午吃了牛肉面。",
+        "text": "这次我记下了「牛肉面、中午」。",
+        "style": "occasion",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "record",
+          "field": "none",
+          "confidence": 0.9999351501464844,
+          "probes": [],
+          "visits": [],
+          "discovered": 0,
+          "trace": [],
+          "revised": [],
+          "habit": false
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 2,
+        "input": "等等，我记混了，是上前天中午吃的，不是昨天。",
+        "text": "我把“昨天发生过”撤回，改成“上前天发生过”。原轮和更正轮都保留作来源，旧日期不再命中这次经历。",
+        "style": "time_correction",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1,
+          2
+        ],
+        "operation": {
+          "event": "event_time_correction",
+          "action": "move_occurrence",
+          "old_day": "昨天",
+          "new_day": "上前天",
+          "old_ordinal": 739978,
+          "new_ordinal": 739976,
+          "moved_from_turn": 1,
+          "new_period": "中午",
+          "old_removed": true,
+          "duplicate_added": false,
+          "habits_replayed": true,
+          "provisional": false,
+          "confidence": 0.99
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 3,
+        "input": "那上前天中午我吃了什么？",
+        "text": "那次是牛肉面。",
+        "style": "occasion",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1,
+          2
+        ],
+        "operation": {
+          "event": "answer",
+          "field": "food",
+          "confidence": 0.9999459981918335,
+          "probes": [
+            "day"
+          ],
+          "visits": [
+            1
+          ],
+          "discovered": 1,
+          "trace": [
+            [
+              "period",
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              "day",
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              "food",
+              [
+                1,
+                2
+              ]
+            ]
+          ],
+          "revised": [
+            1
+          ],
+          "habit": false
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 4,
+        "input": "那昨天中午我吃了什么？",
+        "text": "暂时没想起能对上的记录。还能给我一点线索吗？",
+        "style": "occasion",
+        "move": "answer",
+        "recorded": false,
+        "sources": [],
+        "operation": {
+          "event": "missing",
+          "field": "food",
+          "confidence": 0.9996819496154785,
+          "probes": [
+            "day",
+            "period"
+          ],
+          "visits": [
+            0,
+            0
+          ],
+          "discovered": 0,
+          "trace": [],
+          "revised": [],
+          "habit": false
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      }
+    ],
+    [
+      {
+        "turn": 1,
+        "input": "我前天中午吃了饺子。",
+        "text": "这次我记下了「饺子、中午」。",
+        "style": "occasion",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "record",
+          "field": "none",
+          "confidence": 0.9999105930328369,
+          "probes": [],
+          "visits": [],
+          "discovered": 0,
+          "trace": [],
+          "revised": [],
+          "habit": false
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 2,
+        "input": "是我记错了，不是前天，是今天。",
+        "text": "这次改的是发生日期，不是食物本身。我已移除前天的旧行，并把来源和内容重写到今天。",
+        "style": "time_correction",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1,
+          2
+        ],
+        "operation": {
+          "event": "event_time_correction",
+          "action": "move_occurrence",
+          "old_day": "前天",
+          "new_day": "今天",
+          "old_ordinal": 739977,
+          "new_ordinal": 739979,
+          "moved_from_turn": 1,
+          "new_period": "中午",
+          "old_removed": true,
+          "duplicate_added": false,
+          "habits_replayed": true,
+          "provisional": false,
+          "confidence": 0.99
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 3,
+        "input": "那今天中午我吃了什么？",
+        "text": "那次是饺子。",
+        "style": "occasion",
+        "move": "answer",
+        "recorded": false,
+        "sources": [
+          1,
+          2
+        ],
+        "operation": {
+          "event": "answer",
+          "field": "food",
+          "confidence": 0.9999459981918335,
+          "probes": [
+            "day"
+          ],
+          "visits": [
+            1
+          ],
+          "discovered": 1,
+          "trace": [
+            [
+              "period",
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              "day",
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              "food",
+              [
+                1,
+                2
+              ]
+            ]
+          ],
+          "revised": [],
+          "habit": false
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      },
+      {
+        "turn": 4,
+        "input": "那前天中午我吃了什么？",
+        "text": "暂时没想起能对上的记录。还能给我一点线索吗？",
+        "style": "occasion",
+        "move": "answer",
+        "recorded": false,
+        "sources": [],
+        "operation": {
+          "event": "missing",
+          "field": "food",
+          "confidence": 0.9996819496154785,
+          "probes": [
+            "day",
+            "period"
+          ],
+          "visits": [
+            0,
+            0
+          ],
+          "discovered": 0,
+          "trace": [],
+          "revised": [],
+          "habit": false
+        },
+        "growth": {
+          "episodes": 0,
+          "archived": 0,
+          "groups": 0,
+          "examples": 0,
+          "dates": 0,
+          "parameters": 0,
+          "habits": 0,
+          "preferences": 0
+        }
+      }
+    ]
+  ]
+}

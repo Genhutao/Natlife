@@ -308,7 +308,7 @@ class InitiatedConversation(Conversation):
     @torch.inference_mode()
     def step(self, text, day, *, ablate="", variant=None, idea=None):
         phrasing = self.seeded_variant(self.turn) if variant is None else variant
-        plan_reading = correction_reading = nested_reading = forget_reading = condition_reading = object_reading = None
+        plan_reading = correction_reading = nested_reading = forget_reading = condition_reading = object_reading = time_reading = None
         if (
             text and not ablate and self.active_role == "none"
             and not getattr(getattr(self, "tape", None), "mode", 0)
@@ -346,8 +346,12 @@ class InitiatedConversation(Conversation):
             )
             occasions = getattr(self.system, "occasions", None)
             if occasions is not None:
+                from .event_time_correction import apply as move_event_date
                 from .event_correction import apply as correct_event
 
+                self.diary, time_reading = move_event_date(
+                    occasions, self.diary, text, day.toordinal(), self.turn + 1, phrasing
+                )
                 self.diary, correction_reading = correct_event(
                     occasions, self.diary, text, day.toordinal(), self.turn + 1, phrasing
                 )
@@ -374,6 +378,12 @@ class InitiatedConversation(Conversation):
             out = self._operate(
                 day, object_reading.text, "object_trace", object_reading.report(),
                 object_reading.sources, ablate, phrasing,
+            )
+        elif time_reading is not None:
+            self.witness = self.delivery_option = None
+            out = self._operate(
+                day, time_reading.text, "time_correction", time_reading.report(),
+                time_reading.sources, ablate, phrasing,
             )
         elif correction_reading is not None:
             self.witness = self.delivery_option = None
@@ -1570,7 +1580,7 @@ class InitiatedConversation(Conversation):
         if addressed is not None and act != addressed.signal:
             addressed = None  # A supervised correction has precedence.
         if self.acquired is not None and text is not None:
-            if output.get("style") in ("preference", "definition", "repair", "comparison", "condition", "object_trace"):
+            if output.get("style") in ("preference", "definition", "repair", "comparison", "condition", "object_trace", "time_correction"):
                 change = None
                 output["growth"] = self.acquired.metrics()
             elif change is not None and (change.signal is None or change.signal == act):

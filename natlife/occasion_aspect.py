@@ -2,7 +2,7 @@
 
 import torch
 
-from .occasion_model import ASK, DAYS, MODES, WORDS, OccasionReader, Reading
+from .occasion_model import ASK, DAYS, MODES, WORDS, OccasionReader, Reading, temporal_alias
 from .timeline import batch_text, decode
 
 ASPECT = "n1_occasion_aspect"
@@ -13,6 +13,7 @@ class AspectReader(OccasionReader):
     def read(self, text):
         if not isinstance(text, str) or not 0 < len(text.strip()) <= 94:
             return None
+        text = temporal_alias(text)
         ids, lengths = batch_text([text])
         if int(lengths[0]) > 96:
             return None

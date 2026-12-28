@@ -26,6 +26,11 @@ LABELS = (MODES, ASK, DAYS, PERIODS, WEATHER)
 SCHEMA = (*LABELS, WORDS)
 
 
+def temporal_alias(text):
+    """Map regional day names to an equivalent trained form without changing meaning."""
+    return text.replace("上前天", "大前天").replace("大前日", "大前天")
+
+
 @dataclass(frozen=True)
 class Reading:
     action: str
@@ -82,6 +87,7 @@ class OccasionReader(nn.Module):
     def read(self, text):
         if not isinstance(text, str) or not 0 < len(text.strip()) <= 94:
             return None
+        text = temporal_alias(text)
         ids, n = batch_text([text])
         if int(n[0]) > 96:
             return None
