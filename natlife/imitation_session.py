@@ -1,6 +1,7 @@
 """Short textual imitations. Referents are transient concepts, not reply strings."""
 
 from time import monotonic
+import re
 
 from .imitation import ACTS, SOUNDS
 from .neural_dialogue import restore
@@ -22,18 +23,41 @@ class Voice(Speller):
         return model.eval()
 
 
+
+COMPOUND = re.compile(
+    r"^(?:那|请|你|现在)?(?:先)?(?P<sound>喵|汪|嘎)(?P<count>一声|两声|三声|一下)?"
+    r"[，,;；\s]*(?:然后|再|并且|并|顺便)(?:来)?(?:问我一句|问问我|问我|对我说|跟我说|问问)"
+    r"(?P<question>[^？?。！!]{1,50})(?P<end>[？?。！!]?)$"
+)
+SOUNDS = {"喵": "meow", "汪": "bark", "嘎": "quack"}
+COUNTS = {"一声": "once", "一下": "once", "两声": "twice", "三声": "thrice", None: "once"}
+
+
+def compound(text):
+    found = COMPOUND.fullmatch((text or "").strip())
+    if not found:
+        return None
+    question = found["question"].strip("，, 　")
+    if not question:
+        return None
+    return COUNTS[found["count"]], SOUNDS[found["sound"]], question.rstrip("。.!！?？") + "？"
+
+
 def respond(c, reader, voice, text, day, variant, now=None):
     if c.delayed or c.simulation is not None or c.suspended or c.floor_action not in ("pass", "single"):
         return
     cue = reader.read(text)
+    parsed = None
     if not cue:
-        return
+        parsed = compound(text)
+        if parsed is None:
+            return
     if now is None:
         now = monotonic()
     turn = c.turn + 1
     source = turn
     refs = []
-    sound = cue.sound
+    sound = parsed[1] if cue is None else cue.sound
     if sound == "previous":
         from .joint_session import available
 
@@ -49,26 +73,34 @@ def respond(c, reader, voice, text, day, variant, now=None):
             return
         source = root.turn
         refs.extend((source, last.turn))
-    if sound not in SCHEMA[1] or cue.action not in SCHEMA[0]:
+    if cue is None:
+        action, sound, question = parsed
+    else:
+        action, question = cue.action, None
+    if sound not in SCHEMA[1] or action not in SCHEMA[0]:
         return
-    line = voice.spell((cue.action, sound, VARIANTS[variant % len(VARIANTS)]))
+    line = voice.spell((action, sound, VARIANTS[variant % len(VARIANTS)]))
     if not line:
         return
+    if question:
+        line = line.rstrip("。.!！")
+        line += ("" if line.endswith(("～", "~")) else "。") + question
     if c.active_role != "none":
         refs.append(c._origin("actor"))
     refs.append(turn)
-    performed = cue.action != "stop"
+    performed = action != "stop"
     return Recall(
         line,
         tuple(dict.fromkeys(i for i in refs if i)),
         dict(
             event="imitation",
-            intent=cue.action,
+            intent=action,
             sound=sound,
             origin=source,
             linked=source != turn,
             performed=performed,
-            confidence=round(cue.confidence, 6),
+            confidence=round(cue.confidence if cue is not None else 0.96, 6),
+            question=bool(question),
         ),
     )
 

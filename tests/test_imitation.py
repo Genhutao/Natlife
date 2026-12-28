@@ -5,7 +5,7 @@ from types import SimpleNamespace as NS
 import pytest
 
 from natlife.imitation import Cue
-from natlife.imitation_session import respond
+from natlife.imitation_session import compound, respond
 from natlife.joint_session import Notion, remember
 
 
@@ -91,3 +91,17 @@ def test_context_boundaries():
     c.live_flow.sends = 0
     c.turn = c.live_flow.context.turn = 2
     assert not say(c)
+
+
+def test_compound_role_command_keeps_sound_and_followup_question():
+    assert compound("喵一声，然后问我今天怎么样。") == ("once", "meow", "今天怎么样？")
+    c = session()
+    c.active_role = "cat"
+    c._origin = lambda track: 1
+    reader = NS(read=lambda text: None)
+    voice = NS(spell=lambda key: "喵～我在呢。")
+    answer = respond(c, reader, voice, "喵一声，然后问我今天怎么样。", 7, 0, 15)
+    assert answer is not None
+    assert answer.text.endswith("今天怎么样？") and answer.text.startswith("喵")
+    assert answer.report()["question"] is True and answer.report()["sound"] == "meow"
+    assert answer.sources == (1, 2)

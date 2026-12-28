@@ -35,6 +35,12 @@ def resolve(model, diary, text, day, turn, *, background=False):
     The source id is a short-lived address. Intervening speech, a change of
     day or an expired observation prevents following that pointer.
     """
+    from .tease_dialogue import classify as classify_tease
+
+    if classify_tease(text) is not None:
+        current = (model.advance(diary, day, turn) if diary is not None
+                   else Diary(turn=turn, day=day))
+        return replace(current, focus=None, previous=0, pending=None), None
     intent, confidence = model.pivot.decide(text)
     current = model.advance(diary, day, turn)
     budget = 1 if background else 12

@@ -13,6 +13,20 @@ TRAILING = re.compile(
     r"[吗呢呀？?。]*$"
 )
 BANNED = re.compile(r"我|你|他|她|喜欢|爱|讨厌|记得|说了|想|如果|假如|据说|听说|转述|翻译|举例|这句话|\?")
+FOLLOW = re.compile(
+    r"^(?:那|那你|现在|请)?(?:尝试|试着)?(?:用)?(?:一句话|简短地?|简单地?|通俗地?)?(?:来)?"
+    r"(?:说明|解释|概括|描述|讲|说)(?:一下|明白|清楚)?(?:呢|吗|呀)?[？?。]*$"
+)
+
+
+@dataclass(frozen=True)
+class Pending:
+    topic: str
+    turn: int
+
+
+def expired(state, turn):
+    return state is not None and not 0 <= turn - state.turn <= 3
 
 
 @dataclass(frozen=True)
@@ -37,7 +51,7 @@ def target(text):
     return None
 
 
-def propose(text, variant=0):
+def propose(text, variant=0, turn=0):
     topic = target(text)
     if topic is None:
         return None
@@ -51,4 +65,24 @@ def propose(text, variant=0):
         options[variant % len(options)],
         (),
         dict(event="definition", action="unknown", object=topic, confidence=0.98, answered=False),
+        Pending(topic, int(turn)),
+    )
+
+
+def follow(state, text, turn, variant=0):
+    clean = (text or "").strip()
+    if state is None or expired(state, int(turn)) or not FOLLOW.fullmatch(clean):
+        return None
+    options = (
+        f"可以。你想让我把「{state.topic}」压成一句话。我还是缺少它的可靠定义，不能假装能准确概括。",
+        f"我明白这是一句话概括「{state.topic}」的追问。关于这个对象，我仍只能坦白说不知道，或者听你给一个例子再归纳。",
+        f"你说的还是「{state.topic}」的定义。短说也只能是：我目前没有把握，不会用猜想来代替理解。",
+        f"这一步要先压缩「{state.topic}」的概念。我仍缺可靠知识，可以反问你想从哪个使用场景说明。",
+    )
+    return Reading(
+        options[variant % len(options)],
+        (state.turn,),
+        dict(event="definition_follow", action="summarize", object=state.topic,
+             confidence=0.96, answered=False),
+        None,
     )

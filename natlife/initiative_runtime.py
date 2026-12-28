@@ -189,6 +189,8 @@ class InitiatedConversation(Conversation):
         self.stage_view_state = None
         self.program_sketch_state = None
         self.repair_state = None
+        self.definition_state = None
+        self.tease_state = None
         self.opening_seed = self.opening_count = 0
         self.listening_state = None
         self.impressions = None
@@ -306,6 +308,24 @@ class InitiatedConversation(Conversation):
             out = step(self, text, day, variant, idea)
         else:
             out = self._read_turn(text, day, ablate=ablate, variant=variant, idea=idea)
+        if text and out.get("role") in ROLES[1:]:
+            from .role_manner import parse as parse_manner
+            from .role_manner import speak as speak_manner
+
+            role_manner = parse_manner(text)
+            if role_manner is not None:
+                # Only an explicit user-requested role manner is applied. It
+                # never becomes a persistent default personality.
+                line = speak_manner(
+                    role_manner,
+                    variant if variant is not None else self.seeded_variant(self.turn),
+                )
+                out.update(text=line, ended=True, outgoing=True,
+                           channel="speak", style=out["role"])
+                out["role_manner"] = dict(role=role_manner.role,
+                                          trait=role_manner.trait,
+                                          scold=role_manner.scold,
+                                          default_persona=False)
         if getattr(self.system, "basis_reader", None) is not None:
             from .recall_basis import after
 
@@ -406,6 +426,19 @@ class InitiatedConversation(Conversation):
             repair_result = repair_turn(self.repair_state, text, self.turn + 1, phrasing)
             if repair_result is not None:
                 reading, style = repair_result, "repair"
+            if reading is None:
+                from .tease_dialogue import propose as tease_turn
+                from .touch_dialogue import propose as touch_turn
+
+                touch_result = touch_turn(text, self.turn + 1, phrasing)
+                if touch_result is not None:
+                    reading, style = touch_result, "touch"
+                else:
+                    tease_result = tease_turn(
+                        self.tease_state, text, self.turn + 1, phrasing
+                    )
+                    if tease_result is not None:
+                        reading, style = tease_result, "tease"
             if reading is None and self.acquired is not None:
                 from .preference_dialogue import propose as preference_turn
 
@@ -416,9 +449,14 @@ class InitiatedConversation(Conversation):
                     self.acquired = preference_result.state
                     reading, style = preference_result, "preference"
             if reading is None:
+                from .definition_dialogue import follow as definition_follow
                 from .definition_dialogue import propose as definition_turn
 
-                definition_result = definition_turn(text, phrasing)
+                definition_result = definition_follow(
+                    self.definition_state, text, self.turn + 1, phrasing
+                )
+                if definition_result is None:
+                    definition_result = definition_turn(text, phrasing, self.turn + 1)
                 if definition_result is not None:
                     reading, style = definition_result, "definition"
         occasion_checked = False
@@ -771,6 +809,8 @@ class InitiatedConversation(Conversation):
             "preference",
             "definition",
             "repair",
+            "touch",
+            "tease",
         ) or (style == "action_follow" and reading is not None and reading.intent == "again")
         projection = (
             self._projection(
@@ -799,6 +839,10 @@ class InitiatedConversation(Conversation):
                 self.description_state = reading.state
             if style == "repair":
                 self.repair_state = reading.state
+            if style == "definition":
+                self.definition_state = reading.state
+            if style == "tease":
+                self.tease_state = reading.state
             if style == "word_use":
                 self.witness = getattr(reading, "witness", None)
             if style == "word_use" and reading.binding is not None:

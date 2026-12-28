@@ -8,6 +8,7 @@ read without mutating any observation or learning from a guess.
 
 from dataclasses import dataclass, replace
 from hashlib import blake2s
+import re
 
 import torch
 from torch import nn
@@ -17,8 +18,36 @@ from . import occasion_habits as consolidation
 from .durability import Durability, features
 from .imprint import Imprint
 from .native_projection import HORIZON, WIDTH
-from .occasion_model import FIELDS, PERIODS, WEATHER, OccasionReader
+from .occasion_model import FIELDS, PERIODS, WEATHER, OccasionReader, Reading
 from .refocus import NAME, Refocus, decide
+
+
+FOOD_CLAUSE = re.compile(
+    r"(?:吃|喝)(?:了|过|完|着)?(?:一点|一些|一份|一个|一碗|一杯|一口|半个|两口)?"
+    r"([\u4e00-\u9fffA-Za-z][\u4e00-\u9fffA-Za-z0-9_-]{0,7}?)"
+    r"(?=很|挺|真|特别|就|后|以后|之后|的时候|一起|时|在|和|跟|我|[，,。！？!?；;\s]|$)"
+)
+FOOD_STOP = re.compile(r"什么|啥|哪|东西|饭点|了吗|没有")
+FOOD_MODAL = re.compile(r"(?:想|要|打算|准备|喜欢|爱|讨厌|不|没|没有|没怎么|没有怎么|不再|不想|不要)$")
+
+
+def supplement_food(item, text):
+    """Fill an omitted food slot only for a committed eating event."""
+    if item is None or item.action not in ("record", "append", "amend") or item.words[2]:
+        return item
+    if not isinstance(text, str):
+        return item
+    for match in FOOD_CLAUSE.finditer(text):
+        prefix = text[max(0, match.start() - 5) : match.start()]
+        if FOOD_MODAL.search(prefix):
+            continue
+        food = match[1].strip("_-")
+        if not food or FOOD_STOP.search(food):
+            continue
+        words = list(item.words)
+        words[2] = food
+        return replace(item, words=tuple(words))
+    return item
 
 
 def fingerprint(key):
@@ -392,6 +421,7 @@ class OccasionBank(nn.Module):
         item = parsed if parsed is not None else self.reader.read(text)
         if item is None or item.confidence < threshold:
             return clear, None
+        item = supplement_food(item, text)
         try:
             if item.action in ("record", "append", "amend"):
                 ns, observed = self.store(state, item, impact)

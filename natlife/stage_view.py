@@ -29,6 +29,7 @@ READS = frozenset(("for_peer", "no_portion", "want", "reported_want", "unknown_w
 # Calibrated on the frozen review-only role utterances, using both states
 # per item; the reader keeps uncertain outputs as deferrals.
 CONFIDENCE = 0.65
+EXIT_RECALL = re.compile(r"(?:刚才|上一句|刚才那只|那只猫|小猫|你刚才|角色刚才|刚才角色).{0,12}(?:说|讲|回答|回)(?:了)?(?:什么|啥)|(?:复述|重复).{0,12}(?:刚才|上一句)")
 
 
 @dataclass(frozen=True)
@@ -361,6 +362,34 @@ def _linked(model, memory, c, text, variant):
     witness = Linked(items[0], items[1]) if len(items) == 2 else StageFacts(items)
     return Proposal(spoken, (root, turn), report, witness=witness)
 
+
+
+def _exit_recall(c, memory, text, variant):
+    """Exit a scene and quote the prior role utterance from L1 in one committed turn."""
+    if not text or getattr(c, "active_role", "none") == "none" or not EXIT_RECALL.search(text):
+        return
+    tape = getattr(c, "tape", None)
+    codes = getattr(tape, "answer", ())
+    if not codes:
+        return
+    prior = "".join(map(chr, codes))
+    if not prior.strip():
+        return
+    options = (
+        f"好，现在退出角色。刚才那只猫说的是「{prior}」。",
+        f"角色到这里结束。上一句原话是「{prior}」。",
+        f"好，不继续演了。刚才我说的是「{prior}」。",
+        f"已退出角色。上一轮的回复是「{prior}」。",
+    )
+    report = dict(
+        event="role_prompt", intent="exit", move="back", release=True,
+        actor_source=memory.root, origin=c.turn, confidence=0.99,
+        scene_only=True, performed=False, role_recall=True,
+        explanation="退出角色并从上一轮逐字缓冲回查该角色的原话。",
+    )
+    return Proposal(options[variant % len(options)], (c.turn, c.turn + 1), report)
+
+
 @torch.inference_mode()
 def propose(c, text, day, variant, now):
     model = getattr(c.system, "stage_view", None)
@@ -373,6 +402,10 @@ def propose(c, text, day, variant, now):
         or getattr(getattr(c, "tape", None), "mode", 0) or getattr(getattr(c, "live_flow", None), "sends", 0)
     ):
         return
+    if re.search(r"退出角色|结束扮演|别演了|不演了", text):
+        recalled = _exit_recall(c, memory, text, variant)
+        if recalled is not None:
+            return recalled
     linked = _linked(model, memory, c, text, variant)
     if linked is not None:
         return linked

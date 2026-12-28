@@ -4,6 +4,7 @@ from datetime import date
 from types import SimpleNamespace
 
 from natlife.attention_stream import Stream
+from natlife.definition_dialogue import follow as definition_follow
 from natlife.definition_dialogue import propose as definition
 from natlife.dialogue_repair import propose as repair
 from natlife.attention_stream import freeze
@@ -84,3 +85,14 @@ def test_self_hypothetical_then_repair_uses_prior_utterance():
         assert "设想" in follow.text
         assert all(word not in follow.text for word in forbidden)
         assert follow.sources == (1,) and follow.state is None
+
+
+def test_definition_followup_keeps_topic_instead_of_falling_into_food():
+    first = definition("你知道游戏是什么吗？", 0, 1)
+    assert first is not None and first.state and first.state.topic == "游戏"
+    follow = definition_follow(first.state, "那尝试用一句话说明。", 2, 0)
+    assert follow is not None and follow.details["event"] == "definition_follow"
+    assert follow.details["object"] == "游戏" and follow.sources == (1,)
+    assert "游戏" in follow.text and "蛋挞" not in follow.text
+    assert any(word in follow.text for word in ("不知道", "没有把握", "缺少"))
+    assert definition_follow(first.state, "那尝试用一句话说明。", 5, 0) is None

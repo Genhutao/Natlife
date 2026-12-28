@@ -1,12 +1,13 @@
 """Regression checks for cross-speaker desire binding and linked scene facts."""
 from pathlib import Path
+from types import SimpleNamespace as NS
 
 import pytest
 import torch
 
 from natlife.role_focus import RoleFocus
 from natlife.stage_food_span import Reader as FoodSpanReader
-from natlife.stage_view import Linked, Party
+from natlife.stage_view import Linked, Party, propose as stage_propose
 from natlife.stage_view_session import decide, enter, respond, system
 
 ROOT = Path(__file__).resolve().parents[1] / "natlife" / "adapters"
@@ -123,3 +124,17 @@ def test_wider_food_reader_locates_unseen_food_words(text, word):
     reader = FoodSpanReader.load("n1_food_span_c")
     found = reader.scan(text)
     assert found is not None and found.text == word and found.start >= 1
+
+
+def test_exit_role_can_quote_the_previous_role_utterance():
+    prior = "喵～我在呢。今天怎么样？"
+    memory = NS(root=1, live=lambda c, day, now: True)
+    c = NS(
+        system=NS(stage_view=object()), stage_view_state=memory, turn=2,
+        active_role="cat", tape=NS(mode=0, answer=tuple(map(ord, prior))),
+        live_flow=NS(sends=0), floor_action="pass",
+    )
+    proposal = stage_propose(c, "退出角色。刚才那只猫说了什么？", 20, 0, 15.0)
+    assert proposal is not None
+    assert proposal.details["release"] is True and proposal.details["role_recall"] is True
+    assert prior in proposal.text and proposal.sources == (2, 3)

@@ -10,7 +10,7 @@ import torch
 
 from natlife.growth_session import Acquired
 from natlife.occasion_aspect import ASPECT
-from natlife.occasion_bank import OccasionBank
+from natlife.occasion_bank import OccasionBank, supplement_food
 from natlife.occasion_dialogue import hear
 from natlife.occasion_habits import distill
 from natlife.occasion_model import Reading
@@ -188,3 +188,18 @@ def test_snapshot_excludes_questions_and_verifies_tensors_and_provenance(net):
     first["rows"] = (bad_row, *first["rows"][1:])
     with pytest.raises(ValueError):
         load(net, first, 84, 3)
+
+
+def test_missing_food_span_is_filled_only_for_a_committed_eating_event():
+    base = Reading("record", "none", 1, 2, 0, ("小林", "河边", "", "", ""), 0.96, ())
+    fixed = supplement_food(base, "昨天中午我和小林在河边吃面。")
+    assert fixed.words[2] == "面"
+    for text in ("我想吃面。", "她说他想吃锅贴。", "我喜欢吃锅贴。", "昨天中午我吃了什么？", "我没吃面。"):
+        assert supplement_food(base, text) == base
+
+
+def test_plain_food_phrase_is_recalled_by_same_day_and_period(net):
+    state = None
+    for turn, text in enumerate(("昨天中午我和小林在河边吃面。", "昨天中午我吃了什么？"), 1):
+        state, answer = hear(net, state, text, 740406, turn)
+    assert answer is not None and "面" in answer.text and answer.sources == (1,)
