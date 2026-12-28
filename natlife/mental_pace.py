@@ -92,17 +92,23 @@ class Choice:
 
 
 def observations(frame, state, now, joining=False):
-    present = [
-        i for i in frame.agenda if i not in frame.seen and not (i.kind == "recollect" and frame.recall)
+    # Resident agenda items keep background attention alive after a first pass.
+    # Seeing an item changes its novelty weight; it does not make the topic
+    # disappear from thought. Completed recall/episode work is still retired.
+    resident = [
+        i
+        for i in frame.agenda
+        if not (i.kind == "recollect" and frame.recall)
+        and not (i.kind == "episode" and getattr(frame.episode, "complete", False))
     ]
-    live = bool(present)
-    conflict = any(i.conflict for i in present)
-    unfinished = any(i.unresolved for i in present)
-    depth = max((0.75 + 0.25 * (i.step - 1) / 3 for i in present if i.kind == "recollect"), default=0.0)
+    live = bool(resident)
+    conflict = any(i.conflict for i in resident)
+    unfinished = any(i.unresolved for i in resident)
+    depth = max((0.75 + 0.25 * (i.step - 1) / 3 for i in resident if i.kind == "recollect"), default=0.0)
     # Affect belongs to a participant and has a limited lifetime in the
     # attention stream. Intensity is not a guess about a person's identity.
     feeling = 0.0
-    if frame.affect is not None and any(i.kind == "emotion" for i in present):
+    if frame.affect is not None and any(i.kind == "emotion" for i in resident):
         from .affective_memory import N
 
         peaks = frame.affect.rows[0, : 2 * N].reshape(2, N)[:, 1:].amax()
@@ -112,9 +118,10 @@ def observations(frame, state, now, joining=False):
     idle = 1.0 - 0.5 ** (elapsed / (6.0 if not frame.turn else 21.0))
     novelty = 1.0 if since is None else 1.0 - 0.5 ** (since / 47.0)
     fatigue = state.fatigue * 0.5 ** (max(0.0, now - state.last) / 8.0)
+    weighted = sum(0.42 if item in frame.seen else 1.0 for item in resident)
     return (
         float(live),
-        min(1.0, len(present) / 5.0),
+        min(1.0, weighted / 5.0),
         float(unfinished),
         float(conflict),
         depth,

@@ -141,6 +141,26 @@ def test_hypothetical_self_only_confirms_semantics(system):
     assert all(word not in follow["text"] for word in ("安静", "好奇", "坦诚", "可靠", "蛋挞"))
 
 
+def test_comparison_question_is_understood_and_never_written_as_trait(system):
+    c = InitiatedConversation(system)
+    c.speech_seed = 0
+    first = c.step("行星齿轮和开普勒轨道的异同", DAY)
+    assert first["style"] == "comparison"
+    assert first["operation"]["event"] == "comparison"
+    assert first["operation"]["left"] == "行星齿轮"
+    assert first["operation"]["right"] == "开普勒轨道"
+    assert first["operation"]["answered"] is False and first["operation"]["written"] is False
+    assert first["recorded"] is False and first.get("growth") is None
+    assert "行星齿轮" in first["text"] and "开普勒轨道" in first["text"]
+    assert all(word not in first["text"] for word in ("最喜欢", "蛋挞", "脾气", "性格"))
+
+    follow = c.step("尝试拆解理解一下呢？", DAY)
+    assert follow["style"] == "repair" and follow["sources"] == [1]
+    assert follow["operation"]["prior"] == "comparison"
+    assert "行星齿轮" in follow["text"] and "开普勒轨道" in follow["text"]
+    assert follow["operation"]["answered"] is False and follow["operation"]["written"] is False
+
+
 def test_ordinary_role_speech_and_own_decision_to_resume(system):
     c = InitiatedConversation(system)
     c.step("请你扮演一只小猫。", DAY)

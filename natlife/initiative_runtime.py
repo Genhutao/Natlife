@@ -521,6 +521,12 @@ class InitiatedConversation(Conversation):
                         self_question_result = self_question_turn(text, self.turn + 1, phrasing)
                         if self_question_result is not None:
                             reading, style = self_question_result, "self_question"
+                    if reading is None:
+                        from .comparison_dialogue import propose as comparison_turn
+
+                        comparison_result = comparison_turn(text, self.turn + 1, phrasing)
+                        if comparison_result is not None:
+                            reading, style = comparison_result, "comparison"
             if reading is None and getattr(self.system, "occasions", None) is not None:
                 from . import salient_memory
                 from .occasion_dialogue import habit_request
@@ -1006,6 +1012,8 @@ class InitiatedConversation(Conversation):
             if style == "role_prompt" and hasattr(reading, "state"):
                 self.description_state = reading.state
             if style == "repair":
+                self.repair_state = reading.state
+            if style == "comparison":
                 self.repair_state = reading.state
             if style == "definition":
                 self.definition_state = reading.state
@@ -1538,7 +1546,7 @@ class InitiatedConversation(Conversation):
         if addressed is not None and act != addressed.signal:
             addressed = None  # A supervised correction has precedence.
         if self.acquired is not None and text is not None:
-            if output.get("style") in ("preference", "definition", "repair"):
+            if output.get("style") in ("preference", "definition", "repair", "comparison"):
                 change = None
                 output["growth"] = self.acquired.metrics()
             elif change is not None and (change.signal is None or change.signal == act):

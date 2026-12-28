@@ -11,7 +11,7 @@ import torch
 from natlife.attention_stream import Item, Stream, freeze, reflect
 from natlife.dialogue_web import Event, create_app
 from natlife.growth_session import Acquired
-from natlife.mental_pace import CHOICES, FIELDS, Pulse, choose, observations
+from natlife.mental_pace import CHOICES, FIELDS, Pulse, Tempo, choose, observations
 from natlife.mental_pace_train import tasks
 from natlife.reverie import IdeaRead, Reverie
 
@@ -86,7 +86,26 @@ def test_compute_cost_and_recency_decay_separately():
     assert a["unfinished"] and a["conflict"] and a["depth"] > 0.8
     assert a["pause"] < b["pause"] and a["recent"] > b["recent"]
     assert a["freshness"] < b["freshness"] and a["fatigue"] > b["fatigue"]
-    assert observations(replace(ctx, seen=ctx.agenda), newer, 26)[0] == 0
+    unseen = observations(ctx, newer, 26)
+    seen = observations(replace(ctx, seen=ctx.agenda), newer, 26)
+    assert unseen[0] == seen[0] == 1
+    assert seen[1] == pytest.approx(0.42 / 5.0) and seen[1] < unseen[1]
+    assert seen[2] == unseen[2] == 1 and seen[3] == unseen[3] == 1
+
+
+def test_background_agenda_does_not_exit_thought_after_first_look():
+    resident = replace(frame(), turn=1, agenda=(Item("forecast", salience=0.6),))
+    state = Pulse(10, 10)
+    before = observations(resident, state, 12)
+    after = observations(replace(resident, seen=resident.agenda), state, 12)
+    assert before[0] == after[0] == 1
+    assert 0 < after[1] < before[1]
+    tempo = Tempo.load()
+    choice = choose(tempo, replace(resident, seen=resident.agenda), state, 12, "auto")
+    assert choice.action == "low" and choice.delay > 0
+    difficult = replace(resident, agenda=(Item("focus", unresolved=True),))
+    hard = choose(tempo, replace(difficult, seen=difficult.agenda), state, 12, "auto")
+    assert hard.action == "deep" and hard.delay > 0
 
 
 def test_setting_changes_computation_without_enabling_speech():

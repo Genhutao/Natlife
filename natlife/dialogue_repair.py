@@ -64,6 +64,25 @@ def propose(state, text, turn, variant=0):
             Pending("self_human", clean, turn),
         )
     if DECOMPOSE.fullmatch(clean) and state is not None and not expired(state, turn):
+        if state.kind == "comparison":
+            from .comparison_dialogue import parse as parse_comparison
+
+            parsed = parse_comparison(state.text)
+            if parsed is None:
+                return None
+            left, right = parsed["left"], parsed["right"]
+            options = (
+                f"可以。上一句是在比较「{left}」和「{right}」，要确认的是它们的关系或差异，不是让我凭喜好选边。",
+                f"我再拆一次：对象是「{left}」与「{right}」，动作是比较，问题涉及它们的相同点或不同点。先理解结构，不编造材料。",
+                f"原句把「{left}」和「{right}」放在一起，询问比较关系。刚才我不该把它当成零散经历记下。",
+                f"上一句的核心结构是：比较对象「{left}」和「{right}」，再问两者的关系。这里先确认语义，不能把缺少知识说成已经答出。",
+            )
+            return Reading(
+                options[v], (state.turn,),
+                dict(event="repair", action="decompose", prior="comparison", left=left, right=right,
+                     relation=parsed["relation"], confidence=0.97, answered=False, written=False),
+                None,
+            )
         if state.kind == "self_human":
             options = (
                 "可以。刚才那句拆成两层：第一，假设“我能变成人类”；第二，在这种假设下问“我想成为怎样的人”。它是在征询开放的自我设想，不是食物或事实问题。",

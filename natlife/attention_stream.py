@@ -179,6 +179,11 @@ def freeze(c, day, out, previous=None):
         add(Item("agency", turn=c.turn, salience=0.94, unresolved=c.simulation is not None))
     if c.turn and (pending or a.previous or getattr(c, "subject", None)):
         add(Item("focus", turn=c.turn, salience=0.73, unresolved=pending))
+    elif c.turn:
+        # Every accepted conversation turn leaves a lightweight resident theme.
+        # It grounds background thought even when no question remains open;
+        # it grants no permission to speak and stores no utterance text.
+        add(Item("focus", turn=c.turn, salience=0.48))
     if c.drive is not None:
         add(Item("forecast", turn=c.turn, salience=0.60, unresolved=pending))
     # Silent action ticks carry progress forward. A fresh input establishes
