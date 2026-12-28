@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass, replace
 from datetime import date
+import re
 
 from .occasion_bank import Diary, Focus
 
@@ -27,6 +28,57 @@ class Recall:
 
     def report(self):
         return self.details
+
+
+FIELD_QUERY = (
+    ("person", re.compile(r"和谁|跟谁|谁一起|谁陪|一起.{0,14}人是谁|的人是谁|同伴是谁|同谁")),
+    ("place", re.compile(r"在哪儿|在哪里|在哪|什么地方|哪个地方")),
+    ("food", re.compile(r"吃了?什么|吃的(?:东西|食物)?(?:是什么)?|食物(?:是)?什么|吃的啥")),
+    ("activity", re.compile(r"做了什么|干了什么|发生(?:了)?什么|哪件事|什么事")),
+    ("feeling", re.compile(r"感受|心情|感觉怎么样|觉得怎么样")),
+    ("weather", re.compile(r"天气|下雨还是|晴天还是|下雪还是|什么天气")),
+)
+FIELD_LABEL = dict(person="同伴", place="地点", food="食物", activity="活动", feeling="感受", weather="天气")
+
+
+def requested_fields(text):
+    hits = []
+    for field, pattern in FIELD_QUERY:
+        match = pattern.search(text or "")
+        if match:
+            hits.append((match.start(), field))
+    return tuple(field for _, field in sorted(hits))
+
+
+def compound_answer(model, state, outcome, text, fallback=None):
+    fields = requested_fields(text)
+    if len(fields) < 2 or state is None or state.focus is None or state.focus.episode < 1:
+        return None
+    number = state.focus.episode - 1
+    if not 0 <= number < len(state.rows):
+        return None
+    row = state.rows[number]
+    values = {c.field: model.decode(c) for c in row.cells if c.field in fields and c.witnesses}
+    if set(fields) - set(values):
+        return None
+    parts = []
+    for field in fields:
+        parts.append(f"{FIELD_LABEL[field]}{values[field]}")
+    if outcome is not None:
+        details = dict(
+            event="answer", field=outcome.field, field_value=outcome.value,
+            confidence=outcome.trust, probes=outcome.probes, visits=outcome.visits,
+            discovered=outcome.discovered, trace=outcome.trace, revised=outcome.displaced,
+            habit=False,
+        )
+        sources = outcome.sources
+    elif fallback is not None:
+        details = dict(fallback.report())
+        sources = fallback.sources
+    else:
+        return None
+    details.update(action="compound", fields=values, multi_field=True)
+    return Recall("那次是" + "，".join(parts) + "。", sources, details)
 
 
 def resolve(model, diary, text, day, turn, *, background=False):

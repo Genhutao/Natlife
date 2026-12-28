@@ -11,7 +11,7 @@ import torch
 from natlife.growth_session import Acquired
 from natlife.occasion_aspect import ASPECT
 from natlife.occasion_bank import OccasionBank, supplement_food
-from natlife.occasion_dialogue import hear
+from natlife.occasion_dialogue import compound_answer, hear
 from natlife.occasion_habits import distill
 from natlife.occasion_model import Reading
 from natlife.occasion_pivot import Pivot
@@ -226,3 +226,19 @@ def test_normal_lunch_fades_uncued_but_specific_clues_recover_after_24_days(net)
     assert uncued is None or "面" not in uncued.text
     _, cued = hear(net, state, "我想想，线索是车站和小林，那次中午吃了什么？", 740430, 3)
     assert cued is not None and "面" in cued.text and cued.sources == (1,)
+
+
+def test_compound_and_followup_queries_reuse_one_event(net):
+    state, record = hear(net, None, "昨天下雨，我和小林在河边吃面。", 740406, 1)
+    assert record is not None and state.rows
+    query = "昨天下雨，我和小林在哪里吃了什么？"
+    state, place = hear(net, state, query, 740406, 2)
+    assert place is not None and place.details["field"] == "place" and place.sources == (1,)
+    both = compound_answer(net, state, None, query, place)
+    assert both is not None and "地点河边" in both.text and "食物面" in both.text
+    assert both.sources == (1,) and both.details["multi_field"] is True
+
+    _, food = hear(net, state, "那次我们吃的食物是什么？", 740406, 3)
+    assert food is not None and "面" in food.text and food.sources == (1,)
+    _, who = hear(net, state, "雨天和我一起吃饭的人是谁？", 740406, 4)
+    assert who is not None and "小林" in who.text and who.sources == (1,)

@@ -47,6 +47,8 @@ def supplement_food(item, text):
             continue
         words = list(item.words)
         words[2] = food
+        if not words[3]:
+            words[3] = "吃饭" if match[0].startswith("吃") else "喝东西"
         return replace(item, words=tuple(words))
     return item
 

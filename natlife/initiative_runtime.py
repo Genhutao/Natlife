@@ -411,6 +411,7 @@ class InitiatedConversation(Conversation):
         plans = None
         phrasing = self.seeded_variant(self.turn) if variant is None else variant
         style = "participants"
+        occasion_checked = False
         # Explicit preference statements and definition questions are kept
         # distinct before the broad conversational-topic classifier. The
         # former is a persistent typed value; the latter must never be
@@ -453,6 +454,7 @@ class InitiatedConversation(Conversation):
                         "record", "append", "amend"
                     ):
                         reading, style = salient, "occasion"
+                        occasion_checked = True
                 elif salient_memory.question(text):
                     state, outcome = self.system.occasions.step(
                         self.diary, text, now, self.turn + 1,
@@ -465,6 +467,7 @@ class InitiatedConversation(Conversation):
                         answered = present_occasion(self.system.occasions, state, outcome)
                         if answered is not None:
                             reading, style = answered, "occasion"
+                            occasion_checked = True
             if reading is None and self.acquired is not None:
                 from .preference_dialogue import propose as preference_turn
 
@@ -485,7 +488,44 @@ class InitiatedConversation(Conversation):
                     definition_result = definition_turn(text, phrasing, self.turn + 1)
                 if definition_result is not None:
                     reading, style = definition_result, "definition"
-        occasion_checked = False
+            if reading is None and getattr(self.system, "occasions", None) is not None:
+                from .occasion_bank import Focus
+                from .occasion_dialogue import compound_answer
+                from .occasion_dialogue import present as present_occasion
+                from .occasion_dialogue import requested_fields
+
+                fields = requested_fields(text)
+                model = self.system.occasions
+                item = model.reader.read(text) if fields else None
+                if item is not None and item.action == "query" and item.confidence >= 0.65:
+                    trial = outcome = None
+                    follow = any(k in text for k in ("那次", "那顿", "刚才那", "上一件"))
+                    if (follow and self.diary is not None and self.diary.focus is not None
+                            and self.diary.focus.episode > 0):
+                        current = model.advance(self.diary, now, self.turn + 1)
+                        number = current.focus.episode - 1
+                        if 0 <= number < len(current.rows):
+                            row = current.rows[number]
+                            focus = Focus(
+                                item.target, tuple(c for c in row.cells if c.field != item.target),
+                                self.turn + 1, now,
+                            )
+                            trial, outcome = model.answer(
+                                current, focus, mode="walk", budget=12, batch=3
+                            )
+                    if outcome is None:
+                        trial, outcome = model.step(
+                            self.diary, text, now, self.turn + 1,
+                            threshold=0.65, mode="walk", budget=12,
+                        )
+                    if (outcome is not None and outcome.status == "answer"
+                            and outcome.trust >= 0.95):
+                        answered = present_occasion(model, trial, outcome)
+                        if answered is not None:
+                            combined = compound_answer(model, trial, outcome, text) if len(fields) >= 2 else None
+                            self.diary = trial
+                            reading, style = (combined or answered), "occasion"
+                            occasion_checked = True
         tasks = getattr(self.system, "tasks", None)
         social = None
         # A live, attributed location can answer a focused source question
