@@ -308,6 +308,34 @@ def test_ordered_instruction_is_understood_but_not_claimed_as_executed(system):
     assert opened["operation"]["executed"] is False and opened["sources"] == [1]
 
 
+def test_volition_attribution_separates_requester_performer_and_actor_desire(system):
+    c = InitiatedConversation(system)
+    c.speech_seed = 0
+    first = c.step("我想让阿澈帮我拿包，不是阿澈自己想拿包。", DAY)
+    assert first["style"] == "volition" and first["operation"]["event"] == "volition"
+    assert first["operation"]["action"] == "attribute_with_explicit_denial"
+    assert first["operation"]["requester"] == "我" and first["operation"]["actor"] == "阿澈"
+    assert first["operation"]["action_original"] == "拿包"
+    assert first["operation"]["actor_own_desire"] is False and first["operation"]["executed"] is False
+    assert first["recorded"] is False and not (first.get("growth") or {}).get("examples")
+    holder = c.step("那是谁的意愿？", DAY)
+    assert holder["style"] == "volition" and holder["operation"]["desire_holder"] == "我"
+    assert holder["sources"] == [1] and holder["operation"]["actor"] == "阿澈"
+    performer = c.step("谁来做拿包这个动作？", DAY)
+    assert performer["operation"]["action"] == "resolve_performer"
+    assert performer["operation"]["performer"] == "阿澈" and performer["operation"]["requester"] == "我"
+    desire = c.step("阿澈自己愿意吗？", DAY)
+    assert desire["operation"]["action"] == "actor_desire_explicit_exclusion"
+    assert desire["operation"]["actor_own_desire"] is False and desire["sources"] == [1]
+
+    plain = InitiatedConversation(system)
+    request = plain.step("我想让小红帮我拿包。", DAY)
+    assert request["style"] == "volition" and request["operation"]["actor_own_desire"] is None
+    unknown = plain.step("小红自己愿意吗？", DAY)
+    assert unknown["operation"]["action"] == "actor_desire_unknown"
+    assert unknown["operation"]["actor_own_desire"] is None and unknown["operation"]["executed"] is False
+
+
 def test_general_belief_report_preempts_literal_place_reader(system):
     c = InitiatedConversation(system)
     first = c.step("小红说小刚认为阿澈会把钥匙交给小雨。", DAY)
