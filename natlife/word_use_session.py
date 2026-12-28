@@ -5,6 +5,7 @@ and all name reads and erasures use the original decaying participant bank.
 """
 
 from dataclasses import dataclass
+import re
 from datetime import date
 from time import monotonic
 
@@ -17,6 +18,12 @@ from .joint_session import available
 from .role_goal_plan import VARIANTS
 from .theatre_model import Interpretation
 from .timeline import symbols
+
+RELATE = re.compile(
+    r"(?:这两句|前两句|刚才那两句|两句话).{0,10}(?:关系|相关|关联|对照|比较|一样|不同)"
+    r"|(?:比较|对照|联系|串联).{0,10}(?:这两句|前两句|两句话)"
+    r"|(?:是不是|是否).{0,8}(?:同一件事|一个意思|相关)"
+)
 
 
 @dataclass(frozen=True)
@@ -92,7 +99,7 @@ def recent_pair(c, day, now):
     return a, b
 
 
-def semantic(c, day, variant, at, read, info):
+def semantic(c, day, variant, at, read, info, text=None):
     """Compare only contiguous, current, same-role frames. Never invent a link."""
     from .joint_session import name
     from .timeline import decode
@@ -111,6 +118,8 @@ def semantic(c, day, variant, at, read, info):
             return Proposal(line, tuple(dict.fromkeys([*refs, current])), dict(info, **data), change)
 
     if action == "relate":
+        if text is not None and not RELATE.search(text):
+            return
         pair = recent_pair(c, day, at)
         if not pair:
             return send(say("need_pair"), compared=False)
@@ -293,7 +302,7 @@ def propose(c, text, day, variant, now=None):
         line = c.system.word_voice.spell((action, var))
         if line:
             return Proposal(line, (turn,), info)
-    return semantic(c, day, variant, at, read, info)
+    return semantic(c, day, variant, at, read, info, text)
 
 
 def describe(op, checks):

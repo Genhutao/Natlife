@@ -37,7 +37,8 @@ def make():
 
 def read(c, action="relate", value="", now=13):
     c.system.word_use.read = lambda t, ctx: Use(action, "once", value, 0.99)
-    return propose(c, "test", 42, 1, now=now)
+    text = "这两句有关联吗" if action == "relate" else "test"
+    return propose(c, text, 42, 1, now=now)
 
 
 def test_explanation_uses_two_prior_turns():
@@ -120,3 +121,10 @@ def test_pair_features_do_not_depend_on_labels_or_current_words():
     assert len(INTENTS) == len(set(INTENTS))
     m = Focus().eval()
     assert m.read("") is None and m.read("过长" * 120) is None
+
+
+def test_listen_request_is_not_misclassified_as_relation_query():
+    c = make()
+    c.system.word_use.read = lambda text, ctx: Use("relate", "once", "", 0.99)
+    assert propose(c, "我有点难过，先听我说两句。今天方案被否了。", 42, 1, now=13) is None
+    assert propose(c, "这两句有关联吗", 42, 1, now=13) is not None
