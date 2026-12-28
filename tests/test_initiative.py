@@ -163,3 +163,13 @@ def test_self_desire_question_preempts_program_sketch(system):
     assert result["operation"]["category"] == "desire"
     assert result["operation"]["fixed_persona"] is False
     assert "聪明" in result["text"]
+
+
+def test_recent_plan_survives_multi_turn_and_answers_ellipsis(system):
+    c = InitiatedConversation(system)
+    c.step("我今天中午吃了牛肉面，晚上打算喝粥。", DAY)
+    answer = c.step("晚饭呢？", DAY)
+    assert answer["style"] == "plan"
+    assert answer["operation"]["event"] == "recent_plan"
+    assert answer["sources"] == [1]
+    assert "喝粥" in answer["text"]

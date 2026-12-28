@@ -188,6 +188,9 @@ class InitiatedConversation(Conversation):
         self.affect_follow_trace = None
         self.stage_view_state = None
         self.program_sketch_state = None
+        from .recent_plan import RecentPlan
+
+        self.plan_state = RecentPlan()
         self.repair_state = None
         self.definition_state = None
         self.tease_state = None
@@ -301,7 +304,26 @@ class InitiatedConversation(Conversation):
 
     @torch.inference_mode()
     def step(self, text, day, *, ablate="", variant=None, idea=None):
-        if text and not ablate and getattr(self.system, "utterance_scope", None) is not None:
+        phrasing = self.seeded_variant(self.turn) if variant is None else variant
+        plan_reading = None
+        if (
+            text and not ablate and self.active_role == "none"
+            and not getattr(getattr(self, "tape", None), "mode", 0)
+            and self.simulation is None and self.delayed is None and self.suspended is None
+            and self.floor_action in ("pass", "single")
+        ):
+            from .recent_plan import step as plan_turn
+
+            self.plan_state, plan_reading = plan_turn(
+                self.plan_state, text, day.toordinal(), self.turn + 1, phrasing
+            )
+        if plan_reading is not None:
+            self.witness = self.delivery_option = None
+            out = self._operate(
+                day, plan_reading.text, "plan", plan_reading.report(),
+                plan_reading.sources, ablate, phrasing,
+            )
+        elif text and not ablate and getattr(self.system, "utterance_scope", None) is not None:
             from .scoped_turn import step
 
             self.witness = self.delivery_option = None
