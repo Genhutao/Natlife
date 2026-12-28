@@ -440,6 +440,12 @@ class InitiatedConversation(Conversation):
                     )
                     if tease_result is not None:
                         reading, style = tease_result, "tease"
+                    if reading is None:
+                        from .intimate_semantics import propose as intimate_turn
+
+                        intimate_result = intimate_turn(text, self.turn + 1, phrasing)
+                        if intimate_result is not None:
+                            reading, style = intimate_result, "intimacy"
             if reading is None and getattr(self.system, "occasions", None) is not None:
                 from . import salient_memory
 

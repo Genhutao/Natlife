@@ -12,7 +12,11 @@ TRAILING = re.compile(
     r"(?P<topic>[^，。！？?!]{1,20}?)(?:到底是什么|是什么意思|是什么东西|的含义是什么|怎么解释|是什么|是啥)"
     r"[吗呢呀？?。]*$"
 )
-BANNED = re.compile(r"我|你|他|她|喜欢|爱|讨厌|记得|说了|想|如果|假如|据说|听说|转述|翻译|举例|这句话|\?")
+BANNED = re.compile(r"如果|假如|据说|听说|转述|翻译|举例|这句话|\?|？")
+RELATIONAL = re.compile(
+    r"^(?:请问|你知道|你明白|你觉得)?(?:我|你|他|她)(?:自己|们)?(?:的)?"
+    r"(?:喜欢|爱|讨厌|记得|说了|想|叫|是什么|是谁|在哪|怎么样)"
+)
 FOLLOW = re.compile(
     r"^(?:那|那你|现在|请)?(?:尝试|试着)?(?:用)?(?:一句话|简短地?|简单地?|通俗地?)?(?:来)?"
     r"(?:说明|解释|概括|描述|讲|说)(?:一下|明白|清楚)?(?:呢|吗|呀)?[？?。]*$"
@@ -46,7 +50,7 @@ def target(text):
     clean = text.strip()
     for pattern in (LEADING, TRAILING):
         found = pattern.fullmatch(clean)
-        if found and not BANNED.search(found["topic"]):
+        if found and not BANNED.search(found["topic"]) and not RELATIONAL.fullmatch(clean):
             return found["topic"]
     return None
 
