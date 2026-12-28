@@ -5,6 +5,7 @@ from types import SimpleNamespace
 
 from natlife.attention_stream import Stream
 from natlife.definition_dialogue import propose as definition
+from natlife.dialogue_repair import propose as repair
 from natlife.attention_stream import freeze
 from natlife.preference_dialogue import propose as preference
 from natlife.growth_session import Acquired
@@ -60,3 +61,14 @@ def test_accept_does_not_force_observation_on_same_reply():
         result = await lane.accept(c, day, dict(tick=1, text="", ended=True))
         assert result is None and sent == [] and lane.wake.is_set()
     asyncio.run(run())
+
+
+def test_self_hypothetical_then_repair_uses_prior_utterance():
+    original = "如果你变成人类你会想成为什么样"
+    first = repair(None, original, 1, 0)
+    assert first is not None and first.details["event"] == "hypothetical_self"
+    assert first.state and first.state.kind == "self_human"
+    follow = repair(first.state, "尝试拆解理解一下呢？", 2, 1)
+    assert follow is not None and follow.details["event"] == "repair"
+    assert "变成人类" in follow.text and "人格" in follow.text and "蛋挞" not in follow.text
+    assert follow.sources == (1,) and follow.state is None

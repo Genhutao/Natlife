@@ -188,6 +188,7 @@ class InitiatedConversation(Conversation):
         self.affect_follow_trace = None
         self.stage_view_state = None
         self.program_sketch_state = None
+        self.repair_state = None
         self.opening_seed = self.opening_count = 0
         self.listening_state = None
         self.impressions = None
@@ -413,7 +414,12 @@ class InitiatedConversation(Conversation):
             and self.simulation is None and not self.delayed and not self.suspended
             and self.floor_action in ("pass", "single")
         ):
-            if self.acquired is not None:
+            from .dialogue_repair import propose as repair_turn
+
+            repair_result = repair_turn(self.repair_state, text, self.turn + 1, phrasing)
+            if repair_result is not None:
+                reading, style = repair_result, "repair"
+            if reading is None and self.acquired is not None:
                 from .preference_dialogue import propose as preference_turn
 
                 preference_result = preference_turn(
@@ -777,6 +783,7 @@ class InitiatedConversation(Conversation):
             "word_use",
             "preference",
             "definition",
+            "repair",
         ) or (style == "action_follow" and reading is not None and reading.intent == "again")
         projection = (
             self._projection(
@@ -803,6 +810,8 @@ class InitiatedConversation(Conversation):
             )
             if style == "role_prompt" and hasattr(reading, "state"):
                 self.description_state = reading.state
+            if style == "repair":
+                self.repair_state = reading.state
             if style == "word_use":
                 self.witness = getattr(reading, "witness", None)
             if style == "word_use" and reading.binding is not None:
@@ -1330,7 +1339,7 @@ class InitiatedConversation(Conversation):
         if addressed is not None and act != addressed.signal:
             addressed = None  # A supervised correction has precedence.
         if self.acquired is not None and text is not None:
-            if output.get("style") in ("preference", "definition"):
+            if output.get("style") in ("preference", "definition", "repair"):
                 change = None
                 output["growth"] = self.acquired.metrics()
             elif change is not None and (change.signal is None or change.signal == act):
@@ -1345,6 +1354,19 @@ class InitiatedConversation(Conversation):
                 self.acquired, act, day.toordinal(), self.turn, change
             )
             output["growth"] = self.acquired.metrics()
+        if (
+            text and isinstance(text, str) and self.repair_state is None
+            and not output.get("linked") and output.get("style") != "repair"
+        ):
+            focus_info = output.get("focus") or {}
+            low_confidence = (
+                focus_info.get("kind") == "plain"
+                and float(focus_info.get("confidence", 1.0)) < 0.70
+            )
+            if output.get("style") == "other" or low_confidence:
+                from .dialogue_repair import remember
+
+                self.repair_state = remember(self.repair_state, text, self.turn)
         if binding is not None:
             if binding.signal is None or act == binding.signal:
                 self.cast_weights = binding.updated

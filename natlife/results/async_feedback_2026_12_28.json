@@ -161,5 +161,49 @@
       ],
       "reply": "我记得你的说法是：不喜欢吃锅贴。"
     }
-  ]
+  ],
+  "self_hypothetical_repair": {
+    "turns": [
+      {
+        "input": "如果你变成人类你会想成为什么样",
+        "style": "repair",
+        "event": "hypothetical_self",
+        "sources": [
+          1
+        ],
+        "reply": "如果真有这种设想，我想成为一个能安静思考、也愿意认真理解别人的人。"
+      },
+      {
+        "input": "尝试拆解理解一下呢？",
+        "style": "repair",
+        "event": "repair",
+        "sources": [
+          1
+        ],
+        "reply": "我刚才漏掉了那个假设。‘如果你变成人类’是反事实前提，后半句是在问我希望拥有怎样的人格。我的回答是：安静思考、保持好奇、认真听人说话。"
+      }
+    ]
+  },
+  "low_confidence_repair": {
+    "turns": [
+      {
+        "input": "你能比较一下行星齿轮和开普勒轨道的异同吗",
+        "style": "companion",
+        "event": null,
+        "sources": [
+          1
+        ],
+        "reply": "可以把我当作一个能陪你说话的 AI 伙伴。"
+      },
+      {
+        "input": "尝试拆解理解一下呢？",
+        "style": "repair",
+        "event": "repair",
+        "sources": [
+          1
+        ],
+        "reply": "可以。上一句是「你能比较一下行星齿轮和开普勒轨道的异同吗」。我先把它拆成假设条件、被问对象和实际请求，再回答，不把它当成新的喜好问题。"
+      }
+    ]
+  }
 }
