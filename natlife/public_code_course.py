@@ -18,15 +18,24 @@ REPLAY = code_course.REPLAY
 TRAIN_SEED = 417293
 
 
-def load_combined(tags=("code4", "humaneval")):
-    rows, metas = [], []
+def _unique_combined(tags=("code4", "humaneval", "mbpp")):
+    rows, metas, duplicates, seen = [], [], [], {}
     for tag in tags:
         part, meta = code_course.load_training(tag)
-        rows.extend(part)
         metas.append(meta)
-    prompts = [canonical(row["messages"][0]["content"]) for row in rows]
-    if len(prompts) != len(set(prompts)):
-        raise ValueError("public/synthetic prompt collision")
+        for row in part:
+            key = canonical(row["messages"][0]["content"])
+            meta_key = (tag, row["meta"].get("task_id", row["meta"].get("serial")))
+            if key in seen:
+                duplicates.append({"kept": seen[key], "dropped": list(meta_key)})
+                continue
+            seen[key] = list(meta_key)
+            rows.append(row)
+    return rows, metas, duplicates
+
+
+def load_combined(tags=("code4", "humaneval", "mbpp")):
+    rows, metas, _ = _unique_combined(tags)
     return rows, metas
 
 
@@ -62,8 +71,8 @@ def public_code_batches(tok, rows, seed, *, repeat=None):
 
 
 def schedule(tok, _archive: str = "combined", seed: int = TRAIN_SEED,
-             *, tags=("code4", "humaneval")):
-    rows, metas = load_combined(tags)
+             *, tags=("code4", "humaneval", "mbpp")):
+    rows, metas, duplicates = _unique_combined(tags)
     batches, info = public_code_batches(tok, rows, seed)
     from .breadth_course import schedule as replay_schedule
 
@@ -84,6 +93,7 @@ def schedule(tok, _archive: str = "combined", seed: int = TRAIN_SEED,
     summary = {
         "archives": list(tags),
         "sources": [m["dataset_sha256"] for m in metas],
+        "duplicates": duplicates,
         "code": info,
         "replay": replay_info,
         "steps": len(sequence),

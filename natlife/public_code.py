@@ -74,7 +74,7 @@ def _safe_tree(source: str) -> ast.Module:
 
 
 def safe_program(source: str) -> None:
-    if not isinstance(source, str) or not 40 <= len(source) <= 12000:
+    if not isinstance(source, str) or not 20 <= len(source) <= 12000:
         raise ValueError("code_length")
     _safe_tree(source)
 

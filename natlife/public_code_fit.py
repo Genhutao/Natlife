@@ -1,4 +1,4 @@
-"""Train a code-specialized studio child on private consensus code plus public MIT HumanEval."""
+"""Train a code-specialized studio child on private consensus code plus public MIT/Apache code corpora."""
 from __future__ import annotations
 
 import argparse
@@ -7,7 +7,7 @@ from .joint_fit import train
 from .public_code_course import schedule
 
 MATERIALS = (
-    "public_code.py", "public_code_course.py", "public_code_fit.py",
+    "public_code.py", "mbpp_code.py", "public_code_course.py", "public_code_fit.py",
     "code_archive.py", "code_course.py", "code_fit.py", "program_teacher.py",
     "breadth_course.py", "breadth_fit.py", "fork_archive.py", "studio_forks.py",
     "visit_course.py", "visit_eval.py",

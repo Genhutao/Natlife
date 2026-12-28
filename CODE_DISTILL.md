@@ -53,11 +53,13 @@
 
 ## GitHub 公开代码题库扩展
 
-2026-12-29 增加了公开 MIT 许可 HumanEval 的固定版本导入路径，来源为 `openai/human-eval` 提交 `b9453e8f1865df0a0057a1383767caa400acfbcf`，数据 blob `998d25196e17af24daf9b6cb3a975fe752528e46`。数据文件 SHA256 为 `b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef`，许可证全文保存在 [THIRD_PARTY_LICENSES/HumanEval-MIT.txt](THIRD_PARTY_LICENSES/HumanEval-MIT.txt)。
+2026-12-29 增加了公开代码题库的固定版本导入路径。HumanEval 使用 MIT 许可，来源为 `openai/human-eval` 提交 `b9453e8f1865df0a0057a1383767caa400acfbcf`，数据 blob `998d25196e17af24daf9b6cb3a975fe752528e46`。数据文件 SHA256 为 `b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef`，许可证全文保存在 [THIRD_PARTY_LICENSES/HumanEval-MIT.txt](THIRD_PARTY_LICENSES/HumanEval-MIT.txt)。
 
 新增 [public_code.py](natlife/public_code.py) 把 164 道公开题严格改写为统一 `solve` 入口，并只允许安全导入、函数定义、常量赋值与禁用调用审计。最终接受 161 道，拒绝 3 道：`HumanEval/91` 和 `/162` 使用未允许导入，`/160` 使用被禁用的反射调用。逐题在独立命名空间用原题测试执行标准解，161 道全部通过后导出；该本地验证不生成额外训练文本。保留 129 道训练、32 道公开开发。
 
-[public_code_course.py](natlife/public_code_course.py) 将私有共识 `code4` 的 25 道训练题与 HumanEval 的 129 道训练题合并，共 154 道训练题、38 道开发题，192 个提示全部唯一。课程仍使用 `wave107` 广域回放，代码批次按原约 2,048 步目标扩为更多不同题、更少重复。[public_code_fit.py](natlife/public_code_fit.py) 是从 studio 父模型启动扩展代码专用的入口。当前运行中的 `studio400code` 尚未结束，因此这一新语料只完成导出与单元验证，尚未启动新训练，也不把公开题数当作能力提升。
+第二个公开来源为 Google Research `mbpp/sanitized-mbpp.json`，固定提交 `b58316bfe718ba898b4a6f332624186b17140061`，数据 blob `a999d25df7e489e4c183cadfa5c0ecf557a702b6`，SHA256 `ca95deaa9a01ef0a6f439f88bcf0dd3db3563d22f22aad6cae04ebb9a8d8c8e9`，仓库许可证为 Apache-2.0，全文保存在 [THIRD_PARTY_LICENSES/google-research-APACHE-2.0.txt](THIRD_PARTY_LICENSES/google-research-APACHE-2.0.txt)。[mbpp_code.py](natlife/mbpp_code.py) 将题面、函数签名和标准实现转换为统一 `solve`，接受 388 道，311 道训练、77 道开发。拒绝 39 道，主要是未允许的标准库导入及一道不安全属性访问。接受题的 388 份标准解全部通过原测试。MBPP 71 与 141 具有相同提示和等价排序语义，课程按提示只保留前者并记录后者为重复。
+
+[public_code_course.py](natlife/public_code_course.py) 将私有共识 `code4`、HumanEval 与 sanitized MBPP 合并。去重后共 579 个唯一提示，其中 464 道训练题、115 道开发题。课程仍使用 `wave107` 广域回放，代码批次按原约 2,048 步目标扩为更多不同题、更少重复。[public_code_fit.py](natlife/public_code_fit.py) 是从 studio 父模型启动扩展代码专用的入口。当前运行中的 `studio400code` 尚未结束，因此这些公开语料只完成导出与单元验证，尚未启动新训练，也不把公开题数当作能力提升。
 
 ## 训练出口
 

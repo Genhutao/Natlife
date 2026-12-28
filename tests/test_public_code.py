@@ -58,9 +58,9 @@ def test_public_course_combines_private_and_public_without_prompt_collision():
     from natlife import public_code_course
 
     rows, metas = public_code_course.load_combined()
-    assert len(rows) == 31 + 161
-    assert sum(r["meta"].get("part") == "train" for r in rows) == 25 + 129
-    assert {m["accepted"] for m in metas} == {31, 161}
+    assert len(rows) == 31 + 161 + 387
+    assert sum(r["meta"].get("part") == "train" for r in rows) == 25 + 129 + 310
+    assert {m["accepted"] for m in metas} == {31, 161, 388}
 
 
 def test_public_course_accepts_typing_and_trains_only_train_part():
@@ -75,8 +75,8 @@ def test_public_course_accepts_typing_and_trains_only_train_part():
 
     rows, _ = public_code_course.load_combined()
     fitted, skipped = public_code_course.public_code_rows(Tok(), rows)
-    assert len(fitted) + len(skipped) == 154
-    assert len(fitted) >= 150 and len(skipped) <= 4
+    assert len(fitted) + len(skipped) == 464
+    assert len(fitted) >= 449 and len(skipped) <= 15
     assert all(not row["meta"].get("part") == "dev" for row in rows if row["meta"].get("part") == "train")
 
 
@@ -95,3 +95,9 @@ def test_public_schedule_signature_and_mixed_groups(monkeypatch):
     sequence, summary = public_code_course.schedule(Tok(), "code4", 41)
     assert summary["steps"] == len(sequence) == summary["code"]["code_steps"]
     assert summary["groups"]["code"]["steps"] == len(sequence)
+
+
+def test_public_course_reports_equivalent_duplicate_prompt_once():
+    rows, metas, duplicates = __import__("natlife.public_code_course", fromlist=["_unique_combined"])._unique_combined()
+    assert len(rows) == 579
+    assert duplicates == [{"kept": ["mbpp", 71], "dropped": ["mbpp", 141]}]
