@@ -28,3 +28,14 @@ def test_public_evaluation_control_runner_executes_assertions():
     # The runner string is used only inside the offline Pyodide worker in production.
     assert "_evaluate(_source,json.loads(_args_json))" in public_code_eval.RUNNER
     assert "exec(compile(test,'<test>','exec'),env)" in public_code_eval.RUNNER
+
+
+def test_partial_sample_is_stratified_across_sources(monkeypatch):
+    def row(tag, i):
+        return {"messages": [{"role": "user", "content": f"{tag}-{i}"}],
+                "meta": {"source": tag, "task_id": f"{tag}-{i}"}}
+    data = {"humaneval": [row("humaneval", i) for i in range(3)],
+            "mbpp": [row("mbpp", i) for i in range(3)]}
+    monkeypatch.setattr(public_code_eval, "load_dev", lambda tag: data[tag])
+    rows = public_code_eval.load_rows(("humaneval", "mbpp"), 4)
+    assert [r["meta"]["source"] for r in rows] == ["humaneval", "mbpp", "humaneval", "mbpp"]

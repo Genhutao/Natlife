@@ -65,7 +65,7 @@
 
 [public_code_eval.py](natlife/public_code_eval.py) 从导出行加载 `dev` 分片，只把生成的 `solve` 代码与未进入模型输入的原题测试送入隔离 Pyodide Worker。HumanEval 的 `check(solve)` 与 MBPP 的断言会在 Worker 内执行，失败按语法、断言或运行时错误分类。沙盒对照已通过。
 
-在 `--limit 64 --max-tasks 1` 烟测下，`studio304` 对 HumanEval/157 生成语法错误，报告 0/1，耗时 19.3 秒，结果见 [public_code_eval_public_smoke304.json](natlife/results/public_code_eval_public_smoke304.json)。MBPP/630 的同类烟测同样为语法错误、0/1，耗时 17.1 秒，报告见 [public_code_eval_public_smoke304_mbpp.json](natlife/results/public_code_eval_public_smoke304_mbpp.json)。两条结果只验证判题链路，不是完整开发集基线。完整 109 道公开开发题评测尚未运行，不能从烟测推断通过率。
+在 `--limit 64 --max-tasks 1` 烟测下，`studio304` 对 HumanEval/157 生成语法错误，报告 0/1，耗时 19.3 秒，结果见 [public_code_eval_public_smoke304.json](natlife/results/public_code_eval_public_smoke304.json)。MBPP/630 的同类烟测同样为语法错误、0/1，耗时 17.1 秒，报告见 [public_code_eval_public_smoke304_mbpp.json](natlife/results/public_code_eval_public_smoke304_mbpp.json)。两条结果只验证判题链路，不是完整开发集基线。另一个固定分层样本（HumanEval/157、/45 与 MBPP/630、/429，各128 token）四题均为语法错误，0/4，耗时94.3秒，报告见 [public_code_eval_public_base304_strat4_128.json](natlife/results/public_code_eval_public_base304_strat4_128.json)。部分评测现按数据源轮询取样，避免 `max_tasks` 只截到第一个来源。完整 109 道公开开发题评测尚未运行，不能从烟测推断通过率。
 
 ## 训练出口
 

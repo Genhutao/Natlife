@@ -71,16 +71,28 @@ def suite_for(row: dict, human: dict[int, dict], mbpp: dict[int, dict]) -> dict:
     raise ValueError(source)
 
 
-def load_rows(tags=("humaneval", "mbpp")):
-    rows, seen = [], set()
+def load_rows(tags=("humaneval", "mbpp"), limit=0):
+    buckets, seen = [], set()
     for tag in tags:
+        bucket = []
         for row in load_dev(tag):
             key = row["messages"][0]["content"]
             if key in seen:
                 continue
             seen.add(key)
-            rows.append(row)
-    return rows
+            bucket.append(row)
+        if bucket:
+            buckets.append(bucket)
+    if limit:
+        rows = []
+        index = 0
+        while len(rows) < limit and any(index < len(b) for b in buckets):
+            for bucket in buckets:
+                if index < len(bucket) and len(rows) < limit:
+                    rows.append(bucket[index])
+            index += 1
+        return rows
+    return [row for bucket in buckets for row in bucket]
 
 
 def _execute(browser, src, spec, ms=5000):
@@ -120,9 +132,7 @@ def evaluate(weights: Path, tags=("humaneval", "mbpp"), *, report_tag: str,
     from fusion.frozen import FrozenAdhara
     from .adhara_lora import load_lora
 
-    rows = load_rows(tags)
-    if max_tasks:
-        rows = rows[:max_tasks]
+    rows = load_rows(tags, max_tasks)
     if not rows:
         raise ValueError("no development rows")
     human, mbpp = _humaneval(humaneval_source), _mbpp(mbpp_source)
