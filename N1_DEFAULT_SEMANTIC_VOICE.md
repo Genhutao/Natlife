@@ -41,6 +41,17 @@
 
 ## 验证
 
-本轮相关回归为 **68 passed、386 subtests passed**；后续开放自问前置分流加入 5 项测试后，整仓为 **2237 passed、3 skipped、1 deselected、1 warning、10352 subtests passed**。新增源级契约测试在 [test_default_semantic_voice.py](../tests/test_default_semantic_voice.py)，直接语义模块测试在 [test_intimate_semantics.py](../tests/test_intimate_semantics.py)。目录内其它历史未提交产物不属于该改动。
+本轮相关回归为 **68 passed、386 subtests passed**；后续开放自问前置分流加入 5 项测试后，整仓为 **2242 passed、3 skipped、1 deselected、1 warning、10352 subtests passed**。新增源级契约测试在 [test_default_semantic_voice.py](../tests/test_default_semantic_voice.py)，直接语义模块测试在 [test_intimate_semantics.py](../tests/test_intimate_semantics.py)。目录内其它历史未提交产物不属于该改动。
 
 高难题独立编程 90%、可验证自我意识、长时概念记忆与开放场景多跳仍属于未完成目标。
+
+
+## 短时计划记忆
+
+`natlife/recent_plan.py` 保存会话内明确说出的近未来计划，状态不可变、可取消并按日过期。真实网页已验证“中午吃了牛肉面，晚上打算喝粥”之后：
+
+- `晚饭呢` 返回“你刚才说过，晚上打算喝粥”，来源指回原轮。
+- `我晚饭打算喝什么` 返回同一计划。
+- `今晚准备喝粥，明天打算去公园` 可按晚上或明天分别回查。
+- `晚上不打算喝粥了` 后回到 `晚饭呢` 不再错误保留旧计划。
+- 转述“某人打算”与“你打算……吗”不会被写入自己的计划。
