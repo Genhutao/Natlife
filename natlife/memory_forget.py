@@ -58,13 +58,14 @@ def _decoded(model, field, value):
         return ""
 
 
-def apply(model, diary, text, day, turn, variant=0):
+def apply(model, diary, acquired, text, day, turn, variant=0):
     found = parse(text)
-    if found is None or diary is None:
-        return diary, None
+    if found is None:
+        return diary, acquired, None
     item, hint = found["item"], found["field"]
+
     kept_rows, removed_rows, sources = [], 0, []
-    for row in diary.rows:
+    for row in (() if diary is None else diary.rows):
         cells, removed = [], False
         for cell in row.cells:
             match = cell.field not in ("day", "period") and _decoded(model, cell.field, cell.factors) == item
@@ -79,8 +80,9 @@ def apply(model, diary, text, day, turn, variant=0):
         if removed and not any(c.field not in ("day", "period") for c in cells):
             continue
         kept_rows.append(replace(row, cells=tuple(cells)) if removed else row)
+
     kept_habits, removed_habits = [], 0
-    for pattern in diary.habits:
+    for pattern in (() if diary is None else diary.habits):
         match = _decoded(model, pattern.field, pattern.direction) == item
         if hint and pattern.field != hint:
             match = False
@@ -90,30 +92,47 @@ def apply(model, diary, text, day, turn, variant=0):
                 sources.extend(witness.sources)
         else:
             kept_habits.append(pattern)
+
+    kept_preferences, removed_preferences = [], 0
+    for entry in getattr(acquired, "preferences", ()):
+        if entry[0] == item:
+            removed_preferences += 1
+            if len(entry) > 3:
+                sources.append(entry[3])
+        else:
+            kept_preferences.append(entry)
+    new_acquired = acquired
+    if removed_preferences and acquired is not None:
+        new_acquired = replace(acquired, preferences=tuple(kept_preferences))
+
     sources = tuple(sorted(set(sources)))
-    if not removed_rows and not removed_habits:
+    changed = removed_rows or removed_habits or removed_preferences
+    if not changed:
         options = (
-            f"我没有找到与「{item}」对应的已记经历或习惯，所以没有可清除的内容。",
+            f"我没有找到与「{item}」对应的已记经历、习惯或偏好，所以没有可清除的内容。",
             f"这次记录里没有关于「{item}」的可撤回记忆。",
-            f"我检查了情节记录和习惯模式，没有找到「{item}」。",
+            f"我检查了情节、习惯和偏好记录，没有找到「{item}」。",
         )
-        return diary, Reading(
+        return diary, acquired, Reading(
             options[int(variant) % len(options)], (), dict(event="forget", action="none",
                 object=item, field=hint or "unknown", removed_rows=0, removed_habits=0,
-                verified=True, confidence=0.98), None
+                removed_preferences=0, verified=True, confidence=0.98), None
         )
-    cleared = replace(
-        diary, rows=tuple(kept_rows), habits=tuple(kept_habits),
-        focus=None, previous=0, pending=None, postings=None,
-    )
-    cleared = model.advance(cleared, day, turn)
+    cleared = diary
+    if removed_rows or removed_habits:
+        cleared = replace(
+            diary, rows=tuple(kept_rows), habits=tuple(kept_habits),
+            focus=None, previous=0, pending=None, postings=None,
+        )
+        cleared = model.advance(cleared, day, turn)
     options = (
-        f"我已清除与「{item}」有关的 {removed_rows} 条情节和 {removed_habits} 个习惯模式，不能再把它当作长期事实。",
-        f"「{item}」对应的记忆已移除：情节 {removed_rows} 条，习惯 {removed_habits} 个。",
-        f"已按你的撤回清除「{item}」的记录，后续不会再从剩余支持里恢复。",
+        f"我已清除与「{item}」有关的 {removed_rows} 条情节、{removed_habits} 个习惯模式和 {removed_preferences} 条显式偏好，后续不能再把它当作长期事实。",
+        f"「{item}」对应的记忆已移除：情节 {removed_rows} 条、习惯 {removed_habits} 个、偏好 {removed_preferences} 条。",
+        f"已按你的撤回清除「{item}」的情节、习惯与偏好记录，后续不会再从剩余支持里恢复。",
     )
-    return cleared, Reading(
+    return cleared, new_acquired, Reading(
         options[int(variant) % len(options)], sources, dict(event="forget", action="remove",
             object=item, field=hint or "inferred", removed_rows=removed_rows,
-            removed_habits=removed_habits, verified=True, confidence=0.99), None
+            removed_habits=removed_habits, removed_preferences=removed_preferences,
+            verified=True, confidence=0.99), None
     )

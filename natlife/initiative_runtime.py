@@ -313,12 +313,14 @@ class InitiatedConversation(Conversation):
             and self.simulation is None and self.delayed is None and self.suspended is None
             and self.floor_action in ("pass", "single")
         ):
-            if getattr(self.system, "occasions", None) is not None and self.diary is not None:
+            if self.acquired is not None or (
+                getattr(self.system, "occasions", None) is not None and self.diary is not None
+            ):
                 from .memory_forget import apply as forget_memory
 
-                self.diary, forget_reading = forget_memory(
-                    self.system.occasions, self.diary, text, day.toordinal(),
-                    self.turn + 1, phrasing,
+                self.diary, self.acquired, forget_reading = forget_memory(
+                    getattr(self.system, "occasions", None), self.diary,
+                    self.acquired, text, day.toordinal(), self.turn + 1, phrasing,
                 )
             from .nested_pronoun import step as nested_turn
 
