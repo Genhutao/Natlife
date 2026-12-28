@@ -4,7 +4,9 @@
 
 > 最新真实 WebSocket 复测：同会话连续五次“你开心吗”有 4 种语义不变的表层表达；反事实自问、定义和负面颜色问题的新会话各有 3–4 种且不预设人格。“行星齿轮和开普勒轨道的异同”已按比较问题理解为两个对象及其关系，`recorded=false`、成长写入为零，随后拆解保持原对象与来源。关闭主动发言后 10 秒内收到 12 次 awareness，首轮为 `normal`，其后模型自行降为持续 `low`，从未成为 `rest`，未附发消息。普通驻留话题由真实 `n1_tempo` 选 `low`，未完成事项选 `deep`。该证据不等于人类式意识。
 
-> **最新整仓 Python 回归为 2279 passed、3 skipped、1 deselected、1 warning、10352 subtests passed**（626.09 秒）。本轮定向回归 92 passed、8 subtests passed；另验证发言结束并推进一个空 tick 后仍收到 `normal` 预测／专注与持续 `low`，不会因 tick 清空后台思考。与此前相同，排除的 1 项是既有 Flutter 构建产物环境条件测试。
+> 前一提交的整仓 Python 回归为 **2279 passed、3 skipped、1 deselected、1 warning、10352 subtests passed**（626.09 秒）。本轮定向回归 92 passed、8 subtests passed；另验证发言结束并推进一个空 tick 后仍收到 `normal` 预测／专注与持续 `low`，不会因 tick 清空后台思考。与此前相同，排除的 1 项是既有 Flutter 构建产物环境条件测试。
+
+> **2026-12-29 论文训练入口进展** · 最新整仓回归为 **2287 passed、3 skipped、1 deselected、1 warning、10352 subtests passed**（608.31 秒），随后新增的元诊断契约使论文训练定向测试为 **9 passed**。新增独立 `consolidated_code_fit.py`，在未来代码课程中实现固定预算线性学习率再升温、余弦再衰减与每 100 步一次的 Reptile 插值 `anchor + ε(current-anchor)`，`ε=0.1`，并记录每次 `mer.distance`、学习率和汇总诊断。论文原长程设置是 `k=500`，本项目 7,900 步按 100 步耐久断点缩放。新增 `paper_fit.py` 以每 8 批次的较小尺度接入 `Experience` 的明确核验纠正候选，保留留出、对照、试探、回滚；模拟训练验证了学习率、参数回拉与预中断不发布半成品。两个入口尚未完成真实 0.3B 全量训练与能力门控，不算性能提升证据。当前 `studio400code` 仍独立运行，未修改其来源哈希。完整论文依据与受控消融顺序见 [TRAINING_RESEARCH.md](TRAINING_RESEARCH.md)。
 
 > **2026-12-28 复测入口** · 当前聊天入口为 [18300](http://127.0.0.1:18300/)，它的隔离复测入口是 [18300?transient](http://127.0.0.1:18300/?transient)。18296 保留为未启用 `n1_trace_context_a` 的对照。18300 显式载入 `n1_trace_context_a` 与 `n1_role_focus_m`、`n1_stage_view_u`、`n1_food_span_c`、`n1_referent_share`、`n1_program_sketch_factors`、`statement_source_observedc` 与 `n1_place_surveyc`。转述主体、替人请求和逐人追问见 [STAGE_RELATION.md](STAGE_RELATION.md)，入门程序入口与边界见 [PROGRAM_ENTRY.md](PROGRAM_ENTRY.md)。公开仓库未包含个人档案、原始私聊、教师密钥或权重。
 

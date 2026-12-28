@@ -17,7 +17,8 @@ from uuid import uuid4
 import torch
 
 from .batch_decode import chat_many, client_for
-from .continual import fit, digest
+from .continual import digest
+from .paper_fit import fit
 
 
 def normalize(s):

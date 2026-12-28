@@ -40,7 +40,7 @@
 
 ## 训练内化的论文衔接
 
-本轮没有改动正在运行的 `studio400code` 来源文件。新增 [sleep_course.py](natlife/sleep_course.py) 把未来的公开代码训练排成清醒学习 24 个代码批次，再按比例睡眠重放旧语言、经历和回忆批次；总 7,900 步、2,046 代码步与 5,854 回放步保持不变。[TRAINING_RESEARCH.md](TRAINING_RESEARCH.md) 给出论文依据及尚未采用的学习率再升温、梯度对齐、正交保护与 Dreaming。该课程还没有训练结果，不写成已经提升能力。
+本轮没有改动正在运行的 `studio400code` 来源文件。新增 [sleep_course.py](natlife/sleep_course.py) 把未来的公开代码训练排成清醒学习 24 个代码批次，再按比例睡眠重放旧语言、经历和回忆批次；总 7,900 步、2,046 代码步与 5,854 回放步保持不变。后续独立入口 [consolidated_code_fit.py](natlife/consolidated_code_fit.py) 再实现学习率再升温／再衰减，以及每隔 100 步、系数 0.1 的周期性 Reptile 插值。[paper_fit.py](natlife/paper_fit.py) 则把缩小尺度的同类步骤接入 `Experience` 的核验个人纠正候选训练。完整论文依据、实跑状态和尚未采用的正交保护、RL Dreaming 见 [TRAINING_RESEARCH.md](TRAINING_RESEARCH.md)。这些入口尚无完整训练结果，不写成已经提升能力。
 
 ## 证据与边界
 
