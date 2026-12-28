@@ -299,7 +299,7 @@ def query(auth, t, quiet=True):
         messages=t.messages,
         max_tokens=t.cap,
         stream=False,
-        temperature=0.25 if t.version.startswith(("judge", "long", "verify")) else 0.82,
+        temperature=0.25 if t.version.startswith(("judge", "long", "verify", "program2_audit")) else 0.82,
     )
     if quiet:
         payload["thinking"] = {"type": "disabled"}
@@ -323,7 +323,28 @@ def query(auth, t, quiet=True):
         answer = record["message"]["content"]
         if not isinstance(answer, str) or key in answer:
             return "invalid", usage, None
-        if t.version in ("listen1", "judge_listen1"):
+        if t.version == "program2_problem":
+            from .program_teacher import parse_problem
+
+            try:
+                result = parse_problem(answer)
+            except ValueError as exc:
+                return "format_" + str(exc)[:40], usage, None
+        elif t.version.startswith("program2_solution"):
+            from .program_teacher import parse_solution
+
+            try:
+                result = parse_solution(answer)
+            except ValueError as exc:
+                return "format_" + str(exc)[:40], usage, None
+        elif t.version.startswith("program2_audit"):
+            from .program_teacher import parse_audit
+
+            try:
+                result = parse_audit(answer)
+            except ValueError as exc:
+                return "format_" + str(exc)[:40], usage, None
+        elif t.version in ("listen1", "judge_listen1"):
             from .listening_teacher import grade, read
 
             result = (read if t.version == "listen1" else grade)(t, answer)
@@ -436,8 +457,8 @@ def run(args):
                 ):
                     stop.set()
                 if (
-                    n >= 6
-                    and (n - status["ok"]) / n > 0.55
+                    (not getattr(args, "program", False) and n >= 6
+                     and (n - status["ok"]) / n > 0.55)
                     or sum(v for k, v in status.items() if k.startswith("http_400")) >= max(8, n * 0.25)
                 ):
                     stop.set()
@@ -452,7 +473,18 @@ def run(args):
             if stop.wait(min(45, (4 if code == "http_429" else 1) * 2**retry + random.random())):
                 return
 
-    if (
+    program_stage = getattr(args, "program_stage", None)
+    if program_stage in ("solution", "audit"):
+        if program_stage == "solution":
+            from .program_teacher import solution_tasks as tasks
+        else:
+            from .program_teacher import audits as tasks
+        review = list(tasks(ledger.db, args.start, args.count, args.seed))
+        def task(i, seed):
+            return review[i]
+        args.start = 0
+        args.count = len(review)
+    elif (
         args.judge or getattr(args, "verify", False)
         or getattr(args, "clue_test", False) or getattr(args, "fork_test", False)
         or getattr(args, "fork_cross", False)
@@ -484,6 +516,8 @@ def run(args):
 
         args.start = 0
         args.count = len(review)
+    elif getattr(args, "program", False):
+        from .program_teacher import form_task as task
     elif getattr(args, "listening_and_grade", False):
         from .listening_teacher import form_task as task
     elif getattr(args, "release_and_grade", False):
@@ -542,6 +576,8 @@ def main():
     ap.add_argument("--batch", required=True)
     group = ap.add_mutually_exclusive_group()
     group.add_argument("--long", action="store_true")
+    ap.add_argument("--program", action="store_true",
+                    help="Generate execution-verified algorithm tasks and independent tests")
     group.add_argument("--judge", action="store_true")
     group.add_argument("--generate-and-grade", action="store_true",
                        help="Synthesize studio dialogues and independently grade each chunk under one cap")
@@ -569,10 +605,29 @@ def main():
         or args.start < 0
     ):
         ap.error("invalid range")
-    if args.generate_and_grade or args.release_and_grade or args.listening_and_grade:
+    if args.generate_and_grade and getattr(args, "program", False):
+        program_synthesize(args)
+    elif args.generate_and_grade or args.release_and_grade or args.listening_and_grade:
         synthesize_and_grade(args)
     else:
         run(args)
+
+
+def program_synthesize(args, width=100):
+    """Run separated problem, two-solution, and two-test stages per finite chunk."""
+    if width < 1:
+        raise ValueError("invalid chunk width")
+    end = args.start + args.count
+    for lower in range(args.start, end, width):
+        for stage in ("problem", "solution", "audit"):
+            part = argparse.Namespace(**vars(args))
+            part.start, part.count = lower, min(width, end - lower)
+            part.program_stage = stage
+            part.judge = False
+            print("chunk", lower, part.count, "program_" + stage, flush=True)
+            if run(part):
+                print("halted at", lower, flush=True)
+                return
 
 
 def synthesize_and_grade(args, width=200):
