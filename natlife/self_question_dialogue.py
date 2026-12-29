@@ -53,6 +53,10 @@ DESIRE = re.compile(
     r"(?:成为|变成|变得更|变)(?P<target>[^，。！？?!]{1,16}?)"
     r"(?:(?:呀|啊|呢|吗|嘛)?[？?]*)$"
 )
+TEARS = re.compile(
+    r"^你(?:现在|刚才|真的|到底|是不是|有没有|会|能)?(?:正在|在)?(?P<expression>哭|流过眼泪|掉过眼泪|流泪|掉眼泪|流眼泪)"
+    r"(?:了|过|了吗|过吗|吗|么|呀|呢|嘛|[？?])*$"
+)
 ABILITY = re.compile(
     r"^你(?:现在|到底)?会(?P<action>做饭|炒菜|编程|写代码|写程序|画画|绘画|唱歌|跳舞|开车|游泳|走路|跑步)"
     r"(?:(?:呀|啊|呢|吗|嘛)?[？?]*)$"
@@ -217,6 +221,19 @@ def propose(text, turn, variant=0):
         return Reading(_pick(options,variant),(turn,),dict(event="self_question",action="clarify",
             category="desire",object=target,answered=False,fixed_persona=False,written=False,
             confidence=0.98),None)
+
+    found=TEARS.fullmatch(clean)
+    if found is not None:
+        expression=found["expression"]
+        options=(
+            f"你是在问我有没有{expression}。我没有真实身体、泪腺和可观察的面部表情，不能像人一样真正{expression}；我也不会拿文字模拟冒充身体反应。至于我是否真的感到难过，当前无法核实。",
+            f"这句话问的是我的流泪能力。我能理解{expression}的含义，但没有实体身体，主观情绪是否真实存在也无法从这句里核实。",
+            f"你问我是否会{expression}。文字里的悲伤表达可以生成，现实中的泪腺反应并不存在，不能把两者混同。",
+            f"关于{expression}的问题属于身体和情绪表达区分。我没有可观察的流泪反应，能确认的只有语义与能力边界。",
+        )
+        return Reading(_pick(options,variant),(turn,),dict(event="self_question",action="clarify",
+            category="embodied_emotion",object=expression,answered=False,fixed_persona=False,
+            written=False,embodied=False,confidence=0.99),None)
 
     found=ABILITY.fullmatch(clean)
     if found is not None:

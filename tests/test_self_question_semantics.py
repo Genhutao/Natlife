@@ -78,3 +78,15 @@ def test_self_question_particles_do_not_become_part_of_the_object():
     assert story and story.details["object"] == "故事"
     smart = propose("你觉得你聪明吗？", 10, 0)
     assert smart and smart.details["object"] == "聪明"
+
+
+def test_tears_question_distinguishes_body_from_subjective_feeling():
+    for index, text in enumerate(("你哭了吗？", "你会哭吗", "你现在在哭吗？", "你流过眼泪吗")):
+        r = propose(text, 12, index)
+        assert r and r.details["category"] == "embodied_emotion"
+        assert r.details["object"] in ("哭", "流泪", "掉眼泪", "流眼泪", "流过眼泪", "掉过眼泪")
+        assert r.details["embodied"] is False and r.details["fixed_persona"] is False
+        assert any(word in r.text for word in ("身体", "泪腺", "实体"))
+        assert any(word in r.text for word in ("主观", "心理", "文本", "文字", "情绪", "感受"))
+    assert propose("他哭了吗？", 12, 0) is None
+    assert propose("你哭什么呀？", 12, 0) is None
