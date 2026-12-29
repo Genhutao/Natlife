@@ -1,0 +1,166 @@
+{
+  "endpoint": "http://127.0.0.1:18301/?transient",
+  "synthetic_only": true,
+  "date": "2026-12-29",
+  "name_origin_pair": {
+    "passed": true,
+    "rows": [
+      {
+        "input": "你为什么叫N1呀",
+        "style": "word_use",
+        "text": "你问的是名字的来历。我知道自己叫 Galaxy N1，但不知道当时为什么取这个名字。",
+        "sources": [
+          1
+        ],
+        "recorded": false,
+        "operation": {
+          "event": "word_use",
+          "confidence": 0.999815
+        }
+      },
+      {
+        "input": "就是我想问你的名字的由来",
+        "style": "word_use",
+        "text": "我明白了，你问的是取名的原因。这个我确实不知道。",
+        "sources": [
+          1,
+          2
+        ],
+        "recorded": false,
+        "operation": {
+          "event": "word_use",
+          "confidence": 0.999733
+        }
+      },
+      {
+        "input": "你知道这两句话的联系嘛",
+        "style": "utterance_link",
+        "text": "这两句的关联在名字或身份来源上。前一句是「你为什么叫N1呀」，后一句「就是我想问你的名字的由来」把同一个意思说得更直接，属于补充或改写。",
+        "sources": [
+          1,
+          2
+        ],
+        "recorded": false,
+        "operation": {
+          "event": "utterance_link",
+          "action": "compare",
+          "relation": "elaboration",
+          "topic": "名字或身份来源",
+          "shared_terms": [
+            "名字",
+            "来源"
+          ],
+          "prior_turns": [
+            1,
+            2
+          ],
+          "answered": false,
+          "written": false,
+          "confidence": 0.96
+        }
+      }
+    ]
+  },
+  "shared_feeling_pair": {
+    "passed": true,
+    "rows": [
+      {
+        "input": "今天很累",
+        "style": "affective",
+        "text": "听着就累。要不先歇会儿，等你想说了再说？",
+        "sources": [
+          1
+        ],
+        "recorded": false,
+        "operation": {}
+      },
+      {
+        "input": "昨天也很累",
+        "style": "affective",
+        "text": "听着就累。要不先歇会儿，等你想说了再说？",
+        "sources": [
+          2
+        ],
+        "recorded": false,
+        "operation": {}
+      },
+      {
+        "input": "这两句话有什么联系",
+        "style": "utterance_link",
+        "text": "这两句的共同主题是累的感受。前一句是「今天很累」，后一句是「昨天也很累」，它们更像是在同一主题上的补充。",
+        "sources": [
+          1,
+          2
+        ],
+        "recorded": false,
+        "operation": {
+          "event": "utterance_link",
+          "action": "compare",
+          "relation": "same_topic",
+          "topic": "累的感受",
+          "shared_terms": [
+            "累"
+          ],
+          "prior_turns": [
+            1,
+            2
+          ],
+          "answered": false,
+          "written": false,
+          "confidence": 0.92
+        }
+      }
+    ]
+  },
+  "need_pair_guard": {
+    "passed": true,
+    "rows": [
+      {
+        "input": "只有这一句话",
+        "style": "affective",
+        "text": "好，我听着。你慢慢说。",
+        "sources": [],
+        "recorded": false,
+        "operation": {}
+      },
+      {
+        "input": "这两句话有什么联系",
+        "style": "utterance_link",
+        "text": "我还没凑齐你指的那两句。可以把它们分别再说一遍，我先确认对象再比较。",
+        "sources": [],
+        "recorded": false,
+        "operation": {
+          "event": "utterance_link",
+          "action": "need_pair",
+          "answered": false,
+          "written": false,
+          "confidence": 0.94
+        }
+      }
+    ]
+  },
+  "surface_variation": {
+    "passed": true,
+    "fresh_sessions": 6,
+    "unique": 4,
+    "counts": [
+      {
+        "count": 2,
+        "text": "我找到的联系是累的感受，两句共享「累」。这属于主题关联，不能再硬说成前后因果。"
+      },
+      {
+        "count": 2,
+        "text": "这两句的共同主题是累的感受。前一句是「今天很累」，后一句是「昨天也很累」，它们更像是在同一主题上的补充。"
+      },
+      {
+        "count": 1,
+        "text": "从字面看，它们围绕累的感受相连，线索是「累」；我只确认共同点，不把推测写成事实。"
+      },
+      {
+        "count": 1,
+        "text": "第 1 轮和第 2 轮都提到累的感受，共享线索是「累」。这能说明它们主题相近，不能单独证明因果。"
+      }
+    ]
+  },
+  "scope": "Synthetic live multi-turn WebSocket probe of bounded two-utterance link semantics. No private conversation and no human-memory claim."
+}

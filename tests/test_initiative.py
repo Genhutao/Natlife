@@ -141,6 +141,23 @@ def test_hypothetical_self_only_confirms_semantics(system):
     assert all(word not in follow["text"] for word in ("安静", "好奇", "坦诚", "可靠", "蛋挞"))
 
 
+def test_recent_two_utterances_answer_link_without_writing(system):
+    # The lightweight fixture's base model labels ordinary turns as named, so
+    # seed the bounded two-turn buffer directly and test the real routing guard.
+    c = InitiatedConversation(system)
+    c.speech_seed = 0
+    c.recent_utterances = ((1, "你为什么叫N1呀"), (2, "就是我想问你的名字的由来"))
+    linked = c.step("你知道这两句话的联系嘛", DAY)
+    assert linked["style"] == "utterance_link"
+    assert linked["operation"]["event"] == "utterance_link"
+    assert linked["operation"]["relation"] == "elaboration"
+    assert linked["sources"] == [1, 2]
+    assert linked["operation"]["answered"] is False and linked["operation"]["written"] is False
+    assert linked["recorded"] is False
+    assert "名字" in linked["text"] or "由来" in linked["text"]
+    assert all(word not in linked["text"] for word in ("蛋挞", "我喜欢", "我偏爱"))
+
+
 def test_comparison_question_is_understood_and_never_written_as_trait(system):
     c = InitiatedConversation(system)
     c.speech_seed = 0

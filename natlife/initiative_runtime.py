@@ -197,6 +197,7 @@ class InitiatedConversation(Conversation):
         self.volition_state = None
         self.nested_pronoun_state = None
         self.repair_state = None
+        self.recent_utterances = ()
         self.definition_state = None
         self.tease_state = None
         self.opening_seed = self.opening_count = 0
@@ -240,6 +241,7 @@ class InitiatedConversation(Conversation):
         if getattr(self, "acquired", None) is not None:
             self.acquired = self.acquired.clear()
         if new_day:
+            self.recent_utterances = ()
             self.episodes = self.share_trace = self.scene_focus = None
             self.recall_basis = None
             self.affect_follow_trace = None
@@ -296,6 +298,7 @@ class InitiatedConversation(Conversation):
 
     def branch(self):
         other = super().branch()
+        other.recent_utterances = tuple(getattr(self, "recent_utterances", ()))
         other.gauges = GaugeMemory.restore(self.gauges.snapshot())
         if self.simulation is not None:
             other.simulation = self.simulation.branch()
@@ -309,6 +312,7 @@ class InitiatedConversation(Conversation):
 
     @torch.inference_mode()
     def step(self, text, day, *, ablate="", variant=None, idea=None):
+        role_before = self.active_role
         phrasing = self.seeded_variant(self.turn) if variant is None else variant
         plan_reading = correction_reading = nested_reading = forget_reading = condition_reading = object_reading = procedure_reading = volition_reading = time_reading = None
         if (
@@ -463,6 +467,14 @@ class InitiatedConversation(Conversation):
             self.stage_view_state = None if ablate else stage_accept(
                 self, out, day.toordinal(), time.monotonic()
             )
+        if text and not ablate:
+            role_after = self.active_role
+            if role_before != role_after or (role_before != "none" and role_after != "none"):
+                self.recent_utterances = ()
+            elif out.get("style") not in ("verbatim", "role_prompt", "role_keep", "role_exit"):
+                prior = tuple(getattr(self, "recent_utterances", ()))
+                number = int(out.get("turn", getattr(self, "turn", 0)))
+                self.recent_utterances = (*prior, (number, str(text)))[-2:]
         return out
 
     def _read_turn(self, text, day, *, ablate="", variant=None, idea=None):
@@ -585,6 +597,14 @@ class InitiatedConversation(Conversation):
                         comparison_result = comparison_turn(text, self.turn + 1, phrasing)
                         if comparison_result is not None:
                             reading, style = comparison_result, "comparison"
+                    if reading is None:
+                        from .utterance_link_dialogue import propose as utterance_link_turn
+
+                        link_result = utterance_link_turn(
+                            text, getattr(self, "recent_utterances", ()), self.turn + 1, phrasing
+                        )
+                        if link_result is not None:
+                            reading, style = link_result, "utterance_link"
             if reading is None and getattr(self.system, "occasions", None) is not None:
                 from . import salient_memory
                 from .occasion_dialogue import habit_request
