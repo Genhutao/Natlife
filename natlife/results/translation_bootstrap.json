@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "status": "local_bootstrap_only",
+  "seeds": 32,
+  "target_languages": [
+    "ja",
+    "en"
+  ],
+  "requested": 64,
+  "accepted": 55,
+  "rejected": {
+    "back_translation_mismatch": 9
+  },
+  "by_language_part": {
+    "en:dev": 2,
+    "en:train": 28,
+    "ja:dev": 3,
+    "ja:train": 22
+  },
+  "min_back_overlap": 0.3333,
+  "sha256": "33fe40292edef87016ccb370ee33553dae09366612aed91647d429a70ecf12c1",
+  "sources": {
+    "natlife/translation_distill.py": "174b525afe90863bdf0907cb2fcad1003d239767321e6e9df4aee30dcd3db9db",
+    "natlife/distill.py": "34b7f6c4707082176f3c26507df2a9bdef177475d20422b8502c462194e450e9"
+  },
+  "scope": "Local Qwen3.5-4B translation bootstrap with target-script and back-translation checks. Synthetic pilot; not an independent language-ability score and not yet trained into Adhara."
+}
