@@ -13,6 +13,7 @@ import torch
 
 from .affective_delta import BASE, NAME, REQUEST, DeltaReader
 from .affective_memory import FEELINGS, AffectDecision, AffectiveMemory, AffectState, N
+from .affect_scope import normalize_self_report
 from .affective_shift_voice import ShiftVoice
 from .neural_dialogue import restore
 from .timeline import batch_text
@@ -160,6 +161,7 @@ class TemporalAffect:
     def step(self, state, text, turn, day, *, ablate=""):
         if ablate == "history":
             state = None
+        text = normalize_self_report(text)
         vector = batch_text([text])[0]
         if vector.shape[-1] > 96:
             raise ValueError("input exceeds local attention width")

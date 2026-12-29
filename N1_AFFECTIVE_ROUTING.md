@@ -23,3 +23,9 @@
 ## 仍存在的缺口
 
 第三方情绪之后的“你哭了吗”已由 [N1_EMBODIED_EMOTION_BOUNDARY.md](N1_EMBODIED_EMOTION_BOUNDARY.md) 中的自身能力语义入口修复。“谢谢你的陪伴”已由 [N1_GRATITUDE.md](N1_GRATITUDE.md) 中的直接致谢入口修复，有前文时“请复述我刚才说的话”可正确进入 `verbatim`。情绪模型对“我被老板骂了，很难过”这种省略“今天”的变体也仍可能误归为对方情绪。情绪路由改善不等同于证明主观感受或完整情感能力。
+
+## 省略第一人称主语的复合自述
+
+“我被老板骂了，很难过”中的难过者仍是说话人，但旧情感模型把后句误归给对方。`affect_scope.py` 只在这些条件同时成立时补出第二个“我”：主句从第一人称“我”开始，后句只有情绪修饰语和情绪词，没有第三人称、引述、假设或完整句，而且主句不是“我朋友、我同事、我的猫”等第三方便名词短语。
+
+真实 18301 在 PID 33540 复测 8 个新会话。“我被老板骂了，很难过”全部进入 `affective/sad/empathize`，用户显著度 1.0，第一轮出现 3 种共情表达；追问“能安慰安慰我吗”8/8 进入 `word_use/affect_follow/comfort`，第二轮出现 4 种表达。“我朋友被老板骂了，很难过”“他说他很伤心”仍保持 `acknowledge_other`，不会把情绪挪给用户。报告见 [live_affect_omitted_subject_2026_12_29.json](natlife/results/live_affect_omitted_subject_2026_12_29.json)，相关回归 93 项通过。
