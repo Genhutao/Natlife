@@ -59,3 +59,26 @@ def test_self_believer_is_allowed_but_same_reporter_is_not_nested():
     assert state and reading and reading.details["holder"] == "小刚" and reading.details["subject"] == "小刚"
     state, rejected = step(None, "小红说小红觉得小刚会迟到。", 1, 0)
     assert state is None and rejected is None
+
+def test_attitude_belief_keeps_reported_opinion_below_knowledge():
+    sentence = "小娴说阿澈认为你不喜欢他。"
+    state, reading = step(None, sentence, 1, 0)
+    assert state is not None and reading is not None
+    assert reading.details["event"] == "nested_pronoun"
+    assert reading.details["reporter"] == "小娴"
+    assert reading.details["holder"] == "阿澈"
+    assert reading.details["subject"] == "你"
+    assert reading.details["relation"] == "不喜欢他"
+    assert reading.details["modality"] == "reported_belief"
+    assert reading.details["observed"] is None
+    assert reading.details["fact_status"] == "believed_not_observed"
+    assert "小娴" in reading.text and "阿澈" in reading.text
+    assert "看法" in reading.text or "认为" in reading.text
+    state, asked = step(state, "阿澈真的知道你的态度吗？", 2, 1)
+    assert asked is not None and asked.details["action"] == "knowledge_unstated"
+    assert asked.details["asked_knower"] == "阿澈"
+    assert asked.details["holder"] == "阿澈" and asked.details["reporter"] == "小娴"
+    assert asked.details["subject"] == "你" and asked.details["observed"] is None
+    assert asked.sources == (1,)
+    assert "知道" in asked.text and ("认为" in asked.text or "看法" in asked.text)
+    assert "不等于" in asked.text or "没有" in asked.text or "缺失" in asked.text

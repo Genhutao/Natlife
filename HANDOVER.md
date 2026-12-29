@@ -1,5 +1,7 @@
 # Galaxy v0.1 交接记录
 
+> **2026-12-29 最近聊天日志回归与嵌套信念实质修正** · 只读审计本机私有 SQLite 日志后，在 18301 新进程 PID 27828 复测旧失败句。用户身份、开放反事实拆解、亲密问法、触摸不等于听见、小猫食物追问均通过。新增态度谓词嵌套信念，“小娴说阿澈认为你不喜欢他”分别保存转述者小娴、持有人阿澈、主体你与看法“不喜欢他”为 `believed_not_observed`；后续“阿澈真的知道你的态度吗”返回 `knowledge_unstated`，不把“认为”升级为“知道”。条件追问现区分同一条件未知行动、同条件相反行动、不同条件，共 14 项定向测试通过。三种旧问题各取 8 个新会话，表层表达为 4、3、3 种；一次开放自问后无输入 10.5 秒收到 17 条 awareness、4 种摘要、0 次强制发言。证据见 [live_recent_chat_semantics_2026_12_29.json](natlife/results/live_recent_chat_semantics_2026_12_29.json)，说明见 [N1_RECENT_CHAT_REGRESSION_AUDIT.md](N1_RECENT_CHAT_REGRESSION_AUDIT.md)。仍明确限制为固定四步思考循环、开放语言与 90% 高难独立编程均未达标。
+
 > **2026-12-29 wave110 部分归档与教师 402** · `broad110` 在序号 62,600 遇到教师 `http_402` 后停止；冻结器已以 `through=174619` 归档部分 `wave110`，生成 8,592、复核 8,508、缺 3,408，新训练 5,208 段／开发 642 段。公开报告见 [breadth_wave110.json](natlife/results/breadth_wave110.json)，详见 [ADHARA_BREADTH.md](ADHARA_BREADTH.md)。不得把它称为完整 12,000 序号窗口；额度恢复后从 62,600 续建 `broad110b`/`wave110b`。
 
 > **2026-12-29 事件图与翻译引用边界** · 18301 当前 PID 27344，启动参数已增加 `--episode-graph`。借书链答“小娴”，角色内交付答“晓南”，退出角色后“你是谁”不被污染；多跳位置链答“车库”，来源 `[1,2,3,4]`。新增 `translation_dialogue.py`，修复“把钥匙在客厅翻译成英语”被当成位置陈述并污染回查的问题。公开报告见 [live_episode_graph_translation_scope_2026_12_29.json](natlife/results/live_episode_graph_translation_scope_2026_12_29.json)，说明见 [N1_TRANSLATION_SCOPE.md](N1_TRANSLATION_SCOPE.md)。条件追问与嵌套信念仍失败。另完成 v6 翻译 LoRA 的 lr 1e-4 对照，开发集仍精确/近似 0/20，平均相似度 0.3105，低于 lr 5e-4 的 0.3226，候选拒绝。相关回归 25 passed。

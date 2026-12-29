@@ -164,6 +164,35 @@ def _bare_condition(clean):
     return (value, parsed) if parsed.core else None
 
 
+def _conditional_question(clean):
+    """Parse "if C, question?" without treating the question as a new rule."""
+    value = clean.strip(" 。.!！?？")
+    if value.startswith("那么"):
+        value = value[2:].strip()
+    elif value.startswith("那"):
+        value = value[1:].strip()
+    parts = re.split(r"[，,]", value, maxsplit=1)
+    if len(parts) != 2:
+        return None
+    left, question = parts[0].strip(), parts[1].strip()
+    marker = next((word for word in MARKERS if left.startswith(word)), None)
+    if marker is not None:
+        condition = left[len(marker):].strip()
+    elif left.endswith("的话"):
+        condition = left[:-2].strip()
+    else:
+        return None
+    condition = _trim(condition.removesuffix("的话").removesuffix("的时候").removesuffix("时"))
+    if not condition or not question or BAN_COND.search(condition):
+        return None
+    if not re.search(r"哪|什么|啥|谁|怎么|怎样|干嘛|做什么|去哪儿|去哪里|吗", question):
+        return None
+    parsed = leaf(condition)
+    if not parsed.core:
+        return None
+    return condition, question, parsed
+
+
 def _close(a, b):
     left, right = _normal(a), _normal(b)
     return bool(left and right and (left == right or left in right or right in left))
@@ -215,6 +244,68 @@ def step(state, text, day, turn, variant=0):
                 return state, Reading(options[v], (row.turn,),
                     dict(event="condition", action="conditional_query", condition=row.condition,
                          action_original=row.action, certainty=False, written=False, confidence=0.98), None)
+
+        conditional_q = _conditional_question(clean)
+        if conditional_q is not None:
+            asked, question, parsed = conditional_q
+            matching = next((item for item in reversed(live) if item.leaf.core == parsed.core and
+                              (not parsed.time or not item.leaf.time or parsed.time == item.leaf.time)), None)
+            if matching is not None and matching.leaf.negative == parsed.negative:
+                qtext = re.sub(r"^(?:我们|我|你|他|她|他们|她们)?(?:还|也|都|真的|到底)?", "", _trim(question))
+                q_leaf = leaf(_action(qtext))
+                a_leaf = leaf(matching.action)
+                if q_leaf.core and q_leaf.core == a_leaf.core:
+                    same = q_leaf.negative == a_leaf.negative
+                    options = (
+                        f"按刚才的原话，条件是「{matching.condition}」时「{matching.action}」。你问的「{question}」与这个行动一致。" if same else
+                        f"原话说的是「{matching.condition}」时「{matching.action}」，不是相反的那件事。",
+                        f"能核对的是「{matching.condition}」→「{matching.action}」；不能只凭条件变化成别的行动。" if same else
+                        f"这里保存的是「{matching.condition}」→「{matching.action}」。你问的方向和它相反，不能把原话改写成相反行动。",
+                        f"这与刚才记下的条件一致：{matching.condition} → {matching.action}。" if same else
+                        f"原话的极性是「{matching.action}」，所以不能把它理解成相反行动。",
+                        f"回查原话可知，满足「{matching.condition}」时对应的是「{matching.action}」。" if same else
+                        f"条件相同，但原话的行动是「{matching.action}」，不是相反问法。",
+                    )
+                    return state, Reading(options[v], (matching.turn,), dict(
+                        event="condition", action="same_condition_checked", condition=asked,
+                        matched_condition=matching.condition, action_original=matching.action,
+                        question=question, relation="same_polarity" if same else "opposite_action",
+                        certainty=False, written=False, confidence=0.98), None)
+                options = (
+                    f"原话只规定了「{matching.condition}」时「{matching.action}」，没有说{question}。不能额外补出目的地或行动。",
+                    f"这句话保存的是「{matching.condition}」→「{matching.action}」。对于「{question}」，原话没有给出答案。",
+                    f"条件能对上，但「{question}」是原文未规定的行动。不能把「{matching.action}」改成新安排。",
+                    f"我能确认「{matching.condition}」时「{matching.action}」，却不能回答{question}；那部分原文缺口仍然存在。",
+                )
+                return state, Reading(options[v], (matching.turn,), dict(
+                    event="condition", action="action_unspecified", condition=asked,
+                    matched_condition=matching.condition, action_original=matching.action,
+                    question=question, relation="same_condition_unknown_action",
+                    inferred=None, written=False, confidence=0.98), None)
+            if matching is not None:
+                prior = matching
+                options = (
+                    f"原话只规定了「{prior.condition}」时「{prior.action}」。「{asked}」是相反条件，原话没有说那时怎么办。",
+                    f"不能把刚才的规则反过来用。它说的是「{prior.condition}」→「{prior.action}」，不适用于「{asked}」。",
+                    f"这里缺一条反向规则：如果「{asked}」会怎样，刚才没有说，只能确认「{prior.condition}」对应「{prior.action}」。",
+                    f"「{asked}」和原条件「{prior.condition}」的成立方向相反，不能推断「{question}」的答案。",
+                )
+                return state, Reading(options[v], (prior.turn,), dict(
+                    event="condition", action="opposite_not_specified", condition=asked,
+                    matched_condition=prior.condition, action_original=prior.action,
+                    question=question, relation="opposite_polarity", inferred=None,
+                    written=False, confidence=0.98), None)
+            prior = live[-1]
+            options = (
+                f"原话条件只在「{prior.condition}」时给了「{prior.action}」这个行动。「{asked}」不是同一条件，不能推断「{question}」。",
+                f"刚才没有保存「{asked}」对应的规则；能回查的只有「{prior.condition}」→「{prior.action}」。",
+                f"你问的「{asked}」超出了原条件，不能把原行动无条件搬过去回答「{question}」。",
+                f"需要新的规则：原话只说明「{prior.condition}」时「{prior.action}」，没有说明「{asked}」时如何。",
+            )
+            return state, Reading(options[v], (prior.turn,), dict(
+                event="condition", action="unrelated_condition", condition=asked,
+                matched_condition=prior.condition, question=question,
+                relation="different_core", inferred=None, written=False, confidence=0.98), None)
 
         alternative = _alternative(clean)
         if alternative is None:

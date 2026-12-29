@@ -11,15 +11,25 @@ REPORT = re.compile(
     rf"[，,](?:他|她)自己(?:却|但|并)?(?P<contrast>[^，,。；;！!？?]{{1,14}})"
     r"[。.!！]?谁可能(?P<ask>[^？?。！!]{1,14})[？?]?$"
 )
+ATTITUDE = (
+    r"(?:不(?:喜欢|爱|讨厌|恨|相信|怀疑|知道|了解|在乎|需要|想要|在意|尊重|信任)"
+    r"|喜欢|爱|讨厌|恨|相信|怀疑|知道|了解|在乎|需要|想要|在意|尊重|信任)"
+)
 NESTED = re.compile(
-    rf"^(?P<outer>{NAME})说(?P<believer>{NAME})(?:觉得|认为|以为|相信)(?P<target>[一-鿿A-Za-z]{{1,6}}?)"
-    rf"(?:会|要|能|可能)(?P<claim>[^，,。；;！!？?]{{1,18}})[。.!！]?$"
+    rf"^(?P<outer>{NAME})说(?P<believer>{NAME})(?:觉得|认为|以为|相信)"
+    rf"(?:(?P<target>{NAME}?)(?:会|要|能|可能)(?P<modal>[^，,。；;！!？?]{{1,18}})"
+    rf"|(?P<attitude_target>{NAME}?)(?P<claim>{ATTITUDE}[^，,。；;！!？?]{{0,16}}))"
+    r"[。.!！]?$"
 )
 HOLDER = re.compile(
     r"^(?:到底|究竟)?(?:是)?谁(?:会)?(?:认为|觉得|相信|以为)(?P<claim>[^？?。！!]{1,24})[呀啊呢吗嘛]*[？?。]*$"
 )
 SPEAKER = re.compile(r"^(?:是)?谁说的(?:呀|啊|呢|吗)?[？?。]*$")
 WITNESS = re.compile(r"^(?P<who>[一-鿿A-Za-z]{1,6}?)(?:真的|确实|亲眼|到底|究竟)?(?:看见|看到|见到|亲眼看见|亲眼看到)(?P<event>[^？?。！!呀啊呢吗嘛]{1,24})[呀啊呢吗嘛]*[？?。]*$")
+KNOWLEDGE = re.compile(
+    rf"^(?P<who>{NAME}?)(?:真的|确实|到底|究竟)?(?:知道|了解|清楚|确认|核实|证实)"
+    r"(?P<topic>[^？?。！!呀啊呢吗嘛]{1,24})[呀啊呢吗嘛]*[？?。]*$"
+)
 
 REFERENT = re.compile(
     r"^(?:可能|到底|究竟)?(?:指|指代|是)?(?:谁|哪个人|哪一个)(?:呀|啊|呢|吗|嘛)?[？?。！!]*$"
@@ -69,8 +79,11 @@ def _belief_match(clean):
     if found is None:
         return None
     outer, believer = found["outer"], found["believer"]
-    target, claim = found["target"], found["claim"].strip()
-    if outer == believer or not claim:
+    if found["modal"] is not None:
+        target, claim = found["target"], found["modal"].strip()
+    else:
+        target, claim = found["attitude_target"], found["claim"].strip()
+    if outer == believer or not claim or not target:
         return None
     return outer, believer, target, claim
 
@@ -153,6 +166,23 @@ def step(state, text, turn, variant=0):
                 (state.turn,), dict(event="nested_pronoun", action="resolve_speaker", reporter=state.outer,
                                     holder=state.believer, subject=state.target, observed=None, confidence=0.97), state
             )
+        known = KNOWLEDGE.fullmatch(clean)
+        if known is not None:
+            who, topic = known["who"], known["topic"].strip()
+            about = state.target in topic or "态度" in topic
+            if about and who in (state.outer, state.believer):
+                options = (
+                    f"原话只显示{state.outer}转述{state.believer}“认为”。没有说{state.believer}亲眼观察或核实过{state.target}的真实态度；“认为”不等于“知道”。",
+                    f"不能确认{state.believer}知道{state.target}的态度。这里能回查的只是{state.believer}被转述持有“{state.claim}”这个看法，观察与核实证据仍然缺失。",
+                    f"“{state.believer}认为{state.target}{state.claim}”是一层转述看法。原句没有给出{state.believer}知道、看见或验证过{state.target}态度的记录。",
+                    f"回查原话，只有{state.outer}说{state.believer}怎么想，没有{state.believer}知道真实态度的证据。我需要把看法层和核实层分开。",
+                )
+                return state, Reading(options[int(variant) % len(options)], (state.turn,),
+                    dict(event="nested_pronoun", action="knowledge_unstated", asked_knower=who,
+                         topic=topic, reporter=state.outer, holder=state.believer,
+                         subject=state.target, claim=state.claim, relation=state.claim,
+                         modality="reported_belief", observed=None,
+                         fact_status="believed_not_observed", confidence=0.98), state)
         seen = WITNESS.fullmatch(clean)
         if seen is not None and _related(seen["event"], state.claim):
             who = seen["who"]

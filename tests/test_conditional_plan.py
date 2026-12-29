@@ -66,3 +66,26 @@ def test_surface_variants_do_not_force_a_persona_or_fact():
     assert len(texts) == 4
     assert all("不是" in text or "不" in text for text in texts)
     assert all(word not in " ".join(texts) for word in ("蛋挞", "最喜欢", "性格"))
+
+
+def test_condition_followup_with_destination_question_does_not_invent_plan():
+    state, first = step(None, "如果明天下雨，我们就不去公园。", DAY, 1, 0)
+    assert first.details["action"] == "store"
+    _, asked = step(state, "那如果明天下雨，我们去哪儿？", DAY, 2, 0)
+    assert asked.details["action"] == "action_unspecified"
+    assert asked.details["condition"] == "明天下雨"
+    assert asked.details["question"] == "我们去哪儿"
+    assert asked.details["inferred"] is None and asked.details["written"] is False
+    assert asked.sources == (1,)
+    assert "没有说" in asked.text or "未规定" in asked.text or "缺口" in asked.text
+    assert "不去公园" in asked.text
+
+
+def test_condition_followup_can_check_known_action_or_unrelated_condition():
+    state, _ = step(None, "如果明天下雨，我们就不去公园。", DAY, 1, 0)
+    _, same = step(state, "那如果明天下雨，我们还去公园吗？", DAY, 2, 0)
+    assert same.details["action"] == "same_condition_checked"
+    assert same.details["action_original"] == "不去公园"
+    _, other = step(state, "那如果明天下雪，我们去哪儿？", DAY, 2, 0)
+    assert other.details["action"] == "unrelated_condition"
+    assert other.details["inferred"] is None

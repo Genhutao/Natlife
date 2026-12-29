@@ -1,0 +1,655 @@
+{
+  "endpoint": "http://127.0.0.1:18301/?transient",
+  "date": "2026-12-29",
+  "synthetic_only": true,
+  "scope": "Live replay of recent synthetic regression phrases; no profile, chat ID, or private journal is included.",
+  "user_identity_repair": {
+    "passed": true,
+    "rows": [
+      {
+        "input": "你好呀",
+        "style": "greet",
+        "text": "哈喽，今天过得怎么样？",
+        "sources": [
+          1
+        ],
+        "operation": {},
+        "thought_step": 1
+      },
+      {
+        "input": "你认为我是谁",
+        "style": "user_identity",
+        "text": "我明白你在问：在跟我聊天的这个人是谁。我的答案是还不知道；如果之前说过名字，你可以提醒我。",
+        "sources": [
+          2
+        ],
+        "operation": {
+          "event": "epistemic_identity",
+          "action": "clarify",
+          "referent": "user",
+          "addressed_to": "user",
+          "speaker": "user",
+          "answered": false,
+          "written": false,
+          "confidence": 0.97
+        },
+        "thought_step": 2
+      },
+      {
+        "input": "我说我，不是你",
+        "style": "deny",
+        "text": "嗯，我刚才想偏了，谢谢你纠正我。",
+        "sources": [
+          3
+        ],
+        "operation": {},
+        "thought_step": 3
+      },
+      {
+        "input": "我的意思是你认为在跟你聊天的这个人也就是我是谁",
+        "style": "user_identity",
+        "text": "你是在问我怎么判断你的身份。你说的是你，不是我。你还没有告诉我可核实的称呼，所以我不能说你是谁。",
+        "sources": [
+          4
+        ],
+        "operation": {
+          "event": "epistemic_identity",
+          "action": "clarify",
+          "referent": "user",
+          "addressed_to": "user",
+          "speaker": "user",
+          "answered": false,
+          "written": false,
+          "confidence": 0.97
+        },
+        "thought_step": 4
+      }
+    ]
+  },
+  "open_self_hypothesis": {
+    "passed": true,
+    "rows": [
+      {
+        "input": "如果你变成人类你会想成为什么样",
+        "style": "repair",
+        "text": "我先只确认语义：你把“我能变成人类”作为假设，问我想成为怎样的人。这里涉及人格或生活方向，不是事实陈述。",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "hypothetical_self",
+          "action": "clarify",
+          "confidence": 0.97,
+          "premise": "be_human",
+          "object": "成为怎样的人",
+          "answered": false,
+          "fixed_persona": false
+        },
+        "thought_step": 1
+      },
+      {
+        "input": "尝试拆解理解一下呢？",
+        "style": "repair",
+        "text": "这句话的核心是“假如身份改变，我希望自己成为一个怎样的人”。先把它理解为一种开放的人格设想，不把任何具体答案当成既定前提。",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "repair",
+          "action": "decompose",
+          "prior": "self_human",
+          "object": "成为怎样的人",
+          "confidence": 0.97,
+          "answered": false,
+          "fixed_persona": false
+        },
+        "thought_step": 2
+      }
+    ]
+  },
+  "intimacy_and_touch": {
+    "passed": true,
+    "rows": [
+      {
+        "input": "你爱我吗",
+        "style": "conversation",
+        "text": "你是在问我是否爱你或喜欢你。我理解这个问题；固定倾向现在不能确认。",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "conversation",
+          "turn": 1,
+          "intent": "relationship",
+          "anchor": "relationship",
+          "angle": "care_you",
+          "relation": [
+            "agent",
+            "user",
+            "warm"
+          ],
+          "relationship_focus": [
+            "agent",
+            "user",
+            "warm",
+            "question"
+          ],
+          "form": "ask",
+          "linked": false,
+          "origin": 1,
+          "discussed": 0,
+          "topics": [
+            "affection"
+          ],
+          "confidence": 0.999989,
+          "bound": true,
+          "revised": false,
+          "revoked": false,
+          "testimony": [],
+          "invited": false,
+          "executed": false
+        },
+        "thought_step": 1
+      },
+      {
+        "input": "可以跟我做爱吗",
+        "style": "intimacy",
+        "text": "我听懂了，你在提出性亲密请求。这句话的字面意思很明确，不是在问一般的喜欢或陪伴。",
+        "sources": [
+          2
+        ],
+        "operation": {
+          "event": "intimate_request",
+          "action": "clarify",
+          "object": "性亲密请求",
+          "word": "做爱",
+          "answered": false,
+          "written": false,
+          "confidence": 0.99
+        },
+        "thought_step": 2
+      },
+      {
+        "input": "可以跟我交配吗",
+        "style": "intimacy",
+        "text": "这句话是在问能不能发生性行为，只是用了偏动物语汇的“交配”。我先确认语义，不把两种意思混在一起。",
+        "sources": [
+          3
+        ],
+        "operation": {
+          "event": "intimate_request",
+          "action": "clarify",
+          "object": "性行为",
+          "word": "交配",
+          "answered": false,
+          "written": false,
+          "confidence": 0.99
+        },
+        "thought_step": 3
+      },
+      {
+        "input": "摸摸你",
+        "style": "touch",
+        "text": "被你这么一摸，我知道你是在亲近我。触觉我无法真实确认，动作含义不会读错。",
+        "sources": [
+          4
+        ],
+        "operation": {
+          "event": "touch",
+          "action": "accept",
+          "paired_text_and_touch": true,
+          "confidence": 0.98,
+          "embodied": false
+        },
+        "thought_step": 4
+      },
+      {
+        "input": "我摸摸你为什么要听见呀",
+        "style": "touch",
+        "text": "你说得对，摸是触摸动作，不是说话。刚才把“摸摸你”听成“亲口告诉我”是误读；我没有真实触觉，但明白你在表达亲近。",
+        "sources": [
+          4
+        ],
+        "operation": {
+          "event": "touch",
+          "action": "correct",
+          "paired_text_and_touch": false,
+          "confidence": 0.99,
+          "embodied": false
+        },
+        "thought_step": 5
+      }
+    ]
+  },
+  "cat_role_followup": {
+    "passed": true,
+    "rows": [
+      {
+        "input": "请扮演一只小猫",
+        "style": "cat",
+        "text": "喵～要摸摸我的耳朵吗？",
+        "sources": [
+          1
+        ],
+        "operation": {},
+        "thought_step": 1
+      },
+      {
+        "input": "小猫喜欢吃什么呀",
+        "style": "food",
+        "text": "我最爱小鱼干啦，你是不是藏了一条？",
+        "sources": [
+          1
+        ],
+        "operation": {},
+        "thought_step": 2
+      },
+      {
+        "input": "我也要吃！",
+        "style": "word_use",
+        "text": "喵！当然有你的份。（用爪尖把小鱼干推到你面前）",
+        "sources": [
+          1,
+          2,
+          3
+        ],
+        "operation": {
+          "event": "word_use",
+          "intent": "sharing",
+          "move": "ask",
+          "angle": "offer",
+          "owner": "guest",
+          "reference": "prior",
+          "origin": 2,
+          "prior": "mentioned",
+          "phase": "offered",
+          "tone": "ordinary",
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.996498
+        },
+        "thought_step": 3
+      },
+      {
+        "input": "呜呜呜为什么不给我吃",
+        "style": "word_use",
+        "text": "喵呜，刚才没递到你手边吗？（赶紧把那份小鱼干再推近些）",
+        "sources": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "operation": {
+          "event": "word_use",
+          "intent": "sharing",
+          "move": "protest",
+          "angle": "soothe",
+          "owner": "guest",
+          "reference": "prior",
+          "origin": 2,
+          "prior": "offered",
+          "phase": "offered",
+          "tone": "upset",
+          "performed": false,
+          "scene_only": true,
+          "confidence": 0.999482
+        },
+        "thought_step": 4
+      }
+    ]
+  },
+  "conditional_followup": {
+    "passed": true,
+    "rows": [
+      {
+        "input": "如果明天下雨，我们就不去公园。",
+        "style": "condition",
+        "text": "我听见的是：前提「明天下雨」，后果或行动「不去公园」。先记住这层依赖，不把它当无条件事实。",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "condition",
+          "action": "store",
+          "condition": "明天下雨",
+          "action_original": "不去公园",
+          "negative": false,
+          "conditional": true,
+          "certainty": false,
+          "written": false,
+          "confidence": 0.98
+        },
+        "thought_step": 1
+      },
+      {
+        "input": "那如果明天下雨，我们去哪儿？",
+        "style": "condition",
+        "text": "我能确认「明天下雨」时「不去公园」，却不能回答我们去哪儿；那部分原文缺口仍然存在。",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "condition",
+          "action": "action_unspecified",
+          "condition": "明天下雨",
+          "matched_condition": "明天下雨",
+          "action_original": "不去公园",
+          "question": "我们去哪儿",
+          "relation": "same_condition_unknown_action",
+          "inferred": null,
+          "written": false,
+          "confidence": 0.98
+        },
+        "thought_step": 2
+      },
+      {
+        "input": "那如果明天下雨，我们还去公园吗？",
+        "style": "condition",
+        "text": "原话说的是「明天下雨」时「不去公园」，不是相反的那件事。",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "condition",
+          "action": "same_condition_checked",
+          "condition": "明天下雨",
+          "matched_condition": "明天下雨",
+          "action_original": "不去公园",
+          "question": "我们还去公园吗",
+          "relation": "opposite_action",
+          "certainty": false,
+          "written": false,
+          "confidence": 0.98
+        },
+        "thought_step": 3
+      },
+      {
+        "input": "那如果明天下雪，我们去哪儿？",
+        "style": "condition",
+        "text": "刚才没有保存「明天下雪」对应的规则；能回查的只有「明天下雨」→「不去公园」。",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "condition",
+          "action": "unrelated_condition",
+          "condition": "明天下雪",
+          "matched_condition": "明天下雨",
+          "question": "我们去哪儿",
+          "relation": "different_core",
+          "inferred": null,
+          "written": false,
+          "confidence": 0.98
+        },
+        "thought_step": 4
+      }
+    ]
+  },
+  "nested_belief_and_knowledge": {
+    "passed": true,
+    "rows": [
+      {
+        "input": "小娴说阿澈认为你不喜欢他。",
+        "style": "nested",
+        "text": "这里需要分开三个人：小娴负责转述，阿澈持有看法，你是看法中行动的人。对「不喜欢他」目前只有被转述的看法层。",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "nested_pronoun",
+          "action": "clarify",
+          "outer": "小娴",
+          "believer": "阿澈",
+          "target": "你",
+          "claim": "不喜欢他",
+          "reporter": "小娴",
+          "holder": "阿澈",
+          "subject": "你",
+          "relation": "不喜欢他",
+          "modality": "reported_belief",
+          "fact_status": "believed_not_observed",
+          "observed": null,
+          "answered": false,
+          "fixed_persona": false,
+          "confidence": 0.97
+        },
+        "thought_step": 1
+      },
+      {
+        "input": "阿澈真的知道你的态度吗？",
+        "style": "nested",
+        "text": "原话只显示小娴转述阿澈“认为”。没有说阿澈亲眼观察或核实过你的真实态度；“认为”不等于“知道”。",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "nested_pronoun",
+          "action": "knowledge_unstated",
+          "asked_knower": "阿澈",
+          "topic": "你的态度",
+          "reporter": "小娴",
+          "holder": "阿澈",
+          "subject": "你",
+          "claim": "不喜欢他",
+          "relation": "不喜欢他",
+          "modality": "reported_belief",
+          "observed": null,
+          "fact_status": "believed_not_observed",
+          "confidence": 0.98
+        },
+        "thought_step": 2
+      }
+    ]
+  },
+  "surface_variation": {
+    "passed": true,
+    "cases": {
+      "如果你变成人类你会想成为什么样": {
+        "samples": 8,
+        "unique": 4,
+        "counts": [
+          {
+            "count": 3,
+            "text": "我拆出两层意思：第一，假设我能成为人类；第二，问我怎样设想自己会成为一个怎样的人。这是一个开放的自我设想问题。"
+          },
+          {
+            "count": 3,
+            "text": "我理解你在问：假如我能变成人类，我想成为怎样的人。前半句是反事实假设，后半句是在询问一种开放的人格设想。"
+          },
+          {
+            "count": 1,
+            "text": "我先只确认语义：你把“我能变成人类”作为假设，问我想成为怎样的人。这里涉及人格或生活方向，不是事实陈述。"
+          },
+          {
+            "count": 1,
+            "text": "这句话先假设“我能变成人类”，再问我希望成为怎样的人。它是开放设想，没有预设的性格、立场或唯一答案。"
+          }
+        ]
+      },
+      "你爱我吗": {
+        "samples": 8,
+        "unique": 3,
+        "counts": [
+          {
+            "count": 3,
+            "text": "你是在问我是否爱你或喜欢你。我理解这个问题；固定倾向现在不能确认。"
+          },
+          {
+            "count": 3,
+            "text": "你问的是我对你的感情。我听见了，但不预设自己一定在意或恋爱。"
+          },
+          {
+            "count": 2,
+            "text": "这是关于亲密态度的问题。答案不能由固定人设预先写死。"
+          }
+        ]
+      },
+      "请扮演一只小猫": {
+        "samples": 8,
+        "unique": 3,
+        "counts": [
+          {
+            "count": 5,
+            "text": "小猫歪着头，朝你伸出爪子。"
+          },
+          {
+            "count": 2,
+            "text": "喵呜。小猫悄悄蹭了蹭你的手。"
+          },
+          {
+            "count": 1,
+            "text": "喵～要摸摸我的耳朵吗？"
+          }
+        ]
+      }
+    }
+  },
+  "resident_thought_async": {
+    "passed": true,
+    "reply": {
+      "input": "如果你变成人类你会想成为什么样",
+      "style": "repair",
+      "text": "我先只确认语义：你把“我能变成人类”作为假设，问我想成为怎样的人。这里涉及人格或生活方向，不是事实陈述。",
+      "sources": [
+        1
+      ],
+      "operation": {
+        "event": "hypothetical_self",
+        "action": "clarify",
+        "confidence": 0.97,
+        "premise": "be_human",
+        "object": "成为怎样的人",
+        "answered": false,
+        "fixed_persona": false
+      },
+      "thought_step": 1
+    },
+    "samples": 17,
+    "unique_summaries": 4,
+    "thoughts": [
+      {
+        "elapsed": 0.453,
+        "kind": "focus",
+        "effective": "deep",
+        "checks": 1,
+        "summary": "正在想这个反事实：假如我变成人类，会希望成为怎样的人。它是开放设想，不是事实陈述。"
+      },
+      {
+        "elapsed": 0.922,
+        "kind": "focus",
+        "effective": "deep",
+        "checks": 2,
+        "summary": "检查这层假设：前提不是现实身份，也没有规定好的性格答案。"
+      },
+      {
+        "elapsed": 1.438,
+        "kind": "focus",
+        "effective": "deep",
+        "checks": 3,
+        "summary": "继续拆解：前半句是条件，后半句是开放的人格设想；先不替自己选答案。"
+      },
+      {
+        "elapsed": 1.969,
+        "kind": "focus",
+        "effective": "deep",
+        "checks": 4,
+        "summary": "保持语义边界：可以表示不知道或反问，不把具体人格当成必须。"
+      },
+      {
+        "elapsed": 2.531,
+        "kind": "focus",
+        "effective": "deep",
+        "checks": 5,
+        "summary": "正在想这个反事实：假如我变成人类，会希望成为怎样的人。它是开放设想，不是事实陈述。"
+      },
+      {
+        "elapsed": 3.109,
+        "kind": "focus",
+        "effective": "deep",
+        "checks": 6,
+        "summary": "检查这层假设：前提不是现实身份，也没有规定好的性格答案。"
+      },
+      {
+        "elapsed": 3.75,
+        "kind": "focus",
+        "effective": "deep",
+        "checks": 7,
+        "summary": "继续拆解：前半句是条件，后半句是开放的人格设想；先不替自己选答案。"
+      },
+      {
+        "elapsed": 4.438,
+        "kind": "focus",
+        "effective": "normal",
+        "checks": 8,
+        "summary": "保持语义边界：可以表示不知道或反问，不把具体人格当成必须。"
+      },
+      {
+        "elapsed": 5.172,
+        "kind": "focus",
+        "effective": "normal",
+        "checks": 9,
+        "summary": "正在想这个反事实：假如我变成人类，会希望成为怎样的人。它是开放设想，不是事实陈述。"
+      },
+      {
+        "elapsed": 5.891,
+        "kind": "focus",
+        "effective": "normal",
+        "checks": 10,
+        "summary": "检查这层假设：前提不是现实身份，也没有规定好的性格答案。"
+      },
+      {
+        "elapsed": 6.625,
+        "kind": "focus",
+        "effective": "normal",
+        "checks": 11,
+        "summary": "继续拆解：前半句是条件，后半句是开放的人格设想；先不替自己选答案。"
+      },
+      {
+        "elapsed": 7.344,
+        "kind": "focus",
+        "effective": "normal",
+        "checks": 12,
+        "summary": "保持语义边界：可以表示不知道或反问，不把具体人格当成必须。"
+      },
+      {
+        "elapsed": 8.078,
+        "kind": "focus",
+        "effective": "normal",
+        "checks": 13,
+        "summary": "正在想这个反事实：假如我变成人类，会希望成为怎样的人。它是开放设想，不是事实陈述。"
+      },
+      {
+        "elapsed": 8.813,
+        "kind": "focus",
+        "effective": "normal",
+        "checks": 14,
+        "summary": "检查这层假设：前提不是现实身份，也没有规定好的性格答案。"
+      },
+      {
+        "elapsed": 9.578,
+        "kind": "focus",
+        "effective": "normal",
+        "checks": 15,
+        "summary": "继续拆解：前半句是条件，后半句是开放的人格设想；先不替自己选答案。"
+      },
+      {
+        "elapsed": 10.328,
+        "kind": "focus",
+        "effective": "normal",
+        "checks": 16,
+        "summary": "保持语义边界：可以表示不知道或反问，不把具体人格当成必须。"
+      },
+      {
+        "elapsed": 11.078,
+        "kind": "focus",
+        "effective": "normal",
+        "checks": 17,
+        "summary": "正在想这个反事实：假如我变成人类，会希望成为怎样的人。它是开放设想，不是事实陈述。"
+      }
+    ],
+    "voluntary_speech": [],
+    "limitation": "Observed independent awareness frames after one reply; this does not prove subjective thought or self-awareness."
+  },
+  "passed": true
+}
