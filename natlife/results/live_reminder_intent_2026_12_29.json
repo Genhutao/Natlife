@@ -1,0 +1,246 @@
+{
+  "endpoint": "http://127.0.0.1:18301/?transient",
+  "server_pid": 29408,
+  "date": "2026-12-29",
+  "synthetic_only": true,
+  "scope": "Synthetic session-local reminder intent. It is explicitly not a durable alarm and reports delivery=false.",
+  "passed": true,
+  "cases": {
+    "time_followup": [
+      {
+        "input": "明天早上八点提醒我吃药。",
+        "style": "reminder",
+        "signal": "other",
+        "text": "我理解你是想让我在明天早上08:00提醒你吃药。我已保存这条会话内意图，但网页还没有系统级闹钟，连接关闭后不会触发，所以不能说已经设置成功。",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "reminder",
+          "action": "store_intent",
+          "written": false,
+          "fixed_persona": false,
+          "confidence": 0.98,
+          "reminder_time": "明天早上08:00",
+          "reminder_action": "吃药",
+          "delivery": false,
+          "intent_saved": true,
+          "target_day": 739980
+        }
+      },
+      {
+        "input": "那明天八点要做什么？",
+        "style": "reminder",
+        "signal": "other",
+        "text": "按你第 1 轮的原话，明天早上08:00要做的是：提醒你吃药。这是会话内提醒意图，系统级提醒仍未设置。",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "reminder",
+          "action": "recall_time",
+          "written": false,
+          "fixed_persona": false,
+          "confidence": 0.98,
+          "reminder_time": "明天早上08:00",
+          "reminder_action": "吃药",
+          "delivery": "unavailable_session_only",
+          "answered": true,
+          "source": 1
+        }
+      }
+    ],
+    "action_followup": [
+      {
+        "input": "明天早上八点提醒我吃药。",
+        "style": "reminder",
+        "signal": "other",
+        "text": "我理解你是想让我在明天早上08:00提醒你吃药。我已保存这条会话内意图，但网页还没有系统级闹钟，连接关闭后不会触发，所以不能说已经设置成功。",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "reminder",
+          "action": "store_intent",
+          "written": false,
+          "fixed_persona": false,
+          "confidence": 0.98,
+          "reminder_time": "明天早上08:00",
+          "reminder_action": "吃药",
+          "delivery": false,
+          "intent_saved": true,
+          "target_day": 739980
+        }
+      },
+      {
+        "input": "我刚才让你提醒什么来着？",
+        "style": "reminder",
+        "signal": "other",
+        "text": "回查第 1 轮，你让我在明天早上08:00提醒你吃药。这仍只是会话内意图，系统提醒未设置。",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "reminder",
+          "action": "recall_action",
+          "written": false,
+          "fixed_persona": false,
+          "confidence": 0.98,
+          "reminder_time": "明天早上08:00",
+          "reminder_action": "吃药",
+          "delivery": "unavailable_session_only",
+          "answered": true,
+          "source": 1
+        }
+      }
+    ],
+    "wrong_time": [
+      {
+        "input": "明天早上八点提醒我吃药。",
+        "style": "reminder",
+        "signal": "other",
+        "text": "这条请求是明天提醒你吃药。时间、动作和来源第 1 轮已经记下；当前只有会话内意图，没有可持久触发的定时器。",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "reminder",
+          "action": "store_intent",
+          "written": false,
+          "fixed_persona": false,
+          "confidence": 0.98,
+          "reminder_time": "明天早上08:00",
+          "reminder_action": "吃药",
+          "delivery": false,
+          "intent_saved": true,
+          "target_day": 739980
+        }
+      },
+      {
+        "input": "那后天八点要做什么？",
+        "style": "reminder",
+        "signal": "other",
+        "text": "我只记下了明天早上08:00提醒吃药，你问的时间与它不一致，不能套过去。",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "reminder",
+          "action": "time_mismatch",
+          "written": false,
+          "fixed_persona": false,
+          "confidence": 0.98,
+          "reminder_time": "明天早上08:00",
+          "reminder_action": "吃药",
+          "delivery": "unavailable_session_only",
+          "answered": false,
+          "source": 1
+        }
+      }
+    ],
+    "cancel_and_recall": [
+      {
+        "input": "明天早上八点提醒我吃药。",
+        "style": "reminder",
+        "signal": "other",
+        "text": "我理解你是想让我在明天早上08:00提醒你吃药。我已保存这条会话内意图，但网页还没有系统级闹钟，连接关闭后不会触发，所以不能说已经设置成功。",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "reminder",
+          "action": "store_intent",
+          "written": false,
+          "fixed_persona": false,
+          "confidence": 0.98,
+          "reminder_time": "明天早上08:00",
+          "reminder_action": "吃药",
+          "delivery": false,
+          "intent_saved": true,
+          "target_day": 739980
+        }
+      },
+      {
+        "input": "取消那个提醒吧。",
+        "style": "reminder",
+        "signal": "other",
+        "text": "好，取消明天提醒你吃药这条会话内意图。它没有进入系统级闹钟。",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "reminder",
+          "action": "cancel",
+          "written": false,
+          "fixed_persona": false,
+          "confidence": 0.98,
+          "reminder_time": "明天早上08:00",
+          "reminder_action": "吃药",
+          "delivery": "cancelled",
+          "previous_source": 1,
+          "cancelled_turn": 2
+        }
+      },
+      {
+        "input": "那明天八点要做什么？",
+        "style": "reminder",
+        "signal": "other",
+        "text": "那条明天提醒你吃药的会话内意图已在第 2 轮取消，现在没有待执行事项。",
+        "sources": [
+          1,
+          2
+        ],
+        "operation": {
+          "event": "reminder",
+          "action": "recall_cancelled",
+          "written": false,
+          "fixed_persona": false,
+          "confidence": 0.98,
+          "reminder_time": "明天早上08:00",
+          "reminder_action": "吃药",
+          "delivery": "cancelled",
+          "answered": true,
+          "source": 1,
+          "cancelled_turn": 2
+        }
+      }
+    ],
+    "absent_cancel": [
+      {
+        "input": "取消那个提醒吧。",
+        "style": "reminder",
+        "signal": "other",
+        "text": "现在没有可取消的会话内提醒。",
+        "sources": [
+          1
+        ],
+        "operation": {
+          "event": "reminder",
+          "action": "absent",
+          "written": false,
+          "fixed_persona": false,
+          "confidence": 0.98
+        }
+      }
+    ]
+  },
+  "surface_variation": {
+    "samples": 8,
+    "unique": 3,
+    "counts": [
+      {
+        "count": 5,
+        "text": "我听见了，你要我在明天提醒你吃药。我能保留这条短期计划，但本地系统提醒尚未接入，目前不能假装已经送达闹钟。"
+      },
+      {
+        "count": 2,
+        "text": "我理解你是想让我在明天早上08:00提醒你吃药。我已保存这条会话内意图，但网页还没有系统级闹钟，连接关闭后不会触发，所以不能说已经设置成功。"
+      },
+      {
+        "count": 1,
+        "text": "这条请求是明天提醒你吃药。时间、动作和来源第 1 轮已经记下；当前只有会话内意图，没有可持久触发的定时器。"
+      }
+    ]
+  },
+  "known_gap": "No durable system alarm or timed delivery loop is connected. Closing the page loses the intent."
+}

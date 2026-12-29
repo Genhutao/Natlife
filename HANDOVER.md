@@ -1,5 +1,7 @@
 # Galaxy v0.1 交接记录
 
+> **2026-12-29 会话内提醒意图与取消来源** · 新增 `reminder_dialogue.py`，修复“明天早上八点提醒我吃药”被误读成焦虑。后续“那明天八点要做什么”和“我刚才让你提醒什么来着”均回查吃药、时间和来源 `[1]`；错日期返回 `time_mismatch`；取消后再次询问返回已在第 2 轮取消，来源 `[1,2]`。状态明确标为 `intent_saved=true, delivery=false/unavailable_session_only`，没有伪装系统闹钟。当前 18301 PID 29408。公开报告见 [live_reminder_intent_2026_12_29.json](natlife/results/live_reminder_intent_2026_12_29.json)，说明见 [N1_REMINDER_INTENT.md](N1_REMINDER_INTENT.md)。相关回归 74 passed。持久闹钟、定时投递与关闭页面后的恢复尚未实现。
+
 > **2026-12-29 会话环境状态与天气未知边界** · 新增 `environment_query_dialogue.py`。用户亲口报告“今天下雨了／今天天气真好”会保存同日会话状态、来源轮与原文，标为 `reported=true, observed=false, user_reported_unverified`。后续“今天天气怎么样”按报告回答并保留来源 `[1]`；问温度或明天天气时明确缺失，不补造。无记录天气问句 8 个新会话出现 4 种未知表达；翻译、转述和跨日不进入该状态。当前 18301 PID 4060。公开报告见 [live_environment_state_2026_12_29.json](natlife/results/live_environment_state_2026_12_29.json)，说明见 [N1_ENVIRONMENT_STATE.md](N1_ENVIRONMENT_STATE.md)。相关回归 76 passed。实时天气 API、户外传感器和第三方转述天气图仍未接入。
 
 > **2026-12-29 直接致谢与元语言分流** · 新增 `gratitude_dialogue.py`，修复“你好 → 谢谢你的陪伴”被调整头误答成“抱歉让你等”。8 个新会话 8/8 进入 `gratitude/acknowledge/addressed_to=agent`，出现 4 种中性回复，`written=false`、`fixed_persona=false`。元语言“谢谢是什么意思”、翻译、转述与复述请求不进入致谢头；有前文的复述正确进入 `verbatim`。当前 18301 PID 26908。公开报告见 [live_gratitude_2026_12_29.json](natlife/results/live_gratitude_2026_12_29.json)，说明见 [N1_GRATITUDE.md](N1_GRATITUDE.md)。相关回归 115 passed。
