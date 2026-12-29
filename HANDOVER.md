@@ -1,6 +1,8 @@
 # Galaxy v0.1 交接记录
 
-> **2026-12-29 自述情绪优先与共情追问** · 修复日记记录压过情感模型、以及此前 18301 从未载入 `n1_affect_follow_c` 的真实缺口。“我今天被老板骂了，有点难过”在 12 个新会话中 12/12 进入 `affective/sad/empathize`，同时保留日记 `occasions.recent=1`。下一轮“能安慰安慰我吗” 12/12 进入 `word_use/affect_follow`，陈述型共情回复后的请求也不再落成“谢谢”。共情头现位于通用 `turn_link` 前，并可在没有 turn-link 时独立载入。当前 18301 PID 35552。公开报告见 [live_affect_empathy_2026_12_29.json](natlife/results/live_affect_empathy_2026_12_29.json)，说明见 [N1_AFFECTIVE_ROUTING.md](N1_AFFECTIVE_ROUTING.md)。相关回归 105 passed。第三方情绪后的“你哭了吗”、完整配置下的“谢谢你的陪伴／请复述刚才说的话”和省略时间的自述变体仍是已知缺口。
+> **2026-12-29 直接致谢与元语言分流** · 新增 `gratitude_dialogue.py`，修复“你好 → 谢谢你的陪伴”被调整头误答成“抱歉让你等”。8 个新会话 8/8 进入 `gratitude/acknowledge/addressed_to=agent`，出现 4 种中性回复，`written=false`、`fixed_persona=false`。元语言“谢谢是什么意思”、翻译、转述与复述请求不进入致谢头；有前文的复述正确进入 `verbatim`。当前 18301 PID 26908。公开报告见 [live_gratitude_2026_12_29.json](natlife/results/live_gratitude_2026_12_29.json)，说明见 [N1_GRATITUDE.md](N1_GRATITUDE.md)。相关回归 115 passed。
+
+> **2026-12-29 自述情绪优先与共情追问** · 修复日记记录压过情感模型、以及此前 18301 从未载入 `n1_affect_follow_c` 的真实缺口。“我今天被老板骂了，有点难过”在 12 个新会话中 12/12 进入 `affective/sad/empathize`，同时保留日记 `occasions.recent=1`。下一轮“能安慰安慰我吗” 12/12 进入 `word_use/affect_follow`，陈述型共情回复后的请求也不再落成“谢谢”。共情头现位于通用 `turn_link` 前，并可在没有 turn-link 时独立载入。当前 18301 PID 35552。公开报告见 [live_affect_empathy_2026_12_29.json](natlife/results/live_affect_empathy_2026_12_29.json)，说明见 [N1_AFFECTIVE_ROUTING.md](N1_AFFECTIVE_ROUTING.md)。相关回归 105 passed。第三方情绪后的“你哭了吗”和省略时间的自述变体仍是已知缺口；“谢谢你的陪伴”已由后续致谢路由修复。
 
 > **2026-12-29 直接引语主体与否定传播** · 多领域真实巡检修复 `小明说“我明天不来” → 小明明天来吗` 的残缺回答。新增 `quoted_statement.py`，分别保存转述者、引语主体、时间、动作、否定极性，固定 `fact_status=quoted_not_observed`、`observed=null`，后续同动作问句按引语极性回答，换动作明确返回不匹配。第三人称转述、否定问法、到期失效和代词不明均不猜。当前 18301 PID 33968，真实报告见 [live_quoted_statement_2026_12_29.json](natlife/results/live_quoted_statement_2026_12_29.json)，说明见 [N1_QUOTED_STATEMENT.md](N1_QUOTED_STATEMENT.md)。相关回归 89 passed。同一巡检仍暴露天气、提醒、起名、游戏邀约和难过共情的通用语义缺口，目标继续保持 active。
 

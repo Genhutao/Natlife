@@ -601,7 +601,12 @@ class InitiatedConversation(Conversation):
         ):
             from .dialogue_repair import propose as repair_turn
 
-            repair_result = repair_turn(self.repair_state, text, self.turn + 1, phrasing)
+            from .gratitude_dialogue import propose as gratitude_turn
+
+            gratitude_result = gratitude_turn(text, self.turn + 1, phrasing)
+            if gratitude_result is not None:
+                reading, style = gratitude_result, "gratitude"
+            repair_result = repair_turn(self.repair_state, text, self.turn + 1, phrasing) if reading is None else None
             if repair_result is not None:
                 reading, style = repair_result, "repair"
             if reading is None:
