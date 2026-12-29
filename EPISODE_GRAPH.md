@@ -28,3 +28,8 @@ python -B -m natlife.dialogue_chain --foreground-slots 1
 ~~~
 
 首条仅在没有该标签权重时运行。复核已有权重从第二条开始。实验网页在启用主动调度的启动参数上添加 `--episode-graph`。联动食物指代需要原有分享能力和 `--referent-share n1_referent_share`。评测报告包含权重、代码和训练材料的摘要，复核时如有差异会报错。
+
+
+## 2026-12-29 translation scope
+
+翻译请求现在由 `translation_dialogue.py` 先行确认为 `translation`，引号内文本不会进入位置或经历记忆。此前“把‘钥匙在客厅’翻译成英语”会把钥匙错误写成在英语，现已修复。默认 `--episode-graph` 已在 18301 与所有现有参数共同启用，借书转交可答“小娴”，角色内交付可答“晓南”；条件追问和嵌套信念仍失败。公开报告见 [live_episode_graph_translation_scope_2026_12_29.json](natlife/results/live_episode_graph_translation_scope_2026_12_29.json)。

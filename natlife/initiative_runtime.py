@@ -617,6 +617,12 @@ class InitiatedConversation(Conversation):
                         identity_result = user_identity_turn(text, self.turn + 1, phrasing)
                         if identity_result is not None:
                             reading, style = identity_result, "user_identity"
+                    if reading is None:
+                        from .translation_dialogue import propose as translation_turn
+
+                        translation_result = translation_turn(text, self.turn + 1, phrasing)
+                        if translation_result is not None:
+                            reading, style = translation_result, "translation"
             if reading is None and getattr(self.system, "occasions", None) is not None:
                 from . import salient_memory
                 from .occasion_dialogue import habit_request

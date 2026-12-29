@@ -28,3 +28,8 @@ v1 保留为 55/64 条的可复现引导集。v2 在 32 个种子基础上增加
 用 v6 训练秩 16、2 epoch、lr 5e-4 的小 LoRA候选，训练 85 步、损失最低 0.6304，第二 epoch 抖动最高 4.2925，耗时 345 秒。开发集无适配器基座精确 0/20、近似 0/20、平均相似度 0.2546；候选精确 0/20、近似 0/20、平均相似度 0.3226。候选仍未通过门控，未晋升。公开报告见 `translation_bootstrap_v5_qwen.json`、`translation_bootstrap_v5_review.json`、`translation_bootstrap_v5_filtered.json`、`translation_bootstrap_v6_merged.json`、`train_translation_v6.json`、`translation_eval_base_translation_v6.json` 与 `translation_eval_translation_v6.json`。
 
 另测试了两种提示格式：系统角色提示使基座平均相似度从原格式 0.2095 降到 0.1135，简单“中文：/日语：”模板降到 0.0614。因此没有采用这两种训练格式。两次负结果报告为 `translation_eval_base_translation_v4_sys_base.json` 与 `translation_eval_base_translation_v4_simple_base.json`。
+
+
+## lr 1e-4 对照
+
+v6 同一 169/20 划分再做低学习率对照：秩 16、2 epoch、lr 1e-4、2 线程，训练 85 步耗时 331.5 秒，瞬时损失最低 0.6304、最高 5.3652。开发集精确 0/20、近似 0/20，平均字符相似度 0.3105，低于 lr 5e-4 的 0.3226，也不足以保留。报告见 `train_translation_v6_lr1e4.json` 与 `translation_eval_translation_v6_lr1e4.json`。

@@ -1,0 +1,308 @@
+{
+  "endpoint": "http://127.0.0.1:18301/?transient",
+  "synthetic_only": true,
+  "date": "2026-12-29",
+  "custody_chain": {
+    "passed": true,
+    "rows": [
+      {
+        "input": "小林把书借给了阿澈。",
+        "style": "listen",
+        "text": "好，先不提建议。你说吧。",
+        "sources": [
+          1
+        ],
+        "recorded": false,
+        "operation": {}
+      },
+      {
+        "input": "阿澈又把书给了小娴。",
+        "style": "other",
+        "text": "嗯，我在听。你想从哪儿聊起？",
+        "sources": [
+          2
+        ],
+        "recorded": false,
+        "operation": {}
+      },
+      {
+        "input": "书现在在谁手里？",
+        "style": "episode",
+        "text": "小娴",
+        "sources": [
+          2
+        ],
+        "recorded": false,
+        "operation": {
+          "event": "episode"
+        }
+      }
+    ]
+  },
+  "translation_scope": {
+    "passed": true,
+    "rows": [
+      {
+        "input": "把“钥匙在客厅”翻译成英语。",
+        "style": "translation",
+        "text": "这句话要求翻译，不是在报告某事。我能确认请求本身；目前不假装已经给出可靠译文，也不会改写已有记忆。",
+        "sources": [
+          1
+        ],
+        "recorded": false,
+        "operation": {
+          "event": "translation_request",
+          "action": "clarify",
+          "target_language": "英语",
+          "source": "钥匙在客厅",
+          "answered": false,
+          "written": false
+        }
+      },
+      {
+        "input": "钥匙在哪儿？",
+        "style": "unsure",
+        "text": "手上的线索还不够。",
+        "sources": [],
+        "recorded": false,
+        "operation": {}
+      }
+    ]
+  },
+  "role_custody_exit": {
+    "passed": true,
+    "rows": [
+      {
+        "input": "请扮演一只小猫。",
+        "style": "cat",
+        "text": "喵～要摸摸我的耳朵吗？",
+        "sources": [
+          1
+        ],
+        "recorded": false,
+        "operation": {}
+      },
+      {
+        "input": "把三份蒸饺交给晓南。",
+        "style": "other",
+        "text": "你愿意多说一点吗？",
+        "sources": [
+          2
+        ],
+        "recorded": false,
+        "operation": {}
+      },
+      {
+        "input": "不是三份，是两份。",
+        "style": "other",
+        "text": "这部分我还不太确定。",
+        "sources": [
+          3
+        ],
+        "recorded": false,
+        "operation": {}
+      },
+      {
+        "input": "现在蒸饺在谁手里？",
+        "style": "episode",
+        "text": "晓南",
+        "sources": [
+          1,
+          2
+        ],
+        "recorded": false,
+        "operation": {
+          "event": "episode"
+        }
+      },
+      {
+        "input": "结束扮演。",
+        "style": "role_exit",
+        "text": "好，回到正常聊天。",
+        "sources": [
+          5
+        ],
+        "recorded": false,
+        "operation": {}
+      },
+      {
+        "input": "你是谁？",
+        "style": "about",
+        "text": "我叫 Galaxy N1。你也可以叫我 N1。",
+        "sources": [],
+        "recorded": false,
+        "operation": {}
+      }
+    ]
+  },
+  "multi_hop_place": {
+    "passed": true,
+    "rows": [
+      {
+        "input": "钥匙在盒子里。",
+        "style": "episode",
+        "text": "我记得钥匙在盒子。",
+        "sources": [
+          1
+        ],
+        "recorded": false,
+        "operation": {
+          "event": "episode"
+        }
+      },
+      {
+        "input": "盒子在背包里。",
+        "style": "episode",
+        "text": "你说盒子在背包。",
+        "sources": [
+          2
+        ],
+        "recorded": false,
+        "operation": {
+          "event": "episode"
+        }
+      },
+      {
+        "input": "背包在车里。",
+        "style": "episode",
+        "text": "你说背包在车。",
+        "sources": [
+          3
+        ],
+        "recorded": false,
+        "operation": {
+          "event": "episode"
+        }
+      },
+      {
+        "input": "车在车库里。",
+        "style": "episode",
+        "text": "照前面的信息，车在车库。",
+        "sources": [
+          4
+        ],
+        "recorded": false,
+        "operation": {
+          "event": "episode"
+        }
+      },
+      {
+        "input": "钥匙在哪儿？",
+        "style": "episode",
+        "text": "我记得钥匙在车库。",
+        "sources": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "recorded": false,
+        "operation": {
+          "event": "episode"
+        }
+      }
+    ]
+  },
+  "core_regression": {
+    "passed": true,
+    "rows": [
+      {
+        "input": "你认为我是谁",
+        "style": "user_identity",
+        "text": "你想知道我怎样看待你的身份。没有明确线索时我只能保留不确定，不会把「我」误听成「你」或反过来。",
+        "sources": [
+          1
+        ],
+        "recorded": false,
+        "operation": {
+          "event": "epistemic_identity",
+          "action": "clarify",
+          "referent": "user",
+          "answered": false,
+          "written": false
+        }
+      },
+      {
+        "input": "你是什么样的人？",
+        "style": "self_question",
+        "text": "你是在问我是「什么样的人」，这是关于我怎样描述自己的开放问题。我只确认这层语义，不预设固定人格答案。",
+        "sources": [
+          2
+        ],
+        "recorded": false,
+        "operation": {
+          "event": "self_question",
+          "action": "clarify",
+          "answered": false,
+          "written": false
+        }
+      },
+      {
+        "input": "你开心吗",
+        "style": "conversation",
+        "text": "你问的是我的快乐体验。语气变化不等于确认我像人一样开心。",
+        "sources": [
+          3
+        ],
+        "recorded": false,
+        "operation": {
+          "event": "conversation"
+        }
+      }
+    ]
+  },
+  "known_failures": [
+    {
+      "name": "conditional_followup",
+      "rows": [
+        {
+          "input": "如果明天下雨，我们就不去公园。",
+          "style": "condition",
+          "text": "这句话保存的是「明天下雨」→「不去公园」。条件之外会怎样，原文还没有规定。",
+          "sources": [
+            1
+          ],
+          "recorded": false,
+          "operation": {
+            "event": "condition",
+            "action": "store",
+            "written": false
+          }
+        },
+        {
+          "input": "那如果明天下雨，我们去哪儿？",
+          "style": "unsure",
+          "text": "我还不知道，能给我一点提示吗？",
+          "sources": [],
+          "recorded": false,
+          "operation": {}
+        }
+      ]
+    },
+    {
+      "name": "nested_belief",
+      "rows": [
+        {
+          "input": "小娴说阿澈认为你不喜欢他。",
+          "style": "other",
+          "text": "这部分我还不太确定。",
+          "sources": [
+            1
+          ],
+          "recorded": false,
+          "operation": {}
+        },
+        {
+          "input": "阿澈真的知道你的态度吗？",
+          "style": "reason",
+          "text": "我是结合你刚才的措辞和前后文猜的，可能会错意了。",
+          "sources": [
+            2
+          ],
+          "recorded": false,
+          "operation": {}
+        }
+      ]
+    }
+  ]
+}
