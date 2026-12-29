@@ -605,6 +605,12 @@ class InitiatedConversation(Conversation):
                         )
                         if link_result is not None:
                             reading, style = link_result, "utterance_link"
+                    if reading is None:
+                        from .clarify_input_dialogue import propose as clarify_turn
+
+                        clarify_result = clarify_turn(text, self.turn + 1, phrasing)
+                        if clarify_result is not None:
+                            reading, style = clarify_result, "clarify_input"
             if reading is None and getattr(self.system, "occasions", None) is not None:
                 from . import salient_memory
                 from .occasion_dialogue import habit_request
