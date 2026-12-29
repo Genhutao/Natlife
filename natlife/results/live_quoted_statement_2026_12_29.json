@@ -1,0 +1,179 @@
+{
+  "endpoint": "http://127.0.0.1:18301/?transient",
+  "server_pid": 33968,
+  "date": "2026-12-29",
+  "synthetic_only": true,
+  "scope": "Synthetic direct-quote provenance and negation probes. The quote remains reported speech with observed=null.",
+  "passed": true,
+  "cases": {
+    "exact": [
+      {
+        "input": "小明说“我明天不来”。",
+        "style": "quote",
+        "signal": "other",
+        "sources": [
+          1
+        ],
+        "text": "外层是小明转述，引号内是一句直接话。引号里的“我”指小明，原话含否定；我只保留引语层，不把它写成事实。",
+        "operation": {
+          "event": "quoted_statement",
+          "action": "store_quote",
+          "reporter": "小明",
+          "subject": "小明",
+          "quoted_time": "明天",
+          "predicate": "来",
+          "negated": true,
+          "quote": "我明天不来",
+          "relation": "我明天不来",
+          "modality": "reported_quote",
+          "fact_status": "quoted_not_observed",
+          "observed": null,
+          "answered": false,
+          "written": false,
+          "fixed_persona": false,
+          "confidence": 0.98
+        }
+      },
+      {
+        "input": "小明明天来吗？",
+        "style": "quote",
+        "signal": "other",
+        "sources": [
+          1
+        ],
+        "text": "按小明自己的原话，引语对“明天来”给出的是否定。所以这里按原话回答，但这仍是转述，不是已核实事实。",
+        "operation": {
+          "event": "quoted_statement",
+          "action": "answer_from_quote",
+          "reporter": "小明",
+          "subject": "小明",
+          "quoted_time": "明天",
+          "predicate": "来",
+          "asked_negative": false,
+          "quoted_negative": true,
+          "polarity_match": false,
+          "quote": "我明天不来",
+          "relation": "我明天不来",
+          "modality": "reported_quote",
+          "fact_status": "quoted_not_observed",
+          "observed": null,
+          "answered": true,
+          "written": false,
+          "confidence": 0.98
+        }
+      }
+    ],
+    "third_person": [
+      {
+        "input": "小红说“小明明天不来”。",
+        "style": "quote",
+        "signal": "other",
+        "sources": [
+          1
+        ],
+        "text": "外层是小红转述，引号内是一句直接话。引语中明确提到的主体是小明，原话含否定；我只保留引语层，不把它写成事实。",
+        "operation": {
+          "event": "quoted_statement",
+          "action": "store_quote",
+          "reporter": "小红",
+          "subject": "小明",
+          "quoted_time": "明天",
+          "predicate": "来",
+          "negated": true,
+          "quote": "小明明天不来",
+          "relation": "小明明天不来",
+          "modality": "reported_quote",
+          "fact_status": "quoted_not_observed",
+          "observed": null,
+          "answered": false,
+          "written": false,
+          "fixed_persona": false,
+          "confidence": 0.98
+        }
+      },
+      {
+        "input": "小明明天不来吗？",
+        "style": "quote",
+        "signal": "other",
+        "sources": [
+          1
+        ],
+        "text": "按小明自己的原话，引语对“明天来”给出的是与你的否定问法一致。所以这里按原话回答，但这仍是转述，不是已核实事实。",
+        "operation": {
+          "event": "quoted_statement",
+          "action": "answer_from_quote",
+          "reporter": "小红",
+          "subject": "小明",
+          "quoted_time": "明天",
+          "predicate": "来",
+          "asked_negative": true,
+          "quoted_negative": true,
+          "polarity_match": true,
+          "quote": "小明明天不来",
+          "relation": "小明明天不来",
+          "modality": "reported_quote",
+          "fact_status": "quoted_not_observed",
+          "observed": null,
+          "answered": true,
+          "written": false,
+          "confidence": 0.98
+        }
+      },
+      {
+        "input": "小明明天去吗？",
+        "style": "quote",
+        "signal": "other",
+        "sources": [
+          1
+        ],
+        "text": "原话里的动作是“来”，和你问的“去”不同。这个区别需要保留。",
+        "operation": {
+          "event": "quoted_statement",
+          "action": "quote_action_mismatch",
+          "reporter": "小红",
+          "subject": "小明",
+          "quote": "小明明天不来",
+          "asked_action": "去",
+          "modality": "reported_quote",
+          "fact_status": "quoted_not_observed",
+          "observed": null,
+          "confidence": 0.97
+        }
+      }
+    ],
+    "unresolved_pronoun": [
+      {
+        "input": "小明说“他明天不来”。",
+        "style": "other",
+        "signal": "other",
+        "sources": [
+          1
+        ],
+        "text": "这部分我还不太确定。",
+        "operation": {}
+      }
+    ]
+  },
+  "surface_variation": {
+    "samples": 8,
+    "unique": 4,
+    "counts": [
+      {
+        "count": 3,
+        "text": "这要回到被引用的那句话。小明原话为「我明天不来」，其中动作“来”的极性是否定。没有新的观察证据，不能升级成现实结论。"
+      },
+      {
+        "count": 2,
+        "text": "按小明自己的原话，引语对“明天来”给出的是否定。所以这里按原话回答，但这仍是转述，不是已核实事实。"
+      },
+      {
+        "count": 2,
+        "text": "引语层能回答的是小明当时怎么表述。原话「我明天不来」对你问的“明天来”呈现为否定，但真假仍未被核实。"
+      },
+      {
+        "count": 1,
+        "text": "回查第 1 轮的引语，小明说的是「我明天不来」。对你问的“明天来”，引语给出的极性是否定；这仍是转述，不能当作已核实事实。"
+      }
+    ]
+  }
+}
