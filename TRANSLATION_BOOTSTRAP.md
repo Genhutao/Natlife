@@ -14,3 +14,8 @@ v1 保留为 55/64 条的可复现引导集。v2 在 32 个种子基础上增加
 随后对 152 条候选使用本机 Gemma3-4B 独立重译并回译。仅当 Gemma 的目标语言脚本正确、回译保义且主语没有交换时才采用；否则保留已验证 Qwen 候选。共选出 Gemma 116 条、Qwen 回退 36 条，报告见 [translation_bootstrap_v3.json](natlife/results/translation_bootstrap_v3.json)。
 
 抽检发现 Gemma 也会把“请扮演一位耐心的老师”当作指令直接执行，Qwen 会把“热水”译成“热咖啡”，Gemma 还出现过以「まだ」结尾的不完整句。最终过滤器丢弃全部 Qwen 回退行，并检查常用实体词保义与日文句尾完整性，保留 **112 条**（英语 66、日语 46），拒绝 36 条回退、3 条实体不一致与 1 条不完整句。最终公开报告见 [translation_bootstrap_v4.json](natlife/results/translation_bootstrap_v4.json)。私有材料仍只在本机忽略目录，仍未训练进 Adhara。
+
+
+## 小规模 LoRA 候选结果
+
+新增 `translation_fit.py` 与 `translation_eval.py`，只用 v4 的 101 条训练分片训练 Adhara LoRA，11 条开发分片完全不进入训练。先是秩 8、1 epoch、2 线程，训练损失从 1.9082 降到 1.1598，开发集精确 0/11、近似 0/11，平均字符相似度从基座 0.2095 提到 0.2886。再做秩 16、3 epoch、lr 5e-4 的受控迭代，可训练参数 9,529,600，训练 76 步、损失最低 0.114，开发相似度提高到 0.3897，但仍为精确 0/11、近似 0/11。检查输出发现模型会把训练集中的其他日文句子套到新输入，例如把“今天路上有点堵”生成为与阻塞无关的“今日はとても面白い”。这证明仅 112 条引导样本不足以建立可靠多语言条件生成，候选未晋升、未替换任何聊天权重。训练与评测汇总见 `train_translation_v4.json`、`train_translation_v4_e3_r16.json`、`translation_eval_base_translation_v4.json`、`translation_eval_translation_v4.json`、`translation_eval_translation_v4_e3_r16.json`。
