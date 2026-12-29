@@ -1,0 +1,110 @@
+{
+  "endpoint": "http://127.0.0.1:18301/?transient",
+  "synthetic_only": true,
+  "date": "2026-12-29",
+  "logged_failure_replay": {
+    "passed": true,
+    "rows": [
+      {
+        "input": "你好呀",
+        "style": "greet",
+        "text": "哈喽，今天过得怎么样？",
+        "sources": [
+          1
+        ],
+        "recorded": false,
+        "operation": {}
+      },
+      {
+        "input": "你认为我是谁",
+        "style": "user_identity",
+        "text": "我明白你在问：在跟我聊天的这个人是谁。我的答案是还不知道；如果之前说过名字，你可以提醒我。",
+        "sources": [
+          2
+        ],
+        "recorded": false,
+        "operation": {
+          "event": "epistemic_identity",
+          "action": "clarify",
+          "referent": "user",
+          "addressed_to": "user",
+          "speaker": "user",
+          "answered": false,
+          "written": false,
+          "confidence": 0.97
+        }
+      },
+      {
+        "input": "我说我，不是你",
+        "style": "deny",
+        "text": "嗯，我刚才想偏了，谢谢你纠正我。",
+        "sources": [
+          3
+        ],
+        "recorded": false,
+        "operation": {}
+      },
+      {
+        "input": "我的意思是你认为在跟你聊天的这个人也就是我是谁",
+        "style": "user_identity",
+        "text": "你是在问我怎么判断你的身份。你说的是你，不是我。你还没有告诉我可核实的称呼，所以我不能说你是谁。",
+        "sources": [
+          4
+        ],
+        "recorded": false,
+        "operation": {
+          "event": "epistemic_identity",
+          "action": "clarify",
+          "referent": "user",
+          "addressed_to": "user",
+          "speaker": "user",
+          "answered": false,
+          "written": false,
+          "confidence": 0.97
+        }
+      }
+    ]
+  },
+  "variation": {
+    "samples": 8,
+    "unique": 3,
+    "counts": [
+      {
+        "count": 3,
+        "text": "你想知道我怎样看待你的身份。没有明确线索时我只能保留不确定，不会把「我」误听成「你」或反过来。"
+      },
+      {
+        "count": 3,
+        "text": "这句话问的是「你认为我是谁」，主语是你。我目前没有确认你身份的可靠信息，不能替你编一个名字或角色。"
+      },
+      {
+        "count": 2,
+        "text": "我明白你在问：在跟我聊天的这个人是谁。我的答案是还不知道；如果之前说过名字，你可以提醒我。"
+      }
+    ]
+  },
+  "controls": [
+    {
+      "input": "你认为你是谁",
+      "style": "about",
+      "text": "我是 Galaxy N1，一个在本机运行的对话模型。",
+      "sources": [],
+      "recorded": false,
+      "operation": {}
+    },
+    {
+      "input": "你知道我是谁吗",
+      "style": "conversation",
+      "text": "我还不确定你的名字。愿意再提醒我一下吗？",
+      "sources": [
+        2
+      ],
+      "recorded": false,
+      "operation": {
+        "event": "conversation",
+        "confidence": 0.999833
+      }
+    }
+  ],
+  "scope": "Synthetic live WebSocket replay of the real identity/pronoun failure. No claim of general self-awareness."
+}
