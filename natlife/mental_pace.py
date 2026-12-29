@@ -118,7 +118,13 @@ def observations(frame, state, now, joining=False):
     idle = 1.0 - 0.5 ** (elapsed / (6.0 if not frame.turn else 21.0))
     novelty = 1.0 if since is None else 1.0 - 0.5 ** (since / 47.0)
     fatigue = state.fatigue * 0.5 ** (max(0.0, now - state.last) / 8.0)
-    weighted = sum(0.42 if item in frame.seen else 1.0 for item in resident)
+    # An unresolved or conflicting item remains a real cognitive load when it
+    # is revisited. Ordinary known material still decays after first review,
+    # so the learned tempo model can distinguish routine refresh from hard work.
+    weighted = sum(
+        1.0 if item.unresolved or item.conflict else (0.42 if item in frame.seen else 1.0)
+        for item in resident
+    )
     return (
         float(live),
         min(1.0, weighted / 5.0),

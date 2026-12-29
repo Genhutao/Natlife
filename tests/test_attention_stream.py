@@ -153,3 +153,24 @@ def test_open_semantics_keep_resident_deep_thought_with_context():
     assert second["kind"] == "focus" and second["summary"] in FOCUS_NOTES["definition"]
     assert second["summary"] != first["summary"]
     assert "短时关注点仍然有效" not in second["summary"]
+
+def test_focus_progress_is_independent_of_the_seen_window():
+    c = empty()
+    c.turn = 1
+    out = {
+        "focus": {"topic": "hypothetical_self", "evidence": "unknown"},
+        "operation": {"event": "hypothetical_self", "answered": False},
+        "mood": "neutral",
+    }
+    current = freeze(c, date.today(), out)
+    policy = SimpleNamespace(decide=lambda rows: (0, 0.9, 0.9, 1))
+    stages, summaries = [], []
+    for _ in range(30):
+        current, event = assess(policy, current, None, "deep")
+        stages.append(event["details"]["stage"])
+        summaries.append(event["summary"])
+    assert stages == list(range(30))
+    assert len({item for item in summaries[:4]}) == 4
+    assert len(set(summaries)) >= 12
+    assert len(current.seen) == 24
+    assert dict(current.progress)[current.agenda[0]] == 30

@@ -134,6 +134,7 @@ def event(c, context, out):
         style == "conversation"
         and op.get("intent") == "relationship"
         and tuple(op.get("relation", ())) == ("agent", "user", "warm")
+        and op.get("form") != "ask"
     ):
         return "bond"
     if style in ("affection", "affinity_why", "mutual", "companion") or active in (

@@ -89,8 +89,12 @@ def test_compute_cost_and_recency_decay_separately():
     unseen = observations(ctx, newer, 26)
     seen = observations(replace(ctx, seen=ctx.agenda), newer, 26)
     assert unseen[0] == seen[0] == 1
-    assert seen[1] == pytest.approx(0.42 / 5.0) and seen[1] < unseen[1]
+    assert seen[1] == unseen[1] == 0.2
     assert seen[2] == unseen[2] == 1 and seen[3] == unseen[3] == 1
+    known = replace(frame(), turn=4, agenda=(Item("forecast", salience=0.6),))
+    known_unseen = observations(known, newer, 26)
+    known_seen = observations(replace(known, seen=known.agenda), newer, 26)
+    assert known_seen[1] == pytest.approx(0.42 / 5.0) and known_seen[1] < known_unseen[1]
 
 
 def test_background_agenda_does_not_exit_thought_after_first_look():
@@ -210,3 +214,20 @@ def test_accept_updates_frame_without_emitting_coupled_thought():
         assert lane.frame.turn == 1 and lane.ready and lane.wake.is_set()
 
     asyncio.run(exercise())
+
+def test_unresolved_focus_keeps_deep_priority_after_repeated_checks():
+    ctx = replace(frame(), turn=1, agenda=(Item("focus", unresolved=True),))
+    state = Pulse(0, 0)
+    now = 0.0
+    seen = ()
+    for _ in range(14):
+        current = replace(ctx, seen=seen)
+        choice = choose(Tempo.load(), current, state, now, "auto")
+        assert choice.action == "deep"
+        state = state.advance(now + choice.delay, choice.action, "focus")
+        now += choice.delay
+        seen = (*seen, ctx.agenda[0])[-24:]
+    known = replace(frame(), turn=1, agenda=(Item("forecast", salience=0.6),))
+    revisited = replace(known, seen=known.agenda)
+    after = choose(Tempo.load(), revisited, state, now, "auto")
+    assert after.action in ("low", "normal", "rest", "wander")

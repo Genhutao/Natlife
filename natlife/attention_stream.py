@@ -134,6 +134,12 @@ FOCUS_NOTES = {
         "把问题留在这里，等有可核实的经验或测试结果再更新判断。",
     ),
 }
+FOLLOW_NOTES = (
+    "再复核一轮：没有新的外部证据时，继续保持未决，不把猜测写成结论。",
+    "换一个方向检查：有没有把前提、现实事实、转述和偏好混在同一层？",
+    "继续核对缺口：我缺的是定义、观察记录、长期经历，还是连问题对象都还没确认？",
+    "检查回答边界：哪些部分只能确认语义，哪些部分可以承认不知道或邀请补充？",
+)
 
 
 @dataclass(frozen=True)
@@ -170,6 +176,7 @@ class Context:
     topic: str = ""
     recall: Recollection | None = None
     episode: object = None
+    progress: tuple = ()
 
 
 def freeze(c, day, out, previous=None):
@@ -346,6 +353,7 @@ def freeze(c, day, out, previous=None):
         topic,
         a.recall,
         episode,
+        previous.progress if same else (),
     )
 
 
@@ -515,12 +523,20 @@ def inspect(item, frame, system):
             return "还有一项待处理的内容，是否接着说由发言模型决定。", (frame.turn,), (), {}
         notes = FOCUS_NOTES.get(frame.topic)
         if notes:
-            stage = sum(1 for seen in frame.seen if seen == item)
+            progress = dict(frame.progress)
+            stage = progress.get(item, sum(1 for seen in frame.seen if seen == item))
+            if stage < len(notes):
+                line = notes[stage]
+            else:
+                cycle = (stage - len(notes)) // len(FOLLOW_NOTES)
+                follow = FOLLOW_NOTES[(stage - len(notes)) % len(FOLLOW_NOTES)]
+                prefix = "继续复核" if cycle == 0 else f"第 {cycle + 1} 轮复核"
+                line = prefix + "。" + follow + " " + notes[stage % len(notes)]
             return (
-                notes[stage % len(notes)],
+                line,
                 (frame.turn,),
                 (),
-                {"stage": stage % len(notes), "topic": frame.topic},
+                {"stage": stage, "cycle": stage // len(notes), "topic": frame.topic},
             )
         from .deliberation import SUBJECT
 
@@ -749,9 +765,12 @@ def assess(model, frame, system, level, busy=False, join_only=False):
             line, refs, extras, details = result
         else:
             line, refs, extras, details = inspect(item, frame, system)
+        progress = dict(frame.progress)
+        progress[item] = progress.get(item, 0) + 1
         frame = replace(
             frame,
             seen=(*frame.seen, item)[-24:],
+            progress=tuple(progress.items())[-64:],
             agenda=tuple(dict.fromkeys((*frame.agenda, *extras)))[:16],
         )
         result = dict(

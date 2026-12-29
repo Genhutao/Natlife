@@ -5,6 +5,7 @@ from types import SimpleNamespace as NS
 import pytest
 import torch
 
+from natlife.invite_session import event as invitation_event
 from natlife.joint_session import Notion, remember
 from natlife.relationship import EMPTY, SCOPED, Relation, RelationNet, indicators, parts
 from natlife.relationship_scope_fit import bind, contexts
@@ -140,3 +141,18 @@ def test_network_learns_all_axes():
     sum(z.square().mean() for z in y).backward()
     for layer in [m.emb, m.attention, m.classify[-1], m.bind[-1]]:
         assert torch.isfinite(layer.weight.grad).all() and layer.weight.grad.abs().sum().item() > 0
+
+
+def test_asking_whether_agent_loves_user_does_not_create_bond():
+    c = NS(active_role="none")
+    context = NS(hold=False, topic=None, mood="neutral", refs=(), signals=(0.0, 0.0, 0.0, 0.0, 0.0))
+    question = dict(
+        style="conversation",
+        operation=dict(intent="relationship", relation=("agent", "user", "warm"), form="ask"),
+    )
+    assert invitation_event(c, context, question) == "other"
+    stated = dict(
+        style="conversation",
+        operation=dict(intent="relationship", relation=("agent", "user", "warm"), form="state"),
+    )
+    assert invitation_event(c, context, stated) == "bond"
