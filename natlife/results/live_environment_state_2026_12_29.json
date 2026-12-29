@@ -1,0 +1,223 @@
+{
+  "endpoint": "http://127.0.0.1:18301/?transient",
+  "server_pid": 4060,
+  "date": "2026-12-29",
+  "synthetic_only": true,
+  "scope": "Synthetic session-local weather reports and unknown queries. A user report remains reported=True and observed=False.",
+  "passed": true,
+  "cases": {
+    "report_then_weather": [
+      {
+        "input": "今天下雨了。",
+        "style": "environment",
+        "signal": "other",
+        "sources": [
+          1
+        ],
+        "text": "好，先保存这条会话世界状态：今天下雨，来源是第 1 轮你的陈述。",
+        "operation": {
+          "event": "environment_report",
+          "domain": "weather",
+          "observed": false,
+          "reported": true,
+          "available": true,
+          "answered": false,
+          "source": 1,
+          "written": false,
+          "fact_status": "user_reported_unverified",
+          "fixed_persona": false,
+          "confidence": 0.98
+        }
+      },
+      {
+        "input": "今天天气怎么样？",
+        "style": "environment",
+        "signal": "other",
+        "sources": [
+          1
+        ],
+        "text": "关于今天的环境，我只收到你的一条陈述，内容是“下雨”，来源第 1 轮；其余情况未知。",
+        "operation": {
+          "event": "environment_query",
+          "domain": "weather",
+          "observed": false,
+          "reported": true,
+          "available": true,
+          "answered": true,
+          "source": 1,
+          "written": false,
+          "fixed_persona": false,
+          "confidence": 0.98
+        }
+      }
+    ],
+    "partial_temperature": [
+      {
+        "input": "今天下雨了。",
+        "style": "environment",
+        "signal": "other",
+        "sources": [
+          1
+        ],
+        "text": "听见了。你报告今天下雨；我能保留这句话，但不能确认户外真实情况。",
+        "operation": {
+          "event": "environment_report",
+          "domain": "weather",
+          "observed": false,
+          "reported": true,
+          "available": true,
+          "answered": false,
+          "source": 1,
+          "written": false,
+          "fact_status": "user_reported_unverified",
+          "fixed_persona": false,
+          "confidence": 0.98
+        }
+      },
+      {
+        "input": "今天气温多少度？",
+        "style": "environment",
+        "signal": "other",
+        "sources": [
+          1
+        ],
+        "text": "你第 1 轮只报告了“今天下雨”，没有说明你问的“气温”，我不能补出没有报告的部分。",
+        "operation": {
+          "event": "environment_query",
+          "domain": "weather",
+          "observed": false,
+          "reported": true,
+          "available": false,
+          "answered": false,
+          "source": 1,
+          "written": false,
+          "fixed_persona": false,
+          "confidence": 0.97
+        }
+      }
+    ],
+    "tomorrow_unobserved": [
+      {
+        "input": "今天天气真好。",
+        "style": "environment",
+        "signal": "other",
+        "sources": [
+          1
+        ],
+        "text": "好，先保存这条会话世界状态：今天天气好，来源是第 1 轮你的陈述。",
+        "operation": {
+          "event": "environment_report",
+          "domain": "weather",
+          "observed": false,
+          "reported": true,
+          "available": true,
+          "answered": false,
+          "source": 1,
+          "written": false,
+          "fact_status": "user_reported_unverified",
+          "fixed_persona": false,
+          "confidence": 0.98
+        }
+      },
+      {
+        "input": "明天会下雨吗？",
+        "style": "environment",
+        "signal": "other",
+        "sources": [
+          2
+        ],
+        "text": "这句话需要外部世界的天气证据。我没有真实所在环境，也没有天气接口，不能把推测说成事实。",
+        "operation": {
+          "event": "environment_query",
+          "domain": "weather",
+          "observed": false,
+          "available": false,
+          "answered": false,
+          "written": false,
+          "fixed_persona": false,
+          "confidence": 0.98
+        }
+      }
+    ],
+    "quoted_report": [
+      {
+        "input": "他说今天下雨了。",
+        "style": "other",
+        "signal": "other",
+        "sources": [
+          1
+        ],
+        "text": "你愿意多说一点吗？",
+        "operation": {}
+      }
+    ],
+    "translation_boundary": [
+      {
+        "input": "把今天天气怎么样翻译成英语。",
+        "style": "translation",
+        "signal": "other",
+        "sources": [
+          1
+        ],
+        "text": "我理解这是英语翻译任务，原句只在引号里。它不是位置、偏好或经历，所以我先不把它记成事实。",
+        "operation": {
+          "event": "translation_request",
+          "action": "clarify",
+          "source": "今天天气怎么样",
+          "target_language": "英语",
+          "quoted_like": true,
+          "answered": false,
+          "written": false,
+          "confidence": 0.96
+        }
+      }
+    ],
+    "unknown_query": [
+      {
+        "input": "今天天气怎么样？",
+        "style": "environment",
+        "signal": "other",
+        "sources": [
+          1
+        ],
+        "text": "这句话需要外部世界的天气证据。我没有真实所在环境，也没有天气接口，不能把推测说成事实。",
+        "operation": {
+          "event": "environment_query",
+          "domain": "weather",
+          "observed": false,
+          "available": false,
+          "answered": false,
+          "written": false,
+          "fixed_persona": false,
+          "confidence": 0.98
+        }
+      }
+    ]
+  },
+  "surface_variation": {
+    "samples": 8,
+    "unique": 4,
+    "counts": [
+      {
+        "count": 4,
+        "text": "这句话需要外部世界的天气证据。我没有真实所在环境，也没有天气接口，不能把推测说成事实。"
+      },
+      {
+        "count": 2,
+        "text": "你在问当前环境的实时天气。我没有联网天气数据，也没有真实户外传感器，现在无法核实，不能凭空猜。"
+      },
+      {
+        "count": 1,
+        "text": "我理解你在问当前环境的天气、气温或降雨情况。当前没有可核验的实时数据，我先保留未知。"
+      },
+      {
+        "count": 1,
+        "text": "这是环境信息请求，需要实时天气来源或传感器。我这里没有这些输入，所以只能确认问题，暂时不能回答。"
+      }
+    ]
+  },
+  "known_gaps": [
+    "Third-party weather reports are not yet accepted into the reported-belief graph.",
+    "There is still no real-time weather API or outdoor sensor, so forecasts and unprovided measurements remain unavailable."
+  ]
+}

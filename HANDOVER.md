@@ -1,5 +1,7 @@
 # Galaxy v0.1 交接记录
 
+> **2026-12-29 会话环境状态与天气未知边界** · 新增 `environment_query_dialogue.py`。用户亲口报告“今天下雨了／今天天气真好”会保存同日会话状态、来源轮与原文，标为 `reported=true, observed=false, user_reported_unverified`。后续“今天天气怎么样”按报告回答并保留来源 `[1]`；问温度或明天天气时明确缺失，不补造。无记录天气问句 8 个新会话出现 4 种未知表达；翻译、转述和跨日不进入该状态。当前 18301 PID 4060。公开报告见 [live_environment_state_2026_12_29.json](natlife/results/live_environment_state_2026_12_29.json)，说明见 [N1_ENVIRONMENT_STATE.md](N1_ENVIRONMENT_STATE.md)。相关回归 76 passed。实时天气 API、户外传感器和第三方转述天气图仍未接入。
+
 > **2026-12-29 直接致谢与元语言分流** · 新增 `gratitude_dialogue.py`，修复“你好 → 谢谢你的陪伴”被调整头误答成“抱歉让你等”。8 个新会话 8/8 进入 `gratitude/acknowledge/addressed_to=agent`，出现 4 种中性回复，`written=false`、`fixed_persona=false`。元语言“谢谢是什么意思”、翻译、转述与复述请求不进入致谢头；有前文的复述正确进入 `verbatim`。当前 18301 PID 26908。公开报告见 [live_gratitude_2026_12_29.json](natlife/results/live_gratitude_2026_12_29.json)，说明见 [N1_GRATITUDE.md](N1_GRATITUDE.md)。相关回归 115 passed。
 
 > **2026-12-29 自述情绪优先与共情追问** · 修复日记记录压过情感模型、以及此前 18301 从未载入 `n1_affect_follow_c` 的真实缺口。“我今天被老板骂了，有点难过”在 12 个新会话中 12/12 进入 `affective/sad/empathize`，同时保留日记 `occasions.recent=1`。下一轮“能安慰安慰我吗” 12/12 进入 `word_use/affect_follow`，陈述型共情回复后的请求也不再落成“谢谢”。共情头现位于通用 `turn_link` 前，并可在没有 turn-link 时独立载入。当前 18301 PID 35552。公开报告见 [live_affect_empathy_2026_12_29.json](natlife/results/live_affect_empathy_2026_12_29.json)，说明见 [N1_AFFECTIVE_ROUTING.md](N1_AFFECTIVE_ROUTING.md)。相关回归 105 passed。第三方情绪后的“你哭了吗”和省略时间的自述变体仍是已知缺口；“谢谢你的陪伴”已由后续致谢路由修复。

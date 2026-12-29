@@ -197,6 +197,7 @@ class InitiatedConversation(Conversation):
         self.volition_state = None
         self.nested_pronoun_state = None
         self.quoted_state = None
+        self.environment_state = None
         self.repair_state = None
         self.recent_utterances = ()
         self.definition_state = None
@@ -315,7 +316,7 @@ class InitiatedConversation(Conversation):
     def step(self, text, day, *, ablate="", variant=None, idea=None):
         role_before = self.active_role
         phrasing = self.seeded_variant(self.turn) if variant is None else variant
-        plan_reading = correction_reading = nested_reading = quoted_reading = forget_reading = condition_reading = object_reading = procedure_reading = volition_reading = time_reading = None
+        plan_reading = correction_reading = nested_reading = quoted_reading = environment_reading = forget_reading = condition_reading = object_reading = procedure_reading = volition_reading = time_reading = None
         if (
             text and not ablate and self.active_role == "none"
             and not getattr(getattr(self, "tape", None), "mode", 0)
@@ -340,6 +341,11 @@ class InitiatedConversation(Conversation):
 
             self.quoted_state, quoted_reading = quoted_turn(
                 self.quoted_state, text, self.turn + 1, phrasing
+            )
+            from .environment_query_dialogue import step as environment_turn
+
+            self.environment_state, environment_reading = environment_turn(
+                self.environment_state, text, day.toordinal(), self.turn + 1, phrasing
             )
             from .recent_plan import step as plan_turn
 
@@ -394,6 +400,12 @@ class InitiatedConversation(Conversation):
             out = self._operate(
                 day, quoted_reading.text, "quote", quoted_reading.report(),
                 quoted_reading.sources, ablate, phrasing,
+            )
+        elif environment_reading is not None:
+            self.witness = self.delivery_option = None
+            out = self._operate(
+                day, environment_reading.text, "environment", environment_reading.report(),
+                environment_reading.sources, ablate, phrasing,
             )
         elif condition_reading is not None:
             self.witness = self.delivery_option = None
