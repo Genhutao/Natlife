@@ -94,4 +94,11 @@ def run(source=V3, out=V4, report=REPORT):
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(), ensure_ascii=False))
+    import argparse
+
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--source", type=Path, default=V3)
+    p.add_argument("--out", type=Path, default=V4)
+    p.add_argument("--report", type=Path, default=REPORT)
+    args = p.parse_args()
+    print(json.dumps(run(args.source, args.out, args.report), ensure_ascii=False))

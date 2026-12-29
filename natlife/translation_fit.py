@@ -74,6 +74,7 @@ def fit(tag="translation_v4", *, threads=2, epochs=1, lr=3e-4, rank=8, seed=7, g
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--tag", default="translation_v4")
+    p.add_argument("--source", type=Path, default=SOURCE)
     p.add_argument("--threads", type=int, default=2)
     p.add_argument("--epochs", type=int, default=1)
     p.add_argument("--lr", type=float, default=3e-4)

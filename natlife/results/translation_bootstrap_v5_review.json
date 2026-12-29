@@ -1,0 +1,22 @@
+{
+  "schema": 3,
+  "status": "dual_teacher_local_bootstrap_only",
+  "candidates": 124,
+  "accepted": 124,
+  "gemma_selected": 80,
+  "qwen_fallback": 44,
+  "by_language_teacher": {
+    "en:gemma-3-4b-it-q4_k_m": 45,
+    "en:qwen3.5-4b-q4_k_m": 22,
+    "ja:gemma-3-4b-it-q4_k_m": 35,
+    "ja:qwen3.5-4b-q4_k_m": 22
+  },
+  "min_back_overlap": 0.3,
+  "sha256": "3438ce267b6c886651929b25180cc95ce77e1e30182421ba8e38eb0d2094acc0",
+  "sources": {
+    "natlife/translation_distill.py": "174b525afe90863bdf0907cb2fcad1003d239767321e6e9df4aee30dcd3db9db",
+    "natlife/translation_review.py": "682b5dbda59e104baae65b0c41bc231afb119e87d923638543d5cd85fe6fe565",
+    "natlife/distill.py": "34b7f6c4707082176f3c26507df2a9bdef177475d20422b8502c462194e450e9"
+  },
+  "scope": "Dual local Qwen/Gemma translation selection with back-translation, target-script and subject checks. Fallback keeps a validated Qwen candidate. Not an independent language-ability score and not yet trained into Adhara."
+}

@@ -97,11 +97,14 @@ def main():
     p.add_argument("--base-url", default="http://127.0.0.1:18080")
     p.add_argument("--model", default="local-gemma")
     p.add_argument("--min-overlap", type=float, default=0.30)
+    p.add_argument("--source", type=Path, default=V2)
+    p.add_argument("--out", type=Path, default=V3)
+    p.add_argument("--report", type=Path, default=REPORT)
     args = p.parse_args()
     if not 0 <= args.min_overlap <= 1:
         p.error("min-overlap must be in [0,1]")
     client = TeacherClient(base_url=args.base_url, model=args.model, timeout=120)
-    print(json.dumps(review(client, min_overlap=args.min_overlap), ensure_ascii=False))
+    print(json.dumps(review(client, args.source, args.out, args.report, min_overlap=args.min_overlap), ensure_ascii=False))
 
 
 if __name__ == "__main__":
