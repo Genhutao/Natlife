@@ -118,6 +118,70 @@ class Growth:
             torch.ones_like(mem.when[None], dtype=torch.bool),
         )
 
+    def extend_where(self, mem, result):
+        """Continue a settled where-path over unique, recent container/location rows.
+
+        The learned cursor was trained on short chains. An explicit current memory row
+        may safely extend a high-confidence path when the next concept has exactly one
+        newest compatible target. Conflicting or weak rows leave the path unchanged.
+        """
+        container = EDGES.index("container")
+        located = EDGES.index("located")
+        if (
+            mem is None
+            or not result.settled
+            or not result.words
+            or len(result.words) != len(result.relations)
+            or result.confidence < 0.78
+            or not result.relations
+            or result.relations[-1] != located
+            or any(kind not in (container, located) for kind in result.relations)
+        ):
+            return result
+        keys = self.recover(mem.key)
+        values = self.recover(mem.value)
+        kinds = mem.kind.argmax(-1).tolist()
+        sources = mem.source.tolist()
+        rows = [
+            (keys[i], values[i], int(kinds[i]), int(sources[i]))
+            for i in range(len(keys))
+        ]
+        words, relations = list(result.words), list(result.relations)
+        used = set(result.sources)
+        confidence = float(result.confidence)
+        for _ in range(6):
+            last = words[-1]
+            candidates = [
+                row
+                for row in rows
+                if row[0] == last
+                and row[2] in (container, located)
+                and row[1] != last
+            ]
+            if not candidates:
+                break
+            newest = max(row[3] for row in candidates)
+            top = [row for row in candidates if row[3] == newest]
+            targets = {row[1] for row in top}
+            kinds_top = {row[2] for row in top}
+            if len(targets) != 1 or len(kinds_top) != 1:
+                break
+            target = next(iter(targets))
+            if target in words:
+                break
+            words.append(target)
+            relations.append(next(iter(kinds_top)))
+            used.add(newest)
+        if len(words) == len(result.words):
+            return result
+        return replace(
+            result,
+            words=tuple(words),
+            relations=tuple(relations),
+            sources=tuple(sorted(used)),
+            confidence=confidence,
+        )
+
     def restore_traces(self, rows, live):
         extra = Episodes(
             torch.stack([self.vector(x.key) for x in rows]),
@@ -184,6 +248,8 @@ class Growth:
                 prob,
                 relations=tuple(int(mem.kind[i].argmax()) for i in idx),
             )
+            if q == "where" and without not in ("graph", "memory"):
+                result = self.extend_where(mem, result)
             if self.spread is not None and without not in ("branches", "experience"):
                 matching = response_key(mem.value, mem.value)[None]
                 evidence = self.spread.explain(

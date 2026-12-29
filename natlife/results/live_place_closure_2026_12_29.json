@@ -1,0 +1,125 @@
+{
+  "endpoint": "http://127.0.0.1:18301/?transient",
+  "synthetic_only": true,
+  "date": "2026-12-29",
+  "full_chain": {
+    "passed": true,
+    "rows": [
+      {
+        "input": "钥匙在盒子里。",
+        "style": "container_seen",
+        "text": "要找它得先看盒子。",
+        "sources": [
+          1
+        ],
+        "recorded": false
+      },
+      {
+        "input": "盒子在背包里。",
+        "style": "container_seen",
+        "text": "哦，装在背包里。",
+        "sources": [
+          2
+        ],
+        "recorded": false
+      },
+      {
+        "input": "背包在车里。",
+        "style": "located_seen",
+        "text": "在车啊。",
+        "sources": [
+          3
+        ],
+        "recorded": false
+      },
+      {
+        "input": "车在车库里。",
+        "style": "located_seen",
+        "text": "嗯，在车库那边。",
+        "sources": [
+          4
+        ],
+        "recorded": false
+      },
+      {
+        "input": "钥匙在哪儿？",
+        "style": "where",
+        "text": "我会去车库找。",
+        "sources": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "recorded": false
+      }
+    ]
+  },
+  "missing_terminal_control": {
+    "passed": true,
+    "rows": [
+      {
+        "input": "钥匙在盒子里。",
+        "style": "container_seen",
+        "text": "放进盒子里了。",
+        "sources": [
+          1
+        ],
+        "recorded": false
+      },
+      {
+        "input": "盒子在背包里。",
+        "style": "container_seen",
+        "text": "嗯，收在背包里面。",
+        "sources": [
+          2
+        ],
+        "recorded": false
+      },
+      {
+        "input": "背包在车里。",
+        "style": "located_seen",
+        "text": "记下了，在车。",
+        "sources": [
+          3
+        ],
+        "recorded": false
+      },
+      {
+        "input": "钥匙在哪儿？",
+        "style": "where",
+        "text": "去车找找看。",
+        "sources": [
+          1,
+          2,
+          3
+        ],
+        "recorded": false
+      }
+    ]
+  },
+  "surface_variation": {
+    "passed": true,
+    "fresh_sessions": 5,
+    "unique": 4,
+    "counts": [
+      {
+        "count": 2,
+        "text": "去车库找找看。"
+      },
+      {
+        "count": 1,
+        "text": "我会去车库找。"
+      },
+      {
+        "count": 1,
+        "text": "应该在车库。"
+      },
+      {
+        "count": 1,
+        "text": "在车库。"
+      }
+    ]
+  },
+  "scope": "Synthetic live text probes. Explicit container/location closure over unique newest accepted memories; no weight update is claimed."
+}

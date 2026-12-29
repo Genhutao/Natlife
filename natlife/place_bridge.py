@@ -42,7 +42,8 @@ class ConceptLink:
             or path.evidence.alternatives
             or len(path.words) != len(path.relations)
             or path.relations[-1] != EDGES.index("located")
-            or any(i != EDGES.index("container") for i in path.relations[:-1])
+            or any(i not in (EDGES.index("container"), EDGES.index("located"))
+                   for i in path.relations)
         ):
             return None
         ids = tuple(dict.fromkeys((*path.sources, *path.evidence.support)))
