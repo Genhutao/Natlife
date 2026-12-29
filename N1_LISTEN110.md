@@ -34,4 +34,18 @@
 
 新头自然开发集 150 个关键标注通过 121，双方完全正确 52 对。投入和感受两组在普通 `listening_fit` 头中均未训练，计为 0，不能宣称已学会共情；完整分层倾听仍由现有 `n1_listening_attending` 等头承载。
 
-虽然事件识别和纠正显著改善，但无关输入拒答从 22 降为 21，且这只是普通倾听头，不是线上分层 floor 模型。因此本轮 **不替换线上默认权重**，保留候选供后续联合／拒答门控。公开汇总见 [listening110_candidate_summary.json](natlife/results/listening110_candidate_summary.json) 与两份 `listening_eval_*` 报告。
+虽然从头头的事件识别和纠正显著改善，但无关输入拒答从 22 降为 21，且这只是普通倾听头，不是线上分层 floor 模型，因此从头头不作为首选。
+
+## 从 balanced 续训的无回退候选
+
+进一步从旧 `balanced` 父头用 listen110 新语料续训 2,200 步、宽度 32，得到 `n1_listen_listen110pa.pt`。报告参数 237,009，最终损失 0.0787，权重 SHA 与 [训练报告](natlife/results/train_n1_listen_listen110pa.json) 一致。同评测结果为：
+
+| 组 | balanced 父头 | listen110pa |
+|---|---:|---:|
+| 事件 | 24/96 | 43/96 |
+| 纠正 | 9/24 | 17/24 |
+| 撤回 | 24/24 | 24/24 |
+| 空输入 | 24/24 | 24/24 |
+| 无关输入 | 22/24 | 22/24 |
+
+事件和纠正继续提升，撤回、空输入和无关拒答没有回退；自然开发集为 118/150、双方完全正确 49 对。相比从头候选的 121/150，它牺牲少量自然集通过数来恢复无关拒答护栏，因此选为下一轮联合／floor 训练的优先父候选。它仍没有接入线上 `n1_listening_attending` 分层状态机，本轮 **不替换默认权重**。公开汇总见 [listening110_candidate_summary.json](natlife/results/listening110_candidate_summary.json) 与三份 `listening_eval_*` 报告。

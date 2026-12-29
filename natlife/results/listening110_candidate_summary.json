@@ -87,5 +87,76 @@
   },
   "promoted": false,
   "reason": "Substantial improvements on event and correction cases, but unrelated abstention regression 22->21 and candidate is a plain listener rather than the deployed layered floor head.",
-  "scope": "Authored listening contrast/abstention suite and natural synthetic dev cohort; not open-text empathy or production promotion."
+  "scope": "Authored listening contrast/abstention suite and natural synthetic dev cohort; not open-text empathy or production promotion.",
+  "parent_finetuned": {
+    "model": "n1_listen_listen110pa",
+    "parent": "n1_listen_balanced",
+    "steps": 2200,
+    "width": 32,
+    "parameters": 237009,
+    "sha256": "92403e3f4e98ffbf9a0c2685fc1a1fa5eec04e2d1fd5cd85f012b3bf83475b82",
+    "teacher": {
+      "start": 9600,
+      "stop": 10800,
+      "seed": 27138,
+      "through": 162563,
+      "pairs": {
+        "fit": 744,
+        "dev": 75,
+        "test": 92
+      },
+      "targets": 2570,
+      "held_surfaces": 934,
+      "sha256": "04e52659a7be60bab4071c910389a86f530c15a6c1518a4ac9e5dfa7234e9432"
+    },
+    "groups": {
+      "event": {
+        "total": 96,
+        "passed": 43,
+        "spoke": 51,
+        "event": 43,
+        "request": 51,
+        "sources": 51,
+        "both": 15
+      },
+      "correction": {
+        "total": 24,
+        "event": 17,
+        "request": 19,
+        "sources": 19,
+        "passed": 17,
+        "spoke": 19,
+        "both": 7
+      },
+      "withdraw": {
+        "total": 24,
+        "passed": 24,
+        "spoke": 0,
+        "both": 12
+      },
+      "empty": {
+        "total": 24,
+        "passed": 24,
+        "spoke": 0,
+        "both": 12
+      },
+      "unrelated": {
+        "total": 24,
+        "passed": 22,
+        "spoke": 2,
+        "both": 10
+      }
+    },
+    "natural_dev": {
+      "total": 150,
+      "spoke": 123,
+      "event_label": 127,
+      "ask_label": 148,
+      "passed": 118,
+      "both": 49
+    },
+    "guardrail": "Same as balanced on withdraw 24/24, empty 24/24 and unrelated 22/24; improved event and correction, so no observed regression in these authored groups."
+  },
+  "recommended_parent_candidate": "n1_listen_listen110pa",
+  "promotion_reason": "Candidate passes authored non-regression versus balanced but is not yet integrated into the deployed layered listening floor; keep as next joint/foundation parent."
 }
