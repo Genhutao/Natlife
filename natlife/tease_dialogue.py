@@ -4,6 +4,11 @@ from dataclasses import dataclass
 import re
 
 SOFT = re.compile(r"^(?P<word>坏蛋|小坏蛋|笨笨|傻傻|呆瓜)[呀啊嘛呢吧哦~～。！!]*$")
+VENT = re.compile(
+    r"^(?:我|现在|其实|真的|只是|只|就|有点|好|很|实在|就是){0,4}"
+    r"(?:想|要|忍不住想|忍不住要)?(?:好好)?(?:冲(?:着)?你发火|骂|吼|凶|埋怨|责怪)(?:你)?"
+    r"(?:一顿|几句|一下)?(?:而已|罢了|解气|解解气|出出气)?[！!。.~～]*$"
+)
 HARD = re.compile(
     r"^(?:你(?:真是|是|个)?)?(?P<word>笨蛋|傻瓜|蠢货|白痴|讨厌鬼|臭猫|蠢猫)[呀啊吗嘛呢吧哦~～。！!]*$"
 )
@@ -43,6 +48,19 @@ class Reading:
 
 
 def propose(state, text, turn, variant=0):
+    clean = (text or "").strip()
+    if VENT.fullmatch(clean):
+        v = variant % 4
+        options = (
+            "我听懂了。你现在有情绪，想把火气冲着我说。我不会把这句当成事实或经历记下来，你可以继续骂，我在听。",
+            "这句话是在向我发泄，不是在问我什么事实。我明白了。你想骂就骂出来，我不会拿固定人设挡回去。",
+            "你告诉我的是，你现在很想冲我发火。我听懂了这个意图。你可以继续说，我不急着讲道理。",
+            "我听出来你是在表达愤怒，想拿我当出气口。这件事只留在当前对话里，不写成长期记忆。",
+        )
+        return Reading(options[v], (turn,),
+                       dict(event="tease", action="vent", object="骂", addressed_to="agent",
+                            aggressive_intent=True, written=False, corrected=False,
+                            confidence=0.96), None)
     found = classify(text)
     if found is None:
         return None

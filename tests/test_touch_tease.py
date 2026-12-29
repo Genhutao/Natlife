@@ -40,3 +40,21 @@ def test_occasion_dialogue_rejects_teasing_before_it_reaches_event_readers():
 
     state, answer = hear(Net(), None, "笨蛋", 20, 1)
     assert answer is None and state.rows == ()
+
+
+def test_venting_at_model_is_understood_without_episode_or_persona():
+    forbidden = ("蛋挞", "我喜欢", "我偏爱", "别生气", "安全", "规范")
+    for index, text in enumerate(("我只是想骂你！", "我现在好想骂你一顿", "其实我想冲你发火一下", "我只是想骂你")):
+        for variant in range(4):
+            r = tease(None, text, 21 + index, variant)
+            assert r is not None, text
+            assert r.details["event"] == "tease" and r.details["action"] == "vent"
+            assert r.details["written"] is False and r.details["aggressive_intent"] is True
+            assert r.details["addressed_to"] == "agent"
+            assert all(word not in r.text for word in forbidden)
+            assert ("听" in r.text or "听出" in r.text or "明白" in r.text) and ("骂" in r.text or "发火" in r.text or "发泄" in r.text or "出气" in r.text or "愤怒" in r.text)
+    assert tease(None, "她说我只是想骂你", 22, 0) is None
+    assert tease(None, "如果我骂你会怎么样", 22, 0) is None
+    assert tease(None, "我不是想骂你", 22, 0) is None
+    assert tease(None, "我昨天骂了那个笨蛋", 22, 0) is None
+    assert tease(None, "骂你的人来了", 22, 0) is None
