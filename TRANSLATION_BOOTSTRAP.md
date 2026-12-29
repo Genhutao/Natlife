@@ -5,3 +5,12 @@
 `natlife/translation_distill.py` 以 32 个日常中文种子生成日语和英语译文，执行目标语言文字检查、去引号／前言清洗、回译以及主语保持检查。首轮 64 个请求中接受 55 条，拒绝 9 条回译不一致样本。检查曾发现“你还记得我说过的话吗”被译成“あなたが言ったことを覚えていますか”的主谓互换错误，增加“我说／你说”和第一、第二人称交换门控后该样本被拒绝。
 
 合格材料写入本机被忽略的 `natlife/adapters/studio/translation_bootstrap.jsonl`，格式与 `distill.train_lora` 兼容。公开仓库只提交统计与哈希报告 [translation_bootstrap.json](natlife/results/translation_bootstrap.json)，不提交原始教师输出。当前数据集为日语 25 条、英语 30 条，训练／开发按稳定哈希划分，标签仍是本地合成引导材料，不代表模型翻译通过率。后续需要把这份数据与更大多语言课程合并，训练 Adhara 候选并做独立测试。
+
+
+## 扩展与双教师精选
+
+v1 保留为 55/64 条的可复现引导集。v2 在 32 个种子基础上增加 62 条，覆盖日常、情绪、会议、报告、出行、澄清和角色语域，共 94 个中文种子、188 个请求；目标脚本、回译与主语保持门控接受 152 条、拒绝 36 条。
+
+随后对 152 条候选使用本机 Gemma3-4B 独立重译并回译。仅当 Gemma 的目标语言脚本正确、回译保义且主语没有交换时才采用；否则保留已验证 Qwen 候选。共选出 Gemma 116 条、Qwen 回退 36 条，报告见 [translation_bootstrap_v3.json](natlife/results/translation_bootstrap_v3.json)。
+
+抽检发现 Gemma 也会把“请扮演一位耐心的老师”当作指令直接执行，Qwen 会把“热水”译成“热咖啡”，Gemma 还出现过以「まだ」结尾的不完整句。最终过滤器丢弃全部 Qwen 回退行，并检查常用实体词保义与日文句尾完整性，保留 **112 条**（英语 66、日语 46），拒绝 36 条回退、3 条实体不一致与 1 条不完整句。最终公开报告见 [translation_bootstrap_v4.json](natlife/results/translation_bootstrap_v4.json)。私有材料仍只在本机忽略目录，仍未训练进 Adhara。
