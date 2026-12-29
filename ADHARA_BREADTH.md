@@ -72,3 +72,15 @@ python -B -m natlife.breadth_fit --tag studio256 --archive wave102a --parent stu
 - 冻结快照保留训练 62 对、开发 16 对既有同末句干预，并继续重放旧语言与经历课程。新批次长度只说明静态容量，不证明长程语义能力。
 
 本机私有原始快照位于 ignored 的 `natlife/adapters/studio/wave109.breadth.jsonl`。公开仓库只提交汇总 [breadth_wave109.json](natlife/results/breadth_wave109.json)。冻结命令为 `python -B -m natlife.wave_archive --tag wave109 --prior wide83 wave102a wave102b wave107 wave108 --seed 27138 --start 42000 --end 54000 --through 154160`。
+
+
+## wave110 部分归档
+
+`broad110` 覆盖 54,000–65,999，但序号执行到 62,600 时教师接口返回 `http_402`（服务提供方付费额度不足），进程停止。冻结器以最终 accepted rowid `174619` 生成了部分快照，不能把这批数据当作完整 12,000 序号窗口。
+
+- 生成成功 8,592 条，取回同模型复核 8,508 条；区间未完成 3,408 条。
+- 未分级 84 条，复核拒绝 305 条，早于区间保留线 871 条；与旧开发题或旧提示重合排除 1,471 条，去重或旧开头排除 11 条。
+- 新记录训练 5,208 段、23,026 轮，开发 642 段、2,829 轮；重放旧课程全部计入后，归档训练侧 8,612 段、开发侧 642 段。
+- 本机私有快照 `natlife/adapters/studio/wave110.breadth.jsonl` 不进入 Git；公开报告 [breadth_wave110.json](natlife/results/breadth_wave110.json) 记录 `missing=3408`、哈希 `a488cac8ad5c8c46a3362c048d550fd5df414dbbf8755fba9101555cd2104ca1`。
+
+该快照是部分课程，不是完整 wave。教师额度恢复后应从序号 62,600 起建立 `broad110b`，以 `wave110b` 追加剩余 3,400 序号，届时再按门控决定训练候选。当前不得重复启动 `broad110` 或在未说明缺口的情况下用它冒充完整窗口。
