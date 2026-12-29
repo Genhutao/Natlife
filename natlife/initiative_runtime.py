@@ -480,6 +480,32 @@ class InitiatedConversation(Conversation):
     def _read_turn(self, text, day, *, ablate="", variant=None, idea=None):
         self.witness = None
         self.delivery_option = None
+        performance_exit = None
+        exit_variant = self.seeded_variant(self.turn) if variant is None else variant
+        if text is not None and not ablate and self.active_role == "none":
+            from .performance_exit_dialogue import EXIT_LINES, Split, split
+
+            exit_direction = split(text)
+            if exit_direction is not None and not exit_direction.remainder:
+                return self._operate(
+                    day,
+                    EXIT_LINES[exit_variant % len(EXIT_LINES)],
+                    "role_exit",
+                    dict(
+                        event="performance_exit",
+                        action="clear_performance",
+                        command=exit_direction.command,
+                        released=True,
+                        written=False,
+                        confidence=0.98,
+                    ),
+                    (self.turn + 1,),
+                    ablate,
+                    variant,
+                )
+            if exit_direction is not None:
+                performance_exit = Split(exit_direction.command, exit_direction.remainder)
+                text = exit_direction.remainder
         program = getattr(self.system, "program_sketch", None)
         if (
             program is not None and text is not None and not ablate
@@ -1210,6 +1236,18 @@ class InitiatedConversation(Conversation):
             if hasattr(actor, "seed_sharing"):
                 self.share_trace = actor.seed_sharing(self, text, now, result, stamp, self.share_trace)
         self.frame_state, self.quantity_state = trace, counts
+        if performance_exit is not None:
+            from .performance_exit_dialogue import apply as apply_exit
+
+            result = apply_exit(
+                result,
+                dict(
+                    event="performance_exit",
+                    command=performance_exit.command,
+                    remainder=performance_exit.remainder,
+                ),
+                exit_variant,
+            )
         if self.tape is not None:
             self.tape = tape.record(text, result.get("text", ""), now, self.turn, copy)
         return result
