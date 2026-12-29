@@ -17,7 +17,8 @@ from .listening_floor_fit import batches
 from .listening_joint import LABELS
 from .listening_joint_eval import timing
 from .listening_turns_eval import audit, questions
-from .listening_turns_fit import read
+from .listening_joint_fit import archive
+from .listening_turns_fit import BASE, read
 from .quantity_net import code
 from .scoped_turn import load_scope
 
@@ -83,15 +84,26 @@ def controls(listener, scope):
                 errors=failed)
 
 
-def evaluate(tag):
+def evaluate(tag, observation=None):
     if not tag.isalnum():
         raise ValueError("bad tag")
     dst = ROOT / "results" / ("listening_floor_" + tag + ".json")
     if dst.exists():
         raise FileExistsError(dst)
-    meta = json.loads((ROOT / "results" / ("train_" + OBSERVATION + ".json")).read_text("utf8"))
-    base, samples, reserved = read()
-    if (meta["parent_sha256"] != base["sha256"] or meta["teacher"] != base["teacher"]
+    observation = observation or OBSERVATION
+    meta = json.loads((ROOT / "results" / ("train_" + observation + ".json")).read_text("utf8"))
+    if observation == OBSERVATION:
+        base, samples, reserved = read()
+        if meta["teacher"] != base["teacher"]:
+            raise ValueError("changed model or training data")
+    else:
+        base = json.loads((ROOT / "results" / ("train_" + BASE + ".json")).read_text("utf8"))
+        teacher = meta["teacher"]
+        samples, reserved, archived = archive(teacher["start"], teacher["stop"], teacher["seed"], teacher["through"])
+        if archived != teacher:
+            raise ValueError("changed candidate teacher view")
+    if (meta["parent_sha256"] != base["sha256"]
+            or digest(ROOT / "adapters" / base["checkpoint"]) != base["sha256"]
             or any(digest(ROOT/k) != v for k, v in meta["sources"].items())):
         raise ValueError("changed model or training data")
     scope = load_scope("utterance_scope_v6")
@@ -99,7 +111,7 @@ def evaluate(tag):
     targets.update(norm(t) for t in RETURNS+CONTINUATIONS)
     observed, surfaces = {}, set()
     for key in (DUAL, ATTENDING):
-        model = load(key)
+        model = load(key, observation=observation)
         count = controls(model, scope)
         groups = score(model, list(cases()), surfaces)["groups"]
         dev = natural(model, meta["teacher"], 1)
@@ -124,5 +136,7 @@ def evaluate(tag):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("tag")
+    p.add_argument("--observation", help="candidate observation checkpoint name; default is the deployed observation head")
     torch.set_num_threads(1)
-    evaluate(**vars(p.parse_args()))
+    args = p.parse_args()
+    evaluate(args.tag, observation=args.observation)

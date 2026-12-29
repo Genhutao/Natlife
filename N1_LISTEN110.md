@@ -49,3 +49,26 @@
 | 无关输入 | 22/24 | 22/24 |
 
 事件和纠正继续提升，撤回、空输入和无关拒答没有回退；自然开发集为 118/150、双方完全正确 49 对。相比从头候选的 121/150，它牺牲少量自然集通过数来恢复无关拒答护栏，因此选为下一轮联合／floor 训练的优先父候选。它仍没有接入线上 `n1_listening_attending` 分层状态机，本轮 **不替换默认权重**。公开汇总见 [listening110_candidate_summary.json](natlife/results/listening110_candidate_summary.json) 与三份 `listening_eval_*` 报告。
+
+
+## floor 候选未晋升
+
+把 listen110 封闭视图接到现有 floor 观察头续训 2,200 步、宽度 48，从 `n1_listen_editsb1`（SHA `3d6c9c9690993f9779d14c443dd5c9558e0157486da6b9e6cd111d2487e2d10a`）得到 `n1_listen_editslisten110floor.pt`。报告参数 277,966，最终训练损失 0.088599；教师封闭视图为 4,057 行、训练／开发／测试 744／75／92 对，哈希 `a2acacec8a32959ab53ea195db154c51e6e7e7d4b802e3342bd3d640d907c677`。权重 SHA 与 [训练报告](natlife/results/train_n1_listen_editslisten110floor.json) 一致。
+
+同报告使用 `--observation n1_listen_editslisten110floor` 做候选对照，不替换默认头。与线上 `floor1` 的同评估比较如下（两组的自然开发 cohort 不同，130/150 与 405/480 不能直接当作同一通过率比较）：
+
+| 指标 | floor1 | listen110floor 候选 | 结论 |
+|---|---:|---:|---|
+| hold | 8/16 | 8/16 | 持平 |
+| keep_open | 14/16 | 14/16 | 持平 |
+| release | 8/8 | 8/8 | 持平 |
+| continue | 7/8 | 8/8 | +1 |
+| event | 64/96 | 64/96 | 持平 |
+| investment | 32/48 | 32/48 | 持平 |
+| feeling | 64/96 | 48/96 | -16，回退 |
+| correction | 19/24 | 18/24 | -1，回退 |
+| withdraw | 24/24 | 24/24 | 持平 |
+| empty | 24/24 | 24/24 | 持平 |
+| unrelated | 22/24 | 21/24 | -1，回退 |
+
+候选在 `feeling`、`correction` 和 `unrelated` 上触发无回退门控失败，因此只保留为实验记录，**不晋升线上默认观察头**。公开报告见 [listening_floor_listen110floor.json](natlife/results/listening_floor_listen110floor.json)。

@@ -8,7 +8,7 @@ import pytest
 import torch
 
 from natlife.attention_budget import INPUTS, AttentionBudget
-from natlife.attention_stream import Stream, assess, freeze
+from natlife.attention_stream import FOCUS_NOTES, Stream, assess, freeze
 from natlife.balanced_cues import partition
 from natlife.binding import Binding, Witness
 from natlife.cue_archive import Trace
@@ -18,6 +18,7 @@ from natlife.growth_memory import Experience, codes
 from natlife.growth_session import Acquired
 from natlife.imprint import Imprint
 from natlife.incremental import advance
+from natlife.mental_pace import Pulse, Tempo, choose
 
 
 def test_partitions_remain_stable():
@@ -128,3 +129,27 @@ def test_interrupted_read_never_emits():
         assert (lane.count, lane.checks) == (0, 0)
 
     asyncio.run(exercise())
+
+
+def test_open_semantics_keep_resident_deep_thought_with_context():
+    c = empty()
+    c.turn = 1
+    out = {
+        "focus": {"topic": "definition", "evidence": "unknown"},
+        "operation": {"event": "definition", "answered": False},
+        "mood": "neutral",
+    }
+    frame = freeze(c, date.today(), out)
+    focus = [item for item in frame.agenda if item.kind == "focus"]
+    assert focus and focus[0].unresolved and frame.topic == "definition"
+    choice = choose(Tempo.load(), frame, Pulse(0, 0), 12, "auto")
+    assert choice.action == "deep" and choice.delay > 0
+
+    policy = SimpleNamespace(decide=lambda rows: (0, 0.9, 0.9, 1))
+    frame, first = assess(policy, frame, None, "deep")
+    assert first["kind"] == "focus" and first["summary"] in FOCUS_NOTES["definition"]
+    assert "定义" in first["summary"]
+    frame, second = assess(policy, frame, None, "deep")
+    assert second["kind"] == "focus" and second["summary"] in FOCUS_NOTES["definition"]
+    assert second["summary"] != first["summary"]
+    assert "短时关注点仍然有效" not in second["summary"]

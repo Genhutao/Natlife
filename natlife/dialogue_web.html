@@ -215,7 +215,7 @@ textarea{font-size:16px}
 #mind.fiction #mindMeta{color:#855212}
 #mindStatus{color:var(--jade);font-size:12px;line-height:1.5;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #intensity{margin-left:auto;padding:3px 6px;border:1px solid #dcd8f3;border-radius:9px;background:white;font-size:12px;max-width:112px}
-#mindLine{font-size:14px;line-height:1.6;color:#373951;max-height:3.2em;min-height:1.6em;overflow:auto;overflow-wrap:anywhere;margin:5px 0 4px}
+#mindLine{font-size:14px;line-height:1.65;color:#373951;max-height:7em;min-height:3.3em;overflow:auto;overflow-wrap:anywhere;margin:5px 0 4px}
 #mindFoot{display:flex;align-items:center;gap:7px;min-height:20px;font-size:12px;color:var(--muted)}
 #impulseStrip[hidden]{display:none}
 #impulseStrip{display:flex;align-items:center;gap:9px;padding:5px 0 3px;line-height:1.35;color:#52468b;font-size:12px;font-variant-numeric:tabular-nums}
@@ -275,7 +275,7 @@ textarea{font-size:16px}
   <section id="mind" aria-label="持续思考" hidden>
    <div id="mindHead">
     <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 6.5 10 3l5.5 3.5v7L10 17l-5.5-3.5zM4.5 6.5 10 10l5.5-3.5M10 10v7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.5" fill="currentColor"/></svg>
-    <strong>持续思考</strong><span id="effort" title="最近一次选择的计算强度"></span><span id="mindStatus">正在连接</span>
+    <strong>常驻思考 · 过程</strong><span id="effort" title="最近一次选择的计算强度"></span><span id="mindStatus">正在连接</span>
     <select id="intensity" aria-label="思考强度" title="选择自动调节或指定计算强度；思考常驻，独立于主动发言">
      <option value="auto" hidden disabled>自主调节</option>
      <option value="deep">深入</option><option value="normal" selected>标准</option><option value="low">轻量</option>
@@ -490,8 +490,8 @@ function resetMind(){
  updateImpulse(null);
  $('mindLog').replaceChildren();$('mindRefs').replaceChildren();$('mindHistory').open=false;
  effort();$('mind').classList.remove('fiction');
- txt('mindLine',autonomous?'空闲时可以自由联想，有任务时会优先处理当前线索。':'还没有足够的线索。');txt('mindMeta','当前会话');txt('mindChecks','');txt('mindTotal','0');
- txt('mindStatus',autonomous?'已连接':'静候线索')
+ txt('mindLine',autonomous?'常驻思考已连接；即使没有新消息，也会继续回顾当前线索。':'还没有足够的线索；思考不会因为暂无新消息而结束。');txt('mindMeta','持续过程 · 独立于发言');txt('mindChecks','');txt('mindTotal','0');
+ txt('mindStatus',autonomous?'持续思考中':'静候线索')
 }
 function attentionEvent(r){
  if(!attending||r.turn!==turn)return;
@@ -979,11 +979,17 @@ function receive(r){
  turn=r.turn;last=r;status(true);showState(r);
  if(r.input)push(r.input,'user','#'+r.turn,null,r.turn);
  // An accepted proposal need not lead to speech. Link only existing turn ids.
- if(r.input&&attending&&$('intensity').value!=='off'&&r.deliberation?.summary){
-  txt('mindLine',r.deliberation.summary);
-  txt('mindMeta','第 '+r.turn+' 轮 · 本轮依据');
-  const sources=$('mindRefs');sources.replaceChildren();
-  for(const n of (r.deliberation.sources||[]).slice(0,6))sources.append(reference(n));
+ // Persistent thought is an independent stream. A reply's post-hoc basis stays
+ // inside that reply's own panel and must not overwrite or become the thought.
+ if(r.input&&attending&&$('intensity').value!=='off'){
+  const waiting=[
+   '新输入已进入思考流；我在继续核对刚才出现的新线索。',
+   '这句话已经接入常驻思考；回复不是思考的终点，后台检查仍会继续。',
+   '收到新输入，持续思考继续运行；先分辨语义，再按需要更新关注。',
+  ];
+  txt('mindLine',waiting[Math.abs(r.turn)%waiting.length]);
+  txt('mindMeta','持续过程 · 第 '+r.turn+' 轮输入已接入');
+  $('mindRefs').replaceChildren();
  }
  if(r.text)push(r.text,r.voluntary?'extra':r.tick?'idle':'reply',(r.corrected?'已纠正 · ':'')+(r.voluntary?'主动发言 · '+roles[r.role]:r.tick?'空闲回顾 · '+moves[r.move]:roles[r.role])+(r.recorded?' · 已记入日历':'')+(r.ended?'':' · 已截断'),r.sources||r.source);
  activityEvent(r);

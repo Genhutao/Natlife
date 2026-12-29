@@ -1,5 +1,7 @@
 # Galaxy v0.1 交接记录
 
+> **2026-12-29 常驻思考与开放自我问题修正** · 当前入口 [18301](http://127.0.0.1:18301/)，新验证进程 PID 25872（旧 18301 PID 27420 已停止；18093–18096 未动）。后台思考已从按发言递增的单一依据改为独立常驻流：开放定义、反事实自问、自我开放问题、比较和语义拆解被标为 `unresolved`，自动选 `deep` 并持续保留关注；已看过的关注点不会从评估集合消失。顶部固定面板显示“常驻思考 · 过程”，回复依据只留在消息内部。新增 `self_question_dialogue.py` 入口覆盖“你是什么样的人／你的性格／爱好／平时喜欢做什么／喜欢听故事吗／觉得聪明吗”等问法，只确认语义并允许不知道或反问，不设固定人格、爱好或评价。18301 真实 WebSocket 与 408px 浏览器复测全部通过，报告见 [live_resident_thought_self_questions_2026_12_29.json](natlife/results/live_resident_thought_self_questions_2026_12_29.json)。同时把 `listen110floor` 候选与 `floor1` 的对照写入 [N1_LISTEN110.md](N1_LISTEN110.md)：候选在 feeling/correction/unrelated 上回退，不晋升默认。整仓回归本轮补跑后更新；`studio400code` 与 `broad110` 仍在后台运行，不得重复启动。
+
 > **2026-12-29 当前复测入口** · 当前聊天入口为 [18301](http://127.0.0.1:18301/)，隔离入口为 [18301?transient](http://127.0.0.1:18301/?transient)。18300 是旧进程，不可用于验证本轮持续思考和比较语义修补。当前进程使用同一组 N1 专家，并已加载常驻关注、比较问题分流与最新语音头。最新人工与在线证据、剩余边界见 [N1_CONTINUOUS_THINKING.md](N1_CONTINUOUS_THINKING.md)，权重内化论文对照见 [TRAINING_RESEARCH.md](TRAINING_RESEARCH.md)。
 
 > 最新真实 WebSocket 复测：同会话连续五次“你开心吗”有 4 种语义不变的表层表达；反事实自问、定义和负面颜色问题的新会话各有 3–4 种且不预设人格。“行星齿轮和开普勒轨道的异同”已按比较问题理解为两个对象及其关系，`recorded=false`、成长写入为零，随后拆解保持原对象与来源。关闭主动发言后 10 秒内收到 12 次 awareness，首轮为 `normal`，其后模型自行降为持续 `low`，从未成为 `rest`，未附发消息。普通驻留话题由真实 `n1_tempo` 选 `low`，未完成事项选 `deep`。该证据不等于人类式意识。

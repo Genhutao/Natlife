@@ -20,8 +20,8 @@ def checked(name):
     return load_single(name)
 
 
-def load(tag):
+def load(tag, observation=None):
     if tag != ATTENDING:
         return load_previous(tag)
-    first, second = checked(OBSERVATION), checked(REVISIT)
+    first, second = checked(observation or OBSERVATION), checked(REVISIT)
     return Listener(Branched(first.reader, second.reader).eval(), first.link, first.voice)

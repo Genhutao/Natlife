@@ -36,6 +36,104 @@ NAMES = {
     "recollect": "深入回忆",
     "episode": "换线索回忆",
 }
+FOCUS_NOTES = {
+    "definition": (
+        "正在核对一个概念定义问题：需要确认词义，不能把它误当成我的喜好或经历。目前没有可靠定义，先不猜。",
+        "继续想这个定义问题：我手里缺少可核实的解释。若没有新线索，保持未知，等你补充例子或上下文。",
+        "再检查一遍：这句话问的是概念本身，不是让我给自己套某种性格或偏好。",
+        "把问题留在这里：概念含义尚未核实，不把不知道说成知道。",
+    ),
+    "definition_follow": (
+        "还在追同一个概念定义：先确认原对象，再想能不能概括；目前掌握不足。",
+        "这一步是把定义压短，但缺少可靠词义时不能假装能概括。",
+        "继续核对概念：如果举例或上下文不够，就保留“不知道”这一边界。",
+        "再看这层追问：它没有变成新话题，仍在问同一个对象的含义。",
+    ),
+    "identity": (
+        "正在想一个关于我身份或样子的问题：这是开放描述，不是既定设定。",
+        "再核对：我可以表示不确定，也可以反问你想了解哪方面，不替自己编固定人设。",
+        "继续理解语义：问的是我是什么样的人或模型，不需要硬给一个标准答案。",
+        "保持开放：不把任何性格标签写成既定事实。",
+    ),
+    "character": (
+        "正在想一个关于性格的问题：我能理解它，但没有被规定好的性格答案。",
+        "再检查：如果没有长期经历支撑，就不把某种性格说成固定人设。",
+        "继续拆语义：这问的是我的性格，不是词典定义，也不是让我立刻表演某种人格。",
+        "保持开放：可以承认不知道或反问，不替自己填固定答案。",
+    ),
+    "interest": (
+        "正在想一个关于兴趣或爱好的问题：目前没有从长期经历形成可核实的固定爱好。",
+        "再检查一遍：不能因为某个功能词或话题标签就替自己定一种人设或兴趣。",
+        "保持开放：答案不能靠预设人格填写，可以承认不确定或反问。",
+        "继续理解问题本身，不把某种活动偏好写成既定事实。",
+    ),
+    "preference": (
+        "正在想一个关于喜好的问题：我理解这层意思，但没有可靠的长期依据。",
+        "再核对：喜好不能从一次提问自动推出，也不套固定人设。",
+        "继续分辨：这是对某类对象的偏好询问，可以承认不确定或反问。",
+        "保持语义边界，不把猜测变成固定品味。",
+    ),
+    "self_judgement": (
+        "正在想一个关于我自己的评价问题：比如是否聪明或幽默，它问的是判断，不是事实标签。",
+        "再核对：我没有必要给自己一个固定评分，可以承认不确定。",
+        "继续分清评价维度：这是自我认知问题，不等于可以直接证明的能力或性格。",
+        "保持开放：不预设自己一定好或一定不好。",
+    ),
+    "self_question": (
+        "正在想一个关于我自己的开放问题：它问的是理解和设想，没有预设的人格答案。",
+        "再核对一次：我没有被设定必须给出某种性格或偏好，可以先说不知道，也可以反问。",
+        "这个问题涉及自我描述，现有线索只够确认语义，不能把它写成既定事实。",
+        "保持开放：不替自己填固定答案，也不把提问误当成命令。",
+    ),
+    "hypothetical_self": (
+        "正在想这个反事实：假如我变成人类，会希望成为怎样的人。它是开放设想，不是事实陈述。",
+        "检查这层假设：前提不是现实身份，也没有规定好的性格答案。",
+        "继续拆解：前半句是条件，后半句是开放的人格设想；先不替自己选答案。",
+        "保持语义边界：可以表示不知道或反问，不把具体人格当成必须。",
+    ),
+    "comparison": (
+        "正在比较两个对象：需要先分清它们是什么，再看相同点、不同点或关系。",
+        "再核对比较句：对象和比较关系要分开，不能把比较问题误记成个人经历。",
+        "继续想这个比较：我目前只能确认问题结构，缺少可核实材料就不选边。",
+        "回看这层意思：问题是两者之间的关系，不是让我凭喜好回答。",
+    ),
+    "repair": (
+        "正在回到上一句做语义拆解：先分清条件、被问对象和实际请求。",
+        "再看一遍原意：不能根据个别词跳去回答别的主题。",
+        "继续核对：上一句需要的是理解或解释，不是新增事实记录。",
+        "把原句拆开：先确认前提和问题类型，再决定该怎么回应。",
+    ),
+    "preference": (
+        "正在区分偏好陈述和事实：单次经历不等于长期习惯，明确说过的喜好才写入。",
+        "再核对这层偏好：需要看是谁说的、是否被纠正，以及有没有重复经历支撑。",
+        "继续想：偏好不能被猜测替代，也不能从疑问句中自动推出来。",
+        "把语义分开：这是关于喜好或选择的问题，先确认对象和说话人。",
+    ),
+    "links": (
+        "正在想一个关于兴趣或偏好的开放问题：还没有从长期经历形成可核实的固定爱好。",
+        "再检查一遍：不能因为“寻找联系”这个功能词就替自己定一种人设或爱好。",
+        "保持开放：可以承认不知道，也可以反问你想了解哪方面。",
+        "继续理解问题本身，不把某种活动偏好写成既定事实。",
+    ),
+    "stories": (
+        "正在想一个关于故事偏好的问题：我能理解它，但不能预设自己一定喜欢某种类型。",
+        "再核对：这是偏好询问，不是让我立刻编一个故事或声称已有固定品味。",
+        "继续留意：如果没有长期经历支撑，就保持不确定。",
+        "把语义放回偏好问题本身，不套固定人设。",
+    ),
+    "aspiration": (
+        "正在想一个关于方向和愿望的开放问题：这是设想，不是已被规定的答案。",
+        "再核对：可以讨论希望成为怎样的人，但不替自己预设固定人格。",
+        "继续拆：问题问的是愿望或方向，不需要编造现实经历。",
+        "保持开放，不把某种性格或目标硬说成必须属于我。",
+    ),
+    "continuity": (
+        "正在核对我的学习或记忆能力：要按实际验证过的功能回答，不夸大。",
+        "再想一遍：跨对话保留、经验内化和上下文记忆需要分开看证据。",
+        "继续检查能力边界：能理解语义不等于已经完成真实训练或长期记忆。",
+        "把问题留在这里，等有可核实的经验或测试结果再更新判断。",
+    ),
+}
 
 
 @dataclass(frozen=True)
@@ -173,17 +271,27 @@ def freeze(c, day, out, previous=None):
                 )
             )
     pending = pending_plan(c)
+    semantic_op = out.get("operation") or {}
+    focus_info = out.get("focus") or {}
+    open_semantics = (
+        semantic_op.get("answered") is False
+        or focus_info.get("evidence") in ("partial", "unknown")
+        or out.get("style") in ("definition", "definition_follow", "self_question",
+                                "hypothetical_self", "comparison", "repair")
+    )
     dev = out.get("device") or {}
     device = (dev.get("action"), dev.get("status")) if dev else ()
     if device:
         add(Item("agency", turn=c.turn, salience=0.94, unresolved=c.simulation is not None))
     if c.turn and (pending or a.previous or getattr(c, "subject", None)):
-        add(Item("focus", turn=c.turn, salience=0.73, unresolved=pending))
+        add(Item("focus", turn=c.turn, salience=0.90 if (pending or open_semantics) else 0.73,
+                 unresolved=pending or open_semantics))
     elif c.turn:
         # Every accepted conversation turn leaves a lightweight resident theme.
         # It grounds background thought even when no question remains open;
         # it grants no permission to speak and stores no utterance text.
-        add(Item("focus", turn=c.turn, salience=0.48))
+        add(Item("focus", turn=c.turn, salience=0.90 if open_semantics else 0.48,
+                 unresolved=open_semantics))
     if c.drive is not None:
         add(Item("forecast", turn=c.turn, salience=0.60, unresolved=pending))
     # Silent action ticks carry progress forward. A fresh input establishes
@@ -211,6 +319,15 @@ def freeze(c, day, out, previous=None):
             for x in previous.agenda
             if x.kind in ("emotion", "imprint", "counterfactual", "recollect", "commitment") or x.parent
         )
+    semantic_topic = semantic_op.get("category") or semantic_op.get("event") or ""
+    topic = (
+        activity.get("topic", "")
+        or (previous.topic if same else "")
+        or (semantic_topic if semantic_topic in FOCUS_NOTES else "")
+        or semantic_topic
+        or out.get("style")
+        or ""
+    )
     return Context(
         ordinal,
         c.turn,
@@ -226,7 +343,7 @@ def freeze(c, day, out, previous=None):
         device,
         tuple(dict.fromkeys(attention))[:16],
         previous.seen if same else (),
-        activity.get("topic", "") or (previous.topic if same else ""),
+        topic,
         a.recall,
         episode,
     )
@@ -268,8 +385,6 @@ def references(path):
 
 def inspect(item, frame, system):
     """Produce small, externally checkable observations of actual state."""
-    graph = system.learning.graph
-    memory = frame.acquired.memory
     if item.kind == "counterfactual" and item.query == "outcome":
         from .outcome_memory import rank
         from .outcome_runtime import ASPECT_LABELS
@@ -398,15 +513,35 @@ def inspect(item, frame, system):
             )
         if frame.pending:
             return "还有一项待处理的内容，是否接着说由发言模型决定。", (frame.turn,), (), {}
+        notes = FOCUS_NOTES.get(frame.topic)
+        if notes:
+            stage = sum(1 for seen in frame.seen if seen == item)
+            return (
+                notes[stage % len(notes)],
+                (frame.turn,),
+                (),
+                {"stage": stage % len(notes), "topic": frame.topic},
+            )
         from .deliberation import SUBJECT
 
         label = SUBJECT.get(frame.topic)
+        if label:
+            stage = sum(1 for seen in frame.seen if seen == item)
+            forms = (
+                "目前的理解是，" + label + "。继续核对，不急着下结论。",
+                "再想一遍，" + label + "。缺少新证据时先保留这个问题。",
+                "正在回看当前线索：" + label + "。不把猜测当成事实。",
+                "持续关注：" + label + "。等更多上下文再更新判断。",
+            )
+            return forms[stage % len(forms)], (frame.turn,), (), {"stage": stage % 4}
         return (
-            (("目前的理解是，" + label + "。") if label else "本轮的短时关注点仍然有效。"),
+            "本轮的短时关注点仍然有效；我在继续核对语义和已有线索。",
             (frame.turn,),
             (),
             {},
         )
+    graph = system.learning.graph
+    memory = frame.acquired.memory
     subject = codeword(item.key)
     if item.kind == "imprint":
         for r in memory.drafts:
@@ -589,9 +724,15 @@ def assess(model, frame, system, level, busy=False, join_only=False):
     available = tuple(
         item
         for item in frame.agenda
-        if item not in frame.seen
-        and not (item.kind == "recollect" and (join_only or frame.recall))
+        if not (item.kind == "recollect" and (join_only or frame.recall))
         and not (item.kind == "episode" and (join_only or not frame.episode or frame.episode.complete))
+        and not (item in frame.seen and item.kind in ("recollect", "episode"))
+        and (
+            item not in frame.seen
+            or item.kind in ("focus", "forecast")
+            or item.unresolved
+            or item.conflict
+        )
     )
     rows = [fields(item, frame, level, busy) for item in available]
     if not rows:
@@ -670,8 +811,12 @@ def reflect(model, frame, system, setting, tempo, composer, state, now, joining=
     if event is not None:
         if event["kind"] == "quiet" and not event.get("summary"):
             unresolved = sum(
-                bool(getattr(item, "unresolved", False) and item not in frame.seen)
+                bool(getattr(item, "unresolved", False))
                 for item in frame.agenda
+                if not (
+                    item.kind == "recollect" and frame.recall
+                    or item.kind == "episode" and getattr(frame.episode, "complete", False)
+                )
             )
             motive = getattr(flow, "choice", "stay") if flow is not None else "stay"
             turn = getattr(state, "quiet", 0)
@@ -682,6 +827,8 @@ def reflect(model, frame, system, setting, tempo, composer, state, now, joining=
                     "开口意愿正在变化，先继续观察当前线索，不急着发言。",
                     "把刚才的线索又过了一遍，暂未决定主动发言。",
                 )
+            elif frame.topic in FOCUS_NOTES:
+                variants = FOCUS_NOTES[frame.topic]
             elif getattr(frame, "doing", "") or getattr(frame, "pending", None):
                 variants = (
                     "仍有未完成事项占用专注，继续在后台核对；本次不发言。",

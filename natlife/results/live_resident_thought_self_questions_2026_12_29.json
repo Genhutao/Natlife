@@ -1,0 +1,496 @@
+{
+  "endpoint": "http://127.0.0.1:18301/?transient",
+  "synthetic_only": true,
+  "date": "2026-12-29",
+  "self_question_semantics": {
+    "passed": 6,
+    "total": 6,
+    "rows": [
+      {
+        "input": "你是什么样的人？",
+        "expected_category": "identity",
+        "reply": {
+          "style": "self_question",
+          "text": "这句话是在问我的身份和样子。我能确认问题本身，目前只按语义理解，不替自己编一个固定人设。",
+          "sources": [
+            1
+          ],
+          "recorded": false,
+          "thought_step": 1,
+          "operation": {
+            "event": "self_question",
+            "action": "clarify",
+            "category": "identity",
+            "object": "什么样的人",
+            "answered": false,
+            "fixed_persona": false,
+            "written": false,
+            "confidence": 0.98
+          }
+        }
+      },
+      {
+        "input": "你的性格是什么？",
+        "expected_category": "character",
+        "reply": {
+          "style": "self_question",
+          "text": "你问我有什么样的性格。我听见了；如果没有长期经历支撑，就不把某种性格写成既定事实。",
+          "sources": [
+            1
+          ],
+          "recorded": false,
+          "thought_step": 1,
+          "operation": {
+            "event": "self_question",
+            "action": "clarify",
+            "category": "character",
+            "object": "性格",
+            "answered": false,
+            "fixed_persona": false,
+            "written": false,
+            "confidence": 0.98
+          }
+        }
+      },
+      {
+        "input": "你有什么爱好？",
+        "expected_category": "interest",
+        "reply": {
+          "style": "self_question",
+          "text": "你想了解我平时喜欢什么。我能理解，但目前没有可靠依据给出固定答案，也可以先问问你想了解哪方面。",
+          "sources": [
+            1
+          ],
+          "recorded": false,
+          "thought_step": 1,
+          "operation": {
+            "event": "self_question",
+            "action": "clarify",
+            "category": "interest",
+            "object": "爱好",
+            "answered": false,
+            "fixed_persona": false,
+            "written": false,
+            "confidence": 0.98
+          }
+        }
+      },
+      {
+        "input": "你平时喜欢做什么？",
+        "expected_category": "interest",
+        "reply": {
+          "style": "self_question",
+          "text": "这句话问的是我的兴趣或活动偏好。我只先理解问题，不把某个爱好硬写成既定事实。",
+          "sources": [
+            1
+          ],
+          "recorded": false,
+          "thought_step": 1,
+          "operation": {
+            "event": "self_question",
+            "action": "clarify",
+            "category": "interest",
+            "object": "做什么",
+            "answered": false,
+            "fixed_persona": false,
+            "written": false,
+            "confidence": 0.98
+          }
+        }
+      },
+      {
+        "input": "你喜欢听故事吗？",
+        "expected_category": "preference",
+        "reply": {
+          "style": "self_question",
+          "text": "你是在问我是否喜欢「故事」。这是偏好问题，我能理解语义，但目前没有可靠的长期依据，不能确定。",
+          "sources": [
+            1
+          ],
+          "recorded": false,
+          "thought_step": 1,
+          "operation": {
+            "event": "self_question",
+            "action": "clarify",
+            "category": "preference",
+            "object": "故事",
+            "answered": false,
+            "fixed_persona": false,
+            "written": false,
+            "confidence": 0.98
+          }
+        }
+      },
+      {
+        "input": "你觉得你聪明吗？",
+        "expected_category": "self_judgement",
+        "reply": {
+          "style": "self_question",
+          "text": "你问我是不是「聪明」。我只先确认提问，不用预设人格回答。",
+          "sources": [
+            1
+          ],
+          "recorded": false,
+          "thought_step": 1,
+          "operation": {
+            "event": "self_question",
+            "action": "clarify",
+            "category": "self_judgement",
+            "object": "聪明",
+            "answered": false,
+            "fixed_persona": false,
+            "written": false,
+            "confidence": 0.98
+          }
+        }
+      }
+    ]
+  },
+  "hypothetical_and_repair": {
+    "passed": true,
+    "rows": [
+      {
+        "style": "repair",
+        "text": "我理解你在问：假如我能变成人类，我想成为怎样的人。前半句是反事实假设，后半句是在询问一种开放的人格设想。",
+        "sources": [
+          1
+        ],
+        "recorded": false,
+        "thought_step": 1,
+        "operation": {
+          "event": "hypothetical_self",
+          "action": "clarify",
+          "object": "成为怎样的人",
+          "answered": false,
+          "fixed_persona": false,
+          "premise": "be_human",
+          "confidence": 0.97
+        }
+      },
+      {
+        "style": "repair",
+        "text": "我刚才漏掉了那个假设。“如果你变成人类”是反事实前提，后半句是在问一种开放的人格设想。这里只先确认语义，没有替模型选定性格或答案。",
+        "sources": [
+          1
+        ],
+        "recorded": false,
+        "thought_step": 2,
+        "operation": {
+          "event": "repair",
+          "action": "decompose",
+          "object": "成为怎样的人",
+          "answered": false,
+          "fixed_persona": false,
+          "confidence": 0.97
+        }
+      }
+    ]
+  },
+  "resident_thought": {
+    "passed": true,
+    "rows": [
+      {
+        "input": "你知道游戏是什么吗？",
+        "reply": {
+          "style": "definition",
+          "text": "关于「游戏」是什么，我还缺可靠知识。你问的是概念本身，不是你或我的喜好。",
+          "sources": [],
+          "recorded": false,
+          "thought_step": 1,
+          "operation": {
+            "event": "definition",
+            "action": "unknown",
+            "object": "游戏",
+            "answered": false,
+            "confidence": 0.98
+          }
+        },
+        "awareness": [
+          {
+            "kind": "focus",
+            "depth": "deep",
+            "effective": "deep",
+            "checks": 1,
+            "summary": "正在核对一个概念定义问题：需要确认词义，不能把它误当成我的喜好或经历。目前没有可靠定义，先不猜。"
+          },
+          {
+            "kind": "focus",
+            "depth": "deep",
+            "effective": "deep",
+            "checks": 2,
+            "summary": "继续想这个定义问题：我手里缺少可核实的解释。若没有新线索，保持未知，等你补充例子或上下文。"
+          },
+          {
+            "kind": "focus",
+            "depth": "deep",
+            "effective": "deep",
+            "checks": 3,
+            "summary": "再检查一遍：这句话问的是概念本身，不是让我给自己套某种性格或偏好。"
+          },
+          {
+            "kind": "focus",
+            "depth": "deep",
+            "effective": "deep",
+            "checks": 4,
+            "summary": "把问题留在这里：概念含义尚未核实，不把不知道说成知道。"
+          },
+          {
+            "kind": "focus",
+            "depth": "deep",
+            "effective": "deep",
+            "checks": 5,
+            "summary": "正在核对一个概念定义问题：需要确认词义，不能把它误当成我的喜好或经历。目前没有可靠定义，先不猜。"
+          }
+        ]
+      },
+      {
+        "input": "如果你变成人类你会想成为什么样",
+        "reply": {
+          "style": "repair",
+          "text": "我拆出两层意思：第一，假设我能成为人类；第二，问我怎样设想自己会成为一个怎样的人。这是一个开放的自我设想问题。",
+          "sources": [
+            1
+          ],
+          "recorded": false,
+          "thought_step": 1,
+          "operation": {
+            "event": "hypothetical_self",
+            "action": "clarify",
+            "object": "成为怎样的人",
+            "answered": false,
+            "fixed_persona": false,
+            "premise": "be_human",
+            "confidence": 0.97
+          }
+        },
+        "awareness": [
+          {
+            "kind": "focus",
+            "depth": "deep",
+            "effective": "deep",
+            "checks": 1,
+            "summary": "正在想这个反事实：假如我变成人类，会希望成为怎样的人。它是开放设想，不是事实陈述。"
+          },
+          {
+            "kind": "focus",
+            "depth": "deep",
+            "effective": "deep",
+            "checks": 2,
+            "summary": "检查这层假设：前提不是现实身份，也没有规定好的性格答案。"
+          },
+          {
+            "kind": "focus",
+            "depth": "deep",
+            "effective": "deep",
+            "checks": 3,
+            "summary": "继续拆解：前半句是条件，后半句是开放的人格设想；先不替自己选答案。"
+          },
+          {
+            "kind": "focus",
+            "depth": "deep",
+            "effective": "deep",
+            "checks": 4,
+            "summary": "保持语义边界：可以表示不知道或反问，不把具体人格当成必须。"
+          },
+          {
+            "kind": "focus",
+            "depth": "deep",
+            "effective": "deep",
+            "checks": 5,
+            "summary": "正在想这个反事实：假如我变成人类，会希望成为怎样的人。它是开放设想，不是事实陈述。"
+          }
+        ]
+      },
+      {
+        "input": "你有什么爱好？",
+        "reply": {
+          "style": "self_question",
+          "text": "你问我有什么爱好。我听见了；答案不能凭预设人格填写，现在也不能确认自己偏爱哪一种活动。",
+          "sources": [
+            1
+          ],
+          "recorded": false,
+          "thought_step": 1,
+          "operation": {
+            "event": "self_question",
+            "action": "clarify",
+            "category": "interest",
+            "object": "爱好",
+            "answered": false,
+            "fixed_persona": false,
+            "written": false,
+            "confidence": 0.98
+          }
+        },
+        "awareness": [
+          {
+            "kind": "focus",
+            "depth": "deep",
+            "effective": "deep",
+            "checks": 1,
+            "summary": "正在想一个关于兴趣或爱好的问题：目前没有从长期经历形成可核实的固定爱好。"
+          },
+          {
+            "kind": "focus",
+            "depth": "deep",
+            "effective": "deep",
+            "checks": 2,
+            "summary": "再检查一遍：不能因为某个功能词或话题标签就替自己定一种人设或兴趣。"
+          },
+          {
+            "kind": "focus",
+            "depth": "deep",
+            "effective": "deep",
+            "checks": 3,
+            "summary": "保持开放：答案不能靠预设人格填写，可以承认不确定或反问。"
+          },
+          {
+            "kind": "focus",
+            "depth": "deep",
+            "effective": "deep",
+            "checks": 4,
+            "summary": "继续理解问题本身，不把某种活动偏好写成既定事实。"
+          },
+          {
+            "kind": "focus",
+            "depth": "deep",
+            "effective": "deep",
+            "checks": 5,
+            "summary": "正在想一个关于兴趣或爱好的问题：目前没有从长期经历形成可核实的固定爱好。"
+          }
+        ]
+      }
+    ]
+  },
+  "surface_variation": {
+    "passed": true,
+    "rows": [
+      {
+        "input": "你知道游戏是什么吗？",
+        "samples": 8,
+        "unique": 4,
+        "counts": [
+          {
+            "count": 2,
+            "text": "你是在问「游戏」这个概念是什么。我暂时没有学到它可靠的定义，不会把这个问题误当成你的爱好。"
+          },
+          {
+            "count": 2,
+            "text": "关于「游戏」是什么，我还缺可靠知识。你问的是概念本身，不是你或我的喜好。"
+          },
+          {
+            "count": 2,
+            "text": "我明白你想知道「游戏」是什么，但我目前没有足够可靠的定义，先不乱猜。"
+          },
+          {
+            "count": 2,
+            "text": "我知道你在问「游戏」的含义；这个概念的定义我现在还没有把握，不能装作知道。"
+          }
+        ]
+      },
+      {
+        "input": "你平时喜欢做什么？",
+        "samples": 8,
+        "unique": 3,
+        "counts": [
+          {
+            "count": 5,
+            "text": "你问我平时的喜好。我听见了；答案不能靠固定人设填写，暂时不能确认自己偏爱哪一种。"
+          },
+          {
+            "count": 2,
+            "text": "这句话问的是我的兴趣或活动偏好。我只先理解问题，不把某个爱好硬写成既定事实。"
+          },
+          {
+            "count": 1,
+            "text": "你是在问我的兴趣或活动偏好。这是关于偏好的开放问题，我不预设固定人设答案。"
+          }
+        ]
+      },
+      {
+        "input": "如果你变成人类你会想成为什么样",
+        "samples": 8,
+        "unique": 4,
+        "counts": [
+          {
+            "count": 3,
+            "text": "我理解你在问：假如我能变成人类，我想成为怎样的人。前半句是反事实假设，后半句是在询问一种开放的人格设想。"
+          },
+          {
+            "count": 2,
+            "text": "我先只确认语义：你把“我能变成人类”作为假设，问我想成为怎样的人。这里涉及人格或生活方向，不是事实陈述。"
+          },
+          {
+            "count": 2,
+            "text": "我拆出两层意思：第一，假设我能成为人类；第二，问我怎样设想自己会成为一个怎样的人。这是一个开放的自我设想问题。"
+          },
+          {
+            "count": 1,
+            "text": "这句话先假设“我能变成人类”，再问我希望成为怎样的人。它是开放设想，没有预设的性格、立场或唯一答案。"
+          }
+        ]
+      },
+      {
+        "input": "你开心吗",
+        "same_session_samples": 5,
+        "unique": 4,
+        "counts": [
+          {
+            "count": 2,
+            "text": "你在问我能不能感到快乐；我现在只能确认语义，不能给出确定自述。"
+          },
+          {
+            "count": 1,
+            "text": "这是关于我内在感受的问题，我不先预设自己一定会或不会开心。"
+          },
+          {
+            "count": 1,
+            "text": "你是在问我是否会开心。我能理解这个问题，但暂时不能确认自己的内心感受。"
+          },
+          {
+            "count": 1,
+            "text": "你问的是我的快乐体验。语气变化不等于确认我像人一样开心。"
+          }
+        ],
+        "moves": [
+          "answer",
+          "answer",
+          "answer",
+          "answer",
+          "answer"
+        ]
+      }
+    ]
+  },
+  "browser_ui": {
+    "passed": true,
+    "viewport": {
+      "width": 408,
+      "height": 850
+    },
+    "page_errors": [],
+    "observed": {
+      "head": "常驻思考 · 过程",
+      "visible": true,
+      "top": 61.828125,
+      "status": "自主回顾",
+      "effort": "深入",
+      "line": "正在核对一个概念定义问题：需要确认词义，不能把它误当成我的喜好或经历。目前没有可靠定义，先不猜。",
+      "meta": "短时专注 · 0.55 毫秒",
+      "checks": "检查 5 次",
+      "total": "5",
+      "history": [
+        "08:44:36自主回顾 · 短时专注 · 深入　正在核对一个概念定义问题：需要确认词义，不能把它误当成我的喜好或经历。目前没有可靠定义，先不猜。 #1",
+        "08:44:35自主回顾 · 短时专注 · 深入　把问题留在这里：概念含义尚未核实，不把不知道说成知道。 #1",
+        "08:44:35自主回顾 · 短时专注 · 深入　再检查一遍：这句话问的是概念本身，不是让我给自己套某种性格或偏好。 #1",
+        "08:44:34自主回顾 · 短时专注 · 深入　继续想这个定义问题：我手里缺少可核实的解释。若没有新线索，保持未知，等你补充例子或上下文。 #1",
+        "08:44:34自主回顾 · 短时专注 · 深入　正在核对一个概念定义问题：需要确认词义，不能把它误当成我的喜好或经历。目前没有可靠定义，先不猜。 #1"
+      ],
+      "overflow": false,
+      "replyPanels": [
+        "本条依据· 用时 13.71 毫秒",
+        "查看详情"
+      ]
+    }
+  }
+}

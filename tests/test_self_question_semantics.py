@@ -47,3 +47,34 @@ def test_outer_scope_and_unrelated_questions_stay_out():
     assert propose("她说你想成为人类吗", 1, 0) is None
     assert propose("如果我想成为人类吗", 1, 0) is None
     assert propose("你会记得我说了什么吗", 1, 0) is None
+
+
+def test_open_identity_character_hobby_and_ability_questions_stay_semantic():
+    cases = (
+        ("你是什么样的人？", "identity"),
+        ("你是一个什么样的人？", "identity"),
+        ("你的性格是什么？", "character"),
+        ("你是什么样的性格？", "character"),
+        ("你有什么爱好？", "interest"),
+        ("你的爱好是什么？", "interest"),
+        ("你平时喜欢做什么？", "interest"),
+        ("你喜欢听故事吗？", "preference"),
+        ("你觉得你聪明吗？", "self_judgement"),
+    )
+    forbidden = ("我喜欢听你讲新东西", "偏爱寻找联系", "人类是一种群居", "蛋挞", "记忆有范围")
+    for index, (text, category) in enumerate(cases):
+        for variant in range(4):
+            r = propose(text, 8 + index, variant)
+            assert r is not None, text
+            assert r.details["category"] == category, (text, r.details)
+            assert r.details["answered"] is False
+            assert r.details["fixed_persona"] is False
+            assert all(word not in r.text for word in forbidden), (text, r.text)
+    assert propose("你喜欢我吗？", 9, 0) is None
+
+
+def test_self_question_particles_do_not_become_part_of_the_object():
+    story = propose("你喜欢听故事吗？", 10, 0)
+    assert story and story.details["object"] == "故事"
+    smart = propose("你觉得你聪明吗？", 10, 0)
+    assert smart and smart.details["object"] == "聪明"
