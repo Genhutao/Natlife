@@ -60,6 +60,21 @@ def test_question_then_readback_has_two_distinct_sources(net):
     assert not propose(c, QUESTION, DAY, 0, 8.0)
 
 
+@pytest.mark.parametrize(
+    "reply",
+    (
+        "难过的时候也不必急着振作。你想说多久都行。",
+        "听到你说难过，我想先陪你待一会儿。",
+    ),
+)
+def test_comfort_followup_survives_nonquestion_empathy_variants(net, reply):
+    c = conversation(net, reply=reply, mood="sad")
+    assert net.affect_follow.read(reply, source=True).move == "pass"
+    result = respond(c, "能安慰安慰我吗？", 6.0, 1)
+    assert result and result["report"]["move"] == "comfort" and result["sources"] == (1, 2)
+    assert result["line"] and "不用谢" not in result["line"] and "不客气" not in result["line"]
+
+
 def test_plain_statements_do_not_create_a_question(net):
     c = conversation(net, reply="我在。")
     assert not propose(c, QUESTION, DAY, 1, 6.0)

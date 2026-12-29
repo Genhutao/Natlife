@@ -17,6 +17,25 @@ NAMES = dict(
 )
 
 
+def prioritize_self_affect(model, trace, text, turn, day):
+    """Return True when a high-confidence self mood should own the reply.
+
+    The event is still eligible for diary recording. This check only prevents a
+    generic event acknowledgement from suppressing the trained affect voice.
+    """
+    if model is None or not text:
+        return False
+    _, decision = model.step(trace, text, turn, day)
+    return (
+        bool(decision.active)
+        and decision.action == "empathize"
+        and decision.user in NAMES
+        and decision.request in ("plain", "listen", "advice")
+        and decision.preference != "silence"
+        and decision.confidence >= 0.90
+    )
+
+
 def grounded_question(d):
     """A question reading an existing participant slot cannot assert a new mood."""
     if d.action != d.request or not d.sources or d.confidence < 0.90:

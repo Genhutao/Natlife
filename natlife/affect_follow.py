@@ -257,9 +257,21 @@ def propose(c, text, day, variant, now):
         ):
             return
     source = net.read(spoken, source=True)
-    if source.score < 0.94 or source.move not in ("question", "statement"):
+    # An explicit comfort request remains grounded by prior() and the
+    # delivered affect trace even when the previous empathic wording was a
+    # statement rather than a question. Readback and repair still require
+    # a clearly addressed earlier question.
+    comfort_request = cue.move == "comfort"
+    if comfort_request:
+        if cue.score < 0.94:
+            return
+    elif source.score < 0.94 or source.move not in ("question", "statement"):
         return
-    question = source.span if source.move == "question" else ()
+    question = (
+        source.span
+        if source.score >= 0.94 and source.move == "question"
+        else ()
+    )
     if cue.move == "readback":
         return recall(c, question, c.turn, cue.score, ctx.refs, variant)
     v = VARIANTS[variant % len(VARIANTS)]

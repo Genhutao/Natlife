@@ -661,6 +661,18 @@ class InitiatedConversation(Conversation):
                         translation_result = translation_turn(text, self.turn + 1, phrasing)
                         if translation_result is not None:
                             reading, style = translation_result, "translation"
+            emotion_priority = False
+            if (
+                reading is None and text and not ablate
+                and self.active_role == "none"
+                and getattr(self.system, "affective", None) is not None
+            ):
+                from .affective_bridge import prioritize_self_affect
+
+                emotion_priority = prioritize_self_affect(
+                    self.system.affective, getattr(self, "affect_trace", None), text,
+                    self.turn + 1, now,
+                )
             if reading is None and getattr(self.system, "occasions", None) is not None:
                 from . import salient_memory
                 from .occasion_dialogue import habit_request
@@ -695,7 +707,8 @@ class InitiatedConversation(Conversation):
                     if salient is not None and salient.details.get("event") in (
                         "record", "append", "amend"
                     ):
-                        reading, style = salient, "occasion"
+                        if not emotion_priority:
+                            reading, style = salient, "occasion"
                         occasion_checked = True
                 elif salient_memory.question(text):
                     state, outcome = self.system.occasions.step(
@@ -822,7 +835,7 @@ class InitiatedConversation(Conversation):
         # a lasting taste claim. The occasion reader remains optional and has
         # no effect when the utterance is not an admissible event or query.
         occasions = getattr(self.system, "occasions", None)
-        if (reading is None and occasions is not None and copy is None and not tape.mode
+        if (reading is None and not occasion_checked and occasions is not None and copy is None and not tape.mode
                 and not ablate and self.active_role == "none"):
             from .occasion_dialogue import hear
 
@@ -845,6 +858,15 @@ class InitiatedConversation(Conversation):
             occasion_checked = True
             if option is not None:
                 reading, style = option, "occasion"
+        # A delivered, attributed affect reply gives its short follow-up
+        # question a more specific owner than the generic turn-link reader.
+        if (reading is None and getattr(self.system, "affect_follow", None) is not None
+                and copy is None and not tape.mode and not ablate and self.active_role == "none"):
+            from .affect_follow import propose as affect_reply
+
+            response = affect_reply(self, text, now, phrasing, time.monotonic())
+            if response is not None:
+                reading, style = response, "word_use"
         if (reading is None and getattr(self.system, "turn_link", None) is not None and copy is None and not tape.mode
                 and not ablate and self.simulation is None and not self.delayed and not self.suspended
                 and self.floor_action in ("pass", "single")):
@@ -853,13 +875,6 @@ class InitiatedConversation(Conversation):
             linked = link_reply(self, text, now, phrasing, time.monotonic())
             if linked is not None:
                 reading, style = linked, "word_use"
-        if (reading is None and getattr(self.system, "affect_follow", None) is not None
-                and copy is None and not tape.mode and not ablate and self.active_role == "none"):
-            from .affect_follow import propose as affect_reply
-
-            response = affect_reply(self, text, now, phrasing, time.monotonic())
-            if response is not None:
-                reading, style = response, "word_use"
         # Address lookup competes with starting an echo, never with a running
         # tape, an explicit span, a pending task or a suspended conversation.
         if (reading is None and getattr(self.system, "inquiry", None) and not tape.mode and not ablate

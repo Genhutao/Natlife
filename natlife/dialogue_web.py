@@ -194,7 +194,7 @@ def create_app(
     if stage_view and not (role_description and role_description.startswith("n1_role_focus_")
                            and referent_share and sharing and theatre):
         raise ValueError("scene perspective requires a role focus and a shared, attributed scene")
-    if affect_follow and not (affective and reception and turn_link and verbatim):
+    if affect_follow and not (affective and reception and verbatim):
         raise ValueError("affect follow-up needs temporal affect, reception, last speech and tape")
     if episode_reader and not episode_graph:
         raise ValueError("a transition reader needs the episode graph")
